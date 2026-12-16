@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf8;
+  --foreground: #1a1a19;
+  --muted: #6b6a66;
+  --rule: #e7e5e0;
+  --code: #f1efeb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-code: var(--code);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e0e0d;
+    --foreground: #ecebe8;
+    --muted: #9a9893;
+    --rule: #262624;
+    --code: #1a1a18;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* The reading line's unread marks are filled with the page's background. Scoped under body so it
+   wins over the library's defaults whichever stylesheet loads last. */
+body .seren-rl {
+  --seren-rl-bg: var(--background);
+  --seren-rl-font: var(--font-geist-mono), ui-monospace, monospace;
+}
