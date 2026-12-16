@@ -23,7 +23,7 @@ function C({ children }: { children: ReactNode }) {
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="my-6 overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-[34rem] text-left text-sm">
         <thead className="text-muted">
           <tr className="border-b border-rule">
             {head.map((h) => (
