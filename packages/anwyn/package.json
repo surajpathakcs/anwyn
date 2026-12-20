@@ -17,11 +17,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/surajpathakcs/anwyn-ui.git",
+    "url": "git+https://github.com/surajpathakcs/anwyn.git",
     "directory": "packages/anwyn"
   },
   "homepage": "https://ui.surajpathak.com",
-  "bugs": "https://github.com/surajpathakcs/anwyn-ui/issues",
+  "bugs": "https://github.com/surajpathakcs/anwyn/issues",
   "type": "module",
   "sideEffects": [
     "*.css"

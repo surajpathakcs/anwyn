@@ -3,7 +3,7 @@ import pkg from "./package.json" with { type: "json" };
 
 // Kept by the minifier (it starts with /*!), so the copyright notice the MIT
 // licence requires travels with every copy of the built code.
-const notice = `/*! anwyn v${pkg.version} | MIT License | (c) Suraj Pathak | https://github.com/surajpathakcs/anwyn-ui */`;
+const notice = `/*! anwyn v${pkg.version} | MIT License | (c) Suraj Pathak | https://github.com/surajpathakcs/anwyn */`;
 
 // One entry per component, so importing one never pulls in the others.
 // Each component's "use client" line is kept at the top of its file.
