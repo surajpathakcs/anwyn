@@ -30,6 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/reading-line" className="transition-colors hover:text-foreground">
               Reading line
             </Link>
+            <Link href="/rose" className="transition-colors hover:text-foreground">
+              Rose
+            </Link>
             <a href="https://github.com/surajpathakcs/anwyn" className="transition-colors hover:text-foreground">
               GitHub
             </a>

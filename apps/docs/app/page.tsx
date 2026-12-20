@@ -6,6 +6,11 @@ const components = [
     name: "Reading line",
     blurb: "Where you are in a long read: a glowing pixel rides a line past each section.",
   },
+  {
+    href: "/rose",
+    name: "Rose",
+    blurb: "A rose drawn from one equation, in small squares. Drag to turn it, click to let it wither.",
+  },
 ];
 
 export default function Home() {

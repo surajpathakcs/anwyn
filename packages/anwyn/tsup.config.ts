@@ -10,6 +10,7 @@ const notice = `/*! anwyn v${pkg.version} | MIT License | (c) Suraj Pathak | htt
 export default defineConfig({
   entry: {
     "reading-line": "src/reading-line/index.tsx",
+    rose: "src/rose/index.tsx",
   },
   format: ["esm"],
   target: "es2020",

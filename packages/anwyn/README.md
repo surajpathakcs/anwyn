@@ -32,6 +32,22 @@ export default function Post() {
 
 [Props, styling and accessibility →](https://ui.surajpathak.com/reading-line)
 
+### Rose
+
+A rose drawn from one equation, as a grid of small squares. It blooms when it comes into view and leans toward the pointer. Drag it to turn it; click it and it withers, drops its petals and grows back. It draws to a canvas, so there's no stylesheet.
+
+```tsx
+import { Rose } from "anwyn/rose";
+
+export default function Hero() {
+  return <Rose className="w-full max-w-sm" />;
+}
+```
+
+On touch screens, up and down swipes scroll the page by default; pass `touch="turn"` to have every swipe turn the rose.
+
+[Props and options →](https://ui.surajpathak.com/rose)
+
 ## Styles
 
 Each component ships its own small stylesheet. It never resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.

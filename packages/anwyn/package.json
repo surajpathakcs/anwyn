@@ -8,7 +8,10 @@
     "components",
     "reading progress",
     "table of contents",
-    "scroll"
+    "scroll",
+    "rose",
+    "canvas",
+    "animation"
   ],
   "author": {
     "name": "Suraj Pathak",
@@ -32,6 +35,10 @@
       "import": "./dist/reading-line.js"
     },
     "./reading-line.css": "./dist/reading-line.css",
+    "./rose": {
+      "types": "./dist/rose.d.ts",
+      "import": "./dist/rose.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

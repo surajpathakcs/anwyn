@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     resolveAlias: {
       "anwyn/reading-line.css": "../../packages/anwyn/src/reading-line/reading-line.css",
       "anwyn/reading-line": "../../packages/anwyn/src/reading-line/index.tsx",
+      "anwyn/rose": "../../packages/anwyn/src/rose/index.tsx",
     },
     rules: {
       "*.css": {
