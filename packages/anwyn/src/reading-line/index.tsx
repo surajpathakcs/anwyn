@@ -9,7 +9,7 @@ import { type CSSProperties, type MouseEvent, type RefObject, useEffect, useRef,
  * minutes left. On narrow screens, and for articles without headings, a slim bar across the top.
  *
  * Reads the h2s (sections) and h3s (subsections) of the article. Import its styles once:
- * `import "seren/reading-line.css"`.
+ * `import "anwyn/reading-line.css"`.
  */
 export interface ReadingLineProps {
   /** The article to follow: a CSS selector or a ref. Defaults to the page's first `article`. */
@@ -192,7 +192,7 @@ export function ReadingLine({
         }
 
         // Step aside once the article has gone by.
-        rail.current?.classList.toggle("seren-rl-away", end - y < vh * 0.55);
+        rail.current?.classList.toggle("anwyn-rl-away", end - y < vh * 0.55);
       }
 
       if (performance.now() < until) raf = requestAnimationFrame(frame);
@@ -236,10 +236,10 @@ export function ReadingLine({
   // glows c3 with a hi rim. With the rose, that's indigo, violet, orange and peach.
   const pick = (f: number) => palette[Math.round((palette.length - 1) * f)];
   const colours = {
-    "--seren-rl-c1": pick(0),
-    "--seren-rl-c2": pick(0.36),
-    "--seren-rl-c3": pick(0.82),
-    "--seren-rl-hi": pick(1),
+    "--anwyn-rl-c1": pick(0),
+    "--anwyn-rl-c2": pick(0.36),
+    "--anwyn-rl-c3": pick(0.82),
+    "--anwyn-rl-hi": pick(1),
     ...style,
   } as CSSProperties;
 
@@ -247,7 +247,7 @@ export function ReadingLine({
     <a
       href={`#${h.id}`}
       onClick={(e) => go(e, h.id)}
-      className={cx("seren-rl-link", sub && "seren-rl-sub", h.at <= at && "seren-rl-lit", h.at === at && "seren-rl-active")}
+      className={cx("anwyn-rl-link", sub && "anwyn-rl-sub", h.at <= at && "anwyn-rl-lit", h.at === at && "anwyn-rl-active")}
       aria-current={h.at === at ? "location" : undefined}
       title={h.text}
     >
@@ -255,28 +255,28 @@ export function ReadingLine({
         ref={(el) => {
           marks.current[h.at] = el;
         }}
-        className="seren-rl-mark"
+        className="anwyn-rl-mark"
       />
-      <span className="seren-rl-label">{h.text}</span>
+      <span className="anwyn-rl-label">{h.text}</span>
     </a>
   );
 
   return (
     <>
       {sections.length > 0 && (
-        <nav ref={rail} className={cx("seren-rl", className)} style={colours} aria-label={label}>
-          <div ref={scroller} className="seren-rl-scroller" data-lenis-prevent>
-            <div ref={map} className="seren-rl-map">
-              <div className="seren-rl-track" aria-hidden>
-                <div ref={fill} className="seren-rl-fill" />
+        <nav ref={rail} className={cx("anwyn-rl", className)} style={colours} aria-label={label}>
+          <div ref={scroller} className="anwyn-rl-scroller" data-lenis-prevent>
+            <div ref={map} className="anwyn-rl-map">
+              <div className="anwyn-rl-track" aria-hidden>
+                <div ref={fill} className="anwyn-rl-fill" />
               </div>
-              <div ref={head} className="seren-rl-head" aria-hidden />
-              <ol className="seren-rl-list">
+              <div ref={head} className="anwyn-rl-head" aria-hidden />
+              <ol className="anwyn-rl-list">
                 {sections.map((sec, i) => (
-                  <li key={sec.id} className={i === open ? "seren-rl-open" : undefined} style={{ "--i": i } as CSSProperties}>
+                  <li key={sec.id} className={i === open ? "anwyn-rl-open" : undefined} style={{ "--i": i } as CSSProperties}>
                     {link(sec, false)}
                     {sec.subs.length > 0 && (
-                      <div className="seren-rl-subs" inert={i !== open}>
+                      <div className="anwyn-rl-subs" inert={i !== open}>
                         <ol>
                           {sec.subs.map((sub) => (
                             <li key={sub.id}>{link(sub, true)}</li>
@@ -289,8 +289,8 @@ export function ReadingLine({
               </ol>
             </div>
           </div>
-          <div className="seren-rl-readout">
-            <div ref={meter} className="seren-rl-meter" aria-hidden>
+          <div className="anwyn-rl-readout">
+            <div ref={meter} className="anwyn-rl-meter" aria-hidden>
               {palette.map((colour, i) => (
                 <span key={i} style={{ "--i": i, background: colour } as CSSProperties} />
               ))}
@@ -300,9 +300,9 @@ export function ReadingLine({
         </nav>
       )}
       {article && (
-        <div ref={bar} className={cx("seren-rl-bar", sections.length > 0 && "seren-rl-narrow")} style={colours} aria-hidden>
-          <div className="seren-rl-bar-fill" />
-          <div className="seren-rl-bar-bead" />
+        <div ref={bar} className={cx("anwyn-rl-bar", sections.length > 0 && "anwyn-rl-narrow")} style={colours} aria-hidden>
+          <div className="anwyn-rl-bar-fill" />
+          <div className="anwyn-rl-bar-bead" />
         </div>
       )}
     </>

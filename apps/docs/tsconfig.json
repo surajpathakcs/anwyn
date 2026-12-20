@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "seren/reading-line": ["../../packages/seren/src/reading-line/index.tsx"]
+      "anwyn/reading-line": ["../../packages/anwyn/src/reading-line/index.tsx"]
     }
   },
   "include": [

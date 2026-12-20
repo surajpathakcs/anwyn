@@ -11,12 +11,12 @@ const components = [
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-[52rem] flex-1 px-6 pb-32 pt-16">
-      <h1 className="text-4xl font-medium tracking-tight">Seren</h1>
+      <h1 className="text-4xl font-medium tracking-tight">Anwyn</h1>
       <p className="mt-4 max-w-md text-lg leading-8 text-muted">
         A tiny UI library of quiet, crafted effects for React. Each one is its own import, so you only ship what you
         use.
       </p>
-      <pre className="mt-8 inline-block rounded-lg bg-code px-4 py-3 font-mono text-sm">npm i seren</pre>
+      <pre className="mt-8 inline-block rounded-lg bg-code px-4 py-3 font-mono text-sm">npm i anwyn</pre>
 
       <h2 className="mt-20 text-sm font-medium uppercase tracking-widest text-muted">Components</h2>
       <ul className="mt-6 divide-y divide-rule border-y border-rule">

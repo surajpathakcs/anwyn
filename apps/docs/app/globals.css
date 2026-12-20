@@ -36,7 +36,7 @@ body {
 
 /* The reading line's unread marks are filled with the page's background. Scoped under body so it
    wins over the library's defaults whichever stylesheet loads last. */
-body .seren-rl {
-  --seren-rl-bg: var(--background);
-  --seren-rl-font: var(--font-geist-mono), ui-monospace, monospace;
+body .anwyn-rl {
+  --anwyn-rl-bg: var(--background);
+  --anwyn-rl-font: var(--font-geist-mono), ui-monospace, monospace;
 }

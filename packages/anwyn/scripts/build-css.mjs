@@ -1,6 +1,6 @@
 // Compiles each component's stylesheet to dist/<component>.css with Tailwind.
-// No preflight: Seren never resets the styles of the page it's used in. Every
-// class and keyframe is prefixed seren-, so nothing clashes with the page's own.
+// No preflight: Anwyn never resets the styles of the page it's used in. Every
+// class and keyframe is prefixed anwyn-, so nothing clashes with the page's own.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";

@@ -1,44 +1,44 @@
 /*
- * Seren · Reading line.
+ * Anwyn · Reading line.
  *
  * The line is 1px at x = 3.5px; every mark on it, and the pixel that rides it, is centred there.
  * Its greys are mixed from the page's own text colour, so it suits light and dark pages alike.
- * Override any --seren-rl-* variable on .seren-rl to restyle it.
+ * Override any --anwyn-rl-* variable on .anwyn-rl to restyle it.
  */
 
-.seren-rl,
-.seren-rl-bar {
-  --seren-rl-c1: #3b32e8;
-  --seren-rl-c2: #c63fc8;
-  --seren-rl-c3: #ff7a3d;
-  --seren-rl-hi: #ffae5c;
+.anwyn-rl,
+.anwyn-rl-bar {
+  --anwyn-rl-c1: #3b32e8;
+  --anwyn-rl-c2: #c63fc8;
+  --anwyn-rl-c3: #ff7a3d;
+  --anwyn-rl-hi: #ffae5c;
 }
 
-.seren-rl {
+.anwyn-rl {
   /* The column the article sits in: the rail sits just left of it. */
-  --seren-rl-column: 52rem;
-  --seren-rl-top: 8rem;
-  --seren-rl-line: color-mix(in srgb, currentColor 10%, transparent);
-  --seren-rl-unread: color-mix(in srgb, currentColor 38%, transparent);
-  --seren-rl-read: color-mix(in srgb, currentColor 55%, transparent);
-  --seren-rl-open: color-mix(in srgb, currentColor 75%, transparent);
-  --seren-rl-active: currentColor;
-  --seren-rl-muted: color-mix(in srgb, currentColor 50%, transparent);
+  --anwyn-rl-column: 52rem;
+  --anwyn-rl-top: 8rem;
+  --anwyn-rl-line: color-mix(in srgb, currentColor 10%, transparent);
+  --anwyn-rl-unread: color-mix(in srgb, currentColor 38%, transparent);
+  --anwyn-rl-read: color-mix(in srgb, currentColor 55%, transparent);
+  --anwyn-rl-open: color-mix(in srgb, currentColor 75%, transparent);
+  --anwyn-rl-active: currentColor;
+  --anwyn-rl-muted: color-mix(in srgb, currentColor 50%, transparent);
   /* The inside of an unread mark: set it to the page's background. */
-  --seren-rl-bg: Canvas;
-  --seren-rl-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --anwyn-rl-bg: Canvas;
+  --anwyn-rl-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   display: none;
 }
 
 /* Beside the column, where there's room for it. */
 @media (min-width: 1280px) {
-  .seren-rl {
+  .anwyn-rl {
     position: fixed;
     z-index: 40;
-    top: var(--seren-rl-top);
-    right: calc(50% + var(--seren-rl-column) / 2 + 2.25rem);
-    width: min(15rem, calc(50% - var(--seren-rl-column) / 2 - 3.75rem));
-    max-height: calc(100vh - var(--seren-rl-top) - 3rem);
+    top: var(--anwyn-rl-top);
+    right: calc(50% + var(--anwyn-rl-column) / 2 + 2.25rem);
+    width: min(15rem, calc(50% - var(--anwyn-rl-column) / 2 - 3.75rem));
+    max-height: calc(100vh - var(--anwyn-rl-top) - 3rem);
     display: flex;
     flex-direction: column;
     transition:
@@ -46,18 +46,18 @@
       transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .seren-rl-narrow {
+  .anwyn-rl-narrow {
     display: none;
   }
 }
 
-.seren-rl.seren-rl-away {
+.anwyn-rl.anwyn-rl-away {
   opacity: 0;
   transform: translateX(-10px);
   pointer-events: none;
 }
 
-.seren-rl ol {
+.anwyn-rl ol {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -65,13 +65,13 @@
 
 /* Links keep the page's text colour, so the greys below, mixed from currentColor, mix from it
    everywhere. Only the labels and the marks are tinted. */
-.seren-rl a {
+.anwyn-rl a {
   color: inherit;
   text-decoration: none;
 }
 
 /* Scrolls only if the list is taller than the window; padded so the sparks aren't clipped. */
-.seren-rl-scroller {
+.anwyn-rl-scroller {
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -82,78 +82,78 @@
   mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent);
 }
 
-.seren-rl-scroller::-webkit-scrollbar {
+.anwyn-rl-scroller::-webkit-scrollbar {
   display: none;
 }
 
-.seren-rl-map {
+.anwyn-rl-map {
   position: relative;
 }
 
 /* ─── The line ──────────────────────────────── */
 
-.seren-rl-track {
+.anwyn-rl-track {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 3px;
   width: 1px;
-  background: var(--seren-rl-line);
+  background: var(--anwyn-rl-line);
   transform-origin: top;
-  animation: seren-rl-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: anwyn-rl-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 /* What has been read, warming toward the pixel. */
-.seren-rl-fill {
+.anwyn-rl-fill {
   position: absolute;
   inset: 0 -0.5px;
   transform-origin: top;
   transform: scaleY(0);
   background: linear-gradient(
-    color-mix(in srgb, var(--seren-rl-c1) 0%, transparent),
-    var(--seren-rl-c1) 18%,
-    var(--seren-rl-c2) 58%,
-    var(--seren-rl-c3)
+    color-mix(in srgb, var(--anwyn-rl-c1) 0%, transparent),
+    var(--anwyn-rl-c1) 18%,
+    var(--anwyn-rl-c2) 58%,
+    var(--anwyn-rl-c3)
   );
 }
 
-.seren-rl-head {
+.anwyn-rl-head {
   position: absolute;
   z-index: 2;
   top: -3.5px;
   left: 0;
   width: 7px;
   height: 7px;
-  background: color-mix(in srgb, var(--seren-rl-c3), var(--seren-rl-hi) 30%);
+  background: color-mix(in srgb, var(--anwyn-rl-c3), var(--anwyn-rl-hi) 30%);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--seren-rl-hi) 55%, transparent),
-    0 0 12px 2px color-mix(in srgb, var(--seren-rl-c3) 55%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--anwyn-rl-hi) 55%, transparent),
+    0 0 12px 2px color-mix(in srgb, var(--anwyn-rl-c3) 55%, transparent);
   will-change: transform;
   animation:
-    seren-rl-appear 0.6s ease 0.9s both,
-    seren-rl-glow 2.8s ease-in-out 1.5s infinite;
+    anwyn-rl-appear 0.6s ease 0.9s both,
+    anwyn-rl-glow 2.8s ease-in-out 1.5s infinite;
 }
 
-@keyframes seren-rl-glow {
+@keyframes anwyn-rl-glow {
   50% {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--seren-rl-hi) 40%, transparent),
-      0 0 18px 4px color-mix(in srgb, var(--seren-rl-c3) 32%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--anwyn-rl-hi) 40%, transparent),
+      0 0 18px 4px color-mix(in srgb, var(--anwyn-rl-c3) 32%, transparent);
   }
 }
 
 /* ─── Sections ──────────────────────────────── */
 
-.seren-rl-list > li {
-  animation: seren-rl-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+.anwyn-rl-list > li {
+  animation: anwyn-rl-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(150ms + var(--i) * 80ms);
 }
 
-.seren-rl-list > li + li {
+.anwyn-rl-list > li + li {
   margin-top: 2px;
 }
 
-.seren-rl-link {
+.anwyn-rl-link {
   position: relative;
   display: block;
   padding: 6px 0 6px 22px;
@@ -162,48 +162,48 @@
 }
 
 /* All the same weight, so the last that applies wins: unread, read, open, then active or pointed at. */
-.seren-rl:hover .seren-rl-label,
-.seren-rl .seren-rl-lit > .seren-rl-label {
-  color: var(--seren-rl-read);
+.anwyn-rl:hover .anwyn-rl-label,
+.anwyn-rl .anwyn-rl-lit > .anwyn-rl-label {
+  color: var(--anwyn-rl-read);
 }
 
-.seren-rl-open > .seren-rl-link > .seren-rl-label {
-  color: var(--seren-rl-open);
+.anwyn-rl-open > .anwyn-rl-link > .anwyn-rl-label {
+  color: var(--anwyn-rl-open);
 }
 
-.seren-rl .seren-rl-active > .seren-rl-label,
-.seren-rl-link:hover > .seren-rl-label {
-  color: var(--seren-rl-active);
+.anwyn-rl .anwyn-rl-active > .anwyn-rl-label,
+.anwyn-rl-link:hover > .anwyn-rl-label {
+  color: var(--anwyn-rl-active);
 }
 
-.seren-rl-link:focus-visible {
-  outline: 2px solid var(--seren-rl-c3);
+.anwyn-rl-link:focus-visible {
+  outline: 2px solid var(--anwyn-rl-c3);
   outline-offset: 2px;
   border-radius: 3px;
 }
 
-.seren-rl-label {
+.anwyn-rl-label {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  color: var(--seren-rl-unread);
+  color: var(--anwyn-rl-unread);
   transition:
     color 0.4s ease,
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.seren-rl-active > .seren-rl-label {
+.anwyn-rl-active > .anwyn-rl-label {
   transform: translateX(3px);
 }
 
-.seren-rl-sub {
+.anwyn-rl-sub {
   padding: 4px 0 4px 30px;
   font-size: 12px;
 }
 
 /* A section's subsections open while it's being read. */
-.seren-rl-subs {
+.anwyn-rl-subs {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
@@ -212,12 +212,12 @@
     opacity 0.4s ease;
 }
 
-.seren-rl-open > .seren-rl-subs {
+.anwyn-rl-open > .anwyn-rl-subs {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
-.seren-rl-subs > ol {
+.anwyn-rl-subs > ol {
   min-height: 0;
   overflow: hidden;
   margin-left: -14px;
@@ -227,37 +227,37 @@
 /* ─── Marks ─────────────────────────────────── */
 
 /* A square on the line, hollow until the pixel reaches it. */
-.seren-rl-mark {
+.anwyn-rl-mark {
   position: absolute;
   left: 0;
   top: calc(6px + 0.675em - 3.5px);
   width: 7px;
   height: 7px;
-  background: var(--seren-rl-bg);
-  box-shadow: inset 0 0 0 1px var(--seren-rl-unread);
+  background: var(--anwyn-rl-bg);
+  box-shadow: inset 0 0 0 1px var(--anwyn-rl-unread);
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.seren-rl-sub .seren-rl-mark {
+.anwyn-rl-sub .anwyn-rl-mark {
   left: 1px;
   top: calc(4px + 0.675em - 2.5px);
   width: 5px;
   height: 5px;
 }
 
-.seren-rl-lit > .seren-rl-mark {
-  background: var(--seren-rl-active);
-  box-shadow: inset 0 0 0 1px var(--seren-rl-active);
+.anwyn-rl-lit > .anwyn-rl-mark {
+  background: var(--anwyn-rl-active);
+  box-shadow: inset 0 0 0 1px var(--anwyn-rl-active);
 }
 
-.seren-rl-link:hover > .seren-rl-mark {
-  box-shadow: inset 0 0 0 1px var(--seren-rl-active);
+.anwyn-rl-link:hover > .anwyn-rl-mark {
+  box-shadow: inset 0 0 0 1px var(--anwyn-rl-active);
 }
 
 /* When the pixel reaches a mark, it throws off sparks: copies of a 3px square, flying apart. */
-.seren-rl-mark::after {
+.anwyn-rl-mark::after {
   content: "";
   position: absolute;
   left: calc(50% - 1.5px);
@@ -267,21 +267,21 @@
   pointer-events: none;
 }
 
-.seren-rl-lit > .seren-rl-mark::after {
-  --seren-rl-spark: color-mix(in srgb, var(--seren-rl-hi), #fff 50%);
-  animation: seren-rl-spark 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+.anwyn-rl-lit > .anwyn-rl-mark::after {
+  --anwyn-rl-spark: color-mix(in srgb, var(--anwyn-rl-hi), #fff 50%);
+  animation: anwyn-rl-spark 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
-@keyframes seren-rl-spark {
+@keyframes anwyn-rl-spark {
   0% {
     box-shadow:
-      0 0 var(--seren-rl-hi), 0 0 var(--seren-rl-c3), 0 0 var(--seren-rl-c2), 0 0 var(--seren-rl-c3),
-      0 0 var(--seren-rl-spark), 0 0 var(--seren-rl-c2), 0 0 var(--seren-rl-c3), 0 0 var(--seren-rl-hi);
+      0 0 var(--anwyn-rl-hi), 0 0 var(--anwyn-rl-c3), 0 0 var(--anwyn-rl-c2), 0 0 var(--anwyn-rl-c3),
+      0 0 var(--anwyn-rl-spark), 0 0 var(--anwyn-rl-c2), 0 0 var(--anwyn-rl-c3), 0 0 var(--anwyn-rl-hi);
   }
   45% {
     box-shadow:
-      8px 0 var(--seren-rl-hi), -8px 0 var(--seren-rl-c3), 0 8px var(--seren-rl-c2), 0 -8px var(--seren-rl-c3),
-      6px 6px var(--seren-rl-spark), -6px 6px var(--seren-rl-c2), 6px -6px var(--seren-rl-c3), -6px -6px var(--seren-rl-hi);
+      8px 0 var(--anwyn-rl-hi), -8px 0 var(--anwyn-rl-c3), 0 8px var(--anwyn-rl-c2), 0 -8px var(--anwyn-rl-c3),
+      6px 6px var(--anwyn-rl-spark), -6px 6px var(--anwyn-rl-c2), 6px -6px var(--anwyn-rl-c3), -6px -6px var(--anwyn-rl-hi);
   }
   100% {
     box-shadow:
@@ -292,18 +292,18 @@
 
 /* ─── Meter and time left ───────────────────── */
 
-.seren-rl-readout {
+.anwyn-rl-readout {
   margin-top: 18px;
-  font-family: var(--seren-rl-font);
+  font-family: var(--anwyn-rl-font);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--seren-rl-muted);
+  color: var(--anwyn-rl-muted);
   font-variant-numeric: tabular-nums;
-  animation: seren-rl-appear 0.6s ease 1s both;
+  animation: anwyn-rl-appear 0.6s ease 1s both;
 }
 
-.seren-rl-meter {
+.anwyn-rl-meter {
   --n: 0;
   display: flex;
   gap: 2px;
@@ -311,7 +311,7 @@
 }
 
 /* Lit up to --n; a square is lit when --n is past its --i. */
-.seren-rl-meter span {
+.anwyn-rl-meter span {
   width: 5px;
   height: 5px;
   opacity: clamp(0.14, calc((var(--n) - var(--i)) * 100), 1);
@@ -320,7 +320,7 @@
 
 /* ─── The bar, on narrow screens ────────────── */
 
-.seren-rl-bar {
+.anwyn-rl-bar {
   --p: 0;
   position: fixed;
   z-index: 60;
@@ -331,61 +331,61 @@
   pointer-events: none;
 }
 
-.seren-rl-bar-fill {
+.anwyn-rl-bar-fill {
   position: absolute;
   inset: 0;
   transform-origin: left;
   transform: scaleX(var(--p));
-  background: linear-gradient(90deg, var(--seren-rl-c1), var(--seren-rl-c2) 55%, var(--seren-rl-c3));
+  background: linear-gradient(90deg, var(--anwyn-rl-c1), var(--anwyn-rl-c2) 55%, var(--anwyn-rl-c3));
 }
 
-.seren-rl-bar-bead {
+.anwyn-rl-bar-bead {
   position: absolute;
   top: -1px;
   left: 0;
   width: 4px;
   height: 4px;
-  background: var(--seren-rl-hi);
-  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--seren-rl-c3) 60%, transparent);
+  background: var(--anwyn-rl-hi);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--anwyn-rl-c3) 60%, transparent);
   opacity: min(1, calc(var(--p) * 40));
   transform: translateX(calc(var(--p) * (100vw - 4px)));
 }
 
 /* ─── Motion ────────────────────────────────── */
 
-@keyframes seren-rl-draw {
+@keyframes anwyn-rl-draw {
   from {
     transform: scaleY(0);
   }
 }
 
-@keyframes seren-rl-rise {
+@keyframes anwyn-rl-rise {
   from {
     opacity: 0;
     transform: translateX(-8px);
   }
 }
 
-@keyframes seren-rl-appear {
+@keyframes anwyn-rl-appear {
   from {
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seren-rl-track,
-  .seren-rl-head,
-  .seren-rl-list > li,
-  .seren-rl-readout,
-  .seren-rl-lit > .seren-rl-mark::after {
+  .anwyn-rl-track,
+  .anwyn-rl-head,
+  .anwyn-rl-list > li,
+  .anwyn-rl-readout,
+  .anwyn-rl-lit > .anwyn-rl-mark::after {
     animation: none;
   }
 
-  .seren-rl,
-  .seren-rl-link,
-  .seren-rl-label,
-  .seren-rl-subs,
-  .seren-rl-mark {
+  .anwyn-rl,
+  .anwyn-rl-link,
+  .anwyn-rl-label,
+  .anwyn-rl-subs,
+  .anwyn-rl-mark {
     transition: none;
   }
 }

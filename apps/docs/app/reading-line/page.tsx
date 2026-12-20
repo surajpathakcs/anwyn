@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ReadingLine } from "seren/reading-line";
-import "seren/reading-line.css";
+import { ReadingLine } from "anwyn/reading-line";
+import "anwyn/reading-line.css";
 
 export const metadata: Metadata = {
   title: "Reading line",
@@ -92,16 +92,16 @@ export default function ReadingLinePage() {
         </p>
 
         <h2 className={h2}>Install</h2>
-        <Code>npm i seren</Code>
+        <Code>npm i anwyn</Code>
         <p className={p}>
-          Seren needs React 19 or later. Import the styles once, anywhere: in your root layout, or next to the
+          Anwyn needs React 19 or later. Import the styles once, anywhere: in your root layout, or next to the
           component.
         </p>
 
         <h2 className={h2}>Usage</h2>
         <Code>{`
-import { ReadingLine } from "seren/reading-line";
-import "seren/reading-line.css";
+import { ReadingLine } from "anwyn/reading-line";
+import "anwyn/reading-line.css";
 
 export default function Post() {
   return (
@@ -144,18 +144,18 @@ export default function Post() {
         <h2 className={h2}>Styling</h2>
         <p className={p}>
           Its greys are mixed from your page&apos;s own text colour, so it suits light and dark pages without any
-          setup. To restyle it, set any of these variables on <C>.seren-rl</C>.
+          setup. To restyle it, set any of these variables on <C>.anwyn-rl</C>.
         </p>
         <Table
           head={["Variable", "Default", "What it sets"]}
           rows={[
-            [<C key="v">--seren-rl-column</C>, <C key="d">52rem</C>, "The width of your article's column. The rail sits just left of it."],
-            [<C key="v">--seren-rl-top</C>, <C key="d">8rem</C>, "How far down the window the rail starts."],
-            [<C key="v">--seren-rl-bg</C>, <C key="d">Canvas</C>, "The inside of an unread mark. Set it to your page's background."],
-            [<C key="v">--seren-rl-font</C>, "system monospace", "The font of the meter and the minutes left."],
-            [<C key="v">--seren-rl-unread</C>, "38% of text", "Sections not yet read."],
-            [<C key="v">--seren-rl-read</C>, "55% of text", "Sections already read."],
-            [<C key="v">--seren-rl-active</C>, "text", "The section being read, and lit marks."],
+            [<C key="v">--anwyn-rl-column</C>, <C key="d">52rem</C>, "The width of your article's column. The rail sits just left of it."],
+            [<C key="v">--anwyn-rl-top</C>, <C key="d">8rem</C>, "How far down the window the rail starts."],
+            [<C key="v">--anwyn-rl-bg</C>, <C key="d">Canvas</C>, "The inside of an unread mark. Set it to your page's background."],
+            [<C key="v">--anwyn-rl-font</C>, "system monospace", "The font of the meter and the minutes left."],
+            [<C key="v">--anwyn-rl-unread</C>, "38% of text", "Sections not yet read."],
+            [<C key="v">--anwyn-rl-read</C>, "55% of text", "Sections already read."],
+            [<C key="v">--anwyn-rl-active</C>, "text", "The section being read, and lit marks."],
           ]}
         />
 

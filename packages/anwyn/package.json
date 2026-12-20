@@ -1,5 +1,5 @@
 {
-  "name": "seren",
+  "name": "anwyn",
   "version": "0.1.0",
   "description": "A tiny UI library of quiet, crafted effects for React: one import per component.",
   "keywords": [
@@ -17,11 +17,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/surajpathakcs/seren-ui.git",
-    "directory": "packages/seren"
+    "url": "git+https://github.com/surajpathakcs/anwyn-ui.git",
+    "directory": "packages/anwyn"
   },
   "homepage": "https://ui.surajpathak.com",
-  "bugs": "https://github.com/surajpathakcs/seren-ui/issues",
+  "bugs": "https://github.com/surajpathakcs/anwyn-ui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"
