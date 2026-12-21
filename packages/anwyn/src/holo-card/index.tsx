@@ -200,7 +200,7 @@ function Held({
         else done();
       }),
     );
-  }, [flight, from, onClose, onLeave]);
+  }, [flight, onClose, onLeave]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
