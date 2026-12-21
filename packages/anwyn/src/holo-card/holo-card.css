@@ -1,0 +1,374 @@
+/*
+ * Anwyn · Holo card, holo screen and holo hand.
+ *
+ * Everything is sized in em, so one font-size sets a whole card: set it on the card, or on the
+ * hand to size every card in it. The pointer over a card arrives as custom properties on
+ * .anwyn-hc: --anwyn-hc-mx / --anwyn-hc-my (where the pointer is, in %), --anwyn-hc-rx /
+ * --anwyn-hc-ry (the tilt) and --anwyn-hc-o (0 → 1, how much the foil shows). Override any
+ * other --anwyn-hc-* or --anwyn-hh-* variable to restyle it.
+ */
+
+/* ─── The card ─────────────────────────────── */
+
+.anwyn-hc {
+  --anwyn-hc-mx: 50%;
+  --anwyn-hc-my: 50%;
+  --anwyn-hc-rx: 0deg;
+  --anwyn-hc-ry: 0deg;
+  --anwyn-hc-o: 0;
+  --anwyn-hc-width: 25em;
+  --anwyn-hc-radius: 1.3em;
+  --anwyn-hc-padding: 1.4em 1.3em 1.2em;
+  --anwyn-hc-bg: radial-gradient(120% 60% at 50% 0%, rgba(123, 59, 242, 0.22), transparent 70%), #0e0b1f;
+  --anwyn-hc-text: #f4eeff;
+  --anwyn-hc-shadow: 0 2em 3.5em -1.6em rgba(24, 14, 70, 0.6), 0 0.4em 1em -0.4em rgba(24, 14, 70, 0.4);
+  /* The thin foil edge picks up this colour where the light catches it. */
+  --anwyn-hc-edge: rgba(255, 174, 92, 0.35);
+  --anwyn-hc-foil: repeating-linear-gradient(115deg, #ff7a3d 0%, #f43f8e 5%, #7b3bf2 10%, #3b82f6 15%, #ffe0b0 20%, #ff7a3d 25%);
+  --anwyn-hc-foil-strength: 0.42;
+  --anwyn-hc-sheen: rgba(255, 224, 176, 0.18);
+  --anwyn-hc-sheen-2: rgba(244, 63, 142, 0.14);
+  position: relative;
+  width: var(--anwyn-hc-width);
+  aspect-ratio: 5 / 7;
+  perspective: 900px;
+}
+
+.anwyn-hc-card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--anwyn-hc-radius);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--anwyn-hc-bg);
+  color: var(--anwyn-hc-text);
+  transform: rotateY(var(--anwyn-hc-rx)) rotateX(var(--anwyn-hc-ry));
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  box-shadow: var(--anwyn-hc-shadow);
+}
+
+/* A thin foil edge, brightest where the light catches it. */
+.anwyn-hc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    calc(110deg + var(--anwyn-hc-rx) * 4),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.06) 40%,
+    var(--anwyn-hc-edge) 70%,
+    rgba(255, 255, 255, 0.08)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Your content. A column, so a part of it can take the space left over (flex: 1). */
+.anwyn-hc-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--anwyn-hc-padding);
+  box-sizing: border-box;
+}
+
+.anwyn-hc-sheen,
+.anwyn-hc-holo,
+.anwyn-hc-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* A faint sheen that drifts on its own, so a card shimmers even at rest. */
+.anwyn-hc-sheen {
+  background: linear-gradient(115deg, transparent 30%, var(--anwyn-hc-sheen) 45%, var(--anwyn-hc-sheen-2) 52%, transparent 65%);
+  background-size: 300% 100%;
+  mix-blend-mode: screen;
+  animation: anwyn-hc-sheen 7s ease-in-out infinite;
+}
+
+@keyframes anwyn-hc-sheen {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* Rainbow foil that slides with the pointer. */
+.anwyn-hc-holo {
+  background: var(--anwyn-hc-foil);
+  background-size: 400% 400%;
+  background-position: var(--anwyn-hc-mx) var(--anwyn-hc-my);
+  mix-blend-mode: color-dodge;
+  filter: saturate(1.3) brightness(0.85);
+  opacity: calc(var(--anwyn-hc-o) * var(--anwyn-hc-foil-strength));
+  transition: opacity 0.4s;
+}
+
+/* Where the light hits. */
+.anwyn-hc-glare {
+  background: radial-gradient(
+    farthest-corner circle at var(--anwyn-hc-mx) var(--anwyn-hc-my),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: overlay;
+  opacity: var(--anwyn-hc-o);
+  transition: opacity 0.4s;
+}
+
+/* ─── The screen: a little panel of squares ─── */
+
+.anwyn-hc-screen {
+  --anwyn-hc-art: radial-gradient(circle at 30% 25%, #ffae5c, transparent 45%), linear-gradient(135deg, #1a1466, #7b3bf2 45%, #f43f8e);
+  /* The lines between the squares: the card's own background colour by default. */
+  --anwyn-hc-grid: #0e0b1f;
+  position: relative;
+  height: 10.5em;
+  flex: none;
+  border-radius: 0.7em;
+  overflow: hidden;
+  background: var(--anwyn-hc-art);
+  background-size: 160% 160%;
+  animation: anwyn-hc-drift 9s ease-in-out infinite alternate;
+}
+
+/* What's on the screen sits in the middle and shifts a little against the pointer. */
+.anwyn-hc-screen-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff4e6;
+  filter: drop-shadow(0 0 0.8em rgba(255, 224, 176, 0.65));
+  transform: translate(calc((var(--anwyn-hc-mx) - 50%) * -0.02), calc((var(--anwyn-hc-my) - 50%) * -0.04));
+}
+
+/* The grid over everything on it, so whatever's on the screen is made of squares too. */
+.anwyn-hc-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--anwyn-hc-grid) 0.12em, transparent 0) 0 0 / 0.62em 0.62em,
+    linear-gradient(var(--anwyn-hc-grid) 0.12em, transparent 0) 0 0 / 0.62em 0.62em;
+  pointer-events: none;
+}
+
+@keyframes anwyn-hc-drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* ─── The hand ─────────────────────────────── */
+
+/* Below 1024px: a row to swipe through. */
+.anwyn-hh {
+  --anwyn-hh-scale: 1;
+  /* The focus ring: a gap in the page's background colour, then the ring. */
+  --anwyn-hh-ring: #ff7a3d;
+  --anwyn-hh-bg: Canvas;
+  --anwyn-hh-backdrop: rgba(8, 6, 20, 0.55);
+  --anwyn-hh-z: 70;
+  position: relative;
+  display: flex;
+  gap: 1.6em;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2em max(1rem, calc(50% - 12.5em)) 3em;
+  font-size: calc(11px * var(--anwyn-hh-scale));
+  scrollbar-width: none;
+}
+
+.anwyn-hh::-webkit-scrollbar {
+  display: none;
+}
+
+.anwyn-hh-slot {
+  position: relative;
+  flex: none;
+  width: 25em;
+  height: 35em;
+  scroll-snap-align: center;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  transform: translateY(3em);
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease;
+}
+
+.anwyn-hh-slot > .anwyn-hc {
+  --anwyn-hc-width: 100%;
+}
+
+.anwyn-hh-dealt .anwyn-hh-slot {
+  opacity: 1;
+  transform: none;
+}
+
+/* 1024px and up: a fanned hand, dealt from a deck. */
+@media (min-width: 1024px) {
+  .anwyn-hh {
+    display: block;
+    overflow: visible;
+    height: 44em;
+    padding: 0;
+    font-size: calc(9px * var(--anwyn-hh-scale));
+  }
+
+  .anwyn-hh-slot {
+    position: absolute;
+    left: 50%;
+    top: 4em;
+    margin-left: -12.5em;
+    /* Still in the deck: stacked at the centre, a little low. */
+    transform: translateY(6em) rotate(var(--anwyn-hh-deck)) scale(0.92);
+  }
+
+  .anwyn-hh-dealt .anwyn-hh-slot {
+    transform: translate(var(--anwyn-hh-x), var(--anwyn-hh-y)) rotate(var(--anwyn-hh-rot)) scale(var(--anwyn-hh-s));
+  }
+}
+
+@media (min-width: 1280px) {
+  .anwyn-hh {
+    font-size: calc(10px * var(--anwyn-hh-scale));
+  }
+}
+
+.anwyn-hh-slot:focus-visible .anwyn-hc-card {
+  box-shadow:
+    0 0 0 2px var(--anwyn-hh-bg),
+    0 0 0 4px var(--anwyn-hh-ring);
+}
+
+/* ─── A card held up to look at ────────────── */
+
+.anwyn-hh-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--anwyn-hh-z, 70);
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+}
+
+/* Only the backdrop fades; the card itself never does. */
+.anwyn-hh-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--anwyn-hh-backdrop, rgba(8, 6, 20, 0.55));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: anwyn-hh-fade 0.4s ease-out;
+}
+
+.anwyn-hh-closing {
+  animation: anwyn-hh-fade-out 0.9s ease-in-out forwards;
+}
+
+.anwyn-hh-held {
+  /* As large as fits: 25em × 35em. */
+  font-size: min(16px, calc((100vw - 2rem) / 25), calc((100vh - 6rem) / 35));
+  position: relative;
+  width: 25em;
+  height: 35em;
+  outline: none;
+}
+
+.anwyn-hh-held .anwyn-hc {
+  --anwyn-hc-width: 100%;
+}
+
+/* While it's held up, it floats a little. */
+.anwyn-hh-float {
+  width: 100%;
+  height: 100%;
+  animation: anwyn-hh-float 5s ease-in-out 1s infinite;
+}
+
+/* On its way back it levels out and the foil fades, whatever the pointer is doing. */
+.anwyn-hh-landing .anwyn-hh-float {
+  animation: none;
+}
+
+.anwyn-hh-landing .anwyn-hc-card {
+  transform: none;
+}
+
+.anwyn-hh-landing .anwyn-hc-holo,
+.anwyn-hh-landing .anwyn-hc-glare {
+  opacity: 0;
+}
+
+@keyframes anwyn-hh-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-0.35em);
+  }
+}
+
+.anwyn-hh-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes anwyn-hh-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes anwyn-hh-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-hh-slot,
+  .anwyn-hc-card,
+  .anwyn-hc-holo,
+  .anwyn-hc-glare {
+    transition: none;
+  }
+
+  .anwyn-hc-screen,
+  .anwyn-hc-sheen,
+  .anwyn-hh-backdrop,
+  .anwyn-hh-float {
+    animation: none;
+  }
+}

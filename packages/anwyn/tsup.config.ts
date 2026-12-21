@@ -11,12 +11,13 @@ export default defineConfig({
   entry: {
     "reading-line": "src/reading-line/index.tsx",
     rose: "src/rose/index.tsx",
+    "holo-card": "src/holo-card/index.tsx",
   },
   format: ["esm"],
   target: "es2020",
   dts: true,
   sourcemap: true,
   minify: true,
-  external: ["react"],
+  external: ["react", "react-dom"],
   banner: { js: notice },
 });

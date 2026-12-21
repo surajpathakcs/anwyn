@@ -11,7 +11,10 @@
     "scroll",
     "rose",
     "canvas",
-    "animation"
+    "animation",
+    "holographic",
+    "card",
+    "trading card"
   ],
   "author": {
     "name": "Suraj Pathak",
@@ -39,6 +42,11 @@
       "types": "./dist/rose.d.ts",
       "import": "./dist/rose.js"
     },
+    "./holo-card": {
+      "types": "./dist/holo-card.d.ts",
+      "import": "./dist/holo-card.js"
+    },
+    "./holo-card.css": "./dist/holo-card.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -53,11 +61,13 @@
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "peerDependencies": {
-    "react": ">=19"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4",
     "@types/react": "^19",
+    "@types/react-dom": "^19",
     "rollup": "npm:@rollup/wasm-node@^4",
     "tailwindcss": "^4",
     "tsup": "^8.5.1",

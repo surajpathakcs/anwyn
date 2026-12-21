@@ -11,6 +11,11 @@ const components = [
     name: "Rose",
     blurb: "A rose drawn from one equation, in small squares. Drag to turn it, click to let it wither.",
   },
+  {
+    href: "/holo-card",
+    name: "Holo card",
+    blurb: "Holographic trading cards with your content on them, alone or as a hand you can hold up.",
+  },
 ];
 
 export default function Home() {

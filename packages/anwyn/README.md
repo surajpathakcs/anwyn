@@ -48,6 +48,31 @@ On touch screens, up and down swipes scroll the page by default; pass `touch="tu
 
 [Props and options →](https://ui.surajpathak.com/rose)
 
+### Holo card
+
+Holographic trading cards with your content on them: they tilt toward the pointer and a rainbow foil follows it. `HoloCard` is the card (put anything on its face), `HoloScreen` an optional pixel-grid panel for it, and `HoloHand` deals any cards into a fanned hand where you can hold one up to look at.
+
+```tsx
+import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
+import "anwyn/holo-card.css";
+
+export function Plants({ plants }) {
+  return (
+    <HoloHand>
+      {plants.map((plant) => (
+        <HoloCard key={plant.id} label={plant.name}>
+          <h3>{plant.name}</h3>
+          <HoloScreen background={plant.art}>{plant.glyph}</HoloScreen>
+          <p>{plant.about}</p>
+        </HoloCard>
+      ))}
+    </HoloHand>
+  );
+}
+```
+
+[Props, sizing and styling →](https://ui.surajpathak.com/holo-card)
+
 ## Styles
 
 Each component ships its own small stylesheet. It never resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.

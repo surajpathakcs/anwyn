@@ -21,7 +21,8 @@
     "paths": {
       "@/*": ["./*"],
       "anwyn/reading-line": ["../../packages/anwyn/src/reading-line/index.tsx"],
-      "anwyn/rose": ["../../packages/anwyn/src/rose/index.tsx"]
+      "anwyn/rose": ["../../packages/anwyn/src/rose/index.tsx"],
+      "anwyn/holo-card": ["../../packages/anwyn/src/holo-card/index.tsx"]
     }
   },
   "include": [
