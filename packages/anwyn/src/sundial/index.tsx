@@ -111,12 +111,12 @@ function valueText(m: SundialMoment, time: (ms: number) => string): string {
 
 function defaultCaption(m: SundialMoment, place: string, nextSunrise: number | null, time: (ms: number) => string): ReactNode {
   let extra = "";
-  if (m.polar === "night") extra = " The sun stays down all day today.";
-  else if (m.polar === "day") extra = " The sun stays up all day today.";
+  if (m.polar === "night") extra = ". The sun stays down all day today.";
+  else if (m.polar === "day") extra = ". The sun stays up all day today.";
   else if (m.altitude <= 0) {
-    if (m.sunrise !== null && m.time < m.sunrise) extra = ` The sun comes back at ${time(m.sunrise)}.`;
-    else if (nextSunrise !== null) extra = ` The sun comes back tomorrow at ${time(nextSunrise)}.`;
-    else if (m.sunset !== null) extra = ` The sun set at ${time(m.sunset)}.`;
+    if (m.sunrise !== null && m.time < m.sunrise) extra = `. The sun comes back at ${time(m.sunrise)}.`;
+    else if (nextSunrise !== null) extra = `. The sun comes back tomorrow at ${time(nextSunrise)}.`;
+    else if (m.sunset !== null) extra = `. The sun set at ${time(m.sunset)}.`;
   }
   return (
     <>

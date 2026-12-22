@@ -137,7 +137,7 @@ Validation: `latitude` clamped to [−90, 90]; `longitude` wrapped into [−180,
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: var(--anwyn-sundial-size);
+  max-width: var(--anwyn-sundial-size); /* this and margin sit in @layer base, so a className wins */
   margin: 0;
   container-type: inline-size;
 }

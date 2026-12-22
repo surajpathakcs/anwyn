@@ -29,7 +29,8 @@ const nextConfig: NextConfig = {
     },
     rules: {
       "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
+        // Last one runs first: see tailwind-variant-loader.mjs for why it is needed.
+        loaders: ["@tailwindcss/turbopack", "./tailwind-variant-loader.mjs"],
         as: "*.css",
       },
     },

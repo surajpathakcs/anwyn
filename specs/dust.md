@@ -75,7 +75,6 @@ Clamping: `cell` to [3, 24]; `gap` to [0, cell / 2]; each `focus` value to [0, 1
  * The <img> sets the size (and stays in the accessibility tree); the canvas draws the squares over it
  * and spills past its edges by --anwyn-dust-spill so blown dust stays visible.
  */
-@import "../internal/theme.css";
 
 :where(.anwyn-dust) {
   --anwyn-dust-spill: 64px;
