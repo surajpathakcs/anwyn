@@ -394,6 +394,8 @@ export function Anatomy({
       fontSize = readCssNumber(anchor, "--anwyn-an-font-size", 10);
       measured = m;
       readPosition();
+      // A plain move changes no number, so nothing re-renders: the position has to be written here.
+      apply();
       flipsDirty = false;
       sizeChanged = false;
       // Observe what was measured. Only changes are (un)observed: observing again would report again, forever.

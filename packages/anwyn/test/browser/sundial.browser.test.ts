@@ -4,7 +4,8 @@ import type { Browser, Page } from "playwright-core";
 import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
-const FIXED = Date.UTC(2026, 11, 21, 9, 15); // 15:00 in Kathmandu
+/** 15:00 in Kathmandu. Props replace the harness defaults, so the place is given too. */
+const FIXED = { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu", time: Date.UTC(2026, 11, 21, 9, 15) };
 const dial = ".anwyn-sundial-dial";
 const valueNow = (page: Page): Promise<number> => page.locator(dial).evaluate((el) => Number(el.getAttribute("aria-valuenow")));
 const shadowD = (page: Page): Promise<string | null> => page.locator(".anwyn-sundial-shadow path").evaluate((el) => el.getAttribute("d"));
@@ -37,7 +38,7 @@ describe("sundial", () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
     await openHarness(page, server.url);
-    await mount(page, "sundial", { time: FIXED });
+    await mount(page, "sundial", FIXED);
     await page.waitForSelector(".anwyn-sundial-shadow path[d]");
     const r = await page.evaluate(() => {
       const box = (document.querySelector(".anwyn-sundial-shadow path") as SVGGraphicsElement).getBBox();
@@ -54,7 +55,7 @@ describe("sundial", () => {
   it("scrubs on hover and eases back", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
-    await mount(page, "sundial", { time: FIXED });
+    await mount(page, "sundial", FIXED);
     await page.waitForSelector(".anwyn-sundial-shadow path[d]");
     const before = await shadowD(page);
     const box = await page.locator(dial).boundingBox();
@@ -75,7 +76,7 @@ describe("sundial", () => {
   it("moves with the keyboard", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
-    await mount(page, "sundial", { time: FIXED });
+    await mount(page, "sundial", FIXED);
     await page.waitForSelector(`${dial}[role="slider"]`);
     await page.locator(dial).focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
@@ -87,7 +88,7 @@ describe("sundial", () => {
   it("draws no frames under reduced motion, and keys still move it", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { reducedMotion: true });
-    await mount(page, "sundial", { time: FIXED });
+    await mount(page, "sundial", FIXED);
     await page.waitForSelector(`${dial}[role="slider"]`);
     assert.equal(await framesDuring(page, 1000), 0);
     await page.locator(dial).focus();
@@ -100,17 +101,17 @@ describe("sundial", () => {
   it("uses the dark stone in a dark scheme", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { dark: true });
-    await mount(page, "sundial", { time: FIXED });
+    await mount(page, "sundial", FIXED);
     const v = await page.locator(".anwyn-sundial").evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-sundial-face-hi").trim());
-    assert.equal(v, "#45423b");
+    assert.equal(v, "#34322d");
     await page.close();
   });
 
   it("keeps only every third hour number on a small dial", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
-    await mount(page, "sundial", { time: FIXED }, { width: 240 });
-    await page.waitForSelector(".anwyn-sundial-label-minor");
+    await mount(page, "sundial", FIXED, { width: 240 });
+    await page.waitForSelector(".anwyn-sundial-label-minor", { state: "attached" });
     const display = await page.locator(".anwyn-sundial-label-minor").first().evaluate((el) => getComputedStyle(el).display);
     assert.equal(display, "none");
     await page.close();

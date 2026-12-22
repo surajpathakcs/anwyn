@@ -56,8 +56,9 @@ describe("develop in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url);
     await mount(page, "develop", quick);
-    await page.waitForTimeout(5000);
-    assert.equal(await state(page), "developed");
+    // The whole table has to be in view: a photo below the fold waits to be seen before it develops.
+    await page.locator(ROOT).scrollIntoViewIfNeeded();
+    await page.waitForFunction((s) => document.querySelector(s)?.getAttribute("data-anwyn-state") === "developed", ROOT, { timeout: 20_000 });
     const from = await centre(page, 0);
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();

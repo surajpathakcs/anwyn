@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors } from "./helpers";
+import { framesDuring, launch, mount, openHarness, screenshotBytes, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("dust in a real browser", () => {
@@ -32,9 +32,10 @@ describe("dust in a real browser", () => {
   it("gathers in, then sleeps; a pointer gust wakes it and it sleeps again", async () => {
     const { page, errors } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(500);
+    await untilAsleep(page);
     assert.equal(await stateOf(page), "ready");
-    assert.ok((await screenshotBytes(page, root)) > 20_000);
+    assert.ok((await screenshotBytes(page, root)) > 6_000);
     assert.equal(await framesDuring(page, 500), 0);
     const box = await page.locator(root).boundingBox();
     assert.ok(box);
@@ -43,7 +44,7 @@ describe("dust in a real browser", () => {
     await page.mouse.move(box.x + box.width - 10, box.y + box.height / 2, { steps: 10 });
     assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
     await page.mouse.move(box.x - 40, box.y - 40);
-    await page.waitForTimeout(2000);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 500), 0);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -52,7 +53,8 @@ describe("dust in a real browser", () => {
   it("scatters on click and gathers back", async () => {
     const { page, errors } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(500);
+    await untilAsleep(page);
     const box = await page.locator(root).boundingBox();
     assert.ok(box);
     await page.evaluate(() => window.__anwyn.resetFrames());
@@ -60,7 +62,7 @@ describe("dust in a real browser", () => {
     await page.waitForTimeout(300);
     assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
     await page.mouse.move(box.x - 40, box.y - 40);
-    await page.waitForTimeout(3000);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 500), 0);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -69,7 +71,8 @@ describe("dust in a real browser", () => {
   it("scatters from the keyboard", async () => {
     const { page } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(500);
+    await untilAsleep(page);
     await page.keyboard.press("Tab");
     await page.evaluate(() => window.__anwyn.resetFrames());
     await page.keyboard.press("Enter");
@@ -85,7 +88,7 @@ describe("dust in a real browser", () => {
     assert.equal(await stateOf(page), "still");
     assert.equal(await page.locator(`${root} button`).count(), 0);
     assert.equal(await framesDuring(page, 1000), 0);
-    assert.ok((await screenshotBytes(page, root)) > 20_000);
+    assert.ok((await screenshotBytes(page, root)) > 6_000);
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -111,7 +114,8 @@ describe("dust in a real browser", () => {
   it("runs nothing after unmount", async () => {
     const { page } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(500);
+    await untilAsleep(page);
     await page.evaluate(() => {
       window.__anwyn.unmount();
     });

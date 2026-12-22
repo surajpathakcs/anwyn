@@ -774,6 +774,8 @@ export function watchMove(el: Element, onMove: () => void): MoveWatch {
 
 With a margin that makes the root box the element's own box (floors round it outward), a still element is fully inside (ratio 1); a move of even 1px takes part of it out, the ratio drops below the threshold, and the callback fires. An element partly above the viewport gets a positive top margin, so the root box still contains it whole. Arming allocates one observer and one string: it happens only on measure and after a move, never per frame.
 
+After a move, `measureNow` writes the new position itself (`apply()`): a plain move changes no number, so React has nothing to re-render.
+
 `watchMove(target, requestMeasure)` runs only while the drawing is shown and the element is in view. The scroll frame's read calls `move.pause()`.
 
 ## 9. Lifecycle (`index.tsx`)

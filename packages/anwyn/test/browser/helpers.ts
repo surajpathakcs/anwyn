@@ -58,6 +58,14 @@ export async function framesDuring(page: Page, ms: number): Promise<number> {
   return page.evaluate(() => window.__anwyn.frames());
 }
 
+/** Waits until the piece requests no frames for 300ms. Slow machines take longer to settle than any fixed wait. */
+export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
+  const end = Date.now() + timeout;
+  while ((await framesDuring(page, 300)) > 0) {
+    if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
+  }
+}
+
 /** Byte length of a PNG screenshot of the element: a blank or flat element compresses to a few KB. */
 export async function screenshotBytes(page: Page, selector: string): Promise<number> {
   const buf = await page.locator(selector).first().screenshot({ type: "png" });

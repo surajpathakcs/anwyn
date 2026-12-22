@@ -98,13 +98,15 @@ describe("pond in a real browser", () => {
     await page.waitForTimeout(1000);
     await page.evaluate(() => {
       const canvas = document.querySelector<HTMLCanvasElement>("#stage .anwyn-pond-canvas");
-      canvas?.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
+      const handle = canvas?.getContext("webgl")?.getExtension("WEBGL_lose_context");
+      if (!handle) throw new Error("no WEBGL_lose_context");
+      handle.loseContext();
+      // A lost context hands out no extensions, so the restore needs the handle taken before.
+      setTimeout(() => {
+        handle.restoreContext();
+      }, 100);
     });
     await page.waitForTimeout(100);
-    await page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>("#stage .anwyn-pond-canvas");
-      canvas?.getContext("webgl")?.getExtension("WEBGL_lose_context")?.restoreContext();
-    });
     await page.waitForTimeout(500);
     await page.evaluate(() => window.__anwyn.resetFrames());
     const box = await page.locator(ROOT).boundingBox();
