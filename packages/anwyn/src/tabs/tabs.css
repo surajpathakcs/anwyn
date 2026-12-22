@@ -1,0 +1,196 @@
+@import "../internal/theme.css";
+
+/* Registered, so the two sides can move at their own pace. */
+@property --anwyn-tabs-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --anwyn-tabs-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-tabs) {
+  --anwyn-tabs-colour: #262421;
+  --anwyn-tabs-ink: #fbfaf6;
+  --anwyn-tabs-quiet: #6a665e;
+  --anwyn-tabs-bed: rgb(38 36 33 / 0.065);
+  --anwyn-tabs-gap: 1.5rem;
+
+  @variant anwyn-dark {
+    --anwyn-tabs-colour: #eae7df;
+    --anwyn-tabs-ink: #1b1a17;
+    --anwyn-tabs-quiet: #a19d94;
+    --anwyn-tabs-bed: rgb(234 231 223 / 0.09);
+  }
+}
+@layer base {
+  .anwyn-tabs {
+    /* As wide as its place allows, even in a flex row: the list scrolls when that's too little. */
+    min-width: 0;
+    max-width: 100%;
+    font-size: 0.9375rem;
+  }
+}
+
+.anwyn-tabs-list {
+  --lead: 240ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  --follow: 460ms cubic-bezier(0.45, 0, 0.1, 1);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 100vmax;
+  background: var(--anwyn-tabs-bed);
+}
+.anwyn-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-tabs-list[data-anwyn-going="right"] {
+  transition:
+    --anwyn-tabs-right var(--lead),
+    --anwyn-tabs-left var(--follow);
+}
+.anwyn-tabs-list[data-anwyn-going="left"] {
+  transition:
+    --anwyn-tabs-left var(--lead),
+    --anwyn-tabs-right var(--follow);
+}
+.anwyn-tabs-list > button,
+.anwyn-tabs-mark > span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0 1.25em;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
+}
+.anwyn-tabs-list > button {
+  border-radius: 100vmax;
+  color: var(--anwyn-tabs-quiet);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-tabs-list > button:hover {
+  color: var(--anwyn-tabs-colour);
+}
+.anwyn-tabs-list > button:focus-visible {
+  outline: 2px solid var(--anwyn-tabs-colour);
+  outline-offset: -4px;
+}
+.anwyn-tabs-list > button[aria-selected="true"]:focus-visible {
+  outline-color: var(--anwyn-tabs-ink);
+  z-index: 1;
+}
+/* Before its place is known (and without scripts), the chosen tab marks itself. */
+.anwyn-tabs-list:not([data-anwyn-placed]) > button[aria-selected="true"] {
+  background: var(--anwyn-tabs-colour);
+  color: var(--anwyn-tabs-ink);
+}
+
+.anwyn-tabs-mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  background: var(--anwyn-tabs-colour);
+  color: var(--anwyn-tabs-ink);
+  clip-path: inset(3px calc(var(--anwyn-tabs-right) + 3px) 3px calc(var(--anwyn-tabs-left) + 3px) round 100vmax);
+  pointer-events: none;
+}
+.anwyn-tabs-list:not([data-anwyn-placed]) > .anwyn-tabs-mark {
+  display: none;
+}
+
+/* Line */
+.anwyn-tabs[data-anwyn-mark="line"] > .anwyn-tabs-list {
+  width: auto;
+  gap: 1.75em;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px 0 var(--anwyn-tabs-bed);
+}
+.anwyn-tabs[data-anwyn-mark="line"] > .anwyn-tabs-list > button {
+  padding: 0;
+  border-radius: 0.3em;
+}
+.anwyn-tabs[data-anwyn-mark="line"] > .anwyn-tabs-list > button[aria-selected="true"] {
+  background: none;
+  color: var(--anwyn-tabs-colour);
+  outline-color: var(--anwyn-tabs-colour);
+}
+.anwyn-tabs[data-anwyn-mark="line"] .anwyn-tabs-mark {
+  gap: 1.75em;
+  clip-path: inset(calc(100% - 2px) var(--anwyn-tabs-right) 0 var(--anwyn-tabs-left) round 2px);
+}
+.anwyn-tabs[data-anwyn-mark="line"] .anwyn-tabs-mark > span {
+  padding: 0;
+  visibility: hidden;
+}
+
+/* What the tabs show */
+.anwyn-tabs-panels {
+  position: relative;
+  margin-top: var(--anwyn-tabs-gap);
+}
+.anwyn-tabs-panels > [role="tabpanel"] {
+  transition:
+    opacity 320ms ease 60ms,
+    translate 520ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    filter 320ms ease 60ms,
+    visibility 0s;
+}
+.anwyn-tabs-panels > [role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--anwyn-tabs-colour);
+  outline-offset: 4px;
+}
+.anwyn-tabs-panels > [data-side] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(6px);
+  transition-duration: 200ms, 520ms, 200ms, 0s;
+  transition-delay: 0s, 0s, 0s, 200ms;
+}
+.anwyn-tabs-panels > [data-side="before"] {
+  translate: -2.5rem 0;
+}
+.anwyn-tabs-panels > [data-side="after"] {
+  translate: 2.5rem 0;
+}
+.anwyn-tabs-panels {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-tabs-list,
+  .anwyn-tabs-panels > [role="tabpanel"] {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-tabs-list > button[aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .anwyn-tabs-mark {
+    display: none;
+  }
+}

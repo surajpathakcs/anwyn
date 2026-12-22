@@ -50,6 +50,16 @@
     "*.css"
   ],
   "exports": {
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./tabs.css": "./dist/tabs.css",
+    "./counter": {
+      "types": "./dist/counter.d.ts",
+      "import": "./dist/counter.js"
+    },
+    "./counter.css": "./dist/counter.css",
     "./button": {
       "types": "./dist/button.d.ts",
       "import": "./dist/button.js"

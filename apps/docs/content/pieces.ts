@@ -1,6 +1,8 @@
 export type Slug =
   | "button"
   | "page-transition"
+  | "tabs"
+  | "counter"
   | "rose"
   | "pond"
   | "dust"
@@ -22,6 +24,16 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "page-transition",
     name: "Page transition",
     blurb: "Six ways to move between pages. Put it round your site once; your links stay as they are.",
+  },
+  {
+    slug: "tabs",
+    name: "Tabs",
+    blurb: "The mark stretches as it travels, and what it opens arrives from the side you went to.",
+  },
+  {
+    slug: "counter",
+    name: "Counter",
+    blurb: "Digits that roll like wheels, up as a number grows and down as it shrinks. Any currency, any language.",
   },
   {
     slug: "rose",

@@ -10,6 +10,8 @@ import {
   SlideButton,
 } from "../../dist/button.js";
 import { PageTransition } from "../../dist/page-transition.js";
+import { Counter } from "../../dist/counter.js";
+import { Tabs } from "../../dist/tabs.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
@@ -37,6 +39,8 @@ function TwoPages({ kind }: { kind: "rise" | "cover" }): ReactNode {
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   button: Button,
+  counter: Counter,
+  tabs: Tabs,
   "page-transition": TwoPages,
   "expand-button": ExpandButton,
   "hold-button": HoldButton,

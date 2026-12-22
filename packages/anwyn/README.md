@@ -52,6 +52,38 @@ export function Transitions({ children }: { children: React.ReactNode }) {
 
 [All six, props and browser support →](https://anwyn.surajpathak.com/page-transition)
 
+### Tabs
+
+The mark stretches as it travels, turning each word's ink exactly where it passes. What it opens arrives from the side you went to.
+
+```tsx
+import { Tabs } from "anwyn/tabs";
+import "anwyn/tabs.css";
+
+<Tabs
+  label="Plan"
+  tabs={[
+    { id: "month", label: "Monthly", content: <Monthly /> },
+    { id: "year", label: "Yearly", content: <Yearly /> },
+  ]}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/tabs)
+
+### Counter
+
+Digits that roll like the wheels of a counter, up as the number grows and down as it shrinks. It writes any currency, unit or language the browser knows.
+
+```tsx
+import { Counter } from "anwyn/counter";
+import "anwyn/counter.css";
+
+<Counter value={total} format={{ style: "currency", currency: "USD" }} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/counter)
+
 ### Reading line
 
 Where you are in a long read. A glowing pixel rides a line down the article's sections, lighting each one as it passes. On narrow screens it becomes a slim bar across the top.
