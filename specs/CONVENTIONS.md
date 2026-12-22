@@ -17,15 +17,23 @@ Words used below: **MUST** is required and checked in review. **SHOULD** is expe
 
 ```
 packages/anwyn/src/<name>/
-  index.tsx            public component(s) and exported types. Starts with "use client".
-  <name>.css           the stylesheet (optional; a canvas-only piece may have none)
+  index.ts             "use client", then re-exports of the public components and types. No logic.
+  <name>.tsx           the component: props in, markup out, hooks that start and stop the engine
+  types.ts             the public props and types, with their JSDoc
+  <part>.tsx           a further component, when the piece has one (held-card.tsx, drawing.tsx)
+  use-<job>.ts         a hook, when one job needs several refs and effects (use-visibility.ts)
+  engine.ts            the running thing: DOM or canvas, input, loop. No React. create...() returns a handle with dispose()
   <logic>.ts           pure logic with no React and no DOM (physics.ts, astronomy.ts, words.ts, ...)
+  <name>.css           the stylesheet (optional; a canvas-only piece may have none)
+  colours.ts           ONLY if the piece needs colour constants in TypeScript (see §6.5)
   <name>.dom.test.tsx  jsdom tests (behaviour, a11y, cleanup)
   <name>.ssr.test.tsx  server render tests (no DOM present)
   <logic>.node.test.ts tests of the pure logic
-  colours.ts           ONLY if the piece needs colour constants in TypeScript (see §6.5)
 ```
 
+- **Dependencies point one way:** component -> hooks -> engine -> pure logic. An engine never imports React; logic never imports an engine.
+- A small piece (under ~150 lines in all) may keep its types and component in one file. Never add a file that only forwards to another, except `index.ts`.
+- Name a file for what it holds, never `utils`, `helpers` or `misc`.
 - `<name>` is kebab-case and is the import path: `anwyn/<name>` and `anwyn/<name>.css`.
 - Split a file when it passes ~400 lines or when a part can be tested without React. Pure logic always lives in its own `.ts` file with no `window`, `document` or React import, so it runs in plain Node tests.
 - A piece imports only from its own folder and from `../internal/*`. Never from another piece's folder.
