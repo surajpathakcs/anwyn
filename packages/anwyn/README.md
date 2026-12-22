@@ -84,6 +84,46 @@ import "anwyn/counter.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/counter)
 
+### Bento
+
+A grid of cards of different sizes under one light, which follows the mouse from card to card. Give a card `detail` and it opens to fill the screen.
+
+```tsx
+import { Bento, BentoCard } from "anwyn/bento";
+import "anwyn/bento.css";
+
+<Bento>
+  <BentoCard size="large" title="The fjord" text="From every window" over detail={<Story />}>
+    <img src="/fjord.jpg" alt="" />
+  </BentoCard>
+  <BentoCard title="Four rooms" />
+</Bento>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/bento)
+
+### Sortable
+
+A list to put in order by hand, by finger or by key. Rows step aside for the one you carry, glide whenever the order changes, and can be removed with a moment to undo it.
+
+```tsx
+import { Sortable } from "anwyn/sortable";
+import "anwyn/sortable.css";
+
+<Sortable
+  label="Places to visit"
+  items={places}
+  onChange={setPlaces}
+  keyOf={(place) => place.id}
+  nameOf={(place) => place.name}
+  removable
+>
+  {(place) => <p>{place.name}</p>}
+</Sortable>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/sortable)
+
 ### Reading line
 
 Where you are in a long read. A glowing pixel rides a line down the article's sections, lighting each one as it passes. On narrow screens it becomes a slim bar across the top.

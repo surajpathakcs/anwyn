@@ -1,0 +1,203 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-sortable) {
+  --anwyn-sortable-gap: 0.5rem;
+  --anwyn-sortable-radius: 1.1rem;
+  --anwyn-sortable-card: #ffffff;
+  --anwyn-sortable-ink: #1f1e1b;
+  --anwyn-sortable-quiet: #7d786f;
+  --anwyn-sortable-edge: rgb(31 30 27 / 0.09);
+  --anwyn-sortable-shade: rgb(40 32 20 / 0.24);
+
+  @variant anwyn-dark {
+    --anwyn-sortable-card: #1d1d1b;
+    --anwyn-sortable-ink: #ecebe8;
+    --anwyn-sortable-quiet: #98948b;
+    --anwyn-sortable-edge: rgb(255 255 255 / 0.1);
+    --anwyn-sortable-shade: rgb(0 0 0 / 0.7);
+  }
+}
+
+.anwyn-sortable {
+  position: relative;
+  color: var(--anwyn-sortable-ink);
+}
+.anwyn-sortable > ul {
+  display: grid;
+  gap: var(--anwyn-sortable-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-sortable-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: var(--anwyn-sortable-radius);
+  background: var(--anwyn-sortable-card);
+  box-shadow:
+    0 0 0 1px var(--anwyn-sortable-edge),
+    0 0 0 0 transparent;
+  list-style: none;
+  transition:
+    box-shadow 260ms ease,
+    scale 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+/* Those that step aside do it on a soft spring; the one in hand follows the hand exactly. */
+[data-anwyn-dragging] > .anwyn-sortable-row:not([data-anwyn-held]) {
+  transition: translate 380ms cubic-bezier(0.25, 1.15, 0.35, 1);
+}
+[data-anwyn-dragging] {
+  user-select: none;
+}
+.anwyn-sortable-row:is([data-anwyn-held], [data-anwyn-lifted]) {
+  z-index: 2;
+  scale: 1.02;
+  box-shadow:
+    0 0 0 1px var(--anwyn-sortable-edge),
+    0 1.4rem 2.6rem -0.9rem var(--anwyn-sortable-shade);
+}
+
+.anwyn-sortable-item {
+  flex: 1;
+  min-width: 0;
+}
+.anwyn-sortable :is(.anwyn-sortable-handle, .anwyn-sortable-remove) {
+  flex: none;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anwyn-sortable-radius);
+  background: none;
+  color: var(--anwyn-sortable-quiet);
+  cursor: pointer;
+  transition: color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-sortable .anwyn-sortable-handle {
+  cursor: grab;
+  touch-action: none;
+}
+[data-anwyn-held] > .anwyn-sortable-handle {
+  cursor: grabbing;
+}
+.anwyn-sortable :is(.anwyn-sortable-handle, .anwyn-sortable-remove):is(:hover, :focus-visible) {
+  color: var(--anwyn-sortable-ink);
+}
+.anwyn-sortable button:focus-visible {
+  outline: 2px solid var(--anwyn-sortable-ink);
+  outline-offset: -4px;
+}
+.anwyn-sortable-row svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.anwyn-sortable-handle svg {
+  stroke-width: 2.4;
+}
+
+/* The place for the message is always there, so nothing moves when it comes. */
+.anwyn-sortable-undo {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  height: 3rem;
+  margin-top: 0.9rem;
+  pointer-events: none;
+}
+.anwyn-sortable-undo > div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: 3rem;
+  padding: 0 0.4rem 0 1rem;
+  border-radius: 100vmax;
+  background: var(--anwyn-sortable-ink);
+  color: var(--anwyn-sortable-card);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  box-shadow: 0 1rem 2rem -0.8rem var(--anwyn-sortable-shade);
+  pointer-events: auto;
+  animation: anwyn-sortable-undo-in 460ms cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+.anwyn-sortable-undo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anwyn-sortable-undo button {
+  height: 2.2rem;
+  margin: 0;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 100vmax;
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.anwyn-sortable-undo button:hover {
+  background: color-mix(in oklab, currentColor 26%, transparent);
+}
+.anwyn-sortable .anwyn-sortable-undo button:focus-visible {
+  outline-color: currentColor;
+}
+.anwyn-sortable-undo svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  rotate: -90deg;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: anwyn-sortable-run-down var(--time) linear forwards;
+}
+.anwyn-sortable-undo > div:is(:hover, :focus-within) svg {
+  /* The wait begins again afterwards, and so does the ring. */
+  animation: none;
+}
+@keyframes anwyn-sortable-undo-in {
+  from {
+    opacity: 0;
+    translate: 0 1.2rem;
+    scale: 0.94;
+  }
+}
+@keyframes anwyn-sortable-run-down {
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-sortable-row,
+  [data-anwyn-dragging] > .anwyn-sortable-row:not([data-anwyn-held]) {
+    transition: none;
+  }
+  .anwyn-sortable-undo > div {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-sortable-row {
+    border: 1px solid CanvasText;
+  }
+}

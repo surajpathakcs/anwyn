@@ -3,6 +3,8 @@ export type Slug =
   | "page-transition"
   | "tabs"
   | "counter"
+  | "bento"
+  | "sortable"
   | "rose"
   | "pond"
   | "dust"
@@ -34,6 +36,17 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "counter",
     name: "Counter",
     blurb: "Digits that roll like wheels, up as a number grows and down as it shrinks. Any currency, any language.",
+  },
+  {
+    slug: "bento",
+    name: "Bento",
+    blurb:
+      "Cards of different sizes under one light that follows the mouse. Press one and it opens to fill the screen.",
+  },
+  {
+    slug: "sortable",
+    name: "Sortable",
+    blurb: "A list to put in order by hand or by key. Rows step aside, glide when sorted, and come back when you undo.",
   },
   {
     slug: "rose",

@@ -1,5 +1,6 @@
 import { useMemo, useRef, type CSSProperties, type ReactElement } from "react";
 import { cx } from "../internal/cx";
+import { useHydrated } from "../internal/hydrated";
 import { useInView } from "../internal/in-view";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
@@ -25,20 +26,34 @@ export function Counter({
     () => new Intl.NumberFormat(locale, wanted ? (JSON.parse(wanted) as Intl.NumberFormatOptions) : undefined),
     [locale, wanted],
   );
-  const { digits, wheels, drop } = useWheels(seen || from === undefined ? value : from, format);
+  const showing = seen || from === undefined ? value : from;
+  const { digits, wheels, drop } = useWheels(showing, format);
+  const hydrated = useHydrated();
+
+  if (!hydrated) {
+    // A server and a browser may know different spellings of a currency, down to its digits, and React
+    // forgives that only in a lone piece of text. The wheels take its place, unseen, a moment later.
+    return (
+      <span {...rest} ref={merged} className={cx("anwyn-counter", className)}>
+        <span key="said" style={srOnly} suppressHydrationWarning>
+          {format.format(value)}
+        </span>
+        <span key="written" className="anwyn-counter-face" aria-hidden="true" suppressHydrationWarning>
+          {format.format(showing)}
+        </span>
+      </span>
+    );
+  }
 
   return (
     <span {...rest} ref={merged} className={cx("anwyn-counter", className)}>
-      {/* A server and a browser may know different spellings of a currency; the next change settles it. */}
-      <span style={srOnly} suppressHydrationWarning>
-        {format.format(value)}
-      </span>
+      <span style={srOnly}>{format.format(value)}</span>
       <span className="anwyn-counter-face" aria-hidden="true">
         {wheels.map((wheel) => (
           <span
-            suppressHydrationWarning
             key={wheel.key}
             className={wheel.kind === "digit" ? "anwyn-counter-wheel" : "anwyn-counter-mark"}
+            data-arriving={wheel.arriving || undefined}
             data-leaving={wheel.leaving || undefined}
             style={wheel.kind === "digit" ? ({ "--anwyn-counter-turn": wheel.turn } as CSSProperties) : undefined}
             onAnimationEnd={wheel.leaving ? () => drop(wheel.key) : undefined}

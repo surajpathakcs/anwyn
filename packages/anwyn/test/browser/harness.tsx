@@ -12,6 +12,8 @@ import {
 import { PageTransition } from "../../dist/page-transition.js";
 import { Counter } from "../../dist/counter.js";
 import { Tabs } from "../../dist/tabs.js";
+import { Bento, BentoCard } from "../../dist/bento.js";
+import { Sortable } from "../../dist/sortable.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
@@ -35,9 +37,31 @@ function TwoPages({ kind }: { kind: "rise" | "cover" }): ReactNode {
   );
 }
 
+function Cards(): ReactNode {
+  return (
+    <Bento>
+      <BentoCard size="large" title="Skye" detail="One road.">
+        <div style={{ height: "100%", background: "#567" }} />
+      </BentoCard>
+      <BentoCard title="Wind" />
+    </Bento>
+  );
+}
+
+function Places(): ReactNode {
+  const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
+  return (
+    <Sortable label="Places" items={items} onChange={setItems} keyOf={String} nameOf={String} removable>
+      {(place) => place}
+    </Sortable>
+  );
+}
+
 // The harness passes loosely typed fixture props to every piece, so the typed components are
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
+  bento: Cards,
+  sortable: Places,
   button: Button,
   counter: Counter,
   tabs: Tabs,

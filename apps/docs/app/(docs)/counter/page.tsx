@@ -56,9 +56,15 @@ import "anwyn/counter.css";
           {
             name: "from",
             type: "number",
+            optional: true,
             children: "Shown until it comes into view, when it rolls to value. Left out, it starts at value.",
           },
-          { name: "format", type: "Intl.NumberFormatOptions", children: "Currency, percent, units, decimals." },
+          {
+            name: "format",
+            type: "Intl.NumberFormatOptions",
+            optional: true,
+            children: "Currency, percent, units, decimals.",
+          },
           { name: "locale", type: "string", default: '"en-US"', children: "Whose way of writing numbers to use." },
         ]}
       />

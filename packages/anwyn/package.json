@@ -50,6 +50,16 @@
     "*.css"
   ],
   "exports": {
+    "./bento": {
+      "types": "./dist/bento.d.ts",
+      "import": "./dist/bento.js"
+    },
+    "./bento.css": "./dist/bento.css",
+    "./sortable": {
+      "types": "./dist/sortable.d.ts",
+      "import": "./dist/sortable.js"
+    },
+    "./sortable.css": "./dist/sortable.css",
     "./tabs": {
       "types": "./dist/tabs.d.ts",
       "import": "./dist/tabs.js"

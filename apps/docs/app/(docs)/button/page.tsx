@@ -190,6 +190,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
           {
             name: "onClick",
             type: "(event) => unknown",
+            optional: true,
             children: "Called when it's pressed. Return a promise and the button shows the work.",
           },
           {
@@ -201,6 +202,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
           {
             name: "status",
             type: '"idle" | "busy" | "done" | "failed"',
+            optional: true,
             children: "The status to show, if you track the work yourself.",
           },
           {
@@ -209,7 +211,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
             default: '"Working", "Done", "Failed"',
             children: "What screen readers hear when the status changes.",
           },
-          { name: "href", type: "string", children: "Makes it a link. A link has no status." },
+          { name: "href", type: "string", optional: true, children: "Makes it a link. A link has no status." },
           { name: "as", type: "ElementType", default: '"a"', children: "The component to render the link with." },
           {
             name: "theme",

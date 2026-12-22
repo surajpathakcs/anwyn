@@ -30,11 +30,11 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-/** Props table: Prop, Type, Default, What it does. Names and defaults render in <C>. */
+/** Props table: Prop, Type, Default, What it does. One without a default is required, unless it's `optional`. */
 export function PropsTable({
   rows,
 }: {
-  rows: { name: string; type: string; default?: string; children: ReactNode }[];
+  rows: { name: string; type: string; default?: string; optional?: true; children: ReactNode }[];
 }): ReactElement {
   return (
     <Table
@@ -46,7 +46,7 @@ export function PropsTable({
           <C key="d">{r.default}</C>
         ) : (
           <span key="d" className="text-muted">
-            required
+            {r.optional ? "optional" : "required"}
           </span>
         ),
         r.children,

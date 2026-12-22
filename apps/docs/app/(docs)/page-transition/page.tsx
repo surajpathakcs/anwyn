@@ -103,7 +103,7 @@ export function Transitions({ children }: { children: React.ReactNode }) {
             default: '"rise"',
             children: "How pages arrive.",
           },
-          { name: "logo", type: "ReactNode", children: "What the cover carries." },
+          { name: "logo", type: "ReactNode", optional: true, children: "What the cover carries." },
         ]}
       />
 

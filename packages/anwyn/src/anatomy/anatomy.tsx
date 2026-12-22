@@ -8,7 +8,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type ReactElement,
   type ReactNode,
   type Ref,
@@ -17,6 +16,7 @@ import { createPortal } from "react-dom";
 import { cx } from "../internal/cx";
 import { warnOnce } from "../internal/dev";
 import { useDomId } from "../internal/dom-id";
+import { useHydrated } from "../internal/hydrated";
 import { useReducedMotion } from "../internal/media";
 import { useLatest, useMergedRefs } from "../internal/ref";
 import { Drawing } from "./drawing";
@@ -35,9 +35,6 @@ import { useVisibility } from "./use-visibility";
  * transforms, a width and a height), only when the values changed. CSS needs strings.
  * No `touch` prop (CONVENTIONS §4.7): Anatomy has no gesture and never sets `touch-action`.
  */
-
-const noop = (): void => {};
-const subscribeNever = (): (() => void) => noop;
 
 /** Draws an element's real measurements over it: size, padding, the gaps between its children, and corner handles. */
 export function Anatomy({
@@ -66,11 +63,7 @@ export function Anatomy({
   const still = useReducedMotion();
   const [target, setTarget] = useState<Element | null>(null);
   // False on the server and on the first client render while hydrating, so both render only the child.
-  const mounted = useSyncExternalStore(
-    subscribeNever,
-    () => true,
-    () => false,
-  );
+  const mounted = useHydrated();
 
   const nodeRef = useRef<Element | null>(null);
   const attach = useCallback((el: Element | null) => {

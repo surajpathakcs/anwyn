@@ -79,8 +79,18 @@ import "anwyn/tabs.css";
           { name: "tabs", type: "{ id, label, content? }[]", children: "The tabs, in order." },
           { name: "label", type: "string", children: "The list's name for screen readers." },
           { name: "defaultValue", type: "string", default: "the first", children: "The id of the tab to start with." },
-          { name: "value", type: "string", children: "The chosen tab's id, if you keep track of it yourself." },
-          { name: "onValueChange", type: "(id: string) => void", children: "Called when a tab is chosen." },
+          {
+            name: "value",
+            type: "string",
+            optional: true,
+            children: "The chosen tab's id, if you keep track of it yourself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(id: string) => void",
+            optional: true,
+            children: "Called when a tab is chosen.",
+          },
           { name: "mark", type: '"pill" | "line"', default: '"pill"', children: "What marks the chosen tab." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}

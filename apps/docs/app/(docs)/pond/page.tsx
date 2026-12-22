@@ -114,6 +114,7 @@ import "anwyn/pond.css";
           {
             name: "src",
             type: "string",
+            optional: true,
             children: (
               <>
                 The picture under the water. Leave it out and pass <C>children</C> instead.
@@ -123,23 +124,26 @@ import "anwyn/pond.css";
           {
             name: "alt",
             type: "string",
+            optional: true,
             children: (
               <>
                 Describes the picture. Required with <C>src</C>; use <C>&quot;&quot;</C> only for a decorative picture.
               </>
             ),
           },
-          { name: "srcSet", type: "string", children: "As on <img>." },
-          { name: "sizes", type: "string", children: "As on <img>." },
+          { name: "srcSet", type: "string", optional: true, children: "As on <img>." },
+          { name: "sizes", type: "string", optional: true, children: "As on <img>." },
           {
             name: "width",
             type: "number",
+            optional: true,
             children: "Intrinsic width in px, as on <img>. With height, reserves the space before it loads.",
           },
-          { name: "height", type: "number", children: "Intrinsic height in px, as on <img>." },
+          { name: "height", type: "number", optional: true, children: "Intrinsic height in px, as on <img>." },
           {
             name: "crossOrigin",
             type: '"anonymous" | "use-credentials"',
+            optional: true,
             children: "As on <img>. Needed for a picture from another origin, which must also be served with CORS.",
           },
           { name: "loading", type: '"lazy" | "eager"', default: '"lazy"', children: "As on <img>." },
@@ -152,6 +156,7 @@ import "anwyn/pond.css";
           {
             name: "children",
             type: "ReactNode",
+            optional: true,
             children: "Content under the water, instead of a picture. The water adds light and shading over it.",
           },
           {

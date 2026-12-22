@@ -1,0 +1,40 @@
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { Theme } from "../internal/media";
+
+/** What it says, for translating. Each one you leave out keeps its default. */
+export interface SortableWords {
+  /** The handle's name. Default "Move Skye". */
+  move?: (name: string) => string;
+  /** The remove button's name. Default "Remove Skye". */
+  remove?: (name: string) => string;
+  /** Shown once something is removed. Default "Skye removed". */
+  removed?: (name: string) => string;
+  /** The button that brings it back. Default "Undo". */
+  undo?: string;
+  /** Told to screen readers when an item is picked up by key. */
+  lifted?: (name: string, place: number, count: number) => string;
+  /** Told to screen readers as it moves. */
+  moved?: (name: string, place: number, count: number) => string;
+  /** Told to screen readers when it's put down. */
+  dropped?: (name: string, place: number, count: number) => string;
+}
+
+export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "children" | "onChange"> {
+  /** The items, in order. Change the order yourself, to sort by name say, and they glide to their new places. */
+  items: readonly T[];
+  /** Called with the new list when something is moved, removed or brought back. */
+  onChange: (items: T[]) => void;
+  /** A stable, unique key for an item. */
+  keyOf: (item: T) => string;
+  /** An item's name, for screen readers and for the undo message. */
+  nameOf: (item: T) => string;
+  /** Draws an item. */
+  children: (item: T) => ReactNode;
+  /** The list's name for screen readers, such as "Places to visit". */
+  label: string;
+  /** Let items be removed, with a moment to undo it. Default false. */
+  removable?: boolean;
+  words?: SortableWords;
+  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  theme?: Theme;
+}

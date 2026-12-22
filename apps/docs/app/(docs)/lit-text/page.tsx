@@ -121,7 +121,7 @@ import "anwyn/lit-text.css";`}</Code>
             default: '"auto"',
             children: "Which palette the dimmed words use.",
           },
-          { name: "ref", type: "Ref<HTMLElement>", children: "Ref to the rendered element." },
+          { name: "ref", type: "Ref<HTMLElement>", optional: true, children: "Ref to the rendered element." },
         ]}
       />
       <p className={p}>

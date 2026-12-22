@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { Slug } from "@/content/pieces";
 import { AnatomyBlueprint } from "./anatomy";
+import { BentoBlueprint } from "./bento";
 import { ButtonBlueprint } from "./button";
 import { CounterBlueprint } from "./counter";
 import { DevelopBlueprint } from "./develop";
@@ -12,6 +13,7 @@ import { PageTransitionBlueprint } from "./page-transition";
 import { PondBlueprint } from "./pond";
 import { ReadingLineBlueprint } from "./reading-line";
 import { RoseBlueprint } from "./rose";
+import { SortableBlueprint } from "./sortable";
 import { SundialBlueprint } from "./sundial";
 import { TabsBlueprint } from "./tabs";
 
@@ -20,6 +22,8 @@ export const drawings: Record<Slug, () => ReactElement> = {
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
+  bento: BentoBlueprint,
+  sortable: SortableBlueprint,
   rose: RoseBlueprint,
   pond: PondBlueprint,
   dust: DustBlueprint,

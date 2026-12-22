@@ -2,8 +2,8 @@
 import { useMemo, useState } from "react";
 import { digitsOf, placesOf, turnTo, withLeaving, type Place } from "./places";
 
-/** A place as drawn. `turn` is a digit's wheel: 13 shows a 3, once round. */
-export type Wheel = Place & { turn: number; leaving: boolean };
+/** A place as drawn. `turn` is a digit's wheel: 13 shows a 3, once round. One that `arriving` opens up as it comes. */
+export type Wheel = Place & { turn: number; arriving: boolean; leaving: boolean };
 
 interface Shown {
   value: number;
@@ -19,9 +19,10 @@ export function useWheels(value: number, format: Intl.NumberFormat) {
     const last = shown.wheels.filter((wheel) => !wheel.leaving);
     const up = value >= shown.value;
     const next = placesOf(format, digits, value).map((place): Wheel => {
-      if (place.kind === "mark") return { ...place, turn: 0, leaving: false };
       const before = last.find(({ key }) => key === place.key);
-      return { ...place, turn: turnTo(before?.turn ?? 0, place.digit, up), leaving: false };
+      const arriving = before?.arriving ?? true;
+      if (place.kind === "mark") return { ...place, turn: 0, arriving, leaving: false };
+      return { ...place, turn: turnTo(before?.turn ?? 0, place.digit, up), arriving, leaving: false };
     });
     setShown({ value, format, wheels: withLeaving(last, next) });
   }
@@ -34,4 +35,9 @@ export function useWheels(value: number, format: Intl.NumberFormat) {
 }
 
 const start = (places: Place[]): Wheel[] =>
-  places.map((place) => ({ ...place, turn: place.kind === "digit" ? place.digit : 0, leaving: false }));
+  places.map((place) => ({
+    ...place,
+    turn: place.kind === "digit" ? place.digit : 0,
+    arriving: false,
+    leaving: false,
+  }));

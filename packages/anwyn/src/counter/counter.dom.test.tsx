@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef } from "react";
+import { renderToString } from "react-dom/server";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { assertClean, intersect, resetStubs } from "../../test/stubs";
 import { Counter } from "./index";
@@ -27,7 +28,7 @@ describe("Counter", () => {
     assert.equal(face(root), "1 10 10");
     rerender(<Counter value={98} />);
     assert.equal(face(root), "(1) 9 8");
-    const leaving = root?.querySelector("[data-leaving]");
+    const leaving = root.querySelector("[data-leaving]");
     assert.ok(leaving);
     // jsdom has no AnimationEvent, so React listens for the old name there.
     fireEvent(leaving, new window.Event("webkitAnimationEnd", { bubbles: true }));
@@ -43,6 +44,17 @@ describe("Counter", () => {
     assert.equal(face(root), "1 2");
     unmount();
     assertClean();
+  });
+
+  it("takes over from a server that spells the number differently", () => {
+    const box = document.createElement("div");
+    const counter = <Counter value={5} format={{ style: "currency", currency: "NPR" }} />;
+    box.innerHTML = renderToString(counter).replaceAll("5.00", "५");
+    const errors: unknown[] = [];
+    render(counter, { container: box, hydrate: true, onRecoverableError: (error) => errors.push(error) });
+    assert.deepEqual(errors, []);
+    assert.equal(box.querySelectorAll(".anwyn-counter-wheel").length, 3);
+    assert.ok(!box.textContent.includes("५"));
   });
 
   it("isn't disturbed by options written inline", () => {
