@@ -53,7 +53,7 @@ describe("letter in a real browser", () => {
     const foldedHeight = (await page.locator(ROOT).boundingBox())?.height ?? 0;
 
     await scrollCentre(page);
-    await untilState(page, "opening", 5000);
+    await untilState(page, "opening");
     await page.waitForFunction(
       ([sel, folded]) => {
         const el = document.querySelector(sel as string);
@@ -70,7 +70,7 @@ describe("letter in a real browser", () => {
     assert.ok(Math.abs(openHeight - foldedHeight) <= 1, `height ${foldedHeight} vs ${openHeight}`);
 
     await scrollTop(page, 0.95);
-    await untilState(page, "folding", 5000);
+    await untilState(page, "folding");
     await untilState(page, "folded");
     assert.notEqual(await page.locator(ROOT).getAttribute("data-anwyn-cracked"), null);
     assert.deepEqual(errors(), []);

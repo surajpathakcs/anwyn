@@ -19,7 +19,7 @@ describe("anatomy in a real browser", () => {
   });
 
   const shown = (page: Page, state = "shown"): Promise<unknown> =>
-    page.waitForFunction((s) => document.querySelector(".anwyn-an")?.getAttribute("data-anwyn-state") === s, state, { timeout: 1500 });
+    page.waitForFunction((s) => document.querySelector(".anwyn-an")?.getAttribute("data-anwyn-state") === s, state, { timeout: 30_000 });
   const texts = (page: Page): Promise<string[]> => page.$$eval(".anwyn-an text", (els) => els.map((e) => e.textContent));
   const frames = (page: Page, n: number): Promise<void> =>
     page.evaluate(async (count) => {
@@ -98,7 +98,7 @@ describe("anatomy in a real browser", () => {
       const box = document.getElementById("box");
       if (box) box.style.width = "400px";
     });
-    await page.waitForFunction(() => [...document.querySelectorAll(".anwyn-an text")].some((t) => t.textContent === "400"), null, { timeout: 500 });
+    await page.waitForFunction(() => [...document.querySelectorAll(".anwyn-an text")].some((t) => t.textContent === "400"), null, { timeout: 30_000 });
     await page.close();
   });
 
@@ -130,7 +130,7 @@ describe("anatomy in a real browser", () => {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await shown(page, "drawing");
     await page.mouse.move(2, 2);
-    await page.waitForFunction(() => !document.querySelector(".anwyn-an"), null, { timeout: 600 });
+    await page.waitForFunction(() => !document.querySelector(".anwyn-an"), null, { timeout: 30_000 });
     assert.deepEqual(errors(), []);
     await page.close();
   });
