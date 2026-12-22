@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 /** 15:00 in Kathmandu. Props replace the harness defaults, so the place is given too. */
@@ -67,7 +67,7 @@ describe("sundial", () => {
     await page.waitForTimeout(300);
     assert.notEqual(await shadowD(page), before);
     await page.mouse.move(box.x - 40, box.y - 40);
-    await page.waitForTimeout(1500);
+    await untilAsleep(page);
     assert.equal(await valueNow(page), 900);
     assert.equal(await framesDuring(page, 400), 0);
     await page.close();
@@ -80,7 +80,7 @@ describe("sundial", () => {
     await page.waitForSelector(`${dial}[role="slider"]`);
     await page.locator(dial).focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
-    await page.waitForTimeout(1500);
+    await untilAsleep(page);
     assert.equal(await valueNow(page), 960);
     await page.close();
   });

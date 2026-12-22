@@ -24,7 +24,9 @@ const scrollCentre = (page: Page): Promise<void> =>
     const r = el.getBoundingClientRect();
     window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
   }, ROOT);
-const shot = (page: Page): Promise<Buffer> => page.locator(ROOT).screenshot({ type: "png" });
+/** The top third's fold angle in degrees. Screenshots of a moving 3D sheet time out without a GPU; the angle doesn't. */
+const topAngle = (page: Page): Promise<number> =>
+  page.locator(ROOT).evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--anwyn-letter-top")));
 
 describe("letter in a real browser", () => {
   let browser: Browser;
@@ -45,15 +47,22 @@ describe("letter in a real browser", () => {
     await mount(page, "letter", { children: "$text:3", seal: "A" }, { scrollIntoView: false });
     await page.waitForTimeout(300);
     assert.equal(await state(page), "folded");
+    const foldedAngle = await topAngle(page);
     const foldedHeight = (await page.locator(ROOT).boundingBox())?.height ?? 0;
 
     await scrollCentre(page);
     await untilState(page, "opening", 5000);
-    await page.waitForTimeout(600);
-    const midShot = await shot(page);
+    await page.waitForFunction(
+      ([sel, folded]) => {
+        const el = document.querySelector(sel as string);
+        const angle = el ? parseFloat(getComputedStyle(el).getPropertyValue("--anwyn-letter-top")) : NaN;
+        return Math.abs(angle) > 5 && Math.abs(angle) < Math.abs(folded as number) - 5;
+      },
+      [ROOT, foldedAngle] as const,
+      { timeout: 30_000 },
+    );
     await untilState(page, "open");
-    const openShot = await shot(page);
-    assert.ok(!openShot.equals(midShot), "mid-opening differs from open");
+    assert.ok(Math.abs(await topAngle(page)) < 1, "the top third lies flat");
     assert.equal(await framesDuring(page, 500), 0);
     const openHeight = (await page.locator(ROOT).boundingBox())?.height ?? 0;
     assert.ok(Math.abs(openHeight - foldedHeight) <= 1, `height ${foldedHeight} vs ${openHeight}`);
