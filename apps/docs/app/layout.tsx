@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@/components/blueprint/blueprint.css";
@@ -22,22 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        <header className="mx-auto flex w-full max-w-[52rem] items-center justify-between px-6 py-8">
-          <Link href="/" className="text-[15px] font-medium tracking-tight">
-            Anwyn
-          </Link>
-          <nav className="flex gap-6 text-sm text-muted">
-            <Link href="/" className="transition-colors hover:text-foreground">
-              Components
-            </Link>
-            <a href="https://github.com/surajpathakcs/anwyn" className="transition-colors hover:text-foreground">
-              GitHub
-            </a>
-          </nav>
-        </header>
-        {children}
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

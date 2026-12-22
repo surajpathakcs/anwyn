@@ -7,7 +7,7 @@ const CHROME: Record<string, string> = {
 };
 
 /** The installed Chrome (or CHROME_PATH). Never downloads a browser. SwiftShader gives WebGL in headless mode. */
-export function launch(): Promise<Browser> {
+export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): Promise<Browser> {
   return chromium.launch({
     executablePath: process.env.CHROME_PATH ?? CHROME[process.platform],
     headless: true,
@@ -17,7 +17,8 @@ export function launch(): Promise<Browser> {
       "--hide-scrollbars",
       // Headless Chrome here caps rAF near 27 fps; frame-count checks need the real pace of the piece.
       "--disable-gpu-vsync",
-      "--disable-frame-rate-limit",
+      // View transitions never advance without the limit, so their tests keep it.
+      ...(frameLimit ? [] : ["--disable-frame-rate-limit"]),
     ],
   });
 }

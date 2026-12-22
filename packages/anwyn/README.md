@@ -29,6 +29,29 @@ Return a promise from `onClick` or `onConfirm` and the button shows a ring, then
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/button)
 
+### Page transition
+
+Six ways to move between pages: rise, open, diagonal, sweep, cover and scribble. Put it round your site once and your links stay as they are.
+
+```tsx
+"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+import { PageTransition } from "anwyn/page-transition";
+import "anwyn/page-transition.css";
+
+export function Transitions({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return (
+    <PageTransition kind="rise" path={usePathname()} navigate={(href) => router.push(href)}>
+      {children}
+    </PageTransition>
+  );
+}
+```
+
+[All six, props and browser support →](https://anwyn.surajpathak.com/page-transition)
+
 ### Reading line
 
 Where you are in a long read. A glowing pixel rides a line down the article's sections, lighting each one as it passes. On narrow screens it becomes a slim bar across the top.

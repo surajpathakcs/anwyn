@@ -55,6 +55,11 @@
       "import": "./dist/button.js"
     },
     "./button.css": "./dist/button.css",
+    "./page-transition": {
+      "types": "./dist/page-transition.d.ts",
+      "import": "./dist/page-transition.js"
+    },
+    "./page-transition.css": "./dist/page-transition.css",
     "./reading-line": {
       "types": "./dist/reading-line.d.ts",
       "import": "./dist/reading-line.js"

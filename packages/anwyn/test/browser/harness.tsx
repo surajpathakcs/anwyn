@@ -1,5 +1,5 @@
 import { createRoot, type Root } from "react-dom/client";
-import { createElement, type ComponentType, type ReactNode } from "react";
+import { createElement, useState, type ComponentType, type ReactNode } from "react";
 import {
   Button,
   ExpandButton,
@@ -9,6 +9,7 @@ import {
   RollButton,
   SlideButton,
 } from "../../dist/button.js";
+import { PageTransition } from "../../dist/page-transition.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
@@ -20,10 +21,23 @@ import { Sundial } from "../../dist/sundial.js";
 import { LitText } from "../../dist/lit-text.js";
 import { Anatomy } from "../../dist/anatomy.js";
 
+/** A site of two pages with a router of one line. */
+function TwoPages({ kind }: { kind: "rise" | "cover" }): ReactNode {
+  const [path, setPath] = useState("/one");
+  const next = path === "/one" ? "/two" : "/one";
+  return (
+    <PageTransition path={path} navigate={setPath} kind={kind}>
+      <h1>{path}</h1>
+      <a href={next}>go</a>
+    </PageTransition>
+  );
+}
+
 // The harness passes loosely typed fixture props to every piece, so the typed components are
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   button: Button,
+  "page-transition": TwoPages,
   "expand-button": ExpandButton,
   "hold-button": HoldButton,
   "magnetic-button": MagneticButton,

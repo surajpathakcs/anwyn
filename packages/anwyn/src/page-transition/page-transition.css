@@ -1,0 +1,230 @@
+/*
+ * The pictures of the two pages belong to the document, not to any element, so the colours and timing are set on :root.
+ */
+:where(:root) {
+  --anwyn-page-colour: #22332a;
+  --anwyn-page-ink: #f4f0e4;
+  --anwyn-page-time: 950ms;
+  --anwyn-page-ease: cubic-bezier(0.76, 0, 0.16, 1);
+}
+.anwyn-page {
+  display: contents;
+}
+
+/* ---- Pictures of the pages ---- */
+:root[data-anwyn-page]::view-transition {
+  background: #0f100e;
+}
+:root[data-anwyn-page]::view-transition-group(root),
+:root[data-anwyn-page]::view-transition-old(root),
+:root[data-anwyn-page]::view-transition-new(root) {
+  animation-duration: var(--anwyn-page-time);
+  animation-timing-function: var(--anwyn-page-ease);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+:root[data-anwyn-page="rise"]::view-transition-old(root) {
+  animation-name: anwyn-page-sink;
+}
+:root[data-anwyn-page="rise"]::view-transition-new(root) {
+  animation-name: anwyn-page-rise;
+}
+@keyframes anwyn-page-sink {
+  to {
+    transform: translateY(-9%) scale(0.93);
+    clip-path: inset(0 round 1.75rem);
+    opacity: 0.35;
+  }
+}
+@keyframes anwyn-page-rise {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 round 2.5rem 2.5rem 0 0);
+  }
+  60% {
+    clip-path: inset(0 round 2.5rem 2.5rem 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+:root[data-anwyn-page="open"]::view-transition-old(root) {
+  animation-name: anwyn-page-lift;
+}
+:root[data-anwyn-page="open"]::view-transition-new(root) {
+  animation-name: anwyn-page-open;
+}
+@keyframes anwyn-page-lift {
+  to {
+    transform: scale(1.06);
+    opacity: 0.55;
+  }
+}
+@keyframes anwyn-page-open {
+  from {
+    clip-path: inset(var(--anwyn-page-from) round 1.5rem);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+
+:root[data-anwyn-page="diagonal"]::view-transition-old(root) {
+  animation-name: anwyn-page-drift;
+}
+:root[data-anwyn-page="diagonal"]::view-transition-new(root) {
+  animation-name: anwyn-page-diagonal;
+}
+@keyframes anwyn-page-drift {
+  to {
+    transform: translate(4%, -4%);
+    opacity: 0.6;
+  }
+}
+@keyframes anwyn-page-diagonal {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%);
+    filter: blur(18px);
+    transform: translate(-3%, 3%) scale(1.06);
+  }
+  to {
+    clip-path: polygon(0 -102%, 202% 100%, 0 100%);
+    filter: blur(0);
+  }
+}
+
+:root[data-anwyn-page="sweep"]::view-transition-old(root) {
+  animation-name: anwyn-page-fade;
+  animation-timing-function: ease-in-out;
+}
+:root[data-anwyn-page="sweep"]::view-transition-new(root) {
+  mask: linear-gradient(105deg, #000 40%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  animation-name: anwyn-page-sweep;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+@keyframes anwyn-page-fade {
+  70%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes anwyn-page-sweep {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+/* ---- Covers ---- */
+.anwyn-page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: clip;
+  color: var(--anwyn-page-ink);
+}
+.anwyn-page-sheet {
+  position: absolute;
+  inset: -14vh 0;
+  display: grid;
+  place-items: center;
+  background: var(--anwyn-page-colour);
+  animation: var(--anwyn-page-time) var(--anwyn-page-ease) both;
+}
+[data-phase="in"] > .anwyn-page-sheet {
+  animation-name: anwyn-page-cover-in;
+}
+[data-phase="out"] > .anwyn-page-sheet {
+  animation-name: anwyn-page-cover-out;
+}
+/* The leading edge is a wide curve that flattens as the sheet arrives; the trailing one bends as it leaves. */
+@keyframes anwyn-page-cover-in {
+  from {
+    transform: translateY(100%);
+    border-radius: 50% 50% 0 0 / 14vh 14vh 0 0;
+  }
+  to {
+    transform: none;
+    border-radius: 50% 50% 0 0 / 6vh 6vh 0 0;
+  }
+}
+@keyframes anwyn-page-cover-out {
+  from {
+    transform: none;
+    border-radius: 0 0 50% 50% / 0 0 4vh 4vh;
+  }
+  to {
+    transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 14vh 14vh;
+  }
+}
+.anwyn-page-logo {
+  animation: 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[data-phase="in"] .anwyn-page-logo {
+  animation-name: anwyn-page-logo-in;
+  animation-delay: calc(var(--anwyn-page-time) * 0.55);
+}
+[data-phase="out"] .anwyn-page-logo {
+  animation-name: anwyn-page-logo-out;
+  animation-duration: 420ms;
+}
+@keyframes anwyn-page-logo-in {
+  from {
+    transform: translateY(1.6em) scale(0.94);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes anwyn-page-logo-out {
+  to {
+    transform: translateY(-1em);
+    opacity: 0;
+  }
+}
+
+.anwyn-page-cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.anwyn-page-cover path {
+  fill: none;
+  stroke: var(--anwyn-page-colour);
+  stroke-width: 44;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: calc(var(--anwyn-page-time) * 1.15) cubic-bezier(0.55, 0.1, 0.35, 1) both;
+}
+[data-phase="in"] path {
+  animation-name: anwyn-page-scribble-in;
+}
+[data-phase="out"] path {
+  animation-name: anwyn-page-scribble-out;
+}
+@keyframes anwyn-page-scribble-in {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes anwyn-page-scribble-out {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1.02;
+  }
+}

@@ -7,6 +7,7 @@ import { DustBlueprint } from "./dust";
 import { HoloCardBlueprint } from "./holo-card";
 import { LetterBlueprint } from "./letter";
 import { LitTextBlueprint } from "./lit-text";
+import { PageTransitionBlueprint } from "./page-transition";
 import { PondBlueprint } from "./pond";
 import { ReadingLineBlueprint } from "./reading-line";
 import { RoseBlueprint } from "./rose";
@@ -14,6 +15,7 @@ import { SundialBlueprint } from "./sundial";
 
 export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
+  "page-transition": PageTransitionBlueprint,
   rose: RoseBlueprint,
   pond: PondBlueprint,
   dust: DustBlueprint,
