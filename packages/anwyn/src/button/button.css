@@ -1,0 +1,318 @@
+@import "../internal/theme.css";
+
+/*
+ * What a className should be able to change sits in the base layer, so Tailwind's utilities win over it (rounded-full,
+ * text-lg, [--anwyn-button-colour:...]). Everything is sized in em: change the font size and the whole button follows.
+ */
+@layer base {
+  .anwyn-button {
+    --anwyn-button-colour: #262421;
+    --anwyn-button-ink: #fbfaf6;
+    --anwyn-button-height: 2.75em;
+    --anwyn-button-pad: 1.2em;
+    --anwyn-button-ring: var(--anwyn-button-colour);
+    --anwyn-button-glint: rgb(255 255 255 / 0.75);
+    --anwyn-button-top: 20%;
+    --anwyn-button-under: 45%;
+    --anwyn-button-shade: 34 28 20;
+
+    border-radius: 0.72em;
+    font-size: 0.9375rem;
+    font-weight: 500;
+
+    @variant anwyn-dark {
+      --anwyn-button-colour: #eae7df;
+      --anwyn-button-ink: #1b1a17;
+      --anwyn-button-glint: rgb(255 255 255 / 0.95);
+      --anwyn-button-top: 55%;
+      --anwyn-button-under: 18%;
+      --anwyn-button-shade: 0 0 0;
+    }
+  }
+}
+
+.anwyn-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--anwyn-button-height);
+  padding: 0.4em var(--anwyn-button-pad);
+  border: 0;
+  background: none;
+  color: var(--anwyn-button-ink);
+  font-family: inherit;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* Letting go: a small spring, past its size by a hair and back. */
+  transition: scale 480ms cubic-bezier(0.2, 1.3, 0.4, 1);
+  transition: scale 520ms linear(0, 0.28 8%, 0.72 18%, 0.98 28%, 1.075 37%, 1.07 45%, 1.02 57%, 0.995 68%, 0.994 77%, 1);
+}
+.anwyn-button:not([data-anwyn-tone="solid"]) {
+  color: var(--anwyn-button-colour);
+}
+
+/* The face, behind the words. Tones differ only in how much of it shows. */
+.anwyn-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--anwyn-button-colour);
+  transition:
+    opacity 180ms ease,
+    box-shadow 260ms ease;
+}
+/* Its light and shade are mixed from its own colour, so any colour you give it looks lit, not coated. */
+.anwyn-button[data-anwyn-tone="solid"]::before {
+  --lit: color-mix(in oklab, var(--anwyn-button-colour), white var(--anwyn-button-top));
+  --shaded: color-mix(in oklab, var(--anwyn-button-colour), black var(--anwyn-button-under));
+  background-image: linear-gradient(color-mix(in oklab, var(--anwyn-button-colour), white 7%), transparent 80%);
+  box-shadow:
+    inset 0 1px 0 var(--lit),
+    inset 0 -1px 0 var(--shaded),
+    0 0 0 0.5px rgb(var(--anwyn-button-shade) / 0.35),
+    0 1px 1.5px rgb(var(--anwyn-button-shade) / 0.22),
+    0 0.3em 0.75em -0.25em rgb(var(--anwyn-button-shade) / 0.32);
+}
+.anwyn-button[data-anwyn-tone="soft"]::before {
+  opacity: 0.075;
+}
+.anwyn-button[data-anwyn-tone="plain"]::before {
+  opacity: 0;
+}
+
+/* The glint: a hairline round the edge, lit only near the mouse. */
+.anwyn-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    4.2em circle at var(--anwyn-button-x, 50%) var(--anwyn-button-y, 0),
+    var(--anwyn-button-glint),
+    transparent
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+.anwyn-button:not([data-anwyn-tone="solid"])::after {
+  background: radial-gradient(
+    4.2em circle at var(--anwyn-button-x, 50%) var(--anwyn-button-y, 0),
+    var(--anwyn-button-colour),
+    transparent
+  );
+}
+
+@media (hover: hover) {
+  .anwyn-button:hover::after {
+    opacity: 1;
+  }
+  .anwyn-button:not([data-anwyn-tone="solid"]):hover::after {
+    opacity: 0.38;
+  }
+  .anwyn-button[data-anwyn-tone="solid"]:hover::before {
+    box-shadow:
+      inset 0 1px 0 var(--lit),
+      inset 0 -1px 0 var(--shaded),
+      0 0 0 0.5px rgb(var(--anwyn-button-shade) / 0.35),
+      0 1px 2px rgb(var(--anwyn-button-shade) / 0.22),
+      0 0.55em 1.1em -0.35em rgb(var(--anwyn-button-shade) / 0.42);
+  }
+  .anwyn-button[data-anwyn-tone="soft"]:hover::before {
+    opacity: 0.12;
+  }
+  .anwyn-button[data-anwyn-tone="plain"]:hover::before {
+    opacity: 0.06;
+  }
+}
+
+/* Pressed: it sinks at once, and its shadow closes under it. */
+.anwyn-button:active:not(:disabled, [aria-disabled="true"]) {
+  scale: 0.97;
+  transition: scale 90ms ease-out;
+}
+.anwyn-button[data-anwyn-tone="solid"]:active:not(:disabled, [aria-disabled="true"])::before {
+  box-shadow:
+    inset 0 1px 0 transparent,
+    inset 0 -1px 0 transparent,
+    0 0 0 0.5px rgb(var(--anwyn-button-shade) / 0.4),
+    0 0.5px 1px rgb(var(--anwyn-button-shade) / 0.25),
+    0 0.1em 0.2em -0.1em rgb(var(--anwyn-button-shade) / 0.3);
+  transition-duration: 90ms;
+}
+.anwyn-button[data-anwyn-tone="soft"]:active:not(:disabled, [aria-disabled="true"])::before {
+  opacity: 0.16;
+}
+.anwyn-button[data-anwyn-tone="plain"]:active:not(:disabled, [aria-disabled="true"])::before {
+  opacity: 0.1;
+}
+
+.anwyn-button:focus-visible {
+  outline: 2px solid var(--anwyn-button-ring);
+  outline-offset: 3px;
+}
+.anwyn-button:disabled,
+.anwyn-button[aria-disabled="true"] {
+  cursor: default;
+}
+.anwyn-button:disabled {
+  opacity: 0.42;
+}
+.anwyn-button:disabled::after {
+  display: none;
+}
+
+/* The words keep their place while the mark shows, so the button never changes size. */
+.anwyn-button-words {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  transition:
+    opacity 200ms ease,
+    translate 380ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    filter 200ms ease;
+}
+.anwyn-button-words > svg {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+.anwyn-button:not([data-anwyn-state="idle"]) > .anwyn-button-words {
+  opacity: 0;
+  translate: 0 -0.5em;
+  filter: blur(2px);
+}
+
+.anwyn-button-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  translate: 0 0.5em;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    translate 380ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.anwyn-button:not([data-anwyn-state="idle"]) > .anwyn-button-mark {
+  opacity: 1;
+  translate: 0 0;
+}
+.anwyn-button-mark > svg {
+  width: 1.55em;
+  height: 1.55em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-button-ring {
+  transform-origin: 12px 12px;
+  stroke-dasharray: 26 74;
+  transition: stroke-dasharray 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* It goes on turning as it closes: a closed ring looks still, so there's no jump. */
+.anwyn-button:not([data-anwyn-state="idle"]) .anwyn-button-ring {
+  animation: anwyn-button-turn 850ms linear infinite;
+}
+.anwyn-button:is([data-anwyn-state="done"], [data-anwyn-state="failed"]) .anwyn-button-ring {
+  stroke-dasharray: 100 0;
+  animation-iteration-count: 2;
+}
+.anwyn-button-tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.anwyn-button[data-anwyn-state="done"] .anwyn-button-tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 300ms cubic-bezier(0.3, 0.7, 0.3, 1) 220ms,
+    opacity 1ms linear 220ms;
+}
+.anwyn-button-bang {
+  opacity: 0;
+}
+.anwyn-button[data-anwyn-state="failed"] .anwyn-button-bang {
+  opacity: 1;
+  transition: opacity 160ms ease 220ms;
+}
+.anwyn-button[data-anwyn-state="failed"] {
+  animation: anwyn-button-no 380ms ease-in-out 120ms;
+}
+
+@keyframes anwyn-button-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes anwyn-button-no {
+  20% {
+    translate: -0.2em 0;
+  }
+  45% {
+    translate: 0.16em 0;
+  }
+  70% {
+    translate: -0.08em 0;
+  }
+}
+
+/* A fingertip needs 44px, however small the button is drawn. */
+@media (pointer: coarse) {
+  .anwyn-button-mark::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 44px);
+    translate: 0 -50%;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-button,
+  .anwyn-button *,
+  .anwyn-button::before,
+  .anwyn-button::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .anwyn-button:active:not(:disabled, [aria-disabled="true"]) {
+    scale: none;
+  }
+}
+
+/* High contrast mode drops backgrounds and shadows, so the edge has to be a real border. */
+@media (forced-colors: active) {
+  .anwyn-button {
+    border: 1px solid ButtonBorder;
+    color: ButtonText;
+  }
+  .anwyn-button::before,
+  .anwyn-button::after {
+    display: none;
+  }
+}

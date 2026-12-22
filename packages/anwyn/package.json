@@ -50,6 +50,11 @@
     "*.css"
   ],
   "exports": {
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./button.css": "./dist/button.css",
     "./reading-line": {
       "types": "./dist/reading-line.d.ts",
       "import": "./dist/reading-line.js"

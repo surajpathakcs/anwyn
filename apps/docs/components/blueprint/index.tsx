@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { Slug } from "@/content/pieces";
 import { AnatomyBlueprint } from "./anatomy";
+import { ButtonBlueprint } from "./button";
 import { DevelopBlueprint } from "./develop";
 import { DustBlueprint } from "./dust";
 import { HoloCardBlueprint } from "./holo-card";
@@ -12,6 +13,7 @@ import { RoseBlueprint } from "./rose";
 import { SundialBlueprint } from "./sundial";
 
 export const drawings: Record<Slug, () => ReactElement> = {
+  button: ButtonBlueprint,
   rose: RoseBlueprint,
   pond: PondBlueprint,
   dust: DustBlueprint,

@@ -76,6 +76,11 @@ describe("sundial", () => {
     await page.waitForTimeout(300);
     assert.notEqual(await shadowD(page), before);
     await page.mouse.move(box.x - 40, box.y - 40);
+    // Back at the start first: a slow machine can take a while to notice the pointer has left.
+    await page.waitForFunction(
+      (d) => document.querySelector(".anwyn-sundial-shadow path")?.getAttribute("d") === d,
+      before,
+    );
     await untilAsleep(page);
     assert.equal(await valueNow(page), 900);
     assert.equal(await framesDuring(page, 400), 0);

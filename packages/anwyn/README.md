@@ -12,6 +12,20 @@ Anwyn needs React 19 or later.
 
 ## Components
 
+### Button
+
+The everyday button, made with care: an edge that catches the light, a press you can feel. Return a promise from `onClick` and it shows a ring, then a tick, without changing size. Give it an `href` and it's a link.
+
+```tsx
+import { Button } from "anwyn/button";
+import "anwyn/button.css";
+
+<Button onClick={() => saveProfile()}>Save changes</Button>
+<Button tone="soft" href="/pricing">See pricing</Button>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/button)
+
 ### Reading line
 
 Where you are in a long read. A glowing pixel rides a line down the article's sections, lighting each one as it passes. On narrow screens it becomes a slim bar across the top.

@@ -1,5 +1,6 @@
 import { createRoot, type Root } from "react-dom/client";
 import { createElement, type ComponentType, type ReactNode } from "react";
+import { Button } from "../../dist/button.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
@@ -14,6 +15,7 @@ import { Anatomy } from "../../dist/anatomy.js";
 // The harness passes loosely typed fixture props to every piece, so the typed components are
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
+  button: Button,
   "reading-line": ReadingLine,
   rose: Rose,
   "holo-card": HoloCard,
@@ -136,6 +138,7 @@ const defaults: Record<string, Record<string, unknown>> = {
   sundial: { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu" },
   "lit-text": { children: "The difference between something good and something great is attention to detail." },
   anatomy: { show: "always", children: "$box" },
+  button: { children: "Save changes" },
   rose: {},
   "holo-card": { label: "Fixture", children: "Card" },
   "reading-line": {},

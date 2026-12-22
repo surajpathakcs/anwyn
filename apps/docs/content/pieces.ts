@@ -1,7 +1,22 @@
 export type Slug =
-  "rose" | "pond" | "dust" | "develop" | "letter" | "holo-card" | "sundial" | "reading-line" | "lit-text" | "anatomy";
+  | "button"
+  | "rose"
+  | "pond"
+  | "dust"
+  | "develop"
+  | "letter"
+  | "holo-card"
+  | "sundial"
+  | "reading-line"
+  | "lit-text"
+  | "anatomy";
 
 export const pieces: { slug: Slug; name: string; blurb: string }[] = [
+  {
+    slug: "button",
+    name: "Button",
+    blurb: "The everyday button, made with care. Hand it a promise and it shows the work without changing size.",
+  },
   {
     slug: "rose",
     name: "Rose",
