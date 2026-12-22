@@ -7,10 +7,11 @@
 
 :where(.anwyn-sundial) {
   --anwyn-sundial-size: 22rem;
-  --anwyn-sundial-rim: #d9d3c6;
-  --anwyn-sundial-face-hi: #f3efe7;
-  --anwyn-sundial-face-lo: #ddd6c8;
-  --anwyn-sundial-line: #b9b09f;
+  --anwyn-sundial-rim: #f1ede5;
+  --anwyn-sundial-face-hi: #fbf9f4;
+  --anwyn-sundial-face-lo: #ebe6dc;
+  --anwyn-sundial-line: #a89f8e;
+  --anwyn-sundial-font: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --anwyn-sundial-ink: #5f5748;
   --anwyn-sundial-shadow: rgb(40 34 26 / 0.42);
   --anwyn-sundial-pin: #8a6a3c;
@@ -19,10 +20,10 @@
   --anwyn-sundial-caption: currentColor;
   --anwyn-sundial-ring-focus: currentColor;
   @variant anwyn-dark {
-    --anwyn-sundial-rim: #2a2925;
-    --anwyn-sundial-face-hi: #45423b;
-    --anwyn-sundial-face-lo: #312f2a;
-    --anwyn-sundial-line: #5a554b;
+    --anwyn-sundial-rim: #1f1e1b;
+    --anwyn-sundial-face-hi: #34322d;
+    --anwyn-sundial-face-lo: #262521;
+    --anwyn-sundial-line: #6a6458;
     --anwyn-sundial-ink: #b8af9d;
     --anwyn-sundial-shadow: rgb(0 0 0 / 0.55);
     --anwyn-sundial-pin: #9a7a48;
@@ -65,26 +66,54 @@
 .anwyn-sundial-stop-hi { stop-color: var(--anwyn-sundial-face-hi); }
 .anwyn-sundial-stop-lo { stop-color: var(--anwyn-sundial-face-lo); }
 .anwyn-sundial-ring { fill: none; stroke: var(--anwyn-sundial-line); stroke-width: 0.6; }
-.anwyn-sundial-north {
+.anwyn-sundial-ring-dashed { stroke-dasharray: 2 3; }
+.anwyn-sundial-bezel circle { fill: none; stroke: var(--anwyn-sundial-ink); stroke-width: 0.7; opacity: 0.55; }
+.anwyn-sundial-bezel line { stroke: var(--anwyn-sundial-ink); stroke-width: 0.5; opacity: 0.45; }
+.anwyn-sundial-bezel .anwyn-sundial-mark-major { stroke-width: 0.9; opacity: 0.75; }
+.anwyn-sundial-bearing {
   fill: var(--anwyn-sundial-ink);
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-family: var(--anwyn-sundial-font);
+  font-size: 7px;
+  letter-spacing: 0.4px;
   text-anchor: middle;
   dominant-baseline: central;
-  opacity: 0.7;
+  opacity: 0.6;
 }
+.anwyn-sundial-north {
+  fill: var(--anwyn-sundial-ink);
+  font-family: var(--anwyn-sundial-font);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0.8;
+}
+.anwyn-sundial-cardinal { font-weight: 400; opacity: 0.5; }
+/* The maker's line, engraved in the empty half of the face: the place and its coordinates. */
+.anwyn-sundial-inscription {
+  fill: var(--anwyn-sundial-ink);
+  font-family: var(--anwyn-sundial-font);
+  font-size: 8px;
+  letter-spacing: 2.4px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0.55;
+}
+.anwyn-sundial-coords { font-size: 6.5px; letter-spacing: 1px; opacity: 0.4; }
 .anwyn-sundial-curve {
   fill: none;
   stroke: var(--anwyn-sundial-line);
   stroke-width: 0.8;
+  stroke-dasharray: 3 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.anwyn-sundial-hour line { stroke: var(--anwyn-sundial-ink); stroke-width: 0.8; stroke-linecap: round; }
-.anwyn-sundial-hour-major line { stroke-width: 1.6; }
+.anwyn-sundial-hour line { stroke: var(--anwyn-sundial-ink); stroke-width: 0.7; stroke-linecap: round; opacity: 0.8; }
+.anwyn-sundial-hour-major line { stroke-width: 1.3; opacity: 1; }
 .anwyn-sundial-hour text {
   fill: var(--anwyn-sundial-ink);
-  font-size: 11px;
+  font-family: var(--anwyn-sundial-font);
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
   dominant-baseline: central;
@@ -112,4 +141,6 @@
 /* Small dials keep only every third hour's number. */
 @container (max-width: 280px) {
   .anwyn-sundial-label-minor { display: none; }
+  .anwyn-sundial-bearing { display: none; }
+  .anwyn-sundial-coords { display: none; }
 }

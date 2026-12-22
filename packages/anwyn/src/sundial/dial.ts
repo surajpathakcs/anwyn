@@ -138,3 +138,51 @@ const POINTS = ["north", "north-east", "east", "south-east", "south", "south-wes
 /** The compass word for a bearing in degrees clockwise from north. */
 export const compass = (azDeg: number): string => POINTS[Math.round((((azDeg % 360) + 360) % 360) / 45) % 8];
 
+
+/** One mark on the bezel's fixed degree scale (compass bearings, north up, clockwise). */
+export interface ScaleMark {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  major: boolean;
+}
+
+/** One bearing number on the bezel, set along the circle. */
+export interface ScaleLabel {
+  x: number;
+  y: number;
+  rotate: number;
+  text: string;
+}
+
+export const BEZEL_IN = 176; // inner line of the bezel; the degree scale sits between it and RIM
+export const SCALE_LABEL_R = 192; // bearing numbers, just outside the rim
+export const POINT_R = 167; // N, E, S, W
+
+const at = (deg: number, r: number): { x: number; y: number } => {
+  const a = (deg * Math.PI) / 180;
+  return { x: round2(Math.sin(a) * r), y: round2(-Math.cos(a) * r) };
+};
+
+/** The bezel's degree scale: a mark every 5°, a long one every 30°. Fixed geometry, the same on server and client. */
+export const SCALE_MARKS: readonly ScaleMark[] = Array.from({ length: 72 }, (_, i) => {
+  const deg = i * 5;
+  const major = deg % 30 === 0;
+  const a = at(deg, BEZEL_IN);
+  const b = at(deg, major ? RIM : BEZEL_IN + 3.5);
+  return { x1: a.x, y1: a.y, x2: b.x, y2: b.y, major };
+});
+
+/** Bearing numbers every 30°, upright along the circle (north is lettered instead). */
+export const SCALE_LABELS: readonly ScaleLabel[] = Array.from({ length: 11 }, (_, i) => {
+  const deg = (i + 1) * 30;
+  const p = at(deg, SCALE_LABEL_R);
+  return { x: p.x, y: p.y, rotate: deg > 90 && deg < 270 ? deg - 180 : deg, text: String(deg).padStart(3, "0") };
+});
+
+/** The four cardinal letters, inside the bezel. */
+export const CARDINALS: readonly ScaleLabel[] = (["N", "E", "S", "W"] as const).map((text, i) => {
+  const p = at(i * 90, POINT_R);
+  return { x: p.x, y: p.y, rotate: 0, text };
+});

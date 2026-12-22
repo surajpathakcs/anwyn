@@ -8,7 +8,7 @@ export function PondBlueprint(): ReactElement {
   for (let x = 212; x <= 304; x += 2) pts.push([x, surface(x)]);
   const ys = surface(266);
   return (
-    <Sheet note="≤ 30k cells · 60 hz · damping 0.985 · δ = ∇h × 18px">
+    <Sheet note="≤ 30k cells · 60 hz · damping 0.978 · δ = ∇h × 18px">
       <Frame x={24} y={20} w={172} h={144} i={0} />
       <Handles x={24} y={20} w={172} h={144} />
       {[1, 2, 3, 4, 5, 6].map((k) => (

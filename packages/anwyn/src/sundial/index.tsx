@@ -10,7 +10,7 @@ import { DEG, clamp, damp, lerp, smoothstep } from "../internal/math";
 import { useReducedMotion, type Theme } from "../internal/media";
 import { useLatest, useMergedRefs } from "../internal/ref";
 import { subscribeScrollFrame } from "../internal/scroll";
-import { REACH, compass, dialDay, shadowLength, shadowPath, type DialDay } from "./dial";
+import { REACH, compass, dialDay, shadowLength, shadowPath, type DialDay, CARDINALS, SCALE_LABELS, SCALE_MARKS } from "./dial";
 import { sunDay, sunPosition, type SunPosition } from "./sun";
 import { makeZone, type Zone } from "./zone";
 
@@ -548,11 +548,32 @@ export function Sundial({
           </filter>
         </defs>
         <circle className="anwyn-sundial-rim" r="184" />
+        <g className="anwyn-sundial-bezel">
+          <circle r="184" />
+          <circle r="176" />
+          {SCALE_MARKS.map((m, i) => (
+            <line key={i} x1={m.x1} y1={m.y1} x2={m.x2} y2={m.y2} className={m.major ? "anwyn-sundial-mark-major" : undefined} />
+          ))}
+        </g>
+        {SCALE_LABELS.map((l) => (
+          <text key={l.text} className="anwyn-sundial-bearing" x={l.x} y={l.y} transform={`rotate(${String(l.rotate)} ${String(l.x)} ${String(l.y)})`}>
+            {l.text}
+          </text>
+        ))}
         <circle className="anwyn-sundial-face" r="160" fill={`url(#${uid}-face)`} />
-        <circle className="anwyn-sundial-ring" r="156" />
-        <circle className="anwyn-sundial-ring" r="132" />
-        <text className="anwyn-sundial-north" y="-172">
-          N
+        <circle className="anwyn-sundial-ring" r="160" />
+        <circle className="anwyn-sundial-ring anwyn-sundial-ring-dashed" r="132" />
+        {CARDINALS.map((c) => (
+          <text key={c.text} className={cx("anwyn-sundial-north", c.text !== "N" && "anwyn-sundial-cardinal")} x={c.x} y={c.y}>
+            {c.text}
+          </text>
+        ))}
+        {/* Engraved on the side the noon shadow never reaches: south of the pin up north, north of it down south. */}
+        <text className="anwyn-sundial-inscription" y={lat < 0 ? -106 : 92}>
+          {place.toUpperCase()}
+        </text>
+        <text className="anwyn-sundial-inscription anwyn-sundial-coords" y={lat < 0 ? -92 : 106}>
+          {`${Math.abs(lat).toFixed(2)}° ${lat < 0 ? "S" : "N"} · ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? "W" : "E"}`}
         </text>
         {days ? (
           <>

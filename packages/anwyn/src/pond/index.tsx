@@ -133,7 +133,7 @@ function runPond(o: Run): () => void {
   };
 
   const begin = (): (() => void) => {
-    const made = createPondGL(canvas, contentMode);
+    const made = createPondGL(canvas, !contentMode);
     if ("error" in made) {
       if (made.error === "shader") warnOnce("pond-gl", "Pond couldn't start WebGL; showing the still picture.");
       fail("fallback");

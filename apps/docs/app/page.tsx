@@ -15,8 +15,8 @@ export default function Home() {
 
         <h2 className="mt-20 text-sm font-medium uppercase tracking-widest text-muted">Components</h2>
       </div>
-      <div className="mx-auto w-full max-w-[68rem] px-6">
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto w-full max-w-[52rem] px-6">
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2">
           {pieces.map(({ slug, name, blurb }) => (
             <li key={slug}>
               <Link
