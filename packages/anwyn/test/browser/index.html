@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>anwyn harness</title>
+    <script>
+      // Counts animation frames requested, so tests can tell when a piece sleeps.
+      window.__frames = 0;
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (cb) => {
+        window.__frames++;
+        return raf(cb);
+      };
+    </script>
+    <link rel="stylesheet" href="/pkg/reading-line.css" />
+    <link rel="stylesheet" href="/pkg/holo-card.css" />
+    <link rel="stylesheet" href="/pkg/dust.css" />
+    <link rel="stylesheet" href="/pkg/develop.css" />
+    <link rel="stylesheet" href="/pkg/pond.css" />
+    <link rel="stylesheet" href="/pkg/letter.css" />
+    <link rel="stylesheet" href="/pkg/sundial.css" />
+    <link rel="stylesheet" href="/pkg/lit-text.css" />
+    <link rel="stylesheet" href="/pkg/anatomy.css" />
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+      #spacer-top, #spacer-bottom { height: 150vh; }
+      #stage { width: 480px; margin: 0 auto; }
+    </style>
+  </head>
+  <body>
+    <div id="spacer-top"></div>
+    <div id="stage"></div>
+    <div id="spacer-bottom"></div>
+    <script type="module" src="/dist/harness.js"></script>
+  </body>
+</html>

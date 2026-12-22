@@ -1,0 +1,14 @@
+export type Slug = "rose" | "pond" | "dust" | "develop" | "letter" | "holo-card" | "sundial" | "reading-line" | "lit-text" | "anatomy";
+
+export const pieces: { slug: Slug; name: string; blurb: string }[] = [
+  { slug: "rose", name: "Rose", blurb: "A rose drawn from one equation, in small squares. Drag to turn it, click to let it wither." },
+  { slug: "pond", name: "Pond", blurb: "A photo under still water. Your pointer leaves ripples; a click drops a stone." },
+  { slug: "dust", name: "Dust", blurb: "A picture made of small squares. Move over it and they blow aside like dust." },
+  { slug: "develop", name: "Develop", blurb: "Instant photos on a table that develop as you reach them. Pick one up and toss it." },
+  { slug: "letter", name: "Letter", blurb: "Your words in a letter folded in three and sealed with wax. It opens as you reach it." },
+  { slug: "holo-card", name: "Holo card", blurb: "Holographic trading cards with your content on them, alone or as a hand you can hold up." },
+  { slug: "sundial", name: "Sundial", blurb: "The real sun's shadow for any place on Earth, right now. Scrub through the day." },
+  { slug: "reading-line", name: "Reading line", blurb: "Where you are in a long read: a glowing pixel rides a line past each section." },
+  { slug: "lit-text", name: "Lit text", blurb: "Text that lights up word by word as you scroll past it." },
+  { slug: "anatomy", name: "Anatomy", blurb: "Wrap any element and its real measurements are drawn over it: size, padding and gaps." },
+];

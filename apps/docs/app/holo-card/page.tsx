@@ -1,57 +1,13 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
+
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export const metadata: Metadata = {
   title: "Holo card",
   description: "Holographic trading cards with your content on them, alone or as a hand you can hold up.",
 };
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-code px-5 py-4 font-mono text-[13px] leading-6">
-      <code>{children.trim()}</code>
-    </pre>
-  );
-}
-
-function C({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>;
-}
-
-function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-left text-sm">
-        <thead className="text-muted">
-          <tr className="border-b border-rule">
-            {head.map((h) => (
-              <th key={h} className="py-2 pr-6 font-normal">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-b border-rule align-top">
-              {row.map((cell, j) => (
-                <td key={j} className="py-3 pr-6 leading-6">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const h2 = "mt-20 text-2xl font-medium tracking-tight";
-const h3 = "mt-10 text-lg font-medium tracking-tight";
-const p = "mt-4 leading-7 text-foreground/85";
 
 /* Sample data. In your app this comes from wherever your content lives. */
 const plants = [
@@ -139,13 +95,9 @@ function PlantFace({ plant, i }: { plant: Plant; i: number }) {
 
 export default function HoloCardPage() {
   return (
-    <main className="mx-auto w-full max-w-[52rem] flex-1 px-6 pb-32 pt-16">
-      <p className="text-sm uppercase tracking-widest text-muted">Component</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight">Holo card</h1>
-      <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Holographic trading cards with your content on them. They tilt toward the pointer and the foil follows it. Use
-        one on its own, or deal a hand of them and hold one up to look at.
-      </p>
+    <DocPage>
+      <DocHeader name="Holo card">Holographic trading cards with your content on them. They tilt toward the pointer and the foil follows it. Use
+        one on its own, or deal a hand of them and hold one up to look at.</DocHeader>
 
       <p className="mt-10 text-sm text-muted">
         <span className="lg:hidden">Swipe through, tap one to hold it up.</span>
@@ -158,6 +110,8 @@ export default function HoloCardPage() {
           </HoloCard>
         ))}
       </HoloHand>
+
+      <Blueprint slug="holo-card">Four layers over your content: sheen, face, foil and glare. The pointer sets the tilt and where the light falls.</Blueprint>
 
       <h2 className={h2}>How it works</h2>
       <p className={p}>
@@ -209,6 +163,7 @@ export function ProfileCard() {
       <Code>{`
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export function Plants({ plants }) {
   return (
@@ -323,6 +278,6 @@ export function Plants({ plants }) {
         With reduced motion on, cards still tilt with the pointer but without easing, the sheen and screens stay
         still, and a held card appears in the middle at once instead of flying there.
       </p>
-    </main>
+    </DocPage>
   );
 }

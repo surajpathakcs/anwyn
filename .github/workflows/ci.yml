@@ -1,0 +1,39 @@
+# Type-checks, lints, tests and builds on every push to master and every pull request.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build -w anwyn
+
+      # GitHub's Ubuntu image has Google Chrome installed; the tests never download a browser.
+      - run: npm run test:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - run: npm run build -w docs

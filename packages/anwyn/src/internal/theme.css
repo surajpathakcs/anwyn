@@ -1,0 +1,17 @@
+/*
+ * Anwyn · shared theme variant. Imported at the top of every themed piece's stylesheet:
+ *   @import "../internal/theme.css";
+ * Then inside a rule:  @variant anwyn-dark { --anwyn-x-y: <dark value>; }
+ * Applies when data-anwyn-theme="dark", or "auto" while the system prefers dark.
+ * Emits no CSS by itself.
+ */
+@custom-variant anwyn-dark {
+  &:where([data-anwyn-theme="dark"]) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-anwyn-theme="auto"]) {
+      @slot;
+    }
+  }
+}

@@ -1,68 +1,22 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Rose } from "anwyn/rose";
+
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export const metadata: Metadata = {
   title: "Rose",
   description: "A rose drawn from one equation, in small squares. Drag to turn it, click to let it wither.",
 };
 
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-code px-5 py-4 font-mono text-[13px] leading-6">
-      <code>{children.trim()}</code>
-    </pre>
-  );
-}
-
-function C({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>;
-}
-
-function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-left text-sm">
-        <thead className="text-muted">
-          <tr className="border-b border-rule">
-            {head.map((h) => (
-              <th key={h} className="py-2 pr-6 font-normal">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-b border-rule align-top">
-              {row.map((cell, j) => (
-                <td key={j} className="py-3 pr-6 leading-6">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const h2 = "mt-20 text-2xl font-medium tracking-tight";
-const h3 = "mt-10 text-lg font-medium tracking-tight";
-const p = "mt-4 leading-7 text-foreground/85";
-
 export default function RosePage() {
   return (
-    <main className="mx-auto w-full max-w-[52rem] flex-1 px-6 pb-32 pt-16">
-      <p className="text-sm uppercase tracking-widest text-muted">Component</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight">Rose</h1>
-      <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        A rose drawn from one equation, as a grid of small squares. Move your pointer near it, drag it to turn it, or
-        click it and watch it wither.
-      </p>
+    <DocPage>
+      <DocHeader name="Rose">A rose drawn from one equation, as a grid of small squares. Move your pointer near it, drag it to turn it, or
+        click it and watch it wither.</DocHeader>
 
       <Rose className="mx-auto mt-10 w-full max-w-[22rem]" />
+
+      <Blueprint slug="rose">The petals are one parametric surface, lit and sorted into a grid; each square is one cell.</Blueprint>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -89,6 +43,7 @@ export default function RosePage() {
       <h2 className={h2}>Usage</h2>
       <Code>{`
 import { Rose } from "anwyn/rose";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export default function Hero() {
   return <Rose className="w-full max-w-sm" />;
@@ -162,6 +117,6 @@ export default function Hero() {
         With reduced motion on, it&apos;s drawn once, fully open and still. It doesn&apos;t turn, lean, blow away or
         wither.
       </p>
-    </main>
+    </DocPage>
   );
 }

@@ -1,0 +1,97 @@
+/* Blueprint drawings: a spec-sheet language for the docs. Light and dark follow the system. */
+.blueprint {
+  --blueprint-paper: #f6f4ee;
+  --blueprint-line: #5f5c55;
+  --blueprint-ink: #9a968d;
+  --blueprint-faint: #d9d5cb;
+  --blueprint-label: #6b675f;
+  --blueprint-accent: #6d8fb3;
+  --blueprint-accent-soft: rgb(109 143 179 / 0.12);
+  --blueprint-handle: #ffffff;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+  .blueprint {
+    --blueprint-paper: #171715;
+    --blueprint-line: #b4b0a7;
+    --blueprint-ink: #625f58;
+    --blueprint-faint: #2c2b28;
+    --blueprint-label: #8f8b83;
+    --blueprint-accent: #8eabc9;
+    --blueprint-accent-soft: rgb(142 171 201 / 0.14);
+    --blueprint-handle: #171715;
+  }
+}
+
+.blueprint-frame {
+  aspect-ratio: 320 / 200;
+  border-radius: 0.6rem;
+  background: var(--blueprint-paper, #f6f4ee);
+  overflow: hidden;
+}
+.blueprint-frame-page {
+  max-width: 36rem;
+  margin-inline: auto;
+  border: 1px solid var(--color-rule, #e7e5e0);
+}
+@media (prefers-color-scheme: dark) {
+  .blueprint-frame { background: #171715; }
+}
+
+.blueprint :is(.bp-obj, .bp-key, .bp-keydash, .bp-dim, .bp-con, .bp-pad, .bp-grid) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blueprint .bp-obj { stroke: var(--blueprint-line); stroke-width: 1.1; }
+.blueprint .bp-key { stroke: var(--blueprint-accent); stroke-width: 1.1; }
+.blueprint .bp-keydash { stroke: var(--blueprint-accent); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.blueprint .bp-dim { stroke: var(--blueprint-ink); stroke-width: 0.6; }
+.blueprint .bp-con { stroke: var(--blueprint-ink); stroke-width: 0.6; stroke-dasharray: 2 2; }
+.blueprint .bp-pad { stroke: var(--blueprint-ink); stroke-width: 0.6; stroke-dasharray: 3 2; }
+.blueprint .bp-grid { stroke: var(--blueprint-faint); stroke-width: 0.4; }
+.blueprint .bp-tick { stroke: var(--blueprint-ink); stroke-width: 0.4; }
+.blueprint .bp-fill { fill: var(--blueprint-faint); }
+.blueprint .bp-fill-line { fill: var(--blueprint-line); }
+.blueprint .bp-fill-soft { fill: var(--blueprint-accent-soft); }
+.blueprint .bp-fill-key { fill: var(--blueprint-accent); }
+.blueprint .bp-dot { fill: var(--blueprint-ink); }
+.blueprint .bp-handle { fill: var(--blueprint-handle); stroke: var(--blueprint-accent); stroke-width: 0.8; }
+
+.blueprint text {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  fill: var(--blueprint-label);
+  paint-order: stroke;
+  stroke: var(--blueprint-paper);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.blueprint .bp-label, .blueprint .bp-note { font-size: 6.5px; }
+.blueprint .bp-small { font-size: 5px; }
+
+/* Solid strokes trace in; everything else fades in after them. */
+.blueprint .bp-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.blueprint-card:hover, .blueprint-card:focus-visible, .blueprint-frame-page:hover) .bp-draw {
+    animation: blueprint-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  :is(.blueprint-card:hover, .blueprint-card:focus-visible, .blueprint-frame-page:hover) .bp-fade {
+    animation: blueprint-fade 500ms ease both;
+    animation-delay: calc(300ms + var(--i, 0) * 45ms);
+  }
+}
+
+@keyframes blueprint-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes blueprint-fade {
+  from { opacity: 0; }
+}

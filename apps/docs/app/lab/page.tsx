@@ -7,6 +7,7 @@ import { Pond } from "./_sketches/pond";
 import { Letter } from "./_sketches/letter";
 import { Sundial } from "./_sketches/sundial";
 import { LitText } from "./_sketches/lit-text";
+import { PhotoCredits } from "../_site/doc";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -77,6 +78,7 @@ export default function Lab() {
           <LitText lines={["The difference between", "something good", "and something great", "is attention to detail."]} />
         </div>
       </Exhibit>
+      <PhotoCredits files={["p1043.jpg", "p1015.jpg", "p1018.jpg", "p1039.jpg", "p10.jpg", "p29.jpg", "p1050.jpg"]} />
     </main>
   );
 }

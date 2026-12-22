@@ -1,69 +1,26 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
+
+import { Blueprint, C, Code, DocHeader, Table, p } from "../_site/doc";
 
 export const metadata: Metadata = {
   title: "Reading line",
   description: "Where you are in a long read: a glowing pixel rides a line past each section.",
 };
 
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-code px-5 py-4 font-mono text-[13px] leading-6">
-      <code>{children.trim()}</code>
-    </pre>
-  );
-}
-
-function C({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>;
-}
-
-function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-left text-sm">
-        <thead className="text-muted">
-          <tr className="border-b border-rule">
-            {head.map((h) => (
-              <th key={h} className="py-2 pr-6 font-normal">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-b border-rule align-top">
-              {row.map((cell, j) => (
-                <td key={j} className="py-3 pr-6 leading-6">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 const h2 = "mt-20 text-2xl font-medium tracking-tight scroll-mt-24";
 const h3 = "mt-10 text-lg font-medium tracking-tight scroll-mt-24";
-const p = "mt-4 leading-7 text-foreground/85";
 
 export default function ReadingLinePage() {
   return (
     <main className="mx-auto w-full max-w-[52rem] flex-1 px-6 pb-[60vh] pt-16">
       <ReadingLine target="main article" />
       <article>
-        <p className="text-sm uppercase tracking-widest text-muted">Component</p>
-        <h1 className="mt-3 text-4xl font-medium tracking-tight">Reading line</h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-          Where you are in a long read. A glowing pixel rides a line down the article&apos;s sections, lighting each
-          one as it passes. It&apos;s running on this page: scroll, and watch the left edge.
-        </p>
+        <DocHeader name="Reading line">Where you are in a long read. A glowing pixel rides a line down the article&apos;s sections, lighting each
+          one as it passes. It&apos;s running on this page: scroll, and watch the left edge.</DocHeader>
+
+        <Blueprint slug="reading-line">Each heading&apos;s mark sits on one line; the pixel moves between marks as fast as you read between headings.</Blueprint>
 
         <h2 className={h2}>What it does</h2>
         <p className={p}>
@@ -102,6 +59,7 @@ export default function ReadingLinePage() {
         <Code>{`
 import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
+import { Blueprint, C, Code, DocHeader, Table, p } from "../_site/doc";
 
 export default function Post() {
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./_site/blueprint/blueprint.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,14 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Anwyn
           </Link>
           <nav className="flex gap-6 text-sm text-muted">
-            <Link href="/reading-line" className="transition-colors hover:text-foreground">
-              Reading line
-            </Link>
-            <Link href="/rose" className="transition-colors hover:text-foreground">
-              Rose
-            </Link>
-            <Link href="/holo-card" className="transition-colors hover:text-foreground">
-              Holo card
+            <Link href="/" className="transition-colors hover:text-foreground">
+              Components
             </Link>
             <Link href="/lab" className="transition-colors hover:text-foreground">
               Lab

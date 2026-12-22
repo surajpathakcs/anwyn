@@ -1,0 +1,200 @@
+import { createRoot, type Root } from "react-dom/client";
+import { createElement, type ComponentType, type ReactNode } from "react";
+import { ReadingLine } from "../../dist/reading-line.js";
+import { Rose } from "../../dist/rose.js";
+import { HoloCard } from "../../dist/holo-card.js";
+import { Dust } from "../../dist/dust.js";
+import { Develop } from "../../dist/develop.js";
+import { Pond } from "../../dist/pond.js";
+import { Letter } from "../../dist/letter.js";
+import { Sundial } from "../../dist/sundial.js";
+import { LitText } from "../../dist/lit-text.js";
+import { Anatomy } from "../../dist/anatomy.js";
+
+// The harness passes loosely typed fixture props to every piece, so the typed components are
+// cast once here. The tests, not the compiler, check that the props are right.
+const pieces = {
+  "reading-line": ReadingLine,
+  rose: Rose,
+  "holo-card": HoloCard,
+  dust: Dust,
+  develop: Develop,
+  pond: Pond,
+  letter: Letter,
+  sundial: Sundial,
+  "lit-text": LitText,
+  anatomy: Anatomy,
+} as unknown as Record<string, ComponentType<Record<string, unknown>>>;
+
+// A copy of mulberry32 (the harness can't import internal/).
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const photoCache = new Map<number, Promise<string>>();
+function photo(i: number): Promise<string> {
+  let p = photoCache.get(i);
+  if (!p) {
+    p = new Promise<string>((resolve, reject) => {
+      const portrait = i % 2 === 0;
+      const w = portrait ? 900 : 1100;
+      const h = portrait ? 1100 : 900;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return reject(new Error("no 2d context"));
+      const hue = (200 + i * 23) % 360;
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, `hsl(${hue} 40% 78%)`);
+      sky.addColorStop(1, `hsl(${hue} 40% 92%)`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.fillStyle = `hsl(${hue} 30% ${55 - layer * 14}%)`;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        const base = h * (0.55 + layer * 0.14);
+        for (let x = 0; x <= w; x += 20) {
+          ctx.lineTo(x, base + Math.sin(x * 0.012 + layer * 2 + i) * 40 + Math.sin(x * 0.031 + layer) * 14);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      const rnd = mulberry32(i + 1);
+      for (let k = 0; k < 400; k++) {
+        const g = Math.floor(rnd() * 255);
+        ctx.fillStyle = `rgb(${g} ${g} ${g} / 0.5)`;
+        ctx.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3);
+      }
+      canvas.toBlob((blob) => (blob ? resolve(URL.createObjectURL(blob)) : reject(new Error("toBlob failed"))), "image/jpeg", 0.9);
+    });
+    photoCache.set(i, p);
+  }
+  return p;
+}
+
+const SENTENCE =
+  "Thank you for coming all this way down the page. I make small, careful things for the web, and I would love to hear what you are making. Write any time; I read every letter.";
+
+const box: ReactNode = (
+  <div id="box" style={{ display: "flex", gap: 16, padding: "24px 32px", width: 320, boxSizing: "border-box", background: "#e8e6e0" }}>
+    <div id="box-a" style={{ width: 64, height: 48, background: "#c9c5bb" }} />
+    <div id="box-b" style={{ width: 64, height: 48, background: "#c9c5bb" }} />
+    <div id="box-c" data-anwyn-measure="third" style={{ width: 64, height: 48, background: "#c9c5bb" }} />
+  </div>
+);
+
+async function substitute(value: unknown): Promise<unknown> {
+  if (typeof value === "string") {
+    const ph = /^\$photo:(\d+)$/.exec(value);
+    if (ph) return photo(Number(ph[1]));
+    const tx = /^\$text:(\d+)$/.exec(value);
+    if (tx) {
+      return Array.from({ length: Number(tx[1]) }, (_, k) => createElement("p", { key: k }, SENTENCE));
+    }
+    if (value === "$box") return box;
+    return value;
+  }
+  if (Array.isArray(value)) return Promise.all(value.map(substitute));
+  if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) out[k] = await substitute(v);
+    return out;
+  }
+  return value;
+}
+
+const range = [0, 1, 2, 3, 4];
+const defaults: Record<string, Record<string, unknown>> = {
+  dust: { src: "$photo:0", alt: "Fixture" },
+  develop: { photos: range.map((i) => ({ src: "$photo:" + i, alt: "Fixture " + i, caption: "caption " + i })) },
+  pond: { src: "$photo:1", alt: "Fixture" },
+  letter: { children: "$text:3", seal: "A" },
+  sundial: { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu" },
+  "lit-text": { children: "The difference between something good and something great is attention to detail." },
+  anatomy: { show: "always", children: "$box" },
+  rose: {},
+  "holo-card": { label: "Fixture", children: "Card" },
+  "reading-line": {},
+};
+
+interface MountOptions {
+  width?: number;
+  scrollIntoView?: boolean;
+}
+
+let root: Root | null = null;
+let articleRoot: Root | null = null;
+
+function unmount(): void {
+  root?.unmount();
+  articleRoot?.unmount();
+  root = null;
+  articleRoot = null;
+  document.getElementById("article-host")?.remove();
+}
+
+async function mount(name: string, props?: Record<string, unknown>, options: MountOptions = {}): Promise<void> {
+  unmount();
+  const stage = document.getElementById("stage");
+  const Piece = pieces[name];
+  if (!stage || !Piece) throw new Error(`unknown piece ${name}`);
+  stage.style.width = `${options.width ?? 480}px`;
+  const resolved = (await substitute(props ?? defaults[name] ?? {})) as Record<string, unknown>;
+  root = createRoot(stage);
+  root.render(createElement(Piece, resolved));
+  if (name === "reading-line") {
+    const host = document.createElement("div");
+    host.id = "article-host";
+    document.body.insertBefore(host, document.getElementById("spacer-bottom"));
+    articleRoot = createRoot(host);
+    articleRoot.render(
+      <article>
+        {["One", "Two", "Three"].map((t) => (
+          <section key={t}>
+            <h2>{t}</h2>
+            <p>{SENTENCE}</p>
+            <p>{SENTENCE}</p>
+          </section>
+        ))}
+      </article>,
+    );
+  }
+  await new Promise<void>((r) => requestAnimationFrame(() => r()));
+  if (options.scrollIntoView ?? true) {
+    const rect = stage.getBoundingClientRect();
+    window.scrollTo(0, window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2);
+  }
+}
+
+window.__anwyn = {
+  mount,
+  unmount,
+  resetFrames: () => {
+    window.__frames = 0;
+  },
+  frames: () => window.__frames,
+  ready: true,
+};
+
+declare global {
+  interface Window {
+    __frames: number;
+    __anwyn: {
+      mount(name: string, props?: Record<string, unknown>, options?: MountOptions): Promise<void>;
+      unmount(): void;
+      resetFrames(): void;
+      frames(): number;
+      ready: boolean;
+    };
+  }
+}

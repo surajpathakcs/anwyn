@@ -22,7 +22,14 @@
       "@/*": ["./*"],
       "anwyn/reading-line": ["../../packages/anwyn/src/reading-line/index.tsx"],
       "anwyn/rose": ["../../packages/anwyn/src/rose/index.tsx"],
-      "anwyn/holo-card": ["../../packages/anwyn/src/holo-card/index.tsx"]
+      "anwyn/holo-card": ["../../packages/anwyn/src/holo-card/index.tsx"],
+      "anwyn/dust": ["../../packages/anwyn/src/dust/index.tsx"],
+      "anwyn/develop": ["../../packages/anwyn/src/develop/index.tsx"],
+      "anwyn/pond": ["../../packages/anwyn/src/pond/index.tsx"],
+      "anwyn/letter": ["../../packages/anwyn/src/letter/index.tsx"],
+      "anwyn/sundial": ["../../packages/anwyn/src/sundial/index.tsx"],
+      "anwyn/lit-text": ["../../packages/anwyn/src/lit-text/index.tsx"],
+      "anwyn/anatomy": ["../../packages/anwyn/src/anatomy/index.tsx"]
     }
   },
   "include": [
