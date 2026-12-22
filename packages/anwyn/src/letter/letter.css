@@ -1,6 +1,253 @@
-/* Anwyn · Letter. Placeholder until the piece is built. */
+/*
+ * Anwyn · Letter. A letter folded in three and sealed with wax.
+ * Geometry is all percentages of the sheet: the top third is 0.88 of the others so the seal can sit on its edge.
+ * JS writes only the two flap angles, the light on each face and the cast shadows, while they move.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-letter) {
+  --anwyn-letter-width: 28rem;
+  --anwyn-letter-min-height: 16rem;
+  --anwyn-letter-pad: clamp(1.25rem, 7cqi, 2.25rem);
+  --anwyn-letter-paper: #f7f3ea;
+  --anwyn-letter-back: #ece6d8;
+  --anwyn-letter-ink: #2c2a26;
+  --anwyn-letter-font: inherit;
+  --anwyn-letter-wax: #8e2b22;
+  --anwyn-letter-shade: rgb(38 30 22);
+  --anwyn-letter-light: rgb(255 252 244);
+  --anwyn-letter-crease: rgb(38 30 22 / 0.09);
+  --anwyn-letter-drop: 0 1px 1px rgb(38 30 22 / 0.08), 0 10px 26px -12px rgb(38 30 22 / 0.32);
+  --anwyn-letter-perspective: 1800px;
+  --anwyn-letter-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  @variant anwyn-dark {
+    --anwyn-letter-paper: #dcd5c7;
+    --anwyn-letter-back: #cfc8b9;
+    --anwyn-letter-wax: #7a241d;
+    --anwyn-letter-drop: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 30px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
 .anwyn-letter {
+  /* Set by JS while moving; these are the resting (open) values. */
+  --anwyn-letter-top: 0deg;
+  --anwyn-letter-bottom: 0deg;
+  --anwyn-letter-crack: 0;
+  position: relative;
   display: block;
+  width: var(--anwyn-letter-width);
+  max-width: 100%;
+  container-type: inline-size;
+  color: var(--anwyn-letter-ink);
+  font-family: var(--anwyn-letter-font);
+}
+
+.anwyn-letter-stage {
+  position: relative;
+  perspective: var(--anwyn-letter-perspective);
+  perspective-origin: 50% 40%;
+}
+
+/* The real content: in flow, sets the height. */
+.anwyn-letter-sheet,
+.anwyn-letter-copy {
+  box-sizing: border-box;
+  min-height: var(--anwyn-letter-min-height);
+  padding: var(--anwyn-letter-pad);
+}
+.anwyn-letter-sheet {
+  position: relative;
+  outline: none;
+}
+
+/* Paper, shared by the middle and every flap face. */
+.anwyn-letter-mid,
+.anwyn-letter-face,
+.anwyn-letter-back {
+  background-color: var(--anwyn-letter-paper);
+  background-image:
+    var(--anwyn-letter-grain),
+    radial-gradient(140% 100% at 50% 0%, color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent), transparent 62%);
+  box-shadow: var(--anwyn-letter-drop);
+}
+.anwyn-letter-back {
+  background-color: var(--anwyn-letter-back);
+}
+
+.anwyn-letter-mid {
+  position: absolute;
+  inset: 30.5556% 0 34.7222%;
+}
+
+.anwyn-letter-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform-style: preserve-3d;
+}
+.anwyn-letter-top {
+  top: 0;
+  height: 30.5556%;
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(-1 * var(--anwyn-letter-top)));
+}
+.anwyn-letter-bottom {
+  top: 65.2778%;
+  height: 34.7222%;
+  transform-origin: 50% 0%;
+  transform: rotateX(var(--anwyn-letter-bottom));
+}
+
+.anwyn-letter-face,
+.anwyn-letter-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.anwyn-letter-face {
+  overflow: hidden;
+}
+.anwyn-letter-back {
+  transform: rotateX(180deg);
+  /* The wax hangs past the top flap's edge. */
+  overflow: visible;
+}
+
+/* Each flap shows its third of a full-height copy of the page. */
+.anwyn-letter-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  user-select: none;
+}
+.anwyn-letter-top .anwyn-letter-copy {
+  top: 0;
+  height: 327.2727%; /* 100 / 30.5556 */
+}
+.anwyn-letter-bottom .anwyn-letter-copy {
+  top: -188%; /* -65.2778 / 34.7222 */
+  height: 288%; /* 100 / 34.7222 */
+}
+
+/* Light on each face, driven by JS while a flap turns. */
+.anwyn-letter-shade,
+.anwyn-letter-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.anwyn-letter-shade {
+  background: var(--anwyn-letter-shade);
+}
+.anwyn-letter-glint {
+  background: var(--anwyn-letter-light);
+}
+
+/* Shadows the flaps cast on the middle while they stand up. */
+.anwyn-letter-cast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 45%;
+  opacity: 0;
+  pointer-events: none;
+}
+.anwyn-letter-cast-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--anwyn-letter-shade), transparent);
+}
+.anwyn-letter-cast-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--anwyn-letter-shade), transparent);
+}
+
+/* Not fully open: the live content shows only in the middle third, under the flaps. */
+.anwyn-letter:is([data-anwyn-state="folded"], [data-anwyn-state="opening"], [data-anwyn-state="folding"]) .anwyn-letter-sheet {
+  clip-path: inset(30.5556% 0 34.7222%);
+}
+
+/* Fully open: the flaps step aside and the live sheet is the letter. */
+.anwyn-letter:is([data-anwyn-state="open"], [data-anwyn-state="still"]) :is(.anwyn-letter-flap, .anwyn-letter-mid) {
+  visibility: hidden;
+}
+/* The open sheet is paper itself, with the two creases it keeps (setting background-image replaces the list, so the paper layers repeat). */
+.anwyn-letter:is([data-anwyn-state="open"], [data-anwyn-state="still"]) .anwyn-letter-sheet {
+  background-color: var(--anwyn-letter-paper);
+  box-shadow: var(--anwyn-letter-drop);
+  background-image:
+    linear-gradient(to bottom, transparent calc(30.5556% - 1px), var(--anwyn-letter-crease) calc(30.5556% - 1px), var(--anwyn-letter-crease) 30.5556%, color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 30.5556%, transparent calc(30.5556% + 1px)),
+    linear-gradient(to bottom, transparent calc(65.2778% - 1px), var(--anwyn-letter-crease) calc(65.2778% - 1px), var(--anwyn-letter-crease) 65.2778%, color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 65.2778%, transparent calc(65.2778% + 1px)),
+    var(--anwyn-letter-grain),
+    radial-gradient(140% 100% at 50% 0%, color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent), transparent 62%);
+}
+
+/* Folded: the packet is the flaps (180deg). These are the server-rendered angles. */
+.anwyn-letter[data-anwyn-state="folded"] {
+  --anwyn-letter-top: 180deg;
+  --anwyn-letter-bottom: 180deg;
+}
+.anwyn-letter[data-anwyn-cracked] {
+  --anwyn-letter-crack: 1;
+}
+
+/* The wax: one blob, drawn twice and broken along the top flap's edge. */
+.anwyn-letter-wax {
+  position: absolute;
+  left: 50%;
+  width: clamp(40px, 14cqi, 60px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 49% 51% 47% 53% / 52% 47% 53% 48%;
+  background: radial-gradient(circle at 36% 30%,
+    color-mix(in oklab, var(--anwyn-letter-wax) 62%, var(--anwyn-letter-light)) 0,
+    var(--anwyn-letter-wax) 42%,
+    color-mix(in oklab, var(--anwyn-letter-wax) 72%, var(--anwyn-letter-shade)) 100%);
+  box-shadow:
+    inset 0 0 0 clamp(4px, 1.4cqi, 6px) color-mix(in oklab, var(--anwyn-letter-wax) 88%, var(--anwyn-letter-shade)),
+    inset 0 1px 1px color-mix(in oklab, var(--anwyn-letter-light) 40%, transparent);
+  filter: drop-shadow(0 1px 1.2px rgb(38 30 22 / 0.35));
+}
+/* On the top flap's back: centred on its free edge (the back's bottom edge). */
+.anwyn-letter-wax-upper {
+  bottom: 0;
+  transform: translate(-50%, 50%) translateY(calc(-1px * var(--anwyn-letter-crack))) rotate(calc(-2deg * var(--anwyn-letter-crack)));
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 92% 54%, 84% 47%, 75% 55%, 66% 48%, 58% 53%, 50% 46%, 41% 54%, 33% 47%, 25% 55%, 16% 48%, 8% 53%, 0 49%);
+}
+/* On the bottom flap's back: at 88% of its height, which is the top flap's edge when folded.
+   Its crack line sits 1.5% higher so the two halves overlap and show no seam while whole. */
+.anwyn-letter-wax-lower {
+  top: 88%;
+  transform: translate(-50%, -50%) translateY(calc(0.6px * var(--anwyn-letter-crack)));
+  clip-path: polygon(0 47.5%, 8% 51.5%, 16% 46.5%, 25% 53.5%, 33% 45.5%, 41% 52.5%, 50% 44.5%, 58% 51.5%, 66% 46.5%, 75% 53.5%, 84% 45.5%, 92% 52.5%, 100% 48.5%, 100% 100%, 0 100%);
+}
+.anwyn-letter-mark {
+  font: italic 600 clamp(16px, 5.6cqi, 24px) / 1 Georgia, "Times New Roman", serif;
+  color: color-mix(in oklab, var(--anwyn-letter-wax) 70%, var(--anwyn-letter-shade));
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--anwyn-letter-wax) 55%, var(--anwyn-letter-light));
+  user-select: none;
+}
+
+@media (scripting: none) {
+  .anwyn-letter .anwyn-letter-sheet {
+    clip-path: none;
+    background-color: var(--anwyn-letter-paper);
+    box-shadow: var(--anwyn-letter-drop);
+  }
+  .anwyn-letter :is(.anwyn-letter-flap, .anwyn-letter-mid) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-letter .anwyn-letter-sheet {
+    clip-path: none;
+    background-color: var(--anwyn-letter-paper);
+    box-shadow: var(--anwyn-letter-drop);
+  }
+  .anwyn-letter :is(.anwyn-letter-flap, .anwyn-letter-mid) {
+    visibility: hidden;
+  }
 }

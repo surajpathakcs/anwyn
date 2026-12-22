@@ -1,6 +1,67 @@
-/* Anwyn · Dust. Placeholder until the piece is built. */
+/*
+ * Anwyn · Dust. A picture made of small squares.
+ * The <img> sets the size (and stays in the accessibility tree); the canvas draws the squares over it
+ * and spills past its edges by --anwyn-dust-spill so blown dust stays visible.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-dust) {
+  --anwyn-dust-spill: 64px;
+  --anwyn-dust-ring: currentColor;
+  --anwyn-dust-focus: 50% 50%;
+}
+
 .anwyn-dust {
+  position: relative;
   display: block;
+  touch-action: pan-y;
+}
+
+.anwyn-dust[data-anwyn-touch="blow"] {
+  touch-action: none;
+}
+
+.anwyn-dust-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--anwyn-dust-focus);
+  user-select: none;
+}
+
+/* The canvas takes over once it has drawn. The <img> stays for screen readers (opacity, not visibility). */
+.anwyn-dust:is([data-anwyn-state="ready"], [data-anwyn-state="still"]) > .anwyn-dust-img {
+  opacity: 0;
+}
+
+.anwyn-dust-canvas {
+  position: absolute;
+  inset: calc(-1 * var(--anwyn-dust-spill));
+  width: calc(100% + 2 * var(--anwyn-dust-spill));
+  height: calc(100% + 2 * var(--anwyn-dust-spill));
+  pointer-events: none;
+}
+
+.anwyn-dust-hit {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anwyn-dust-hit:focus-visible {
+  outline: 2px solid var(--anwyn-dust-ring);
+  outline-offset: 4px;
+}
+
+/* No JavaScript: the plain picture. */
+@media (scripting: none) {
+  .anwyn-dust-canvas {
+    display: none;
+  }
 }

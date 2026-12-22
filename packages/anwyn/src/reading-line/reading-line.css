@@ -6,15 +6,14 @@
  * Override any --anwyn-rl-* variable on .anwyn-rl to restyle it.
  */
 
-.anwyn-rl,
-.anwyn-rl-bar {
+:where(.anwyn-rl, .anwyn-rl-bar) {
   --anwyn-rl-c1: #3b32e8;
   --anwyn-rl-c2: #c63fc8;
   --anwyn-rl-c3: #ff7a3d;
   --anwyn-rl-hi: #ffae5c;
 }
 
-.anwyn-rl {
+:where(.anwyn-rl) {
   /* The column the article sits in: the rail sits just left of it. */
   --anwyn-rl-column: 52rem;
   --anwyn-rl-top: 8rem;
@@ -27,6 +26,9 @@
   /* The inside of an unread mark: set it to the page's background. */
   --anwyn-rl-bg: Canvas;
   --anwyn-rl-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.anwyn-rl {
   display: none;
 }
 

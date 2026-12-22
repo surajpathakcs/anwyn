@@ -10,7 +10,7 @@
 
 /* ─── The card ─────────────────────────────── */
 
-.anwyn-hc {
+:where(.anwyn-hc) {
   --anwyn-hc-mx: 50%;
   --anwyn-hc-my: 50%;
   --anwyn-hc-rx: 0deg;
@@ -28,6 +28,16 @@
   --anwyn-hc-foil-strength: 0.42;
   --anwyn-hc-sheen: rgba(255, 224, 176, 0.18);
   --anwyn-hc-sheen-2: rgba(244, 63, 142, 0.14);
+  --anwyn-hc-rim-hi: rgba(255, 255, 255, 0.35);
+  --anwyn-hc-rim-lo: rgba(255, 255, 255, 0.06);
+  --anwyn-hc-rim-end: rgba(255, 255, 255, 0.08);
+  --anwyn-hc-glare: rgba(255, 255, 255, 0.55);
+  --anwyn-hc-glare-soft: rgba(255, 255, 255, 0.12);
+  --anwyn-hc-glyph: #fff4e6;
+  --anwyn-hc-glyph-glow: rgba(255, 224, 176, 0.65);
+}
+
+.anwyn-hc {
   position: relative;
   width: var(--anwyn-hc-width);
   aspect-ratio: 5 / 7;
@@ -58,10 +68,10 @@
   padding: 1px;
   background: linear-gradient(
     calc(110deg + var(--anwyn-hc-rx) * 4),
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0.06) 40%,
+    var(--anwyn-hc-rim-hi),
+    var(--anwyn-hc-rim-lo) 40%,
     var(--anwyn-hc-edge) 70%,
-    rgba(255, 255, 255, 0.08)
+    var(--anwyn-hc-rim-end)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -125,8 +135,8 @@
 .anwyn-hc-glare {
   background: radial-gradient(
     farthest-corner circle at var(--anwyn-hc-mx) var(--anwyn-hc-my),
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.12) 28%,
+    var(--anwyn-hc-glare) 0%,
+    var(--anwyn-hc-glare-soft) 28%,
     transparent 62%
   );
   mix-blend-mode: overlay;
@@ -136,10 +146,13 @@
 
 /* ─── The screen: a little panel of squares ─── */
 
-.anwyn-hc-screen {
+:where(.anwyn-hc-screen) {
   --anwyn-hc-art: radial-gradient(circle at 30% 25%, #ffae5c, transparent 45%), linear-gradient(135deg, #1a1466, #7b3bf2 45%, #f43f8e);
   /* The lines between the squares: the card's own background colour by default. */
   --anwyn-hc-grid: #0e0b1f;
+}
+
+.anwyn-hc-screen {
   position: relative;
   height: 10.5em;
   flex: none;
@@ -156,8 +169,8 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: #fff4e6;
-  filter: drop-shadow(0 0 0.8em rgba(255, 224, 176, 0.65));
+  color: var(--anwyn-hc-glyph);
+  filter: drop-shadow(0 0 0.8em var(--anwyn-hc-glyph-glow));
   transform: translate(calc((var(--anwyn-hc-mx) - 50%) * -0.02), calc((var(--anwyn-hc-my) - 50%) * -0.04));
 }
 
@@ -184,13 +197,17 @@
 /* ─── The hand ─────────────────────────────── */
 
 /* Below 1024px: a row to swipe through. */
-.anwyn-hh {
+:where(.anwyn-hh) {
   --anwyn-hh-scale: 1;
   /* The focus ring: a gap in the page's background colour, then the ring. */
   --anwyn-hh-ring: #ff7a3d;
   --anwyn-hh-bg: Canvas;
   --anwyn-hh-backdrop: rgba(8, 6, 20, 0.55);
   --anwyn-hh-z: 70;
+  --anwyn-hh-hint: rgba(255, 255, 255, 0.6);
+}
+
+.anwyn-hh {
   position: relative;
   display: flex;
   gap: 1.6em;
@@ -342,7 +359,7 @@
   margin: 0;
   text-align: center;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--anwyn-hh-hint);
 }
 
 @keyframes anwyn-hh-fade {

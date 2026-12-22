@@ -1,6 +1,74 @@
-/* Anwyn · Pond. Placeholder until the piece is built. */
+/*
+ * Anwyn · Pond. A picture (or content) under still water.
+ * The canvas draws the water over the <img> with WebGL; over children it draws only the light.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-pond) {
+  --anwyn-pond-tint: rgb(52 84 78);
+  --anwyn-pond-tint-amount: 0.06;
+  --anwyn-pond-glint: #fffaf0;
+  --anwyn-pond-glint-amount: 0.5;
+  --anwyn-pond-shade: #0d1a1a;
+  --anwyn-pond-shade-amount: 0.35;
+  --anwyn-pond-radius: 0px;
+  --anwyn-pond-ring: currentColor;
+  --anwyn-pond-focus: 50% 50%;
+  @variant anwyn-dark {
+    --anwyn-pond-tint: rgb(14 30 32);
+    --anwyn-pond-tint-amount: 0.1;
+    --anwyn-pond-glint: #dfeae6;
+    --anwyn-pond-glint-amount: 0.35;
+    --anwyn-pond-shade: #000a0c;
+    --anwyn-pond-shade-amount: 0.45;
+  }
+}
+
 .anwyn-pond {
+  position: relative;
   display: block;
+  overflow: hidden;
+  border-radius: var(--anwyn-pond-radius);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anwyn-pond[data-anwyn-touch="ripple"] {
+  touch-action: none;
+}
+
+.anwyn-pond-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--anwyn-pond-focus);
+  user-select: none;
+}
+
+.anwyn-pond:is([data-anwyn-state="ready"], [data-anwyn-state="still"]) > .anwyn-pond-img {
+  opacity: 0;
+}
+
+.anwyn-pond-content {
+  position: relative;
+}
+
+.anwyn-pond-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.anwyn-pond:has(> .anwyn-pond-hit:focus-visible) {
+  outline: 2px solid var(--anwyn-pond-ring);
+  outline-offset: 4px;
+}
+
+@media (scripting: none) {
+  .anwyn-pond-canvas {
+    display: none;
+  }
 }

@@ -1,3 +1,4 @@
+import * as nodeTimers from "node:timers";
 // Controllable fakes for the browser APIs the pieces use, for jsdom tests.
 
 type Cb = (...args: never[]) => unknown;
@@ -225,10 +226,12 @@ export function installStubs(): void {
   };
 
   // Timer tracking.
-  real.setTimeout = window.setTimeout.bind(window);
-  real.clearTimeout = window.clearTimeout.bind(window);
-  real.setInterval = window.setInterval.bind(window);
-  real.clearInterval = window.clearInterval.bind(window);
+  // Node's own timers, not jsdom's: jsdom's timers call the global setTimeout internally, which is
+  // the wrapper below, so wrapping them recursed forever (e.g. on element.focus()).
+  real.setTimeout = nodeTimers.setTimeout as unknown as typeof setTimeout;
+  real.clearTimeout = nodeTimers.clearTimeout as unknown as typeof clearTimeout;
+  real.setInterval = nodeTimers.setInterval as unknown as typeof setInterval;
+  real.clearInterval = nodeTimers.clearInterval as unknown as typeof clearInterval;
   w.setTimeout = ((fn: Cb, ms?: number, ...args: never[]) => {
     const id: unknown = real.setTimeout?.(() => {
       timers.delete(id);

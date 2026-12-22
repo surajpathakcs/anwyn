@@ -69,24 +69,6 @@ export default defineConfig([
     languageOptions: { globals: { process: "readonly", console: "readonly" } },
     rules: { "no-console": "off" },
   },
-  // TEMP until F2 retrofit: the three existing components predate the strict rules. F2 fixes the code and removes this block.
-  {
-    files: ["src/reading-line/**", "src/rose/**", "src/holo-card/**"],
-    rules: {
-      "no-restricted-syntax": "warn",
-      eqeqeq: "warn",
-      "react-hooks/refs": "warn",
-      "@typescript-eslint/no-unused-vars": "warn",
-      "@typescript-eslint/no-unnecessary-type-assertion": "warn",
-      "@typescript-eslint/no-unnecessary-condition": "warn",
-      "@typescript-eslint/consistent-type-definitions": "warn",
-      "@typescript-eslint/no-confusing-void-expression": "warn",
-      "@typescript-eslint/prefer-nullish-coalescing": "warn",
-      "@typescript-eslint/prefer-optional-chain": "warn",
-      "@typescript-eslint/no-non-null-assertion": "warn",
-      "@typescript-eslint/no-empty-function": "warn",
-    },
-  },
   {
     files: ["**/*.mjs", "test/browser/**"],
     extends: [tseslint.configs.disableTypeChecked],

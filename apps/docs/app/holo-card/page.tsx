@@ -246,7 +246,8 @@ export function Plants({ plants }) {
       <p className={p}>
         Set any of these variables on a card (with <C>style</C> or a class), or on <C>.anwyn-hc</C> to change every
         card. A held card is drawn at the end of the page, outside the hand, so style cards on the cards themselves
-        rather than on the hand.
+        rather than on the hand. The holo card is a physical object, a dark foil card, so it keeps one look in both
+        light and dark pages and takes no <C>theme</C> prop.
       </p>
       <Table
         head={["Variable", "Default", "What it sets"]}
@@ -259,10 +260,14 @@ export function Plants({ plants }) {
           [<C key="v">--anwyn-hc-foil-strength</C>, <C key="d">0.42</C>, "How strongly the rainbow foil shows."],
           [<C key="v">--anwyn-hc-edge</C>, "warm orange", "The colour the foil edge catches."],
           [<C key="v">--anwyn-hc-grid</C>, <C key="d">#0e0b1f</C>, "The lines between a screen's squares. Match it to your card's background."],
+          [<C key="v">--anwyn-hc-rim-hi</C>, "white at 35%", "The bright end of the thin edge. Its other stops are --anwyn-hc-rim-lo and --anwyn-hc-rim-end."],
+          [<C key="v">--anwyn-hc-glare</C>, "white at 55%", "The glare under the pointer. --anwyn-hc-glare-soft is its soft outer ring."],
+          [<C key="v">--anwyn-hc-glyph</C>, <C key="d">#fff4e6</C>, "The colour of what you put on a screen. --anwyn-hc-glyph-glow is the glow around it."],
           [<C key="v">--anwyn-hh-scale</C>, <C key="d">1</C>, "The size of a hand's cards."],
           [<C key="v">--anwyn-hh-ring</C>, "orange", "The focus ring around a card in a hand."],
           [<C key="v">--anwyn-hh-bg</C>, <C key="d">Canvas</C>, "The gap inside the focus ring: your page's background."],
           [<C key="v">--anwyn-hh-backdrop</C>, "dim violet", "Behind a held card."],
+          [<C key="v">--anwyn-hh-hint</C>, "white at 60%", "The hint under a held card."],
         ]}
       />
 

@@ -1,6 +1,12 @@
 "use client";
 
-import { type CSSProperties, type MouseEvent, type RefObject, useEffect, useRef, useState } from "react";
+import { type ComponentPropsWithRef, type CSSProperties, type MouseEvent, type RefObject, useEffect, useRef, useState } from "react";
+import { cx } from "../internal/cx";
+import { clamp } from "../internal/math";
+import { useMergedRefs } from "../internal/ref";
+import { ROSE } from "./colours";
+
+export { ROSE } from "./colours";
 
 /**
  * Where you are in a long read. On wide screens, a line down the left with the article's sections
@@ -10,8 +16,10 @@ import { type CSSProperties, type MouseEvent, type RefObject, useEffect, useRef,
  *
  * Reads the h2s (sections) and h3s (subsections) of the article. Import its styles once:
  * `import "anwyn/reading-line.css"`.
+ *
+ * Root props go to the rail (`<nav>`); the narrow-screen bar is decorative and takes no props.
  */
-export interface ReadingLineProps {
+export interface ReadingLineProps extends Omit<ComponentPropsWithRef<"nav">, "children"> {
   /** The article to follow: a CSS selector or a ref. Defaults to the page's first `article`. */
   target?: string | RefObject<HTMLElement | null>;
   /** Where the reading line sits, in px from the top of the window. A section counts as being read once its heading is above it. Default 100. */
@@ -22,28 +30,16 @@ export interface ReadingLineProps {
   palette?: readonly string[];
   /** The accessible name of the contents list. Default "Contents". */
   label?: string;
-  className?: string;
-  style?: CSSProperties;
 }
 
-type Heading = { at: number; id: string; text: string };
-type Section = Heading & { subs: Heading[] };
-
-/** The rose's colours, from shadow to highlight. */
-export const ROSE = [
-  "#3B32E8",
-  "#5A34EC",
-  "#7B3BF2",
-  "#A03CD6",
-  "#C63FC8",
-  "#E03FA8",
-  "#F43F8E",
-  "#FF4D5E",
-  "#FF6A3A",
-  "#FF7A3D",
-  "#FF9548",
-  "#FFAE5C",
-] as const;
+interface Heading {
+  at: number;
+  id: string;
+  text: string;
+}
+interface Section extends Heading {
+  subs: Heading[];
+}
 
 /** A heading's id from its text, as most Markdown renderers make them. */
 function slug(text: string) {
@@ -55,8 +51,6 @@ function slug(text: string) {
     .replace(/[\s_]+/g, "-");
 }
 
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 
 function find(target: ReadingLineProps["target"]): HTMLElement | null {
   if (!target) return document.querySelector("article");
@@ -72,6 +66,9 @@ export function ReadingLine({
   label = "Contents",
   className,
   style,
+  ref,
+  "aria-label": ariaLabel,
+  ...rest
 }: ReadingLineProps) {
   const [sections, setSections] = useState<Section[]>([]);
   // The heading being read, as an index into all headings in order; -1 before the first.
@@ -79,6 +76,7 @@ export function ReadingLine({
   const [article, setArticle] = useState<HTMLElement | null>(null);
 
   const rail = useRef<HTMLElement>(null);
+  const railRef = useMergedRefs(rail, ref);
   const scroller = useRef<HTMLDivElement>(null);
   const map = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLDivElement>(null);
@@ -89,16 +87,18 @@ export function ReadingLine({
   const bar = useRef<HTMLDivElement>(null);
   const marks = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // Find the article and read its sections, giving any heading without an id one.
+  // Find the article and read its sections, giving any heading without an id one. Scans again
+  // (debounced) when the article's content changes.
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const el = find(target);
-      setArticle(el);
-      if (!el) return;
+    let timer = 0;
+    let observer: MutationObserver | undefined;
+    let key = "";
+    const scan = (el: HTMLElement) => {
       const taken = new Set<string>();
       const found: Section[] = [];
+      let last: Section | undefined;
       el.querySelectorAll("h2, h3").forEach((h, at) => {
-        const text = h.textContent?.trim() ?? "";
+        const text = h.textContent.trim();
         if (!h.id) {
           const base = slug(text) || "section";
           let id = base;
@@ -108,26 +108,53 @@ export function ReadingLine({
         taken.add(h.id);
         const heading = { at, id: h.id, text };
         // A subsection before any section is shown as a section.
-        if (h.tagName === "H3" && found.length) found[found.length - 1].subs.push(heading);
-        else found.push({ ...heading, subs: [] });
+        if (h.tagName === "H3" && last) last.subs.push(heading);
+        else found.push((last = { ...heading, subs: [] }));
       });
-      setSections(found);
+      const next = found.flatMap((sec) => [sec, ...sec.subs]).map((h) => `${h.id}|${h.text}`).join("\n");
+      if (next !== key) {
+        key = next;
+        setSections(found);
+      }
+    };
+    const frame = requestAnimationFrame(() => {
+      const el = find(target);
+      setArticle(el);
+      if (!el) return;
+      scan(el);
+      observer = new MutationObserver(() => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          scan(el);
+        }, 200);
+      });
+      observer.observe(el, { childList: true, subtree: true, characterData: true });
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, [target]);
 
   // Follow the scroll.
   useEffect(() => {
     if (!article) return;
     const headings = sections.flatMap((sec) => [sec, ...sec.subs]).map((h) => document.getElementById(h.id));
-    if (headings.some((h) => !h)) return;
-    const words = article.innerText.split(/\s+/).length;
+    const found: HTMLElement[] = [];
+    for (const h of headings) {
+      if (!h) return;
+      found.push(h);
+    }
 
+    let words = 1;
     let tops: number[] = [];
     let end = 0;
     const measure = () => {
       const y = window.scrollY;
-      tops = headings.map((h) => h!.getBoundingClientRect().top + y);
+      // innerText skips hidden text; jsdom has none, so it falls back to textContent.
+      words = (article.innerText || article.textContent).split(/\s+/).length;
+      tops = found.map((h) => h.getBoundingClientRect().top + y);
       end = article.getBoundingClientRect().bottom + y;
     };
 
@@ -166,7 +193,7 @@ export function ReadingLine({
       // The pixel on the line: between the marks of the heading being read and the next one, as far
       // along as the reading line is between those two headings in the article.
       const m = map.current;
-      if (m && m.offsetParent && n) {
+      if (m?.offsetParent && n) {
         const box = m.getBoundingClientRect();
         const mark = (i: number) => {
           const r = marks.current[i]?.getBoundingClientRect();
@@ -264,7 +291,7 @@ export function ReadingLine({
   return (
     <>
       {sections.length > 0 && (
-        <nav ref={rail} className={cx("anwyn-rl", className)} style={colours} aria-label={label}>
+        <nav {...rest} ref={railRef} className={cx("anwyn-rl", className)} style={colours} aria-label={ariaLabel ?? label}>
           <div ref={scroller} className="anwyn-rl-scroller" data-lenis-prevent>
             <div ref={map} className="anwyn-rl-map">
               <div className="anwyn-rl-track" aria-hidden>

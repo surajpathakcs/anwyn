@@ -1,6 +1,14 @@
 'use client';
 
-import { type CSSProperties, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { type ComponentPropsWithRef, useEffect, useMemo, useRef } from 'react';
+import { warnOnce } from '../internal/dev';
+import { createLoop } from '../internal/loop';
+import { observeCanvasSize } from '../internal/canvas';
+import { observeInView } from '../internal/in-view';
+import { clamp, easeInOutCubic, lerp, TAU } from '../internal/math';
+import { useColorScheme, useReducedMotion } from '../internal/media';
+import { subscribeScrollFrame } from '../internal/scroll';
+import { DRIED, lut, PALETTES, SHADES } from './colours';
 
 /*
  * A rose drawn from one equation, shown as a grid of small squares.
@@ -23,31 +31,10 @@ const VIEW_LEFT = (-COLS * UNIT) / 2;
 const VIEW_TOP = 1.55;
 const REACH = 56; // pointer radius, in CSS px
 const RIM = 0.08; // depth step that counts as a petal's edge
-const TAU = Math.PI * 2;
 const FADE = 'linear-gradient(to bottom, black 78%, transparent)'; // the stem trails off
-const WIND: [number, number] = [0.8, -0.6]; // the way dust blows off it
+const WIND: Readonly<[number, number]> = [0.8, -0.6]; // the way dust blows off it
 
-// Shadow → highlight. Cool, deep shadows against warm, saturated light: the aurora is pale,
-// soft and peach, so the rose is dark where it's dark, fully saturated, and its shadows sit
-// opposite the aurora's hue. On paper it stops at orange, since cream would vanish there.
-const PALETTES = {
-  light: ['#24177A', '#3B32E8', '#6A35EE', '#B530C2', '#E8327E', '#FF3F5A', '#FF6A3A', '#FF8F3A'],
-  dark: ['#1A1466', '#3B32E8', '#7B3BF2', '#C63FC8', '#F43F8E', '#FF4D5E', '#FF7A3D', '#FFAE5C', '#FFE0B0'],
-};
-// What it dries to as it withers: deep burgundy into rust, dark enough to hold on paper.
-const DRIED = ['#24100F', '#3E1A1C', '#5C2427', '#7A3330', '#94463A', '#A85E48', '#B8775A', '#C48F6E'];
-const SHADES = 64; // per gradient; a cell's key is its shade, plus SHADES once it has dried
-const lut = (stops: string[]) =>
-  Array.from({ length: SHADES }, (_, i) => {
-    const at = (i / (SHADES - 1)) * (stops.length - 1);
-    const k = Math.min(stops.length - 2, Math.floor(at));
-    const f = at - k;
-    const rgb = (h: string) => [1, 3, 5].map((j) => parseInt(h.slice(j, j + 2), 16));
-    const a = rgb(stops[k]);
-    const b = rgb(stops[k + 1]);
-    return `rgb(${a.map((x, j) => Math.round(x + (b[j] - x) * f)).join(',')})`;
-  });
-const LUTS = { light: lut(PALETTES.light), dark: lut(PALETTES.dark), dried: lut(DRIED) };
+const LUTS: Readonly<Record<'light' | 'dark' | 'dried', readonly string[]>> = { light: lut(PALETTES.light), dark: lut(PALETTES.dark), dried: lut(DRIED) };
 
 type V3 = [number, number, number];
 const norm = (v: V3): V3 => {
@@ -57,10 +44,10 @@ const norm = (v: V3): V3 => {
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
 // Lit from the upper left, in front.
-const LIGHT = norm([-0.45, 0.6, 0.66]);
-const GLINT = norm([LIGHT[0], LIGHT[1], LIGHT[2] + 1]);
+const LIGHT: Readonly<V3> = norm([-0.45, 0.6, 0.66]);
+const GLINT: Readonly<V3> = norm([LIGHT[0], LIGHT[1], LIGHT[2] + 1]);
 
-type Surface = {
+interface Surface {
   n: number;
   albedo: number;
   x: Float32Array;
@@ -72,7 +59,7 @@ type Surface = {
   ao: Float32Array;
   petal?: Int16Array; // which petal each point belongs to, on the head
   dry?: Float32Array; // how early each point dries as it withers, 0 → 1 (edges and tips first)
-};
+}
 
 function surface(n: number, albedo: number): Surface {
   const f = () => new Float32Array(n);
@@ -196,6 +183,8 @@ const NA = 16;
 
 /** Fills the stem, which thins and wrinkles a little as it dries. */
 function stem(s: Surface, line: Curve, wilt: number) {
+  const dry = s.dry;
+  if (!dry) return;
   for (let i = 0; i < NS; i++) {
     const f = i / (NS - 1);
     const c = line.along(f);
@@ -212,20 +201,22 @@ function stem(s: Surface, line: Curve, wilt: number) {
       s.x[k] = c[0] + s.nx[k] * r;
       s.y[k] = c[1] + s.ny[k] * r;
       s.z[k] = c[2] + s.nz[k] * r;
-      s.dry![k] = 0.25 + 0.55 * (1 - f); // from the top down
+      dry[k] = 0.25 + 0.55 * (1 - f); // from the top down
     }
   }
 }
 
 const NU = 56;
 const NV = 34;
-const LEAVES: { f: number; dir: V3; length: number; width: number }[] = [
+const LEAVES: readonly { readonly f: number; readonly dir: Readonly<V3>; readonly length: number; readonly width: number }[] = [
   { f: 0.58, dir: [-0.9, -0.2, 0.45], length: 1, width: 0.36 },
   { f: 0.8, dir: [0.9, -0.2, 0.35], length: 0.85, width: 0.3 },
 ];
 
 /** Fills a leaf off the stem, folded along its midrib. Wilting, it hangs, curls in and crinkles. */
 function leaf(s: Surface, line: Curve, spec: (typeof LEAVES)[number], wilt: number) {
+  const dry = s.dry;
+  if (!dry) return;
   const b = line.along(spec.f);
   const d = norm([spec.dir[0], spec.dir[1], spec.dir[2] - 0.9 * wilt]);
   const side = norm(cross([0, -0.8, 0.6], d)); // the blade faces the viewer
@@ -243,7 +234,7 @@ function leaf(s: Surface, line: Curve, spec: (typeof LEAVES)[number], wilt: numb
       s.y[k] = b[1] + d[1] * u * spec.length + side[1] * v * w + up[1] * fold;
       s.z[k] = b[2] + d[2] * u * spec.length + side[2] * v * w + up[2] * fold - droop;
       s.ao[k] = 0.75 + 0.25 * Math.abs(v);
-      s.dry![k] = 0.5 * Math.abs(v) + 0.5 * u; // from the edges and tip in
+      dry[k] = 0.5 * Math.abs(v) + 0.5 * u; // from the edges and tip in
     }
   }
   fillNormals(s, NU, NV);
@@ -265,7 +256,11 @@ const camera = (yaw: number, pitch: number) =>
 
 // Which surface won each cell (0 is the head), on the head which petal, and how early it dries.
 // One per rose, so several on a page don't draw into each other's.
-type Grid = { owner: Uint8Array; petalAt: Int16Array; dryAt: Float32Array };
+interface Grid {
+  owner: Uint8Array;
+  petalAt: Int16Array;
+  dryAt: Float32Array;
+}
 const grid = (): Grid => ({
   owner: new Uint8Array(COLS * ROWS),
   petalAt: new Int16Array(COLS * ROWS),
@@ -277,7 +272,7 @@ function splat(s: Surface, id: number, m: M3, depth: Float32Array, light: Float3
   const [a, b, c, d, e, f, g, h, i] = m;
   const { x: X, y: Y, z: Z, nx: NXs, ny: NYs, nz: NZs, ao, albedo, petal, dry } = s;
   for (let k = 0; k < s.n; k++) {
-    if (petal && gone && gone[petal[k]]) continue;
+    if (petal && gone?.[petal[k]]) continue;
     const x = X[k];
     const y = Y[k];
     const z = Z[k];
@@ -332,7 +327,16 @@ type Scene = ReturnType<typeof scene>;
  * its turn; how wilted the petals (curl) and the stem and leaves (wilt) are, and how dried
  * the head is (all 0 → 1).
  */
-type Pose = { open: number; size: number; nod: number; dim: number; spin: number; curl: number; wilt: number; brown: number };
+interface Pose {
+  open: number;
+  size: number;
+  nod: number;
+  dim: number;
+  spin: number;
+  curl: number;
+  wilt: number;
+  brown: number;
+}
 
 /** Poses the rose and draws it into the grid, leaving out petals that have fallen. */
 function render(rose: Scene, g: Grid, depth: Float32Array, light: Float32Array, pose: Pose, yaw: number, pitch: number, gone: Uint8Array) {
@@ -360,9 +364,7 @@ function render(rose: Scene, g: Grid, depth: Float32Array, light: Float32Array, 
   }
 }
 
-const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
-const clamp = (x: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const HEX = /^#[0-9a-f]{6}$/i;
 
 const BLOOM = 4.8; // seconds from bud to full rose
 const WITHER = 3.2; // seconds from a click until the last petal has gone
@@ -378,7 +380,7 @@ const PIECES = 12000; // most squares that can be falling at once
  * Decorative: hidden from screen readers. Sized by its container: it fills the width it's given,
  * at a 3 : 4 aspect ratio unless you set a height.
  */
-export interface RoseProps {
+export interface RoseProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   /** Which palette to draw with. "auto" follows the visitor's system setting. Pass your own site theme here if it has a toggle. Default "auto". */
   theme?: 'light' | 'dark' | 'auto';
   /**
@@ -389,25 +391,21 @@ export interface RoseProps {
   touch?: 'scroll' | 'turn';
   /** Its colours, from shadow to highlight, as #rrggbb. Used in both themes. Defaults to indigo through magenta to orange, with a cream highlight in dark mode. */
   palette?: readonly string[];
-  className?: string;
-  style?: CSSProperties;
 }
 
-const DARK = '(prefers-color-scheme: dark)';
-const watchScheme = (onChange: () => void) => {
-  const query = window.matchMedia(DARK);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-};
-const prefersDark = () => window.matchMedia(DARK).matches;
-
-export function Rose({ theme = 'auto', touch = 'scroll', palette, className, style }: RoseProps) {
+export function Rose({ theme = 'auto', touch = 'scroll', palette, className, style, ref, ...rest }: RoseProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Light on the server, then the visitor's own setting once it's in the browser.
-  const systemDark = useSyncExternalStore(watchScheme, prefersDark, () => false);
-  const mode = theme === 'auto' ? (systemDark ? 'dark' : 'light') : theme;
+  const mode = useColorScheme(theme);
+  const still = useReducedMotion();
   const colours = palette && palette.length >= 2 ? palette.join(',') : '';
-  const fresh = useMemo(() => (colours ? lut(colours.split(',')) : LUTS[mode]), [colours, mode]);
+  const fresh = useMemo(() => {
+    if (!colours) return LUTS[mode];
+    const stops = colours.split(',');
+    if (stops.every((c) => HEX.test(c))) return lut(stops);
+    warnOnce('rose-palette', 'Rose palette colours must be #rrggbb; using the default.');
+    return LUTS[mode];
+  }, [colours, mode]);
   const themeRef = useRef(mode);
   const freshRef = useRef(fresh);
   const redrawRef = useRef<() => void>(() => {});
@@ -423,7 +421,6 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     canvas.style.cursor = still ? '' : 'grab';
     const N = COLS * ROWS;
     const g = grid();
@@ -438,6 +435,7 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
     const order = new Uint16Array(N);
     const counts = new Uint32Array(SHADES * 2);
     const starts = new Uint32Array(SHADES * 2);
+    const fillAt = new Uint32Array(SHADES * 2);
     // Squares arrive from the ground up, a little out of step.
     const born = Float32Array.from({ length: N }, (_, c) => (1 - Math.floor(c / COLS) / ROWS) * 1.1 + Math.random() * 0.4);
     // Per-square chance: whether the pointer moves it, how near it counts as, which way it
@@ -481,9 +479,15 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
     let cssW = 0;
     let cssH = 0;
     let visible = false;
-    let raf = 0;
-    let t0 = -1;
-    let last = 0;
+    let dpr = 1;
+    // The rose's own clock, in seconds. It starts a little before zero, so the bloom waits a moment, and only
+    // advances while frames run, so it doesn't jump after the tab was hidden.
+    let clock = -0.3;
+    let rectLeft = 0;
+    let rectTop = 0;
+    let rectW = 0;
+    let rectH = 0;
+    let rectDirty = true;
     let posed = -Infinity;
     // The view: where dragging has turned it, its momentum after a drag, and a small lean toward the pointer.
     let turn = 0.15;
@@ -513,7 +517,7 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
         const u = T - witherAt;
         if (u < WITHER) {
           // It dries a little ahead of drooping: the browning runs in from the edges first.
-          const w = ease(u / WITHER);
+          const w = easeInOutCubic(u / WITHER);
           return {
             open: from.open * (1 + 0.35 * w),
             size: from.size * (1 - 0.2 * w),
@@ -522,7 +526,7 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
             spin,
             curl: w,
             wilt: w,
-            brown: ease(clamp(u / (WITHER * 0.7))),
+            brown: easeInOutCubic(clamp(u / (WITHER * 0.7))),
           };
         }
         // The petals are all gone: a new bud rises from the bare stem as the leaves recover.
@@ -530,16 +534,16 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
           gone.fill(0);
           fallAt.fill(-1);
         }
-        const v = ease((u - WITHER) / REGROW);
+        const v = easeInOutCubic((u - WITHER) / REGROW);
         return { open: 0.26, size: lerp(0.12, 0.6, v), nod: NOD + SLUMP * (1 - v), dim: 1, spin, curl: 0, wilt: 1 - v, brown: 0 };
       }
-      const b = ease(clamp((T - bloomAt) / BLOOM));
+      const b = easeInOutCubic(clamp((T - bloomAt) / BLOOM));
       const breath = still ? 0 : 0.03 * (0.5 - 0.5 * Math.cos(T * 0.7)) * b;
       return { open: (0.26 + 0.74 * b) * (1 - breath), size: 0.6 + 0.28 * Math.sqrt(b), nod: NOD, dim: 1, spin, curl: 0, wilt: 0, brown: 0 };
     };
 
     const wither = () => {
-      const T = (performance.now() - t0) / 1000;
+      const T = clock;
       if (witherAt >= 0 || !rose) return;
       const now = pose(T);
       from = { open: now.open, size: now.size };
@@ -599,19 +603,25 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
       }
     };
 
-    const draw = (now: number) => {
+    const draw = (now: number, dt: number) => {
       if (!rose || !cssW) return;
-      const T = still ? 60 : (now - t0) / 1000;
-      const k = Math.min(2.5, ((now - last) / 1000) * 60 || 1);
-      last = now;
-      const rect = canvas.getBoundingClientRect();
-      const mx = pointer.x - rect.left;
-      const my = pointer.y - rect.top;
+      const T = still ? 60 : clock;
+      const k = Math.min(2.5, dt * 60);
+      if (rectDirty) {
+        const rect = canvas.getBoundingClientRect();
+        rectLeft = rect.left;
+        rectTop = rect.top;
+        rectW = rect.width;
+        rectH = rect.height;
+        rectDirty = false;
+      }
+      const mx = pointer.x - rectLeft;
+      const my = pointer.y - rectTop;
       const near = pointer.active && !still && !press.dragging;
 
       // The rose leans toward the pointer, wherever it is on the page.
-      const tx = near ? clamp((mx / rect.width - 0.5) * 2, -1, 1) : 0;
-      const ty = near ? clamp((my / rect.height - 0.5) * 2, -1, 1) : 0;
+      const tx = near ? clamp((mx / rectW - 0.5) * 2, -1, 1) : 0;
+      const ty = near ? clamp((my / rectH - 0.5) * 2, -1, 1) : 0;
       leanX += (tx * 0.35 - leanX) * 0.05 * k;
       leanY += (-ty * 0.12 - leanY) * 0.05 * k;
       // After a drag it keeps turning a little, then settles.
@@ -682,10 +692,9 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
         starts[s] = acc;
         acc += counts[s];
       }
-      const fill = starts.slice();
-      for (let c = 0; c < N; c++) if (keyOf[c]) order[fill[keyOf[c]]++] = c;
+      fillAt.set(starts);
+      for (let c = 0; c < N; c++) if (keyOf[c]) order[fillAt[keyOf[c]]++] = c;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
       const size = cell * 0.8;
@@ -744,45 +753,34 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
       ctx.globalAlpha = 1;
     };
 
-    const loop = (now: number) => {
-      if (t0 < 0) t0 = now + 300;
-      draw(now);
-      raf = requestAnimationFrame(loop);
-    };
+    const loop = createLoop({
+      target: canvas,
+      step: (dt, now) => {
+        clock += dt;
+        draw(now, dt);
+        return cssW > 0;
+      },
+    });
     const start = () => {
       if (!visible || !cssW) return;
       rose ??= scene();
-      if (still) draw(performance.now());
-      else if (!raf) raf = requestAnimationFrame(loop);
-    };
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
+      if (still) draw(performance.now(), 1 / 60);
+      else loop.wake();
     };
     redrawRef.current = () => {
-      if (still && visible) draw(performance.now());
+      if (still && visible) draw(performance.now(), 1 / 60);
     };
 
-    const resize = new ResizeObserver(() => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cssW = canvas.clientWidth;
-      cssH = canvas.clientHeight;
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
-      if (cssW) start();
-      else stop();
-      if (still) draw(performance.now());
+    const stopSizing = observeCanvasSize(canvas, (size) => {
+      cssW = size.cssWidth;
+      cssH = size.cssHeight;
+      dpr = size.dpr;
+      rectDirty = true;
+      start();
     });
-    resize.observe(canvas);
-
-    const view = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-      else stop();
-    });
-    view.observe(canvas);
 
     const move = (e: PointerEvent) => {
+      rectDirty = true;
       if (pointer.active) {
         pointer.vx += (e.clientX - pointer.x) * 0.3;
         pointer.vy += (e.clientY - pointer.y) * 0.3;
@@ -836,35 +834,64 @@ export function Rose({ theme = 'auto', touch = 'scroll', palette, className, sty
       turnV = tiltV = 0;
       canvas.style.cursor = 'grab';
     };
-    canvas.addEventListener('pointerdown', down);
-    canvas.addEventListener('pointermove', drag);
-    canvas.addEventListener('pointerup', up);
-    canvas.addEventListener('pointercancel', cancel);
-    window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', leave);
-    window.addEventListener('blur', leave);
-    document.documentElement.addEventListener('pointerleave', leave);
-
-    return () => {
-      stop();
-      redrawRef.current = () => {};
-      canvas.removeEventListener('pointerdown', down);
-      canvas.removeEventListener('pointermove', drag);
-      canvas.removeEventListener('pointerup', up);
-      canvas.removeEventListener('pointercancel', cancel);
-      resize.disconnect();
-      view.disconnect();
+    // Window listeners are only on while the rose is in view.
+    let listening = false;
+    let stopScrollWatch = (): void => {};
+    const attach = () => {
+      if (listening) return;
+      listening = true;
+      window.addEventListener('pointermove', move, { passive: true });
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', leave);
+      window.addEventListener('blur', leave);
+      document.documentElement.addEventListener('pointerleave', leave);
+      stopScrollWatch = subscribeScrollFrame(() => {
+        rectDirty = true;
+      });
+    };
+    const detach = () => {
+      if (!listening) return;
+      listening = false;
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', release);
       window.removeEventListener('pointercancel', leave);
       window.removeEventListener('blur', leave);
       document.documentElement.removeEventListener('pointerleave', leave);
+      stopScrollWatch();
+      leave();
     };
-  }, []);
+    const stopView = observeInView(
+      canvas,
+      (inView) => {
+        visible = inView;
+        if (inView) {
+          attach();
+          start();
+        } else detach();
+      },
+      { rootMargin: '100px' },
+    );
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', drag);
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', cancel);
+
+    return () => {
+      loop.dispose();
+      detach();
+      canvas.style.cursor = '';
+      redrawRef.current = () => {};
+      canvas.removeEventListener('pointerdown', down);
+      canvas.removeEventListener('pointermove', drag);
+      canvas.removeEventListener('pointerup', up);
+      canvas.removeEventListener('pointercancel', cancel);
+      stopSizing();
+      stopView();
+    };
+  }, [still]);
 
   return (
-    <div className={className} style={{ position: 'relative', aspectRatio: `${COLS} / ${ROWS}`, ...style }} aria-hidden>
+    <div {...rest} ref={ref} className={className} style={{ position: 'relative', aspectRatio: `${COLS} / ${ROWS}`, ...style }} aria-hidden="true">
       <canvas
         ref={canvasRef}
         style={{

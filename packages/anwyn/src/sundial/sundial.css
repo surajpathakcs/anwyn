@@ -1,6 +1,115 @@
-/* Anwyn · Sundial. Placeholder until the piece is built. */
+/*
+ * Anwyn · Sundial. The real sun's shadow on a small stone dial.
+ * Static parts are drawn by React from today's data; the shadow, pin light, face light and veil are
+ * updated by JS while the shown time moves.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-sundial) {
+  --anwyn-sundial-size: 22rem;
+  --anwyn-sundial-rim: #d9d3c6;
+  --anwyn-sundial-face-hi: #f3efe7;
+  --anwyn-sundial-face-lo: #ddd6c8;
+  --anwyn-sundial-line: #b9b09f;
+  --anwyn-sundial-ink: #5f5748;
+  --anwyn-sundial-shadow: rgb(40 34 26 / 0.42);
+  --anwyn-sundial-pin: #8a6a3c;
+  --anwyn-sundial-pin-hi: #e0c38f;
+  --anwyn-sundial-night: rgb(20 24 40 / 0.35);
+  --anwyn-sundial-caption: currentColor;
+  --anwyn-sundial-ring-focus: currentColor;
+  @variant anwyn-dark {
+    --anwyn-sundial-rim: #2a2925;
+    --anwyn-sundial-face-hi: #45423b;
+    --anwyn-sundial-face-lo: #312f2a;
+    --anwyn-sundial-line: #5a554b;
+    --anwyn-sundial-ink: #b8af9d;
+    --anwyn-sundial-shadow: rgb(0 0 0 / 0.55);
+    --anwyn-sundial-pin: #9a7a48;
+    --anwyn-sundial-pin-hi: #d8bd8c;
+    --anwyn-sundial-night: rgb(5 8 20 / 0.45);
+  }
+}
+
 .anwyn-sundial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: var(--anwyn-sundial-size);
+  margin: 0;
+  container-type: inline-size;
+}
+
+.anwyn-sundial-dial {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anwyn-sundial-dial:focus-visible {
+  outline: 2px solid var(--anwyn-sundial-ring-focus);
+  outline-offset: 4px;
+}
+.anwyn-sundial-dial:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.anwyn-sundial-rim { fill: var(--anwyn-sundial-rim); }
+.anwyn-sundial-stop-hi { stop-color: var(--anwyn-sundial-face-hi); }
+.anwyn-sundial-stop-lo { stop-color: var(--anwyn-sundial-face-lo); }
+.anwyn-sundial-ring { fill: none; stroke: var(--anwyn-sundial-line); stroke-width: 0.6; }
+.anwyn-sundial-north {
+  fill: var(--anwyn-sundial-ink);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0.7;
+}
+.anwyn-sundial-curve {
+  fill: none;
+  stroke: var(--anwyn-sundial-line);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-sundial-hour line { stroke: var(--anwyn-sundial-ink); stroke-width: 0.8; stroke-linecap: round; }
+.anwyn-sundial-hour-major line { stroke-width: 1.6; }
+.anwyn-sundial-hour text {
+  fill: var(--anwyn-sundial-ink);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.anwyn-sundial-dot { fill: var(--anwyn-sundial-ink); }
+.anwyn-sundial-shadow { fill: var(--anwyn-sundial-shadow); }
+.anwyn-sundial-pin { fill: var(--anwyn-sundial-pin); }
+.anwyn-sundial-pin-hi { fill: var(--anwyn-sundial-pin-hi); }
+.anwyn-sundial-veil { fill: var(--anwyn-sundial-night); opacity: 0; pointer-events: none; }
+
+.anwyn-sundial-caption {
+  margin-top: 1rem;
+  color: var(--anwyn-sundial-caption);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0.75;
+}
+.anwyn-sundial-time {
+  display: inline-block;
+  min-width: 6ch;
+}
+
+/* Small dials keep only every third hour's number. */
+@container (max-width: 280px) {
+  .anwyn-sundial-label-minor { display: none; }
 }

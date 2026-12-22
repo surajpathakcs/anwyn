@@ -1,6 +1,157 @@
-/* Anwyn · Develop. Placeholder until the piece is built. */
+/*
+ * Anwyn · Develop. Instant photos on a table.
+ * Layout is plain flex-wrap; each photo is nudged by its seeded jitter (in % of its own size) and,
+ * once moved, by a transform written from JS. Development is an SVG filter per photo, removed when done.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-develop) {
+  --anwyn-develop-size: clamp(8.5rem, 30%, 13.5rem);
+  --anwyn-develop-gap: 1rem;
+  --anwyn-develop-pad: 1.5rem;
+  --anwyn-develop-table: transparent;
+  --anwyn-develop-paper: #fbfaf6;
+  --anwyn-develop-latent: rgb(48 64 66);
+  --anwyn-develop-ink: #3b3a36;
+  --anwyn-develop-caption-font: inherit;
+  --anwyn-develop-shadow: 0 1px 1.5px rgb(0 0 0 / 0.16), 0 6px 14px -6px rgb(0 0 0 / 0.28);
+  --anwyn-develop-shadow-held: 0 2px 4px rgb(0 0 0 / 0.12), 0 24px 40px -14px rgb(0 0 0 / 0.4);
+  --anwyn-develop-ring: currentColor;
+  @variant anwyn-dark {
+    --anwyn-develop-paper: #e9e6de;
+    --anwyn-develop-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 18px -6px rgb(0 0 0 / 0.6);
+    --anwyn-develop-shadow-held: 0 2px 5px rgb(0 0 0 / 0.35), 0 28px 44px -14px rgb(0 0 0 / 0.7);
+  }
+}
+
 .anwyn-develop {
+  position: relative;
   display: block;
+  isolation: isolate;
+  padding: var(--anwyn-develop-pad);
+  background: var(--anwyn-develop-table);
+}
+
+.anwyn-develop-table {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--anwyn-develop-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anwyn-develop-slot {
+  flex: 0 0 auto;
+  width: var(--anwyn-develop-size);
+  margin: 0;
+  padding: 0;
+}
+
+.anwyn-develop-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  /* Real instant-film proportions: 88 wide, borders 4.5 at the sides, 6 on top, 22 below. */
+  padding: 6.818% 5.114% 0;
+  border: 0;
+  border-radius: 1.5px;
+  background: var(--anwyn-develop-paper);
+  box-shadow: var(--anwyn-develop-shadow);
+  color: var(--anwyn-develop-ink);
+  font: inherit;
+  text-align: center;
+  cursor: grab;
+  container-type: inline-size;
+  transform: translate(var(--anwyn-develop-jx, 0%), var(--anwyn-develop-jy, 0%)) rotate(var(--anwyn-develop-r, 0deg));
+  transform-origin: 50% 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 220ms ease;
+}
+
+.anwyn-develop[data-anwyn-touch="drag"] .anwyn-develop-photo {
+  touch-action: none;
+}
+
+.anwyn-develop-photo[data-anwyn-held] {
+  box-shadow: var(--anwyn-develop-shadow-held);
+  cursor: grabbing;
+}
+
+.anwyn-develop-photo:focus-visible {
+  outline: 2px solid var(--anwyn-develop-ring);
+  outline-offset: 4px;
+}
+
+.anwyn-develop-window {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--anwyn-develop-latent);
+  /* The faint inner edge where the image meets the frame on real film. */
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+}
+
+.anwyn-develop-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.anwyn-develop-photo[data-anwyn-film="latent"] .anwyn-develop-img {
+  opacity: 0;
+}
+
+.anwyn-develop-caption {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 79 / 22;
+  overflow: hidden;
+  padding: 0 4%;
+  font-family: var(--anwyn-develop-caption-font);
+  font-size: clamp(10px, 8.5cqi, 15px);
+  line-height: 1.15;
+}
+
+/* Two lines at most; the outer span centres, this one clamps. */
+.anwyn-develop-caption-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.anwyn-develop-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (scripting: none) {
+  .anwyn-develop-photo[data-anwyn-film] .anwyn-develop-img {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-develop-photo[data-anwyn-film] .anwyn-develop-img {
+    opacity: 1;
+    filter: none;
+  }
+  .anwyn-develop-photo {
+    transition: none;
+  }
 }

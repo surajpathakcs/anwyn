@@ -1,6 +1,40 @@
-/* Anwyn · LitText. Placeholder until the piece is built. */
+/*
+ * Anwyn · Lit text. Words light in reading order as the text scrolls past.
+ * One variable drives it: --anwyn-lit-p on the root (0..1). Each word's opacity is a ramp of
+ * `spread` words travelling across the N words as p goes from 0 to 1.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-lit) {
+  --anwyn-lit-dim: 0.16;
+  @variant anwyn-dark {
+    --anwyn-lit-dim: 0.22;
+  }
+}
+
 .anwyn-lit {
-  display: block;
+  --anwyn-lit-p: 0;
+}
+
+/* Only when scripts run: without JS the text is simply shown. */
+@media (scripting: enabled) {
+  .anwyn-lit-w {
+    opacity: clamp(
+      var(--anwyn-lit-dim),
+      calc((var(--anwyn-lit-p) * (var(--anwyn-lit-n) + var(--anwyn-lit-spread)) - var(--anwyn-lit-i)) / var(--anwyn-lit-spread)),
+      1
+    );
+    transition: opacity 120ms linear;
+  }
+}
+
+.anwyn-lit:is([data-anwyn-state="done"], [data-anwyn-state="still"]) .anwyn-lit-w {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-lit-w {
+    opacity: 1;
+    transition: none;
+  }
 }

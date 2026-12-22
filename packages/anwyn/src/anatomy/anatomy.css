@@ -1,6 +1,114 @@
-/* Anwyn · Anatomy. Placeholder until the piece is built. */
+/*
+ * Anwyn · Anatomy. Live measurements drawn over an element, in the docs blueprint language.
+ * The drawing is a fixed layer in a portal; JS moves it to follow the element. Solid strokes trace in
+ * with stroke-dashoffset (pathLength 1); everything else fades in after them.
+ */
 @import "../internal/theme.css";
 
+:where(.anwyn-an) {
+  --anwyn-an-accent: #6d8fb3;
+  --anwyn-an-soft: rgb(109 143 179 / 0.12);
+  --anwyn-an-line: #9a968d;
+  --anwyn-an-hatch: rgb(154 150 141 / 0.7);
+  --anwyn-an-label: #6b675f;
+  --anwyn-an-paper: #f6f4ee;
+  --anwyn-an-handle: #ffffff;
+  --anwyn-an-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --anwyn-an-font-size: 10px;
+  --anwyn-an-z: 1000;
+  @variant anwyn-dark {
+    --anwyn-an-accent: #8eabc9;
+    --anwyn-an-soft: rgb(142 171 201 / 0.14);
+    --anwyn-an-line: #625f58;
+    --anwyn-an-hatch: rgb(98 95 88 / 0.8);
+    --anwyn-an-label: #8f8b83;
+    --anwyn-an-paper: #171715;
+    --anwyn-an-handle: #171715;
+  }
+}
+
 .anwyn-an {
-  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: var(--anwyn-an-z);
+  pointer-events: none;
+  contain: layout style;
+}
+
+.anwyn-an-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.anwyn-an-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.anwyn-an-svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-an-box { stroke: var(--anwyn-an-accent); stroke-width: 1; }
+.anwyn-an-dim { stroke: var(--anwyn-an-line); stroke-width: 0.75; }
+.anwyn-an-pad-fill { fill: var(--anwyn-an-soft); fill-rule: evenodd; stroke: none; }
+.anwyn-an-pad-edge { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 3 2; }
+.anwyn-an-part { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 2 2; }
+.anwyn-an-marked { stroke: var(--anwyn-an-accent); stroke-width: 0.75; stroke-dasharray: 3 2; }
+/* The gap's fill is the hatch pattern, set as an attribute (a CSS fill here would override it). */
+.anwyn-an-gap { stroke: none; }
+.anwyn-an-hatch-line { stroke: var(--anwyn-an-hatch); stroke-width: 1; }
+.anwyn-an-handle { fill: var(--anwyn-an-handle); stroke: var(--anwyn-an-accent); stroke-width: 1; stroke-linejoin: miter; }
+
+.anwyn-an-chip { fill: var(--anwyn-an-paper); }
+.anwyn-an-text {
+  font-family: var(--anwyn-an-font);
+  font-size: var(--anwyn-an-font-size);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  fill: var(--anwyn-an-label);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Solid strokes are traced in; their resting state is fully drawn. */
+.anwyn-an-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anwyn-an[data-anwyn-state="drawing"] .anwyn-an-draw {
+    animation: anwyn-an-draw 480ms cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(var(--anwyn-an-i, 0) * 40ms);
+  }
+  .anwyn-an[data-anwyn-state="drawing"] .anwyn-an-fade {
+    animation: anwyn-an-fade 320ms ease both;
+    animation-delay: calc(200ms + var(--anwyn-an-i, 0) * 40ms);
+  }
+  .anwyn-an-clip {
+    transition: opacity 160ms ease;
+  }
+}
+
+.anwyn-an[data-anwyn-state="leaving"] .anwyn-an-clip {
+  opacity: 0;
+}
+
+@keyframes anwyn-an-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes anwyn-an-fade {
+  from { opacity: 0; }
+}
+
+@media print {
+  .anwyn-an { display: none; }
 }
