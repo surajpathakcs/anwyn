@@ -1,5 +1,6 @@
 import { defineConfig } from "tsup";
 import pkg from "./package.json" with { type: "json" };
+import { pieces } from "./scripts/pieces.mjs";
 
 // Kept by the minifier (it starts with /*!), so the copyright notice the MIT
 // licence requires travels with every copy of the built code.
@@ -10,18 +11,7 @@ const notice = `/*! anwyn v${pkg.version} | MIT License | (c) Suraj Pathak | htt
 // that use them. Each entry's "use client" line is kept at the top of its file (checked by
 // scripts/check-dist.mjs).
 export default defineConfig({
-  entry: {
-    "reading-line": "src/reading-line/index.tsx",
-    rose: "src/rose/index.tsx",
-    "holo-card": "src/holo-card/index.tsx",
-    dust: "src/dust/index.tsx",
-    develop: "src/develop/index.tsx",
-    pond: "src/pond/index.tsx",
-    letter: "src/letter/index.tsx",
-    sundial: "src/sundial/index.tsx",
-    "lit-text": "src/lit-text/index.tsx",
-    anatomy: "src/anatomy/index.tsx",
-  },
+  entry: Object.fromEntries(pieces.map(({ name, entry }) => [name, entry])),
   format: ["esm"],
   target: "es2020",
   dts: true,

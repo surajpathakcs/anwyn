@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Dust } from "anwyn/dust";
 import "anwyn/dust.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "../_site/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import { DustPlayground } from "./playground";
 
 export const metadata: Metadata = {
   title: "Dust",
@@ -19,7 +20,7 @@ export default function DustPage() {
         Click it to scatter the whole picture.
       </DocHeader>
 
-      <Dust src="/samples/p1043.jpg" width={900} height={1100} alt={river} className="mx-auto mt-10 w-full max-w-[22rem]" />
+      <DustPlayground />
 
       <Blueprint slug="dust">
         Each square takes the average colour of its cell. Inside the pointer&apos;s radius it&apos;s pushed away; a spring pulls it

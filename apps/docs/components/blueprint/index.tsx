@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { Slug } from "../registry";
+import type { Slug } from "@/content/pieces";
 import { AnatomyBlueprint } from "./anatomy";
 import { DevelopBlueprint } from "./develop";
 import { DustBlueprint } from "./dust";

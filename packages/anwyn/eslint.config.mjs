@@ -66,7 +66,7 @@ export default defineConfig([
   {
     // Node scripts: plain ESM run by node, with its globals.
     files: ["**/*.mjs"],
-    languageOptions: { globals: { process: "readonly", console: "readonly" } },
+    languageOptions: { globals: { process: "readonly", console: "readonly", URL: "readonly" } },
     rules: { "no-console": "off" },
   },
   {

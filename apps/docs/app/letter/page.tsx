@@ -2,9 +2,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Letter } from "anwyn/letter";
 import "anwyn/letter.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, Table, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, Table, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
 import { ControlledDemo } from "./controlled-demo";
+import { LetterPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "letter") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -35,6 +36,9 @@ export default function Page() {
         One sheet in three: the top third is 0.88 of the others, so the wax can sit on its edge and hold the packet shut. Bottom folds first;
         the seal opens with the top.
       </Blueprint>
+
+      <h2 className={h2}>Playground</h2>
+      <LetterPlayground />
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

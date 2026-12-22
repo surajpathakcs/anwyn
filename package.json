@@ -10,7 +10,7 @@
     "build": "npm run build -w anwyn && npm run build -w docs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test -w anwyn",
+    "test": "npm run test --workspaces --if-present",
     "test:browser": "npm run test:browser -w anwyn"
   }
 }

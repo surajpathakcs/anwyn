@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Pond } from "anwyn/pond";
 import "anwyn/pond.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
+import { PondPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "pond") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -15,14 +16,7 @@ export default function Page() {
         Now and then something small lands on the water by itself.
       </DocHeader>
 
-      <Pond
-        src="/samples/p15.jpg"
-        width={900}
-        height={1100}
-        alt="A thin waterfall in a mossy gorge, slate stones in front"
-        focus={[0.5, 0.7]}
-        className="mx-auto mt-10 aspect-[4/5] w-full max-w-[24rem] rounded-xl"
-      />
+      <PondPlayground />
 
       <Blueprint slug="pond">
         The water is a grid of heights. Each ripple&apos;s slope bends the picture underneath by up to 18px and catches

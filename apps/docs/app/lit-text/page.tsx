@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LitText } from "anwyn/lit-text";
 import "anwyn/lit-text.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
+import { LitTextPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "lit-text") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -24,6 +25,9 @@ export default function Page() {
         One number, p, runs from 0 to 1 as the text crosses the band between <C>start</C> and <C>end</C>. Each word&apos;s light is a short ramp of <C>spread</C>{" "}
         words travelling through the text.
       </Blueprint>
+
+      <h2 className={h2}>Playground</h2>
+      <LitTextPlayground />
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

@@ -1,8 +1,9 @@
-// Checks the built package is what package.json promises: every export exists, every component
+// Checks the built package is what package.json promises: every piece is exported, every export exists, every component
 // entry starts with the licence notice and "use client", every stylesheet is compiled (no Tailwind
 // directives left), and no entry imports another entry (each piece stays standalone).
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { pieces } from "./pieces.mjs";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const problems = [];
@@ -13,6 +14,11 @@ for (const [subpath, target] of Object.entries(pkg.exports)) {
   const files = typeof target === "string" ? [target] : [target.import, target.types];
   for (const file of files) if (!existsSync(file)) problems.push(`${subpath}: missing ${file}`);
   if (typeof target !== "string") entries.push(target.import);
+}
+
+for (const { name, css } of pieces) {
+  const want = [`./${name}`, ...(css ? [`./${name}.css`] : [])];
+  for (const subpath of want) if (!(subpath in pkg.exports)) problems.push(`package.json: "exports" is missing ${subpath}`);
 }
 
 const head = /^\/\*![^]*?\*\/\s*"use client";/;

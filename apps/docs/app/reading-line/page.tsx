@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
 
-import { Blueprint, C, Code, DocHeader, Table, p } from "../_site/doc";
+import { Blueprint, C, Code, DocHeader, Table, p } from "@/components/doc";
 
 export const metadata: Metadata = {
   title: "Reading line",
@@ -59,7 +59,6 @@ export default function ReadingLinePage() {
         <Code>{`
 import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
-import { Blueprint, C, Code, DocHeader, Table, p } from "../_site/doc";
 
 export default function Post() {
   return (

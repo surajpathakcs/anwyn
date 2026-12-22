@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "@/components/doc";
+import { HoloCardPlayground } from "./playground";
 
 export const metadata: Metadata = {
   title: "Holo card",
@@ -113,6 +114,9 @@ export default function HoloCardPage() {
 
       <Blueprint slug="holo-card">Four layers over your content: sheen, face, foil and glare. The pointer sets the tilt and where the light falls.</Blueprint>
 
+      <h2 className={h2}>Playground</h2>
+      <HoloCardPlayground />
+
       <h2 className={h2}>How it works</h2>
       <p className={p}>
         There are three pieces, and none of them has any content of its own. You bring the data; they bring the
@@ -163,7 +167,6 @@ export function ProfileCard() {
       <Code>{`
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export function Plants({ plants }) {
   return (

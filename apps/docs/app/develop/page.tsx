@@ -3,8 +3,9 @@ import type { CSSProperties } from "react";
 import { Develop, type DevelopPhoto } from "anwyn/develop";
 import "anwyn/develop.css";
 
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
+import { DevelopPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "develop") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -28,7 +29,7 @@ export default function DevelopPage() {
         settles.
       </DocHeader>
 
-      <Develop className="mt-10 rounded-2xl bg-code" photos={photos} style={hand} />
+      <DevelopPlayground />
 
       <Blueprint slug="develop">
         Real instant-film proportions. Each photo develops through an SVG filter per channel: blue first, red last,

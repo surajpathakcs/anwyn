@@ -2,8 +2,9 @@
 // No preflight: Anwyn never resets the styles of the page it's used in. Every
 // class and keyframe is prefixed anwyn-, so nothing clashes with the page's own.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { pieces } from "./pieces.mjs";
 
 // The CLI's package doesn't export its entry, so find it by walking up to the
 // node_modules it's installed in (in a workspace, that's the repo root's).
@@ -20,10 +21,9 @@ function tailwind() {
 
 const cli = tailwind();
 
-for (const name of readdirSync("src")) {
-  const input = join("src", name, `${name}.css`);
-  if (!existsSync(input)) continue;
-  execFileSync(process.execPath, [cli, "-i", input, "-o", join("dist", `${name}.css`), "--minify"], {
+for (const { name, css } of pieces) {
+  if (!css) continue;
+  execFileSync(process.execPath, [cli, "-i", css, "-o", join("dist", `${name}.css`), "--minify"], {
     stdio: "inherit",
   });
 }

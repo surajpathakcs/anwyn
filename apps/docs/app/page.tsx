@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Drawing } from "./_site/blueprint";
-import { pieces } from "./_site/registry";
+import { Drawing } from "@/components/blueprint";
+import { pieces } from "@/content/pieces";
 
 export default function Home() {
   return (

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Anatomy } from "anwyn/anatomy";
-import "anwyn/anatomy.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
 import { ControlledDemo, RowDemo } from "./demos";
+import { AnatomyPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "anatomy") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -16,25 +15,7 @@ export default function Page() {
         wrapper.
       </DocHeader>
 
-      <div className="mt-12 px-4 pb-10">
-        <Anatomy show="always" name="card">
-          <article className="mx-auto mt-16 flex w-full max-w-[18rem] flex-col gap-4 rounded-xl border border-rule bg-background p-5">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed sample photo; the page measures the element, not the loader */}
-            <img
-              src="/samples/p1050.jpg"
-              width={900}
-              height={1100}
-              alt="Pale sea stacks in a dark green cove under a cloudy sky"
-              className="aspect-[4/3] w-full rounded-lg object-cover"
-              data-anwyn-measure="photo"
-            />
-            <div className="flex flex-col gap-1">
-              <h3 className="font-medium">The cove, early</h3>
-              <p className="text-sm text-muted">Sea stacks under a low sky</p>
-            </div>
-          </article>
-        </Anatomy>
-      </div>
+      <AnatomyPlayground />
 
       <Blueprint slug="anatomy">
         The numbers are read from the live element: its box, its padding and the space between its children. The drawing sits in its own layer above the

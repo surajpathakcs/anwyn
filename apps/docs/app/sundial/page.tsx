@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Sundial } from "anwyn/sundial";
 import "anwyn/sundial.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, Table, VarsTable, h2, h3, p } from "../_site/doc";
-import { pieces } from "../_site/registry";
+import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import { pieces } from "@/content/pieces";
+import { SundialPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "sundial") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -15,7 +16,7 @@ export default function Page() {
         Move across the dial to run through the day.
       </DocHeader>
 
-      <Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" className="mx-auto mt-10" />
+      <SundialPlayground />
 
       <Blueprint slug="sundial">
         A vertical pin of height h casts a shadow h / tan(altitude) long, pointing away from the sun&apos;s azimuth. Today&apos;s hours are

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Rose } from "anwyn/rose";
 
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "@/components/doc";
+import { RosePlayground } from "./playground";
 
 export const metadata: Metadata = {
   title: "Rose",
@@ -14,7 +14,7 @@ export default function RosePage() {
       <DocHeader name="Rose">A rose drawn from one equation, as a grid of small squares. Move your pointer near it, drag it to turn it, or
         click it and watch it wither.</DocHeader>
 
-      <Rose className="mx-auto mt-10 w-full max-w-[22rem]" />
+      <RosePlayground />
 
       <Blueprint slug="rose">The petals are one parametric surface, lit and sorted into a grid; each square is one cell.</Blueprint>
 
@@ -43,7 +43,6 @@ export default function RosePage() {
       <h2 className={h2}>Usage</h2>
       <Code>{`
 import { Rose } from "anwyn/rose";
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "../_site/doc";
 
 export default function Hero() {
   return <Rose className="w-full max-w-sm" />;

@@ -186,11 +186,12 @@ Every piece ships with:
 
 ## 16. Docs page template
 
-Each piece has `apps/docs/app/<name>/page.tsx`, built only from the shared parts in `apps/docs/app/_site/doc.tsx`, in this order:
+Each piece has `apps/docs/app/<name>/page.tsx`, built only from the shared parts in `apps/docs/components/doc`, in this order:
 
 1. **Header** (`<DocHeader>`): eyebrow "Component", the name, one or two plain sentences of what it is and what to try.
 2. **Hero demo**: the piece with real sample content, centred, generous space. Sample assets live in `apps/docs/public/samples/` and are named in the spec.
 3. **Blueprint**: `<Blueprint slug="<name>">caption</Blueprint>`, the piece's technical drawing (see `blueprints.md`), with a two-line caption explaining it. (Not to be confused with the Anatomy piece, `anwyn/anatomy`, which is a library component.)
+   **Playground**: the piece with live controls, in `app/<name>/playground.tsx`. It replaces the hero demo, except for a piece whose hero needs the page around it (scrolling, a whole hand of cards), where it follows the Blueprint.
 4. **What it does**: two to four short paragraphs, plain language.
 5. **Install**: `npm i anwyn`, plus the CSS import line if any.
 6. **Usage**: the smallest working snippet, then one snippet per notable option.
@@ -199,7 +200,7 @@ Each piece has `apps/docs/app/<name>/page.tsx`, built only from the shared parts
 9. **Accessibility**: what screen readers get, keyboard table, touch behaviour.
 10. **Reduced motion**: one paragraph describing the still state.
 11. **Notes** (only if needed): CORS, performance, limitations.
-12. **Photo credits** (only if the page shows sample photos): `<PhotoCredits files={[...]} />` from `_site/doc`, listing every sample file the page shows (FOUNDATION §6.3a).
+12. **Photo credits** (only if the page shows sample photos): `<PhotoCredits files={[...]} />` from `@/components/doc`, listing every sample file the page shows (FOUNDATION §6.3a).
 
 Writing style: short sentences, plain words, no exclamation marks, no "simply", no "magic", no emoji.
 
