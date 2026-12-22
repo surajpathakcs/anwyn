@@ -7,7 +7,7 @@ import { startServer } from "./server";
 const ROOT = "#stage .anwyn-letter";
 
 const state = (page: Page): Promise<string | null> => page.locator(ROOT).getAttribute("data-anwyn-state");
-const untilState = (page: Page, want: string, timeout = 30_000): Promise<unknown> =>
+const untilState = (page: Page, want: string, timeout = 90_000): Promise<unknown> =>
   page.waitForFunction(([sel, s]) => document.querySelector(sel as string)?.getAttribute("data-anwyn-state") === s, [ROOT, want], { timeout });
 /** Scrolls so the letter's top is at `fraction` of the viewport height (0 = top edge). */
 const scrollTop = (page: Page, fraction: number): Promise<void> =>
@@ -43,8 +43,10 @@ describe("letter in a real browser", () => {
   it("folds up below the fold, opens as it scrolls into place and folds again on the way back", async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
+    // Small, so frames are cheap: each one moves the letter 50ms at most, which is slow motion without a GPU.
+    await page.setViewportSize({ width: 360, height: 480 });
     await openHarness(page, server.url);
-    await mount(page, "letter", { children: "$text:3", seal: "A" }, { scrollIntoView: false });
+    await mount(page, "letter", { children: "$text:1", seal: "A" }, { scrollIntoView: false, width: 320 });
     await page.waitForTimeout(300);
     assert.equal(await state(page), "folded");
     const foldedAngle = await topAngle(page);
@@ -59,7 +61,7 @@ describe("letter in a real browser", () => {
         return Math.abs(angle) > 5 && Math.abs(angle) < Math.abs(folded as number) - 5;
       },
       [ROOT, foldedAngle] as const,
-      { timeout: 30_000 },
+      { timeout: 90_000 },
     );
     await untilState(page, "open");
     assert.ok(Math.abs(await topAngle(page)) < 1, "the top third lies flat");
