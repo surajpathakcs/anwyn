@@ -54,3 +54,82 @@ export interface LinkButtonProps extends SharedProps, Omit<ComponentPropsWithRef
 }
 
 export type ButtonProps = PressButtonProps | LinkButtonProps;
+
+/** What an animated button does when it's pressed: something, or go somewhere. */
+export type Action =
+  | (Omit<ComponentPropsWithRef<"button">, "children"> & { href?: undefined; as?: undefined })
+  | (Omit<ComponentPropsWithRef<"a">, "children" | "href"> & {
+      /** Where it goes. Giving it makes the button a real link. */
+      href: string;
+      /** The component to render the link with, such as Next.js's `Link`. Default "a". */
+      as?: ElementType;
+    });
+
+interface Themed {
+  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  theme?: Theme;
+}
+
+export type RollButtonProps = Action &
+  Themed & {
+    /** Its words, as plain text: each letter rolls on its own. */
+    children: string;
+    /** What sits in the disc. Default: an arrow. */
+    icon?: ReactNode;
+  };
+
+export type MagneticButtonProps = Action &
+  Themed & {
+    children: ReactNode;
+    /** How much it asks to be pressed. Default "solid". */
+    tone?: ButtonTone;
+    /** How far it follows the mouse, as a share of the distance: 0 to 1. Default 0.25. */
+    strength?: number;
+    /** How near its edge the mouse has to come, in pixels. Default 48. */
+    reach?: number;
+  };
+
+export type GlassButtonProps = Action & {
+  children: ReactNode;
+};
+
+export type ExpandButtonProps = Action &
+  Themed & {
+    /** What shows while it's closed. */
+    icon: ReactNode;
+    /** The words it opens to show. Always its name for screen readers. */
+    children: ReactNode;
+    /** How much it asks to be pressed. Default "solid". */
+    tone?: ButtonTone;
+  };
+
+export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
+  /** What it turns from and to: menu and close, play and pause, copy and tick, plus and minus. */
+  icon: "menu" | "play" | "copy" | "plus";
+  /** Whether it shows the second icon. */
+  pressed: boolean;
+  /** Its name for screen readers, such as "Menu". */
+  label: string;
+  /** How much it asks to be pressed. Default "soft". */
+  tone?: ButtonTone;
+}
+
+interface Confirmed extends Themed {
+  /** Called once it's confirmed. Return a promise and the button shows the work. */
+  onConfirm: () => unknown;
+  /** Words for screen readers. Each one you leave out keeps its default. */
+  labels?: ButtonLabels;
+}
+
+export interface HoldButtonProps extends Confirmed, Omit<ComponentPropsWithRef<"button">, "children" | "onClick"> {
+  children: ReactNode;
+  /** How long to hold, in milliseconds. Default 1200. */
+  hold?: number;
+  /** Told to screen readers after its name. Default "Press and hold to confirm". */
+  hint?: string;
+}
+
+export interface SlideButtonProps extends Confirmed, Omit<ComponentPropsWithRef<"div">, "children"> {
+  /** What sliding does, such as "Slide to pay". Also the knob's name for screen readers. */
+  children: string;
+}

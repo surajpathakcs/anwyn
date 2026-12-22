@@ -14,15 +14,18 @@ Anwyn needs React 19 or later.
 
 ### Button
 
-The everyday button, made with care: an edge that catches the light, a press you can feel. Return a promise from `onClick` and it shows a ring, then a tick, without changing size. Give it an `href` and it's a link.
+Eight buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton` and `ExpandButton`.
 
 ```tsx
-import { Button } from "anwyn/button";
+import { Button, HoldButton, RollButton } from "anwyn/button";
 import "anwyn/button.css";
 
+<RollButton href="/contact">Start a project</RollButton>
 <Button onClick={() => saveProfile()}>Save changes</Button>
-<Button tone="soft" href="/pricing">See pricing</Button>
+<HoldButton onConfirm={() => deleteProject()}>Delete project</HoldButton>
 ```
+
+Return a promise from `onClick` or `onConfirm` and the button shows a ring, then a tick, without changing size.
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/button)
 

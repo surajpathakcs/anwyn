@@ -1,4 +1,25 @@
 "use client";
 
 export { Button } from "./button";
-export type { ButtonLabels, ButtonProps, ButtonStatus, ButtonTone, LinkButtonProps, PressButtonProps } from "./types";
+export { ExpandButton } from "./expand-button";
+export { GlassButton } from "./glass-button";
+export { HoldButton } from "./hold-button";
+export { MagneticButton } from "./magnetic-button";
+export { MorphButton } from "./morph-button";
+export { RollButton } from "./roll-button";
+export { SlideButton } from "./slide-button";
+export type {
+  ButtonLabels,
+  ButtonProps,
+  ButtonStatus,
+  ButtonTone,
+  ExpandButtonProps,
+  GlassButtonProps,
+  HoldButtonProps,
+  LinkButtonProps,
+  MagneticButtonProps,
+  MorphButtonProps,
+  PressButtonProps,
+  RollButtonProps,
+  SlideButtonProps,
+} from "./types";

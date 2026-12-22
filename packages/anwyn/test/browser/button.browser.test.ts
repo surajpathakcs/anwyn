@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const size = (page: Page): Promise<string> =>
@@ -60,6 +60,87 @@ describe("button in a real browser", () => {
     await openHarness(page, server.url, { dark: true });
     await mount(page, "button", { children: "Save changes" });
     assert.equal(await page.locator(".anwyn-button").evaluate((el) => getComputedStyle(el).color), "rgb(27, 26, 23)");
+    await page.close();
+  });
+
+  const open = async (name: string, props: Record<string, unknown>): Promise<Page> => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, name, props);
+    return page;
+  };
+  const middle = async (page: Page, selector: string): Promise<{ x: number; y: number; width: number }> => {
+    const box = await page.locator(selector).boundingBox();
+    assert.ok(box);
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, width: box.width };
+  };
+
+  it("roll: floods and rolls without changing size", async () => {
+    const page = await open("roll-button", { children: "Start a project" });
+    const before = await size(page);
+    await page.locator(".anwyn-button").hover();
+    await page.waitForFunction(() =>
+      getComputedStyle(document.querySelector(".anwyn-button-flood") as Element).clipPath.startsWith("circle(150%"),
+    );
+    assert.equal(await size(page), before);
+    await page.close();
+  });
+
+  it("magnetic: leans to the mouse, swings back and sleeps", async () => {
+    const page = await open("magnetic-button", { children: "Get in touch" });
+    const at = await middle(page, ".anwyn-button");
+    await page.mouse.move(at.x + 40, at.y);
+    await page.waitForFunction(
+      () =>
+        document.querySelector<HTMLElement>(".anwyn-button")?.style.getPropertyValue("--anwyn-button-lean-x") ===
+        "10.00px",
+    );
+    await page.mouse.move(at.x + 400, at.y);
+    await page.waitForFunction(
+      () =>
+        document.querySelector<HTMLElement>(".anwyn-button")?.style.getPropertyValue("--anwyn-button-lean-x") ===
+        "0.00px",
+    );
+    await untilAsleep(page);
+    await page.close();
+  });
+
+  it("expand: opens to its words' width and closes again", async () => {
+    const page = await open("expand-button", { icon: "+", children: "Add to list" });
+    const width = (): Promise<number> => page.locator(".anwyn-button").evaluate((el: HTMLElement) => el.offsetWidth);
+    const closed = await width();
+    await page.locator(".anwyn-button").hover();
+    await page.waitForFunction(
+      (w) => (document.querySelector<HTMLElement>(".anwyn-button")?.offsetWidth ?? 0) > w + 40,
+      closed,
+    );
+    await page.mouse.move(0, 0);
+    await page.waitForFunction((w) => document.querySelector<HTMLElement>(".anwyn-button")?.offsetWidth === w, closed);
+    await page.close();
+  });
+
+  it("slide: only the far end confirms", async () => {
+    const page = await open("slide-button", { children: "Slide to pay" });
+    const state = (): Promise<string | null> => page.locator(".anwyn-button-slide").getAttribute("data-anwyn-state");
+    const knob = await middle(page, ".anwyn-button-knob");
+    const track = await middle(page, ".anwyn-button-slide");
+    await page.mouse.move(knob.x, knob.y);
+    await page.mouse.down();
+    await page.mouse.move(track.x, knob.y, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(100);
+    assert.equal(await state(), "idle");
+    await page.waitForFunction(
+      (x) => Math.abs((document.querySelector(".anwyn-button-knob")?.getBoundingClientRect().left ?? 0) - x) < 1,
+      knob.x - knob.width / 2,
+    );
+    await page.mouse.move(knob.x, knob.y);
+    await page.mouse.down();
+    await page.mouse.move(track.x + track.width / 2, knob.y, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForFunction(
+      () => document.querySelector<HTMLElement>(".anwyn-button-slide")?.dataset.anwynState === "done",
+    );
     await page.close();
   });
 });

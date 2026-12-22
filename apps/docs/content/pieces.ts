@@ -15,7 +15,7 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
   {
     slug: "button",
     name: "Button",
-    blurb: "The everyday button, made with care. Hand it a promise and it shows the work without changing size.",
+    blurb: "Eight buttons worth pressing: one that rolls, one that leans to your mouse, glass, hold, slide and more.",
   },
   {
     slug: "rose",

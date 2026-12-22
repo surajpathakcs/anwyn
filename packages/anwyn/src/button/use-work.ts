@@ -59,3 +59,6 @@ export function useWork(): Work {
 
   return { status, running, follow };
 }
+
+export const isPromise = (value: unknown): value is PromiseLike<unknown> =>
+  typeof (value as PromiseLike<unknown> | null | undefined)?.then === "function";

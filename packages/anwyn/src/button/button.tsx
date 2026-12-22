@@ -1,37 +1,15 @@
-"use client";
-
-import type { ElementType, MouseEvent, ReactElement } from "react";
+import type { MouseEvent, ReactElement } from "react";
 import { useFormStatus } from "react-dom";
-import { cx } from "../internal/cx";
-import { srOnly } from "../internal/sr-only";
+import { Announce } from "./announce";
 import { Mark } from "./mark";
-import type { ButtonProps, LinkButtonProps, PressButtonProps } from "./types";
-import { useGlint } from "./use-glint";
-import { useWork } from "./use-work";
+import { Shell } from "./shell";
+import type { ButtonProps, PressButtonProps } from "./types";
+import { isPromise, useWork } from "./use-work";
 
-const LABELS = { idle: "", busy: "Working", done: "Done", failed: "Failed" } as const;
-
-const isPromise = (value: unknown): value is PromiseLike<unknown> =>
-  typeof (value as PromiseLike<unknown> | null | undefined)?.then === "function";
-
-function PressButton({
-  children,
-  tone = "solid",
-  theme = "auto",
-  status,
-  labels,
-  type = "button",
-  className,
-  onClick,
-  onPointerEnter,
-  onPointerMove,
-  ...rest
-}: PressButtonProps): ReactElement {
-  const glint = useGlint(onPointerEnter, onPointerMove);
+function PressButton({ children, status, labels, onClick, ...rest }: PressButtonProps): ReactElement {
   const work = useWork();
   const form = useFormStatus();
-
-  const submitting = type === "submit" && form.pending;
+  const submitting = rest.type === "submit" && form.pending;
   const shown = status ?? (submitting ? "busy" : work.status);
 
   const press = (event: MouseEvent<HTMLButtonElement>): void => {
@@ -46,50 +24,12 @@ function PressButton({
 
   return (
     <>
-      <button
-        {...rest}
-        {...glint}
-        type={type}
-        className={cx("anwyn-button", className)}
-        data-anwyn-theme={theme}
-        data-anwyn-tone={tone}
-        data-anwyn-state={shown}
-        aria-disabled={shown === "busy" ? true : rest["aria-disabled"]}
-        onClick={press}
-      >
+      <Shell {...rest} state={shown} aria-disabled={shown === "busy" ? true : rest["aria-disabled"]} onClick={press}>
         <span className="anwyn-button-words">{children}</span>
         <Mark />
-      </button>
-      <span role="status" style={srOnly}>
-        {{ ...LABELS, ...labels }[shown]}
-      </span>
+      </Shell>
+      <Announce status={shown} labels={labels} />
     </>
-  );
-}
-
-function LinkButton({
-  children,
-  tone = "solid",
-  theme = "auto",
-  as,
-  className,
-  onPointerEnter,
-  onPointerMove,
-  ...rest
-}: LinkButtonProps): ReactElement {
-  const glint = useGlint(onPointerEnter, onPointerMove);
-  const Link: ElementType = as ?? "a";
-  return (
-    <Link
-      {...rest}
-      {...glint}
-      className={cx("anwyn-button", className)}
-      data-anwyn-theme={theme}
-      data-anwyn-tone={tone}
-      data-anwyn-state="idle"
-    >
-      <span className="anwyn-button-words">{children}</span>
-    </Link>
   );
 }
 
@@ -98,5 +38,11 @@ function LinkButton({
  * shows the work without changing size. Give it an `href` and it's a link.
  */
 export function Button(props: ButtonProps): ReactElement {
-  return props.href === undefined ? <PressButton {...props} /> : <LinkButton {...props} />;
+  if (props.href === undefined) return <PressButton {...props} />;
+  const { children, ...link } = props;
+  return (
+    <Shell {...link}>
+      <span className="anwyn-button-words">{children}</span>
+    </Shell>
+  );
 }

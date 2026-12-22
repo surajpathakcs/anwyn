@@ -1,6 +1,14 @@
 import { createRoot, type Root } from "react-dom/client";
 import { createElement, type ComponentType, type ReactNode } from "react";
-import { Button } from "../../dist/button.js";
+import {
+  Button,
+  ExpandButton,
+  HoldButton,
+  MagneticButton,
+  MorphButton,
+  RollButton,
+  SlideButton,
+} from "../../dist/button.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
@@ -16,6 +24,12 @@ import { Anatomy } from "../../dist/anatomy.js";
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   button: Button,
+  "expand-button": ExpandButton,
+  "hold-button": HoldButton,
+  "magnetic-button": MagneticButton,
+  "morph-button": MorphButton,
+  "roll-button": RollButton,
+  "slide-button": SlideButton,
   "reading-line": ReadingLine,
   rose: Rose,
   "holo-card": HoloCard,
@@ -167,6 +181,8 @@ async function mount(name: string, props?: Record<string, unknown>, options: Mou
   if (!stage || !Piece) throw new Error(`unknown piece ${name}`);
   stage.style.width = `${options.width ?? 480}px`;
   const resolved = (await substitute(props ?? defaults[name] ?? {})) as Record<string, unknown>;
+  // Functions can't cross from the test into the page, so the confirming buttons get theirs here.
+  if (name === "slide-button" || name === "hold-button") resolved.onConfirm = () => undefined;
   root = createRoot(stage);
   root.render(createElement(Piece, resolved));
   if (name === "reading-line") {

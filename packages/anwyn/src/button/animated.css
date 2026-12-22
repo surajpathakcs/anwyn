@@ -1,0 +1,395 @@
+@import "../internal/theme.css";
+
+/* The animated buttons. Each starts from the body in button.css and adds one movement of its own. */
+.anwyn-button-icon,
+.anwyn-button-disc {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.anwyn-button-knob svg,
+.anwyn-button-icon svg,
+.anwyn-button-disc svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@layer base {
+  .anwyn-button:is(
+    .anwyn-button-roll,
+    .anwyn-button-expand,
+    .anwyn-button-morph,
+    .anwyn-button-glass,
+    .anwyn-button-knob
+  ) {
+    border-radius: 100vmax;
+  }
+}
+
+/* Roll: the disc floods the button, the letters roll one after another, the arrow flies through. */
+.anwyn-button-roll {
+  --disc: calc(var(--anwyn-button-height) - 0.7em);
+  --swift: cubic-bezier(0.65, 0, 0.1, 1);
+  gap: 0.95em;
+  padding: 0.35em 0.35em 0.35em 1.35em;
+}
+.anwyn-button-flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--anwyn-button-ink);
+  clip-path: circle(calc(var(--disc) / 2) at calc(100% - 0.35em - var(--disc) / 2) 50%);
+  transition: clip-path 620ms var(--swift);
+}
+.anwyn-button-letters {
+  display: flex;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  white-space: pre;
+  transition: color 300ms ease 60ms;
+}
+.anwyn-button-letters > span {
+  position: relative;
+  transition: translate 480ms var(--swift) calc(var(--i) * 14ms);
+}
+.anwyn-button-letters > span::after {
+  content: attr(data-letter);
+  position: absolute;
+  inset: 100% auto auto 0;
+}
+.anwyn-button-disc {
+  width: var(--disc);
+  height: var(--disc);
+  overflow: clip;
+  color: var(--anwyn-button-colour);
+}
+.anwyn-button-disc > span {
+  grid-area: 1 / 1;
+  display: grid;
+  transition: translate 520ms var(--swift);
+}
+.anwyn-button-disc > span + span {
+  translate: -160% 160%;
+}
+.anwyn-button-roll:focus-visible,
+.anwyn-button-roll:active,
+.anwyn-button-roll:hover {
+  .anwyn-button-flood {
+    clip-path: circle(150% at calc(100% - 0.35em - var(--disc) / 2) 50%);
+  }
+  .anwyn-button-letters {
+    color: var(--anwyn-button-colour);
+  }
+  .anwyn-button-letters > span {
+    translate: 0 -100%;
+  }
+  .anwyn-button-disc > span {
+    translate: 160% -160%;
+  }
+  .anwyn-button-disc > span + span {
+    translate: 0 0;
+  }
+}
+
+/* Magnetic: the spring writes how far it leans; the words lean further, so the button has depth. */
+.anwyn-button-magnetic {
+  transform: translate(var(--anwyn-button-lean-x, 0), var(--anwyn-button-lean-y, 0));
+}
+.anwyn-button-magnetic > .anwyn-button-words {
+  transform: translate(calc(var(--anwyn-button-lean-x, 0px) * 0.25), calc(var(--anwyn-button-lean-y, 0px) * 0.25));
+}
+
+/* Glass: what's behind it, softened, with light caught along the rim. */
+.anwyn-button.anwyn-button-glass {
+  --anwyn-button-ink: #fff;
+  --anwyn-button-ring: #fff;
+  text-shadow: 0 1px 0.6em rgb(0 0 0 / 0.25);
+}
+.anwyn-button.anwyn-button-glass[data-anwyn-tone]::before {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08) 55%, rgb(255 255 255 / 0.16));
+  -webkit-backdrop-filter: blur(0.9em) saturate(1.5) brightness(0.92);
+  backdrop-filter: blur(0.9em) saturate(1.5) brightness(0.92);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.6),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.2),
+    inset 0 0 0.9em rgb(255 255 255 / 0.12),
+    0 0 0 0.5px rgb(255 255 255 / 0.18),
+    0 0.6em 1.6em -0.5em rgb(0 0 0 / 0.4);
+}
+
+/* Expand: the words' column opens from nothing to exactly their width. */
+.anwyn-button-expand {
+  flex: none;
+  min-width: var(--anwyn-button-height);
+  padding: 0 calc((var(--anwyn-button-height) - 1.3em) / 2);
+}
+.anwyn-button-drawer {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 520ms cubic-bezier(0.3, 1.15, 0.4, 1);
+}
+.anwyn-button-drawer > span {
+  min-width: 0;
+  overflow: clip;
+  white-space: nowrap;
+  text-align: start;
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 260ms ease,
+    filter 260ms ease;
+}
+.anwyn-button-drawer > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+}
+.anwyn-button-expand:is(:hover, :focus-visible) > .anwyn-button-drawer {
+  grid-template-columns: 1fr;
+}
+.anwyn-button-expand:is(:hover, :focus-visible) > .anwyn-button-drawer > span {
+  opacity: 1;
+  filter: none;
+  transition-delay: 90ms;
+}
+@media (hover: none) {
+  .anwyn-button-drawer {
+    grid-template-columns: 1fr;
+  }
+  .anwyn-button-drawer > span {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Morph: the same strokes, moved. */
+.anwyn-button-morph {
+  width: var(--anwyn-button-height);
+  padding: 0;
+}
+.anwyn-button-icon[data-pressed] * {
+  transform-origin: 12px 12px;
+  transition:
+    transform 460ms cubic-bezier(0.3, 1.35, 0.4, 1),
+    opacity 180ms ease,
+    stroke-dashoffset 320ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+[data-icon="menu"] path:nth-child(1) {
+  transform: translateY(-5px);
+}
+[data-icon="menu"] path:nth-child(3) {
+  transform: translateY(5px);
+}
+[data-icon="menu"][data-pressed="true"] path:nth-child(1) {
+  transform: rotate(45deg);
+}
+[data-icon="menu"][data-pressed="true"] path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+[data-icon="menu"][data-pressed="true"] path:nth-child(3) {
+  transform: rotate(-45deg);
+}
+[data-icon="plus"] path:nth-child(2) {
+  transform: rotate(-90deg);
+}
+[data-icon="plus"][data-pressed="true"] path {
+  transform: rotate(180deg);
+}
+[data-icon="copy"] path:nth-child(3) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+[data-icon="copy"][data-pressed="true"] rect {
+  opacity: 0;
+  transform: translate(-2.5px, -2.5px) scale(0.6);
+}
+[data-icon="copy"][data-pressed="true"] path:nth-child(2) {
+  opacity: 0;
+  transform: translate(2.5px, 2.5px) scale(0.6);
+}
+[data-icon="copy"][data-pressed="true"] path:nth-child(3) {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition-delay: 90ms;
+}
+[data-icon="play"] {
+  width: 1.3em;
+  height: 1.3em;
+}
+/* Two halves of a triangle that straighten into two bars. */
+.anwyn-button-icon[data-icon="play"] > i {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(29% 18%, 54% 33.1%, 54% 66.9%, 29% 82%);
+  transition: clip-path 360ms cubic-bezier(0.5, 0, 0.1, 1);
+}
+.anwyn-button-icon[data-icon="play"] > i + i {
+  clip-path: polygon(53% 32.5%, 82% 50%, 82% 50%, 53% 67.5%);
+}
+.anwyn-button-icon[data-icon="play"][data-pressed="true"] > i {
+  clip-path: polygon(26% 20%, 42% 20%, 42% 80%, 26% 80%);
+}
+.anwyn-button-icon[data-icon="play"][data-pressed="true"] > i + i {
+  clip-path: polygon(58% 20%, 74% 20%, 74% 80%, 58% 80%);
+}
+
+/* Hold: a second copy of the words in the fill's own ink, uncovered from the left while it's held. */
+@layer base {
+  .anwyn-button-hold {
+    --anwyn-button-fill: #a8452f;
+    --anwyn-button-fill-ink: #fff8f3;
+  }
+}
+.anwyn-button-hold {
+  -webkit-touch-callout: none;
+}
+.anwyn-button-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--anwyn-button-fill);
+  color: var(--anwyn-button-fill-ink);
+  clip-path: inset(0 100% 0 0);
+  /* Let go: it drains quickly, from wherever it had got to. */
+  transition: clip-path 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.anwyn-button-hold[data-anwyn-holding] > .anwyn-button-fill {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--hold) linear;
+}
+/* Held to the end: it stays filled while the work runs and its result shows. */
+.anwyn-button-hold:not([data-anwyn-state="idle"]) > .anwyn-button-fill {
+  clip-path: inset(0 0 0 0);
+}
+.anwyn-button-hold:not([data-anwyn-state="idle"]) > .anwyn-button-fill > .anwyn-button-words {
+  opacity: 0;
+}
+.anwyn-button-hold > .anwyn-button-mark {
+  color: var(--anwyn-button-fill-ink);
+}
+
+/* Slide: a knob in a bed. --slide runs from 0 to 1. */
+@layer base {
+  .anwyn-button-slide {
+    --anwyn-button-colour: #262421;
+    --anwyn-button-ink: #fbfaf6;
+    --anwyn-button-height: 3.4em;
+    width: 19em;
+    max-width: 100%;
+    font-size: 0.9375rem;
+    font-weight: 500;
+
+    @variant anwyn-dark {
+      --anwyn-button-colour: #eae7df;
+      --anwyn-button-ink: #1b1a17;
+    }
+  }
+}
+.anwyn-button-slide {
+  --slide: 0;
+  --inset: 0.3em;
+  --knob: calc(var(--anwyn-button-height) - 2 * var(--inset));
+  --home: cubic-bezier(0.25, 1.1, 0.35, 1);
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  height: var(--anwyn-button-height);
+  border-radius: 100vmax;
+  background: color-mix(in oklab, var(--anwyn-button-colour) 8%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
+  color: var(--anwyn-button-colour);
+  user-select: none;
+  direction: ltr;
+}
+.anwyn-button-slide-words {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--anwyn-button-height) 1em;
+  white-space: nowrap;
+  opacity: calc(1 - var(--slide) * 1.7);
+  /* A slow glimmer passes along the words, the way to go. */
+  background: linear-gradient(
+      100deg,
+      currentColor 42%,
+      color-mix(in oklab, currentColor 25%, transparent) 50%,
+      currentColor 58%
+    )
+    100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: anwyn-button-glimmer 3.6s linear infinite;
+  transition: opacity 300ms ease;
+}
+.anwyn-button-trail {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
+  opacity: min(1, var(--slide) * 5);
+  clip-path: inset(0 calc((1 - var(--slide)) * (100% - var(--anwyn-button-height))) 0 0 round 100vmax);
+  transition:
+    clip-path 520ms var(--home),
+    opacity 520ms ease;
+}
+.anwyn-button.anwyn-button-knob {
+  position: absolute;
+  inset: var(--inset) auto auto var(--inset);
+  width: var(--knob);
+  height: var(--knob);
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+  transform: translateX(calc(var(--slide) * (100cqw - var(--anwyn-button-height))));
+  transition: transform 520ms var(--home);
+}
+.anwyn-button-slide[data-anwyn-dragging] :is(.anwyn-button-knob, .anwyn-button-trail, .anwyn-button-slide-words) {
+  transition: none;
+}
+.anwyn-button-slide[data-anwyn-dragging] > .anwyn-button-knob {
+  cursor: grabbing;
+}
+@keyframes anwyn-button-glimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-button-slide,
+  .anwyn-button-slide * {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* The fill is how you know to keep holding, so it stays. */
+  .anwyn-button.anwyn-button-hold[data-anwyn-holding] > .anwyn-button-fill {
+    transition: clip-path var(--hold) linear !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-button-slide {
+    border: 1px solid ButtonBorder;
+  }
+  .anwyn-button-slide-words {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .anwyn-button-flood {
+    display: none;
+  }
+}
