@@ -53,6 +53,7 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <Code>{`
 import { Sundial } from "anwyn/sundial";
+import "anwyn/sundial.css";
 
 <Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
 `}</Code>

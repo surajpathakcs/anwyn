@@ -73,9 +73,114 @@ export function Plants({ plants }) {
 
 [Props, sizing and styling →](https://ui.surajpathak.com/holo-card)
 
+### Dust
+
+A picture made of small squares. Move across it and they blow aside like dust, then drift back. Click it to scatter the whole picture.
+
+```tsx
+import { Dust } from "anwyn/dust";
+import "anwyn/dust.css";
+
+<Dust src="/river.jpg" width={900} height={1100} alt="Cliffs above a still river" className="w-full max-w-sm" />
+```
+
+Pictures from another origin need CORS headers and the `crossOrigin` prop.
+
+[Props and options →](https://ui.surajpathak.com/dust)
+
+### Develop
+
+Instant photos strewn on a table. They develop one by one as they come into view. Pick one up and toss it, with a pointer or the keyboard.
+
+```tsx
+import { Develop } from "anwyn/develop";
+import "anwyn/develop.css";
+
+<Develop
+  photos={[
+    { src: "/fjord.jpg", alt: "A long blue fjord", caption: "the fjord, early" },
+    { src: "/road.jpg", alt: "A wet road under green cliffs", caption: "road to the pass" },
+  ]}
+/>
+```
+
+[Props and options →](https://ui.surajpathak.com/develop)
+
+### Pond
+
+A picture under still water. Your pointer leaves a wake of ripples that bend the picture and catch the light; a click drops a stone.
+
+```tsx
+import { Pond } from "anwyn/pond";
+import "anwyn/pond.css";
+
+<Pond src="/gorge.jpg" width={900} height={1100} alt="A waterfall in a mossy gorge" className="w-full max-w-sm" />
+```
+
+Give it children instead of `src` to put the water's surface over any content. Pictures from another origin need CORS headers and the `crossOrigin` prop.
+
+[Props and options →](https://ui.surajpathak.com/pond)
+
+### Letter
+
+Your words in a letter folded in three and sealed with wax. The seal cracks and it opens as it scrolls into view.
+
+```tsx
+import { Letter } from "anwyn/letter";
+import "anwyn/letter.css";
+
+<Letter seal="S">
+  <p>Dear reader,</p>
+  <p>Write any time.</p>
+</Letter>
+```
+
+[Props and options →](https://ui.surajpathak.com/letter)
+
+### Sundial
+
+The real sun's shadow for a place on Earth, right now. Move across the dial to run through the day.
+
+```tsx
+import { Sundial } from "anwyn/sundial";
+import "anwyn/sundial.css";
+
+<Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
+```
+
+[Props and options →](https://ui.surajpathak.com/sundial)
+
+### Lit text
+
+Text that lights up word by word as it scrolls past, and dims again when you scroll back. Links and emphasis inside it keep working.
+
+```tsx
+import { LitText } from "anwyn/lit-text";
+import "anwyn/lit-text.css";
+
+<LitText as="h2">The difference between good and great is attention to detail.</LitText>
+```
+
+[Props and options →](https://ui.surajpathak.com/lit-text)
+
+### Anatomy
+
+Wrap any element and see its real measurements drawn over it on hover: its size, its padding and the gaps between its children. It adds no wrapper to your markup.
+
+```tsx
+import { Anatomy } from "anwyn/anatomy";
+import "anwyn/anatomy.css";
+
+<Anatomy>
+  <div className="card">{/* your card */}</div>
+</Anatomy>
+```
+
+[Props and options →](https://ui.surajpathak.com/anatomy)
+
 ## Styles
 
-Each component ships its own small stylesheet. It never resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.
+Each component ships its own small stylesheet, except the rose, which needs none. It never resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.
 
 ## License
 
