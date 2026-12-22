@@ -54,7 +54,8 @@
   pointer-events: none;
 }
 
-.anwyn-an-svg path {
+/* Zero specificity, so each shape's own fill (the padding tint, the handles) wins over this default. */
+:where(.anwyn-an-svg path) {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -65,7 +66,7 @@
 .anwyn-an-pad-edge { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 3 2; }
 .anwyn-an-part { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 2 2; }
 .anwyn-an-marked { stroke: var(--anwyn-an-accent); stroke-width: 0.75; stroke-dasharray: 3 2; }
-/* The gap's fill is the hatch pattern, set as an attribute (a CSS fill here would override it). */
+/* The gap's fill is the hatch pattern, set inline (its url carries the instance's id). */
 .anwyn-an-gap { stroke: none; }
 .anwyn-an-hatch-line { stroke: var(--anwyn-an-hatch); stroke-width: 1; }
 .anwyn-an-handle { fill: var(--anwyn-an-handle); stroke: var(--anwyn-an-accent); stroke-width: 1; stroke-linejoin: miter; }

@@ -31,14 +31,14 @@ export function DevelopBlueprint(): ReactElement {
       <Label at={[160, 147]} anchor="middle" small>0</Label>
       <Label at={[230, 147]} anchor="middle" small>4s</Label>
       <Label at={[300, 147]} anchor="middle" small>8s</Label>
-      <Label at={[154, 40]} anchor="end" small>k</Label>
+      <Label at={[160, 34]} anchor="middle" small>k</Label>
       <Label at={[154, 44]} anchor="end" small>1</Label>
       <Curve points={channel(0, 0.55)} kind="key" i={11} />
-      <Label at={[300, 40]} small>b</Label>
+      <Label at={[237, 38]} anchor="middle" small>b</Label>
       <Curve points={channel(0.1, 0.6)} kind="keydash" i={12} />
-      <Label at={[300, 48]} small>g</Label>
+      <Label at={[258, 38]} anchor="middle" small>g</Label>
       <Curve points={channel(0.22, 0.68)} kind="con" i={13} />
-      <Label at={[300, 56]} small>r</Label>
+      <Label at={[286, 38]} anchor="middle" small>r</Label>
       <Label at={[166, 56]} small>γ 2.2 → 1</Label>
     </Sheet>
   );

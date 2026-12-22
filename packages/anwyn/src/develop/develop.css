@@ -53,6 +53,7 @@
 .anwyn-develop-photo {
   position: relative;
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   /* Real instant-film proportions: 88 wide, borders 4.5 at the sides, 6 on top, 22 below. */
@@ -113,6 +114,7 @@
 .anwyn-develop-caption {
   display: grid;
   place-items: center;
+  box-sizing: border-box;
   aspect-ratio: 79 / 22;
   overflow: hidden;
   padding: 0 4%;

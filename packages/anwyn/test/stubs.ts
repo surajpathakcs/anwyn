@@ -308,6 +308,9 @@ export function setHidden(hidden: boolean): void {
   document.dispatchEvent(new window.Event("visibilitychange"));
 }
 
+/** How many setTimeout/setInterval timers created since the last resetStubs() are still pending. */
+export const pendingTimers = (): number => timers.size;
+
 /**
  * Throws if anything is still live: queued rAF callbacks, active observers (observe without disconnect),
  * pending setTimeout/setInterval created after the last resetStubs(), or window/document listeners added

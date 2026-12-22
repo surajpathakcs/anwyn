@@ -286,8 +286,8 @@ export function Anatomy({
     let top = 0;
     let right = 0;
     let bottom = 0;
-    let ax = 0;
-    let ay = 0;
+    let tx = 0;
+    let ty = 0;
     let sx = 0;
     let sy = 0;
     let sizeChanged = false;
@@ -330,11 +330,13 @@ export function Anatomy({
         if (ct + c.clientHeight < bottom) bottom = ct + c.clientHeight;
       }
       const a = anchor.getBoundingClientRect(); // (0, 0) unless a transformed ancestor contains fixed boxes
-      ax = a.left;
-      ay = a.top;
       const dpr = window.devicePixelRatio || 1;
-      sx = Math.round((r.left - left) * dpr) / dpr;
-      sy = Math.round((r.top - top) * dpr) / dpr;
+      // The clip and the svg both land on device pixels, so the hairlines stay crisp even under a clipping
+      // ancestor at a fractional position. The svg's offset is taken inside the clip.
+      tx = Math.round((left - a.left) * dpr) / dpr;
+      ty = Math.round((top - a.top) * dpr) / dpr;
+      sx = Math.round((r.left - a.left) * dpr) / dpr - tx;
+      sy = Math.round((r.top - a.top) * dpr) / dpr - ty;
       const roomTop = r.top - top;
       const roomBottom = bottom - r.bottom;
       const roomLeft = r.left - left;
@@ -370,8 +372,6 @@ export function Anatomy({
         clip.style.height = `${ch}px`;
         clip.style.visibility = cw > 0 && ch > 0 ? "" : "hidden";
       }
-      const tx = left - ax;
-      const ty = top - ay;
       if (tx !== wTx || ty !== wTy) {
         wTx = tx;
         wTy = ty;

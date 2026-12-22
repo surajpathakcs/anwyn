@@ -2,35 +2,12 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode, createRef } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { setTimeout as nodeSetTimeout } from "node:timers";
-import { assertClean, frames, intersect, resetStubs, setMedia } from "../../test/stubs";
+import { assertClean, frames, intersect, pendingTimers, resetStubs, setMedia } from "../../test/stubs";
 import { Sundial, type SundialMoment } from "./index";
 
 const NOW = Date.UTC(2026, 11, 21, 9, 15); // 15:00 in Kathmandu
 const base = { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu", locale: "en-US" } as const;
 const realNow = Date.now;
-
-// The shared stubs wrap setTimeout, and jsdom's own setTimeout calls the global one again, which loops.
-// Inside the wrapper, a nested call goes straight to Node's timer. Tracking still happens in the stub.
-let timeouts = 0;
-let nested = false;
-let wrapped = false;
-function guardTimers(): void {
-  timeouts = 0;
-  if (wrapped) return;
-  wrapped = true;
-  const stub = globalThis.setTimeout;
-  globalThis.setTimeout = ((fn: () => void, ms?: number) => {
-    if (nested) return nodeSetTimeout(fn, ms).unref();
-    nested = true;
-    timeouts++;
-    try {
-      return stub(fn, ms);
-    } finally {
-      nested = false;
-    }
-  }) as typeof setTimeout;
-}
 
 function rootOf(container: HTMLElement): HTMLElement {
   const el = container.firstElementChild;
@@ -49,7 +26,6 @@ const run = (n: number): void => {
 describe("Sundial", () => {
   beforeEach(() => {
     resetStubs();
-    guardTimers();
     Date.now = () => NOW;
   });
   afterEach(() => {
@@ -114,7 +90,7 @@ describe("Sundial", () => {
   it("a fixed time sets no clock", () => {
     const { unmount } = render(<Sundial {...base} time={NOW} />);
     assert.equal(value(), "900");
-    assert.equal(timeouts, 0);
+    assert.equal(pendingTimers(), 0);
     unmount();
     assertClean();
   });
@@ -177,7 +153,7 @@ describe("Sundial", () => {
 
   it("keeps time every 30 seconds while live, and stops on unmount", () => {
     const { unmount } = render(<Sundial {...base} />);
-    assert.equal(timeouts, 1);
+    assert.equal(pendingTimers(), 1);
     unmount();
     assertClean();
   });

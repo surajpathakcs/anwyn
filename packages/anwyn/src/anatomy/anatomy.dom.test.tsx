@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { setTimeout as nodeSetTimeout } from "node:timers";
-import { afterEach, before, beforeEach, describe, it, mock } from "node:test";
+import { afterEach, beforeEach, describe, it, mock } from "node:test";
 import { StrictMode, createRef, type CSSProperties, type ReactElement, type Ref } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, resize, setMedia } from "../../test/stubs";
@@ -11,7 +10,7 @@ import { Anatomy, type AnatomyProps } from "./index";
 async function sleep(ms: number): Promise<void> {
   for (let spent = 0; spent < ms; spent += 50) {
     await act(async () => {
-      await new Promise<void>((r) => nodeSetTimeout(r, 50));
+      await new Promise<void>((r) => setTimeout(r, 50));
     });
   }
 }
@@ -64,12 +63,6 @@ function reveal(child: Element): void {
 }
 
 describe("Anatomy", () => {
-  before(() => {
-    // test/stubs.ts points the global setTimeout at the jsdom window's, whose own implementation calls the
-    // global one: every timer then recurses forever. Anatomy uses window.setTimeout (still tracked by the
-    // stubs), so the global goes back to Node's real one here.
-    globalThis.setTimeout = nodeSetTimeout;
-  });
   beforeEach(resetStubs);
   afterEach(() => {
     cleanup();

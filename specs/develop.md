@@ -163,6 +163,7 @@ Clamping: `duration` to [0, 60000] (non-finite → 8000); `seed` any finite numb
 .anwyn-develop-photo {
   position: relative;
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   /* Real instant-film proportions: 88 wide, borders 4.5 at the sides, 6 on top, 22 below. */
@@ -223,6 +224,7 @@ Clamping: `duration` to [0, 60000] (non-finite → 8000); `seed` any finite numb
 .anwyn-develop-caption {
   display: grid;
   place-items: center;
+  box-sizing: border-box;
   aspect-ratio: 79 / 22;
   overflow: hidden;
   padding: 0 4%;
@@ -275,7 +277,7 @@ Variables (docs table, light / dark):
 |---|---|---|---|
 | `--anwyn-develop-size` | `clamp(8.5rem, 30%, 13.5rem)` | same | photo width (% of the table) |
 | `--anwyn-develop-gap` | `1rem` | same | space between photos at rest |
-| `--anwyn-develop-pad` | `1.5rem` | same | table padding (tossed photos stay inside it) |
+| `--anwyn-develop-pad` | `1.5rem` | same | table padding, the room around the photos at rest (tossed photos may slide into it, never off the table) |
 | `--anwyn-develop-table` | `transparent` | same | table surface |
 | `--anwyn-develop-paper` | `#fbfaf6` | `#e9e6de` | the photo's white frame |
 | `--anwyn-develop-latent` | `rgb(48 64 66)` | same | undeveloped film colour (the chemistry; read by JS) |
@@ -419,7 +421,7 @@ export const MAX_SPIN = 360; // deg/s
 export const SWING = 0.15; // how readily a dragged photo turns to let its grab point lead
 export const REST_SPEED = 4; // px/s
 export const REST_SPIN = 3; // deg/s
-export const KEEP_IN = 0.3; // a photo's centre stays this fraction of its size inside the table
+export const KEEP_IN = 0.5; // a photo's centre stays this fraction of its size inside the table: the whole photo stays on it
 
 /** A photo's motion. x, y: its centre in table px. rot: total tilt in degrees. */
 export interface Body {
@@ -503,6 +505,7 @@ For photo i:
 - `homeX[i] = button.offsetLeft + button.offsetWidth / 2`, `homeY[i] = button.offsetTop + button.offsetHeight / 2`: the centre of its untransformed button. The button's `offsetParent` is the root (the nearest positioned ancestor; the `<li>` is not positioned), and offsets ignore transforms, which is what we want.
 - `w[i], h[i]` = `button.offsetWidth`, `button.offsetHeight`.
 - `jx[i] = jitter.jx / 100 * w[i]`, `jy[i] = jitter.jy / 100 * h[i]` (px); `baseRot[i]` = the jitter tilt.
+- Bounds use the photo's turned bounding box: `boundsFor(tableW, tableH, w·|cos| + h·|sin|, w·|sin| + h·|cos|, box)` at its current tilt (the target tilt for keyboard moves), so a spun photo's corners stay on the table too.
 - The body's `x, y` is the photo's current centre. Never moved: `x = homeX + jx`, `y = homeY + jy`, `rot = baseRot`.
 
 Refreshed (all photos) by a `ResizeObserver` on the root (one callback for any size change) and at the start of each pickup. After refreshing, each **moved** photo keeps its offset from its home (`x − homeX`, `y − homeY`) and is clamped into its new bounds; then rewritten.

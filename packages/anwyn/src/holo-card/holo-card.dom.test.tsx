@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { setTimeout as nodeSetTimeout } from "node:timers";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, frames, resetStubs } from "../../test/stubs";
 import { HoloCard, HoloHand } from "./index";
@@ -28,9 +27,6 @@ const flush = async () => {
 describe("HoloHand", () => {
   beforeEach(() => {
     resetStubs();
-    // jsdom's own rendering scheduler calls the global setTimeout when focus moves. With the stubs' wrapper
-    // installed there it calls itself forever, so give the global Node's timer back (window.setTimeout stays wrapped).
-    globalThis.setTimeout = nodeSetTimeout;
   });
   afterEach(cleanup);
 

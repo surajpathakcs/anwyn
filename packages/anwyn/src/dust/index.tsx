@@ -259,7 +259,8 @@ export function Dust({
             seen = true;
             tryGather();
           },
-          { threshold: 0.35 },
+          // Early, while only a sliver shows: the resting picture gives way to the cloud before most of it is seen.
+          { threshold: 0.1 },
         );
       }
       stopSize = observeCanvasSize(canvas, rebuild);

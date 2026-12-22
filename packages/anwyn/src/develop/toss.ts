@@ -18,8 +18,8 @@ export const SWING = 0.15;
 export const REST_SPEED = 4;
 /** Below this spin (deg/s) and speed a photo is at rest. */
 export const REST_SPIN = 3;
-/** A photo's centre stays this fraction of its size inside the table. */
-export const KEEP_IN = 0.3;
+/** A photo's centre stays this fraction of its size inside the table. 0.5: the whole photo stays on it. */
+export const KEEP_IN = 0.5;
 
 /** A photo's motion. x, y: its centre in table px. rot: total tilt in degrees. */
 export interface Body {

@@ -101,7 +101,7 @@ export default function Hero() {
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-dust-spill", light: "64px", children: <>How far past the picture&apos;s edges blown dust stays visible. Must be in px.</> },
+          { name: "--anwyn-dust-spill", light: "64px", children: <>How far past the picture&apos;s edges blown dust stays visible. Must be in px. The canvas overflows the picture by this much, so near the edge of a narrow screen give a parent <C>overflow-x: clip</C>.</> },
           { name: "--anwyn-dust-ring", light: "currentColor", children: <>Focus ring colour.</> },
           { name: "--anwyn-dust-focus", light: "50% 50%", children: <>Set from the <C>focus</C> prop; don&apos;t set it directly.</> },
         ]}

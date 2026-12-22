@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Develop, type DevelopPhoto } from "anwyn/develop";
 import "anwyn/develop.css";
 
@@ -16,6 +17,9 @@ const photos: DevelopPhoto[] = [
   { src: "/samples/p29.jpg", alt: "Snow on steep mountains under a clear blue sky", caption: "last light, snow" },
 ];
 
+// The captions in a handwriting face from the visitor's system, as a person would write on the strip.
+const hand = { "--anwyn-develop-caption-font": '"Segoe Script", "Bradley Hand", cursive' } as CSSProperties;
+
 export default function DevelopPage() {
   return (
     <DocPage>
@@ -24,7 +28,7 @@ export default function DevelopPage() {
         settles.
       </DocHeader>
 
-      <Develop className="mt-10 rounded-2xl bg-code" photos={photos} />
+      <Develop className="mt-10 rounded-2xl bg-code" photos={photos} style={hand} />
 
       <Blueprint slug="develop">
         Real instant-film proportions. Each photo develops through an SVG filter per channel: blue first, red last,
@@ -101,7 +105,7 @@ export default function Table() {
 
       <h3 className={h3}>On a narrow table</h3>
       <p className={p}>The photos keep a minimum size and wrap, one or two to a row.</p>
-      <Develop className="mt-6 max-w-sm rounded-2xl bg-code" photos={photos} seed={3} />
+      <Develop className="mt-6 max-w-sm rounded-2xl bg-code" photos={photos} seed={3} style={hand} />
 
       <h2 className={h2}>Props</h2>
       <PropsTable
@@ -161,7 +165,7 @@ export default function Table() {
         rows={[
           { name: "--anwyn-develop-size", light: "clamp(8.5rem, 30%, 13.5rem)", children: "Photo width, as a share of the table." },
           { name: "--anwyn-develop-gap", light: "1rem", children: "Space between photos at rest." },
-          { name: "--anwyn-develop-pad", light: "1.5rem", children: "Table padding. Tossed photos stay inside it." },
+          { name: "--anwyn-develop-pad", light: "1.5rem", children: "Table padding: the room around the photos at rest. Tossed photos may slide into it but never off the table." },
           { name: "--anwyn-develop-table", light: "transparent", children: "The table surface." },
           { name: "--anwyn-develop-paper", light: "#fbfaf6", dark: "#e9e6de", children: "The photo's white frame." },
           { name: "--anwyn-develop-latent", light: "rgb(48 64 66)", children: "Undeveloped film colour (the chemistry; read from script, so it takes effect on the next theme change or remount)." },

@@ -452,11 +452,11 @@ Left, one instant photo, to scale (1 unit = 1mm):
 
 Right, the development curves:
 - Axes `Line kind="dim"`: (160, 140) → (300, 140) and (160, 140) → (160, 40) [10].
-- Axis labels small: `0` at (160, 147) middle, `4s` at (230, 147) middle, `8s` at (300, 147) middle; `k` at (154, 40) end; `1` at (154, 44) end [30].
+- Axis labels small: `0` at (160, 147) middle, `4s` at (230, 147) middle, `8s` at (300, 147) middle; `k` at (160, 34) middle (above the axis); `1` at (154, 44) end [30].
 - Three curves, x = 160 + 140u, y = 140 − 96·k(u), for u from 0 to 1 step 0.01, k(u) = easeInOutSine(clamp((u − δ)/σ)):
-  - blue: δ 0, σ 0.55, `Curve kind="key"` [11]; label `b` at its end (300, 40) small [30].
-  - green: δ 0.10, σ 0.60, `Curve kind="keydash"` [12]; label `g` at (300, 48) small.
-  - red: δ 0.22, σ 0.68, `Curve kind="con"` [13]; label `r` at (300, 56) small.
+  - blue: δ 0, σ 0.55, `Curve kind="key"` [11]; label `b` small, middle, at (237, 38), above where it reaches 1 [30].
+  - green: δ 0.10, σ 0.60, `Curve kind="keydash"` [12]; label `g` at (258, 38), where it reaches 1.
+  - red: δ 0.22, σ 0.68, `Curve kind="con"` [13]; label `r` at (286, 38), where it reaches 1. (All three run flat at k = 1 to the right edge, so each is labelled where it arrives.)
 - Gamma marker: `Label` small (166, 56): `γ 2.2 → 1` [30].
 
 Note: `out = k·cᵞ + base·(1 − k) · per channel · 8s · 0.7s apart`

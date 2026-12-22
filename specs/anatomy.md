@@ -101,7 +101,7 @@ Drawing side, client only, rendered into `container ?? document.body` only while
     <svg class="anwyn-an-svg" width="320" height="232" focusable="false" style="transform: translate(xpx, ypx)">
       <defs>
         <pattern id="{uid}-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="4" class="anwyn-an-hatch-line" />
+          <line x1="2" y1="0" x2="2" y2="4" class="anwyn-an-hatch-line" />
         </pattern>
       </defs>
       <path class="anwyn-an-box anwyn-an-draw" pathLength="1" d="…" style="--anwyn-an-i: 0" />
@@ -188,7 +188,8 @@ Drawing side, client only, rendered into `container ?? document.body` only while
   pointer-events: none;
 }
 
-.anwyn-an-svg path {
+/* Zero specificity, so each shape's own fill (the padding tint, the handles) wins over this default. */
+:where(.anwyn-an-svg path) {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -199,7 +200,7 @@ Drawing side, client only, rendered into `container ?? document.body` only while
 .anwyn-an-pad-edge { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 3 2; }
 .anwyn-an-part { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 2 2; }
 .anwyn-an-marked { stroke: var(--anwyn-an-accent); stroke-width: 0.75; stroke-dasharray: 3 2; }
-/* The gap's fill is the hatch pattern, set as an attribute (a CSS fill here would override it). */
+/* The gap's fill is the hatch pattern, set inline (its url carries the instance's id). */
 .anwyn-an-gap { stroke: none; }
 .anwyn-an-hatch-line { stroke: var(--anwyn-an-hatch); stroke-width: 1; }
 .anwyn-an-handle { fill: var(--anwyn-an-handle); stroke: var(--anwyn-an-accent); stroke-width: 1; stroke-linejoin: miter; }
@@ -361,12 +362,12 @@ const sides = (cs: CSSStyleDeclaration, key: "padding" | "border"): Sides =>
 
 1. `rect = el.getBoundingClientRect()`, `cs = getComputedStyle(el)`, `rootPx = px(getComputedStyle(document.documentElement).fontSize) || 16`, `tag = el.tagName.toLowerCase()`.
 2. If `cs.display === "contents"` → kind `"none"`, `contents: true`. If `cs.display === "none"` or `rect.width < 1` or `rect.height < 1` → kind `"none"`. (Every other field zero, empty or `""`; `lines` 1; `scaleX`/`scaleY` 1.)
-3. `sizeW = el instanceof HTMLElement ? el.offsetWidth : rect.width` (same for height). `scaleX = sizeW > 0 ? rect.width / sizeW : 1` (same for Y).
+3. `sizeW`: `rect.width`, unless `el` is an HTMLElement whose `offsetWidth` differs from it by 1px or more (a scale or rotation), then `offsetWidth` (which ignores transforms but rounds to whole px; same for height, and for marked descendants). `scaleX = sizeW > 0 ? rect.width / sizeW : 1` (same for Y).
 4. `el instanceof SVGElement` → kind `"svg"`: no padding, border, layout, gaps or parts.
 5. `cs.display === "inline"` → kind `"inline"`, `lines = el.getClientRects().length`: no padding drawn (inline padding takes no vertical space and would mislead), no parts.
 6. Otherwise kind `"box"`: `padding`, `border` from `sides()`. Layout: display ending in `flex` → `` `flex ${cs.flexDirection.startsWith("column") ? "column" : "row"}` ``; ending in `grid` → `cols = trackCount(cs.gridTemplateColumns)`, `rows = trackCount(cs.gridTemplateRows)`, `cols && rows ? `grid ${cols} × ${rows}` : "grid"`; else `""`. `rowGap = cs.rowGap === "normal" ? 0 : px(cs.rowGap)`, likewise `columnGap`.
-7. Parts (kind `"box"` and `depth === 1`): walk `el.firstElementChild` → `nextElementSibling`. Skip a child whose computed `display` is `none` or `contents`, or whose `position` is `absolute` or `fixed` (out of flow: not part of the layout we are explaining), or whose rect is under 1 × 1. Keep at most `MAX_PARTS`, as `{ x: r.left − rect.left, y: r.top − rect.top, w: r.width, h: r.height }`; count the rest in `moreParts`.
-8. Marked (every kind except `"none"`): `el.querySelectorAll("[data-anwyn-measure]")` (descendants only), the first `MAX_MARKED` with a rect of at least 1 × 1: box relative to `rect` as above, `name = (m.getAttribute("data-anwyn-measure") ?? "").trim()`, `w`/`h` from `offsetWidth`/`offsetHeight` (HTMLElement) or the rect.
+7. Parts (kind `"box"` and `depth === 1`): walk `el.firstElementChild` → `nextElementSibling`. Skip a child whose computed `display` is `none` or `contents`, or whose `position` is `absolute` or `fixed` (out of flow: not part of the layout we are explaining), or whose rect is under 1 × 1. When the element itself clips (`overflow` not visible), cut each box to its padding box and skip children scrolled wholly out of it. Keep at most `MAX_PARTS`, as `{ x: r.left − rect.left, y: r.top − rect.top, w: r.width, h: r.height }`; count the rest in `moreParts`.
+8. Marked (every kind except `"none"`): `el.querySelectorAll("[data-anwyn-measure]")` (descendants only), the first `MAX_MARKED` with a rect of at least 1 × 1: box relative to `rect` as above, `name = (m.getAttribute("data-anwyn-measure") ?? "").trim()`, `w`/`h` as in step 3 (cut to the padding box like the parts when the element clips).
 9. `watched` = the kept part elements followed by the marked elements.
 
 `trackCount` is pure and lives in `plan.ts` (§7) so it can be tested in Node.
@@ -456,7 +457,7 @@ export const CHIP_X = 3; // chip padding, each side
 export const CHIP_Y = 2;
 export const MIN_BAND = 6; // padding bands thinner than this get no number
 export const MIN_HANDLES = 16; // no handles on elements narrower or shorter than this
-export const NOTE_MIN = 240; // the note may run this wide even under a narrower element
+export const NOTE_MIN = 360; // the note may run this wide even under a narrower element
 ```
 
 ### 7.1 Numbers
@@ -693,9 +694,11 @@ const cw = Math.max(0, right - left), ch = Math.max(0, bottom - top);
 // Only when changed since the last write:
 clip.style.width = `${cw}px`;
 clip.style.height = `${ch}px`;
-clip.style.transform = `translate(${left - a.left}px, ${top - a.top}px)`;
-const sx = Math.round((r.left - left) * dpr) / dpr; // on a device pixel, so hairlines stay crisp
-const sy = Math.round((r.top - top) * dpr) / dpr;
+// Clip and svg both on device pixels, so hairlines stay crisp; the svg's offset is taken inside the clip.
+const tx = Math.round((left - a.left) * dpr) / dpr, ty = Math.round((top - a.top) * dpr) / dpr;
+clip.style.transform = `translate(${tx}px, ${ty}px)`;
+const sx = Math.round((r.left - a.left) * dpr) / dpr - tx;
+const sy = Math.round((r.top - a.top) * dpr) / dpr - ty;
 svg.style.transform = `translate(${sx}px, ${sy}px)`;
 clip.style.visibility = cw > 0 && ch > 0 ? "" : "hidden";
 ```

@@ -122,7 +122,7 @@ describe("Develop", () => {
     const b = buttons[2];
     const j = scatter(1, "/p2.jpg");
 
-    // (element.focus() recurses through test/stubs.ts's setTimeout wrapper in jsdom, so focus is not simulated.)
+    act(() => b.focus());
     fireEvent.click(b, { detail: 0 });
     assert.equal(b.getAttribute("aria-pressed"), "true");
     assert.ok(b.hasAttribute("data-anwyn-held"));
@@ -145,7 +145,7 @@ describe("Develop", () => {
 
     fireEvent.click(b, { detail: 0 });
     assert.equal(b.getAttribute("aria-pressed"), "true");
-    fireEvent.focusOut(b);
+    act(() => b.blur());
     assert.equal(b.getAttribute("aria-pressed"), "false");
     assert.ok(!b.hasAttribute("data-anwyn-held"));
   });

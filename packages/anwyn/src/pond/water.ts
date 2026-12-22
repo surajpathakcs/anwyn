@@ -1,8 +1,12 @@
 /** The height field of the pond: pure maths, no DOM, no React. */
 
-export const DAMPING = 0.985;
-export const SPONGE = 6; // cells
-export const CALM = 0.5;
+// Tuned so a stone's ring has faded from view in about 3.5 to 5 seconds and the loop sleeps soon after.
+export const DAMPING = 0.978;
+export const SPONGE = 12; // cells
+export const SPONGE_DAMPING = 0.35; // extra damping at the very edge, easing to none SPONGE cells in
+// Below this peak height the steepest slope left is under about one height unit over two cells
+// (under half a CSS px of bend), so zeroing the water there can't be seen.
+export const CALM = 1.5;
 export const SLOPE_SCALE = 40; // height difference over two cells that maps to full refraction
 
 export interface Water {
@@ -38,7 +42,7 @@ export function fillDamping(w: Water): void {
   for (let y = 0; y < gh; y++) {
     for (let x = 0; x < gw; x++) {
       const e = Math.min(x, y, gw - 1 - x, gh - 1 - y);
-      damp[y * gw + x] = e >= SPONGE ? DAMPING : DAMPING - 0.12 * (1 - e / SPONGE) ** 2;
+      damp[y * gw + x] = e >= SPONGE ? DAMPING : DAMPING - SPONGE_DAMPING * (1 - e / SPONGE) ** 2;
     }
   }
 }

@@ -21,8 +21,7 @@ function Path({ shape, hatchId }: { shape: Shape; hatchId: string }): ReactEleme
       className={CLASS[shape.kind]}
       d={shape.d}
       pathLength={solid ? 1 : undefined}
-      fill={shape.kind === "gap" ? `url(#${hatchId})` : undefined}
-      // The stylesheet sets fill: none on every path, which beats the attribute; the inline style wins over it.
+      // The stylesheet sets fill: none on every path, which beats a fill attribute; the inline style wins over it.
       style={shape.kind === "gap" ? { ...order(shape.i), fill: `url(#${hatchId})` } : order(shape.i)}
     />
   );
@@ -49,7 +48,8 @@ export function Drawing({ plan, hatchId }: { plan: Plan; hatchId: string }): Rea
     <>
       <defs>
         <pattern id={hatchId} width={4} height={4} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1={0} y1={0} x2={0} y2={4} className="anwyn-an-hatch-line" />
+          {/* In the middle of the tile: on its edge the tile would cut the stroke to half its width. */}
+          <line x1={2} y1={0} x2={2} y2={4} className="anwyn-an-hatch-line" />
         </pattern>
       </defs>
       {plan.shapes.map((s) => (

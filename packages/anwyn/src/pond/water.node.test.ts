@@ -24,8 +24,7 @@ describe("the water", () => {
     for (let i = 0; i < 20; i++) stepWater(w);
     assert.ok(Math.abs(w.cur[cy * w.gw + c + 8]) > 1);
     let peak = 0;
-    // The spec says 400 steps in all; its constants need about 700 for the peak to drop under CALM (see report).
-    for (let i = 0; i < 780; i++) peak = stepWater(w);
+    for (let i = 0; i < 380; i++) peak = stepWater(w);
     assert.ok(peak < CALM);
   });
 
@@ -49,8 +48,7 @@ describe("the water", () => {
       for (const v of w.cur) sum += v * v;
       return sum;
     };
-    // The spec asks for under 50%, but its own constants give about 78% after 150 steps (see report).
-    assert.ok(energy(true) < 0.85 * energy(false));
+    assert.ok(energy(true) < 0.5 * energy(false));
   });
 
   it("zeroes both buffers once calm for two steps", () => {

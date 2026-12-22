@@ -174,6 +174,9 @@ function runPond(o: Run): () => void {
       if (!water) return;
       const k = clamp(o.strength.current, 0, 2) * 18;
       pg.setRefract(k / W, k / H);
+      // A CSS x lies at cell x / cell + 1 (past the border cell), whose texel centre is at (i + 0.5) / gw.
+      const { cell, gw, gh } = water;
+      pg.setGrid(W / cell / gw, H / cell / gh, 1.5 / gw, 1.5 / gh);
       pg.draw();
     };
     const present = (): void => {
@@ -563,7 +566,8 @@ export function Pond(props: PondProps): ReactElement {
           draggable={false}
         />
       )}
-      <canvas ref={canvasRef} className="anwyn-pond-canvas" aria-hidden="true" />
+      {/* Keyed by mode: a canvas keeps its first context's attributes (opaque for a picture, transparent over content). */}
+      <canvas key={contentMode ? "content" : "image"} ref={canvasRef} className="anwyn-pond-canvas" aria-hidden="true" />
       {showButton && (
         <button type="button" className="anwyn-pond-hit" style={srOnly} onClick={() => controlRef.current?.stone()}>
           {stoneLabel}

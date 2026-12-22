@@ -124,7 +124,7 @@ export const CHIP_X = 3; // chip padding, each side
 export const CHIP_Y = 2;
 export const MIN_BAND = 6; // padding bands thinner than this get no number
 export const MIN_HANDLES = 16; // no handles on elements narrower or shorter than this
-export const NOTE_MIN = 240; // the note may run this wide even under a narrower element
+export const NOTE_MIN = 360; // the note may run this wide even under a narrower element (a card's full note is about 330)
 
 /** A length for a label: px to one decimal ("320", "320.5"), or rem to three ("1.5", "0.625"). */
 export function format(px: number, unit: "px" | "rem", rootPx: number): string {

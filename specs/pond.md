@@ -188,10 +188,11 @@ State: `cur`, `prev` (Float32Array gw × gh), `damp` (Float32Array gw × gh, pre
 Damping with an absorbing edge (no reflections from the frame):
 
 ```ts
-export const DAMPING = 0.985;
-export const SPONGE = 6; // cells
+export const DAMPING = 0.978;
+export const SPONGE = 12; // cells
+export const SPONGE_DAMPING = 0.35;
 // for each cell: e = distance in cells to the nearest border cell (0 at the border)
-damp[i] = e >= SPONGE ? DAMPING : DAMPING - 0.12 * (1 - e / SPONGE) ** 2;
+damp[i] = e >= SPONGE ? DAMPING : DAMPING - SPONGE_DAMPING * (1 - e / SPONGE) ** 2;
 ```
 
 Drop (a smooth cosine dimple, pushed down):
@@ -243,7 +244,7 @@ export function stepWater(w: Water): number {
   return peak;
 }
 
-export const CALM = 0.5;
+export const CALM = 1.5;
 // The caller treats the water as calm when stepWater returns < CALM twice in a row: it then fills both
 // buffers with 0, encodes once (all 128), draws once, and lets the loop sleep.
 ```
@@ -374,7 +375,7 @@ The picture under water with a single frozen ring: one stone's ripples caught a 
 
 - CPU per step at 30,000 cells: under 1ms (`stepWater` + `encodeSlopes`). Upload of gw × gh × 2 bytes per drawn frame (60 KB at 30k cells).
 - GPU: one textured triangle, trivially cheap at DPR 2.
-- Idle with `ambient={false}`: zero frames and timers once calm (~3s after the last ripple).
+- Idle with `ambient={false}`: zero frames and timers once calm (about 4 to 5 s after the last ripple; retuned in review from 0.985 / 0.5, which took about 11 s).
 - With `ambient` on: the loop runs only while ripples are alive (each drop's ring lasts ~2.5s; between drops it sleeps), and never offscreen or hidden.
 - No per-frame allocations; `stepOnce` is a stable function.
 
@@ -411,7 +412,7 @@ The picture under water with a single frozen ring: one stone's ripples caught a 
 - `cellSize(400, 500)` = 3 (√6.67 = 2.58, raised to the minimum 3); `cellSize(1600, 1000)` = 8 (√53.3 = 7.30, ceil 8). For both, the interior cell count `(gw − 2) × (gh − 2)` ≤ 30,000.
 - A stone in the middle: after 20 steps the ring has moved outward (the cell at the centre + 8 cells has |h| > 1); after 400 steps `stepWater` returns < CALM.
 - Symmetry: heights at (c + 5, c) and (c − 5, c) are equal within 1e-4 after 30 steps.
-- Absorbing edge: in a 120 × 120 grid, drop a stone (radius 4 cells, depth 380) 10 cells from the left edge and run 150 steps; the total energy Σh² must be under 50% of the same run with `damp` filled with a flat 0.985 (no sponge). This proves the sponge absorbs instead of reflecting.
+- Absorbing edge: in a 120 × 120 grid, drop a stone (radius 4 cells, depth 380) 10 cells from the left edge and run 150 steps; the total energy Σh² must be under 50% of the same run with `damp` filled with a flat DAMPING (no sponge). This proves the sponge absorbs instead of reflecting.
 - `encodeSlopes` on a flat field gives all 128.
 
 `pond.ssr.test.tsx`: image mode renders the img with alt, `data-anwyn-theme="auto"`, state `loading`, the button text "Drop a stone"; content mode renders children text; deterministic.

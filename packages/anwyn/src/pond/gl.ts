@@ -13,6 +13,7 @@ precision mediump float;
 uniform sampler2D uImage;
 uniform sampler2D uSurface;
 uniform vec2 uRefract;
+uniform vec4 uGrid;
 uniform float uHasImage;
 uniform vec3 uTint;
 uniform float uTintAmount;
@@ -25,7 +26,7 @@ varying vec2 vUv;
 const vec3 L = vec3(-0.37, -0.49, 0.79);
 
 void main() {
-  vec4 s = texture2D(uSurface, vUv);
+  vec4 s = texture2D(uSurface, vUv * uGrid.xy + uGrid.zw);
   vec2 slope = (vec2(s.r, s.a) - 0.5) * 2.0;
   vec3 n = normalize(vec3(-slope * 0.9, 1.0));
   vec3 h = normalize(L + vec3(0.0, 0.0, 1.0));
@@ -65,6 +66,11 @@ export interface PondGL {
   setLook(look: PondLook): void;
   /** Largest bend of the picture, in uv units per axis. */
   setRefract(x: number, y: number): void;
+  /**
+   * Where the canvas sits on the surface grid: surface uv = canvas uv × (sx, sy) + (ox, oy). The grid has a
+   * border cell each side and is a little larger than the canvas, so it isn't simply stretched over it.
+   */
+  setGrid(sx: number, sy: number, ox: number, oy: number): void;
   /** Uploads the slope bytes of the current grid. */
   upload(slopes: Uint8Array): void;
   draw(): void;
@@ -89,7 +95,7 @@ interface Objects {
   u: Record<string, WebGLUniformLocation | null>;
 }
 
-const UNIFORMS = ["uImage", "uSurface", "uRefract", "uHasImage", "uTint", "uTintAmount", "uGlint", "uGlintAmount", "uShade", "uShadeAmount"] as const;
+const UNIFORMS = ["uImage", "uSurface", "uRefract", "uGrid", "uHasImage", "uTint", "uTintAmount", "uGlint", "uGlintAmount", "uShade", "uShadeAmount"] as const;
 
 function compile(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type);
@@ -170,6 +176,7 @@ export function createPondGL(canvas: HTMLCanvasElement, hasImage: boolean): Resu
   let look: PondLook | null = null;
   let rx = 0;
   let ry = 0;
+  let grid: readonly [number, number, number, number] = [1, 1, 0, 0];
   let lost = false;
   let hasTexture = false;
 
@@ -230,6 +237,9 @@ export function createPondGL(canvas: HTMLCanvasElement, hasImage: boolean): Resu
         rx = x;
         ry = y;
       },
+      setGrid(sx, sy, ox, oy) {
+        grid = [sx, sy, ox, oy];
+      },
       upload(slopes) {
         if (!o || lost || !gw) return;
         gl.activeTexture(gl.TEXTURE1);
@@ -239,6 +249,7 @@ export function createPondGL(canvas: HTMLCanvasElement, hasImage: boolean): Resu
       draw() {
         if (!o || lost || (hasImage && !hasTexture)) return;
         gl.uniform2f(o.u.uRefract, rx, ry);
+        gl.uniform4f(o.u.uGrid, grid[0], grid[1], grid[2], grid[3]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
       lose() {

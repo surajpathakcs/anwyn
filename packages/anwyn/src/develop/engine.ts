@@ -227,8 +227,16 @@ export function createTable(init: TableInit): Table {
     buttons[i].style.transform = `translate(${r2(x[i] - homeX[i])}px, ${r2(y[i] - homeY[i])}px) rotate(${r2(rot[i])}deg) scale(${r2(1 + LIFT_SCALE * lift[i])})`;
   }
 
+  /** Bounds for photo i turned by `angle` degrees: its turned bounding box stays on the table. */
+  function fit(i: number, angle: number): void {
+    const a = angle * DEG;
+    const c = Math.abs(Math.cos(a));
+    const s = Math.abs(Math.sin(a));
+    boundsFor(tableW, tableH, w[i] * c + h[i] * s, w[i] * s + h[i] * c, box);
+  }
+
   function limit(i: number): void {
-    boundsFor(tableW, tableH, w[i], h[i], box);
+    fit(i, rot[i]);
     x[i] = clamp(x[i], box.minX, box.maxX);
     y[i] = clamp(y[i], box.minY, box.maxY);
   }
@@ -317,7 +325,7 @@ export function createTable(init: TableInit): Table {
       body.vx = vx[i];
       body.vy = vy[i];
       body.spin = spin[i];
-      boundsFor(tableW, tableH, w[i], h[i], box);
+      fit(i, rot[i]);
       const moving = slide(body, box, step);
       x[i] = body.x;
       y[i] = body.y;
@@ -649,10 +657,13 @@ export function createTable(init: TableInit): Table {
     if (announce) live.textContent = init.say(kind, i);
   }
 
-  function glideTo(i: number): void {
-    boundsFor(tableW, tableH, w[i], h[i], box);
-    tx[i] = clamp(tx[i], box.minX, box.maxX);
-    ty[i] = clamp(ty[i], box.minY, box.maxY);
+  /** Moves photo i to its target. `keep`: the target is where it lay before (Escape), so it isn't clamped. */
+  function glideTo(i: number, keep = false): void {
+    if (!keep) {
+      fit(i, trot[i]);
+      tx[i] = clamp(tx[i], box.minX, box.maxX);
+      ty[i] = clamp(ty[i], box.minY, box.maxY);
+    }
     if (still) {
       x[i] = tx[i];
       y[i] = ty[i];
@@ -673,7 +684,7 @@ export function createTable(init: TableInit): Table {
       ty[i] = startY[i];
       trot[i] = startRot[i];
       putDownKeyboard(i, true, "putBack");
-      glideTo(i);
+      glideTo(i, true);
       return;
     }
     const reach = e.shiftKey ? 64 : 16;

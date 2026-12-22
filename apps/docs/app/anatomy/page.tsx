@@ -94,7 +94,7 @@ import { Anatomy } from "anwyn/anatomy";
       <Code>{`<Anatomy unit="rem" depth={0}>…</Anatomy>`}</Code>
       <h3 className={h3}>Controlled</h3>
       <p className={p}>
-        Give <C>open</C> to drive the drawing yourself. Hovering and focus then only call <C>onOpenChange</C>.
+        Give <C>open</C> to drive the drawing yourself, here from a checkbox. Hovering and focus then only call <C>onOpenChange</C>.
       </p>
       <Code>{`
 const [open, setOpen] = useState(true);
@@ -102,6 +102,10 @@ const [open, setOpen] = useState(true);
 <Anatomy open={open}>
   <form className="flex flex-col gap-2 p-4">…</form>
 </Anatomy>
+<label>
+  <input type="checkbox" checked={open} onChange={(e) => setOpen(e.target.checked)} />
+  Show measurements
+</label>
       `}</Code>
       <ControlledDemo />
 

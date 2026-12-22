@@ -352,7 +352,7 @@ One main effect, dependencies `[src, cell, gap, focusX, focusY, gatherOnEnter, s
 3. Start `observeCanvasSize(canvas, onSize)`. `onSize` computes W = cssWidth − 2M, H = cssHeight − 2M; if W < 1 or H < 1, stop the loop and keep the state as it is; otherwise rebuild (§6) and:
    - `still`: full draw at rest; state `still`. No loop, no listeners.
    - else: full draw; state `ready`; if this is the first time and the root has never been in view, wait for it (below).
-4. `observeInView(root, ..., { threshold: 0.35 })`: the first time it's in view and `gatherOnEnter && !still`, call gather and wake. (Before that first time, draw at rest so a fast scroller still sees a picture.)
+4. `observeInView(root, ..., { threshold: 0.1 })` (0.35 in the first draft: at that point the resting picture visibly popped into a cloud): the first time it's in view and `gatherOnEnter && !still`, call gather and wake. (Before that first time, draw at rest so a fast scroller still sees a picture.)
 5. `createLoop({ target: root, step })` where `step(dt)` runs `fixed.advance(dt, stepOnce)` then draws; returns `anyMoving || pointer.active`.
 6. Listeners on the root (not window): `pointermove`, `pointerleave`, `pointercancel`; window `blur` only while the pointer is active (add on first move, remove on leave). Each move wakes the loop.
 7. The button's `onClick` (React prop): `event.detail === 0` (keyboard) → scatter from the centre; else from the click point. Then call `onScatter`. Wake the loop.
