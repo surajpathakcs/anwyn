@@ -2,7 +2,7 @@
 
 A tiny UI library of quiet, crafted effects for React. Each component is its own import, so you only ship what you use.
 
-Docs and live demos: **[ui.surajpathak.com](https://ui.surajpathak.com)**
+Docs and live demos: **[anwyn.surajpathak.com](https://anwyn.surajpathak.com)**
 
 ```sh
 npm i anwyn
@@ -30,7 +30,7 @@ export default function Post() {
 }
 ```
 
-[Props, styling and accessibility →](https://ui.surajpathak.com/reading-line)
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/reading-line)
 
 ### Rose
 
@@ -46,7 +46,7 @@ export default function Hero() {
 
 On touch screens, up and down swipes scroll the page by default; pass `touch="turn"` to have every swipe turn the rose.
 
-[Props and options →](https://ui.surajpathak.com/rose)
+[Props and options →](https://anwyn.surajpathak.com/rose)
 
 ### Holo card
 
@@ -71,7 +71,7 @@ export function Plants({ plants }) {
 }
 ```
 
-[Props, sizing and styling →](https://ui.surajpathak.com/holo-card)
+[Props, sizing and styling →](https://anwyn.surajpathak.com/holo-card)
 
 ### Dust
 
@@ -86,7 +86,7 @@ import "anwyn/dust.css";
 
 Pictures from another origin need CORS headers and the `crossOrigin` prop.
 
-[Props and options →](https://ui.surajpathak.com/dust)
+[Props and options →](https://anwyn.surajpathak.com/dust)
 
 ### Develop
 
@@ -104,7 +104,7 @@ import "anwyn/develop.css";
 />
 ```
 
-[Props and options →](https://ui.surajpathak.com/develop)
+[Props and options →](https://anwyn.surajpathak.com/develop)
 
 ### Pond
 
@@ -119,7 +119,7 @@ import "anwyn/pond.css";
 
 Give it children instead of `src` to put the water's surface over any content. Pictures from another origin need CORS headers and the `crossOrigin` prop.
 
-[Props and options →](https://ui.surajpathak.com/pond)
+[Props and options →](https://anwyn.surajpathak.com/pond)
 
 ### Letter
 
@@ -135,7 +135,7 @@ import "anwyn/letter.css";
 </Letter>
 ```
 
-[Props and options →](https://ui.surajpathak.com/letter)
+[Props and options →](https://anwyn.surajpathak.com/letter)
 
 ### Sundial
 
@@ -148,7 +148,7 @@ import "anwyn/sundial.css";
 <Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
 ```
 
-[Props and options →](https://ui.surajpathak.com/sundial)
+[Props and options →](https://anwyn.surajpathak.com/sundial)
 
 ### Lit text
 
@@ -161,7 +161,7 @@ import "anwyn/lit-text.css";
 <LitText as="h2">The difference between good and great is attention to detail.</LitText>
 ```
 
-[Props and options →](https://ui.surajpathak.com/lit-text)
+[Props and options →](https://anwyn.surajpathak.com/lit-text)
 
 ### Anatomy
 
@@ -176,7 +176,7 @@ import "anwyn/anatomy.css";
 </Anatomy>
 ```
 
-[Props and options →](https://ui.surajpathak.com/anatomy)
+[Props and options →](https://anwyn.surajpathak.com/anatomy)
 
 ## Styles
 

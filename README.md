@@ -1,6 +1,6 @@
 # Anwyn
 
-A tiny UI library of quiet, crafted effects for React. Published to npm as [`anwyn`](https://www.npmjs.com/package/anwyn); docs at [ui.surajpathak.com](https://ui.surajpathak.com).
+A tiny UI library of quiet, crafted effects for React. Published to npm as [`anwyn`](https://www.npmjs.com/package/anwyn); docs at [anwyn.surajpathak.com](https://anwyn.surajpathak.com).
 
 ## Layout
 

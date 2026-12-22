@@ -43,7 +43,7 @@
     "url": "git+https://github.com/surajpathakcs/anwyn.git",
     "directory": "packages/anwyn"
   },
-  "homepage": "https://ui.surajpathak.com",
+  "homepage": "https://anwyn.surajpathak.com",
   "bugs": "https://github.com/surajpathakcs/anwyn/issues",
   "type": "module",
   "sideEffects": [
