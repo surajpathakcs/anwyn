@@ -67,7 +67,11 @@
   background-color: var(--anwyn-letter-paper);
   background-image:
     var(--anwyn-letter-grain),
-    radial-gradient(140% 100% at 50% 0%, color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent), transparent 62%);
+    radial-gradient(
+      140% 100% at 50% 0%,
+      color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent),
+      transparent 62%
+    );
   box-shadow: var(--anwyn-letter-drop);
 }
 .anwyn-letter-back {
@@ -164,7 +168,8 @@
 }
 
 /* Not fully open: the live content shows only in the middle third, under the flaps. */
-.anwyn-letter:is([data-anwyn-state="folded"], [data-anwyn-state="opening"], [data-anwyn-state="folding"]) .anwyn-letter-sheet {
+.anwyn-letter:is([data-anwyn-state="folded"], [data-anwyn-state="opening"], [data-anwyn-state="folding"])
+  .anwyn-letter-sheet {
   clip-path: inset(30.5556% 0 34.7222%);
 }
 
@@ -177,10 +182,28 @@
   background-color: var(--anwyn-letter-paper);
   box-shadow: var(--anwyn-letter-drop);
   background-image:
-    linear-gradient(to bottom, transparent calc(30.5556% - 1px), var(--anwyn-letter-crease) calc(30.5556% - 1px), var(--anwyn-letter-crease) 30.5556%, color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 30.5556%, transparent calc(30.5556% + 1px)),
-    linear-gradient(to bottom, transparent calc(65.2778% - 1px), var(--anwyn-letter-crease) calc(65.2778% - 1px), var(--anwyn-letter-crease) 65.2778%, color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 65.2778%, transparent calc(65.2778% + 1px)),
+    linear-gradient(
+      to bottom,
+      transparent calc(30.5556% - 1px),
+      var(--anwyn-letter-crease) calc(30.5556% - 1px),
+      var(--anwyn-letter-crease) 30.5556%,
+      color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 30.5556%,
+      transparent calc(30.5556% + 1px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(65.2778% - 1px),
+      var(--anwyn-letter-crease) calc(65.2778% - 1px),
+      var(--anwyn-letter-crease) 65.2778%,
+      color-mix(in oklab, var(--anwyn-letter-light) 60%, transparent) 65.2778%,
+      transparent calc(65.2778% + 1px)
+    ),
     var(--anwyn-letter-grain),
-    radial-gradient(140% 100% at 50% 0%, color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent), transparent 62%);
+    radial-gradient(
+      140% 100% at 50% 0%,
+      color-mix(in oklab, var(--anwyn-letter-light) 45%, transparent),
+      transparent 62%
+    );
 }
 
 /* Folded: the packet is the flaps (180deg). These are the server-rendered angles. */
@@ -201,10 +224,12 @@
   display: grid;
   place-items: center;
   border-radius: 49% 51% 47% 53% / 52% 47% 53% 48%;
-  background: radial-gradient(circle at 36% 30%,
+  background: radial-gradient(
+    circle at 36% 30%,
     color-mix(in oklab, var(--anwyn-letter-wax) 62%, var(--anwyn-letter-light)) 0,
     var(--anwyn-letter-wax) 42%,
-    color-mix(in oklab, var(--anwyn-letter-wax) 72%, var(--anwyn-letter-shade)) 100%);
+    color-mix(in oklab, var(--anwyn-letter-wax) 72%, var(--anwyn-letter-shade)) 100%
+  );
   box-shadow:
     inset 0 0 0 clamp(4px, 1.4cqi, 6px) color-mix(in oklab, var(--anwyn-letter-wax) 88%, var(--anwyn-letter-shade)),
     inset 0 1px 1px color-mix(in oklab, var(--anwyn-letter-light) 40%, transparent);
@@ -213,18 +238,54 @@
 /* On the top flap's back: centred on its free edge (the back's bottom edge). */
 .anwyn-letter-wax-upper {
   bottom: 0;
-  transform: translate(-50%, 50%) translateY(calc(-1px * var(--anwyn-letter-crack))) rotate(calc(-2deg * var(--anwyn-letter-crack)));
-  clip-path: polygon(0 0, 100% 0, 100% 50%, 92% 54%, 84% 47%, 75% 55%, 66% 48%, 58% 53%, 50% 46%, 41% 54%, 33% 47%, 25% 55%, 16% 48%, 8% 53%, 0 49%);
+  transform: translate(-50%, 50%) translateY(calc(-1px * var(--anwyn-letter-crack)))
+    rotate(calc(-2deg * var(--anwyn-letter-crack)));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 50%,
+    92% 54%,
+    84% 47%,
+    75% 55%,
+    66% 48%,
+    58% 53%,
+    50% 46%,
+    41% 54%,
+    33% 47%,
+    25% 55%,
+    16% 48%,
+    8% 53%,
+    0 49%
+  );
 }
 /* On the bottom flap's back: at 88% of its height, which is the top flap's edge when folded.
    Its crack line sits 1.5% higher so the two halves overlap and show no seam while whole. */
 .anwyn-letter-wax-lower {
   top: 88%;
   transform: translate(-50%, -50%) translateY(calc(0.6px * var(--anwyn-letter-crack)));
-  clip-path: polygon(0 47.5%, 8% 51.5%, 16% 46.5%, 25% 53.5%, 33% 45.5%, 41% 52.5%, 50% 44.5%, 58% 51.5%, 66% 46.5%, 75% 53.5%, 84% 45.5%, 92% 52.5%, 100% 48.5%, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 47.5%,
+    8% 51.5%,
+    16% 46.5%,
+    25% 53.5%,
+    33% 45.5%,
+    41% 52.5%,
+    50% 44.5%,
+    58% 51.5%,
+    66% 46.5%,
+    75% 53.5%,
+    84% 45.5%,
+    92% 52.5%,
+    100% 48.5%,
+    100% 100%,
+    0 100%
+  );
 }
 .anwyn-letter-mark {
-  font: italic 600 clamp(16px, 5.6cqi, 24px) / 1 Georgia, "Times New Roman", serif;
+  font:
+    italic 600 clamp(16px, 5.6cqi, 24px) / 1 Georgia,
+    "Times New Roman",
+    serif;
   color: color-mix(in oklab, var(--anwyn-letter-wax) 70%, var(--anwyn-letter-shade));
   text-shadow: 0 1px 0 color-mix(in oklab, var(--anwyn-letter-wax) 55%, var(--anwyn-letter-light));
   user-select: none;

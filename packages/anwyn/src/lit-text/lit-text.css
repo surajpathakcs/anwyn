@@ -21,7 +21,10 @@
   .anwyn-lit-w {
     opacity: clamp(
       var(--anwyn-lit-dim),
-      calc((var(--anwyn-lit-p) * (var(--anwyn-lit-n) + var(--anwyn-lit-spread)) - var(--anwyn-lit-i)) / var(--anwyn-lit-spread)),
+      calc(
+        (var(--anwyn-lit-p) * (var(--anwyn-lit-n) + var(--anwyn-lit-spread)) - var(--anwyn-lit-i)) /
+          var(--anwyn-lit-spread)
+      ),
       1
     );
     transition: opacity 120ms linear;

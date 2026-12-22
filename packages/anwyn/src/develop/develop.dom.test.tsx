@@ -8,7 +8,11 @@ import { assertClean, frames, intersect, resetStubs, resize, setMedia } from "..
 import { Develop, type DevelopPhoto } from "./index";
 import { scatter } from "./scatter";
 
-const five: DevelopPhoto[] = [0, 1, 2, 3, 4].map((i) => ({ src: `/p${i}.jpg`, alt: `Alt ${i}`, caption: `Caption ${i}` }));
+const five: DevelopPhoto[] = [0, 1, 2, 3, 4].map((i) => ({
+  src: `/p${i}.jpg`,
+  alt: `Alt ${i}`,
+  caption: `Caption ${i}`,
+}));
 const BW = 100;
 const BH = 120;
 
@@ -24,7 +28,8 @@ function lay(container: HTMLElement): { root: HTMLElement; buttons: HTMLButtonEl
   return { root, buttons };
 }
 
-const translateX = (b: HTMLElement): number => parseFloat(/translate\(([-\d.]+)px/.exec(b.style.transform)?.[1] ?? "NaN");
+const translateX = (b: HTMLElement): number =>
+  parseFloat(/translate\(([-\d.]+)px/.exec(b.style.transform)?.[1] ?? "NaN");
 const rotation = (b: HTMLElement): number => parseFloat(/rotate\(([-\d.]+)deg/.exec(b.style.transform)?.[1] ?? "NaN");
 
 describe("Develop", () => {
@@ -53,7 +58,9 @@ describe("Develop", () => {
       const before = Array.from(container.querySelectorAll("li")).map((li) => li.getAttribute("style"));
       let root: ReturnType<typeof hydrateRoot> | undefined;
       act(() => {
-        root = hydrateRoot(container, <Develop photos={five} seed={3} />, { onRecoverableError: (e) => recoverable.push(e) });
+        root = hydrateRoot(container, <Develop photos={five} seed={3} />, {
+          onRecoverableError: (e) => recoverable.push(e),
+        });
       });
       const after = Array.from(container.querySelectorAll("li")).map((li) => li.getAttribute("style"));
       assert.deepEqual(after, before);

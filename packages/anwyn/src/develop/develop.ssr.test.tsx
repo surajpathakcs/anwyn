@@ -3,7 +3,11 @@ import { describe, it } from "node:test";
 import { renderToString } from "react-dom/server";
 import { Develop, type DevelopPhoto } from "./index";
 
-const five: DevelopPhoto[] = [0, 1, 2, 3, 4].map((i) => ({ src: `/p${i}.jpg`, alt: `Alt ${i}`, caption: `Caption ${i}` }));
+const five: DevelopPhoto[] = [0, 1, 2, 3, 4].map((i) => ({
+  src: `/p${i}.jpg`,
+  alt: `Alt ${i}`,
+  caption: `Caption ${i}`,
+}));
 
 describe("Develop on the server", () => {
   it("renders latent photos with jitter, filters and the theme", () => {
@@ -28,6 +32,9 @@ describe("Develop on the server", () => {
   });
 
   it("renders the same every time", () => {
-    assert.equal(renderToString(<Develop photos={five} seed={3} />), renderToString(<Develop photos={five} seed={3} />));
+    assert.equal(
+      renderToString(<Develop photos={five} seed={3} />),
+      renderToString(<Develop photos={five} seed={3} />),
+    );
   });
 });

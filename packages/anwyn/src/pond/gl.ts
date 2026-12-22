@@ -95,7 +95,19 @@ interface Objects {
   u: Record<string, WebGLUniformLocation | null>;
 }
 
-const UNIFORMS = ["uImage", "uSurface", "uRefract", "uGrid", "uHasImage", "uTint", "uTintAmount", "uGlint", "uGlintAmount", "uShade", "uShadeAmount"] as const;
+const UNIFORMS = [
+  "uImage",
+  "uSurface",
+  "uRefract",
+  "uGrid",
+  "uHasImage",
+  "uTint",
+  "uTintAmount",
+  "uGlint",
+  "uGlintAmount",
+  "uShade",
+  "uShadeAmount",
+] as const;
 
 function compile(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type);
@@ -193,7 +205,17 @@ export function createPondGL(canvas: HTMLCanvasElement, hasImage: boolean): Resu
     if (!o || !gw) return;
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, o.surface);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, gw, gh, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, new Uint8Array(gw * gh * 2).fill(128));
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.LUMINANCE_ALPHA,
+      gw,
+      gh,
+      0,
+      gl.LUMINANCE_ALPHA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array(gw * gh * 2).fill(128),
+    );
   };
   const init = (): void => {
     if (!o) return;

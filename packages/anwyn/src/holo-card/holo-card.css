@@ -24,7 +24,15 @@
   --anwyn-hc-shadow: 0 2em 3.5em -1.6em rgba(24, 14, 70, 0.6), 0 0.4em 1em -0.4em rgba(24, 14, 70, 0.4);
   /* The thin foil edge picks up this colour where the light catches it. */
   --anwyn-hc-edge: rgba(255, 174, 92, 0.35);
-  --anwyn-hc-foil: repeating-linear-gradient(115deg, #ff7a3d 0%, #f43f8e 5%, #7b3bf2 10%, #3b82f6 15%, #ffe0b0 20%, #ff7a3d 25%);
+  --anwyn-hc-foil: repeating-linear-gradient(
+    115deg,
+    #ff7a3d 0%,
+    #f43f8e 5%,
+    #7b3bf2 10%,
+    #3b82f6 15%,
+    #ffe0b0 20%,
+    #ff7a3d 25%
+  );
   --anwyn-hc-foil-strength: 0.42;
   --anwyn-hc-sheen: rgba(255, 224, 176, 0.18);
   --anwyn-hc-sheen-2: rgba(244, 63, 142, 0.14);
@@ -104,7 +112,13 @@
 
 /* A faint sheen that drifts on its own, so a card shimmers even at rest. */
 .anwyn-hc-sheen {
-  background: linear-gradient(115deg, transparent 30%, var(--anwyn-hc-sheen) 45%, var(--anwyn-hc-sheen-2) 52%, transparent 65%);
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    var(--anwyn-hc-sheen) 45%,
+    var(--anwyn-hc-sheen-2) 52%,
+    transparent 65%
+  );
   background-size: 300% 100%;
   mix-blend-mode: screen;
   animation: anwyn-hc-sheen 7s ease-in-out infinite;
@@ -147,7 +161,8 @@
 /* ─── The screen: a little panel of squares ─── */
 
 :where(.anwyn-hc-screen) {
-  --anwyn-hc-art: radial-gradient(circle at 30% 25%, #ffae5c, transparent 45%), linear-gradient(135deg, #1a1466, #7b3bf2 45%, #f43f8e);
+  --anwyn-hc-art:
+    radial-gradient(circle at 30% 25%, #ffae5c, transparent 45%), linear-gradient(135deg, #1a1466, #7b3bf2 45%, #f43f8e);
   /* The lines between the squares: the card's own background colour by default. */
   --anwyn-hc-grid: #0e0b1f;
 }

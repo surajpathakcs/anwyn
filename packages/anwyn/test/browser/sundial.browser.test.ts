@@ -5,10 +5,18 @@ import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } fr
 import { startServer } from "./server";
 
 /** 15:00 in Kathmandu. Props replace the harness defaults, so the place is given too. */
-const FIXED = { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu", time: Date.UTC(2026, 11, 21, 9, 15) };
+const FIXED = {
+  latitude: 27.7172,
+  longitude: 85.324,
+  timeZone: "Asia/Kathmandu",
+  place: "Kathmandu",
+  time: Date.UTC(2026, 11, 21, 9, 15),
+};
 const dial = ".anwyn-sundial-dial";
-const valueNow = (page: Page): Promise<number> => page.locator(dial).evaluate((el) => Number(el.getAttribute("aria-valuenow")));
-const shadowD = (page: Page): Promise<string | null> => page.locator(".anwyn-sundial-shadow path").evaluate((el) => el.getAttribute("d"));
+const valueNow = (page: Page): Promise<number> =>
+  page.locator(dial).evaluate((el) => Number(el.getAttribute("aria-valuenow")));
+const shadowD = (page: Page): Promise<string | null> =>
+  page.locator(".anwyn-sundial-shadow path").evaluate((el) => el.getAttribute("d"));
 
 describe("sundial", () => {
   let browser: Browser;
@@ -62,7 +70,8 @@ describe("sundial", () => {
     assert.ok(box);
     await page.evaluate(() => window.__anwyn.resetFrames());
     await page.mouse.move(box.x + 2, box.y + box.height / 2);
-    for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + (box.width * i) / 10 - 2, box.y + box.height / 2, { steps: 2 });
+    for (let i = 1; i <= 10; i++)
+      await page.mouse.move(box.x + (box.width * i) / 10 - 2, box.y + box.height / 2, { steps: 2 });
     assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
     await page.waitForTimeout(300);
     assert.notEqual(await shadowD(page), before);
@@ -102,7 +111,9 @@ describe("sundial", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { dark: true });
     await mount(page, "sundial", FIXED);
-    const v = await page.locator(".anwyn-sundial").evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-sundial-face-hi").trim());
+    const v = await page
+      .locator(".anwyn-sundial")
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-sundial-face-hi").trim());
     assert.equal(v, "#34322d");
     await page.close();
   });
@@ -112,7 +123,10 @@ describe("sundial", () => {
     await openHarness(page, server.url);
     await mount(page, "sundial", FIXED, { width: 240 });
     await page.waitForSelector(".anwyn-sundial-label-minor", { state: "attached" });
-    const display = await page.locator(".anwyn-sundial-label-minor").first().evaluate((el) => getComputedStyle(el).display);
+    const display = await page
+      .locator(".anwyn-sundial-label-minor")
+      .first()
+      .evaluate((el) => getComputedStyle(el).display);
     assert.equal(display, "none");
     await page.close();
   });

@@ -19,8 +19,11 @@ describe("anatomy in a real browser", () => {
   });
 
   const shown = (page: Page, state = "shown"): Promise<unknown> =>
-    page.waitForFunction((s) => document.querySelector(".anwyn-an")?.getAttribute("data-anwyn-state") === s, state, { timeout: 30_000 });
-  const texts = (page: Page): Promise<string[]> => page.$$eval(".anwyn-an text", (els) => els.map((e) => e.textContent));
+    page.waitForFunction((s) => document.querySelector(".anwyn-an")?.getAttribute("data-anwyn-state") === s, state, {
+      timeout: 30_000,
+    });
+  const texts = (page: Page): Promise<string[]> =>
+    page.$$eval(".anwyn-an text", (els) => els.map((e) => e.textContent));
   const frames = (page: Page, n: number): Promise<void> =>
     page.evaluate(async (count) => {
       for (let i = 0; i < count; i++) await new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -32,7 +35,12 @@ describe("anatomy in a real browser", () => {
         const x = document.querySelector(a)?.getBoundingClientRect();
         const y = document.querySelector(b)?.getBoundingClientRect();
         if (!x || !y) return Infinity;
-        return Math.max(Math.abs(x.left - y.left), Math.abs(x.top - y.top), Math.abs(x.right - y.right), Math.abs(x.bottom - y.bottom));
+        return Math.max(
+          Math.abs(x.left - y.left),
+          Math.abs(x.top - y.top),
+          Math.abs(x.right - y.right),
+          Math.abs(x.bottom - y.bottom),
+        );
       },
       [drawn, real],
     );
@@ -63,7 +71,12 @@ describe("anatomy in a real browser", () => {
     const facts = await page.evaluate(() => {
       const box = document.getElementById("box");
       const c = document.getElementById("box-c");
-      return { parent: box?.parentElement?.id, last: c?.matches(":last-child"), w: box?.offsetWidth, h: box?.offsetHeight };
+      return {
+        parent: box?.parentElement?.id,
+        last: c?.matches(":last-child"),
+        w: box?.offsetWidth,
+        h: box?.offsetHeight,
+      };
     });
     assert.deepEqual(facts, { parent: "stage", last: true, w: 320, h: 96 });
     await page.close();
@@ -98,7 +111,11 @@ describe("anatomy in a real browser", () => {
       const box = document.getElementById("box");
       if (box) box.style.width = "400px";
     });
-    await page.waitForFunction(() => [...document.querySelectorAll(".anwyn-an text")].some((t) => t.textContent === "400"), null, { timeout: 30_000 });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll(".anwyn-an text")].some((t) => t.textContent === "400"),
+      null,
+      { timeout: 30_000 },
+    );
     await page.close();
   });
 
@@ -116,7 +133,12 @@ describe("anatomy in a real browser", () => {
       if (!clip || !stage) return false;
       const left = stage.getBoundingClientRect().left + stage.clientLeft;
       const top = stage.getBoundingClientRect().top + stage.clientTop;
-      return clip.left >= left - 1 && clip.top >= top - 1 && clip.right <= left + stage.clientWidth + 1 && clip.bottom <= top + stage.clientHeight + 1;
+      return (
+        clip.left >= left - 1 &&
+        clip.top >= top - 1 &&
+        clip.right <= left + stage.clientWidth + 1 &&
+        clip.bottom <= top + stage.clientHeight + 1
+      );
     });
     assert.ok(inside);
     await page.close();

@@ -38,7 +38,11 @@ export function ControlledDemo() {
           <label htmlFor={`${id}-email`} className="text-sm">
             Email
           </label>
-          <input id={`${id}-email`} type="email" className="rounded-md border border-rule bg-background px-3 py-2 text-sm" />
+          <input
+            id={`${id}-email`}
+            type="email"
+            className="rounded-md border border-rule bg-background px-3 py-2 text-sm"
+          />
           <button type="button" className={button}>
             Subscribe
           </button>

@@ -43,10 +43,21 @@ export function Playground<C extends Controls>({ spec }: { spec: PlaygroundSpec<
       <div className="mt-8 rounded-xl border border-rule">
         <div className="grid grid-cols-1 gap-x-10 gap-y-2 p-5 sm:grid-cols-2">
           {controls.map(([name, control]) => (
-            <Field key={name} name={name} control={control} value={values[name]} onChange={(value) => setValues((v) => ({ ...v, [name]: value }))} />
+            <Field
+              key={name}
+              name={name}
+              control={control}
+              value={values[name]}
+              onChange={(value) => setValues((v) => ({ ...v, [name]: value }))}
+            />
           ))}
           {Object.entries(spec.colours ?? {}).map(([name, colour]) => (
-            <ColourField key={name} colour={colour} value={colours[name]} onChange={(value) => setColours((c) => ({ ...c, [name]: value }))} />
+            <ColourField
+              key={name}
+              colour={colour}
+              value={colours[name]}
+              onChange={(value) => setColours((c) => ({ ...c, [name]: value }))}
+            />
           ))}
         </div>
         <pre className="overflow-x-auto border-t border-rule bg-code px-5 py-4 font-mono text-[13px] leading-6">

@@ -3,7 +3,20 @@ import type { CSSProperties } from "react";
 import { Develop, type DevelopPhoto } from "anwyn/develop";
 import "anwyn/develop.css";
 
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import {
+  Blueprint,
+  C,
+  Code,
+  DocHeader,
+  DocPage,
+  PhotoCredits,
+  PropsTable,
+  Table,
+  VarsTable,
+  h2,
+  h3,
+  p,
+} from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { DevelopPlayground } from "./playground";
 
@@ -12,7 +25,11 @@ export const metadata: Metadata = { title: piece.name, description: piece.blurb 
 
 const photos: DevelopPhoto[] = [
   { src: "/samples/p1015.jpg", alt: "People on a flat cliff top above a long blue fjord", caption: "the fjord, early" },
-  { src: "/samples/p1018.jpg", alt: "A wet single-track road winding under green cliffs in mist", caption: "road to the pass" },
+  {
+    src: "/samples/p1018.jpg",
+    alt: "A wet single-track road winding under green cliffs in mist",
+    caption: "road to the pass",
+  },
   { src: "/samples/p1039.jpg", alt: "A tall waterfall falling into a mossy green gorge", caption: "falls, after rain" },
   { src: "/samples/p10.jpg", alt: "Treetops in front of a calm blue sea and far hills", caption: "above the trees" },
   { src: "/samples/p29.jpg", alt: "Snow on steep mountains under a clear blue sky", caption: "last light, snow" },
@@ -43,10 +60,10 @@ export default function DevelopPage() {
         the browser, so nothing jumps when the page wakes up.
       </p>
       <p className={p}>
-        When you reach a photo it is a flat, murky teal, like film just out of the camera. Then it develops. The
-        shadows come up first in cool blue-green, then the mid-tones, and the warm colours arrive last, over about
-        eight seconds. Photos start one after another, 0.7 seconds apart, and only once they are in view. Development
-        pauses while you scroll away and carries on when you come back.
+        When you reach a photo it is a flat, murky teal, like film just out of the camera. Then it develops. The shadows
+        come up first in cool blue-green, then the mid-tones, and the warm colours arrive last, over about eight
+        seconds. Photos start one after another, 0.7 seconds apart, and only once they are in view. Development pauses
+        while you scroll away and carries on when you come back.
       </p>
       <p className={p}>
         Each photo is an object. Pick it up and it lifts a little and its shadow grows. Drag it by a corner and it
@@ -111,9 +128,23 @@ export default function Table() {
       <h2 className={h2}>Props</h2>
       <PropsTable
         rows={[
-          { name: "photos", type: "DevelopPhoto[]", children: "The photos, in reading order. Each develops when it comes into view, one after another." },
-          { name: "duration", type: "number", default: "8000", children: "How long one photo takes to develop, in milliseconds, 0 to 60000. 0 shows them developed." },
-          { name: "seed", type: "number", default: "1", children: "Changes how the photos are strewn (their small offsets and tilts). Same seed, same table." },
+          {
+            name: "photos",
+            type: "DevelopPhoto[]",
+            children: "The photos, in reading order. Each develops when it comes into view, one after another.",
+          },
+          {
+            name: "duration",
+            type: "number",
+            default: "8000",
+            children: "How long one photo takes to develop, in milliseconds, 0 to 60000. 0 shows them developed.",
+          },
+          {
+            name: "seed",
+            type: "number",
+            default: "1",
+            children: "Changes how the photos are strewn (their small offsets and tilts). Same seed, same table.",
+          },
           {
             name: "touch",
             type: '"scroll" | "drag"',
@@ -121,8 +152,8 @@ export default function Table() {
             children: (
               <>
                 What a drag on a photo does on touch screens. <C>&quot;scroll&quot;</C>: vertical swipes scroll the
-                page; a sideways drag or a long press picks the photo up. <C>&quot;drag&quot;</C>: any drag on a
-                photo picks it up, and the page doesn&apos;t scroll from swipes that start on a photo.
+                page; a sideways drag or a long press picks the photo up. <C>&quot;drag&quot;</C>: any drag on a photo
+                picks it up, and the page doesn&apos;t scroll from swipes that start on a photo.
               </>
             ),
           },
@@ -130,10 +161,21 @@ export default function Table() {
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette the photo paper and shadows use. Auto follows the visitor's system setting. If your site has its own toggle, pass its value.",
+            children:
+              "Which palette the photo paper and shadows use. Auto follows the visitor's system setting. If your site has its own toggle, pass its value.",
           },
-          { name: "labels", type: "DevelopLabels", default: "English", children: "Screen-reader words. Each one you leave out keeps its default. Override them to translate." },
-          { name: "className, style, ref", type: "div props", default: "none", children: "Reach the table's root element. Any other div prop is passed on too." },
+          {
+            name: "labels",
+            type: "DevelopLabels",
+            default: "English",
+            children: "Screen-reader words. Each one you leave out keeps its default. Override them to translate.",
+          },
+          {
+            name: "className, style, ref",
+            type: "div props",
+            default: "none",
+            children: "Reach the table's root element. Any other div prop is passed on too.",
+          },
         ]}
       />
 
@@ -141,39 +183,118 @@ export default function Table() {
       <PropsTable
         rows={[
           { name: "src", type: "string", children: "The picture. Any URL an <img> can load." },
-          { name: "alt", type: "string", children: 'Describes the picture for screen readers. Use "" only if the caption says it all.' },
-          { name: "caption", type: "string", default: "none", children: "Written on the white strip under the picture. Keep it short: one or two lines." },
-          { name: "id", type: "string", default: "src", children: "A stable identity, so adding or reordering photos keeps each one's place and development. Give each photo a unique id." },
+          {
+            name: "alt",
+            type: "string",
+            children: 'Describes the picture for screen readers. Use "" only if the caption says it all.',
+          },
+          {
+            name: "caption",
+            type: "string",
+            default: "none",
+            children: "Written on the white strip under the picture. Keep it short: one or two lines.",
+          },
+          {
+            name: "id",
+            type: "string",
+            default: "src",
+            children:
+              "A stable identity, so adding or reordering photos keeps each one's place and development. Give each photo a unique id.",
+          },
           { name: "srcSet", type: "string", default: "none", children: "Passed to the <img>." },
-          { name: "sizes", type: "string", default: '"(max-width: 640px) 45vw, 14rem"', children: "Passed to the <img>." },
-          { name: "focus", type: "[number, number]", default: "[0.5, 0.5]", children: "Which part of the picture stays in the square window, as [x, y] from 0 to 1, like object-position." },
+          {
+            name: "sizes",
+            type: "string",
+            default: '"(max-width: 640px) 45vw, 14rem"',
+            children: "Passed to the <img>.",
+          },
+          {
+            name: "focus",
+            type: "[number, number]",
+            default: "[0.5, 0.5]",
+            children:
+              "Which part of the picture stays in the square window, as [x, y] from 0 to 1, like object-position.",
+          },
         ]}
       />
 
       <h3 className={h3}>DevelopLabels</h3>
       <PropsTable
         rows={[
-          { name: "hint", type: "string", default: "Press Enter to pick it up. ...", children: "Read after each photo's name." },
-          { name: "pickedUp", type: "(name) => string", default: "Picked up {name}.", children: "Announced when a photo is picked up with the keyboard." },
-          { name: "putDown", type: "(name) => string", default: "Put down {name}.", children: "Announced when it is put down." },
-          { name: "putBack", type: "(name) => string", default: "Put {name} back.", children: "Announced when Escape puts it back." },
-          { name: "untitled", type: "(index, count) => string", default: "Photo {n} of {count}", children: "Name for a photo with no alt and no caption." },
+          {
+            name: "hint",
+            type: "string",
+            default: "Press Enter to pick it up. ...",
+            children: "Read after each photo's name.",
+          },
+          {
+            name: "pickedUp",
+            type: "(name) => string",
+            default: "Picked up {name}.",
+            children: "Announced when a photo is picked up with the keyboard.",
+          },
+          {
+            name: "putDown",
+            type: "(name) => string",
+            default: "Put down {name}.",
+            children: "Announced when it is put down.",
+          },
+          {
+            name: "putBack",
+            type: "(name) => string",
+            default: "Put {name} back.",
+            children: "Announced when Escape puts it back.",
+          },
+          {
+            name: "untitled",
+            type: "(index, count) => string",
+            default: "Photo {n} of {count}",
+            children: "Name for a photo with no alt and no caption.",
+          },
         ]}
       />
 
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-develop-size", light: "clamp(8.5rem, 30%, 13.5rem)", children: "Photo width, as a share of the table." },
+          {
+            name: "--anwyn-develop-size",
+            light: "clamp(8.5rem, 30%, 13.5rem)",
+            children: "Photo width, as a share of the table.",
+          },
           { name: "--anwyn-develop-gap", light: "1rem", children: "Space between photos at rest." },
-          { name: "--anwyn-develop-pad", light: "1.5rem", children: "Table padding: the room around the photos at rest. Tossed photos may slide into it but never off the table." },
+          {
+            name: "--anwyn-develop-pad",
+            light: "1.5rem",
+            children:
+              "Table padding: the room around the photos at rest. Tossed photos may slide into it but never off the table.",
+          },
           { name: "--anwyn-develop-table", light: "transparent", children: "The table surface." },
           { name: "--anwyn-develop-paper", light: "#fbfaf6", dark: "#e9e6de", children: "The photo's white frame." },
-          { name: "--anwyn-develop-latent", light: "rgb(48 64 66)", children: "Undeveloped film colour (the chemistry; read from script, so it takes effect on the next theme change or remount)." },
+          {
+            name: "--anwyn-develop-latent",
+            light: "rgb(48 64 66)",
+            children:
+              "Undeveloped film colour (the chemistry; read from script, so it takes effect on the next theme change or remount).",
+          },
           { name: "--anwyn-develop-ink", light: "#3b3a36", children: "Caption ink." },
-          { name: "--anwyn-develop-caption-font", light: "inherit", children: "Caption font. A handwriting face suits it." },
-          { name: "--anwyn-develop-shadow", light: "see the stylesheet", dark: "see the stylesheet", children: "Shadow at rest." },
-          { name: "--anwyn-develop-shadow-held", light: "see the stylesheet", dark: "see the stylesheet", children: "Shadow when lifted." },
+          {
+            name: "--anwyn-develop-caption-font",
+            light: "inherit",
+            children: "Caption font. A handwriting face suits it.",
+          },
+          {
+            name: "--anwyn-develop-shadow",
+            light: "see the stylesheet",
+            dark: "see the stylesheet",
+            children: "Shadow at rest.",
+          },
+          {
+            name: "--anwyn-develop-shadow-held",
+            light: "see the stylesheet",
+            dark: "see the stylesheet",
+            children: "Shadow when lifted.",
+          },
           { name: "--anwyn-develop-ring", light: "currentColor", children: "Focus ring." },
         ]}
       />
@@ -186,11 +307,11 @@ export default function Table() {
 
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
-        The photos are a list of buttons. A screen reader reads each one as its alt text and caption, then
-        &quot;toggle button, not pressed&quot;, then the hint: &quot;Press Enter to pick it up. Then arrow keys move
-        it, R turns it, Enter puts it down, Escape puts it back.&quot; Development is not announced; the alt text is
-        the content from the start. When you pick a photo up with the keyboard, a polite live region says &quot;Picked
-        up {"{name}"}.&quot;, then &quot;Put down {"{name}"}.&quot; or &quot;Put {"{name}"} back.&quot;
+        The photos are a list of buttons. A screen reader reads each one as its alt text and caption, then &quot;toggle
+        button, not pressed&quot;, then the hint: &quot;Press Enter to pick it up. Then arrow keys move it, R turns it,
+        Enter puts it down, Escape puts it back.&quot; Development is not announced; the alt text is the content from
+        the start. When you pick a photo up with the keyboard, a polite live region says &quot;Picked up {"{name}"}
+        .&quot;, then &quot;Put down {"{name}"}.&quot; or &quot;Put {"{name}"} back.&quot;
       </p>
       <Table
         head={["Key (photo focused)", "Not picked up", "Picked up"]}

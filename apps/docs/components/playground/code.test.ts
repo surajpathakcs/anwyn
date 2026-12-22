@@ -3,14 +3,22 @@ import { describe, it } from "node:test";
 import { toCode } from "./code";
 import { choice, defaultsOf, range, text, toggle } from "./controls";
 
-const controls = { cell: range(6, 3, 24, 1), touch: choice(["scroll", "blow"]), gather: toggle(true), label: text("Go", 20) };
+const controls = {
+  cell: range(6, 3, 24, 1),
+  touch: choice(["scroll", "blow"]),
+  gather: toggle(true),
+  label: text("Go", 20),
+};
 const spec = { component: "Dust", entry: "dust", controls, fixed: () => ({ src: "/a.jpg" }) };
 const start = defaultsOf(controls);
 const jsx = (code: string): string => code.slice(code.indexOf("\n\n") + 2);
 
 describe("toCode", () => {
   it("imports the piece and its stylesheet, and leaves defaults out", () => {
-    assert.equal(toCode(spec, start, {}), 'import { Dust } from "anwyn/dust";\nimport "anwyn/dust.css";\n\n<Dust src="/a.jpg" />');
+    assert.equal(
+      toCode(spec, start, {}),
+      'import { Dust } from "anwyn/dust";\nimport "anwyn/dust.css";\n\n<Dust src="/a.jpg" />',
+    );
   });
   it("skips the stylesheet for a piece without one", () => {
     assert.ok(!toCode({ ...spec, stylesheet: false }, start, {}).includes(".css"));
@@ -23,7 +31,9 @@ describe("toCode", () => {
     assert.ok(toCode(spec, { ...start, label: 'a "b"' }, {}).includes(String.raw`label={"a \"b\""}`));
   });
   it("puts one attribute on a line once it's too long", () => {
-    const code = jsx(toCode(spec, { ...start, label: "a label long enough to break", cell: 10, touch: "blow", gather: false }, {}));
+    const code = jsx(
+      toCode(spec, { ...start, label: "a label long enough to break", cell: 10, touch: "blow", gather: false }, {}),
+    );
     assert.equal(code.split("\n")[0], "<Dust");
     assert.equal(code.split("\n").at(-1), "/>");
   });
@@ -34,16 +44,25 @@ describe("toCode", () => {
     assert.ok(code.includes('style={{ "--anwyn-x": "#ffffff" } as React.CSSProperties}'));
   });
   it("writes a list of objects one to a line, with bare keys", () => {
-    const code = jsx(toCode({ ...spec, fixed: () => ({ photos: [{ src: "/a.jpg", focus: [0, 1] }, { src: "/b.jpg" }] }) }, start, {}));
+    const code = jsx(
+      toCode({ ...spec, fixed: () => ({ photos: [{ src: "/a.jpg", focus: [0, 1] }, { src: "/b.jpg" }] }) }, start, {}),
+    );
     assert.equal(code, '<Dust\n  photos={[\n    { src: "/a.jpg", focus: [0, 1] },\n    { src: "/b.jpg" },\n  ]}\n/>');
   });
   it("breaks a long object over lines", () => {
-    const vars = { "--anwyn-letter-paper": "#ffffff", "--anwyn-letter-ink": "#000000", "--anwyn-letter-wax": "#8e2b22" };
+    const vars = {
+      "--anwyn-letter-paper": "#ffffff",
+      "--anwyn-letter-ink": "#000000",
+      "--anwyn-letter-wax": "#8e2b22",
+    };
     const code = jsx(toCode(spec, start, vars));
     assert.ok(code.includes('  style={{\n    "--anwyn-letter-paper": "#ffffff",\n'), code);
     assert.ok(code.includes("\n  } as React.CSSProperties}\n/>"), code);
   });
   it("indents children between the tags", () => {
-    assert.equal(jsx(toCode({ ...spec, fixed: undefined, children: "<p>Hi</p>" }, start, {})), "<Dust>\n  <p>Hi</p>\n</Dust>");
+    assert.equal(
+      jsx(toCode({ ...spec, fixed: undefined, children: "<p>Hi</p>" }, start, {})),
+      "<Dust>\n  <p>Hi</p>\n</Dust>",
+    );
   });
 });

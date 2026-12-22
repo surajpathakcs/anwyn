@@ -12,7 +12,16 @@ describe("Dust", () => {
   it("passes className, style, rest props and ref to the root; the img gets its attributes", () => {
     const ref = createRef<HTMLDivElement>();
     const { container } = render(
-      <Dust ref={ref} className="c" style={{ color: "red" }} data-x="1" src="/a.jpg" alt="A river" width={900} height={1100} />,
+      <Dust
+        ref={ref}
+        className="c"
+        style={{ color: "red" }}
+        data-x="1"
+        src="/a.jpg"
+        alt="A river"
+        width={900}
+        height={1100}
+      />,
     );
     const root = container.firstElementChild as HTMLElement;
     assert.equal(ref.current, root);

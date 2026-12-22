@@ -8,14 +8,21 @@ const ROOT = "#stage .anwyn-letter";
 
 const state = (page: Page): Promise<string | null> => page.locator(ROOT).getAttribute("data-anwyn-state");
 const untilState = (page: Page, want: string, timeout = 90_000): Promise<unknown> =>
-  page.waitForFunction(([sel, s]) => document.querySelector(sel as string)?.getAttribute("data-anwyn-state") === s, [ROOT, want], { timeout });
+  page.waitForFunction(
+    ([sel, s]) => document.querySelector(sel as string)?.getAttribute("data-anwyn-state") === s,
+    [ROOT, want],
+    { timeout },
+  );
 /** Scrolls so the letter's top is at `fraction` of the viewport height (0 = top edge). */
 const scrollTop = (page: Page, fraction: number): Promise<void> =>
-  page.evaluate(([sel, f]) => {
-    const el = document.querySelector(sel as string);
-    if (!el) return;
-    window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - (f as number) * window.innerHeight);
-  }, [ROOT, fraction] as const);
+  page.evaluate(
+    ([sel, f]) => {
+      const el = document.querySelector(sel as string);
+      if (!el) return;
+      window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - (f as number) * window.innerHeight);
+    },
+    [ROOT, fraction] as const,
+  );
 /** Scrolls so the letter's centre is at 50% of the viewport. */
 const scrollCentre = (page: Page): Promise<void> =>
   page.evaluate((sel) => {
@@ -96,7 +103,9 @@ describe("letter in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { dark: true });
     await mount(page, "letter", { children: "$text:3", seal: "A" });
-    const paper = await page.locator(ROOT).evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-letter-paper").trim());
+    const paper = await page
+      .locator(ROOT)
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-letter-paper").trim());
     assert.equal(paper, "#dcd5c7");
     assert.deepEqual(errors(), []);
     await page.close();

@@ -7,7 +7,11 @@ import { Playground, choice, range, type PlaygroundSpec } from "@/components/pla
 
 const photos: DevelopPhoto[] = [
   { src: "/samples/p1015.jpg", alt: "People on a flat cliff top above a long blue fjord", caption: "the fjord, early" },
-  { src: "/samples/p1018.jpg", alt: "A wet single-track road winding under green cliffs in mist", caption: "road to the pass" },
+  {
+    src: "/samples/p1018.jpg",
+    alt: "A wet single-track road winding under green cliffs in mist",
+    caption: "road to the pass",
+  },
   { src: "/samples/p1039.jpg", alt: "A tall waterfall falling into a mossy green gorge", caption: "falls, after rain" },
   { src: "/samples/p10.jpg", alt: "Treetops in front of a calm blue sea and far hills", caption: "above the trees" },
   { src: "/samples/p29.jpg", alt: "Snow on steep mountains under a clear blue sky", caption: "last light, snow" },
@@ -33,7 +37,9 @@ const spec: PlaygroundSpec<typeof controls> = {
   },
   fixed: () => ({ photos }),
   replay: true,
-  render: (values, style) => <Develop {...values} photos={photos} style={{ ...hand, ...style }} className="rounded-2xl bg-code" />,
+  render: (values, style) => (
+    <Develop {...values} photos={photos} style={{ ...hand, ...style }} className="rounded-2xl bg-code" />
+  ),
 };
 
 export const DevelopPlayground = () => <Playground spec={spec} />;

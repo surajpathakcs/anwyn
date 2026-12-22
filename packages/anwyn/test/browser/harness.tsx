@@ -75,7 +75,11 @@ function photo(i: number): Promise<string> {
         ctx.fillStyle = `rgb(${g} ${g} ${g} / 0.5)`;
         ctx.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3);
       }
-      canvas.toBlob((blob) => (blob ? resolve(URL.createObjectURL(blob)) : reject(new Error("toBlob failed"))), "image/jpeg", 0.9);
+      canvas.toBlob(
+        (blob) => (blob ? resolve(URL.createObjectURL(blob)) : reject(new Error("toBlob failed"))),
+        "image/jpeg",
+        0.9,
+      );
     });
     photoCache.set(i, p);
   }
@@ -86,7 +90,17 @@ const SENTENCE =
   "Thank you for coming all this way down the page. I make small, careful things for the web, and I would love to hear what you are making. Write any time; I read every letter.";
 
 const box: ReactNode = (
-  <div id="box" style={{ display: "flex", gap: 16, padding: "24px 32px", width: 320, boxSizing: "border-box", background: "#e8e6e0" }}>
+  <div
+    id="box"
+    style={{
+      display: "flex",
+      gap: 16,
+      padding: "24px 32px",
+      width: 320,
+      boxSizing: "border-box",
+      background: "#e8e6e0",
+    }}
+  >
     <div id="box-a" style={{ width: 64, height: 48, background: "#c9c5bb" }} />
     <div id="box-b" style={{ width: 64, height: 48, background: "#c9c5bb" }} />
     <div id="box-c" data-anwyn-measure="third" style={{ width: 64, height: 48, background: "#c9c5bb" }} />

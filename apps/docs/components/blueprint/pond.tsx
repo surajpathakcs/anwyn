@@ -17,8 +17,19 @@ export function PondBlueprint(): ReactElement {
           <Line a={[24, 20 + 8 * k]} b={[72, 20 + 8 * k]} kind="grid" i={1} />
         </g>
       ))}
-      <Label at={[28, 74]} small>cell 3–6px</Label>
-      <Curve kind="con" i={4} points={[[40, 150], [62, 140], [84, 122], [102, 102]]} />
+      <Label at={[28, 74]} small>
+        cell 3–6px
+      </Label>
+      <Curve
+        kind="con"
+        i={4}
+        points={[
+          [40, 150],
+          [62, 140],
+          [84, 122],
+          [102, 102],
+        ]}
+      />
       <Ring c={[110, 92]} r={14} kind="key" i={5} />
       <Ring c={[110, 92]} r={26} kind="keydash" i={6} />
       <Ring c={[110, 92]} r={38} kind="keydash" i={7} />
@@ -29,7 +40,9 @@ export function PondBlueprint(): ReactElement {
 
       <Curve points={pts} kind="key" i={10} />
       <Line a={[210, 124]} b={[306, 124]} kind="con" i={11} />
-      <Label at={[306, 131]} anchor="end" small>image</Label>
+      <Label at={[306, 131]} anchor="end" small>
+        image
+      </Label>
       <Line a={[266, 34]} b={[266, 124]} kind="con" i={12} />
       <Line a={[266, ys]} b={[277, 124]} kind="key" i={13} />
       <Line a={[266, 34]} b={[266, ys]} kind="key" i={13} />

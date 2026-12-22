@@ -7,7 +7,16 @@ import { LitText } from "./index";
 
 function place(el: Element, box: { top: number; height: number; bottom?: number }): void {
   el.getBoundingClientRect = () =>
-    ({ top: box.top, height: box.height, bottom: box.bottom ?? box.top + box.height, left: 0, right: 0, width: 0, x: 0, y: box.top }) as DOMRect;
+    ({
+      top: box.top,
+      height: box.height,
+      bottom: box.bottom ?? box.top + box.height,
+      left: 0,
+      right: 0,
+      width: 0,
+      x: 0,
+      y: box.top,
+    }) as DOMRect;
 }
 const scroll = (): void => {
   act(() => {

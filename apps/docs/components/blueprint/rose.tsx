@@ -27,7 +27,8 @@ export function RoseBlueprint(): ReactElement {
   const cells: ReactElement[] = [];
   for (let c = 0; c < 12; c++) {
     for (let r = 0; r < 16; r++) {
-      const cx = 206 + 6 * c + 3, cy = 26 + 6 * r + 3;
+      const cx = 206 + 6 * c + 3,
+        cy = 26 + 6 * r + 3;
       if (((cx - 242) / 26) ** 2 + ((cy - 64) / 28) ** 2 > 1) continue;
       const v = rand();
       if (v < 0.25) continue;
@@ -46,14 +47,22 @@ export function RoseBlueprint(): ReactElement {
         const a = (k * 2 * Math.PI) / 3.6;
         return <Line key={k} a={C} b={[C[0] + 66 * Math.cos(a), C[1] + 66 * Math.sin(a)]} kind="con" i={2} />;
       })}
-      <Label at={[100, 172]} anchor="middle" small>3.6 petals / turn</Label>
+      <Label at={[100, 172]} anchor="middle" small>
+        3.6 petals / turn
+      </Label>
       <Arrow a={[40, 30]} b={[62, 48]} i={24} />
-      <Label at={[36, 26]} small>light</Label>
+      <Label at={[36, 26]} small>
+        light
+      </Label>
 
       <Frame x={206} y={26} w={72} h={96} i={5} />
       <Handles x={206} y={26} w={72} h={96} />
-      {Array.from({ length: 11 }, (_, k) => <Line key={`v${k}`} a={[206 + 6 * (k + 1), 26]} b={[206 + 6 * (k + 1), 122]} kind="grid" i={6} />)}
-      {Array.from({ length: 15 }, (_, k) => <Line key={`h${k}`} a={[206, 26 + 6 * (k + 1)]} b={[278, 26 + 6 * (k + 1)]} kind="grid" i={6} />)}
+      {Array.from({ length: 11 }, (_, k) => (
+        <Line key={`v${k}`} a={[206 + 6 * (k + 1), 26]} b={[206 + 6 * (k + 1), 122]} kind="grid" i={6} />
+      ))}
+      {Array.from({ length: 15 }, (_, k) => (
+        <Line key={`h${k}`} a={[206, 26 + 6 * (k + 1)]} b={[278, 26 + 6 * (k + 1)]} kind="grid" i={6} />
+      ))}
       {cells}
       <Dim a={[206, 26]} b={[278, 26]} label="108" />
       <Dim a={[278, 26]} b={[278, 122]} label="144" i={21} />

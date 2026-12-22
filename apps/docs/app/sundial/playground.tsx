@@ -28,7 +28,9 @@ const spec: PlaygroundSpec<typeof controls> = {
     "--anwyn-sundial-pin": { label: "Pin", default: "#8a6a3c" },
   },
   fixed: ({ city }) => ({ place: city, ...places[city] }),
-  render: ({ city, ...values }, style) => <Sundial place={city} {...places[city]} {...values} style={style} className="mx-auto" />,
+  render: ({ city, ...values }, style) => (
+    <Sundial place={city} {...places[city]} {...values} style={style} className="mx-auto" />
+  ),
 };
 
 export const SundialPlayground = () => <Playground spec={spec} />;

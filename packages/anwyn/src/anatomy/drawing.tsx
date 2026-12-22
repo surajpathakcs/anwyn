@@ -34,7 +34,14 @@ function Label({ label }: { label: PlanLabel }): ReactElement {
       style={order(label.i)}
       transform={label.rotate ? `rotate(90 ${label.x} ${label.y})` : undefined}
     >
-      <rect className="anwyn-an-chip" x={label.x - label.cw / 2} y={label.y - label.ch / 2} width={label.cw} height={label.ch} rx={2} />
+      <rect
+        className="anwyn-an-chip"
+        x={label.x - label.cw / 2}
+        y={label.y - label.ch / 2}
+        width={label.cw}
+        height={label.ch}
+        rx={2}
+      />
       <text className="anwyn-an-text" x={label.x} y={label.y}>
         {label.text}
       </text>

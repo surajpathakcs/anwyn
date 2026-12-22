@@ -39,7 +39,9 @@
   border: 1px solid var(--color-rule, #e7e5e0);
 }
 @media (prefers-color-scheme: dark) {
-  .blueprint-frame { background: #171715; }
+  .blueprint-frame {
+    background: #171715;
+  }
 }
 
 .blueprint :is(.bp-obj, .bp-key, .bp-keydash, .bp-dim, .bp-con, .bp-pad, .bp-grid) {
@@ -47,20 +49,61 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.blueprint .bp-obj { stroke: var(--blueprint-line); stroke-width: 1.1; }
-.blueprint .bp-key { stroke: var(--blueprint-accent); stroke-width: 1.1; }
-.blueprint .bp-keydash { stroke: var(--blueprint-accent); stroke-width: 0.8; stroke-dasharray: 2 2; }
-.blueprint .bp-dim { stroke: var(--blueprint-ink); stroke-width: 0.6; }
-.blueprint .bp-con { stroke: var(--blueprint-ink); stroke-width: 0.6; stroke-dasharray: 2 2; }
-.blueprint .bp-pad { stroke: var(--blueprint-ink); stroke-width: 0.6; stroke-dasharray: 3 2; }
-.blueprint .bp-grid { stroke: var(--blueprint-faint); stroke-width: 0.4; }
-.blueprint .bp-tick { stroke: var(--blueprint-ink); stroke-width: 0.4; }
-.blueprint .bp-fill { fill: var(--blueprint-faint); }
-.blueprint .bp-fill-line { fill: var(--blueprint-line); }
-.blueprint .bp-fill-soft { fill: var(--blueprint-accent-soft); }
-.blueprint .bp-fill-key { fill: var(--blueprint-accent); }
-.blueprint .bp-dot { fill: var(--blueprint-ink); }
-.blueprint .bp-handle { fill: var(--blueprint-handle); stroke: var(--blueprint-accent); stroke-width: 0.8; }
+.blueprint .bp-obj {
+  stroke: var(--blueprint-line);
+  stroke-width: 1.1;
+}
+.blueprint .bp-key {
+  stroke: var(--blueprint-accent);
+  stroke-width: 1.1;
+}
+.blueprint .bp-keydash {
+  stroke: var(--blueprint-accent);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+.blueprint .bp-dim {
+  stroke: var(--blueprint-ink);
+  stroke-width: 0.6;
+}
+.blueprint .bp-con {
+  stroke: var(--blueprint-ink);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+}
+.blueprint .bp-pad {
+  stroke: var(--blueprint-ink);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 2;
+}
+.blueprint .bp-grid {
+  stroke: var(--blueprint-faint);
+  stroke-width: 0.4;
+}
+.blueprint .bp-tick {
+  stroke: var(--blueprint-ink);
+  stroke-width: 0.4;
+}
+.blueprint .bp-fill {
+  fill: var(--blueprint-faint);
+}
+.blueprint .bp-fill-line {
+  fill: var(--blueprint-line);
+}
+.blueprint .bp-fill-soft {
+  fill: var(--blueprint-accent-soft);
+}
+.blueprint .bp-fill-key {
+  fill: var(--blueprint-accent);
+}
+.blueprint .bp-dot {
+  fill: var(--blueprint-ink);
+}
+.blueprint .bp-handle {
+  fill: var(--blueprint-handle);
+  stroke: var(--blueprint-accent);
+  stroke-width: 0.8;
+}
 
 .blueprint text {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -72,11 +115,19 @@
   stroke-width: 2.6;
   stroke-linejoin: round;
 }
-.blueprint .bp-label, .blueprint .bp-note { font-size: 6.5px; }
-.blueprint .bp-small { font-size: 5px; }
+.blueprint .bp-label,
+.blueprint .bp-note {
+  font-size: 6.5px;
+}
+.blueprint .bp-small {
+  font-size: 5px;
+}
 
 /* Solid strokes trace in; everything else fades in after them. */
-.blueprint .bp-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.blueprint .bp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.blueprint-card:hover, .blueprint-card:focus-visible, .blueprint-frame-page:hover) .bp-draw {
@@ -90,8 +141,12 @@
 }
 
 @keyframes blueprint-draw {
-  from { stroke-dashoffset: 1; }
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 @keyframes blueprint-fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }

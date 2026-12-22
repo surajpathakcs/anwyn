@@ -1,4 +1,5 @@
-export type SampleFile = "p10.jpg" | "p15.jpg" | "p28.jpg" | "p29.jpg" | "p1015.jpg" | "p1018.jpg" | "p1039.jpg" | "p1043.jpg" | "p1050.jpg";
+export type SampleFile =
+  "p10.jpg" | "p15.jpg" | "p28.jpg" | "p29.jpg" | "p1015.jpg" | "p1018.jpg" | "p1039.jpg" | "p1043.jpg" | "p1050.jpg";
 
 /** Who took each sample photo, and its page on Unsplash. */
 export const samples: Record<SampleFile, { photographer: string; url: string }> = {

@@ -4,7 +4,8 @@ import { DEG } from "../internal/math";
 import { compass, dialDay, shadowLength, shadowPath, wallHours } from "./dial";
 import { makeZone } from "./zone";
 
-const near = (a: number, b: number, tol: number, msg: string): void => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
+const near = (a: number, b: number, tol: number, msg: string): void =>
+  assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 const H = 3600000;
 const label = (ms: number): string => String(new Date(ms).getUTCHours());
 
@@ -12,7 +13,7 @@ function day(tz: string, lat: number, lon: number, y: number, m: number, d: numb
   const z = makeZone(tz, lon);
   return { z, dd: dialDay(z, Date.UTC(y, m - 1, d, 12), lat, lon, label) };
 }
-const bearing = (x: number, y: number): number => ((Math.atan2(x, -y) / DEG) + 360) % 360;
+const bearing = (x: number, y: number): number => (Math.atan2(x, -y) / DEG + 360) % 360;
 const angleTo = (a: number, b: number): number => {
   const d = Math.abs(a - b) % 360;
   return Math.min(d, 360 - d);
@@ -56,7 +57,10 @@ describe("dial", () => {
 
   it("Kathmandu in December", () => {
     const { dd } = day("Asia/Kathmandu", 27.7172, 85.324, 2026, 12, 21);
-    assert.deepEqual(dd.hours.map((h) => h.hour), [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
+    assert.deepEqual(
+      dd.hours.map((h) => h.hour),
+      [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    );
     const noon = dd.hours.find((h) => h.hour === 12);
     assert.ok(noon);
     assert.ok(angleTo(bearing(noon.x2, noon.y2), 0) < 1, "noon mark points north");

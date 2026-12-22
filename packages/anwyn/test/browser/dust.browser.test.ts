@@ -27,7 +27,8 @@ describe("dust in a real browser", () => {
     await openHarness(page, server.url, options);
     return { page, errors };
   }
-  const stateOf = (page: Awaited<ReturnType<typeof open>>["page"]) => page.locator(root).getAttribute("data-anwyn-state");
+  const stateOf = (page: Awaited<ReturnType<typeof open>>["page"]) =>
+    page.locator(root).getAttribute("data-anwyn-state");
 
   it("gathers in, then sleeps; a pointer gust wakes it and it sleeps again", async () => {
     const { page, errors } = await open();

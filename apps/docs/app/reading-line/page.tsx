@@ -17,10 +17,14 @@ export default function ReadingLinePage() {
     <main className="mx-auto w-full max-w-[52rem] flex-1 px-6 pb-[60vh] pt-16">
       <ReadingLine target="main article" />
       <article>
-        <DocHeader name="Reading line">Where you are in a long read. A glowing pixel rides a line down the article&apos;s sections, lighting each
-          one as it passes. It&apos;s running on this page: scroll, and watch the left edge.</DocHeader>
+        <DocHeader name="Reading line">
+          Where you are in a long read. A glowing pixel rides a line down the article&apos;s sections, lighting each one
+          as it passes. It&apos;s running on this page: scroll, and watch the left edge.
+        </DocHeader>
 
-        <Blueprint slug="reading-line">Each heading&apos;s mark sits on one line; the pixel moves between marks as fast as you read between headings.</Blueprint>
+        <Blueprint slug="reading-line">
+          Each heading&apos;s mark sits on one line; the pixel moves between marks as fast as you read between headings.
+        </Blueprint>
 
         <h2 className={h2}>What it does</h2>
         <p className={p}>
@@ -77,16 +81,24 @@ export default function Post() {
         <h3 className={h3}>In Next.js</h3>
         <p className={p}>
           The component is marked <C>&quot;use client&quot;</C>, so you can render it straight from a server component
-          such as a page or a layout. It finds the article after the page loads, so the article itself can stay a
-          server component.
+          such as a page or a layout. It finds the article after the page loads, so the article itself can stay a server
+          component.
         </p>
 
         <h2 className={h2}>Props</h2>
         <Table
           head={["Prop", "Default", "What it does"]}
           rows={[
-            [<C key="t">target</C>, <C key="d">&quot;article&quot;</C>, "The article to follow: a CSS selector or a ref."],
-            [<C key="t">offset</C>, <C key="d">100</C>, "Where the reading line sits, in px from the top of the window."],
+            [
+              <C key="t">target</C>,
+              <C key="d">&quot;article&quot;</C>,
+              "The article to follow: a CSS selector or a ref.",
+            ],
+            [
+              <C key="t">offset</C>,
+              <C key="d">100</C>,
+              "Where the reading line sits, in px from the top of the window.",
+            ],
             [<C key="t">wordsPerMinute</C>, <C key="d">238</C>, "Reading speed, for the minutes left."],
             [
               <C key="t">palette</C>,
@@ -100,15 +112,23 @@ export default function Post() {
 
         <h2 className={h2}>Styling</h2>
         <p className={p}>
-          Its greys are mixed from your page&apos;s own text colour, so it suits light and dark pages without any
-          setup. To restyle it, set any of these variables on <C>.anwyn-rl</C>.
+          Its greys are mixed from your page&apos;s own text colour, so it suits light and dark pages without any setup.
+          To restyle it, set any of these variables on <C>.anwyn-rl</C>.
         </p>
         <Table
           head={["Variable", "Default", "What it sets"]}
           rows={[
-            [<C key="v">--anwyn-rl-column</C>, <C key="d">52rem</C>, "The width of your article's column. The rail sits just left of it."],
+            [
+              <C key="v">--anwyn-rl-column</C>,
+              <C key="d">52rem</C>,
+              "The width of your article's column. The rail sits just left of it.",
+            ],
             [<C key="v">--anwyn-rl-top</C>, <C key="d">8rem</C>, "How far down the window the rail starts."],
-            [<C key="v">--anwyn-rl-bg</C>, <C key="d">Canvas</C>, "The inside of an unread mark. Set it to your page's background."],
+            [
+              <C key="v">--anwyn-rl-bg</C>,
+              <C key="d">Canvas</C>,
+              "The inside of an unread mark. Set it to your page's background.",
+            ],
             [<C key="v">--anwyn-rl-font</C>, "system monospace", "The font of the meter and the minutes left."],
             [<C key="v">--anwyn-rl-unread</C>, "38% of text", "Sections not yet read."],
             [<C key="v">--anwyn-rl-read</C>, "55% of text", "Sections already read."],
@@ -132,8 +152,8 @@ export default function Post() {
         <h2 className={h2}>Accessibility</h2>
         <p className={p}>
           The rail is a <C>nav</C> labelled &quot;Contents&quot;, and the section being read is marked with{" "}
-          <C>aria-current=&quot;location&quot;</C>. Subsections of closed sections are inert, so keyboard users only
-          tab through what they can see. The pixel, the meter and the bar are decoration, hidden from screen readers.
+          <C>aria-current=&quot;location&quot;</C>. Subsections of closed sections are inert, so keyboard users only tab
+          through what they can see. The pixel, the meter and the bar are decoration, hidden from screen readers.
         </p>
 
         <h3 className={h3}>Reduced motion</h3>

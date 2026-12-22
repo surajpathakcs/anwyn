@@ -336,7 +336,19 @@ function drawRestingAll(f: Field): void {
   const { n, colour, restRect, moving, u32, width, height } = f;
   for (let i = 0; i < n; i++) {
     if (colour[i] === 0 || moving[i] === 1) continue;
-    fillRect(u32, width, restRect[i * 4], restRect[i * 4 + 1], restRect[i * 4 + 2], restRect[i * 4 + 3], colour[i], 0, 0, width, height);
+    fillRect(
+      u32,
+      width,
+      restRect[i * 4],
+      restRect[i * 4 + 1],
+      restRect[i * 4 + 2],
+      restRect[i * 4 + 3],
+      colour[i],
+      0,
+      0,
+      width,
+      height,
+    );
   }
 }
 
@@ -399,7 +411,19 @@ export function drawFrame(f: Field): boolean {
     for (let c = c0; c <= c1; c++) {
       const i = r * f.cols + c;
       if (colour[i] === 0 || moving[i] === 1) continue;
-      fillRect(u32, width, restRect[i * 4], restRect[i * 4 + 1], restRect[i * 4 + 2], restRect[i * 4 + 3], colour[i], rx0, ry0, rx1, ry1);
+      fillRect(
+        u32,
+        width,
+        restRect[i * 4],
+        restRect[i * 4 + 1],
+        restRect[i * 4 + 2],
+        restRect[i * 4 + 3],
+        colour[i],
+        rx0,
+        ry0,
+        rx1,
+        ry1,
+      );
     }
   }
   drawMovingAll(f, rx0, ry0, rx1, ry1, false);

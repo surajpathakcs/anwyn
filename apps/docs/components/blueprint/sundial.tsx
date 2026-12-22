@@ -15,14 +15,31 @@ export function SundialBlueprint(): ReactElement {
       <Ring c={C} r={66} i={0} />
       <Ring c={C} r={72} i={1} />
       <Ticks c={C} r={72} step={5} major={30} labels />
-      <Label at={[110, 14]} anchor="middle">N</Label>
+      <Label at={[110, 14]} anchor="middle">
+        N
+      </Label>
       <Curve points={day} kind="con" i={8} />
       {[0.1, 0.3, 0.5, 0.7, 0.9].map((t) => {
         const [x, y] = q(t);
-        return <circle key={t} cx={x} cy={y} r={1.4} className="bp-dot bp-fade" style={{ "--i": 9 } as React.CSSProperties} />;
+        return (
+          <circle
+            key={t}
+            cx={x}
+            cy={y}
+            r={1.4}
+            className="bp-dot bp-fade"
+            style={{ "--i": 9 } as React.CSSProperties}
+          />
+        );
       })}
       <Fill d="M 108.6 97.4 L 76 62 L 111.4 94.6 Z" tone="key" i={10} />
-      <circle cx={C[0]} cy={C[1]} r={2.6} className="bp-fill-line bp-fade" style={{ "--i": 11 } as React.CSSProperties} />
+      <circle
+        cx={C[0]}
+        cy={C[1]}
+        r={2.6}
+        className="bp-fill-line bp-fade"
+        style={{ "--i": 11 } as React.CSSProperties}
+      />
       <Line a={C} b={[140.4, 126.4]} kind="con" i={12} />
       <Angle c={C} r={22} from={-90} to={45} label="az 135°" />
       <Leader from={[150, 40]} to={[86, 70]} label="shadow" />

@@ -11,7 +11,10 @@ export function launch(): Promise<Browser> {
   return chromium.launch({
     executablePath: process.env.CHROME_PATH ?? CHROME[process.platform],
     headless: true,
-    args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--hide-scrollbars",
+    args: [
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader",
+      "--hide-scrollbars",
       // Headless Chrome here caps rAF near 27 fps; frame-count checks need the real pace of the piece.
       "--disable-gpu-vsync",
       "--disable-frame-rate-limit",
@@ -30,7 +33,11 @@ export function watchErrors(page: Page): () => string[] {
 }
 
 /** Opens the harness and waits for window.__anwyn.ready. */
-export async function openHarness(page: Page, url: string, options: { reducedMotion?: boolean; dark?: boolean } = {}): Promise<void> {
+export async function openHarness(
+  page: Page,
+  url: string,
+  options: { reducedMotion?: boolean; dark?: boolean } = {},
+): Promise<void> {
   await page.emulateMedia({
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     colorScheme: options.dark ? "dark" : "light",
@@ -46,7 +53,15 @@ export async function mount(
   props?: Record<string, unknown>,
   options?: { width?: number; scrollIntoView?: boolean },
 ): Promise<void> {
-  await page.evaluate(([n, p, o]) => window.__anwyn.mount(n as string, p as Record<string, unknown> | undefined, o as { width?: number; scrollIntoView?: boolean } | undefined), [name, props, options] as const);
+  await page.evaluate(
+    ([n, p, o]) =>
+      window.__anwyn.mount(
+        n as string,
+        p as Record<string, unknown> | undefined,
+        o as { width?: number; scrollIntoView?: boolean } | undefined,
+      ),
+    [name, props, options] as const,
+  );
 }
 
 /** Frames requested during the next `ms` milliseconds of real time. */
@@ -75,7 +90,11 @@ export async function screenshotBytes(page: Page, selector: string): Promise<num
 declare global {
   interface Window {
     __anwyn: {
-      mount(name: string, props?: Record<string, unknown>, options?: { width?: number; scrollIntoView?: boolean }): Promise<void>;
+      mount(
+        name: string,
+        props?: Record<string, unknown>,
+        options?: { width?: number; scrollIntoView?: boolean },
+      ): Promise<void>;
       unmount(): void;
       resetFrames(): void;
       frames(): number;

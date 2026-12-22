@@ -11,12 +11,16 @@ export const metadata: Metadata = {
 export default function RosePage() {
   return (
     <DocPage>
-      <DocHeader name="Rose">A rose drawn from one equation, as a grid of small squares. Move your pointer near it, drag it to turn it, or
-        click it and watch it wither.</DocHeader>
+      <DocHeader name="Rose">
+        A rose drawn from one equation, as a grid of small squares. Move your pointer near it, drag it to turn it, or
+        click it and watch it wither.
+      </DocHeader>
 
       <RosePlayground />
 
-      <Blueprint slug="rose">The petals are one parametric surface, lit and sorted into a grid; each square is one cell.</Blueprint>
+      <Blueprint slug="rose">
+        The petals are one parametric surface, lit and sorted into a grid; each square is one cell.
+      </Blueprint>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -36,9 +40,7 @@ export default function RosePage() {
 
       <h2 className={h2}>Install</h2>
       <Code>npm i anwyn</Code>
-      <p className={p}>
-        Anwyn needs React 19 or later. The rose draws to a canvas, so it has no stylesheet to import.
-      </p>
+      <p className={p}>Anwyn needs React 19 or later. The rose draws to a canvas, so it has no stylesheet to import.</p>
 
       <h2 className={h2}>Usage</h2>
       <Code>{`
@@ -49,15 +51,15 @@ export default function Hero() {
 }
 `}</Code>
       <p className={p}>
-        It fills the width it&apos;s given, at a 3 : 4 aspect ratio. To give it a fixed height instead, set one and
-        pass <C>style={"{{ aspectRatio: \"auto\" }}"}</C>. The stem fades out at the bottom, so it sits well at the
-        foot of a section.
+        It fills the width it&apos;s given, at a 3 : 4 aspect ratio. To give it a fixed height instead, set one and pass{" "}
+        <C>style={'{{ aspectRatio: "auto" }}'}</C>. The stem fades out at the bottom, so it sits well at the foot of a
+        section.
       </p>
 
       <h3 className={h3}>In Next.js</h3>
       <p className={p}>
-        The component is marked <C>&quot;use client&quot;</C>, so you can render it straight from a server component.
-        It only starts drawing once it&apos;s on screen, and stops when it scrolls away.
+        The component is marked <C>&quot;use client&quot;</C>, so you can render it straight from a server component. It
+        only starts drawing once it&apos;s on screen, and stops when it scrolls away.
       </p>
 
       <h2 className={h2}>Props</h2>

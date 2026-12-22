@@ -21,7 +21,12 @@ export function LitTextBlueprint(): ReactElement {
       const d = rect(x, 66 + 12 * r, w, 6);
       x += w + 4;
       if (idx < 9) return <Fill key={idx} d={d} tone="line" i={2} />;
-      if (idx < 12) return <g key={idx} opacity={RAMP[idx - 9]}><Fill d={d} tone="line" i={3} /></g>;
+      if (idx < 12)
+        return (
+          <g key={idx} opacity={RAMP[idx - 9]}>
+            <Fill d={d} tone="line" i={3} />
+          </g>
+        );
       return <Fill key={idx} d={d} i={4} />;
     });
   });
@@ -33,18 +38,30 @@ export function LitTextBlueprint(): ReactElement {
       {words}
       <Line a={[24, 148.6]} b={[188, 148.6]} kind="con" i={5} />
       <Line a={[24, 86.2]} b={[188, 86.2]} kind="con" i={6} />
-      <Label at={[192, 148.6]} small>start 0.85</Label>
-      <Label at={[192, 86.2]} small>end 0.45</Label>
+      <Label at={[192, 148.6]} small>
+        start 0.85
+      </Label>
+      <Label at={[192, 86.2]} small>
+        end 0.45
+      </Label>
 
       <Line a={[250, 30]} b={[250, 160]} kind="dim" i={10} />
       <Line a={[250, 160]} b={[250, 105.4]} kind="key" i={11} />
       <Label at={[256, 105.4]}>p 0.42</Label>
-      <Label at={[236, 30]} anchor="end" small>1</Label>
-      <Label at={[236, 160]} anchor="end" small>0</Label>
+      <Label at={[236, 30]} anchor="end" small>
+        1
+      </Label>
+      <Label at={[236, 160]} anchor="end" small>
+        0
+      </Label>
       {RAMP.map((o, k) => (
-        <g key={o} opacity={o}><Fill d={rect(276, 60 + 12 * k, 6, 6)} tone="line" i={12} /></g>
+        <g key={o} opacity={o}>
+          <Fill d={rect(276, 60 + 12 * k, 6, 6)} tone="line" i={12} />
+        </g>
       ))}
-      <Label at={[286, 72]} small>spread 3</Label>
+      <Label at={[286, 72]} small>
+        spread 3
+      </Label>
     </Sheet>
   );
 }

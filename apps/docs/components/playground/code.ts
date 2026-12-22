@@ -30,10 +30,14 @@ const indent = (source: string): string => source.replace(/^(?=.)/gm, "  ");
 function literal(value: unknown): string {
   if (Array.isArray(value)) {
     const items = value.map(literal);
-    return items.some((item) => item.startsWith("{")) ? `[\n${items.map((item) => `${indent(item)},\n`).join("")}]` : `[${items.join(", ")}]`;
+    return items.some((item) => item.startsWith("{"))
+      ? `[\n${items.map((item) => `${indent(item)},\n`).join("")}]`
+      : `[${items.join(", ")}]`;
   }
   if (typeof value === "object" && value !== null) {
-    const pairs = Object.entries(value).map(([key, item]) => `${/^[\w$]+$/.test(key) ? key : JSON.stringify(key)}: ${literal(item)}`);
+    const pairs = Object.entries(value).map(
+      ([key, item]) => `${/^[\w$]+$/.test(key) ? key : JSON.stringify(key)}: ${literal(item)}`,
+    );
     const line = `{ ${pairs.join(", ")} }`;
     return line.length <= WIDTH ? line : `{\n${pairs.map((pair) => `${indent(pair)},\n`).join("")}}`;
   }
@@ -47,8 +51,14 @@ function attribute(name: string, value: Attribute): string {
 }
 
 /** The code for a piece as it's set up now. Props still at their default are left out. */
-export function toCode<C extends Controls>(spec: CodeSpec<C>, values: Values<C>, colours: Readonly<Record<string, string>>): string {
-  const attributes = Object.entries(spec.fixed?.(values) ?? {}).flatMap(([name, value]) => (value === undefined ? [] : [attribute(name, value)]));
+export function toCode<C extends Controls>(
+  spec: CodeSpec<C>,
+  values: Values<C>,
+  colours: Readonly<Record<string, string>>,
+): string {
+  const attributes = Object.entries(spec.fixed?.(values) ?? {}).flatMap(([name, value]) =>
+    value === undefined ? [] : [attribute(name, value)],
+  );
   for (const [name, control] of Object.entries(spec.controls)) {
     const value = values[name];
     if (control.prop !== false && value !== control.default) attributes.push(attribute(name, value));
@@ -58,7 +68,10 @@ export function toCode<C extends Controls>(spec: CodeSpec<C>, values: Values<C>,
   const { component, entry, children } = spec;
   const end = children ? ">" : " />";
   const line = [`<${component}`, ...attributes].join(" ") + end;
-  const open = line.length <= WIDTH && !line.includes("\n") ? line : [`<${component}`, ...attributes.map(indent), end.trim()].join("\n");
+  const open =
+    line.length <= WIDTH && !line.includes("\n")
+      ? line
+      : [`<${component}`, ...attributes.map(indent), end.trim()].join("\n");
 
   return [
     `import { ${[component, ...(spec.also ?? [])].join(", ")} } from "anwyn/${entry}";`,

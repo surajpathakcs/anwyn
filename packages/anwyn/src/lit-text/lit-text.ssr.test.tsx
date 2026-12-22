@@ -3,7 +3,8 @@ import { describe, it } from "node:test";
 import { renderToString } from "react-dom/server";
 import { LitText } from "./index";
 
-const words = (html: string): string[] => [...html.matchAll(/class="anwyn-lit-w" style="--anwyn-lit-i:(\d+)">([^<]*)</g)].map((m) => `${m[1]}:${m[2]}`);
+const words = (html: string): string[] =>
+  [...html.matchAll(/class="anwyn-lit-w" style="--anwyn-lit-i:(\d+)">([^<]*)</g)].map((m) => `${m[1]}:${m[2]}`);
 
 describe("LitText on the server", () => {
   it("wraps each word and keeps the spaces", () => {
@@ -18,7 +19,10 @@ describe("LitText on the server", () => {
     const html = renderToString(
       <LitText>
         <>
-          Hello <a href="/x">big <em>world</em></a>
+          Hello{" "}
+          <a href="/x">
+            big <em>world</em>
+          </a>
           <br />
           again
         </>
@@ -33,11 +37,19 @@ describe("LitText on the server", () => {
     function Icon() {
       return <svg />;
     }
-    const html = renderToString(<LitText>a <Icon /></LitText>);
+    const html = renderToString(
+      <LitText>
+        a <Icon />
+      </LitText>,
+    );
     assert.ok(html.includes('--anwyn-lit-i:1"><svg'));
   });
   it("is deterministic, idle and free of aria", () => {
-    const el = <LitText>Hello <strong>there</strong> friend</LitText>;
+    const el = (
+      <LitText>
+        Hello <strong>there</strong> friend
+      </LitText>
+    );
     const a = renderToString(el);
     assert.equal(a, renderToString(el));
     assert.ok(a.includes('data-anwyn-state="idle"'));

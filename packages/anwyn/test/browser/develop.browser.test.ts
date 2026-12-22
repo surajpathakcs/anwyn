@@ -15,10 +15,13 @@ const quick = {
 
 const state = (page: Page): Promise<string | null> => page.locator(ROOT).getAttribute("data-anwyn-state");
 const centre = (page: Page, index: number): Promise<{ x: number; y: number }> =>
-  page.locator(PHOTO).nth(index).evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  });
+  page
+    .locator(PHOTO)
+    .nth(index)
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
 
 describe("develop in a real browser", () => {
   let browser: Browser;
@@ -58,7 +61,11 @@ describe("develop in a real browser", () => {
     await mount(page, "develop", quick);
     // The whole table has to be in view: a photo below the fold waits to be seen before it develops.
     await page.locator(ROOT).scrollIntoViewIfNeeded();
-    await page.waitForFunction((s) => document.querySelector(s)?.getAttribute("data-anwyn-state") === "developed", ROOT, { timeout: 20_000 });
+    await page.waitForFunction(
+      (s) => document.querySelector(s)?.getAttribute("data-anwyn-state") === "developed",
+      ROOT,
+      { timeout: 20_000 },
+    );
     const from = await centre(page, 0);
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
@@ -92,7 +99,10 @@ describe("develop in a real browser", () => {
     await page.mouse.up();
     await page.waitForTimeout(1000);
     const to = await centre(page, 0);
-    const width = await page.locator(PHOTO).first().evaluate((el) => el.getBoundingClientRect().width);
+    const width = await page
+      .locator(PHOTO)
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().width);
     const box = await page.locator(ROOT).boundingBox();
     assert.ok(box);
     const root = await page.locator(ROOT).evaluate((el) => el.clientWidth);
@@ -123,7 +133,9 @@ describe("develop in a real browser", () => {
     assert.equal(await state(page), "still");
     const films = await page.locator(PHOTO).evaluateAll((els) => els.map((el) => el.getAttribute("data-anwyn-film")));
     assert.deepEqual(films, ["developed", "developed", "developed", "developed", "developed"]);
-    const opacities = await page.locator(`${PHOTO} img`).evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+    const opacities = await page
+      .locator(`${PHOTO} img`)
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
     assert.ok(opacities.every((o) => o === "1"));
     assert.equal(await framesDuring(page, 1000), 0);
     assert.deepEqual(errors(), []);
@@ -135,7 +147,9 @@ describe("develop in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { dark: true });
     await mount(page, "develop");
-    const paper = await page.locator(ROOT).evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-develop-paper").trim());
+    const paper = await page
+      .locator(ROOT)
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-develop-paper").trim());
     assert.equal(paper, "#e9e6de");
     assert.deepEqual(errors(), []);
     await page.close();

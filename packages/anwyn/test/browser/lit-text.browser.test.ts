@@ -70,7 +70,11 @@ describe("lit text in a real browser", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { dark: true });
     await mount(page, "lit-text");
-    const dim = await page.evaluate(() => getComputedStyle(document.querySelector(".anwyn-lit") ?? document.body).getPropertyValue("--anwyn-lit-dim").trim());
+    const dim = await page.evaluate(() =>
+      getComputedStyle(document.querySelector(".anwyn-lit") ?? document.body)
+        .getPropertyValue("--anwyn-lit-dim")
+        .trim(),
+    );
     assert.equal(Number(dim), 0.22);
     await page.close();
   });

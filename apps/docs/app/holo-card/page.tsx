@@ -97,8 +97,10 @@ function PlantFace({ plant, i }: { plant: Plant; i: number }) {
 export default function HoloCardPage() {
   return (
     <DocPage>
-      <DocHeader name="Holo card">Holographic trading cards with your content on them. They tilt toward the pointer and the foil follows it. Use
-        one on its own, or deal a hand of them and hold one up to look at.</DocHeader>
+      <DocHeader name="Holo card">
+        Holographic trading cards with your content on them. They tilt toward the pointer and the foil follows it. Use
+        one on its own, or deal a hand of them and hold one up to look at.
+      </DocHeader>
 
       <p className="mt-10 text-sm text-muted">
         <span className="lg:hidden">Swipe through, tap one to hold it up.</span>
@@ -112,15 +114,16 @@ export default function HoloCardPage() {
         ))}
       </HoloHand>
 
-      <Blueprint slug="holo-card">Four layers over your content: sheen, face, foil and glare. The pointer sets the tilt and where the light falls.</Blueprint>
+      <Blueprint slug="holo-card">
+        Four layers over your content: sheen, face, foil and glare. The pointer sets the tilt and where the light falls.
+      </Blueprint>
 
       <h2 className={h2}>Playground</h2>
       <HoloCardPlayground />
 
       <h2 className={h2}>How it works</h2>
       <p className={p}>
-        There are three pieces, and none of them has any content of its own. You bring the data; they bring the
-        effect.
+        There are three pieces, and none of them has any content of its own. You bring the data; they bring the effect.
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-foreground/85">
         <li>
@@ -128,21 +131,20 @@ export default function HoloCardPage() {
           and a sheen that drifts on its own. Whatever you put inside it is its face.
         </li>
         <li>
-          <C>HoloScreen</C> is an optional panel for the face: a drifting gradient seen through a grid of small
-          squares. Put an icon or a glyph on it and that&apos;s made of squares too.
+          <C>HoloScreen</C> is an optional panel for the face: a drifting gradient seen through a grid of small squares.
+          Put an icon or a glyph on it and that&apos;s made of squares too.
         </li>
         <li>
           <C>HoloHand</C> deals any cards you give it into a fanned hand on wide screens, or a row to swipe through on
-          narrow ones. Hover a card to lift it clear of the others; click it to hold it up in the middle of the
-          screen.
+          narrow ones. Hover a card to lift it clear of the others; click it to hold it up in the middle of the screen.
         </li>
       </ul>
 
       <h2 className={h2}>Install</h2>
       <Code>npm i anwyn</Code>
       <p className={p}>
-        Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next
-        to the component.
+        Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next to
+        the component.
       </p>
 
       <h2 className={h2}>Usage</h2>
@@ -163,7 +165,9 @@ export function ProfileCard() {
 `}</Code>
 
       <h3 className={h3}>A hand of cards, from your data</h3>
-      <p className={p}>Map your data to cards, as you would to anything else. Give each a <C>key</C> and a <C>label</C>.</p>
+      <p className={p}>
+        Map your data to cards, as you would to anything else. Give each a <C>key</C> and a <C>label</C>.
+      </p>
       <Code>{`
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
@@ -183,15 +187,15 @@ export function Plants({ plants }) {
 }
 `}</Code>
       <p className={p}>
-        The cards in the hand above are exactly that: five rows of sample data and one small component for their
-        face, laid out with Tailwind. The fan keeps its width and curve however many cards you give it.
+        The cards in the hand above are exactly that: five rows of sample data and one small component for their face,
+        laid out with Tailwind. The fan keeps its width and curve however many cards you give it.
       </p>
 
       <h3 className={h3}>Sizing</h3>
       <p className={p}>
-        Everything on a card is sized in <C>em</C>: a card is 25em × 35em. So one <C>font-size</C> sets the whole
-        card and everything on it. Size your own content in <C>em</C> too and it scales with the card. In a hand, the
-        hand sets the size; scale it with <C>--anwyn-hh-scale</C>.
+        Everything on a card is sized in <C>em</C>: a card is 25em × 35em. So one <C>font-size</C> sets the whole card
+        and everything on it. Size your own content in <C>em</C> too and it scales with the card. In a hand, the hand
+        sets the size; scale it with <C>--anwyn-hh-scale</C>.
       </p>
 
       <h3 className={h3}>In Next.js</h3>
@@ -205,8 +209,16 @@ export function Plants({ plants }) {
       <Table
         head={["Prop", "Default", "What it does"]}
         rows={[
-          [<C key="t">children</C>, "", "The card's face. Laid out as a column, so one part can take the space left with flex: 1."],
-          [<C key="t">label</C>, "", "The card's name. In a hand, screen readers announce it when the card is held up."],
+          [
+            <C key="t">children</C>,
+            "",
+            "The card's face. Laid out as a column, so one part can take the space left with flex: 1.",
+          ],
+          [
+            <C key="t">label</C>,
+            "",
+            "The card's name. In a hand, screen readers announce it when the card is held up.",
+          ],
           [<C key="t">palette</C>, "orange to cream", "The foil's colours, any CSS colours, at least two."],
           [
             <C key="t">tilt</C>,
@@ -262,13 +274,33 @@ export function Plants({ plants }) {
           [<C key="v">--anwyn-hc-width</C>, <C key="d">25em</C>, "Its width. The height follows at 5 : 7."],
           [<C key="v">--anwyn-hc-foil-strength</C>, <C key="d">0.42</C>, "How strongly the rainbow foil shows."],
           [<C key="v">--anwyn-hc-edge</C>, "warm orange", "The colour the foil edge catches."],
-          [<C key="v">--anwyn-hc-grid</C>, <C key="d">#0e0b1f</C>, "The lines between a screen's squares. Match it to your card's background."],
-          [<C key="v">--anwyn-hc-rim-hi</C>, "white at 35%", "The bright end of the thin edge. Its other stops are --anwyn-hc-rim-lo and --anwyn-hc-rim-end."],
-          [<C key="v">--anwyn-hc-glare</C>, "white at 55%", "The glare under the pointer. --anwyn-hc-glare-soft is its soft outer ring."],
-          [<C key="v">--anwyn-hc-glyph</C>, <C key="d">#fff4e6</C>, "The colour of what you put on a screen. --anwyn-hc-glyph-glow is the glow around it."],
+          [
+            <C key="v">--anwyn-hc-grid</C>,
+            <C key="d">#0e0b1f</C>,
+            "The lines between a screen's squares. Match it to your card's background.",
+          ],
+          [
+            <C key="v">--anwyn-hc-rim-hi</C>,
+            "white at 35%",
+            "The bright end of the thin edge. Its other stops are --anwyn-hc-rim-lo and --anwyn-hc-rim-end.",
+          ],
+          [
+            <C key="v">--anwyn-hc-glare</C>,
+            "white at 55%",
+            "The glare under the pointer. --anwyn-hc-glare-soft is its soft outer ring.",
+          ],
+          [
+            <C key="v">--anwyn-hc-glyph</C>,
+            <C key="d">#fff4e6</C>,
+            "The colour of what you put on a screen. --anwyn-hc-glyph-glow is the glow around it.",
+          ],
           [<C key="v">--anwyn-hh-scale</C>, <C key="d">1</C>, "The size of a hand's cards."],
           [<C key="v">--anwyn-hh-ring</C>, "orange", "The focus ring around a card in a hand."],
-          [<C key="v">--anwyn-hh-bg</C>, <C key="d">Canvas</C>, "The gap inside the focus ring: your page's background."],
+          [
+            <C key="v">--anwyn-hh-bg</C>,
+            <C key="d">Canvas</C>,
+            "The gap inside the focus ring: your page's background.",
+          ],
           [<C key="v">--anwyn-hh-backdrop</C>, "dim violet", "Behind a held card."],
           [<C key="v">--anwyn-hh-hint</C>, "white at 60%", "The hint under a held card."],
         ]}
@@ -283,8 +315,8 @@ export function Plants({ plants }) {
 
       <h3 className={h3}>Reduced motion</h3>
       <p className={p}>
-        With reduced motion on, cards still tilt with the pointer but without easing, the sheen and screens stay
-        still, and a held card appears in the middle at once instead of flying there.
+        With reduced motion on, cards still tilt with the pointer but without easing, the sheen and screens stay still,
+        and a held card appears in the middle at once instead of flying there.
       </p>
     </DocPage>
   );

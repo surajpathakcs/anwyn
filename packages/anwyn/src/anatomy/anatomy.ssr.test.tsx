@@ -3,7 +3,11 @@ import { describe, it } from "node:test";
 import { renderToString } from "react-dom/server";
 import { Anatomy } from "./index";
 
-const button = <button className="b" type="button">Go</button>;
+const button = (
+  <button className="b" type="button">
+    Go
+  </button>
+);
 
 describe("Anatomy on the server", () => {
   it("renders exactly the child", () => {

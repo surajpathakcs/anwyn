@@ -47,7 +47,13 @@ export interface Colour {
   default: string;
 }
 
-export const range = (value: number, min: number, max: number, step: number, options: ControlOptions & { unit?: string } = {}): Range => ({
+export const range = (
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+  options: ControlOptions & { unit?: string } = {},
+): Range => ({
   kind: "range",
   default: value,
   min,
@@ -56,14 +62,21 @@ export const range = (value: number, min: number, max: number, step: number, opt
   ...options,
 });
 
-export const choice = <const T extends string>(options: readonly [T, ...T[]], rest: ControlOptions = {}): Choice<T> => ({
+export const choice = <const T extends string>(
+  options: readonly [T, ...T[]],
+  rest: ControlOptions = {},
+): Choice<T> => ({
   kind: "choice",
   default: options[0],
   options,
   ...rest,
 });
 
-export const toggle = (value: boolean, options: ControlOptions = {}): Toggle => ({ kind: "toggle", default: value, ...options });
+export const toggle = (value: boolean, options: ControlOptions = {}): Toggle => ({
+  kind: "toggle",
+  default: value,
+  ...options,
+});
 
 export const text = (value: string, maxLength: number, options: ControlOptions = {}): Text => ({
   kind: "text",

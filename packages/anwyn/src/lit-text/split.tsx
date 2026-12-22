@@ -1,4 +1,12 @@
-import { Children, Fragment, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import {
+  Children,
+  Fragment,
+  cloneElement,
+  isValidElement,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { isSpace, tokens } from "./words";
 
 interface Counter {
@@ -22,7 +30,8 @@ function splitOne(child: ReactNode, counter: Counter, key: string): ReactNode {
     return parts.map((t, j) => (isSpace(t) ? t : word(t, counter, `${key}.${j}`)));
   }
   if (!isValidElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>(child)) return child; // null, boolean
-  if (child.type === Fragment) return <Fragment key={child.key ?? key}>{split(child.props.children, counter)}</Fragment>;
+  if (child.type === Fragment)
+    return <Fragment key={child.key ?? key}>{split(child.props.children, counter)}</Fragment>;
   if (typeof child.type === "string") {
     if (child.type === "br" || child.type === "wbr") return child; // line breaks: no word
     if (child.props.dangerouslySetInnerHTML !== undefined || child.props.children === undefined) {

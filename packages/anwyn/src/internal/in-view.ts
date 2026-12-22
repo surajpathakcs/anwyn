@@ -8,7 +8,11 @@ export interface InViewOptions {
 }
 
 /** Calls `onChange` whenever `el` enters or leaves the viewport. Returns a function that stops watching. */
-export function observeInView(el: Element, onChange: (inView: boolean) => void, options: InViewOptions = {}): () => void {
+export function observeInView(
+  el: Element,
+  onChange: (inView: boolean) => void,
+  options: InViewOptions = {},
+): () => void {
   if (typeof IntersectionObserver === "undefined") {
     onChange(true);
     return () => {};

@@ -54,7 +54,11 @@ const labelBox = (l: Plan["labels"][number]): Box => {
 const assertNoOverlaps = (p: Plan): void => {
   for (let i = 0; i < p.labels.length; i++) {
     for (let j = i + 1; j < p.labels.length; j++) {
-      assert.equal(overlaps(labelBox(p.labels[i]), labelBox(p.labels[j]), 0), false, `${p.labels[i].key} overlaps ${p.labels[j].key}`);
+      assert.equal(
+        overlaps(labelBox(p.labels[i]), labelBox(p.labels[j]), 0),
+        false,
+        `${p.labels[i].key} overlaps ${p.labels[j].key}`,
+      );
     }
   }
 };
@@ -110,17 +114,40 @@ describe("findGaps", () => {
   it("finds both axes in a grid", () => {
     const parts = [0, 1, 2, 3].map((k) => ({ x: (k % 2) * 96, y: Math.floor(k / 2) * 48, w: 80, h: 40 }));
     const gaps = findGaps(parts, 1, 1);
-    assert.deepEqual(gaps.filter((g) => g.axis === "x").map((g) => g.value), [16, 16]);
-    assert.deepEqual(gaps.filter((g) => g.axis === "y").map((g) => g.value), [8, 8]);
+    assert.deepEqual(
+      gaps.filter((g) => g.axis === "x").map((g) => g.value),
+      [16, 16],
+    );
+    assert.deepEqual(
+      gaps.filter((g) => g.axis === "y").map((g) => g.value),
+      [8, 8],
+    );
   });
 
   it("leaves out touching boxes and single boxes", () => {
-    assert.equal(findGaps([{ x: 0, y: 0, w: 10, h: 10 }, { x: 10, y: 0, w: 10, h: 10 }], 1, 1).length, 0);
+    assert.equal(
+      findGaps(
+        [
+          { x: 0, y: 0, w: 10, h: 10 },
+          { x: 10, y: 0, w: 10, h: 10 },
+        ],
+        1,
+        1,
+      ).length,
+      0,
+    );
     assert.equal(findGaps([{ x: 0, y: 0, w: 10, h: 10 }], 1, 1).length, 0);
   });
 
   it("reports layout px when scaled", () => {
-    const gaps = findGaps([{ x: 0, y: 0, w: 128, h: 96 }, { x: 160, y: 0, w: 128, h: 96 }], 2, 2);
+    const gaps = findGaps(
+      [
+        { x: 0, y: 0, w: 128, h: 96 },
+        { x: 160, y: 0, w: 128, h: 96 },
+      ],
+      2,
+      2,
+    );
     assert.equal(gaps[0].value, 16);
   });
 });
@@ -140,7 +167,15 @@ describe("noteText", () => {
     assert.equal(noteText(m, "div", "rem"), "div · 20 × 6 · p 1.5 2 · flex row · gap 1 · rem");
   });
   it("says inline and how many lines", () => {
-    const m: Measured = { ...fixture(), kind: "inline", lines: 2, padding: { top: 0, right: 0, bottom: 0, left: 0 }, layout: "", rowGap: 0, columnGap: 0 };
+    const m: Measured = {
+      ...fixture(),
+      kind: "inline",
+      lines: 2,
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      layout: "",
+      rowGap: 0,
+      columnGap: 0,
+    };
     assert.ok(noteText(m, "span", "px").includes("inline, 2 lines"));
   });
   it("counts the parts left out", () => {
@@ -156,7 +191,23 @@ describe("plan", () => {
     const p = plan(fixture(), OPTIONS, NO_FLIPS);
     assert.deepEqual(
       p.shapes.map((s) => s.key),
-      ["pad-fill", "pad-edge", "part-0", "part-1", "part-2", "gap-0", "gap-1", "marked-0", "box", "dim-w", "dim-h", "handle-0", "handle-1", "handle-2", "handle-3"],
+      [
+        "pad-fill",
+        "pad-edge",
+        "part-0",
+        "part-1",
+        "part-2",
+        "gap-0",
+        "gap-1",
+        "marked-0",
+        "box",
+        "dim-w",
+        "dim-h",
+        "handle-0",
+        "handle-1",
+        "handle-2",
+        "handle-3",
+      ],
     );
     assert.equal(p.shapes.find((s) => s.key === "box")?.d, "M0.5 0.5H319.5V95.5H0.5Z");
     assert.deepEqual(
@@ -195,7 +246,10 @@ describe("plan", () => {
       marked: [],
     };
     const p = plan(m, OPTIONS, NO_FLIPS);
-    assert.equal(p.shapes.some((s) => s.kind === "handle"), false);
+    assert.equal(
+      p.shapes.some((s) => s.kind === "handle"),
+      false,
+    );
     assert.ok(label(p, "w").x > 10);
     const h = label(p, "h");
     assert.equal(h.rotate, false);
@@ -209,13 +263,19 @@ describe("plan", () => {
   });
 
   it("leaves out the note when asked, and cuts a long one", () => {
-    assert.equal(plan(fixture(), { ...OPTIONS, note: false }, NO_FLIPS).labels.some((l) => l.key === "note"), false);
+    assert.equal(
+      plan(fixture(), { ...OPTIONS, note: false }, NO_FLIPS).labels.some((l) => l.key === "note"),
+      false,
+    );
     const long = plan(fixture(), { ...OPTIONS, name: "a".repeat(120) }, NO_FLIPS);
     assert.ok(label(long, "note").text.endsWith("…"));
   });
 
   it("is deterministic", () => {
-    assert.equal(JSON.stringify(plan(fixture(), OPTIONS, NO_FLIPS)), JSON.stringify(plan(fixture(), OPTIONS, NO_FLIPS)));
+    assert.equal(
+      JSON.stringify(plan(fixture(), OPTIONS, NO_FLIPS)),
+      JSON.stringify(plan(fixture(), OPTIONS, NO_FLIPS)),
+    );
   });
 
   it("handles 200 random layouts: no overlapping labels, clean paths", () => {
@@ -241,7 +301,18 @@ describe("plan", () => {
         x += cw + gap;
       }
       const marked = count && rnd() < 0.5 ? [{ box: parts[0], name: "m", w: parts[0].w, h: parts[0].h }] : [];
-      const m: Measured = { ...fixture(), w, h, sizeW: w, sizeH: h, padding: pad, rowGap: gap, columnGap: gap, parts, marked };
+      const m: Measured = {
+        ...fixture(),
+        w,
+        h,
+        sizeW: w,
+        sizeH: h,
+        padding: pad,
+        rowGap: gap,
+        columnGap: gap,
+        parts,
+        marked,
+      };
       const flips: Flips = { widthBelow: rnd() < 0.5, heightLeft: rnd() < 0.5, noteAbove: rnd() < 0.5 };
       const p = plan(m, OPTIONS, flips);
       assertNoOverlaps(p);

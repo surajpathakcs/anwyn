@@ -16,7 +16,11 @@ export function useCopy(): { status: "idle" | "copied" | "failed"; copy: (text: 
     };
     // Browsers leave out navigator.clipboard on pages served without https, such as a phone on the local network.
     if (!navigator.clipboard) show("failed");
-    else navigator.clipboard.writeText(text).then(() => show("copied"), () => show("failed"));
+    else
+      navigator.clipboard.writeText(text).then(
+        () => show("copied"),
+        () => show("failed"),
+      );
   }, []);
 
   return { status, copy };

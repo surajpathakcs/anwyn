@@ -33,7 +33,13 @@ export function coverCrop(srcW: number, srcH: number, dstW: number, dstH: number
  * a true average rather than one sampled pixel. Returns null when pixels can't be read (a cross-origin
  * image without CORS taints the canvas) or there is no 2D context.
  */
-export function sampleGrid(img: CanvasImageSource, crop: Crop, cols: number, rows: number, supersample = 4): Uint8ClampedArray | null {
+export function sampleGrid(
+  img: CanvasImageSource,
+  crop: Crop,
+  cols: number,
+  rows: number,
+  supersample = 4,
+): Uint8ClampedArray | null {
   const w = cols * supersample;
   const h = rows * supersample;
   const canvas = document.createElement("canvas");

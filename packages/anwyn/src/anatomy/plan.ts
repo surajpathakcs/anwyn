@@ -190,12 +190,26 @@ export function findGaps(parts: readonly Box[], scaleX: number, scaleY: number):
     if (right >= 0) {
       const b = parts[right];
       const top = Math.max(a.y, b.y);
-      out.push({ x: a.x + a.w, y: top, w: rightD, h: Math.min(a.y + a.h, b.y + b.h) - top, axis: "x", value: rightD / scaleX });
+      out.push({
+        x: a.x + a.w,
+        y: top,
+        w: rightD,
+        h: Math.min(a.y + a.h, b.y + b.h) - top,
+        axis: "x",
+        value: rightD / scaleX,
+      });
     }
     if (below >= 0) {
       const b = parts[below];
       const left = Math.max(a.x, b.x);
-      out.push({ x: left, y: a.y + a.h, w: Math.min(a.x + a.w, b.x + b.w) - left, h: belowD, axis: "y", value: belowD / scaleY });
+      out.push({
+        x: left,
+        y: a.y + a.h,
+        w: Math.min(a.x + a.w, b.x + b.w) - left,
+        h: belowD,
+        axis: "y",
+        value: belowD / scaleY,
+      });
     }
   }
   return out;
@@ -214,7 +228,8 @@ export function noteText(m: Measured, name: string, unit: "px" | "rem"): string 
   const p = m.padding;
   if (p.top || p.right || p.bottom || p.left) out.push(`p ${shorthand(f(p.top), f(p.right), f(p.bottom), f(p.left))}`);
   if (m.layout) out.push(m.layout);
-  if (m.rowGap || m.columnGap) out.push(m.rowGap === m.columnGap ? `gap ${f(m.rowGap)}` : `gap ${f(m.rowGap)} ${f(m.columnGap)}`);
+  if (m.rowGap || m.columnGap)
+    out.push(m.rowGap === m.columnGap ? `gap ${f(m.rowGap)}` : `gap ${f(m.rowGap)} ${f(m.columnGap)}`);
   if (m.moreParts) out.push(`+${m.moreParts} more`);
   out.push(unit);
   return out.join(" · ");
@@ -222,7 +237,8 @@ export function noteText(m: Measured, name: string, unit: "px" | "rem"): string 
 
 const r2 = (v: number): number => Math.round(v * 100) / 100;
 /** A rectangle path through the given corners. */
-const rect = (x: number, y: number, w: number, h: number): string => `M${r2(x)} ${r2(y)}H${r2(x + w)}V${r2(y + h)}H${r2(x)}Z`;
+const rect = (x: number, y: number, w: number, h: number): string =>
+  `M${r2(x)} ${r2(y)}H${r2(x + w)}V${r2(y + h)}H${r2(x)}Z`;
 /** A 1px outline lying just inside the edges x0..x1, y0..y1, on pixel centres so it's crisp. "" if too small. */
 const edges = (x0: number, y0: number, x1: number, y1: number): string => {
   const a = Math.round(x0) + 0.5;
@@ -270,7 +286,9 @@ export function plan(m: Measured, o: PlanOptions, flips: Flips): Plan {
   m.parts.forEach((part, k) => add(`part-${k}`, "part", edges(part.x, part.y, part.x + part.w, part.y + part.h), 2));
   const gaps = isBox ? findGaps(m.parts, sx, sy).filter((g) => g.w >= 1 && g.h >= 1) : [];
   gaps.forEach((g, k) => add(`gap-${k}`, "gap", rect(g.x, g.y, g.w, g.h), 3));
-  m.marked.forEach((mk, k) => add(`marked-${k}`, "marked", edges(mk.box.x, mk.box.y, mk.box.x + mk.box.w, mk.box.y + mk.box.h), 4));
+  m.marked.forEach((mk, k) =>
+    add(`marked-${k}`, "marked", edges(mk.box.x, mk.box.y, mk.box.x + mk.box.w, mk.box.y + mk.box.h), 4),
+  );
   add("box", "box", edges(0, 0, w, h), 0);
 
   // Dimension lines.
@@ -315,7 +333,9 @@ export function plan(m: Measured, o: PlanOptions, flips: Flips): Plan {
       [0.5, H - 0.5],
       [W - 0.5, H - 0.5],
     ];
-    corners.forEach(([cx, cy], k) => add(`handle-${k}`, "handle", rect(cx - HANDLE / 2, cy - HANDLE / 2, HANDLE, HANDLE), 6));
+    corners.forEach(([cx, cy], k) =>
+      add(`handle-${k}`, "handle", rect(cx - HANDLE / 2, cy - HANDLE / 2, HANDLE, HANDLE), 6),
+    );
   }
 
   // Labels, placed greedily in priority order.
@@ -330,7 +350,16 @@ export function plan(m: Measured, o: PlanOptions, flips: Flips): Plan {
     const bh = rotate ? cw : ch;
     return { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
   };
-  const put = (key: string, text: string, cw: number, ch: number, cx: number, cy: number, rotate: boolean, i: number): void => {
+  const put = (
+    key: string,
+    text: string,
+    cw: number,
+    ch: number,
+    cx: number,
+    cy: number,
+    rotate: boolean,
+    i: number,
+  ): void => {
     labels.push({ key, text, x: r2(cx), y: r2(cy), rotate, cw, ch, i });
     placed.push(boxOf(cx, cy, cw, ch, rotate));
   };
@@ -368,7 +397,13 @@ export function plan(m: Measured, o: PlanOptions, flips: Flips): Plan {
       text = `${Array.from(text).slice(0, Math.max(0, keep)).join("")}…`;
       ({ cw, ch } = size(text));
     }
-    const ny = flips.noteAbove ? (flips.widthBelow ? -NOTE : -(DIM + NOTE)) : flips.widthBelow ? H + DIM + NOTE : H + NOTE;
+    const ny = flips.noteAbove
+      ? flips.widthBelow
+        ? -NOTE
+        : -(DIM + NOTE)
+      : flips.widthBelow
+        ? H + DIM + NOTE
+        : H + NOTE;
     put("note", text, cw, ch, cw / 2, ny, false, 8);
   }
   if (isBox) {

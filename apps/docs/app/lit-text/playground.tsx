@@ -20,7 +20,12 @@ const spec: PlaygroundSpec<typeof controls> = {
   fixed: () => ({ as: "h2" }),
   children: words,
   render: (values, style) => (
-    <LitText as="h2" {...values} style={style} className="text-[clamp(1.8rem,4.6vw,3rem)] font-medium leading-[1.12] tracking-tight">
+    <LitText
+      as="h2"
+      {...values}
+      style={style}
+      className="text-[clamp(1.8rem,4.6vw,3rem)] font-medium leading-[1.12] tracking-tight"
+    >
       {words}
     </LitText>
   ),

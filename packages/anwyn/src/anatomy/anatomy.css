@@ -60,18 +60,52 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.anwyn-an-box { stroke: var(--anwyn-an-accent); stroke-width: 1; }
-.anwyn-an-dim { stroke: var(--anwyn-an-line); stroke-width: 0.75; }
-.anwyn-an-pad-fill { fill: var(--anwyn-an-soft); fill-rule: evenodd; stroke: none; }
-.anwyn-an-pad-edge { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 3 2; }
-.anwyn-an-part { stroke: var(--anwyn-an-line); stroke-width: 0.75; stroke-dasharray: 2 2; }
-.anwyn-an-marked { stroke: var(--anwyn-an-accent); stroke-width: 0.75; stroke-dasharray: 3 2; }
+.anwyn-an-box {
+  stroke: var(--anwyn-an-accent);
+  stroke-width: 1;
+}
+.anwyn-an-dim {
+  stroke: var(--anwyn-an-line);
+  stroke-width: 0.75;
+}
+.anwyn-an-pad-fill {
+  fill: var(--anwyn-an-soft);
+  fill-rule: evenodd;
+  stroke: none;
+}
+.anwyn-an-pad-edge {
+  stroke: var(--anwyn-an-line);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 2;
+}
+.anwyn-an-part {
+  stroke: var(--anwyn-an-line);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 2;
+}
+.anwyn-an-marked {
+  stroke: var(--anwyn-an-accent);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 2;
+}
 /* The gap's fill is the hatch pattern, set inline (its url carries the instance's id). */
-.anwyn-an-gap { stroke: none; }
-.anwyn-an-hatch-line { stroke: var(--anwyn-an-hatch); stroke-width: 1; }
-.anwyn-an-handle { fill: var(--anwyn-an-handle); stroke: var(--anwyn-an-accent); stroke-width: 1; stroke-linejoin: miter; }
+.anwyn-an-gap {
+  stroke: none;
+}
+.anwyn-an-hatch-line {
+  stroke: var(--anwyn-an-hatch);
+  stroke-width: 1;
+}
+.anwyn-an-handle {
+  fill: var(--anwyn-an-handle);
+  stroke: var(--anwyn-an-accent);
+  stroke-width: 1;
+  stroke-linejoin: miter;
+}
 
-.anwyn-an-chip { fill: var(--anwyn-an-paper); }
+.anwyn-an-chip {
+  fill: var(--anwyn-an-paper);
+}
 .anwyn-an-text {
   font-family: var(--anwyn-an-font);
   font-size: var(--anwyn-an-font-size);
@@ -83,7 +117,10 @@
 }
 
 /* Solid strokes are traced in; their resting state is fully drawn. */
-.anwyn-an-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.anwyn-an-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .anwyn-an[data-anwyn-state="drawing"] .anwyn-an-draw {
@@ -104,12 +141,18 @@
 }
 
 @keyframes anwyn-an-draw {
-  from { stroke-dashoffset: 1; }
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 @keyframes anwyn-an-fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @media print {
-  .anwyn-an { display: none; }
+  .anwyn-an {
+    display: none;
+  }
 }

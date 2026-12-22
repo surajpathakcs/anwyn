@@ -23,7 +23,15 @@ const pointer = (el: Element, type: string, pointerType = "mouse"): void => {
 };
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
-function Card({ padding = "24px 32px", extra, ref }: { padding?: string; extra?: ReactElement; ref?: Ref<HTMLDivElement> }): ReactElement {
+function Card({
+  padding = "24px 32px",
+  extra,
+  ref,
+}: {
+  padding?: string;
+  extra?: ReactElement;
+  ref?: Ref<HTMLDivElement>;
+}): ReactElement {
   return (
     <div ref={ref} className="card" style={{ display: "flex", padding }}>
       <div className="a" />
@@ -39,7 +47,8 @@ function place(child: Element): void {
   resize(child, 320, 96);
   [32, 112, 192].forEach((x, k) => {
     const part = child.children[k];
-    part.getBoundingClientRect = () => ({ x, y: 24, left: x, top: 24, width: 64, height: 48, right: x + 64, bottom: 72 }) as DOMRect;
+    part.getBoundingClientRect = () =>
+      ({ x, y: 24, left: x, top: 24, width: 64, height: 48, right: x + 64, bottom: 72 }) as DOMRect;
   });
 }
 

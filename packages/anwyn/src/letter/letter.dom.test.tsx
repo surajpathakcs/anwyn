@@ -14,7 +14,17 @@ const rootOf = (c: HTMLElement): HTMLElement => find(c, ".anwyn-letter");
 
 /** Puts the letter at `top` (height 400) in an 800px viewport and runs the scroll frame. */
 function place(root: HTMLElement, top: number): void {
-  root.getBoundingClientRect = () => ({ top, bottom: top + 400, left: 0, right: 300, width: 300, height: 400, x: 0, y: top, toJSON: () => ({}) });
+  root.getBoundingClientRect = () => ({
+    top,
+    bottom: top + 400,
+    left: 0,
+    right: 300,
+    width: 300,
+    height: 400,
+    x: 0,
+    y: top,
+    toJSON: () => ({}),
+  });
   window.innerHeight = 800;
   act(() => {
     window.dispatchEvent(new window.Event("scroll"));
@@ -77,7 +87,11 @@ describe("Letter", () => {
   });
 
   it("stays open with refold={false}", () => {
-    const { container } = render(<Letter refold={false} defaultOpen>Hi</Letter>);
+    const { container } = render(
+      <Letter refold={false} defaultOpen>
+        Hi
+      </Letter>,
+    );
     const root = rootOf(container);
     intersect(root, true);
     place(root, 740);

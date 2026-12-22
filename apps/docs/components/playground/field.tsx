@@ -4,7 +4,17 @@ import type { Colour, Control } from "./controls";
 const box = "rounded-md border border-rule bg-background px-2 py-1 text-sm";
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2";
 
-function Row({ id, label, value, children }: { id: string; label: string; value?: string; children: ReactNode }): ReactElement {
+function Row({
+  id,
+  label,
+  value,
+  children,
+}: {
+  id: string;
+  label: string;
+  value?: string;
+  children: ReactNode;
+}): ReactElement {
   return (
     <div className="flex min-h-9 items-center gap-4">
       <label htmlFor={id} className="w-28 shrink-0 text-sm text-muted">
@@ -12,7 +22,9 @@ function Row({ id, label, value, children }: { id: string; label: string; value?
       </label>
       <div className="flex min-w-0 flex-1 items-center justify-end gap-3">
         {children}
-        {value === undefined ? null : <span className="w-14 shrink-0 text-right font-mono text-xs tabular-nums">{value}</span>}
+        {value === undefined ? null : (
+          <span className="w-14 shrink-0 text-right font-mono text-xs tabular-nums">{value}</span>
+        )}
       </div>
     </div>
   );
@@ -84,7 +96,15 @@ export function Field({ name, control, value, onChange }: FieldProps): ReactElem
 }
 
 /** A colour well for one of the piece's CSS variables. */
-export function ColourField({ colour, value, onChange }: { colour: Colour; value: string | undefined; onChange: (value: string) => void }): ReactElement {
+export function ColourField({
+  colour,
+  value,
+  onChange,
+}: {
+  colour: Colour;
+  value: string | undefined;
+  onChange: (value: string) => void;
+}): ReactElement {
   const id = useId();
   return (
     <Row id={id} label={colour.label} value={value ?? "default"}>

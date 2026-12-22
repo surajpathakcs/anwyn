@@ -138,7 +138,6 @@ const POINTS = ["north", "north-east", "east", "south-east", "south", "south-wes
 /** The compass word for a bearing in degrees clockwise from north. */
 export const compass = (azDeg: number): string => POINTS[Math.round((((azDeg % 360) + 360) % 360) / 45) % 8];
 
-
 /** One mark on the bezel's fixed degree scale (compass bearings, north up, clockwise). */
 export interface ScaleMark {
   x1: number;

@@ -111,14 +111,18 @@ class FakeRO {
     return this.targets.has(el);
   }
   emit(el: Element, width: number, height: number): void {
-    const entry = { target: el, contentRect: { width, height, x: 0, y: 0, top: 0, left: 0, right: width, bottom: height } } as ResizeObserverEntry;
+    const entry = {
+      target: el,
+      contentRect: { width, height, x: 0, y: 0, top: 0, left: 0, right: width, bottom: height },
+    } as ResizeObserverEntry;
     this.callback([entry], this as unknown as ResizeObserver);
   }
 }
 
 const listenerKey = (target: string, type: string, fn: unknown, options: unknown): string => {
-  const capture = typeof options === "boolean" ? options : Boolean((options as { capture?: boolean } | undefined)?.capture);
-  const ids = (wrapId as WeakMap<object, number>);
+  const capture =
+    typeof options === "boolean" ? options : Boolean((options as { capture?: boolean } | undefined)?.capture);
+  const ids = wrapId as WeakMap<object, number>;
   let id = 0;
   if (fn && (typeof fn === "object" || typeof fn === "function")) {
     id = ids.get(fn as object) ?? 0;
@@ -138,7 +142,11 @@ const REACT_OWN = new Set(["document|selectionchange"]);
 function trackListeners(target: EventTarget, name: string): void {
   const add = target.addEventListener.bind(target);
   const remove = target.removeEventListener.bind(target);
-  target.addEventListener = ((type: string, fn: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions) => {
+  target.addEventListener = ((
+    type: string,
+    fn: EventListenerOrEventListenerObject | null,
+    options?: boolean | AddEventListenerOptions,
+  ) => {
     const key = listenerKey(name, type, fn, options);
     if (!listeners.has(key) && !REACT_OWN.has(`${name}|${type}`)) {
       listeners.set(key, 1);
@@ -154,7 +162,11 @@ function trackListeners(target: EventTarget, name: string): void {
     }
     add(type, fn, options);
   }) as typeof target.addEventListener;
-  target.removeEventListener = ((type: string, fn: EventListenerOrEventListenerObject | null, options?: boolean | EventListenerOptions) => {
+  target.removeEventListener = ((
+    type: string,
+    fn: EventListenerOrEventListenerObject | null,
+    options?: boolean | EventListenerOptions,
+  ) => {
     listeners.delete(listenerKey(name, type, fn, options));
     remove(type, fn, options);
   }) as typeof target.removeEventListener;
@@ -186,7 +198,12 @@ export function installStubs(): void {
 
   HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;
   HTMLImageElement.prototype.decode = () => Promise.resolve();
-  Element.prototype.animate = (() => ({ finished: Promise.resolve(), cancel() {}, finish() {} }) as unknown as Animation) as typeof Element.prototype.animate;
+  Element.prototype.animate = (() =>
+    ({
+      finished: Promise.resolve(),
+      cancel() {},
+      finish() {},
+    }) as unknown as Animation) as typeof Element.prototype.animate;
   if (typeof (window as unknown as { PointerEvent?: unknown }).PointerEvent === "undefined") {
     class FakePointerEvent extends MouseEvent {
       pointerId: number;
@@ -214,7 +231,12 @@ export function installStubs(): void {
   // Sizes set by resize().
   const sizeOf = (el: Element) => sizes.get(el);
   const defineSize = (name: string, key: "width" | "height") => {
-    Object.defineProperty(HTMLElement.prototype, name, { configurable: true, get() { return sizeOf(this as Element)?.[key] ?? 0; } });
+    Object.defineProperty(HTMLElement.prototype, name, {
+      configurable: true,
+      get() {
+        return sizeOf(this as Element)?.[key] ?? 0;
+      },
+    });
   };
   defineSize("clientWidth", "width");
   defineSize("clientHeight", "height");
@@ -222,7 +244,19 @@ export function installStubs(): void {
   defineSize("offsetHeight", "height");
   Element.prototype.getBoundingClientRect = function (this: Element) {
     const s = sizeOf(this) ?? { width: 0, height: 0 };
-    return { x: 0, y: 0, top: 0, left: 0, right: s.width, bottom: s.height, width: s.width, height: s.height, toJSON() { return this; } } as DOMRect;
+    return {
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: s.width,
+      bottom: s.height,
+      width: s.width,
+      height: s.height,
+      toJSON() {
+        return this;
+      },
+    } as DOMRect;
   };
 
   // Timer tracking.
@@ -321,7 +355,8 @@ export function assertClean(): void {
   if (rafQueue.size) problems.push(`${rafQueue.size} queued animation frame(s)`);
   if (observers.size) problems.push(`${observers.size} live observer(s)`);
   if (timers.size) problems.push(`${timers.size} pending timer(s)`);
-  if (listeners.size) problems.push(`${listeners.size} window/document listener(s): ${[...listeners.keys()].join(", ")}`);
+  if (listeners.size)
+    problems.push(`${listeners.size} window/document listener(s): ${[...listeners.keys()].join(", ")}`);
   if (problems.length) throw new Error(`Not clean: ${problems.join("; ")}`);
 }
 

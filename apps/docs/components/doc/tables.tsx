@@ -31,14 +31,24 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 }
 
 /** Props table: Prop, Type, Default, What it does. Names and defaults render in <C>. */
-export function PropsTable({ rows }: { rows: { name: string; type: string; default?: string; children: ReactNode }[] }): ReactElement {
+export function PropsTable({
+  rows,
+}: {
+  rows: { name: string; type: string; default?: string; children: ReactNode }[];
+}): ReactElement {
   return (
     <Table
       head={["Prop", "Type", "Default", "What it does"]}
       rows={rows.map((r) => [
         <C key="n">{r.name}</C>,
         <C key="t">{r.type}</C>,
-        r.default ? <C key="d">{r.default}</C> : <span key="d" className="text-muted">required</span>,
+        r.default ? (
+          <C key="d">{r.default}</C>
+        ) : (
+          <span key="d" className="text-muted">
+            required
+          </span>
+        ),
         r.children,
       ])}
     />
@@ -53,7 +63,14 @@ function Value({ v }: { v: string }) {
       {isColour(v) ? (
         <span
           aria-hidden="true"
-          style={{ width: 10, height: 10, borderRadius: 2, background: v, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .12)", flex: "none" }}
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: 2,
+            background: v,
+            boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .12)",
+            flex: "none",
+          }}
         />
       ) : null}
       <C>{v}</C>
@@ -62,14 +79,24 @@ function Value({ v }: { v: string }) {
 }
 
 /** CSS variables table: Variable, Light, Dark, What it sets. Colour values get a 10px swatch before them. */
-export function VarsTable({ rows }: { rows: { name: string; light: string; dark?: string; children: ReactNode }[] }): ReactElement {
+export function VarsTable({
+  rows,
+}: {
+  rows: { name: string; light: string; dark?: string; children: ReactNode }[];
+}): ReactElement {
   return (
     <Table
       head={["Variable", "Light", "Dark", "What it sets"]}
       rows={rows.map((r) => [
         <C key="n">{r.name}</C>,
         <Value key="l" v={r.light} />,
-        r.dark ? <Value key="d" v={r.dark} /> : <span key="d" className="text-muted">same</span>,
+        r.dark ? (
+          <Value key="d" v={r.dark} />
+        ) : (
+          <span key="d" className="text-muted">
+            same
+          </span>
+        ),
         r.children,
       ])}
     />

@@ -40,7 +40,8 @@ export function declination(ms: number): number {
 const HORIZON = -0.833 * DEG;
 
 // `p` is a reusable position object owned by the caller (one per sunDay/transit call; no module-level state).
-const above = (ms: number, lat: number, lon: number, p: SunPosition): number => sunPosition(ms, lat, lon, p).altitude - HORIZON;
+const above = (ms: number, lat: number, lon: number, p: SunPosition): number =>
+  sunPosition(ms, lat, lon, p).altitude - HORIZON;
 
 function bisect(a: number, b: number, lat: number, lon: number, p: SunPosition): number {
   let fa = above(a, lat, lon, p);

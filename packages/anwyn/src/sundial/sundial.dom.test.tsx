@@ -6,7 +6,13 @@ import { assertClean, frames, intersect, pendingTimers, resetStubs, setMedia } f
 import { Sundial, type SundialMoment } from "./index";
 
 const NOW = Date.UTC(2026, 11, 21, 9, 15); // 15:00 in Kathmandu
-const base = { latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", place: "Kathmandu", locale: "en-US" } as const;
+const base = {
+  latitude: 27.7172,
+  longitude: 85.324,
+  timeZone: "Asia/Kathmandu",
+  place: "Kathmandu",
+  locale: "en-US",
+} as const;
 const realNow = Date.now;
 
 function rootOf(container: HTMLElement): HTMLElement {
@@ -80,11 +86,23 @@ describe("Sundial", () => {
   });
 
   it("polar night: the veil is down all day", () => {
-    const { container } = render(<Sundial {...base} latitude={78.2232} longitude={15.6267} timeZone="Arctic/Longyearbyen" place="Longyearbyen" time={Date.UTC(2026, 11, 21, 11)} />);
+    const { container } = render(
+      <Sundial
+        {...base}
+        latitude={78.2232}
+        longitude={15.6267}
+        timeZone="Arctic/Longyearbyen"
+        place="Longyearbyen"
+        time={Date.UTC(2026, 11, 21, 11)}
+      />,
+    );
     const root = rootOf(container);
     assert.equal(root.getAttribute("data-anwyn-state"), "night");
     assert.equal(root.querySelector<SVGElement>(".anwyn-sundial-veil")?.style.opacity, "1");
-    assert.match(screen.getByRole("slider").getAttribute("aria-valuetext") ?? "", /The sun stays down all day today\.$/);
+    assert.match(
+      screen.getByRole("slider").getAttribute("aria-valuetext") ?? "",
+      /The sun stays down all day today\.$/,
+    );
   });
 
   it("a fixed time sets no clock", () => {

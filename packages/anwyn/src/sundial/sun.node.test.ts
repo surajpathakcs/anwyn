@@ -4,7 +4,8 @@ import { DEG } from "../internal/math";
 import { declination, sunDay, sunPosition, transit, type SunPosition } from "./sun";
 import { makeZone } from "./zone";
 
-const near = (a: number, b: number, tol: number, msg: string): void => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
+const near = (a: number, b: number, tol: number, msg: string): void =>
+  assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 const angle = (a: number, b: number): number => {
   const d = Math.abs(a - b) % 360;
   return Math.min(d, 360 - d);
@@ -53,7 +54,12 @@ describe("sun", () => {
   });
 
   it("solar noon in London in November", () => {
-    near(transit(Date.UTC(2026, 10, 3), Date.UTC(2026, 10, 4), 51.5, 0), Date.UTC(2026, 10, 3, 11, 43, 15), 60000, "noon");
+    near(
+      transit(Date.UTC(2026, 10, 3), Date.UTC(2026, 10, 4), 51.5, 0),
+      Date.UTC(2026, 10, 3, 11, 43, 15),
+      60000,
+      "noon",
+    );
   });
 
   it("Kathmandu on 2026-12-21", () => {

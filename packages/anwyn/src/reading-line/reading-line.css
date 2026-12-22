@@ -277,18 +277,36 @@
 @keyframes anwyn-rl-spark {
   0% {
     box-shadow:
-      0 0 var(--anwyn-rl-hi), 0 0 var(--anwyn-rl-c3), 0 0 var(--anwyn-rl-c2), 0 0 var(--anwyn-rl-c3),
-      0 0 var(--anwyn-rl-spark), 0 0 var(--anwyn-rl-c2), 0 0 var(--anwyn-rl-c3), 0 0 var(--anwyn-rl-hi);
+      0 0 var(--anwyn-rl-hi),
+      0 0 var(--anwyn-rl-c3),
+      0 0 var(--anwyn-rl-c2),
+      0 0 var(--anwyn-rl-c3),
+      0 0 var(--anwyn-rl-spark),
+      0 0 var(--anwyn-rl-c2),
+      0 0 var(--anwyn-rl-c3),
+      0 0 var(--anwyn-rl-hi);
   }
   45% {
     box-shadow:
-      8px 0 var(--anwyn-rl-hi), -8px 0 var(--anwyn-rl-c3), 0 8px var(--anwyn-rl-c2), 0 -8px var(--anwyn-rl-c3),
-      6px 6px var(--anwyn-rl-spark), -6px 6px var(--anwyn-rl-c2), 6px -6px var(--anwyn-rl-c3), -6px -6px var(--anwyn-rl-hi);
+      8px 0 var(--anwyn-rl-hi),
+      -8px 0 var(--anwyn-rl-c3),
+      0 8px var(--anwyn-rl-c2),
+      0 -8px var(--anwyn-rl-c3),
+      6px 6px var(--anwyn-rl-spark),
+      -6px 6px var(--anwyn-rl-c2),
+      6px -6px var(--anwyn-rl-c3),
+      -6px -6px var(--anwyn-rl-hi);
   }
   100% {
     box-shadow:
-      12px 0 transparent, -12px 0 transparent, 0 12px transparent, 0 -12px transparent,
-      9px 9px transparent, -9px 9px transparent, 9px -9px transparent, -9px -9px transparent;
+      12px 0 transparent,
+      -12px 0 transparent,
+      0 12px transparent,
+      0 -12px transparent,
+      9px 9px transparent,
+      -9px 9px transparent,
+      9px -9px transparent,
+      -9px -9px transparent;
   }
 }
 

@@ -20,7 +20,9 @@ export function DevelopBlueprint(): ReactElement {
       <Frame x={34.5} y={32} w={79} h={79} i={1} />
       <Fill d="M34.5 32 H113.5 V111 H34.5 Z" i={2} />
       <Frame x={40} y={116} w={68} h={12} kind="pad" i={3} />
-      <Label at={[74, 122]} anchor="middle" small>caption</Label>
+      <Label at={[74, 122]} anchor="middle" small>
+        caption
+      </Label>
       <Dim a={[30, 26]} b={[118, 26]} label="88" />
       <Dim a={[118, 26]} b={[118, 133]} label="107" i={21} />
       <Dim a={[34.5, 107]} b={[113.5, 107]} label="79" offset={10} i={22} />
@@ -28,18 +30,36 @@ export function DevelopBlueprint(): ReactElement {
 
       <Line a={[160, 140]} b={[300, 140]} kind="dim" i={10} />
       <Line a={[160, 140]} b={[160, 40]} kind="dim" i={10} />
-      <Label at={[160, 147]} anchor="middle" small>0</Label>
-      <Label at={[230, 147]} anchor="middle" small>4s</Label>
-      <Label at={[300, 147]} anchor="middle" small>8s</Label>
-      <Label at={[160, 34]} anchor="middle" small>k</Label>
-      <Label at={[154, 44]} anchor="end" small>1</Label>
+      <Label at={[160, 147]} anchor="middle" small>
+        0
+      </Label>
+      <Label at={[230, 147]} anchor="middle" small>
+        4s
+      </Label>
+      <Label at={[300, 147]} anchor="middle" small>
+        8s
+      </Label>
+      <Label at={[160, 34]} anchor="middle" small>
+        k
+      </Label>
+      <Label at={[154, 44]} anchor="end" small>
+        1
+      </Label>
       <Curve points={channel(0, 0.55)} kind="key" i={11} />
-      <Label at={[237, 38]} anchor="middle" small>b</Label>
+      <Label at={[237, 38]} anchor="middle" small>
+        b
+      </Label>
       <Curve points={channel(0.1, 0.6)} kind="keydash" i={12} />
-      <Label at={[258, 38]} anchor="middle" small>g</Label>
+      <Label at={[258, 38]} anchor="middle" small>
+        g
+      </Label>
       <Curve points={channel(0.22, 0.68)} kind="con" i={13} />
-      <Label at={[286, 38]} anchor="middle" small>r</Label>
-      <Label at={[166, 56]} small>γ 2.2 → 1</Label>
+      <Label at={[286, 38]} anchor="middle" small>
+        r
+      </Label>
+      <Label at={[166, 56]} small>
+        γ 2.2 → 1
+      </Label>
     </Sheet>
   );
 }

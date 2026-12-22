@@ -2,7 +2,13 @@ import type { ReactElement } from "react";
 import { Dim, Frame, Handles, Label, Leader, Line, Ring, Sheet } from "./kit";
 import type { Kind } from "./kit";
 
-const LAYERS: [number, number, Kind][] = [[44, 70, "obj"], [56, 60, "pad"], [68, 50, "con"], [80, 40, "con"], [92, 30, "obj"]];
+const LAYERS: [number, number, Kind][] = [
+  [44, 70, "obj"],
+  [56, 60, "pad"],
+  [68, 50, "con"],
+  [80, 40, "con"],
+  [92, 30, "obj"],
+];
 const LEADERS: [string, [number, number], number][] = [
   ["bg", [108, 115], 150],
   ["face · your content", [120, 105], 136],
@@ -29,7 +35,9 @@ export function HoloCardBlueprint(): ReactElement {
       ))}
       <Dim a={[92, 30]} b={[156, 30]} label="25em" />
       <Dim a={[156, 30]} b={[156, 120]} label="35em" i={21} />
-      <Label at={[132, 50]} anchor="middle" small>mx 62% · my 40%</Label>
+      <Label at={[132, 50]} anchor="middle" small>
+        mx 62% · my 40%
+      </Label>
     </Sheet>
   );
 }

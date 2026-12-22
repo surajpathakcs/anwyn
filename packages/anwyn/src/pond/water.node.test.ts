@@ -8,7 +8,10 @@ describe("cellSize", () => {
   it("keeps the grid near 30,000 cells, never finer than 3px", () => {
     assert.equal(cellSize(400, 500), 3);
     assert.equal(cellSize(1600, 1000), 8);
-    for (const [W, H] of [[400, 500], [1600, 1000]] as const) {
+    for (const [W, H] of [
+      [400, 500],
+      [1600, 1000],
+    ] as const) {
       const w = createWater(W, H);
       assert.ok((w.gw - 2) * (w.gh - 2) <= 30000);
     }

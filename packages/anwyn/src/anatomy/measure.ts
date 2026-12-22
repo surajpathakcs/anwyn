@@ -19,7 +19,12 @@ const px = (value: string): number => {
 const sides = (cs: CSSStyleDeclaration, key: "padding" | "border"): Sides =>
   key === "padding"
     ? { top: px(cs.paddingTop), right: px(cs.paddingRight), bottom: px(cs.paddingBottom), left: px(cs.paddingLeft) }
-    : { top: px(cs.borderTopWidth), right: px(cs.borderRightWidth), bottom: px(cs.borderBottomWidth), left: px(cs.borderLeftWidth) };
+    : {
+        top: px(cs.borderTopWidth),
+        right: px(cs.borderRightWidth),
+        bottom: px(cs.borderBottomWidth),
+        left: px(cs.borderLeftWidth),
+      };
 const zero = (): Sides => ({ top: 0, right: 0, bottom: 0, left: 0 });
 const clips = (value: string): boolean => value !== "" && value !== "visible";
 
@@ -107,12 +112,23 @@ export function measure(el: Element, depth: 0 | 1): Measurement {
     m.columnGap = cs.columnGap === "normal" ? 0 : px(cs.columnGap);
     if (clips(cs.overflowX) || clips(cs.overflowY)) {
       const b = m.border;
-      limit = { x: b.left * m.scaleX, y: b.top * m.scaleY, w: rect.width - (b.left + b.right) * m.scaleX, h: rect.height - (b.top + b.bottom) * m.scaleY };
+      limit = {
+        x: b.left * m.scaleX,
+        y: b.top * m.scaleY,
+        w: rect.width - (b.left + b.right) * m.scaleX,
+        h: rect.height - (b.top + b.bottom) * m.scaleY,
+      };
     }
     if (depth === 1) {
       for (let child = el.firstElementChild; child; child = child.nextElementSibling) {
         const ccs = getComputedStyle(child);
-        if (ccs.display === "none" || ccs.display === "contents" || ccs.position === "absolute" || ccs.position === "fixed") continue;
+        if (
+          ccs.display === "none" ||
+          ccs.display === "contents" ||
+          ccs.position === "absolute" ||
+          ccs.position === "fixed"
+        )
+          continue;
         const r = child.getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
         const box = cut({ x: r.left - rect.left, y: r.top - rect.top, w: r.width, h: r.height }, limit);

@@ -11,7 +11,18 @@ describe("Pond", () => {
 
   it("passes className, style, rest props and ref to the root", () => {
     const ref = createRef<HTMLDivElement>();
-    const { container, getByAltText } = render(<Pond ref={ref} className="c" style={{ color: "red" }} data-x="1" src="/a.jpg" alt="A pond" width={900} height={1100} />);
+    const { container, getByAltText } = render(
+      <Pond
+        ref={ref}
+        className="c"
+        style={{ color: "red" }}
+        data-x="1"
+        src="/a.jpg"
+        alt="A pond"
+        width={900}
+        height={1100}
+      />,
+    );
     const root = container.firstElementChild as HTMLElement;
     assert.equal(ref.current, root);
     assert.ok(root.classList.contains("anwyn-pond") && root.classList.contains("c"));

@@ -5,7 +5,12 @@ import { framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors 
 import { startServer } from "./server";
 
 const ROOT = "#stage .anwyn-pond";
-const state = (page: Page): Promise<string | undefined> => page.locator(ROOT).first().getAttribute("data-anwyn-state").then((s) => s ?? undefined);
+const state = (page: Page): Promise<string | undefined> =>
+  page
+    .locator(ROOT)
+    .first()
+    .getAttribute("data-anwyn-state")
+    .then((s) => s ?? undefined);
 
 describe("pond in a real browser", () => {
   let browser: Browser;
@@ -85,7 +90,9 @@ describe("pond in a real browser", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { dark: true });
     await mount(page, "pond", { src: "$photo:1", alt: "Fixture" });
-    const glint = await page.locator(ROOT).evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-pond-glint").trim());
+    const glint = await page
+      .locator(ROOT)
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--anwyn-pond-glint").trim());
     assert.equal(glint, "#dfeae6");
     await page.close();
   });

@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { mulberry32 } from "../internal/math";
-import { computeGrid, createField, createPointer, drawFrame, drawFull, fillRect, scatter, stepField, type Field } from "./field";
+import {
+  computeGrid,
+  createField,
+  createPointer,
+  drawFrame,
+  drawFull,
+  fillRect,
+  scatter,
+  stepField,
+  type Field,
+} from "./field";
 
 function make(W: number, H: number, cell = 6, dpr = 1, spill = 8): Field {
   const grid = computeGrid(W, H, cell);

@@ -18,7 +18,8 @@ for (const [subpath, target] of Object.entries(pkg.exports)) {
 
 for (const { name, css } of pieces) {
   const want = [`./${name}`, ...(css ? [`./${name}.css`] : [])];
-  for (const subpath of want) if (!(subpath in pkg.exports)) problems.push(`package.json: "exports" is missing ${subpath}`);
+  for (const subpath of want)
+    if (!(subpath in pkg.exports)) problems.push(`package.json: "exports" is missing ${subpath}`);
 }
 
 const head = /^\/\*![^]*?\*\/\s*"use client";/;

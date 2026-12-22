@@ -23,7 +23,9 @@ const spec: PlaygroundSpec<typeof controls> = {
   controls,
   fixed: ({ colours }) => paletteOf(colours),
   replay: true,
-  render: ({ colours, touch }, style) => <Rose {...paletteOf(colours)} touch={touch} style={style} className="mx-auto w-full max-w-[22rem]" />,
+  render: ({ colours, touch }, style) => (
+    <Rose {...paletteOf(colours)} touch={touch} style={style} className="mx-auto w-full max-w-[22rem]" />
+  ),
 };
 
 export const RosePlayground = () => <Playground spec={spec} />;
