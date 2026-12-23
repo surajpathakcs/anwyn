@@ -17,10 +17,12 @@ import { RoseBlueprint } from "./rose";
 import { SortableBlueprint } from "./sortable";
 import { SundialBlueprint } from "./sundial";
 import { TabsBlueprint } from "./tabs";
+import { ToastBlueprint } from "./toast";
 
 export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
   dialog: DialogBlueprint,
+  toast: ToastBlueprint,
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,

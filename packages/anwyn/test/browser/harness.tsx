@@ -14,6 +14,7 @@ import { Counter } from "../../dist/counter.js";
 import { Tabs } from "../../dist/tabs.js";
 import { Bento, BentoCard } from "../../dist/bento.js";
 import { Dialog, type DialogSide } from "../../dist/dialog.js";
+import { toast, Toaster } from "../../dist/toast.js";
 import { Sortable } from "../../dist/sortable.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
@@ -63,6 +64,26 @@ function Asks({ side }: { side?: DialogSide }): ReactNode {
   );
 }
 
+function Says(): ReactNode {
+  return (
+    <>
+      <button type="button" onClick={() => toast("Plain")}>
+        Say
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const work = new Promise((resolve) => setTimeout(resolve, 300));
+          void toast.follow(work, { busy: "Saving", done: "Saved", failed: "Failed" }, { time: 700 });
+        }}
+      >
+        Save
+      </button>
+      <Toaster />
+    </>
+  );
+}
+
 function Places(): ReactNode {
   const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
   return (
@@ -76,6 +97,7 @@ function Places(): ReactNode {
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   dialog: Asks,
+  toast: Says,
   bento: Cards,
   sortable: Places,
   button: Button,

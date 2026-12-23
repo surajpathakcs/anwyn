@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { foldInto, give, leaves, visibleRadius } from "./fold";
+import { foldInto, give, visibleRadius } from "./fold";
 
 const home = { left: 300, top: 200, width: 400, height: 300 };
 
@@ -26,12 +26,5 @@ describe("pulling a drawer", () => {
     assert.equal(give(80), 80);
     assert.ok(give(-20) > -20 && give(-20) < 0);
     assert.ok(give(-200) > -45);
-  });
-  it("leaves when it's far enough out or thrown, and never when pulled in", () => {
-    assert.equal(leaves(150, 0, 300), true);
-    assert.equal(leaves(100, 0, 300), false);
-    assert.equal(leaves(30, 900, 300), true);
-    assert.equal(leaves(150, -900, 300), false);
-    assert.equal(leaves(-5, 9000, 300), false);
   });
 });

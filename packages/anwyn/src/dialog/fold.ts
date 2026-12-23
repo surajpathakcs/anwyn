@@ -1,4 +1,4 @@
-// The arithmetic of folding a dialog into a button, and of letting a drawer go. Pure: no DOM.
+// The arithmetic of folding a dialog into a button, and of pulling a drawer. Pure: no DOM.
 
 export type Box = Pick<DOMRect, "left" | "top" | "width" | "height">;
 
@@ -20,6 +20,3 @@ export const visibleRadius = (radius: string, { width, height }: Box): string =>
 
 /** How far a drawer moves when pulled by `by` px. It follows the hand out, and resists being pulled further in. */
 export const give = (by: number): number => (by >= 0 ? by : -14 * Math.log1p(-by / 14));
-
-/** Whether a drawer of `size` px, let go `by` px out at `speed` px/s, carries on out. */
-export const leaves = (by: number, speed: number, size: number): boolean => by > 0 && by + speed * 0.18 > size * 0.45;

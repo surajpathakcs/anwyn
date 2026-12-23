@@ -100,6 +100,22 @@ import "anwyn/dialog.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/dialog)
 
+### Toast
+
+Short messages that stack at the edge of the window, spread out when you point at them and can be swiped away. One message can follow a promise from busy to done.
+
+```tsx
+import { toast, Toaster } from "anwyn/toast";
+import "anwyn/toast.css";
+
+<Toaster />
+
+toast("Link copied");
+toast.follow(save(), { busy: "Saving", done: "Saved", failed: "Couldn't save" });
+```
+
+[Options, styling and accessibility →](https://anwyn.surajpathak.com/toast)
+
 ### Bento
 
 A grid of cards of different sizes under one light, which follows the mouse from card to card. Give a card `detail` and it opens to fill the screen.

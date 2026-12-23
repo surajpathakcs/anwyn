@@ -50,6 +50,11 @@
     "*.css"
   ],
   "exports": {
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "import": "./dist/toast.js"
+    },
+    "./toast.css": "./dist/toast.css",
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js"
