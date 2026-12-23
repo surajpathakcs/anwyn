@@ -12,6 +12,7 @@ import { HoloCardBlueprint } from "./holo-card";
 import { LetterBlueprint } from "./letter";
 import { LiquidBlueprint } from "./liquid";
 import { LitTextBlueprint } from "./lit-text";
+import { SceneBlueprint } from "./scene";
 import { CompareBlueprint } from "./compare";
 import { CarouselBlueprint } from "./carousel";
 import { ProgressBlueprint } from "./progress";
@@ -56,6 +57,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   selection: SelectionBlueprint,
   toast: ToastBlueprint,
   "command-menu": CommandMenuBlueprint,
+  scene: SceneBlueprint,
   compare: CompareBlueprint,
   carousel: CarouselBlueprint,
   progress: ProgressBlueprint,

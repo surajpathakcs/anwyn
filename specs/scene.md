@@ -1,6 +1,6 @@
 # Scene
 
-Your page on the screen of a real-looking laptop, inside a calm photograph. For portfolios, case studies and product pages. Status: **brief, waiting for the owner's word. Not built.** A working test with two scenes is in `experiments/scene`.
+Your page on the screen of a real-looking laptop, inside a calm photograph. For portfolios, case studies and product pages. Status: **built with two rooms, not released.** The test it came from is in `experiments/scene`. What is still open is under Order of work.
 
 The one idea: **the screen belongs to the room.** At night it wakes and its light spreads over the keys and the table, in the colours of the page. By day the page comes up through what the glass was mirroring.
 
@@ -44,6 +44,8 @@ import { herbs } from "./scenes/herbs";
 | `light` | `string` | from `shot` | The colour the screen gives off, for `children` or a shot we can't read. |
 | `awake` / `defaultAwake` / `onAwakeChange` | `boolean` | wakes when first in view | Whether the screen is on. |
 | `labels` | `Partial<SceneLabels>` | English | Pause, Play. |
+| `loading` | `"lazy" \| "eager"` | `"lazy"` | When its pictures are fetched. |
+| `crossOrigin` | `string` | | For a shot on another site, so its colours can be read. |
 
 The rest goes to the root `<div>`. There is no `theme`: a photograph looks the same in both schemes (CONVENTIONS §4.6).
 
@@ -52,6 +54,7 @@ interface SceneRoom {
   photo: string;                       // ideally with its screen cut out
   size: [number, number];              // the pixels the corners are given in
   screen: [Point, Point, Point, Point]; // top left, top right, bottom right, bottom left
+  ratio?: number;                      // the real screen's width for its height. Default 1.6
   cut?: boolean;                       // the photo's screen is transparent. Default false
   dim?: string;                        // the cut-out photo's shape in black, to darken the room
   glow?: [string, string, string];     // what the screen lights, in red, green and blue
@@ -96,10 +99,9 @@ Is it still pleasant the 50th time? It wakes once per visit. Whoever doesn't wan
 ```
 scene/
   index.ts  types.ts  scene.css
-  scene.tsx         props in, layers out
-  screen.tsx        the shot in slices, or the children
-  use-awake.ts      in view, settled, controlled or not
-  engine.ts         waking, scrolling, glow: one loop
+  scene.tsx         props in, layers out, controlled or not
+  engine.ts         in view, waking, scrolling, glow: one loop
+  slices.ts         the shot in canvases
   corners.ts        four corners to one matrix3d              (pure)
   tour.ts           time to scroll position, stops            (pure)
   average.ts        running sums of a shot's rows to a colour (pure)
@@ -126,7 +128,7 @@ States: `loading | asleep | waking | awake | still | error`.
 
 ## Without JavaScript, and before it
 
-The server's HTML shows the photo with the top of the shot in place, awake. The matrix needs the scene's width in pixels; try `scale(tan(atan2(100cqw, 1280px)))`, which gives a plain number in CSS. **Not tried yet**: check it in Safari and Firefox, and otherwise set the scale in an effect.
+The server's HTML shows the photo with the top of the shot in place, awake. The matrix needs the scene's width in pixels; try `scale(tan(atan2(100cqw, 1280px)))`, which gives a plain number in CSS. It works in Chrome with scripts off. **Not tried in Safari or Firefox.** With scripts, the engine sets the scale.
 
 ## Performance
 
@@ -159,7 +161,7 @@ Checked on 2026-12-23. This is a reading of the terms, not legal advice.
 So, before any scene is published:
 
 1. The docs and each scene's folder say "Generated image". Never "photograph by", never "real photograph".
-2. The script carries the mark over, or signs the result as made from the original (`@contentauth/c2pa-node`, MIT). If that can't be done for WebP, ship a format where it can. At the least, write the IPTC digital source type for generated media into the file.
+2. The script carries the mark over, or signs the result as made from the original (`@contentauth/c2pa-node`, MIT). If that can't be done for WebP, ship a format where it can. At the least, write the IPTC digital source type for generated media into the file. **Only that last part is done:** `make_room.py` writes it into every picture. The signing library couldn't run on the owner's Windows machine, where Application Control blocks it, so signing is still to do on a machine that allows it.
 3. The originals stay in the repo, untouched.
 4. The scenes get a licence line of their own, apart from the code's MIT, without claiming more than we have.
 5. No maker's logo or name on a device, and none in our words: "laptop", not a brand.
@@ -168,8 +170,8 @@ So, before any scene is published:
 
 ## Order of work
 
-1. The piece, with the two rooms of the test.
-2. `tools/scene`, with the provenance mark.
+1. Done: the piece, with the two rooms of the test, and `tools/scene`.
+2. The signed provenance mark. The corner-dragging demo. Browser tests for three widths, offscreen and asleep. A real video on the screen.
 3. Safari and phones.
 4. Larger pictures.
 5. A monitor (moss, blue metal, olive), to prove another shape.

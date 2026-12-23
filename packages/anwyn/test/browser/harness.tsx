@@ -31,6 +31,7 @@ import { Sundial } from "../../dist/sundial.js";
 import { LitText } from "../../dist/lit-text.js";
 import { Anatomy } from "../../dist/anatomy.js";
 
+import { Stage as SceneStage } from "./scene.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -139,6 +140,7 @@ function Places(): ReactNode {
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   dialog: Asks,
+  scene: SceneStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,

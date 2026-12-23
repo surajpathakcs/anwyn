@@ -90,6 +90,11 @@
       "import": "./dist/selection.js"
     },
     "./selection.css": "./dist/selection.css",
+    "./scene": {
+      "types": "./dist/scene.d.ts",
+      "import": "./dist/scene.js"
+    },
+    "./scene.css": "./dist/scene.css",
     "./compare": {
       "types": "./dist/compare.d.ts",
       "import": "./dist/compare.js"

@@ -9,6 +9,7 @@ export type Slug =
   | "selection"
   | "toast"
   | "command-menu"
+  | "scene"
   | "compare"
   | "carousel"
   | "progress"
@@ -95,6 +96,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "command-menu",
     name: "Command menu",
     blurb: "Everything your site can do, a few letters away. Ctrl K, type, Enter.",
+  },
+  {
+    slug: "scene",
+    name: "Scene",
+    blurb: "Your site on a laptop in a quiet room. The screen wakes, and its light falls on the keys.",
   },
   {
     slug: "compare",
