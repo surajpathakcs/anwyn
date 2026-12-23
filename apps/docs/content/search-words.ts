@@ -34,6 +34,7 @@ export const searchWords: Record<Slug, string> = {
   "page-transition": "route navigation view animation",
   video: "player film movie mp4 poster captions subtitles chapters youtube lightbox",
   code: "syntax highlighter block snippet shiki prism diff copy terminal",
+  panels: "photo gallery expanding image accordion hover rooms projects services",
   tabs: "segmented control switch panels",
   counter: "number ticker odometer count price currency",
   bento: "grid cards layout spotlight expand",

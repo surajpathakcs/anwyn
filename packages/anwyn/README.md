@@ -227,6 +227,23 @@ import "anwyn/compare.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/compare)
 
+### Panels
+
+Tall photos side by side, one open. Point at another and it opens like a window: the photo stays still and only the opening widens. On a phone they lie in rows.
+
+```tsx
+import { Panels } from "anwyn/panels";
+import "anwyn/panels.css";
+
+<Panels
+  label="Rooms"
+  items={[
+    { id: "ridge", title: "The Ridge", detail: "Two windows, both west.", src: "/ridge.jpg", alt: "Hills at dusk" },
+    { id: "burn", title: "The Burn", detail: "You sleep to the water.", src: "/burn.jpg", alt: "A stream in moss" },
+  ]}
+/>;
+```
+
 ### Carousel
 
 Pictures, or anything else, on a rail with weight. It is native scrolling underneath, so touch, trackpad and keys all work.
