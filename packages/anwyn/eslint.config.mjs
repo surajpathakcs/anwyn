@@ -15,7 +15,7 @@ const colourTemplate = {
 };
 
 export default defineConfig([
-  globalIgnores(["dist/**", "test/browser/dist/**"]),
+  globalIgnores([".types/**", "dist/**", "test/browser/dist/**"]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

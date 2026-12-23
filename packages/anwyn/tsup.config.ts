@@ -1,6 +1,7 @@
 import { defineConfig } from "tsup";
 import pkg from "./package.json" with { type: "json" };
 import { pieces } from "./scripts/pieces.mjs";
+import { writeTypeEntries } from "./scripts/type-entries.mjs";
 
 // Kept by the minifier (it starts with /*!), so the copyright notice the MIT
 // licence requires travels with every copy of the built code.
@@ -14,7 +15,7 @@ export default defineConfig({
   entry: Object.fromEntries(pieces.map(({ name, entry }) => [name, entry])),
   format: ["esm"],
   target: "es2020",
-  dts: true,
+  dts: { entry: writeTypeEntries() },
   sourcemap: true,
   minify: true,
   splitting: true,
