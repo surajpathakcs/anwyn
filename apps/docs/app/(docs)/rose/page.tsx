@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, Install, h2, h3, p } from "@/components/doc";
 import { RosePlayground } from "./playground";
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default function RosePage() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="rose" />
       <p className={p}>Anwyn needs React 19 or later. The rose draws to a canvas, so it has no stylesheet to import.</p>
 
       <h2 className={h2}>Usage</h2>

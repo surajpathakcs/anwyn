@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -41,7 +42,7 @@ export default function Page() {
       <Blueprint slug="stack">The third card coming over the second, which is already over the first.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="stack" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Stack } from "anwyn/stack";

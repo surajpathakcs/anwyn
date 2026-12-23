@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { Table } from "./index";
 
@@ -55,6 +55,29 @@ describe("Table", () => {
     assert.equal(seen.at(-1)?.length, 4);
     fireEvent.click(box("Select all rows"));
     assert.deepEqual(seen.at(-1), []);
+  });
+
+  it("keeps the focus when the actions go, and leaves the count readable", () => {
+    render(
+      <Table
+        caption="B"
+        columns={columns}
+        rows={rows}
+        keyOf={keyOf}
+        selectable
+        actions={(_, clear) => (
+          <button type="button" onClick={clear}>
+            Clear
+          </button>
+        )}
+      />,
+    );
+    assert.ok(!screen.getByRole("status").closest("[inert]"));
+    fireEvent.click(box("Select Ailsa"));
+    const clear = screen.getByRole("button", { name: "Clear" });
+    act(() => clear.focus());
+    fireEvent.click(clear);
+    assert.ok(document.activeElement === box("Select all rows"));
   });
 
   it("presses rows, shows what is empty, and cleans up", () => {

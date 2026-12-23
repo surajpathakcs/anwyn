@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { PostDemo } from "./demo";
 
@@ -30,7 +30,7 @@ export default function Page() {
       <Blueprint slug="swipe-row">Closed, open, and swiped all the way.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="swipe-row" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { SwipeRow } from "anwyn/swipe-row";

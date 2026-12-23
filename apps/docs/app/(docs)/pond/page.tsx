@@ -7,6 +7,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   Table,
@@ -58,7 +59,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="pond" />
       <Code>{`import "anwyn/pond.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 

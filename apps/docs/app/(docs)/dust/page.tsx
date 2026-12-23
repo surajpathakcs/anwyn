@@ -7,6 +7,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   Table,
@@ -55,7 +56,7 @@ export default function DustPage() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="dust" />
       <Code>{`import "anwyn/dust.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { BreakfastDemo, EveningDemo, PackingDemo } from "./demo";
 
@@ -26,7 +26,7 @@ export default function Page() {
       <Blueprint slug="choice">A thumb half way across.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="choice" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Checkbox, RadioCards, Switch } from "anwyn/choice";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
-import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Table, Install, h2, h3, p } from "@/components/doc";
 import { HoloCardPlayground } from "./playground";
 
 export const metadata: Metadata = {
@@ -141,7 +141,7 @@ export default function HoloCardPage() {
       </ul>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="holo-card" />
       <p className={p}>
         Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next to
         the component.

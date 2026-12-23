@@ -97,6 +97,12 @@ export function Upload({
     remove(gonner);
   };
 
+  const again = (failed: string): void => {
+    // Emptied, so that failing a second time is read out too.
+    setSaid("");
+    retry(failed);
+  };
+
   return (
     <div
       {...rest}
@@ -114,19 +120,19 @@ export function Upload({
       }}
       onDragEnter={(event) => {
         onDragEnter?.(event);
-        handlers.onDragEnter(event);
+        if (!event.defaultPrevented) handlers.onDragEnter(event);
       }}
       onDragOver={(event) => {
         onDragOver?.(event);
-        handlers.onDragOver(event);
+        if (!event.defaultPrevented) handlers.onDragOver(event);
       }}
       onDragLeave={(event) => {
         onDragLeave?.(event);
-        handlers.onDragLeave(event);
+        if (!event.defaultPrevented) handlers.onDragLeave(event);
       }}
       onDrop={(event) => {
         onDrop?.(event);
-        handlers.onDrop(event);
+        if (!event.defaultPrevented) handlers.onDrop(event);
       }}
     >
       <input
@@ -161,7 +167,7 @@ export function Upload({
       </label>
       <ul ref={list} className="anwyn-upload-list" aria-label={text.list}>
         {entries.map((entry) => (
-          <Tile key={entry.id} entry={entry} labels={text} onRemove={drop} onRetry={retry} />
+          <Tile key={entry.id} entry={entry} labels={text} onRemove={drop} onRetry={again} />
         ))}
       </ul>
       <div role="status" style={srOnly}>

@@ -49,6 +49,17 @@ export function Table<Row>({
   const measure = useFlip(body, JSON.stringify(keys));
   useEdges(scroller);
 
+  // The actions go with the last chosen row. Focus that was on one moves to "select all".
+  const inBar = useRef(false);
+  const none = chosen.length === 0;
+  useEffect(() => {
+    if (!none || !inBar.current) return;
+    inBar.current = false;
+    const at = document.activeElement;
+    if (at && at !== document.body && !at.closest(".anwyn-table-bar")) return;
+    head.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [none]);
+
   const pick = (next: string[]): void => {
     setOwnPicked(next);
     onSelectedChange?.(next);
@@ -101,8 +112,18 @@ export function Table<Row>({
       data-anwyn-selectable={selectable || undefined}
       data-anwyn-sticky={stickyHeader || undefined}
     >
+      {/* Never inert: a live region that has only just appeared is often not read. */}
       {actions ? (
-        <div className="anwyn-table-bar" data-anwyn-open={chosen.length > 0 || undefined} inert={chosen.length === 0}>
+        <div
+          className="anwyn-table-bar"
+          data-anwyn-open={chosen.length > 0 || undefined}
+          onFocus={() => {
+            inBar.current = true;
+          }}
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) inBar.current = false;
+          }}
+        >
           <span role="status">{chosen.length > 0 ? `${chosen.length} selected` : ""}</span>
           {chosen.length > 0 ? actions(chosen, () => pick([])) : null}
         </div>

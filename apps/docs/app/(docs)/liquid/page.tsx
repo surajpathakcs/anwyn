@@ -9,6 +9,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -59,7 +60,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="liquid" />
       <Code>{`import { Liquid } from "anwyn/liquid";
 import "anwyn/liquid.css";`}</Code>
 

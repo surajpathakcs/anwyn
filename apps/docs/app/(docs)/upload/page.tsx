@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { UploadDemo } from "./demo";
 
@@ -25,7 +25,7 @@ export default function Page() {
       <Blueprint slug="upload">The sheet lifted, one file on its way and one arrived.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="upload" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Upload } from "anwyn/upload";

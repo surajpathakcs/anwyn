@@ -14,6 +14,7 @@ export function RadioCards({
   name,
   columns,
   required,
+  form,
   theme = "auto",
   className,
   style,
@@ -26,6 +27,7 @@ export function RadioCards({
   return (
     <fieldset
       {...rest}
+      form={form}
       className={cx("anwyn-radio-cards", className)}
       style={columns ? ({ "--anwyn-choice-columns": columns, ...style } as CSSProperties) : style}
       data-anwyn-theme={theme}
@@ -39,6 +41,7 @@ export function RadioCards({
               <input
                 type="radio"
                 name={name ?? id}
+                form={form}
                 value={option.value}
                 checked={value === undefined ? undefined : value === option.value}
                 defaultChecked={value === undefined ? defaultValue === option.value : undefined}

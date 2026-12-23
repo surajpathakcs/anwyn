@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -41,7 +42,7 @@ export default function Page() {
       <Blueprint slug="tooltip">The pill on its way from a short label to a longer one.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="tooltip" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Preview, Tooltip } from "anwyn/tooltip";

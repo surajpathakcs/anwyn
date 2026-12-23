@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -41,7 +42,7 @@ export default function Page() {
       <Blueprint slug="select">Open on the third of five rows.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="select" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Select } from "anwyn/select";

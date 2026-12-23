@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -41,7 +42,7 @@ export default function Page() {
       <Blueprint slug="dialog">The dialog is its full size all along. Only the part you can see grows.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="dialog" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Dialog } from "anwyn/dialog";

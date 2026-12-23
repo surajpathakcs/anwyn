@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -44,7 +45,7 @@ export default function Page() {
       <Blueprint slug="lightbox">From a thumbnail to the whole photo.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="lightbox" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Lightbox } from "anwyn/lightbox";

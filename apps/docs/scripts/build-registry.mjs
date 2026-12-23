@@ -1,7 +1,7 @@
 // Writes the shadcn registry (public/r/) and public/llms.txt and llms-full.txt from the library's source.
 // Needs the library built first, for its compiled stylesheets.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { follow, makeItem, propsOf, readmeSection, SITE } from "./registry.mjs";
 

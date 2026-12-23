@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
 import { Sundial } from "anwyn/sundial";
 import "anwyn/sundial.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, Table, VarsTable, h2, h3, p } from "@/components/doc";
+import {
+  Blueprint,
+  C,
+  Code,
+  DocHeader,
+  DocPage,
+  Install,
+  PropsTable,
+  Table,
+  VarsTable,
+  h2,
+  h3,
+  p,
+} from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { SundialPlayground } from "./playground";
 
@@ -67,7 +80,7 @@ export default function Page() {
       </div>
 
       <h2 className={h2}>Install</h2>
-      <Code>{`npm i anwyn`}</Code>
+      <Install slug="sundial" />
       <Code>{`import "anwyn/sundial.css";`}</Code>
 
       <h2 className={h2}>Usage</h2>

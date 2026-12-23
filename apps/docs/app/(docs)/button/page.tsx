@@ -7,6 +7,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -53,7 +54,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="button" />
       <Code>{`import { Button } from "anwyn/button";
 import "anwyn/button.css";`}</Code>
 

@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, VarsTable, h2, p } from "@/components/doc";
+import {
+  Blueprint,
+  C,
+  Code,
+  DocHeader,
+  DocPage,
+  Install,
+  PhotoCredits,
+  PropsTable,
+  VarsTable,
+  h2,
+  p,
+} from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { RoomsDemo, WalksDemo } from "./demo";
 
@@ -30,7 +42,7 @@ export default function Page() {
       <Blueprint slug="carousel">One slide in the middle, its neighbours a little smaller.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="carousel" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Carousel } from "anwyn/carousel";

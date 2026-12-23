@@ -65,6 +65,7 @@ export function Tree({
   const [state, setState] = useState<Level>({ path: [], active: [null] });
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const blink = useRef<ReturnType<typeof setTimeout>>(undefined);
   const typed = useRef({ text: "", time: 0 });
   const point = useRef<Point>({ x: 0, y: 0 });
   const busy = useRef(false);
@@ -73,7 +74,7 @@ export function Tree({
   // The rows of each level that is out.
   const levels: { items: MenuItem[]; parent?: MenuAction }[] = [{ items }];
   for (const at of opening ? state.path : []) {
-    const parent = levels[levels.length - 1].items[at];
+    const parent = levels[levels.length - 1].items.at(at);
     if (!parent || !isAction(parent) || !parent.items) break;
     levels.push({ items: parent.items, parent });
   }
@@ -86,7 +87,7 @@ export function Tree({
   const go = (level: number, index: number | null): void =>
     setState((s) => ({ path: s.path.slice(0, level), active: [...s.active.slice(0, level), index] }));
   const open = (level: number, index: number, enter: boolean): void => {
-    const item = levels[level]?.items[index];
+    const item = levels.at(level)?.items.at(index);
     if (!item || !isAction(item) || !item.items) return;
     setState((s) => ({
       path: [...s.path.slice(0, level), index],
@@ -101,7 +102,7 @@ export function Tree({
   const back = (): void => go(deep - 1, state.path[deep - 1] ?? null);
 
   const choose = (level: number, index: number): void => {
-    const item = levels[level]?.items[index];
+    const item = levels.at(level)?.items.at(index);
     if (busy.current || !item || !isAction(item) || item.disabled) return;
     if (item.items) {
       clearTimeout(timer.current);
@@ -121,7 +122,7 @@ export function Tree({
     }
     busy.current = true;
     panels.current[level]?.setAttribute("data-blink", "");
-    setTimeout(() => {
+    blink.current = setTimeout(() => {
       panels.current[level]?.removeAttribute("data-blink");
       done();
     }, BLINK);
@@ -132,7 +133,7 @@ export function Tree({
     const now = { x: event.clientX, y: event.clientY };
     const was = point.current;
     point.current = now;
-    const item = levels[level]?.items[index];
+    const item = levels.at(level)?.items.at(index);
     if (!item || !isAction(item) || item.disabled) return;
     const apply = (): void => {
       go(level, index);
@@ -158,7 +159,7 @@ export function Tree({
     if (!opening) {
       clearTimeout(timer.current);
       delete root.dataset.placed;
-      root.hidePopover?.();
+      if ("hidePopover" in root) root.hidePopover();
       return;
     }
     busy.current = false;
@@ -177,7 +178,7 @@ export function Tree({
       // An open one stays where it is.
       if (level > 0 && el.hasAttribute("data-placed")) continue;
       if (level === 0 && el.dataset.placed === String(opening.anchor.left + opening.anchor.top)) continue;
-      el.showPopover?.();
+      if ("showPopover" in el) el.showPopover();
       const size = { width: el.offsetWidth, height: el.offsetHeight };
       let to: Place;
       if (level === 0) to = placeRoot(opening.anchor, size, view, { align, rtl, gap });
@@ -234,10 +235,15 @@ export function Tree({
       // click() so that a link is followed too.
       if (row && within(row)) row.click();
     };
-    const onScroll = (event: Event): void => {
-      if (!within(event.target)) latest.current.onClose();
+    // Closing under a keyboard must not drop the focus along with the menu.
+    const dismiss = (): void => {
+      if (within(document.activeElement)) opening.from.focus({ preventScroll: true });
+      latest.current.onClose();
     };
-    const onResize = (): void => latest.current.onClose();
+    const onScroll = (event: Event): void => {
+      if (!within(event.target)) dismiss();
+    };
+    const onResize = (): void => dismiss();
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("pointerup", onUp);
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
@@ -250,7 +256,13 @@ export function Tree({
     };
   }, [opening, latest]);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      clearTimeout(blink.current);
+    },
+    [],
+  );
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (!opening) return;

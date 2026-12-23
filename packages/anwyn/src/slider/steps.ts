@@ -37,7 +37,12 @@ export function move(values: readonly number[], index: number, to: number, scale
   const next = [...values];
   let at = snap(to, scale);
   if (values.length === 2) {
-    at = index === 0 ? Math.min(at, snap(values[1] - gap, scale)) : Math.max(at, snap(values[0] + gap, scale));
+    const side = index === 0 ? -1 : 1;
+    const other = values[1 - index];
+    let limit = snap(other + side * gap, scale);
+    // The nearest step may be inside the gap: take the one beyond it.
+    if (side * (limit - other) < gap - 1e-9) limit = snap(limit + side * scale.step, scale);
+    at = index === 0 ? Math.min(at, limit) : Math.max(at, limit);
   }
   next[index] = at;
   return next;

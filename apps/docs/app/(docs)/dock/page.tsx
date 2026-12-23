@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -37,7 +38,7 @@ export default function Page() {
       <Blueprint slug="dock">The third icon pointed at, and its neighbours making room.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="dock" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Dock } from "anwyn/dock";
@@ -58,8 +59,20 @@ import Link from "next/link";
         swell and the name.
       </p>
 
-      <h3 className={h3}>Down a side</h3>
-      <Code>{`<Dock side="left" label="Out of doors" items={places} />`}</Code>
+      <h3 className={h3}>With the icons you already have</h3>
+      <p className={p}>
+        Give an item a <C>tint</C> and a plain line icon becomes a finished tile. <C>apart</C> draws a fine line before
+        it. This one stands down a side.
+      </p>
+      <Code>{`<Dock
+  side="left"
+  label="Pages"
+  items={[
+    { id: "home", label: "Home", tint: "#2f7d5b", icon: <House />, href: "/" },
+    { id: "work", label: "Work", tint: "#3568d4", icon: <Briefcase />, href: "/work" },
+    { id: "mail", label: "Write to me", tint: "#7a4fc0", icon: <Mail />, href: "/contact", apart: true },
+  ]}
+/>`}</Code>
       <SideDemo />
 
       <h2 className={h2}>Props</h2>
@@ -67,8 +80,9 @@ import Link from "next/link";
         rows={[
           {
             name: "items",
-            type: "{ id, label, icon, href?, onSelect?, current?, badge? }[]",
-            children: "The icons, in order. Each icon is a square svg or img.",
+            type: "{ id, label, icon, tint?, apart?, href?, onSelect?, current?, badge? }[]",
+            children:
+              "The icons, in order. Each icon is a square svg or img that fills its tile, or sits small and white on a tint.",
           },
           { name: "label", type: "string", children: "The dock's name for screen readers." },
           { name: "as", type: "ElementType", default: '"a"', children: "The component links are rendered with." },
@@ -95,14 +109,38 @@ import Link from "next/link";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-dock-size", light: "3em", dark: "3em", children: "An icon at rest." },
-          { name: "--anwyn-dock-pad", light: "0.5em", dark: "0.5em", children: "The bed round the icons." },
-          { name: "--anwyn-dock-colour", light: "#262421", dark: "#eae7df", children: "The name's pill and the dot." },
-          { name: "--anwyn-dock-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the pill." },
-          { name: "--anwyn-dock-bed", light: "#fbfaf6 at 66%", dark: "#262421 at 62%", children: "The frosted bed." },
-          { name: "--anwyn-dock-line", light: "#262421 at 12%", dark: "#eae7df at 14%", children: "Its hairline." },
-          { name: "--anwyn-dock-tile", light: "#e6e3da", dark: "#3a3833", children: "Behind a clear icon." },
-          { name: "--anwyn-dock-badge", light: "#a8452f", dark: "#e08a72", children: "The count." },
+          { name: "--anwyn-dock-size", light: "3.5em", dark: "3.5em", children: "An icon at rest." },
+          { name: "--anwyn-dock-pad", light: "0.625em", dark: "0.625em", children: "The bed round the icons." },
+          {
+            name: "--anwyn-dock-round",
+            light: "27%",
+            dark: "27%",
+            children: "The tiles' corners. 46% where the browser draws smooth corners.",
+          },
+          {
+            name: "--anwyn-dock-colour",
+            light: "#1d1c1a",
+            dark: "#f4f2ec",
+            children: "The dot, the line between groups and the focus ring.",
+          },
+          { name: "--anwyn-dock-bed", light: "white at 34%", dark: "#1e1e20 at 42%", children: "The glass." },
+          { name: "--anwyn-dock-rim", light: "white at 85%", dark: "white at 34%", children: "Its lit edge." },
+          {
+            name: "--anwyn-dock-light",
+            light: "white at 55%",
+            dark: "white at 20%",
+            children: "The pool of light under the mouse.",
+          },
+          {
+            name: "--anwyn-dock-line",
+            light: "#14120f at 10%",
+            dark: "black at 35%",
+            children: "The hairline round the glass.",
+          },
+          { name: "--anwyn-dock-tile", light: "#f2f0ea", dark: "#35353a", children: "Behind a clear icon." },
+          { name: "--anwyn-dock-pill", light: "#1c1b19 at 78%", dark: "#3a3a3e at 78%", children: "The name's pill." },
+          { name: "--anwyn-dock-ink", light: "#fff", dark: "#fff", children: "Words on the pill." },
+          { name: "--anwyn-dock-badge", light: "#d92d20", dark: "#d92d20", children: "The count." },
         ]}
       />
 
@@ -114,7 +152,7 @@ import Link from "next/link";
 
       <h2 className={h2}>Reduced motion</h2>
       <p className={p}>Nothing swells or hops. The name still shows, and moves at once.</p>
-      <PhotoCredits files={["p1018.jpg"]} />
+      <PhotoCredits files={["p1018.jpg", "p1015.jpg"]} />
     </DocPage>
   );
 }

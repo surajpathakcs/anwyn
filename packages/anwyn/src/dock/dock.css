@@ -1,26 +1,31 @@
 @import "../internal/theme.css";
 
 :where(.anwyn-dock) {
-  --anwyn-dock-colour: #262421;
-  --anwyn-dock-ink: #fbfaf6;
-  --anwyn-dock-bed: rgb(251 250 246 / 0.66);
-  --anwyn-dock-line: rgb(38 36 33 / 0.12);
-  --anwyn-dock-tile: #e6e3da;
-  --anwyn-dock-badge: #a8452f;
+  --anwyn-dock-colour: #1d1c1a;
+  --anwyn-dock-ink: #fff;
+  --anwyn-dock-bed: rgb(255 255 255 / 0.34);
+  --anwyn-dock-line: rgb(20 18 15 / 0.1);
+  --anwyn-dock-rim: rgb(255 255 255 / 0.85);
+  --anwyn-dock-light: rgb(255 255 255 / 0.55);
+  --anwyn-dock-tile: #f2f0ea;
+  --anwyn-dock-pill: rgb(28 27 25 / 0.78);
+  --anwyn-dock-badge: #d92d20;
 
   @variant anwyn-dark {
-    --anwyn-dock-colour: #eae7df;
-    --anwyn-dock-ink: #1b1a17;
-    --anwyn-dock-bed: rgb(38 36 33 / 0.62);
-    --anwyn-dock-line: rgb(234 231 223 / 0.14);
-    --anwyn-dock-tile: #3a3833;
-    --anwyn-dock-badge: #e08a72;
+    --anwyn-dock-colour: #f4f2ec;
+    --anwyn-dock-bed: rgb(30 30 32 / 0.42);
+    --anwyn-dock-line: rgb(0 0 0 / 0.35);
+    --anwyn-dock-rim: rgb(255 255 255 / 0.34);
+    --anwyn-dock-light: rgb(255 255 255 / 0.2);
+    --anwyn-dock-tile: #35353a;
+    --anwyn-dock-pill: rgb(58 58 62 / 0.78);
   }
 }
 @layer base {
   .anwyn-dock {
-    --anwyn-dock-size: 3em;
-    --anwyn-dock-pad: 0.5em;
+    --anwyn-dock-size: 3.5em;
+    --anwyn-dock-pad: 0.625em;
+    --anwyn-dock-round: 27%;
     width: fit-content;
     max-width: 100%;
     margin: 0;
@@ -49,13 +54,60 @@
   bottom: 0;
   left: calc(var(--anwyn-dock-before, 0px) * -1);
   right: calc(var(--anwyn-dock-after, 0px) * -1);
-  border-radius: calc(var(--anwyn-dock-size) * 0.24 + var(--anwyn-dock-pad));
+  border-radius: calc(var(--anwyn-dock-size) * 0.27 + var(--anwyn-dock-pad));
   background: var(--anwyn-dock-bed);
   box-shadow:
-    inset 0 0 0 1px var(--anwyn-dock-line),
-    0 1em 2.5em -1.25em rgb(20 18 15 / 0.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
+    0 0 0 0.5px var(--anwyn-dock-line),
+    0 0.125em 0.375em rgb(12 12 14 / 0.1),
+    0 1.5em 3em -1em rgb(12 12 14 / 0.45);
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  backdrop-filter: blur(26px) saturate(1.8);
+}
+/* The lit edge of the glass: bright along the top, gone at the sides, a glint again below. */
+.anwyn-dock-bed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    var(--anwyn-dock-rim),
+    transparent 45%,
+    transparent 70%,
+    color-mix(in srgb, var(--anwyn-dock-rim) 45%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* A pool of light in the glass, under whatever is pointed at. */
+.anwyn-dock-bed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle calc(var(--anwyn-dock-size) * 2) at var(--anwyn-dock-at, 50%) 100%,
+    var(--anwyn-dock-light),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+:is([data-anwyn-side="left"], [data-anwyn-side="right"]) > .anwyn-dock-bed::after {
+  background: radial-gradient(
+    circle calc(var(--anwyn-dock-size) * 2) at 0 var(--anwyn-dock-at, 50%),
+    var(--anwyn-dock-light),
+    transparent
+  );
+}
+.anwyn-dock[data-anwyn-pointing] > .anwyn-dock-bed::after {
+  opacity: 1;
 }
 :is([data-anwyn-side="left"], [data-anwyn-side="right"]) > .anwyn-dock-bed {
   top: calc(var(--anwyn-dock-before, 0px) * -1);
@@ -65,7 +117,7 @@
 }
 .anwyn-dock-list {
   display: flex;
-  gap: 0.375em;
+  gap: 0.5em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -82,6 +134,31 @@
   margin: 0;
   padding: 0;
 }
+.anwyn-dock-item[data-anwyn-apart]:not(:first-child) {
+  margin-inline-start: 0.875em;
+}
+.anwyn-dock-item[data-anwyn-apart]:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  inset-inline-start: calc(-0.6875em - 0.5px);
+  width: 1px;
+  border-radius: 1px;
+  background: var(--anwyn-dock-colour);
+  opacity: 0.22;
+}
+:is([data-anwyn-side="left"], [data-anwyn-side="right"]) .anwyn-dock-item[data-anwyn-apart]:not(:first-child) {
+  margin-block-start: 0.875em;
+  margin-inline-start: 0;
+}
+:is([data-anwyn-side="left"], [data-anwyn-side="right"]) .anwyn-dock-item[data-anwyn-apart]:not(:first-child)::before {
+  top: calc(-0.6875em - 0.5px);
+  bottom: auto;
+  inset-inline: 12%;
+  width: auto;
+  height: 1px;
+}
 .anwyn-dock-hit {
   position: absolute;
   bottom: 0;
@@ -93,7 +170,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 24%;
+  border-radius: var(--anwyn-dock-round);
   background: none;
   color: inherit;
   font: inherit;
@@ -122,16 +199,42 @@
   outline: none;
 }
 .anwyn-dock-face {
+  position: relative;
   display: block;
   overflow: hidden;
   width: 100%;
   height: 100%;
-  border-radius: 24%;
+  border-radius: var(--anwyn-dock-round);
   background: var(--anwyn-dock-tile);
-  box-shadow: 0 0.25em 0.6em -0.3em rgb(20 18 15 / 0.4);
+  box-shadow:
+    0 0.0625em 0.125em rgb(12 12 14 / 0.22),
+    0 0.5em 0.875em -0.375em rgb(12 12 14 / 0.42);
   transition:
     scale 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
     filter 320ms ease;
+}
+/* Light from above: a bright top edge and a breath of shine, over whatever the icon is. */
+.anwyn-dock-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.16), transparent 50%);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.55),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.18),
+    inset 0 -1px 1px rgb(0 0 0 / 0.16);
+  pointer-events: none;
+}
+.anwyn-dock-face[data-anwyn-tinted] {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--anwyn-dock-tint), white 20%),
+    color-mix(in oklab, var(--anwyn-dock-tint), black 16%)
+  );
+  color: #fff;
 }
 .anwyn-dock-face > * {
   display: block;
@@ -140,6 +243,12 @@
   object-fit: cover;
   pointer-events: none;
 }
+.anwyn-dock-face[data-anwyn-tinted] > * {
+  width: 54%;
+  height: 54%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.22));
+}
 .anwyn-dock-hit:active > .anwyn-dock-face {
   scale: 0.9;
   filter: brightness(0.92);
@@ -147,18 +256,25 @@
 }
 .anwyn-dock-badge {
   position: absolute;
-  top: -0.25em;
-  inset-inline-end: -0.25em;
+  top: -0.5em;
+  inset-inline-end: -0.5em;
   box-sizing: border-box;
-  min-width: 1.6em;
-  padding: 0 0.4em;
+  min-width: 1.75em;
+  padding: 0 0.45em;
   border-radius: 100vmax;
-  background: var(--anwyn-dock-badge);
-  color: var(--anwyn-dock-ink);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--anwyn-dock-badge), white 14%),
+    var(--anwyn-dock-badge)
+  );
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+    0 0.125em 0.375em rgb(12 12 14 / 0.35);
+  color: #fff;
   font-size: 0.6875em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  line-height: 1.6em;
+  line-height: 1.75em;
   text-align: center;
   pointer-events: none;
 }
@@ -207,9 +323,14 @@
   position: absolute;
   top: 0;
   left: 0;
-  padding: 0.35em 0.85em;
+  padding: 0.4em 0.9em;
   border-radius: 100vmax;
-  background: var(--anwyn-dock-colour);
+  background: var(--anwyn-dock-pill);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+    0 0.5em 1.25em -0.375em rgb(12 12 14 / 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
   color: var(--anwyn-dock-ink);
   font-size: 0.8125em;
   font-weight: 500;
@@ -224,7 +345,20 @@
   translate: -100% -50%;
 }
 
+/* Corners that ease into the sides, where the browser can draw them. */
+@supports (corner-shape: squircle) {
+  .anwyn-dock {
+    --anwyn-dock-round: 46%;
+  }
+  .anwyn-dock-hit,
+  .anwyn-dock-face,
+  .anwyn-dock-face::after {
+    corner-shape: squircle;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .anwyn-dock-bed::after,
   .anwyn-dock-face,
   .anwyn-dock-label {
     transition: none !important;

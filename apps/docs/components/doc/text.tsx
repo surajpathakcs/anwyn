@@ -12,6 +12,17 @@ export function Code({ children }: { children: string }) {
   );
 }
 
+/** Both ways to get a piece: the package, or its source copied into your project. */
+export function Install({ slug }: { slug: string }) {
+  return (
+    <>
+      <Code>npm i anwyn</Code>
+      <p className={p}>Or copy its source into your project, to change as you like:</p>
+      <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/${slug}.json`}</Code>
+    </>
+  );
+}
+
 export function C({ children }: { children: ReactNode }) {
   return <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>;
 }

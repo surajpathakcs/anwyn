@@ -93,7 +93,9 @@ export function Chart({
   const index = Math.min(at, Math.max(0, data.length - 1));
   // Names along the bottom thin out when there isn't room for them all.
   const every = Math.ceil((Math.max(1, ...names.map((n) => n.length)) * 7 + 8) / (wide / Math.max(1, data.length)));
-  const said = `${names[index] ?? ""}: ${series.map((s, n) => `${s.name} ${number.format(values[n]?.[index] ?? 0)}`).join(", ")}`;
+  const said = data.length
+    ? `${names[index] ?? ""}: ${series.map((s, n) => `${s.name} ${number.format(values[n]?.[index] ?? 0)}`).join(", ")}`
+    : "";
   const beside = bars ? (series.length > 1 && !piled ? slot.step * 0.36 : slot.step * 0.3) : 12;
   const flip = across(index) > width / 2;
 
@@ -105,6 +107,8 @@ export function Chart({
     setOpen(true);
   };
   const key = (event: KeyboardEvent): void => {
+    // Alt and an arrow is the browser going back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const to = {
       ArrowLeft: index - 1,
       ArrowDown: index - 1,
@@ -113,10 +117,15 @@ export function Chart({
       Home: 0,
       End: data.length - 1,
     }[event.key];
-    if (event.key === "Escape") setOpen(false);
+    // The first Escape closes the label, not whatever the chart is in.
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    }
     if (to === undefined) return;
     event.preventDefault();
-    setAt(Math.min(data.length - 1, Math.max(0, to)));
+    setAt(Math.max(0, Math.min(data.length - 1, to)));
     setOpen(true);
   };
 

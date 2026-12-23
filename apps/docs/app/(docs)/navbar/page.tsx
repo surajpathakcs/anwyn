@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PhotoCredits, PropsTable, VarsTable, h2, p } from "@/components/doc";
+import {
+  Blueprint,
+  C,
+  Code,
+  DocHeader,
+  DocPage,
+  Install,
+  PhotoCredits,
+  PropsTable,
+  VarsTable,
+  h2,
+  p,
+} from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { NavbarDemo } from "./demo";
 
@@ -26,7 +38,7 @@ export default function Page() {
       <Blueprint slug="navbar">The sheet on its way from one panel to the next.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="navbar" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import Link from "next/link";

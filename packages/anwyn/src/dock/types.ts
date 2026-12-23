@@ -9,8 +9,12 @@ export interface DockItem {
   id: string;
   /** Its name, shown above it and read by screen readers. */
   label: string;
-  /** A square svg or img. It fills its tile. */
+  /** A square svg or img. It fills its tile, unless there's a `tint`. */
   icon: ReactNode;
+  /** A colour for the tile. The icon is then drawn small and white on it, which suits line icons. */
+  tint?: string;
+  /** Whether a fine line sets it apart from the one before. */
+  apart?: boolean;
   /** Where it goes. Giving it makes the item a real link. */
   href?: string;
   /** Called when it's chosen. */

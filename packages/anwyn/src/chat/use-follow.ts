@@ -29,7 +29,11 @@ export function useFollow(messages: readonly ChatMessage[]): Follow {
       const distance = box.scrollHeight - top - box.clientHeight;
       stick.current = follows(stick.current, top, lastTop.current, distance);
       lastTop.current = top;
-      setAway(!stick.current && distance > 1);
+      const gone = stick.current || distance <= 1;
+      const button = box.parentElement?.querySelector(":scope > .anwyn-chat-end");
+      // The button is about to go from under the keyboard.
+      if (gone && button && button === document.activeElement) box.focus({ preventScroll: true });
+      setAway(!gone);
     };
     const keep = (): void => {
       if (stick.current) box.scrollTop = box.scrollHeight;

@@ -15,6 +15,7 @@ export function Checkbox({
   className,
   style,
   ref,
+  onChange,
   "aria-describedby": describedBy,
   ...rest
 }: CheckboxProps): ReactElement {
@@ -41,6 +42,11 @@ export function Checkbox({
           ref={setInput}
           id={id}
           type="checkbox"
+          onChange={(event) => {
+            onChange?.(event);
+            // The click cleared it, and there may be no render to set it again.
+            event.currentTarget.indeterminate = indeterminate;
+          }}
           aria-describedby={cx(describedBy, hint ? `${id}-hint` : null) || undefined}
         />
         <svg className="anwyn-checkbox-box" viewBox="0 0 20 20" aria-hidden="true">

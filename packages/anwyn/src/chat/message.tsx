@@ -37,7 +37,9 @@ export const Message = memo(function Message({ message, labels, fresh, onRetry }
           {onRetry && (
             <button
               type="button"
-              onClick={() => {
+              onClick={(event) => {
+                // The button is about to go: keep the keyboard in the conversation.
+                event.currentTarget.closest<HTMLElement>(".anwyn-chat-scroller")?.focus({ preventScroll: true });
                 onRetry(id);
               }}
             >

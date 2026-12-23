@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -41,7 +42,7 @@ export default function Page() {
       <Blueprint slug="tabs">Halfway from the first tab to the third.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="tabs" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tabs } from "anwyn/tabs";

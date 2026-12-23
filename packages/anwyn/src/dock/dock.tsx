@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ElementType, type ReactElement } from "react";
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { clamp } from "../internal/math";
 import { useMergedRefs } from "../internal/ref";
@@ -46,7 +46,7 @@ export function Dock({
           const count =
             item.badge !== undefined && item.badge > 0 ? (item.badge > 99 ? "99+" : String(item.badge)) : "";
           return (
-            <li key={item.id} className="anwyn-dock-item">
+            <li key={item.id} className="anwyn-dock-item" data-anwyn-apart={item.apart ? "" : undefined}>
               <Root
                 {...(link ? { href: item.href } : { type: "button" })}
                 className="anwyn-dock-hit"
@@ -55,7 +55,12 @@ export function Dock({
                 data-anwyn-label={item.label}
                 onClick={item.onSelect}
               >
-                <span className="anwyn-dock-face" aria-hidden="true">
+                <span
+                  className="anwyn-dock-face"
+                  aria-hidden="true"
+                  data-anwyn-tinted={item.tint ? "" : undefined}
+                  style={item.tint ? ({ "--anwyn-dock-tint": item.tint } as CSSProperties) : undefined}
+                >
                   {item.icon}
                 </span>
                 {count ? (

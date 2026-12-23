@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -36,7 +37,7 @@ export default function Page() {
       <Blueprint slug="marquee">One group, its copy, and the window they pass.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="marquee" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Marquee } from "anwyn/marquee";

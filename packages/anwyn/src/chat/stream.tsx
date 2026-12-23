@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactElement } from "react";
 import { createLoop, type Loop } from "../internal/loop";
+import { prefersReducedMotion, useReducedMotion } from "../internal/media";
 import { pace, ready, words } from "./flow";
 
 // Memoised, so words already on screen are left alone.
@@ -12,6 +13,9 @@ export function Stream({ text, done }: { text: string; done: boolean }): ReactEl
   const list = words(text);
   const available = ready(list, done);
   const [shown, setShown] = useState(0);
+  // Under reduced motion words are shown as they come, with no frames.
+  const still = useReducedMotion();
+  if (still && shown !== available) setShown(available);
   const state = useRef({ shown: 0, available, carry: 0 });
   const loop = useRef<Loop | null>(null);
 
@@ -29,7 +33,7 @@ export function Stream({ text, done }: { text: string; done: boolean }): ReactEl
       },
     });
     loop.current = made;
-    made.wake();
+    if (!prefersReducedMotion()) made.wake();
     return () => {
       made.dispose();
     };
@@ -37,8 +41,9 @@ export function Stream({ text, done }: { text: string; done: boolean }): ReactEl
 
   useEffect(() => {
     state.current.available = available;
-    if (state.current.shown < available) loop.current?.wake();
-  }, [available]);
+    if (still) state.current.shown = available;
+    else if (state.current.shown < available) loop.current?.wake();
+  }, [available, still]);
 
   return (
     <>

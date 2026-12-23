@@ -1,6 +1,6 @@
 /** Longer runs are cut, so text written without spaces still flows. */
 const LONGEST = 12;
-const PIECES = new RegExp(`\\s*\\S{1,${String(LONGEST)}}\\s*`, "g");
+const PIECES = new RegExp(`\\s*\\S{1,${String(LONGEST)}}\\s*`, "gu");
 
 /** The text as words, each with the space after it. Appending text never changes the earlier ones. */
 export function words(text: string): string[] {
@@ -11,7 +11,7 @@ export function words(text: string): string[] {
 export function ready(list: readonly string[], done: boolean): number {
   const last = list.at(-1);
   if (last === undefined) return 0;
-  return done || /\s$/.test(last) || last.trim().length >= LONGEST ? list.length : list.length - 1;
+  return done || /\s$/.test(last) || Array.from(last.trim()).length >= LONGEST ? list.length : list.length - 1;
 }
 
 /**

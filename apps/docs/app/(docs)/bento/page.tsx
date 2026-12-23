@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -39,7 +40,7 @@ export default function Page() {
       <Blueprint slug="bento">Where four cards meet, all four edges are lit by the same light.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="bento" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Bento, BentoCard } from "anwyn/bento";

@@ -51,4 +51,32 @@ describe("choice", () => {
     view.rerender(<RadioCards label="Breakfast" options={options} value="kipper" />);
     assert.equal(screen.getByRole<HTMLInputElement>("radio", { name: "Kippers" }).checked, true);
   });
+
+  it("Checkbox keeps the dash after a click that renders nothing", () => {
+    render(<Checkbox label="All" indeterminate />);
+    const input = screen.getByRole<HTMLInputElement>("checkbox", { name: "All" });
+    fireEvent.click(input);
+    assert.equal(input.indeterminate, true);
+  });
+
+  it("Switch lets the thumb go when the button was released elsewhere", () => {
+    const { container } = render(<Switch label="Porch light" />);
+    const face = container.querySelector(".anwyn-switch-face");
+    assert.ok(face);
+    fireEvent.pointerDown(face, { button: 0, buttons: 1, pointerId: 1, clientX: 0 });
+    fireEvent.pointerMove(face, { buttons: 0, pointerId: 1, clientX: 20 });
+    assert.equal(face.hasAttribute("data-anwyn-held"), false);
+  });
+
+  it("RadioCards can belong to a form elsewhere on the page", () => {
+    render(
+      <>
+        <form id="stay" />
+        <RadioCards label="Breakfast" name="breakfast" form="stay" options={options} defaultValue="kipper" />
+      </>,
+    );
+    const form = document.querySelector("form");
+    assert.ok(form);
+    assert.equal(new FormData(form).get("breakfast"), "kipper");
+  });
 });

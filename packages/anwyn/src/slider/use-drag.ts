@@ -89,6 +89,8 @@ export function useDrag(options: Options): (event: ReactPointerEvent<HTMLDivElem
       if (e.pointerId !== id) return;
       release();
       latest.current.set(index, before);
+      // Back where it was, so this reports nothing and only closes the gesture.
+      latest.current.commit();
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);

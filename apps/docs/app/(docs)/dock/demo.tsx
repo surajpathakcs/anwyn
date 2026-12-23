@@ -1,68 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Dock, type DockItem } from "anwyn/dock";
 import "anwyn/dock.css";
+import { Book, Chart, Hills, Kettle, Key, Lens, Letter, Night } from "./icons";
 
-const tile = (ground: string, drawing: ReactNode) => (
-  <svg viewBox="0 0 48 48">
-    <rect width="48" height="48" fill={ground} />
-    <g fill="none" stroke="#f7f4ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {drawing}
-    </g>
+const things = [
+  { id: "kettle", label: "Kitchen", said: "The kettle is on.", icon: <Kettle /> },
+  { id: "key", label: "Rooms", said: "Four rooms, one still free.", icon: <Key /> },
+  { id: "hills", label: "Walks", said: "Boots by the back door.", icon: <Hills /> },
+  { id: "map", label: "Map", said: "The map of the north end.", icon: <Chart /> },
+  { id: "book", label: "Guest book", said: "Sign it before you go.", icon: <Book /> },
+  { id: "camera", label: "Photos", said: "Last week's photos.", icon: <Lens /> },
+  { id: "post", label: "Post", said: "Three letters waiting for guests.", icon: <Letter /> },
+  { id: "moon", label: "Tonight", said: "Clear after ten. Good for stars.", icon: <Night /> },
+];
+
+const line = (d: string) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d={d} />
   </svg>
 );
 
-const things = [
-  {
-    id: "kettle",
-    label: "Kitchen",
-    said: "The kettle is on.",
-    icon: tile("#8a6a52", <path d="M15 22h18l2 13H13zM18 22c0-8 12-8 12 0M34 26l6-4M22 17h4" />),
-  },
-  {
-    id: "key",
-    label: "Rooms",
-    said: "Four rooms, one still free.",
-    icon: tile("#4d6153", <path d="M23 24a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM23 24h16M33 24v6M39 24v5" />),
-  },
-  {
-    id: "boots",
-    label: "Walks",
-    said: "Boots by the back door.",
-    icon: tile("#6d6a4c", <path d="M17 11h9v14c2 4 11 3 11 9v3H15V24zM15 32h22" />),
-  },
-  {
-    id: "map",
-    label: "Map",
-    said: "The map of the north end.",
-    icon: tile("#4f6773", <path d="M11 14l9-3 8 3 9-3v23l-9 3-8-3-9 3zM20 11v23M28 14v23" />),
-  },
-  {
-    id: "book",
-    label: "Guest book",
-    said: "Sign it before you go.",
-    icon: tile("#7b4f48", <path d="M24 15c-4-3-9-3-13-1v21c4-2 9-2 13 1 4-3 9-3 13-1V14c-4-2-9-2-13 1zv21" />),
-  },
-  {
-    id: "camera",
-    label: "Photos",
-    said: "Last week's photos.",
-    icon: tile("#55524c", <path d="M11 17h7l3-4h7l3 4h6v19H11zM30 26a6 6 0 1 1-12 0 6 6 0 0 1 12 0z" />),
-  },
-  {
-    id: "post",
-    label: "Post",
-    said: "Three letters waiting for guests.",
-    icon: tile("#9a7b4f", <path d="M10 15h28v19H10zM10 16l14 11 14-11" />),
-  },
-  {
-    id: "moon",
-    label: "Tonight",
-    said: "Clear after ten. Good for stars.",
-    icon: tile("#3d4557", <path d="M30 11a14 14 0 1 0 7 22 12 12 0 0 1-7-22z" />),
-  },
+const tools = [
+  { id: "home", label: "Home", tint: "#2f7d5b", icon: line("M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5") },
+  { id: "work", label: "Work", tint: "#3568d4", icon: line("M4 8h16v11H4zM9 8V5h6v3M4 13h16") },
+  { id: "words", label: "Writing", tint: "#c4622d", icon: line("M5 19l1-4L16.5 4.5l3 3L9 18zM14 7l3 3") },
+  { id: "mail", label: "Write to me", tint: "#7a4fc0", icon: line("M4 6h16v12H4zM4 7l8 6 8-6"), apart: true },
 ];
 
 export function HouseDemo() {
@@ -73,6 +45,7 @@ export function HouseDemo() {
     label,
     icon,
     current: id === chosen,
+    apart: id === "post",
     badge: id === "post" ? 3 : undefined,
     onSelect: () => {
       setChosen(id);
@@ -102,15 +75,20 @@ export function HouseDemo() {
 }
 
 export function SideDemo() {
-  const [chosen, setChosen] = useState("map");
+  const [chosen, setChosen] = useState("home");
   return (
-    <div className="mt-6 flex justify-start rounded-3xl border border-rule px-4 py-14">
+    <div className="relative isolate mt-6 flex justify-start overflow-hidden rounded-3xl px-5 py-20 sm:px-7">
+      <Image
+        src="/samples/p1015-wide.jpg"
+        alt=""
+        fill
+        sizes="(min-width: 832px) 784px, 100vw"
+        className="-z-10 object-cover"
+      />
       <Dock
         side="left"
-        label="Out of doors"
-        items={things
-          .filter(({ id }) => ["boots", "map", "camera", "moon"].includes(id))
-          .map(({ id, label, icon }) => ({ id, label, icon, current: id === chosen, onSelect: () => setChosen(id) }))}
+        label="Pages"
+        items={tools.map((tool) => ({ ...tool, current: tool.id === chosen, onSelect: () => setChosen(tool.id) }))}
       />
     </div>
   );

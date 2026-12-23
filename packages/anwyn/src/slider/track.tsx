@@ -56,6 +56,8 @@ export function Track({
   // Kept apart from state: several moves can arrive before React renders again.
   const now = useRef(values);
   const committed = useRef(values);
+  /** Set once the user has moved a thumb, so that a value the app changed is never reported as theirs. */
+  const moved = useRef(false);
   useEffect(() => {
     now.current = values;
   });
@@ -63,11 +65,15 @@ export function Track({
   const set = (index: number, to: number): void => {
     const next = move(now.current, index, to, scale, minGap);
     if (next[index] === now.current[index]) return;
+    if (!moved.current) committed.current = now.current;
+    moved.current = true;
     now.current = next;
     setOwn(next);
     onChange(next);
   };
   const commit = (): void => {
+    if (!moved.current) return;
+    moved.current = false;
     const next = now.current;
     if (next.every((v, i) => v === committed.current[i])) return;
     committed.current = next;
@@ -88,7 +94,10 @@ export function Track({
   useEffect(() => {
     const form = root.current?.querySelector("input")?.form;
     if (!form) return;
-    const back = (): void => setOwn(reset.current);
+    const back = (): void => {
+      moved.current = false;
+      setOwn(reset.current);
+    };
     form.addEventListener("reset", back);
     return () => form.removeEventListener("reset", back);
   }, []);

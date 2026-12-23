@@ -3,6 +3,7 @@ import type { Command } from "anwyn/command-menu";
 import { toast } from "anwyn/toast";
 import { pieces } from "@/content/pieces";
 import { searchWords } from "@/content/search-words";
+import { templates } from "@/content/templates";
 
 const Icon = ({ children }: { children: ReactNode }) => (
   <svg
@@ -82,5 +83,13 @@ export const siteCommands = (go: (path: string) => void): Command[] => [
     keywords: `${blurb} ${searchWords[slug]}`,
     icon: box,
     onSelect: () => go(`/${slug}`),
+  })),
+  ...templates.map(({ slug, name, blurb }) => ({
+    id: `template-${slug}`,
+    label: name,
+    group: "Whole pages",
+    keywords: `${blurb} template example site`,
+    icon: box,
+    onSelect: () => go(`/templates/${slug}`),
   })),
 ];

@@ -8,7 +8,7 @@ import type { DockSide } from "./types";
 /** A finger that has gone this far along is sliding, not tapping (px). */
 const SLOP = 8;
 /** From an icon to its name (px). */
-const GAP = 10;
+const GAP = 14;
 
 export interface DockOptions {
   nav: HTMLElement;
@@ -46,7 +46,12 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
       centres[i] = upright ? item.offsetTop + item.offsetHeight / 2 : item.offsetLeft + item.offsetWidth / 2;
     }
     size = items[0]?.offsetWidth ?? 0;
-    pitch = items.length > 1 ? Math.abs(centres[1] - centres[0]) : size;
+    // Items set apart are further from each other, so the closest pair tells.
+    pitch = size;
+    for (let i = 1; i < items.length; i++) {
+      const gap = Math.abs(centres[i] - centres[i - 1]);
+      pitch = i === 1 ? gap : Math.min(pitch, gap);
+    }
   };
 
   const settle = (): void => {
@@ -57,6 +62,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     }
     nav.style.removeProperty("--anwyn-dock-before");
     nav.style.removeProperty("--anwyn-dock-after");
+    nav.style.removeProperty("--anwyn-dock-at");
   };
 
   const draw = (): void => {
@@ -75,6 +81,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     }
     nav.style.setProperty("--anwyn-dock-before", `${before}px`);
     nav.style.setProperty("--anwyn-dock-after", `${total - before}px`);
+    nav.style.setProperty("--anwyn-dock-at", `${at + before}px`);
     place(before);
   };
 
@@ -201,8 +208,8 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     if (!face || prefersReducedMotion() || !("animate" in face)) return;
     const up = (px: number): string => (side === "bottom" ? `0 ${-px}px` : `${side === "left" ? px : -px}px 0`);
     face.animate(
-      [0, 6, 0, 2, 0].map((px) => ({ translate: up(px) })),
-      { duration: 460, easing: "ease-in-out" },
+      [0, 16, 0, 5, 0].map((px, i) => ({ translate: up(px), easing: i % 2 ? "ease-in" : "ease-out" })),
+      { duration: 620 },
     );
   };
 

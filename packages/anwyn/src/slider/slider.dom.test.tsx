@@ -40,4 +40,20 @@ describe("Slider", () => {
     assert.ok(form);
     assert.deepEqual(new FormData(form).getAll("price"), ["50", "60"]);
   });
+
+  it("does not report a value the app changed as let go", () => {
+    const seen: number[] = [];
+    const commit = (v: number): number => seen.push(v);
+    const view = render(<Slider label="Warmth" value={10} onValueCommit={commit} />);
+    view.rerender(<Slider label="Warmth" value={40} onValueCommit={commit} />);
+    fireEvent.blur(screen.getByRole("slider"));
+    assert.deepEqual(seen, []);
+  });
+
+  it("keeps a gap that falls between steps", () => {
+    render(<RangeSlider label="Price" step={10} minGap={15} defaultValue={[20, 60]} />);
+    const low = screen.getByRole<HTMLInputElement>("slider", { name: "Price, lowest" });
+    fireEvent.change(low, { target: { value: "90" } });
+    assert.equal(low.value, "40");
+  });
 });

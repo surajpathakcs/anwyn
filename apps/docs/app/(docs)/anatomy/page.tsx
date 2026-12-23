@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   Table,
@@ -51,7 +52,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="anatomy" />
       <p className={p}>
         Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next to
         the component.

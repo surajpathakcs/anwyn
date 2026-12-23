@@ -21,7 +21,7 @@ describe("dock in a real browser", () => {
     await openHarness(page, server.url);
     await mount(page, "dock", {}, { width: 480 });
     // The stylesheet has to be in before anything is measured.
-    await page.waitForFunction(() => document.querySelector<HTMLElement>(".anwyn-dock-item")?.offsetWidth === 48);
+    await page.waitForFunction(() => document.querySelector<HTMLElement>(".anwyn-dock-item")?.offsetWidth === 56);
     return page;
   };
   const box = async (page: Page, name: string) => {
@@ -68,7 +68,7 @@ describe("dock in a real browser", () => {
     await page.keyboard.press("Enter");
     await untilAsleep(page);
     assert.equal(await page.locator("output").textContent(), "Key");
-    assert.ok((await box(page, "Key")).width > 75);
+    assert.ok((await box(page, "Key")).width > 90);
     await page.close();
   });
 });

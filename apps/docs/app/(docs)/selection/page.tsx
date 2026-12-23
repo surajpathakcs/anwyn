@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -40,7 +41,7 @@ export default function Page() {
       <Blueprint slug="selection">A copy on its way from the third tile to the pile.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="selection" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Selection } from "anwyn/selection";

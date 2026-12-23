@@ -54,4 +54,33 @@ describe("Menu", () => {
     assert.ok(document.activeElement === button);
     assert.equal(button.getAttribute("aria-expanded"), "false");
   });
+
+  it("keeps the focus when its trigger or a resize closes it", () => {
+    render(<Menu label="Photo" trigger={<button type="button">More</button>} items={[{ id: "r", label: "Rename" }]} />);
+    const button = screen.getByRole("button", { name: "More" });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    assert.ok(document.activeElement === button);
+    fireEvent.click(button);
+    act(() => void window.dispatchEvent(new window.Event("resize")));
+    assert.ok(document.activeElement === button);
+    assert.equal(button.getAttribute("aria-expanded"), "false");
+  });
+
+  it("drops a blinking choice when it unmounts", async () => {
+    setMedia("(prefers-reduced-motion: reduce)", false);
+    let runs = 0;
+    const view = render(
+      <Menu
+        label="Photo"
+        trigger={<button type="button">More</button>}
+        items={[{ id: "r", label: "Rename", onSelect: () => runs++ }]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Rename" }));
+    view.unmount();
+    await new Promise((done) => setTimeout(done, 200));
+    assert.equal(runs, 0);
+  });
 });

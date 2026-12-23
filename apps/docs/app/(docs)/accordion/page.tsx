@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { QuestionsDemo, RoomsDemo } from "./demo";
 
@@ -29,7 +29,7 @@ export default function Page() {
       <Blueprint slug="accordion">One row open, its words following the edge down.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="accordion" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Accordion } from "anwyn/accordion";

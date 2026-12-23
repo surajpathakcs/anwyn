@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "anwyn/button";
 import { Navbar } from "anwyn/navbar";

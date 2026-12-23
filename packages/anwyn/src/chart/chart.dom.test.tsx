@@ -26,4 +26,13 @@ describe("chart", () => {
     fireEvent.keyDown(slider, { key: "ArrowRight" });
     assert.equal(slider.getAttribute("aria-valuenow"), "1");
   });
+
+  it("leaves browser shortcuts alone and stays in range with no data", () => {
+    render(<Chart label="Nights" x="month" data={[]} series={[{ id: "now", name: "This year" }]} />);
+    const slider = screen.getByRole("slider", { name: "Nights" });
+    assert.equal(fireEvent.keyDown(slider, { key: "ArrowLeft", altKey: true }), true);
+    fireEvent.keyDown(slider, { key: "End" });
+    assert.equal(slider.getAttribute("aria-valuenow"), "0");
+    assert.equal(slider.getAttribute("aria-valuetext"), "");
+  });
 });

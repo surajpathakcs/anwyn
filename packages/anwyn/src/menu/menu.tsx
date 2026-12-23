@@ -15,6 +15,12 @@ export function Menu({ items, trigger, label, align = "start", theme = "auto", c
     press,
   });
 
+  // The focus is in the menu, which is about to be hidden.
+  const close = (el: HTMLElement): void => {
+    el.focus({ preventScroll: true });
+    setOpening(null);
+  };
+
   return (
     <>
       {cloneElement(trigger, {
@@ -26,13 +32,15 @@ export function Menu({ items, trigger, label, align = "start", theme = "auto", c
           // Keeps the focus where the menu puts it.
           event.preventDefault();
           const press = { x: event.clientX, y: event.clientY, time: event.timeStamp };
-          setOpening(opening ? null : at(event.currentTarget, "none", press));
+          if (opening) close(event.currentTarget);
+          else setOpening(at(event.currentTarget, "none", press));
         }),
         onClick: both(theirs.onClick, (event) => {
           // A mouse was answered on the way down. A click with no count is the keyboard's.
           const native = event.nativeEvent as Partial<PointerEvent>;
           if (native.pointerType === "mouse" && event.detail > 0) return;
-          setOpening(opening ? null : at(event.currentTarget, event.detail === 0 ? "first" : "none"));
+          if (opening) close(event.currentTarget);
+          else setOpening(at(event.currentTarget, event.detail === 0 ? "first" : "none"));
         }),
         onKeyDown: both(theirs.onKeyDown, (event) => {
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;

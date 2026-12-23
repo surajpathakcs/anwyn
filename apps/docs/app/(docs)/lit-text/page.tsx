@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LitText } from "anwyn/lit-text";
 import "anwyn/lit-text.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { LitTextPlayground } from "./playground";
 
@@ -45,7 +45,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="lit-text" />
       <Code>{`import { LitText } from "anwyn/lit-text";
 import "anwyn/lit-text.css";`}</Code>
 

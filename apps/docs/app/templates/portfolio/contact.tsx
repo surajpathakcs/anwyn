@@ -15,7 +15,7 @@ export function Contact() {
       </div>
       <p className="mt-4 text-(--quiet)">{person.email}</p>
       <p className="mt-28 border-t border-(--rule) pt-6 text-sm text-(--quiet)">
-        © {new Date().getFullYear()} {person.name}. Staffin, Isle of Skye.
+        © 2026 {person.name}. Staffin, Isle of Skye.
       </p>
     </footer>
   );

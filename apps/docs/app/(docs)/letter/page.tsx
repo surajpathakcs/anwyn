@@ -2,7 +2,20 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Letter } from "anwyn/letter";
 import "anwyn/letter.css";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, Table, h2, h3, p } from "@/components/doc";
+import {
+  Blueprint,
+  C,
+  Code,
+  DocHeader,
+  DocPage,
+  Install,
+  PropsTable,
+  VarsTable,
+  Table,
+  h2,
+  h3,
+  p,
+} from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { ControlledDemo } from "./controlled-demo";
 import { LetterPlayground } from "./playground";
@@ -61,7 +74,7 @@ export default function Page() {
       </p>
 
       <h2 className={h2}>Install</h2>
-      <Code>{`npm i anwyn`}</Code>
+      <Install slug="letter" />
       <Code>{`import "anwyn/letter.css";`}</Code>
 
       <h2 className={h2}>Usage</h2>

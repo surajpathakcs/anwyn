@@ -29,12 +29,13 @@ interface PanelProps {
 }
 
 export function Panel(props: PanelProps): ReactElement {
-  const { base, level, items, active, out, back, onMove, onChoose } = props;
+  const { ref: given, base, level, items, active, out, label, back, covered, theme, className } = props;
+  const { onMove, onChoose, onBack } = props;
   const list = useRef<HTMLDivElement>(null);
-  const ref = useMergedRefs(list, props.ref);
+  const ref = useMergedRefs(list, given);
   useHighlight(list, active === null ? undefined : rowId(base, level, active), `${level}:${items.length}`);
   const boxes = items.some((item) => isAction(item) && item.checked !== undefined);
-  const icons = items.some((item) => isAction(item) && item.icon);
+  const icons = items.some((item) => isAction(item) && item.icon !== undefined);
   const chosen = active === null ? undefined : items[active];
 
   return (
@@ -42,20 +43,20 @@ export function Panel(props: PanelProps): ReactElement {
       ref={ref}
       id={`${base}-${level}`}
       role="menu"
-      aria-label={props.label}
+      aria-label={label}
       tabIndex={-1}
       popover="manual"
-      className={cx("anwyn-menu", props.className)}
-      data-anwyn-theme={props.theme}
+      className={cx("anwyn-menu", className)}
+      data-anwyn-theme={theme}
       data-level={level}
-      data-covered={props.covered ? "" : undefined}
+      data-covered={covered ? "" : undefined}
       data-none={active === null ? "" : undefined}
       data-danger={chosen && isAction(chosen) && chosen.danger ? "" : undefined}
       onContextMenu={(event) => event.preventDefault()}
     >
       <span className="anwyn-menu-mark" aria-hidden="true" />
       {back !== undefined ? (
-        <button type="button" role="menuitem" className="anwyn-menu-row anwyn-menu-back" onClick={props.onBack}>
+        <button type="button" role="menuitem" className="anwyn-menu-row anwyn-menu-back" onClick={onBack}>
           <span className="anwyn-menu-chevron" aria-hidden="true" />
           <span className="anwyn-menu-label">{back}</span>
         </button>
@@ -77,7 +78,7 @@ export function Panel(props: PanelProps): ReactElement {
             href={Row === "a" ? item.href : undefined}
             role={item.checked === undefined ? "menuitem" : "menuitemcheckbox"}
             aria-checked={item.checked}
-            aria-disabled={item.disabled || undefined}
+            aria-disabled={item.disabled ? true : undefined}
             aria-haspopup={item.items ? "menu" : undefined}
             aria-expanded={item.items ? out === i : undefined}
             tabIndex={-1}

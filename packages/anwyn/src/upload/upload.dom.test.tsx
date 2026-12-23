@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
+import { Activity } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { resetStubs } from "../../test/stubs";
 import { Upload } from "./index";
@@ -7,7 +8,9 @@ import type { UploadTools } from "./types";
 
 const file = (name: string): File => new File(["abc"], name, { type: "text/plain" });
 const choose = (files: File[]): void => {
-  fireEvent.change(document.querySelector("input")!, { target: { files } });
+  const input = document.querySelector("input");
+  assert.ok(input);
+  fireEvent.change(input, { target: { files } });
 };
 const tiles = (): HTMLElement[] => screen.queryAllByRole("listitem");
 
@@ -50,6 +53,55 @@ describe("Upload", () => {
     assert.ok(signals[0].aborted);
     assert.equal(tiles().length, 1);
     assert.ok(document.activeElement === screen.getByRole("button", { name: "Cancel: b.txt" }));
+  });
+
+  it("sends each file once when uploads fail at once", async () => {
+    const sent: string[] = [];
+    const onUpload = (one: File): Promise<void> => {
+      sent.push(one.name);
+      throw new Error("no");
+    };
+    render(<Upload label="Files here" onUpload={onUpload} />);
+    await act(async () => {
+      choose(["a", "b", "c", "d", "e"].map((name) => file(`${name}.txt`)));
+      await Promise.resolve();
+    });
+    assert.deepEqual(sent.sort(), ["a.txt", "b.txt", "c.txt", "d.txt", "e.txt"]);
+  });
+
+  it("offers another try for what was aborted while it was hidden", () => {
+    const onUpload = (): Promise<void> => new Promise(() => undefined);
+    const view = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <Upload label="Files here" onUpload={onUpload} />
+      </Activity>
+    );
+    const { rerender } = render(view("visible"));
+    choose([file("a.txt")]);
+    rerender(view("hidden"));
+    rerender(view("visible"));
+    assert.equal(tiles()[0].dataset.status, "failed");
+  });
+
+  it("clears what was said before another try", async () => {
+    let tries = 0;
+    const onUpload = (): Promise<void> => (tries++ ? new Promise(() => undefined) : Promise.reject(new Error("no")));
+    render(<Upload label="Files here" onUpload={onUpload} />);
+    await act(async () => {
+      choose([file("a.txt")]);
+      await Promise.resolve();
+    });
+    assert.match(screen.getByRole("status").textContent, /Didn’t upload/);
+    fireEvent.click(screen.getByRole("button", { name: "Try again: a.txt" }));
+    assert.equal(screen.getByRole("status").textContent, "");
+  });
+
+  it("leaves a drop alone when the caller prevents it", () => {
+    render(<Upload label="Files here" onUpload={() => Promise.resolve()} onDrop={(e) => e.preventDefault()} />);
+    fireEvent.drop(screen.getByText("Files here"), {
+      dataTransfer: { types: ["Files"], files: [file("a.txt")] },
+    });
+    assert.equal(tiles().length, 0);
   });
 
   it("says why a file was refused", () => {

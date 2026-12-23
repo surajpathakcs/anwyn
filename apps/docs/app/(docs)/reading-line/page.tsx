@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
 
-import { Blueprint, C, Code, DocHeader, Table, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, Table, Install, p } from "@/components/doc";
 
 export const metadata: Metadata = {
   title: "Reading line",
@@ -53,7 +53,7 @@ export default function ReadingLinePage() {
         </p>
 
         <h2 className={h2}>Install</h2>
-        <Code>npm i anwyn</Code>
+        <Install slug="reading-line" />
         <p className={p}>
           Anwyn needs React 19 or later. Import the styles once, anywhere: in your root layout, or next to the
           component.

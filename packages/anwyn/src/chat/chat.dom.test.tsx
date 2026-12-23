@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { cleanup, fireEvent, render } from "@testing-library/react";
+import { frames, resetStubs, setMedia } from "../../test/stubs";
 import { Chat } from "./chat";
 import { Composer } from "./composer";
 
@@ -54,6 +55,27 @@ describe("Chat", () => {
     assert.equal(region(), "Reply: Yes, dogs stay.");
   });
 
+  it("says when a sent message fails later, but not old failures", () => {
+    const old = { id: "0", from: "me", content: "Old", status: "failed" } as const;
+    const sent = { id: "1", from: "me", content: "Hi" } as const;
+    const view = render(<Chat label="Desk" messages={[old]} />);
+    const region = (): string => view.container.querySelector('[aria-live="polite"]')?.textContent ?? "";
+    assert.equal(region(), "");
+    view.rerender(<Chat label="Desk" messages={[old, sent]} />);
+    view.rerender(<Chat label="Desk" messages={[old, { ...sent, status: "failed" }]} />);
+    assert.equal(region(), "You: HiYou: Hi Not sent.");
+  });
+
+  it("shows streamed words at once, with no frames, under reduced motion", () => {
+    resetStubs();
+    setMedia("(prefers-reduced-motion: reduce)", true);
+    const view = render(
+      <Chat label="Desk" messages={[{ id: "1", from: "them", content: "Yes they can ", status: "streaming" }]} />,
+    );
+    assert.equal(view.container.querySelector(".anwyn-chat-body")?.textContent, "Yes they can ");
+    assert.equal(frames.pending(), 0);
+  });
+
   it("offers to try a failed message again", () => {
     const tried: string[] = [];
     const view = render(
@@ -65,5 +87,6 @@ describe("Chat", () => {
     );
     fireEvent.click(view.getByRole("button", { name: "Try again" }));
     assert.deepEqual(tried, ["7"]);
+    assert.ok(document.activeElement === view.getByRole("log"));
   });
 });

@@ -68,7 +68,8 @@ export function useQueue(
   const pump = (): void => {
     for (const id of nextUp(now.current)) {
       const item = held(now.current).find((one) => one.id === id);
-      if (item) void run(item);
+      // An upload that fails at once pumps again from inside this loop.
+      if (item?.status === "waiting") void run(item);
     }
   };
 
@@ -100,10 +101,16 @@ export function useQueue(
 
   useEffect(() => {
     const running = runs.current;
+    // Effects can be torn down and set up again (a hidden Activity): what was aborted then has failed.
+    for (const entry of now.current) {
+      if (entry.status === "uploading" && !running.has(entry.id)) patch(entry.id, { status: "failed" });
+    }
+    pump();
     return () => {
       for (const controller of running.values()) controller.abort();
       running.clear();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once a mount: both only read refs
   }, []);
 
   return { entries, add, remove, retry };

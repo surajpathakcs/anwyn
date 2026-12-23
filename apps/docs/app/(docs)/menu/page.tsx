@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -37,7 +38,7 @@ export default function Page() {
       <Blueprint slug="menu">The path to a submenu, and the triangle that forgives it.</Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="menu" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Menu } from "anwyn/menu";

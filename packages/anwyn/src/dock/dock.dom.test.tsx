@@ -31,6 +31,24 @@ describe("Dock", () => {
     assert.equal(screen.getByRole("button", { name: "Post, 99+ new" }).textContent, "99+");
   });
 
+  it("tints a tile and sets an item apart only when asked", () => {
+    render(
+      <Dock
+        label="The house"
+        items={[
+          { id: "a", label: "Kettle", icon: <svg /> },
+          { id: "b", label: "Key", icon: <svg />, tint: "#2f7d5b", apart: true },
+        ]}
+      />,
+    );
+    const [plain, tinted] = screen.getAllByRole("listitem");
+    assert.equal(plain.hasAttribute("data-anwyn-apart"), false);
+    assert.equal(plain.querySelector("[data-anwyn-tinted]"), null);
+    assert.equal(tinted.hasAttribute("data-anwyn-apart"), true);
+    const face = tinted.querySelector<HTMLElement>("[data-anwyn-tinted]");
+    assert.equal(face?.style.getPropertyValue("--anwyn-dock-tint"), "#2f7d5b");
+  });
+
   it("chooses, moves by key and names the focused icon", () => {
     render(<Dock label="The house" items={items} />);
     const kettle = screen.getByRole("button", { name: "Kettle" });

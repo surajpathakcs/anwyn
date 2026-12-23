@@ -52,6 +52,11 @@ export function useDrag(input: RefObject<HTMLInputElement | null>): DragHandlers
     onPointerMove(event) {
       const held = grip.current;
       if (held?.id !== event.pointerId) return;
+      // Let go somewhere else before it became a drag, so no pointerup came here.
+      if (event.buttons === 0) {
+        release(event.currentTarget);
+        return;
+      }
       const face = event.currentTarget;
       const dx = (event.clientX - held.x) * held.sign;
       if (!held.moved) {

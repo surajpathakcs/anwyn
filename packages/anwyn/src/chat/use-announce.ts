@@ -12,7 +12,15 @@ export function useAnnounce(
   labels: Required<ChatLabels>,
   content: RefObject<HTMLElement | null>,
 ): Announcement[] {
-  const [said] = useState(() => new Set(messages.filter((m) => m.status === undefined).map((m) => m.id)));
+  // Each finished message, and whether it was last heard as failed.
+  const [said] = useState(
+    () =>
+      new Map(
+        messages
+          .filter((m) => m.status === undefined || m.status === "failed")
+          .map((m) => [m.id, m.status === "failed"]),
+      ),
+  );
   const count = useRef(0);
   const [list, setList] = useState<Announcement[]>([]);
   const { me, them, failed } = labels;
@@ -25,8 +33,11 @@ export function useAnnounce(
         said.delete(message.id);
         continue;
       }
-      if (said.has(message.id)) continue;
-      said.add(message.id);
+      const broke = message.status === "failed";
+      const before = said.get(message.id);
+      said.set(message.id, broke);
+      // Heard already, unless it has only now failed.
+      if (before !== undefined && (before || !broke)) continue;
       const el = [...(content.current?.querySelectorAll<HTMLElement>(".anwyn-chat-message") ?? [])].find(
         (item) => item.dataset.id === message.id,
       );
@@ -38,8 +49,7 @@ export function useAnnounce(
       const note = message.status === "failed" ? ` ${failed}` : "";
       added.push({ key: String(++count.current), text: `${who}: ${text}${note}` });
     }
-    // Only once the answer is on the page can it be read from there.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the words can only be read once they are on the page
     if (added.length > 0) setList((old) => [...old, ...added].slice(-4));
   }, [messages, me, them, failed, said, content]);
 

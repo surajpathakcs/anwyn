@@ -351,6 +351,7 @@
   .anwyn-table tbody td.anwyn-table-check {
     position: absolute !important;
     inset-block-start: 0.25em;
+    inset-inline-start: auto;
     inset-inline-end: 0.25em;
     max-width: none;
   }

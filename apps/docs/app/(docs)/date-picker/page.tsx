@@ -5,6 +5,7 @@ import {
   Code,
   DocHeader,
   DocPage,
+  Install,
   PhotoCredits,
   PropsTable,
   VarsTable,
@@ -48,7 +49,7 @@ export default function Page() {
       </Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="date-picker" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DatePicker } from "anwyn/date-picker";

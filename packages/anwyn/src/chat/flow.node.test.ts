@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, test } from "node:test";
 import { pace, ready, words } from "./flow";
 
 describe("chat flow", () => {
@@ -29,4 +29,10 @@ describe("chat flow", () => {
     }
     assert.ok(frames > 30 && frames < 240);
   });
+});
+
+test("never cuts a character in half", () => {
+  const text = `a${"🌊".repeat(20)}`;
+  for (const word of words(text)) assert.ok(word.isWellFormed());
+  assert.equal(words(text).join(""), text);
 });

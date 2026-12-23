@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { CommandMenuDemo } from "./demo";
 
@@ -32,7 +32,7 @@ export default function Page() {
       </Blueprint>
 
       <h2 className={h2}>Install</h2>
-      <Code>npm i anwyn</Code>
+      <Install slug="command-menu" />
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { CommandMenu } from "anwyn/command-menu";
