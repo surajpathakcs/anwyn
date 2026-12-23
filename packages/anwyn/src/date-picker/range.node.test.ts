@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { monthGrid } from "./days";
-import { moveCell, moveDay } from "./keys";
+import { monthGrid } from "../internal/days";
+import { moveCell, moveDay } from "../internal/day-keys";
 import { place } from "./place";
 import { bandOf, canPress, canSpan, NONE, pick, stretchOf, type Rules } from "./range";
 

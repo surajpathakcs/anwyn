@@ -3,8 +3,18 @@ import { useDomId } from "../internal/dom-id";
 import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { Chooser, type Choice } from "./chooser";
-import { addMonths, addToMonth, clampDay, isDay, monthGrid, monthOf, partsOf, type Day, type Month } from "./days";
-import { moveDay } from "./keys";
+import {
+  addMonths,
+  addToMonth,
+  clampDay,
+  isDay,
+  monthGrid,
+  monthOf,
+  partsOf,
+  type Day,
+  type Month,
+} from "../internal/days";
+import { moveDay } from "../internal/day-keys";
 import { MonthPane } from "./month";
 import { pressRing } from "./press-ring";
 import type { DateRange, Rules } from "./range";

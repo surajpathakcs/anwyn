@@ -1,5 +1,5 @@
 // What may be chosen, and what choosing it does. Pure.
-import { addDays, daysBetween, type Day } from "./days";
+import { addDays, daysBetween, type Day } from "../internal/days";
 
 /** A first and a last day. "" for one that hasn't been chosen. */
 export interface DateRange {

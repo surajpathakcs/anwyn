@@ -225,6 +225,26 @@
       "import": "./dist/panels.js"
     },
     "./panels.css": "./dist/panels.css",
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "import": "./dist/combobox.js"
+    },
+    "./combobox.css": "./dist/combobox.css",
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "import": "./dist/timeline.js"
+    },
+    "./timeline.css": "./dist/timeline.css",
+    "./booking": {
+      "types": "./dist/booking.d.ts",
+      "import": "./dist/booking.js"
+    },
+    "./booking.css": "./dist/booking.css",
+    "./crop": {
+      "types": "./dist/crop.d.ts",
+      "import": "./dist/crop.js"
+    },
+    "./crop.css": "./dist/crop.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

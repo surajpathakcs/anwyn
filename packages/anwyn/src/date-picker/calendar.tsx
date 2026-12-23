@@ -1,9 +1,10 @@
 import { useState, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { Board } from "./board";
-import { isDay } from "./days";
+import { isDay } from "../internal/days";
 import type { CalendarProps } from "./types";
-import { useTongue, useToday } from "./use-context";
+import { useToday } from "../internal/day-context";
+import { useTongue } from "./use-context";
 
 /** A month of days to choose one from. It slides the way you go, and one mark glides to the day you press. */
 export function Calendar({ value, defaultValue = "", onValueChange, ...props }: CalendarProps): ReactElement {

@@ -34,6 +34,10 @@ export type Slug =
   | "code"
   | "video"
   | "panels"
+  | "combobox"
+  | "timeline"
+  | "booking"
+  | "crop"
   | "counter"
   | "bento"
   | "sortable"
@@ -225,6 +229,28 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "code",
     name: "Code",
     blurb: "Code that shows what changed: the lines that stayed glide to their new places. Files, focus, diffs, copy.",
+  },
+  {
+    slug: "combobox",
+    name: "Combobox",
+    blurb:
+      "Type to find it, pick one or several. What you pick lifts out of the list and settles in the field as a tag.",
+  },
+  {
+    slug: "timeline",
+    name: "Timeline",
+    blurb: "Years of work, or a changelog. The line is inked as you read, and the year beside it rolls over.",
+  },
+  {
+    slug: "booking",
+    name: "Booking",
+    blurb: "A day, then a time. The month folds to your week, and the free times open under it.",
+  },
+  {
+    slug: "crop",
+    name: "Crop",
+    blurb:
+      "Fit a photo into its frame. It has weight, springs back at its edges, and shrinks into its place when you're done.",
   },
   {
     slug: "counter",

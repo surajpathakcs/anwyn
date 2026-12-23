@@ -41,6 +41,10 @@ import { SundialBlueprint } from "./sundial";
 import { CodeBlueprint } from "./code";
 import { VideoBlueprint } from "./video";
 import { PanelsBlueprint } from "./panels";
+import { ComboboxBlueprint } from "./combobox";
+import { TimelineBlueprint } from "./timeline";
+import { BookingBlueprint } from "./booking";
+import { CropBlueprint } from "./crop";
 import { TabsBlueprint } from "./tabs";
 import { InputBlueprint } from "./input";
 import { SelectBlueprint } from "./select";
@@ -84,6 +88,10 @@ export const drawings: Record<Slug, () => ReactElement> = {
   code: CodeBlueprint,
   video: VideoBlueprint,
   panels: PanelsBlueprint,
+  combobox: ComboboxBlueprint,
+  timeline: TimelineBlueprint,
+  booking: BookingBlueprint,
+  crop: CropBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
   bento: BentoBlueprint,

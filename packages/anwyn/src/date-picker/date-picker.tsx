@@ -1,13 +1,14 @@
 import { useState, type ReactElement } from "react";
 import { useDomId } from "../internal/dom-id";
 import { Board } from "./board";
-import { isDay } from "./days";
+import { isDay } from "../internal/days";
 import { Field } from "./field";
 import { Frame } from "./frame";
 import { parseDay } from "./parse";
 import { canStart, type Rules } from "./range";
 import type { DatePickerProps } from "./types";
-import { localToday, useTongue, useToday } from "./use-context";
+import { localToday, useToday } from "../internal/day-context";
+import { useTongue } from "./use-context";
 import { usePopover, useReset } from "./use-picker";
 
 /** A day, typed into the field or picked from the calendar under it. */

@@ -1,6 +1,6 @@
 // Reads a typed date: "3 jan", "03/01/2027", "January 3rd", "2027-01-03". Pure.
-import { clampDay, daysBetween, makeDay, partsOf, type Day } from "./days";
-import { tokensOf, wordsOf, type Words } from "./words";
+import { clampDay, daysBetween, makeDay, partsOf, type Day } from "../internal/days";
+import { tokensOf, wordsOf, type Words } from "../internal/day-words";
 
 const ENGLISH = [
   "january",

@@ -2,7 +2,7 @@
 import type { Size } from "../internal/box";
 import { clamp } from "../internal/math";
 import { createTrail, leaves, type Trail } from "../internal/throw";
-import { hold, reach, resist, zoomAt, REST, type Point, type View } from "./view";
+import { hold, reach, resist, zoomAt, REST, type Point, type View } from "../internal/view";
 
 /** A pointer that has gone this far is dragging, not tapping (px). */
 const SLOP = 6;

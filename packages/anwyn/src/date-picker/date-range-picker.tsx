@@ -2,13 +2,14 @@ import { useState, type ReactElement } from "react";
 import { useDomId } from "../internal/dom-id";
 import { clamp } from "../internal/math";
 import { Board } from "./board";
-import { isDay } from "./days";
+import { isDay } from "../internal/days";
 import { Field } from "./field";
 import { Frame } from "./frame";
 import { parseDay } from "./parse";
 import { canSpan, canStart, inBounds, NONE, pick, type DateRange, type Rules } from "./range";
 import type { DateRangePickerProps } from "./types";
-import { localToday, useTongue, useToday } from "./use-context";
+import { localToday, useToday } from "../internal/day-context";
+import { useTongue } from "./use-context";
 import { usePopover, useReset } from "./use-picker";
 
 const ENDS = ["from", "to"] as const;

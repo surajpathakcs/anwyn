@@ -1,6 +1,6 @@
-// Where the opened photo sits: zoomed, panned, or still in the shape of its thumbnail. Pure: no DOM.
+// A photo zoomed and moved behind a window. Pure: no DOM.
 
-import type { Size } from "../internal/box";
+import type { Size } from "./box";
 
 export const MAX_SCALE = 4;
 
@@ -23,17 +23,17 @@ export const reach = (picture: Size, stage: Size, scale: number): Point => ({
   y: Math.max(0, (picture.height * scale - stage.height) / 2),
 });
 
-export function hold(view: View, picture: Size, stage: Size): View {
-  const scale = Math.min(MAX_SCALE, Math.max(1, view.scale));
+export function hold(view: View, picture: Size, stage: Size, max = MAX_SCALE): View {
+  const scale = Math.min(max, Math.max(1, view.scale));
   const limit = reach(picture, stage, scale);
   return { scale, x: within(view.x, limit.x), y: within(view.y, limit.y) };
 }
 
 /** Zooms to `scale` keeping what is under `at` (from the photo's middle) where it is. */
-export function zoomAt(view: View, at: Point, scale: number, picture: Size, stage: Size): View {
-  const to = Math.min(MAX_SCALE, Math.max(1, scale));
+export function zoomAt(view: View, at: Point, scale: number, picture: Size, stage: Size, max = MAX_SCALE): View {
+  const to = Math.min(max, Math.max(1, scale));
   const by = to / view.scale;
-  return hold({ scale: to, x: at.x - (at.x - view.x) * by, y: at.y - (at.y - view.y) * by }, picture, stage);
+  return hold({ scale: to, x: at.x - (at.x - view.x) * by, y: at.y - (at.y - view.y) * by }, picture, stage, max);
 }
 
 /** A move that goes past its limit follows at a third of the finger. */

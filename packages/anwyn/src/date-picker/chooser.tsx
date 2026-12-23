@@ -1,5 +1,5 @@
 import type { KeyboardEvent, ReactElement } from "react";
-import { moveCell } from "./keys";
+import { moveCell } from "../internal/day-keys";
 
 export interface Choice {
   id: number;

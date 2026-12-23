@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { srOnly } from "../internal/sr-only";
-import { monthGrid, partsOf, type Day, type Month } from "./days";
+import { monthGrid, partsOf, type Day, type Month } from "../internal/days";
 import { bandOf, canPress, inBounds, isTaken, stretchOf, type DateRange, type Rules } from "./range";
 import type { Tongue } from "./use-context";
 

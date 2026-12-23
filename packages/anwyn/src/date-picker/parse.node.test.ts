@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { parseDay } from "./parse";
-import { weekStartOf, wordsOf } from "./words";
+import { weekStartOf, wordsOf } from "../internal/day-words";
 
 const today = "2026-12-23";
 const read = (text: string, locale = "en-GB", bounds: { min?: string; max?: string } = {}): string =>
