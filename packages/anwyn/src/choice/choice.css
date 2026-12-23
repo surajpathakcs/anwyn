@@ -1,0 +1,429 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
+  --anwyn-choice-colour: #262421;
+  --anwyn-choice-ink: #fbfaf6;
+  --anwyn-choice-quiet: #6a665e;
+  --anwyn-choice-bed: rgb(38 36 33 / 0.065);
+  --anwyn-choice-edge: rgb(38 36 33 / 0.22);
+  --anwyn-choice-error: #a8452f;
+  --anwyn-choice-radius: 1em;
+
+  @variant anwyn-dark {
+    --anwyn-choice-colour: #eae7df;
+    --anwyn-choice-ink: #1b1a17;
+    --anwyn-choice-quiet: #a19d94;
+    --anwyn-choice-bed: rgb(234 231 223 / 0.09);
+    --anwyn-choice-edge: rgb(234 231 223 / 0.26);
+    --anwyn-choice-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-switch,
+  .anwyn-checkbox,
+  .anwyn-radio-cards {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-choice-colour);
+  }
+  .anwyn-switch,
+  .anwyn-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75em;
+  }
+  .anwyn-switch {
+    justify-content: space-between;
+    gap: 1.5em;
+  }
+  .anwyn-radio-cards {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.anwyn-choice-words {
+  display: grid;
+  min-width: 0;
+}
+.anwyn-choice-words > label {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-choice-hint {
+  font-size: 0.875em;
+  color: var(--anwyn-choice-quiet);
+  text-wrap: pretty;
+}
+:is(.anwyn-switch, .anwyn-checkbox):has(input:disabled),
+.anwyn-radio-card:has(> input:disabled) {
+  opacity: 0.45;
+}
+:is(.anwyn-switch, .anwyn-checkbox):has(input:disabled) label,
+.anwyn-radio-card:has(> input:disabled) {
+  cursor: default;
+}
+
+/* The real inputs stay, unseen, for the keyboard, forms and screen readers. */
+.anwyn-switch-control,
+.anwyn-checkbox-control {
+  position: relative;
+  flex: none;
+}
+.anwyn-switch-control > input,
+.anwyn-checkbox-control > input,
+.anwyn-radio-card > input {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Switch: 2.75 by 1.625, a thumb of 1.25 that travels 1.125. */
+.anwyn-switch-control {
+  width: 2.75em;
+  height: 1.625em;
+  margin-block-start: -0.125em;
+}
+.anwyn-switch-control > input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.anwyn-switch-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 100vmax;
+  background: var(--anwyn-choice-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-edge);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-switch-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--anwyn-choice-colour);
+  clip-path: circle(0 at 0.8125em 50%);
+  transition: clip-path 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-switch-fill:dir(rtl) {
+  clip-path: circle(0 at 1.9375em 50%);
+}
+.anwyn-switch-thumb {
+  position: absolute;
+  inset-block: 0.1875em;
+  inset-inline: 0.1875em 1.3125em;
+  border-radius: 100vmax;
+  background: #fbfaf6;
+  box-shadow:
+    0 0.06em 0.2em rgb(20 18 15 / 0.3),
+    0 0 0 1px rgb(20 18 15 / 0.06);
+  /* The leading side is quicker than the trailing one, so it stretches, then gathers itself. */
+  transition:
+    inset-inline-start 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    inset-inline-end 340ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 200ms ease;
+}
+.anwyn-switch-face:active > .anwyn-switch-thumb {
+  inset-inline-end: 1.0625em;
+}
+input:checked ~ .anwyn-switch-face > .anwyn-switch-fill {
+  clip-path: circle(3em at 1.9375em 50%);
+  transition-duration: 420ms;
+}
+input:checked ~ .anwyn-switch-face > .anwyn-switch-fill:dir(rtl) {
+  clip-path: circle(3em at 0.8125em 50%);
+}
+input:checked ~ .anwyn-switch-face > .anwyn-switch-thumb {
+  inset-inline: 1.3125em 0.1875em;
+  background: var(--anwyn-choice-ink);
+  transition:
+    inset-inline-start 340ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    inset-inline-end 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 200ms ease;
+}
+input:checked ~ .anwyn-switch-face:active > .anwyn-switch-thumb {
+  inset-inline-start: 1.0625em;
+}
+/* Under a finger it goes where the finger goes. */
+.anwyn-switch-control > input ~ .anwyn-switch-face[data-anwyn-held] > .anwyn-switch-thumb {
+  inset-inline: calc(0.1875em + var(--anwyn-switch-at) * 0.875em)
+    calc(0.1875em + (1 - var(--anwyn-switch-at)) * 0.875em);
+  transition: background-color 200ms ease;
+}
+.anwyn-switch-control > input ~ .anwyn-switch-face[data-anwyn-held] > .anwyn-switch-fill {
+  clip-path: circle(calc(var(--anwyn-switch-at) * 3em) at calc(0.8125em + var(--anwyn-switch-at) * 1.125em) 50%);
+  transition: none;
+}
+.anwyn-switch-control > input ~ .anwyn-switch-face[data-anwyn-held] > .anwyn-switch-fill:dir(rtl) {
+  clip-path: circle(calc(var(--anwyn-switch-at) * 3em) at calc(1.9375em - var(--anwyn-switch-at) * 1.125em) 50%);
+}
+input:focus-visible ~ .anwyn-switch-face {
+  outline: 2px solid var(--anwyn-choice-colour);
+  outline-offset: 2px;
+}
+
+/* Checkbox */
+.anwyn-checkbox-control {
+  width: 1.25em;
+  height: 1.25em;
+  margin-block-start: 0.075em;
+}
+.anwyn-checkbox-control > input {
+  inset: -0.25em;
+  z-index: 1;
+  width: calc(100% + 0.5em);
+  height: calc(100% + 0.5em);
+  cursor: pointer;
+}
+.anwyn-checkbox-control > input:disabled {
+  cursor: default;
+}
+.anwyn-checkbox-box {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.375em;
+  background: var(--anwyn-choice-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-edge);
+  fill: none;
+  stroke: var(--anwyn-choice-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    scale 160ms ease;
+}
+input:active ~ .anwyn-checkbox-box {
+  scale: 0.9;
+}
+.anwyn-checkbox-box > path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  d: path("M5 10.4 L8.5 13.8 L15 6.8");
+  transition:
+    opacity 80ms ease,
+    stroke-dashoffset 0s 80ms,
+    d 160ms ease;
+}
+input:checked ~ .anwyn-checkbox-box,
+[data-anwyn-mixed] .anwyn-checkbox-box {
+  background: var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-colour);
+}
+input:checked ~ .anwyn-checkbox-box > path,
+[data-anwyn-mixed] .anwyn-checkbox-box > path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 60ms ease,
+    stroke-dashoffset 300ms cubic-bezier(0.5, 0, 0.2, 1) 40ms,
+    d 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+[data-anwyn-mixed] .anwyn-checkbox-box > path {
+  d: path("M5.5 10 L9 10 L14.5 10");
+}
+input:focus-visible ~ .anwyn-checkbox-box {
+  outline: 2px solid var(--anwyn-choice-colour);
+  outline-offset: 2px;
+}
+
+/* Invalid */
+input[aria-invalid="true"] ~ :is(.anwyn-switch-face, .anwyn-checkbox-box),
+input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-error);
+}
+
+/* Radio cards */
+.anwyn-radio-cards > legend {
+  margin-block-end: 0.625em;
+  padding: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.anwyn-radio-cards-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
+  gap: 0.625em;
+}
+.anwyn-radio-cards-grid[data-anwyn-columns] {
+  grid-template-columns: repeat(var(--anwyn-choice-columns), minmax(0, 1fr));
+}
+.anwyn-radio-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1em;
+  padding-inline-end: 2.75em;
+  border-radius: var(--anwyn-choice-radius);
+  background: var(--anwyn-choice-bed);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-radio-card-icon {
+  width: 1.5em;
+  height: 1.5em;
+  margin-block-end: 0.75em;
+}
+.anwyn-radio-card-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.anwyn-radio-card-label {
+  font-weight: 500;
+}
+.anwyn-radio-card-detail {
+  margin-block-start: auto;
+  padding-block-start: 0.75em;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-radio-card-dot,
+.anwyn-radio-cards-frame::after {
+  position: absolute;
+  inset-block-start: 1.075em;
+  inset-inline-end: 1em;
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 50%;
+}
+.anwyn-radio-card-dot {
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-edge);
+}
+/* Each card's own mark, for before the gliding one is there. */
+.anwyn-radio-card:has(> input:checked) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+}
+.anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot {
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+}
+[data-anwyn-framed] > .anwyn-radio-card:has(> input:checked) {
+  box-shadow: none;
+}
+[data-anwyn-framed] > .anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot {
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-edge);
+}
+.anwyn-radio-card:has(> input:focus-visible) {
+  outline: 2px solid var(--anwyn-choice-colour);
+  outline-offset: 2px;
+}
+.anwyn-radio-card:has(> input[aria-invalid="true"], > input:user-invalid) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-error);
+}
+.anwyn-radio-cards[aria-invalid="true"] .anwyn-radio-card {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-error);
+}
+.anwyn-radio-cards-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: var(--anwyn-choice-w);
+  height: var(--anwyn-choice-h);
+  border-radius: var(--anwyn-choice-radius);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+  translate: var(--anwyn-choice-x) var(--anwyn-choice-y);
+  pointer-events: none;
+  transition:
+    translate 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    width 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    height 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* It takes the direction of the grid, so the dot keeps to the same corner as the rings. */
+.anwyn-radio-cards-frame::after {
+  content: "";
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+}
+[data-anwyn-framed] > .anwyn-radio-cards-frame {
+  display: block;
+}
+[data-anwyn-jumps] > .anwyn-radio-cards-frame {
+  transition: none;
+}
+
+@media (pointer: coarse) {
+  .anwyn-switch-control > input ~ .anwyn-switch-face::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 44px);
+    translate: 0 -50%;
+  }
+  .anwyn-checkbox-control > input {
+    inset: calc(50% - 22px);
+    width: 44px;
+    height: 44px;
+  }
+  .anwyn-choice-words > label {
+    min-height: 44px;
+    margin-block-start: calc((1.4em - 44px) / 2);
+    padding-block-start: calc((44px - 1.4em) / 2);
+    box-sizing: border-box;
+  }
+  .anwyn-radio-card {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-switch *,
+  .anwyn-checkbox *,
+  .anwyn-radio-cards-frame {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-switch-face,
+  .anwyn-checkbox-box,
+  .anwyn-radio-card {
+    outline: 1px solid ButtonBorder;
+    outline-offset: -1px;
+  }
+  .anwyn-switch-thumb,
+  input:checked ~ .anwyn-switch-face > .anwyn-switch-thumb {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  input:checked ~ .anwyn-switch-face > .anwyn-switch-fill,
+  .anwyn-switch-face[data-anwyn-held] > .anwyn-switch-fill {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  input:checked ~ .anwyn-switch-face > .anwyn-switch-thumb {
+    background: HighlightText;
+  }
+  .anwyn-checkbox-box {
+    forced-color-adjust: none;
+    background: Field;
+    stroke: HighlightText;
+  }
+  input:checked ~ .anwyn-checkbox-box,
+  [data-anwyn-mixed] .anwyn-checkbox-box {
+    background: Highlight;
+  }
+  .anwyn-radio-card-dot,
+  .anwyn-radio-cards-frame::after,
+  [data-anwyn-framed] > .anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot {
+    border: 1px solid ButtonText;
+    box-sizing: border-box;
+  }
+  .anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot,
+  .anwyn-radio-cards-frame::after {
+    border: 0.375em solid Highlight;
+  }
+  .anwyn-radio-cards-frame {
+    border: 3px solid Highlight;
+    box-sizing: border-box;
+  }
+}

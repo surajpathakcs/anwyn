@@ -326,6 +326,116 @@ import "anwyn/date-picker.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/date-picker)
 
+### Menu
+
+A menu from a button. `ContextMenu` opens one from a right click or a long press.
+
+```tsx
+import { Menu, ContextMenu } from "anwyn/menu";
+import "anwyn/menu.css";
+
+<Menu
+  label="Photo"
+  trigger={<button>Options</button>}
+  items={[
+    { id: "rename", label: "Rename", onSelect: rename },
+    { id: "delete", label: "Delete", danger: true, onSelect: remove },
+  ]}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/menu)
+
+### Table
+
+A real table that sorts, selects and stays readable on a phone.
+
+```tsx
+import { Table } from "anwyn/table";
+import "anwyn/table.css";
+
+<Table
+  caption="Bookings"
+  rows={bookings}
+  keyOf={(row) => row.id}
+  columns={[
+    { id: "guest", header: "Guest", value: (row) => row.guest, sortable: true },
+    { id: "nights", header: "Nights", value: (row) => row.nights, align: "end" },
+  ]}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/table)
+
+### Chart
+
+Line, area and bar charts you can run a finger along.
+
+```tsx
+import { Chart } from "anwyn/chart";
+import "anwyn/chart.css";
+
+<Chart label="Nights sold" data={rows} x="month" series={[{ id: "now", name: "This year" }]} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/chart)
+
+### Upload
+
+Drop files in, and see each one land and fill as it goes up.
+
+```tsx
+import { Upload } from "anwyn/upload";
+import "anwyn/upload.css";
+
+<Upload label="Your photos" accept="image/*" multiple onUpload={send} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/upload)
+
+### Chat
+
+A conversation that streams in smoothly, and the box to write from.
+
+```tsx
+import { Chat, Composer } from "anwyn/chat";
+import "anwyn/chat.css";
+
+<Chat label="Ask the house" messages={messages} />
+<Composer label="Message" onSend={send} busy={busy} onStop={stop} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/chat)
+
+### Slider
+
+One value, or a range with a histogram behind it.
+
+```tsx
+import { Slider, RangeSlider } from "anwyn/slider";
+import "anwyn/slider.css";
+
+<Slider label="Warmth" defaultValue={18} min={10} max={25} />
+<RangeSlider label="Price" defaultValue={[80, 160]} min={40} max={240} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/slider)
+
+### Switch and Checkbox
+
+Switches, checkboxes and radio cards on real inputs.
+
+```tsx
+import { Switch, Checkbox, RadioCards } from "anwyn/choice";
+import "anwyn/choice.css";
+
+<Switch label="Porch light" defaultChecked />
+<Checkbox label="Pack boots" />
+<RadioCards label="Breakfast" name="breakfast" options={options} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/choice)
+
 ### Dock
 
 A row of icons that swell towards the mouse.

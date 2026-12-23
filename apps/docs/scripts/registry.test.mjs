@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { follow, makeItem, packageOf, propsOf, readmeSection } from "./registry.mjs";
+
+const src = {
+  "a/index.ts": '"use client";\nexport { A } from "./a";\nexport type { P } from "./types";',
+  "a/a.tsx": [
+    'import { useId } from "react";',
+    'import { x } from "@scope/pkg/sub";',
+    'import { cx } from "../internal/cx";',
+    'import { B } from "../b";',
+    '// import "./gone";',
+    'import type { P } from "./types";',
+  ].join("\n"),
+  "a/types.ts": "export interface P {}",
+  "internal/cx.ts": "export const cx = 1;",
+  "b/index.ts": 'export * from "./b.node.test";',
+  "b/b.node.test.ts": 'import "vitest";',
+};
+const read = (path) => src[path] ?? null;
+
+test("follows imports into other folders, skipping tests and comments", () => {
+  const { files, dependencies } = follow("a/index.ts", read);
+  assert.deepEqual([...files.keys()].sort(), ["a/a.tsx", "a/index.ts", "a/types.ts", "b/index.ts", "internal/cx.ts"]);
+  assert.deepEqual(dependencies, ["@scope/pkg"]);
+});
+
+test("says which import is missing", () => {
+  assert.throws(() => follow("c.ts", (path) => (path === "c.ts" ? 'import "./no";' : null)), /c\.ts.*\.\/no/);
+});
+
+test("leaves React out of the packages", () => {
+  assert.equal(packageOf("react-dom/client"), null);
+  assert.equal(packageOf("clsx"), "clsx");
+});
+
+test("keeps the folder shape and adds the styles", () => {
+  const item = makeItem({ name: "a", files: new Map([["a/a.tsx", "code"]]), dependencies: [], styles: [["a", "css"]] });
+  assert.deepEqual(
+    item.files.map((file) => file.target),
+    ["components/anwyn/a/a.tsx", "components/anwyn/a/a.css"],
+  );
+  assert.match(item.docs, /a\/a\.css/);
+});
+
+test("finds a README example and keeps doc comments", () => {
+  const readme = '## C\n\n### A\n\nText.\n\n`from "anwyn/a"`\n\n[Props →](x)\n\n## Styles\n';
+  assert.equal(readmeSection(readme, "a"), 'Text.\n\n`from "anwyn/a"`');
+  assert.equal(propsOf('import type { X } from "y";\n\n/** One. */\nexport type A = X;\n'), "/** One. */\nexport type A = X;");
+});

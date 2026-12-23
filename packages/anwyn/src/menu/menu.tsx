@@ -1,0 +1,56 @@
+import { cloneElement, useState, type ReactElement } from "react";
+import { both } from "../internal/both";
+import { Tree, useTreeId, type Opening } from "./tree";
+import type { MenuProps } from "./types";
+
+/** A menu from a button. */
+export function Menu({ items, trigger, label, align = "start", theme = "auto", className }: MenuProps): ReactElement {
+  const id = useTreeId();
+  const [opening, setOpening] = useState<Opening | null>(null);
+  const theirs = trigger.props;
+  const at = (el: HTMLElement, focus: Opening["focus"], press?: Opening["press"]): Opening => ({
+    anchor: el.getBoundingClientRect(),
+    from: el,
+    focus,
+    press,
+  });
+
+  return (
+    <>
+      {cloneElement(trigger, {
+        "aria-haspopup": "menu",
+        "aria-expanded": opening !== null,
+        "aria-controls": opening ? `${id}-0` : undefined,
+        onPointerDown: both(theirs.onPointerDown, (event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
+          // Keeps the focus where the menu puts it.
+          event.preventDefault();
+          const press = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+          setOpening(opening ? null : at(event.currentTarget, "none", press));
+        }),
+        onClick: both(theirs.onClick, (event) => {
+          // A mouse was answered on the way down. A click with no count is the keyboard's.
+          const native = event.nativeEvent as Partial<PointerEvent>;
+          if (native.pointerType === "mouse" && event.detail > 0) return;
+          setOpening(opening ? null : at(event.currentTarget, event.detail === 0 ? "first" : "none"));
+        }),
+        onKeyDown: both(theirs.onKeyDown, (event) => {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          setOpening(at(event.currentTarget, event.key === "ArrowDown" ? "first" : "last"));
+        }),
+      })}
+      <Tree
+        base={id}
+        items={items}
+        label={label}
+        align={align}
+        gap={6}
+        theme={theme}
+        className={className}
+        opening={opening}
+        onClose={() => setOpening(null)}
+      />
+    </>
+  );
+}

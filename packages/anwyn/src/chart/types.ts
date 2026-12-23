@@ -1,0 +1,33 @@
+import type { ComponentPropsWithRef } from "react";
+import type { Theme } from "../internal/media";
+
+export interface ChartSeries {
+  /** The key of this series' number in each row. */
+  id: string;
+  /** What it's called. */
+  name: string;
+  /** Any CSS colour. Default: one of four from the palette, in order. */
+  colour?: string;
+}
+
+export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "children"> {
+  kind?: "line" | "area" | "bar";
+  /** What the chart shows, for screen readers and the table's caption. */
+  label: string;
+  data: readonly Readonly<Record<string, string | number>>[];
+  /** The key of each row's name along the bottom. */
+  x: string;
+  series: readonly ChartSeries[];
+  /** How numbers are written, as for Intl.NumberFormat. */
+  format?: Intl.NumberFormatOptions;
+  /** Default "en-US". */
+  locale?: string;
+  /** The plot's height in pixels at the default font size. Default 240. */
+  height?: number;
+  /** Roughly how many gridlines. Default 4. */
+  yTicks?: number;
+  /** Puts areas and bars on top of each other instead of side by side. */
+  stacked?: boolean;
+  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  theme?: Theme;
+}

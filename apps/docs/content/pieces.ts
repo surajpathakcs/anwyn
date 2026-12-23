@@ -18,6 +18,13 @@ export type Slug =
   | "lightbox"
   | "tooltip"
   | "date-picker"
+  | "menu"
+  | "table"
+  | "chart"
+  | "upload"
+  | "chat"
+  | "slider"
+  | "choice"
   | "dock"
   | "marquee"
   | "stack"
@@ -134,6 +141,41 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "date-picker",
     name: "Date picker",
     blurb: "A day, or a first and a last, picked from a calendar or typed in.",
+  },
+  {
+    slug: "menu",
+    name: "Menu",
+    blurb: "A menu from a button or a right click, with submenus that forgive a hand in a hurry.",
+  },
+  {
+    slug: "table",
+    name: "Table",
+    blurb: "Rows that glide to their places when you sort them, and become cards on a phone.",
+  },
+  {
+    slug: "chart",
+    name: "Chart",
+    blurb: "Line, area and bar charts you can run a finger along.",
+  },
+  {
+    slug: "upload",
+    name: "Upload",
+    blurb: "Drop files in. Each lands as a tile and fills as it goes up.",
+  },
+  {
+    slug: "chat",
+    name: "Chat",
+    blurb: "A conversation that writes itself in smoothly, and a box to answer from.",
+  },
+  {
+    slug: "slider",
+    name: "Slider",
+    blurb: "One value, or a range with its histogram behind it, in a thumb you want to drag.",
+  },
+  {
+    slug: "choice",
+    name: "Switch and Checkbox",
+    blurb: "Switches, checkboxes and radio cards that feel like things you can press.",
   },
   {
     slug: "dock",

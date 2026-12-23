@@ -20,6 +20,13 @@ import { AccordionBlueprint } from "./accordion";
 import { LightboxBlueprint } from "./lightbox";
 import { TooltipBlueprint } from "./tooltip";
 import { DatePickerBlueprint } from "./date-picker";
+import { MenuBlueprint } from "./menu";
+import { TableBlueprint } from "./table";
+import { ChartBlueprint } from "./chart";
+import { UploadBlueprint } from "./upload";
+import { ChatBlueprint } from "./chat";
+import { SliderBlueprint } from "./slider";
+import { ChoiceBlueprint } from "./choice";
 import { DockBlueprint } from "./dock";
 import { MarqueeBlueprint } from "./marquee";
 import { StackBlueprint } from "./stack";
@@ -57,6 +64,13 @@ export const drawings: Record<Slug, () => ReactElement> = {
   lightbox: LightboxBlueprint,
   tooltip: TooltipBlueprint,
   "date-picker": DatePickerBlueprint,
+  menu: MenuBlueprint,
+  table: TableBlueprint,
+  chart: ChartBlueprint,
+  upload: UploadBlueprint,
+  chat: ChatBlueprint,
+  slider: SliderBlueprint,
+  choice: ChoiceBlueprint,
   dock: DockBlueprint,
   marquee: MarqueeBlueprint,
   stack: StackBlueprint,

@@ -4,7 +4,7 @@ import { useDomId } from "../internal/dom-id";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { byKey } from "./flight";
-import { add, rangeOf, toggle } from "./range";
+import { add, rangeOf, toggle } from "../internal/range";
 import { Tile } from "./tile";
 import { Tray } from "./tray";
 import type { SelectionProps } from "./types";

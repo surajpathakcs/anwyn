@@ -39,6 +39,13 @@ import { Stage as AccordionStage } from "./accordion.stage";
 import { Stage as LightboxStage } from "./lightbox.stage";
 import { Stage as TooltipStage } from "./tooltip.stage";
 import { Stage as DatePickerStage } from "./date-picker.stage";
+import { Stage as MenuStage } from "./menu.stage";
+import { Stage as TableStage } from "./table.stage";
+import { Stage as ChartStage } from "./chart.stage";
+import { Stage as UploadStage } from "./upload.stage";
+import { Stage as ChatStage } from "./chat.stage";
+import { Stage as SliderStage } from "./slider.stage";
+import { Stage as ChoiceStage } from "./choice.stage";
 import { Stage as DockStage } from "./dock.stage";
 import { Stage as MarqueeStage } from "./marquee.stage";
 import { Stage as StackStage } from "./stack.stage";
@@ -140,6 +147,13 @@ const pieces = {
   lightbox: LightboxStage,
   tooltip: TooltipStage,
   "date-picker": DatePickerStage,
+  menu: MenuStage,
+  table: TableStage,
+  chart: ChartStage,
+  upload: UploadStage,
+  chat: ChatStage,
+  slider: SliderStage,
+  choice: ChoiceStage,
   dock: DockStage,
   marquee: MarqueeStage,
   stack: StackStage,

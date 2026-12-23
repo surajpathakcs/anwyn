@@ -8,7 +8,7 @@ import { Face, Sign } from "./face";
 import { Field } from "./field";
 import { firstOf, moveTo } from "./keys";
 import { List } from "./list";
-import { find, isTyping, type, type Typed } from "./typeahead";
+import { find, isTyping, type, type Typed } from "../internal/typeahead";
 import type { SelectProps } from "./types";
 import { usePointer } from "./use-pointer";
 

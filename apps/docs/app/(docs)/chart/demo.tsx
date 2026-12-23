@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { Chart } from "anwyn/chart";
+import { Tabs } from "anwyn/tabs";
+import "anwyn/chart.css";
+import "anwyn/tabs.css";
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const now = [18, 22, 34, 58, 86, 104, 118, 121, 92, 61, 27, 31];
+const before = [12, 15, 26, 41, 67, 88, 102, 109, 71, 44, 19, 24];
+const nights = months.map((month, n) => ({ month, now: now[n] ?? 0, before: before[n] ?? 0 }));
+
+const guests = [
+  { country: "UK", guests: 214 },
+  { country: "Germany", guests: 96 },
+  { country: "France", guests: 71 },
+  { country: "USA", guests: 58 },
+  { country: "Japan", guests: 23 },
+];
+
+export function ChartDemo() {
+  const [kind, setKind] = useState<"area" | "line" | "bar">("area");
+  return (
+    <div className="my-8 grid gap-4">
+      <Tabs
+        label="Kind of chart"
+        value={kind}
+        onValueChange={(id) => setKind(id as typeof kind)}
+        tabs={[
+          { id: "area", label: "Area" },
+          { id: "line", label: "Line" },
+          { id: "bar", label: "Bars" },
+        ]}
+      />
+      <Chart
+        kind={kind}
+        label="Nights sold by month"
+        data={nights}
+        x="month"
+        series={[
+          { id: "now", name: "This year" },
+          { id: "before", name: "Last year" },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function GuestsDemo() {
+  return (
+    <div className="my-8">
+      <Chart
+        kind="bar"
+        label="Guests by country"
+        data={guests}
+        x="country"
+        series={[{ id: "guests", name: "Guests" }]}
+        height={180}
+      />
+    </div>
+  );
+}

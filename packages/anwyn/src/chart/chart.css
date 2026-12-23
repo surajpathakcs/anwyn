@@ -1,0 +1,190 @@
+@import "../internal/theme.css";
+@import "../counter/counter.css";
+
+:where(.anwyn-chart) {
+  --anwyn-chart-1: #3f6b4f;
+  --anwyn-chart-2: #a8452f;
+  --anwyn-chart-3: #4f6773;
+  --anwyn-chart-4: #9a7b4f;
+  --anwyn-chart-colour: #262421;
+  --anwyn-chart-quiet: #6a665e;
+  --anwyn-chart-grid: rgb(38 36 33 / 0.08);
+  --anwyn-chart-glass: rgb(251 250 246 / 0.78);
+
+  @variant anwyn-dark {
+    --anwyn-chart-1: #8fbf9c;
+    --anwyn-chart-2: #e08a72;
+    --anwyn-chart-3: #8aa9b8;
+    --anwyn-chart-4: #d4b88a;
+    --anwyn-chart-colour: #eae7df;
+    --anwyn-chart-quiet: #a19d94;
+    --anwyn-chart-grid: rgb(234 231 223 / 0.09);
+    --anwyn-chart-glass: rgb(38 36 33 / 0.74);
+  }
+}
+@layer base {
+  .anwyn-chart {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.9375rem;
+    color: var(--anwyn-chart-colour);
+  }
+}
+
+.anwyn-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.2em;
+  margin-block-end: 0.6em;
+}
+.anwyn-chart-legend > span::before,
+.anwyn-chart-tip > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.45em;
+  border-radius: 50%;
+  background: var(--anwyn-chart-ink);
+}
+/* Time runs left to right here in either writing direction. */
+.anwyn-chart-plot {
+  position: relative;
+  direction: ltr;
+  touch-action: pan-y;
+  cursor: crosshair;
+  border-radius: 0.5em;
+  outline-offset: 0.25em;
+}
+.anwyn-chart-plot[data-anwyn-pointed] {
+  outline: none;
+}
+.anwyn-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.anwyn-chart text {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--anwyn-chart-quiet);
+}
+.anwyn-chart .anwyn-chart-name {
+  font-weight: 600;
+}
+.anwyn-chart-grid {
+  stroke: var(--anwyn-chart-grid);
+}
+.anwyn-chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.anwyn-chart-area {
+  fill: currentColor;
+  opacity: 0.13;
+  transition: opacity 700ms ease 500ms;
+}
+.anwyn-chart-bars rect {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 160ms;
+}
+.anwyn-chart-bars rect[data-anwyn-dim] {
+  opacity: 0.5;
+}
+.anwyn-chart[data-anwyn-state="waiting"] :is(.anwyn-chart-line, .anwyn-chart-area, rect) {
+  transition: none;
+}
+.anwyn-chart[data-anwyn-state="waiting"] .anwyn-chart-line {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.anwyn-chart[data-anwyn-state="waiting"] .anwyn-chart-area {
+  opacity: 0;
+}
+.anwyn-chart[data-anwyn-state="waiting"] rect {
+  transform: scaleY(0);
+}
+
+.anwyn-chart-hair {
+  stroke: var(--anwyn-chart-quiet);
+  stroke-opacity: 0.45;
+}
+.anwyn-chart-dot {
+  stroke: var(--anwyn-chart-glass);
+  stroke-width: 2;
+}
+.anwyn-chart-hair,
+.anwyn-chart-dot {
+  opacity: 0;
+  transition:
+    translate 220ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 140ms;
+}
+.anwyn-chart-tip {
+  position: absolute;
+  top: 0.4em;
+  display: grid;
+  gap: 0.15em;
+  padding: 0.55em 0.75em;
+  border-radius: 0.75em;
+  background: var(--anwyn-chart-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px var(--anwyn-chart-grid),
+    0 0.5em 1.5em rgb(0 0 0 / 0.12);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    left 220ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    translate 220ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 140ms,
+    visibility 140ms;
+}
+.anwyn-chart-tip > span {
+  display: flex;
+  align-items: center;
+  color: var(--anwyn-chart-quiet);
+}
+.anwyn-chart-tip .anwyn-counter {
+  margin-inline-start: auto;
+  padding-inline-start: 1.2em;
+  color: var(--anwyn-chart-colour);
+}
+.anwyn-chart-plot[data-anwyn-open] :is(.anwyn-chart-hair, .anwyn-chart-dot, .anwyn-chart-tip) {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-chart .anwyn-chart-plot *,
+  .anwyn-chart .anwyn-chart-plot .anwyn-chart-tip {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-chart-line {
+    color: CanvasText;
+  }
+  .anwyn-chart-bars rect,
+  .anwyn-chart-dot {
+    forced-color-adjust: none;
+    fill: CanvasText !important;
+  }
+  .anwyn-chart-hair {
+    stroke: Highlight;
+  }
+  .anwyn-chart-tip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}

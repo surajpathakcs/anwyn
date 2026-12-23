@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import type { Browser } from "playwright-core";
+import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { startServer } from "./server";
+
+const gap = (): number => {
+  const box = document.querySelector(".anwyn-chat-scroller");
+  return box ? box.scrollHeight - box.scrollTop - box.clientHeight : -1;
+};
+
+describe("chat in a real browser", () => {
+  let browser: Browser;
+  let server: Awaited<ReturnType<typeof startServer>>;
+  before(async () => {
+    server = await startServer();
+    browser = await launch();
+  });
+  after(async () => {
+    await browser.close();
+    await server.close();
+  });
+
+  const open = async () => {
+    const page = await browser.newPage();
+    const errors = watchErrors(page);
+    await openHarness(page, server.url);
+    await mount(page, "chat");
+    return { page, errors };
+  };
+
+  it("grows by the line, and Enter sends", async () => {
+    const { page, errors } = await open();
+    const field = page.getByRole("textbox", { name: "Message" });
+    await field.hover();
+    await field.click();
+    const low = await field.evaluate((el: HTMLElement) => el.offsetHeight);
+    await page.keyboard.type("One");
+    await page.keyboard.press("Shift+Enter");
+    await page.keyboard.type("Two");
+    await page.waitForFunction((was) => (document.querySelector("textarea")?.offsetHeight ?? 0) > was + 15, low);
+    await page.keyboard.press("Enter");
+    assert.equal(await field.inputValue(), "");
+    await page.waitForFunction(() => document.querySelectorAll('[data-from="me"]').length === 1);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("lets go when the reader scrolls up, and goes back to the end", async () => {
+    const { page, errors } = await open();
+    assert.ok((await page.evaluate(gap)) <= 1);
+    await page.locator(".anwyn-chat-scroller").hover();
+    await page.mouse.wheel(0, -150);
+    const button = page.getByRole("button", { name: "To the end" });
+    await button.hover();
+    await button.click();
+    await page.waitForFunction(() => !document.querySelector(".anwyn-chat-end"));
+    assert.ok((await page.evaluate(gap)) <= 1);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+});

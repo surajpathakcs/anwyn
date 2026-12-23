@@ -130,6 +130,41 @@
       "import": "./dist/date-picker.js"
     },
     "./date-picker.css": "./dist/date-picker.css",
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./menu.css": "./dist/menu.css",
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "import": "./dist/table.js"
+    },
+    "./table.css": "./dist/table.css",
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.js"
+    },
+    "./chart.css": "./dist/chart.css",
+    "./upload": {
+      "types": "./dist/upload.d.ts",
+      "import": "./dist/upload.js"
+    },
+    "./upload.css": "./dist/upload.css",
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./chat.css": "./dist/chat.css",
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./slider.css": "./dist/slider.css",
+    "./choice": {
+      "types": "./dist/choice.d.ts",
+      "import": "./dist/choice.js"
+    },
+    "./choice.css": "./dist/choice.css",
     "./dock": {
       "types": "./dist/dock.d.ts",
       "import": "./dist/dock.js"

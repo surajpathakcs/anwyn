@@ -1,0 +1,92 @@
+// The pure parts of build-registry.mjs: finding what a piece is made of, and making its registry item.
+// Paths are relative to the library's src/, with forward slashes.
+import { posix } from "node:path";
+import ts from "typescript";
+
+export const SITE = "https://anwyn.surajpathak.com";
+
+/** What a file imports or re-exports, type-only ones included. */
+export function importsOf(code) {
+  return ts.preProcessFile(code, true, true).importedFiles.map((file) => file.fileName);
+}
+
+/** The package a bare specifier belongs to, or null for React and Node's own. */
+export function packageOf(specifier) {
+  if (specifier.startsWith("node:")) return null;
+  const parts = specifier.split("/");
+  const name = specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
+  return name === "react" || name === "react-dom" ? null : name;
+}
+
+/** Follows relative imports from `entry`. `read(path)` returns a file's text, or null if there is none. */
+export function follow(entry, read) {
+  const files = new Map();
+  const packages = new Set();
+  const visit = (path) => {
+    if (files.has(path)) return;
+    const content = read(path);
+    files.set(path, content);
+    for (const specifier of importsOf(content)) {
+      if (!specifier.startsWith(".")) {
+        const name = packageOf(specifier);
+        if (name) packages.add(name);
+        continue;
+      }
+      if (specifier.endsWith(".css")) continue; // styles come compiled, never from source
+      const base = posix.join(posix.dirname(path), specifier);
+      const found = [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find(
+        (candidate) => /\.tsx?$/.test(candidate) && read(candidate) !== null,
+      );
+      if (!found) throw new Error(`${path}: can't find "${specifier}"`);
+      if (!/\.test\.tsx?$/.test(found)) visit(found);
+    }
+  };
+  visit(entry);
+  return { files, dependencies: [...packages].sort() };
+}
+
+const file = (path, content) => ({
+  path: `components/anwyn/${path}`,
+  content,
+  type: "registry:component",
+  target: `components/anwyn/${path}`,
+});
+
+/** A registry item. `styles` are [piece, compiled css] pairs. */
+export function makeItem({ name, title, description, files, dependencies, styles }) {
+  const imports = styles.map(([piece]) => `import "@/components/anwyn/${piece}/${piece}.css";`);
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name,
+    type: "registry:component",
+    title,
+    description,
+    dependencies,
+    files: [
+      ...[...files].map(([path, content]) => file(path, content)),
+      ...styles.map(([piece, css]) => file(`${piece}/${piece}.css`, css)),
+    ],
+    ...(imports.length && { docs: `Import the styles once:\n${imports.join("\n")}` }),
+  };
+}
+
+/** The README section whose example imports the piece, without its heading and docs link. */
+export function readmeSection(readme, slug) {
+  const section = readme
+    .replace(/\r\n/g, "\n")
+    .split(/^(?=##\s|###\s)/m)
+    .find((part) => part.startsWith("### ") && part.includes(`"anwyn/${slug}"`));
+  if (!section) return "";
+  return section
+    .replace(/^###.*\n/, "")
+    .replace(/^\[.*→\]\(.*\)\n?/m, "")
+    .trim();
+}
+
+/** types.ts without its imports, doc comments and all. */
+export function propsOf(types) {
+  return types
+    .replace(/\r\n/g, "\n")
+    .replace(/^import\s[^;]*;\n/gm, "")
+    .trim();
+}

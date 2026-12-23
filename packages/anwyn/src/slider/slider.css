@@ -1,0 +1,295 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-slider) {
+  --anwyn-slider-colour: #262421;
+  --anwyn-slider-ink: #fbfaf6;
+  --anwyn-slider-quiet: #6a665e;
+  --anwyn-slider-bed: rgb(38 36 33 / 0.12);
+  --anwyn-slider-thumb: #fbfaf6;
+
+  @variant anwyn-dark {
+    --anwyn-slider-colour: #eae7df;
+    --anwyn-slider-ink: #1b1a17;
+    --anwyn-slider-quiet: #a19d94;
+    --anwyn-slider-bed: rgb(234 231 223 / 0.16);
+    --anwyn-slider-thumb: #eae7df;
+  }
+}
+@layer base {
+  .anwyn-slider {
+    width: 100%;
+    min-width: 8em;
+    font-size: 0.9375rem;
+    color: var(--anwyn-slider-colour);
+  }
+  .anwyn-slider[data-anwyn-labelled] {
+    padding-bottom: 1.5em;
+  }
+}
+
+.anwyn-slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-weight: 500;
+}
+.anwyn-slider-said {
+  color: var(--anwyn-slider-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.anwyn-slider-digits {
+  display: inline-flex;
+  direction: ltr;
+  height: 1.4em;
+  overflow: hidden;
+  line-height: 1.4;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-slider-wheel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--anwyn-slider-figure) * -1.4em);
+  transition: translate 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-slider-wheel > span {
+  flex: none;
+  height: 1.4em;
+}
+/* Drawn by CSS, so the column of figures is never copied or searched. */
+.anwyn-slider-wheel > span::before {
+  content: attr(data-figure);
+}
+
+.anwyn-slider-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 3em;
+  margin: 0.75em 0.75em -0.9em;
+}
+.anwyn-slider-bars > span {
+  flex: 1;
+  min-height: 1px;
+  border-radius: 2px 2px 0 0;
+  background: var(--anwyn-slider-bed);
+  transition: background-color 160ms ease;
+}
+.anwyn-slider-bars > span[data-anwyn-in] {
+  background: var(--anwyn-slider-colour);
+}
+
+.anwyn-slider-rail {
+  position: relative;
+  height: 2.75em;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-slider-bed {
+  position: absolute;
+  top: 50%;
+  height: 0.375em;
+  inset-inline: 0;
+  translate: 0 -50%;
+  margin-left: min(0px, var(--anwyn-slider-past-start, 0px));
+  border-radius: 100vmax;
+  background: var(--anwyn-slider-bed);
+  transition:
+    height 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    scale 420ms cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+.anwyn-slider-lane {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0.75em;
+}
+.anwyn-slider-fill {
+  position: absolute;
+  top: 50%;
+  height: 0.375em;
+  inset-inline-start: calc(var(--anwyn-slider-from) * 100%);
+  width: calc((var(--anwyn-slider-to) - var(--anwyn-slider-from)) * 100%);
+  translate: 0 -50%;
+  background: var(--anwyn-slider-colour);
+  pointer-events: none;
+  transition:
+    inset-inline-start 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    width 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    height 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* A single slider fills from the very end of the bed, not from where the thumb can first stand. */
+.anwyn-slider:not([data-anwyn-range]) .anwyn-slider-fill {
+  margin-inline-start: -0.75em;
+  padding-inline-start: 0.75em;
+  border-start-start-radius: 100vmax;
+  border-end-start-radius: 100vmax;
+}
+.anwyn-slider[data-anwyn-held] :is(.anwyn-slider-bed, .anwyn-slider-fill) {
+  height: 0.625em;
+}
+
+.anwyn-slider-mark {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--anwyn-slider-at) * 100%);
+  width: 0;
+  pointer-events: none;
+}
+.anwyn-slider-mark::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--anwyn-slider-quiet);
+}
+.anwyn-slider-mark[data-anwyn-in]::before {
+  background: var(--anwyn-slider-ink);
+}
+.anwyn-slider-mark > span {
+  position: absolute;
+  top: 1.25em;
+  left: -4em;
+  width: 8em;
+  text-align: center;
+  font-size: 0.8667em;
+  white-space: nowrap;
+  color: var(--anwyn-slider-quiet);
+}
+.anwyn-slider-thumb {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--anwyn-slider-at) * 100%);
+  width: 0;
+  transition:
+    inset-inline-start 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    translate 420ms cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+.anwyn-slider-thumb[data-anwyn-end="start"] {
+  translate: var(--anwyn-slider-past-start, 0px) 0;
+}
+.anwyn-slider-thumb[data-anwyn-end="end"] {
+  translate: var(--anwyn-slider-past-end, 0px) 0;
+}
+.anwyn-slider:not([data-anwyn-range]) .anwyn-slider-thumb {
+  translate: calc(var(--anwyn-slider-past-start, 0px) + var(--anwyn-slider-past-end, 0px)) 0;
+}
+.anwyn-slider-thumb > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.anwyn-slider-knob {
+  position: absolute;
+  top: -0.75em;
+  left: -0.75em;
+  box-sizing: border-box;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--anwyn-slider-thumb);
+  box-shadow:
+    0 0 0 1px rgb(38 36 33 / 0.14),
+    0 2px 6px rgb(38 36 33 / 0.22);
+  transition: scale 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-slider[data-anwyn-held="0"] .anwyn-slider-thumb[data-anwyn-end="start"] > .anwyn-slider-knob,
+.anwyn-slider:not([data-anwyn-range])[data-anwyn-held] .anwyn-slider-knob,
+.anwyn-slider[data-anwyn-held="1"] .anwyn-slider-thumb[data-anwyn-end="end"] > .anwyn-slider-knob {
+  scale: 1.18;
+}
+.anwyn-slider-thumb > input:focus-visible + .anwyn-slider-knob {
+  outline: 2px solid var(--anwyn-slider-colour);
+  outline-offset: 3px;
+}
+.anwyn-slider[data-anwyn-pointed] .anwyn-slider-knob {
+  outline: none;
+}
+
+.anwyn-slider-pill {
+  position: absolute;
+  bottom: 1.375em;
+  left: 0;
+  padding: 0.2em 0.65em;
+  border-radius: 100vmax;
+  background: var(--anwyn-slider-colour);
+  color: var(--anwyn-slider-ink);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  translate: calc(-50% + var(--anwyn-slider-shift, 0px)) var(--anwyn-slider-lift, 0.4em);
+  rotate: var(--anwyn-slider-lean, 0deg);
+  transform-origin: 50% 160%;
+  transition:
+    opacity 120ms ease,
+    scale 120ms ease,
+    translate 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-slider[data-anwyn-range] [data-anwyn-end="start"] > .anwyn-slider-pill {
+  --anwyn-slider-shift: calc(var(--anwyn-slider-push, 0px) * -1);
+}
+.anwyn-slider[data-anwyn-range] [data-anwyn-end="end"] > .anwyn-slider-pill {
+  --anwyn-slider-shift: var(--anwyn-slider-push, 0px);
+}
+.anwyn-slider:is([data-anwyn-held], :has(input:focus-visible), :has(.anwyn-slider-rail:hover)):not(
+    [data-anwyn-disabled]
+  )
+  .anwyn-slider-pill {
+  --anwyn-slider-lift: 0em;
+  opacity: 1;
+  scale: 1;
+}
+
+/* Under the finger it follows exactly; only a press elsewhere makes it travel. */
+.anwyn-slider[data-anwyn-dragging] :is(.anwyn-slider-thumb, .anwyn-slider-fill, .anwyn-slider-bed) {
+  transition: none;
+}
+
+.anwyn-slider[data-anwyn-disabled] {
+  opacity: 0.45;
+}
+.anwyn-slider[data-anwyn-disabled] .anwyn-slider-rail {
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .anwyn-slider-rail {
+    height: max(2.75em, 44px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-slider * {
+    transition: none !important;
+  }
+  .anwyn-slider-pill {
+    rotate: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-slider-bed,
+  .anwyn-slider-bars > span {
+    background: GrayText;
+  }
+  .anwyn-slider-fill,
+  .anwyn-slider-bars > span[data-anwyn-in] {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .anwyn-slider-knob,
+  .anwyn-slider-pill {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

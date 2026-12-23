@@ -1,0 +1,36 @@
+/* Paper, ink and one moss green. Change these to recolour the page and every anwyn piece on it. */
+.ashgrove {
+  color-scheme: light dark;
+  --paper: light-dark(#f8f6f0, #121210);
+  --card: light-dark(#efece3, #1c1c19);
+  --ink: light-dark(#1d1c19, #edebe4);
+  --quiet: light-dark(#66635a, #a3a097);
+  --line: light-dark(#dedace, #2e2d29);
+  --moss: light-dark(#46582f, #bccb98);
+  --on-moss: light-dark(#fbfaf6, #171a10);
+  background: var(--paper);
+  color: var(--ink);
+}
+.ashgrove section[id] {
+  scroll-margin-top: 4.5rem;
+}
+.ashgrove .anwyn-navbar {
+  --anwyn-navbar-ground: var(--paper);
+  --anwyn-navbar-frost: color-mix(in srgb, var(--paper) 80%, transparent);
+}
+.ashgrove .anwyn-button {
+  --anwyn-button-colour: var(--moss);
+  --anwyn-button-ink: var(--on-moss);
+}
+.ashgrove .anwyn-date {
+  --anwyn-date-colour: var(--ink);
+}
+.ashgrove .anwyn-stack {
+  --anwyn-stack-ground: var(--card);
+  --anwyn-stack-colour: var(--ink);
+}
+/* On the photograph the button is paper in both light and dark. */
+.ashgrove #top .anwyn-button {
+  --anwyn-button-colour: #f8f6f0;
+  --anwyn-button-ink: #1d1c19;
+}

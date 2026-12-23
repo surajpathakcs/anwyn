@@ -1,0 +1,323 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-chat, .anwyn-chat-composer) {
+  --anwyn-chat-colour: #262421;
+  --anwyn-chat-ink: #fbfaf6;
+  --anwyn-chat-quiet: #6a665e;
+  --anwyn-chat-bed: rgb(38 36 33 / 0.065);
+  --anwyn-chat-edge: rgb(38 36 33 / 0.16);
+  --anwyn-chat-error: #a8452f;
+  --anwyn-chat-radius: 1.5em;
+
+  @variant anwyn-dark {
+    --anwyn-chat-colour: #eae7df;
+    --anwyn-chat-ink: #1b1a17;
+    --anwyn-chat-quiet: #a19d94;
+    --anwyn-chat-bed: rgb(234 231 223 / 0.09);
+    --anwyn-chat-edge: rgb(234 231 223 / 0.2);
+    --anwyn-chat-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-chat,
+  .anwyn-chat-composer {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--anwyn-chat-colour);
+  }
+  .anwyn-chat {
+    height: 28em;
+  }
+}
+
+/* The conversation */
+.anwyn-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.anwyn-chat-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.anwyn-chat-scroller:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.anwyn-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 1em 0.25em;
+}
+/* A short conversation sits by the composer. */
+.anwyn-chat-list > :first-child {
+  margin-block-start: auto;
+}
+.anwyn-chat-empty {
+  margin-block: auto;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--anwyn-chat-quiet);
+}
+.anwyn-chat-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25em;
+  transition: opacity 240ms ease;
+}
+.anwyn-chat-message[data-from="me"] {
+  align-items: flex-end;
+}
+.anwyn-chat-message[data-anwyn-fresh] {
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-chat-body {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-from="me"] > .anwyn-chat-body {
+  box-sizing: border-box;
+  max-width: 85%;
+  padding: 0.625em 1em;
+  border-radius: 1.375em;
+  border-end-end-radius: 0.375em;
+  background: var(--anwyn-chat-bed);
+}
+.anwyn-chat-word {
+  transition: opacity 360ms ease;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-chat-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 1.5em;
+}
+.anwyn-chat-dots > i {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--anwyn-chat-quiet);
+  animation: anwyn-chat-breathe 1400ms ease-in-out infinite;
+}
+.anwyn-chat-dots > i:nth-child(2) {
+  animation-delay: 180ms;
+}
+.anwyn-chat-dots > i:nth-child(3) {
+  animation-delay: 360ms;
+}
+@keyframes anwyn-chat-breathe {
+  0%,
+  70%,
+  100% {
+    opacity: 0.3;
+    scale: 0.8;
+  }
+  35% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.anwyn-chat-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  font-size: 0.875em;
+  color: var(--anwyn-chat-error);
+}
+.anwyn-chat-failed > button,
+.anwyn-chat-suggestions > button {
+  min-height: 2.25em;
+  padding: 0.25em 0.875em;
+  border: 0;
+  border-radius: 99em;
+  background: var(--anwyn-chat-bed);
+  color: var(--anwyn-chat-colour);
+  font: inherit;
+  cursor: pointer;
+}
+.anwyn-chat-end {
+  position: absolute;
+  inset-block-end: 0.75em;
+  inset-inline: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anwyn-chat-colour);
+  color: var(--anwyn-chat-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    opacity 220ms ease,
+    translate 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+.anwyn-chat-end > svg,
+.anwyn-chat-send > svg {
+  width: 1.25em;
+  height: 1.25em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The composer */
+.anwyn-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-block-end: 0.625em;
+}
+.anwyn-chat-suggestions > button {
+  font-size: 0.875em;
+}
+.anwyn-chat-suggestions > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.anwyn-chat-box {
+  padding: 0.5em;
+  border-radius: var(--anwyn-chat-radius);
+  background: var(--anwyn-chat-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-chat-edge);
+  transition: box-shadow 200ms ease;
+}
+.anwyn-chat-box:has(> textarea:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--anwyn-chat-colour);
+}
+.anwyn-chat-box > textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(var(--anwyn-chat-rows) * 1.5em + 1em);
+  margin: 0;
+  padding: 0.5em;
+  overflow-y: auto;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  transition: height 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-chat-box > textarea::placeholder {
+  color: var(--anwyn-chat-quiet);
+}
+.anwyn-chat-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.anwyn-chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  min-width: 0;
+}
+.anwyn-chat-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  padding: 0;
+  border: 0;
+  /* The box's radius less its padding. */
+  border-radius: calc(var(--anwyn-chat-radius) - 0.5em);
+  background: var(--anwyn-chat-colour);
+  color: var(--anwyn-chat-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+.anwyn-chat-send[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+.anwyn-chat-send > svg > * {
+  transform-origin: center;
+  transition:
+    opacity 140ms ease,
+    scale 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-chat-send > svg > rect {
+  fill: currentColor;
+}
+.anwyn-chat-send > svg > rect,
+.anwyn-chat-send[data-busy] > svg > path {
+  opacity: 0;
+  scale: 0.4;
+}
+.anwyn-chat-send[data-busy] > svg > rect {
+  opacity: 1;
+  scale: 1;
+}
+@media (pointer: coarse) {
+  .anwyn-chat-send,
+  .anwyn-chat-end {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .anwyn-chat-failed > button,
+  .anwyn-chat-suggestions > button {
+    min-height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-chat-message,
+  .anwyn-chat-word,
+  .anwyn-chat-end,
+  .anwyn-chat-box > textarea,
+  .anwyn-chat-send > svg > * {
+    transition: none;
+  }
+  .anwyn-chat-dots > i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-chat-box,
+  .anwyn-chat-send,
+  .anwyn-chat-end,
+  .anwyn-chat-failed > button,
+  .anwyn-chat-suggestions > button,
+  [data-from="me"] > .anwyn-chat-body {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-chat-box:has(> textarea:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+  .anwyn-chat-dots > i {
+    background: CanvasText;
+  }
+}
