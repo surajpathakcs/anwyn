@@ -1,31 +1,34 @@
 @import "../internal/theme.css";
 
 :where(.anwyn-dock) {
-  --anwyn-dock-colour: #1d1c1a;
-  --anwyn-dock-ink: #fff;
-  --anwyn-dock-bed: rgb(255 255 255 / 0.34);
-  --anwyn-dock-line: rgb(20 18 15 / 0.1);
-  --anwyn-dock-rim: rgb(255 255 255 / 0.85);
-  --anwyn-dock-light: rgb(255 255 255 / 0.55);
-  --anwyn-dock-tile: #f2f0ea;
-  --anwyn-dock-pill: rgb(28 27 25 / 0.78);
-  --anwyn-dock-badge: #d92d20;
+  --anwyn-dock-colour: #1c1c1e;
+  --anwyn-dock-ink: #1c1c1e;
+  --anwyn-dock-bed: rgb(255 255 255 / 0.3);
+  --anwyn-dock-drop: rgb(255 255 255 / 0.62);
+  --anwyn-dock-rim: rgb(255 255 255 / 0.95);
+  --anwyn-dock-edge: rgb(0 0 0 / 0.09);
+  --anwyn-dock-light: rgb(255 255 255 / 0.6);
+  --anwyn-dock-pill: rgb(255 255 255 / 0.72);
+  --anwyn-dock-solid: #f2f2f4;
+  --anwyn-dock-badge: #ff3b30;
 
   @variant anwyn-dark {
-    --anwyn-dock-colour: #f4f2ec;
-    --anwyn-dock-bed: rgb(30 30 32 / 0.42);
-    --anwyn-dock-line: rgb(0 0 0 / 0.35);
-    --anwyn-dock-rim: rgb(255 255 255 / 0.34);
-    --anwyn-dock-light: rgb(255 255 255 / 0.2);
-    --anwyn-dock-tile: #35353a;
-    --anwyn-dock-pill: rgb(58 58 62 / 0.78);
+    --anwyn-dock-colour: #fff;
+    --anwyn-dock-ink: #fff;
+    --anwyn-dock-bed: rgb(22 24 28 / 0.3);
+    --anwyn-dock-drop: rgb(255 255 255 / 0.17);
+    --anwyn-dock-rim: rgb(255 255 255 / 0.8);
+    --anwyn-dock-edge: rgb(0 0 0 / 0.16);
+    --anwyn-dock-light: rgb(255 255 255 / 0.28);
+    --anwyn-dock-pill: rgb(40 40 44 / 0.5);
+    --anwyn-dock-solid: #2c2c30;
   }
 }
 @layer base {
   .anwyn-dock {
     --anwyn-dock-size: 3.5em;
-    --anwyn-dock-pad: 0.625em;
-    --anwyn-dock-round: 27%;
+    --anwyn-dock-pad: 0.75em;
+    --anwyn-dock-round: 50%;
     width: fit-content;
     max-width: 100%;
     margin: 0;
@@ -48,34 +51,50 @@
 .anwyn-dock[data-anwyn-side="right"] {
   touch-action: pan-x;
 }
+.anwyn-dock-lens {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
 .anwyn-dock-bed {
   position: absolute;
   top: 0;
   bottom: 0;
   left: calc(var(--anwyn-dock-before, 0px) * -1);
   right: calc(var(--anwyn-dock-after, 0px) * -1);
-  border-radius: calc(var(--anwyn-dock-size) * 0.27 + var(--anwyn-dock-pad));
-  background: var(--anwyn-dock-bed);
+  border-radius: 100vmax;
+  background: linear-gradient(
+    to bottom,
+    var(--anwyn-dock-bed),
+    color-mix(in srgb, var(--anwyn-dock-bed) 70%, transparent) 50%,
+    var(--anwyn-dock-bed)
+  );
   box-shadow:
-    0 0 0 0.5px var(--anwyn-dock-line),
-    0 0.125em 0.375em rgb(12 12 14 / 0.1),
-    0 1.5em 3em -1em rgb(12 12 14 / 0.45);
-  -webkit-backdrop-filter: blur(26px) saturate(1.8);
-  backdrop-filter: blur(26px) saturate(1.8);
+    inset 0 0 0.5em rgb(255 255 255 / 0.18),
+    0 0 0 0.5px var(--anwyn-dock-edge),
+    0 0.25em 0.75em rgb(0 0 0 / 0.08),
+    0 1.75em 3em -1.25em rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
 }
-/* The lit edge of the glass: bright along the top, gone at the sides, a glint again below. */
-.anwyn-dock-bed::before {
+/* Clear all through: only the rim, which bends, says that it's there. */
+.anwyn-dock-bed[data-anwyn-bends] {
+  backdrop-filter: blur(1px) var(--anwyn-dock-lens) saturate(1.3);
+}
+/* Light on the edge: from the upper left, round the corner, and out again at the lower right. */
+.anwyn-dock-bed::before,
+.anwyn-dock-face::after,
+.anwyn-dock-label > span::before {
   content: "";
   position: absolute;
   inset: 0;
   padding: 1px;
   border-radius: inherit;
   background: linear-gradient(
-    to bottom,
+    var(--anwyn-dock-from, 170deg),
     var(--anwyn-dock-rim),
-    transparent 45%,
-    transparent 70%,
-    color-mix(in srgb, var(--anwyn-dock-rim) 45%, transparent)
+    color-mix(in srgb, var(--anwyn-dock-rim) 16%, transparent) 38% 64%,
+    color-mix(in srgb, var(--anwyn-dock-rim) 70%, transparent)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -84,6 +103,10 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.anwyn-dock-bed::before {
+  padding: 1.5px;
 }
 /* A pool of light in the glass, under whatever is pointed at. */
 .anwyn-dock-bed::after {
@@ -117,7 +140,7 @@
 }
 .anwyn-dock-list {
   display: flex;
-  gap: 0.5em;
+  gap: 0.625em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -199,55 +222,43 @@
   outline: none;
 }
 .anwyn-dock-face {
+  --anwyn-dock-from: 145deg;
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   width: 100%;
   height: 100%;
   border-radius: var(--anwyn-dock-round);
-  background: var(--anwyn-dock-tile);
+  background:
+    radial-gradient(75% 38% at 50% 4%, rgb(255 255 255 / 0.42), transparent),
+    radial-gradient(60% 24% at 50% 98%, rgb(255 255 255 / 0.34), transparent), var(--anwyn-dock-drop);
   box-shadow:
-    0 0.0625em 0.125em rgb(12 12 14 / 0.22),
-    0 0.5em 0.875em -0.375em rgb(12 12 14 / 0.42);
+    inset 0 0 0.625em rgb(255 255 255 / 0.22),
+    0 0.0625em 0.1875em rgb(0 0 0 / 0.12),
+    0 0.625em 1em -0.5em rgb(0 0 0 / 0.35);
+  color: var(--anwyn-dock-ink);
   transition:
     scale 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
     filter 320ms ease;
 }
-/* Light from above: a bright top edge and a breath of shine, over whatever the icon is. */
-.anwyn-dock-face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(to bottom, rgb(255 255 255 / 0.16), transparent 50%);
-  box-shadow:
-    inset 0 1px 0.5px rgb(255 255 255 / 0.55),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.18),
-    inset 0 -1px 1px rgb(0 0 0 / 0.16);
-  pointer-events: none;
-}
 .anwyn-dock-face[data-anwyn-tinted] {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--anwyn-dock-tint), white 20%),
-    color-mix(in oklab, var(--anwyn-dock-tint), black 16%)
-  );
+  background:
+    radial-gradient(90% 60% at 50% 0, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(80% 50% at 50% 100%, rgb(255 255 255 / 0.28), transparent),
+    color-mix(in srgb, var(--anwyn-dock-tint) 88%, transparent);
   color: #fff;
 }
 .anwyn-dock-face > * {
   display: block;
+  width: 48%;
+  height: 48%;
+  pointer-events: none;
+}
+.anwyn-dock-face > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
-}
-.anwyn-dock-face[data-anwyn-tinted] > * {
-  width: 54%;
-  height: 54%;
-  object-fit: contain;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.22));
 }
 .anwyn-dock-hit:active > .anwyn-dock-face {
   scale: 0.9;
@@ -256,20 +267,14 @@
 }
 .anwyn-dock-badge {
   position: absolute;
-  top: -0.5em;
-  inset-inline-end: -0.5em;
+  top: -0.2em;
+  inset-inline-end: -0.2em;
   box-sizing: border-box;
   min-width: 1.75em;
   padding: 0 0.45em;
   border-radius: 100vmax;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--anwyn-dock-badge), white 14%),
-    var(--anwyn-dock-badge)
-  );
-  box-shadow:
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
-    0 0.125em 0.375em rgb(12 12 14 / 0.35);
+  background: var(--anwyn-dock-badge);
+  box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 0.25);
   color: #fff;
   font-size: 0.6875em;
   font-weight: 600;
@@ -277,6 +282,14 @@
   line-height: 1.75em;
   text-align: center;
   pointer-events: none;
+}
+/* The drops shrink to fit a phone, and the count with them. */
+@media (max-width: 30em) {
+  .anwyn-dock-badge {
+    top: -0.7em;
+    inset-inline-end: -0.7em;
+    font-size: 0.5625em;
+  }
 }
 .anwyn-dock-dot {
   position: absolute;
@@ -323,14 +336,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  padding: 0.4em 0.9em;
+  padding: 0.45em 1em;
   border-radius: 100vmax;
   background: var(--anwyn-dock-pill);
-  box-shadow:
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
-    0 0.5em 1.25em -0.375em rgb(12 12 14 / 0.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
-  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: 0 0.75em 1.5em -0.5em rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
   color: var(--anwyn-dock-ink);
   font-size: 0.8125em;
   font-weight: 500;
@@ -345,18 +356,14 @@
   translate: -100% -50%;
 }
 
-/* Corners that ease into the sides, where the browser can draw them. */
-@supports (corner-shape: squircle) {
-  .anwyn-dock {
-    --anwyn-dock-round: 46%;
-  }
-  .anwyn-dock-hit,
-  .anwyn-dock-face,
-  .anwyn-dock-face::after {
-    corner-shape: squircle;
+@media (prefers-reduced-transparency: reduce) {
+  .anwyn-dock-bed,
+  .anwyn-dock-bed[data-anwyn-bends],
+  .anwyn-dock-label > span {
+    background: var(--anwyn-dock-solid);
+    backdrop-filter: none;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .anwyn-dock-bed::after,
   .anwyn-dock-face,

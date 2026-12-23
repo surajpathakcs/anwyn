@@ -1,4 +1,4 @@
-import { chromium, type Browser, type Page } from "playwright-core";
+import { chromium, type Browser, type FileChooser, type Page } from "playwright-core";
 
 const CHROME: Record<string, string> = {
   win32: "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -86,6 +86,24 @@ export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
     quiet = (await framesDuring(page, 300)) > 0 ? 0 : quiet + 1;
     if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
   }
+}
+
+/** Waits for something to come true. For where a movement ends: a slow machine can pause on the way there. */
+export async function eventually(check: () => Promise<boolean>, what: string, timeout = 10_000): Promise<void> {
+  const end = Date.now() + timeout;
+  while (!(await check())) {
+    if (Date.now() > end) throw new Error(`never happened: ${what}`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+/** Does `act` and gives the file chooser it opened. */
+export async function chooserFrom(page: Page, act: () => Promise<void>): Promise<FileChooser> {
+  const opening = page.waitForEvent("filechooser");
+  // A round trip, so that the browser is already listening when the window opens.
+  await page.evaluate(() => undefined);
+  const [chooser] = await Promise.all([opening, act()]);
+  return chooser;
 }
 
 /**

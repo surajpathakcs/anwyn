@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
-import { lensMap } from "./lens";
+import { lensMap } from "../internal/lens";
+import { canBend } from "../internal/media";
 
 export interface Lens {
   width: number;
@@ -7,9 +8,6 @@ export interface Lens {
   /** The lens's map, as an image address. */
   href: string;
 }
-
-/** Only Chromium bends a backdrop with an svg filter. The others say they can, and then show no glass at all. */
-const canBend = (): boolean => "userAgentData" in navigator;
 
 /** A lens cut to the element's size, and cut again when that changes. Null where it can't be used. */
 export function useLens(target: RefObject<HTMLElement | null>): Lens | null {

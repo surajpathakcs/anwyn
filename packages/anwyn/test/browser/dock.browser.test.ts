@@ -51,6 +51,28 @@ describe("dock in a real browser", () => {
     await page.close();
   });
 
+  it("bends what is behind it, and the lens grows with the capsule", async () => {
+    const page = await open();
+    const lens = page.locator(".anwyn-dock-lens filter");
+    await lens.waitFor({ state: "attached" });
+    const fits = () =>
+      page.waitForFunction(() => {
+        const bed = document.querySelector<HTMLElement>(".anwyn-dock-bed");
+        const [middle, , end] = document.querySelectorAll(".anwyn-dock-lens feImage");
+        const long = bed?.offsetWidth ?? 0;
+        const reached = Number(end.getAttribute("x")) + Number(end.getAttribute("width"));
+        return long > 0 && Number(middle.getAttribute("width")) === long && reached === long;
+      });
+    await fits();
+    const before = Number(await lens.getAttribute("width"));
+    const at = await box(page, "Boots");
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2, { steps: 4 });
+    await untilAsleep(page);
+    await fits();
+    assert.ok(Number(await lens.getAttribute("width")) > before + 40);
+    await page.close();
+  });
+
   it("chooses with a real click", async () => {
     const page = await open();
     const at = await box(page, "Map");

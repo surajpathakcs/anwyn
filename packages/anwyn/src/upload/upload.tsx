@@ -153,9 +153,15 @@ export function Upload({
         }}
       />
       <label className="anwyn-upload-face" htmlFor={`${id}-input`}>
-        <svg className="anwyn-upload-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14" />
-        </svg>
+        <span className="anwyn-upload-fan" aria-hidden="true">
+          <span />
+          <span />
+          <span>
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 18V6M7 11l5-5 5 5" />
+            </svg>
+          </span>
+        </span>
         <span id={`${id}-label`} className="anwyn-upload-label">
           {label}
         </span>

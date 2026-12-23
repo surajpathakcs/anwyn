@@ -23,8 +23,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Dock">
-        Icons that swell towards the mouse and make room for each other. Run along the row, or slide a finger along it
-        and let go on one.
+        Drops of glass in a capsule that bends whatever is behind it. Run along the row, or slide a finger along it and
+        let go on one.
       </DocHeader>
 
       <HouseDemo />
@@ -55,14 +55,15 @@ import Link from "next/link";
   ]}
 />`}</Code>
       <p className={p}>
-        It doesn&apos;t place itself. Fix it to an edge of the page yourself, and leave room on the far side for the
-        swell and the name.
+        Over a photograph give it <C>theme=&quot;dark&quot;</C>, for white icons on the clearest glass. In Chrome and
+        Edge the rim bends what is behind it. Other browsers show frosted glass. It doesn&apos;t place itself. Fix it to
+        an edge of the page yourself, and leave room on the far side for the swell and the name.
       </p>
 
       <h3 className={h3}>With the icons you already have</h3>
       <p className={p}>
-        Give an item a <C>tint</C> and a plain line icon becomes a finished tile. <C>apart</C> draws a fine line before
-        it. This one stands down a side.
+        Any svg that draws in <C>currentColor</C> will do, and solid shapes read best on glass. A <C>tint</C> colours
+        its drop, and <C>apart</C> draws a fine line before it. An <C>img</C> fills the drop.
       </p>
       <Code>{`<Dock
   side="left"
@@ -81,8 +82,7 @@ import Link from "next/link";
           {
             name: "items",
             type: "{ id, label, icon, tint?, apart?, href?, onSelect?, current?, badge? }[]",
-            children:
-              "The icons, in order. Each icon is a square svg or img that fills its tile, or sits small and white on a tint.",
+            children: "The icons, in order.",
           },
           { name: "label", type: "string", children: "The dock's name for screen readers." },
           { name: "as", type: "ElementType", default: '"a"', children: "The component links are rendered with." },
@@ -109,38 +109,49 @@ import Link from "next/link";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-dock-size", light: "3.5em", dark: "3.5em", children: "An icon at rest." },
-          { name: "--anwyn-dock-pad", light: "0.625em", dark: "0.625em", children: "The bed round the icons." },
-          {
-            name: "--anwyn-dock-round",
-            light: "27%",
-            dark: "27%",
-            children: "The tiles' corners. 46% where the browser draws smooth corners.",
-          },
+          { name: "--anwyn-dock-size", light: "3.5em", dark: "3.5em", children: "A drop at rest." },
+          { name: "--anwyn-dock-pad", light: "0.75em", dark: "0.75em", children: "The capsule round the drops." },
+          { name: "--anwyn-dock-round", light: "50%", dark: "50%", children: "The drops' corners." },
+          { name: "--anwyn-dock-ink", light: "#1c1c1e", dark: "#fff", children: "The icons and the name." },
           {
             name: "--anwyn-dock-colour",
-            light: "#1d1c1a",
-            dark: "#f4f2ec",
+            light: "#1c1c1e",
+            dark: "#fff",
             children: "The dot, the line between groups and the focus ring.",
           },
-          { name: "--anwyn-dock-bed", light: "white at 34%", dark: "#1e1e20 at 42%", children: "The glass." },
-          { name: "--anwyn-dock-rim", light: "white at 85%", dark: "white at 34%", children: "Its lit edge." },
+          {
+            name: "--anwyn-dock-bed",
+            light: "white at 30%",
+            dark: "#16181c at 30%",
+            children: "The capsule's own tint. Less is clearer.",
+          },
+          { name: "--anwyn-dock-drop", light: "white at 62%", dark: "white at 17%", children: "The drops' tint." },
+          {
+            name: "--anwyn-dock-rim",
+            light: "white at 95%",
+            dark: "white at 80%",
+            children: "The light on every edge.",
+          },
           {
             name: "--anwyn-dock-light",
-            light: "white at 55%",
-            dark: "white at 20%",
+            light: "white at 60%",
+            dark: "white at 28%",
             children: "The pool of light under the mouse.",
           },
           {
-            name: "--anwyn-dock-line",
-            light: "#14120f at 10%",
-            dark: "black at 35%",
-            children: "The hairline round the glass.",
+            name: "--anwyn-dock-edge",
+            light: "black at 9%",
+            dark: "black at 16%",
+            children: "The hairline round the capsule.",
           },
-          { name: "--anwyn-dock-tile", light: "#f2f0ea", dark: "#35353a", children: "Behind a clear icon." },
-          { name: "--anwyn-dock-pill", light: "#1c1b19 at 78%", dark: "#3a3a3e at 78%", children: "The name's pill." },
-          { name: "--anwyn-dock-ink", light: "#fff", dark: "#fff", children: "Words on the pill." },
-          { name: "--anwyn-dock-badge", light: "#d92d20", dark: "#d92d20", children: "The count." },
+          { name: "--anwyn-dock-pill", light: "white at 72%", dark: "#28282c at 50%", children: "The name's glass." },
+          {
+            name: "--anwyn-dock-solid",
+            light: "#f2f2f4",
+            dark: "#2c2c30",
+            children: "In place of glass, for visitors who ask for less transparency.",
+          },
+          { name: "--anwyn-dock-badge", light: "#ff3b30", dark: "#ff3b30", children: "The count." },
         ]}
       />
 

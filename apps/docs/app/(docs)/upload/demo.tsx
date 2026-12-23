@@ -28,7 +28,7 @@ function usePretendUpload() {
 export function UploadDemo(): ReactElement {
   const onUpload = usePretendUpload();
   return (
-    <div className="mx-auto mt-12 max-w-xl">
+    <div className="mx-auto mt-12 max-w-md">
       <Upload
         label="Send us your holiday photos"
         hint="Drop, paste or choose. Pictures up to 20 MB each."

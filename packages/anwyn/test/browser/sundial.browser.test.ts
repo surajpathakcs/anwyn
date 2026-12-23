@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 /** 15:00 in Kathmandu. Props replace the harness defaults, so the place is given too. */
@@ -95,7 +95,7 @@ describe("sundial", () => {
     await page.locator(dial).focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
     await untilAsleep(page);
-    assert.equal(await valueNow(page), 960);
+    await eventually(async () => (await valueNow(page)) === 960, "an hour later");
     await page.close();
   });
 

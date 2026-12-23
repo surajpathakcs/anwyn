@@ -3,9 +3,10 @@ import { cx } from "../internal/cx";
 import { clamp } from "../internal/math";
 import { useMergedRefs } from "../internal/ref";
 import { createDock } from "./engine";
+import { Glass } from "./glass";
 import type { DockProps } from "./types";
 
-/** A row of icons that swells towards the mouse, with one name that travels along it. */
+/** Drops of glass in a glass capsule. They swell towards the mouse, and one name travels along them. */
 export function Dock({
   items,
   label,
@@ -38,7 +39,7 @@ export function Dock({
       data-anwyn-theme={theme}
       data-anwyn-side={side}
     >
-      <span className="anwyn-dock-bed" aria-hidden="true" />
+      <Glass upright={side !== "bottom"} />
       <ul className="anwyn-dock-list">
         {items.map((item) => {
           const link = item.href !== undefined;

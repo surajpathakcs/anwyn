@@ -1,20 +1,24 @@
 @import "../internal/theme.css";
 
 :where(.anwyn-upload) {
-  --anwyn-upload-colour: #262421;
-  --anwyn-upload-paper: #fbfaf6;
-  --anwyn-upload-quiet: #6a665e;
-  --anwyn-upload-bed: rgb(38 36 33 / 0.065);
-  --anwyn-upload-error: #a8452f;
-  --anwyn-upload-success: #3f6b4f;
+  --anwyn-upload-colour: #1c1c1e;
+  --anwyn-upload-paper: #fff;
+  --anwyn-upload-quiet: #6e6b66;
+  --anwyn-upload-bed: rgb(0 0 0 / 0.05);
+  --anwyn-upload-line: rgb(0 0 0 / 0.09);
+  --anwyn-upload-accent: #f2590d;
+  --anwyn-upload-error: #c9301f;
+  --anwyn-upload-success: #1f9d55;
 
   @variant anwyn-dark {
-    --anwyn-upload-colour: #eae7df;
-    --anwyn-upload-paper: #1b1a17;
-    --anwyn-upload-quiet: #a19d94;
-    --anwyn-upload-bed: rgb(234 231 223 / 0.09);
-    --anwyn-upload-error: #e08a72;
-    --anwyn-upload-success: #8fbf9c;
+    --anwyn-upload-colour: #f4f2ec;
+    --anwyn-upload-paper: #242426;
+    --anwyn-upload-quiet: #a19e98;
+    --anwyn-upload-bed: rgb(255 255 255 / 0.08);
+    --anwyn-upload-line: rgb(255 255 255 / 0.12);
+    --anwyn-upload-accent: #ff7a33;
+    --anwyn-upload-error: #ff7466;
+    --anwyn-upload-success: #3fcf7f;
   }
 }
 @layer base {
@@ -39,10 +43,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35em;
-  padding: 2.25em 1.5em;
-  border-radius: 1.25em;
-  background: var(--anwyn-upload-bed);
+  gap: 0.3em;
+  padding: 2.75em 1.5em 2.5em;
+  border-radius: 1.75em;
+  background: var(--anwyn-upload-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-upload-line),
+    0 0.0625em 0.125em rgb(0 0 0 / 0.04),
+    0 1.5em 3em -2em rgb(0 0 0 / 0.25);
   text-align: center;
   text-wrap: balance;
   cursor: pointer;
@@ -50,17 +58,70 @@
     translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
     box-shadow 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
+/* Three prints, fanned. They open a little for the mouse, and wide for files on their way. */
+.anwyn-upload-fan {
+  --open: 0.55;
+  position: relative;
+  width: 4.5em;
+  height: 5.25em;
+  margin-bottom: 1.1em;
+}
+.anwyn-upload-fan > span {
+  --turn: 0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0.3em solid #fff;
+  border-radius: 0.85em;
+  background: linear-gradient(to bottom, #ffb27a, #f2590d);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.12),
+    0 0.6em 1.25em -0.5em rgb(0 0 0 / 0.4);
+  color: #fff;
+  rotate: calc(var(--turn) * var(--open) * 1deg);
+  translate: calc(var(--turn) * var(--open) * 0.11em) calc(max(var(--turn), -1 * var(--turn)) * var(--open) * 0.02em);
+  transform-origin: 50% 100%;
+  transition:
+    rotate 560ms cubic-bezier(0.3, 1.4, 0.4, 1),
+    translate 560ms cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+.anwyn-upload-fan > span:nth-child(1) {
+  --turn: -20;
+  background: linear-gradient(to bottom, #a9d4ff, #4a8fe0);
+}
+.anwyn-upload-fan > span:nth-child(2) {
+  --turn: 20;
+  background: linear-gradient(to bottom, #ffe0a3, #f2b134);
+}
+.anwyn-upload-fan svg {
+  width: 1.9em;
+  height: 1.9em;
+  stroke-width: 2.25;
+  transition: translate 560ms cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+@media (hover: hover) {
+  .anwyn-upload-face:hover > .anwyn-upload-fan {
+    --open: 0.85;
+  }
+}
+.anwyn-upload[data-over] > .anwyn-upload-face > .anwyn-upload-fan {
+  --open: 1.35;
+}
+.anwyn-upload[data-over] .anwyn-upload-fan svg {
+  translate: 0 -0.2em;
+}
 /* The edge, lit from where the files are. */
 .anwyn-upload-face::before {
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1.5px;
+  padding: 2px;
   border-radius: inherit;
   background: radial-gradient(
     14em circle at var(--anwyn-upload-x, 50%) var(--anwyn-upload-y, 50%),
-    var(--anwyn-upload-colour),
-    transparent 70%
+    var(--anwyn-upload-accent),
+    transparent 75%
   );
   mask:
     linear-gradient(#000 0 0) content-box exclude,
@@ -71,13 +132,15 @@
 }
 .anwyn-upload[data-over] > .anwyn-upload-face {
   translate: 0 -4px;
-  box-shadow: 0 1.25em 2.5em -1.25em rgb(20 18 14 / 0.35);
+  box-shadow:
+    0 0 0 1px var(--anwyn-upload-line),
+    0 2.25em 3.5em -2em rgb(0 0 0 / 0.4);
 }
 .anwyn-upload[data-over] > .anwyn-upload-face::before {
   opacity: 1;
 }
 .anwyn-upload[data-over="refuse"] {
-  --anwyn-upload-colour: var(--anwyn-upload-error);
+  --anwyn-upload-accent: var(--anwyn-upload-error);
 }
 .anwyn-upload-input:focus-visible + .anwyn-upload-face {
   outline: 2px solid var(--anwyn-upload-colour);
@@ -94,13 +157,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.anwyn-upload-arrow {
-  width: 1.6em;
-  height: 1.6em;
-  margin-bottom: 0.35em;
-}
 .anwyn-upload-label {
-  font-weight: 500;
+  font-size: 1.125em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .anwyn-upload-hint,
 .anwyn-upload-state {
@@ -112,7 +172,7 @@
 .anwyn-upload-list {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16em, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5em;
   margin: 0;
   padding: 0;
@@ -124,11 +184,14 @@
 .anwyn-upload-tile {
   display: flex;
   align-items: center;
-  gap: 0.75em;
+  gap: 0.875em;
   min-width: 0;
-  padding: 0.5em;
-  border-radius: 1em;
-  background: var(--anwyn-upload-bed);
+  padding: 0.625em 0.75em 0.625em 0.625em;
+  border-radius: 1.25em;
+  background: var(--anwyn-upload-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-upload-line),
+    0 0.75em 1.5em -1.25em rgb(0 0 0 / 0.3);
 }
 .anwyn-upload-preview {
   position: relative;
@@ -138,7 +201,8 @@
   width: 3.25em;
   height: 3.25em;
   overflow: hidden;
-  border-radius: 0.5em;
+  border-radius: 0.7em;
+  box-shadow: inset 0 0 0 1px var(--anwyn-upload-line);
 }
 .anwyn-upload-picture {
   width: 100%;
@@ -153,29 +217,28 @@
   width: 100%;
   height: 100%;
   padding-bottom: 0.3em;
-  background: var(--anwyn-upload-paper);
+  background: var(--anwyn-upload-bed);
   color: var(--anwyn-upload-quiet);
   font-size: 0.75em;
   font-weight: 600;
   text-transform: uppercase;
 }
 .anwyn-upload svg.anwyn-upload-ring {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 2.25em;
-  height: 2.25em;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
   border-radius: 50%;
-  background: rgb(20 18 14 / 0.6);
-  color: #fbfaf6;
-  stroke-width: 2;
-  pointer-events: none;
+  color: var(--anwyn-upload-accent);
+  stroke-width: 4;
   transition:
-    opacity 240ms ease,
+    color 240ms ease,
     background-color 320ms ease;
 }
+[data-status="done"] :is(.anwyn-upload-arc, .anwyn-upload-track) {
+  opacity: 0;
+}
 .anwyn-upload-track {
-  opacity: 0.25;
+  stroke: var(--anwyn-upload-line);
 }
 .anwyn-upload-arc {
   stroke-dasharray: 1;
@@ -201,10 +264,12 @@
   opacity: 1;
 }
 .anwyn-upload-tile[data-status="done"] svg.anwyn-upload-ring {
-  background: #3f6b4f;
+  background: var(--anwyn-upload-success);
+  color: var(--anwyn-upload-paper);
 }
 .anwyn-upload-tile:is([data-status="failed"], [data-status="refused"]) svg.anwyn-upload-ring {
-  background: #a8452f;
+  background: var(--anwyn-upload-error);
+  color: var(--anwyn-upload-paper);
 }
 :is([data-status="failed"], [data-status="refused"]) .anwyn-upload-bang {
   opacity: 1;
@@ -224,6 +289,7 @@
 }
 .anwyn-upload-name {
   display: flex;
+  font-weight: 500;
   min-width: 0;
   white-space: pre;
 }

@@ -9,9 +9,9 @@ export interface DockItem {
   id: string;
   /** Its name, shown above it and read by screen readers. */
   label: string;
-  /** A square svg or img. It fills its tile, unless there's a `tint`. */
+  /** An svg that draws in `currentColor`, solid shapes best. An img fills its drop instead. */
   icon: ReactNode;
-  /** A colour for the tile. The icon is then drawn small and white on it, which suits line icons. */
+  /** Colours the glass of its drop. */
   tint?: string;
   /** Whether a fine line sets it apart from the one before. */
   apart?: boolean;

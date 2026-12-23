@@ -7,6 +7,8 @@ import { between, glide, landing, nearest, stops, type Glide } from "./settle";
 
 /** A mouse that has gone this far sideways is dragging, not clicking (px). */
 const SLOP = 4;
+/** A slide less than this much in view can't be reached. Just short of half, so that one resting at half can. */
+const HALF = 0.49;
 /** These keep the mouse for themselves. */
 const OWN = "input, textarea, select, [contenteditable]:not([contenteditable=false])";
 
@@ -221,12 +223,12 @@ export function createRail({ root, rail, align, start, onIndex }: RailOptions): 
       : new IntersectionObserver(
           (entries) => {
             for (const { target, intersectionRatio } of entries) {
-              const away = intersectionRatio < 0.49;
+              const away = intersectionRatio < HALF;
               if (away && target.contains(document.activeElement)) rail.focus({ preventScroll: true });
               target.toggleAttribute("inert", away);
             }
           },
-          { root: rail, threshold: 0.5 },
+          { root: rail, threshold: HALF },
         );
   for (const slide of slides) seen?.observe(slide);
 

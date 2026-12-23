@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const foldHeight = (page: Page, nth: number): Promise<number> =>
@@ -66,11 +66,16 @@ describe("accordion in a real browser", () => {
   it("opens the row the browser finds words in", async () => {
     const { page } = await open();
     // Find on page itself can't be driven from a test, so this sends the event it sends.
-    await page.evaluate(() =>
-      document.querySelectorAll('[role="region"]')[2].dispatchEvent(new Event("beforematch", { bubbles: true })),
+    // Again if need be: on a busy machine the first can come before the piece is listening.
+    await eventually(
+      () =>
+        page.evaluate(() => {
+          document.querySelectorAll('[role="region"]')[2].dispatchEvent(new Event("beforematch", { bubbles: true }));
+          return document.querySelectorAll('[aria-expanded="true"]').length === 1;
+        }),
+      "the row opening",
     );
-    await page.waitForFunction(() => document.querySelectorAll('[aria-expanded="true"]').length === 1);
-    assert.ok((await foldHeight(page, 2)) > 200);
+    await eventually(async () => (await foldHeight(page, 2)) > 200, "the row at its full height");
     await page.close();
   });
 });

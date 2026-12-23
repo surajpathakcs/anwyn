@@ -2,24 +2,25 @@
 @import "../counter/counter.css";
 
 :where(.anwyn-chart) {
-  --anwyn-chart-1: #3f6b4f;
-  --anwyn-chart-2: #a8452f;
-  --anwyn-chart-3: #4f6773;
-  --anwyn-chart-4: #9a7b4f;
-  --anwyn-chart-colour: #262421;
-  --anwyn-chart-quiet: #6a665e;
-  --anwyn-chart-grid: rgb(38 36 33 / 0.08);
-  --anwyn-chart-glass: rgb(251 250 246 / 0.78);
+  /* One strong colour, for the thing being said. The others stay quiet round it. */
+  --anwyn-chart-1: #f2590d;
+  --anwyn-chart-2: #8f8c86;
+  --anwyn-chart-3: #1c1c1e;
+  --anwyn-chart-4: #f0a883;
+  --anwyn-chart-colour: #1c1c1e;
+  --anwyn-chart-quiet: #6e6b66;
+  --anwyn-chart-grid: rgb(0 0 0 / 0.07);
+  --anwyn-chart-glass: rgb(255 255 255 / 0.8);
 
   @variant anwyn-dark {
-    --anwyn-chart-1: #8fbf9c;
-    --anwyn-chart-2: #e08a72;
-    --anwyn-chart-3: #8aa9b8;
-    --anwyn-chart-4: #d4b88a;
-    --anwyn-chart-colour: #eae7df;
-    --anwyn-chart-quiet: #a19d94;
-    --anwyn-chart-grid: rgb(234 231 223 / 0.09);
-    --anwyn-chart-glass: rgb(38 36 33 / 0.74);
+    --anwyn-chart-1: #ff7a33;
+    --anwyn-chart-2: #85827c;
+    --anwyn-chart-3: #f4f2ec;
+    --anwyn-chart-4: #a4532a;
+    --anwyn-chart-colour: #f4f2ec;
+    --anwyn-chart-quiet: #a19e98;
+    --anwyn-chart-grid: rgb(255 255 255 / 0.08);
+    --anwyn-chart-glass: rgb(44 44 46 / 0.78);
   }
 }
 @layer base {
@@ -74,18 +75,20 @@
 }
 .anwyn-chart-grid {
   stroke: var(--anwyn-chart-grid);
+  shape-rendering: crispedges;
 }
 .anwyn-chart-line {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 1 1;
   transition: stroke-dashoffset 1100ms cubic-bezier(0.4, 0, 0.2, 1);
 }
+.anwyn-chart g + g > .anwyn-chart-line {
+  stroke-width: 1.75;
+}
 .anwyn-chart-area {
-  fill: currentColor;
-  opacity: 0.13;
   transition: opacity 700ms ease 500ms;
 }
 .anwyn-chart-bars rect {
@@ -96,7 +99,7 @@
     opacity 160ms;
 }
 .anwyn-chart-bars rect[data-anwyn-dim] {
-  opacity: 0.5;
+  opacity: 0.28;
 }
 .anwyn-chart[data-anwyn-state="waiting"] :is(.anwyn-chart-line, .anwyn-chart-area, rect) {
   transition: none;
@@ -117,8 +120,9 @@
   stroke-opacity: 0.45;
 }
 .anwyn-chart-dot {
-  stroke: var(--anwyn-chart-glass);
-  stroke-width: 2;
+  stroke: var(--anwyn-chart-halo, #fff);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.3));
 }
 .anwyn-chart-hair,
 .anwyn-chart-dot {
@@ -131,15 +135,18 @@
   position: absolute;
   top: 0.4em;
   display: grid;
-  gap: 0.15em;
-  padding: 0.55em 0.75em;
-  border-radius: 0.75em;
+  gap: 0.2em;
+  min-width: 9.5em;
+  padding: 0.75em 1em;
+  border-radius: 1.1em;
   background: var(--anwyn-chart-glass);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
   box-shadow:
-    0 0 0 1px var(--anwyn-chart-grid),
-    0 0.5em 1.5em rgb(0 0 0 / 0.12);
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+    0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 0.25em 0.75em rgb(0 0 0 / 0.06),
+    0 1.25em 2.5em -0.75em rgb(0 0 0 / 0.28);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -155,7 +162,14 @@
   align-items: center;
   color: var(--anwyn-chart-quiet);
 }
+.anwyn-chart-tip > strong {
+  margin-block-end: 0.15em;
+  color: var(--anwyn-chart-quiet);
+  font-size: 0.8125em;
+  font-weight: 500;
+}
 .anwyn-chart-tip .anwyn-counter {
+  font-weight: 600;
   /* Quick enough to read while the pointer is still moving. */
   --anwyn-counter-time: 320ms;
   margin-inline-start: auto;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactElement } from "react";
 import { Counter } from "../counter/counter";
 import { cx } from "../internal/cx";
+import { useDomId } from "../internal/dom-id";
 import { useHydrated } from "../internal/hydrated";
 import { useInView } from "../internal/in-view";
 import { useMergedRefs } from "../internal/ref";
@@ -30,6 +31,7 @@ export function Chart({
   ref,
   ...rest
 }: ChartProps): ReactElement {
+  const id = useDomId("anwyn-chart");
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs(root, ref);
   const plot = useRef<HTMLDivElement>(null);
@@ -218,7 +220,7 @@ export function Chart({
                         y={up(Math.max(f, floor))}
                         width={Math.max(1, each - 2)}
                         height={Math.abs(f - floor) * tall}
-                        rx={Math.min(3, each / 4)}
+                        rx={Math.min(6, each / 3)}
                         data-anwyn-dim={open && n !== index ? "" : undefined}
                       />
                     );
@@ -229,7 +231,19 @@ export function Chart({
             const line = points(tops[i] ?? []);
             return (
               <g key={s.id} style={{ color: colour(i) }}>
-                {kind === "area" && <path className="anwyn-chart-area" d={areaPath(line, points(floors[i] ?? []))} />}
+                {kind === "area" && (
+                  <>
+                    <linearGradient id={`${id}-${String(i)}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop stopColor="currentColor" stopOpacity={piled ? 0.6 : i === 0 ? 0.34 : 0.1} />
+                      <stop offset="1" stopColor="currentColor" stopOpacity={piled ? 0.35 : 0} />
+                    </linearGradient>
+                    <path
+                      className="anwyn-chart-area"
+                      fill={`url(#${id}-${String(i)})`}
+                      d={areaPath(line, points(floors[i] ?? []))}
+                    />
+                  </>
+                )}
                 <path className="anwyn-chart-line" d={monotonePath(line)} pathLength={1} />
               </g>
             );
@@ -239,7 +253,7 @@ export function Chart({
               <circle
                 key={s.id}
                 className="anwyn-chart-dot"
-                r={4}
+                r={5}
                 style={{
                   fill: colour(i),
                   translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,

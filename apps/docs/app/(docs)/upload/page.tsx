@@ -64,11 +64,19 @@ import "anwyn/upload.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-upload-colour", light: "#262421", dark: "#eae7df", children: "Words and the lit edge." },
-          { name: "--anwyn-upload-paper", light: "#fbfaf6", dark: "#1b1a17", children: "A file with no picture." },
-          { name: "--anwyn-upload-quiet", light: "#6a665e", dark: "#a19d94", children: "Sizes and hints." },
-          { name: "--anwyn-upload-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Sheet and tiles." },
-          { name: "--anwyn-upload-error", light: "#a8452f", dark: "#e08a72", children: "Refusals and failures." },
+          { name: "--anwyn-upload-accent", light: "#f2590d", dark: "#ff7a33", children: "The ring and the lit edge." },
+          { name: "--anwyn-upload-colour", light: "#1c1c1e", dark: "#f4f2ec", children: "Words." },
+          { name: "--anwyn-upload-quiet", light: "#6e6b66", dark: "#a19e98", children: "Sizes and hints." },
+          { name: "--anwyn-upload-paper", light: "#fff", dark: "#242426", children: "The sheet and the rows." },
+          { name: "--anwyn-upload-line", light: "black at 9%", dark: "white at 12%", children: "Their hairline." },
+          {
+            name: "--anwyn-upload-bed",
+            light: "black at 5%",
+            dark: "white at 8%",
+            children: "A file with no picture.",
+          },
+          { name: "--anwyn-upload-success", light: "#1f9d55", dark: "#3fcf7f", children: "Arrived." },
+          { name: "--anwyn-upload-error", light: "#c9301f", dark: "#ff7466", children: "Refusals and failures." },
         ]}
       />
 

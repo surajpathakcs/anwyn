@@ -33,3 +33,6 @@ export function useColorScheme(theme: Theme): Scheme {
 /** For event handlers and effects: the current reduced-motion setting. */
 export const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION).matches;
+
+/** Only Chromium bends a backdrop with an svg filter. The others say they can, and then show no glass at all. */
+export const canBend = (): boolean => "userAgentData" in navigator;

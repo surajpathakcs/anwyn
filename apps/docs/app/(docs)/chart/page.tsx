@@ -68,10 +68,19 @@ import "anwyn/chart.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-chart-1", light: "#3f6b4f", dark: "#8fbf9c", children: "First series." },
-          { name: "--anwyn-chart-2", light: "#a8452f", dark: "#e08a72", children: "Second series." },
-          { name: "--anwyn-chart-3", light: "#4f6773", dark: "#8aa9b8", children: "Third series." },
-          { name: "--anwyn-chart-4", light: "#9a7b4f", dark: "#d4b88a", children: "Fourth series." },
+          {
+            name: "--anwyn-chart-1",
+            light: "#f2590d",
+            dark: "#ff7a33",
+            children: "First series: the one that matters.",
+          },
+          { name: "--anwyn-chart-2", light: "#8f8c86", dark: "#85827c", children: "Second series." },
+          { name: "--anwyn-chart-3", light: "#1c1c1e", dark: "#f4f2ec", children: "Third series." },
+          { name: "--anwyn-chart-4", light: "#f0a883", dark: "#a4532a", children: "Fourth series." },
+          { name: "--anwyn-chart-colour", light: "#1c1c1e", dark: "#f4f2ec", children: "Numbers." },
+          { name: "--anwyn-chart-quiet", light: "#6e6b66", dark: "#a19e98", children: "Axes and names." },
+          { name: "--anwyn-chart-grid", light: "black at 7%", dark: "white at 8%", children: "Grid lines." },
+          { name: "--anwyn-chart-glass", light: "white at 80%", dark: "#2c2c2e at 78%", children: "The label." },
         ]}
       />
 

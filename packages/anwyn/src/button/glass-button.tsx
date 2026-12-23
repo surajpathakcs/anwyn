@@ -1,17 +1,11 @@
-import { Fragment, useRef, type CSSProperties, type ReactElement } from "react";
+import { useRef, type CSSProperties, type ReactElement } from "react";
 import { cx } from "../internal/cx";
+import { Dispersion } from "../internal/dispersion";
 import { useDomId } from "../internal/dom-id";
 import { useMergedRefs } from "../internal/ref";
 import { Shell } from "./shell";
 import type { Action, GlassButtonProps } from "./types";
 import { useLens, type Lens } from "./use-lens";
-
-/** Red bends least and blue most, as in real glass. How far each looks, as a share of the height. */
-const COLOURS = [
-  ["red", 0.6, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"],
-  ["green", 0.66, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"],
-  ["blue", 0.72, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"],
-] as const;
 
 function LensFilter({ id, lens: { width, height, href } }: { id: string; lens: Lens }): ReactElement {
   const box = { x: 0, y: 0, width, height };
@@ -19,20 +13,7 @@ function LensFilter({ id, lens: { width, height, href } }: { id: string; lens: L
     <svg className="anwyn-button-lens" aria-hidden="true" focusable="false">
       <filter id={id} {...box} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
         <feImage href={href} {...box} preserveAspectRatio="none" result="map" />
-        {COLOURS.map(([name, share, only]) => (
-          <Fragment key={name}>
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="map"
-              scale={height * share}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-            <feColorMatrix values={only} result={name} />
-          </Fragment>
-        ))}
-        <feBlend in="red" in2="green" mode="screen" />
-        <feBlend in2="blue" mode="screen" />
+        <Dispersion reach={height * 0.66} />
       </filter>
     </svg>
   );

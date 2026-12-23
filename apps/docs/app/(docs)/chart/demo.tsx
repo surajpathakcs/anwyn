@@ -11,6 +11,8 @@ const now = [18, 22, 34, 58, 86, 104, 118, 121, 92, 61, 27, 31];
 const before = [12, 15, 26, 41, 67, 88, 102, 109, 71, 44, 19, 24];
 const nights = months.map((month, n) => ({ month, now: now[n] ?? 0, before: before[n] ?? 0 }));
 
+const total = (row: number[]) => row.reduce((sum, n) => sum + n, 0);
+
 const guests = [
   { country: "UK", guests: 214 },
   { country: "Germany", guests: 96 },
@@ -22,22 +24,34 @@ const guests = [
 export function ChartDemo() {
   const [kind, setKind] = useState<"area" | "line" | "bar">("area");
   return (
-    <div className="my-8 grid gap-4">
-      <Tabs
-        label="Kind of chart"
-        value={kind}
-        onValueChange={(id) => setKind(id as typeof kind)}
-        tabs={[
-          { id: "area", label: "Area" },
-          { id: "line", label: "Line" },
-          { id: "bar", label: "Bars" },
-        ]}
-      />
+    <div className="mt-12 mb-8 rounded-3xl border border-rule p-5 sm:p-8">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div>
+          <p className="text-sm text-muted">Nights sold this year</p>
+          <p className="mt-1 flex items-baseline gap-3 text-4xl font-medium tracking-tight tabular-nums">
+            {total(now)}
+            <span className="text-sm font-normal tracking-normal text-muted">
+              {Math.round((total(now) / total(before) - 1) * 100)}% more than last year
+            </span>
+          </p>
+        </div>
+        <Tabs
+          label="Kind of chart"
+          value={kind}
+          onValueChange={(id) => setKind(id as typeof kind)}
+          tabs={[
+            { id: "area", label: "Area" },
+            { id: "line", label: "Line" },
+            { id: "bar", label: "Bars" },
+          ]}
+        />
+      </div>
       <Chart
         kind={kind}
         label="Nights sold by month"
         data={nights}
         x="month"
+        height={280}
         series={[
           { id: "now", name: "This year" },
           { id: "before", name: "Last year" },
