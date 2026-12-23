@@ -7,6 +7,7 @@ import {
   ExpandButton,
   GlassButton,
   HoldButton,
+  LiquidButton,
   MagneticButton,
   MorphButton,
   RollButton,
@@ -100,6 +101,11 @@ export function ButtonGallery() {
         <RollButton className="text-xl [--anwyn-button-colour:#2f4a3c] [--anwyn-button-ink:#f6f2e7]">
           Start a project
         </RollButton>
+      </Tile>
+      <Tile name="Liquid" hint="Point at it, then leave" wide>
+        <LiquidButton className="text-xl [--anwyn-button-colour:#c4502e] [--anwyn-button-ink:#fff6ec]">
+          Come on in
+        </LiquidButton>
       </Tile>
       <Tile name="Magnetic" hint="Come near it">
         <MagneticButton className="rounded-full text-lg">Get in touch</MagneticButton>

@@ -78,6 +78,13 @@ export type RollButtonProps = Action &
     icon?: ReactNode;
   };
 
+export type LiquidButtonProps = Action &
+  Themed & {
+    children: ReactNode;
+    /** What sits in the drop. Default: an arrow. */
+    icon?: ReactNode;
+  };
+
 export type MagneticButtonProps = Action &
   Themed & {
     children: ReactNode;

@@ -60,6 +60,11 @@
       "import": "./dist/command-menu.js"
     },
     "./command-menu.css": "./dist/command-menu.css",
+    "./liquid": {
+      "types": "./dist/liquid.d.ts",
+      "import": "./dist/liquid.js"
+    },
+    "./liquid.css": "./dist/liquid.css",
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js"

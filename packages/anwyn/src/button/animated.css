@@ -22,6 +22,7 @@
 @layer base {
   .anwyn-button:is(
     .anwyn-button-roll,
+    .anwyn-button-liquid,
     .anwyn-button-expand,
     .anwyn-button-morph,
     .anwyn-button-glass,
@@ -32,7 +33,7 @@
 }
 
 /* Roll: the disc floods the button, the letters roll one after another, the arrow flies through. */
-.anwyn-button-roll {
+:is(.anwyn-button-roll, .anwyn-button-liquid) {
   --disc: calc(var(--anwyn-button-height) - 0.7em);
   --swift: cubic-bezier(0.65, 0, 0.1, 1);
   gap: 0.95em;
@@ -77,9 +78,7 @@
 .anwyn-button-disc > span + span {
   translate: -160% 160%;
 }
-.anwyn-button-roll:focus-visible,
-.anwyn-button-roll:active,
-.anwyn-button-roll:hover {
+.anwyn-button-roll:is(:focus-visible, :active, :hover) {
   .anwyn-button-flood {
     clip-path: circle(150% at calc(100% - 0.35em - var(--disc) / 2) 50%);
   }
@@ -89,12 +88,46 @@
   .anwyn-button-letters > span {
     translate: 0 -100%;
   }
+}
+:is(.anwyn-button-roll, .anwyn-button-liquid):is(:focus-visible, :active, :hover) {
   .anwyn-button-disc > span {
     translate: 160% -160%;
   }
   .anwyn-button-disc > span + span {
     translate: 0 0;
   }
+}
+
+/* Liquid: one flat colour, so nothing shows where the drop leaves. While it flows, the path is the face. */
+.anwyn-button-liquid {
+  gap: 1.8em;
+}
+.anwyn-button-liquid::after,
+.anwyn-button-liquid[data-anwyn-flowing]::before {
+  display: none;
+}
+.anwyn-button.anwyn-button-liquid[data-anwyn-tone]::before {
+  background: var(--anwyn-button-colour);
+  box-shadow: none;
+}
+.anwyn-button-liquid > .anwyn-button-disc {
+  color: inherit;
+}
+.anwyn-button-shape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  visibility: hidden;
+  fill: var(--anwyn-button-colour);
+}
+.anwyn-button-liquid[data-anwyn-flowing] > .anwyn-button-shape {
+  visibility: visible;
+}
+.anwyn-button-liquid:dir(rtl) > :is(.anwyn-button-shape, .anwyn-button-disc) {
+  transform: scaleX(-1);
 }
 
 /* Magnetic: the spring writes how far it leans; the words lean further, so the button has depth. */
@@ -105,22 +138,51 @@
   transform: translate(calc(var(--anwyn-button-lean-x, 0px) * 0.25), calc(var(--anwyn-button-lean-y, 0px) * 0.25));
 }
 
-/* Glass: what's behind it, softened, with light caught along the rim. */
+/* Glass: clear in the middle, and bent at the rim where the browser can. Elsewhere it's frosted instead. */
 .anwyn-button.anwyn-button-glass {
   --anwyn-button-ink: #fff;
   --anwyn-button-ring: #fff;
-  text-shadow: 0 1px 0.6em rgb(0 0 0 / 0.25);
+  text-shadow:
+    0 0 0.15em rgb(0 0 0 / 0.25),
+    0 1px 0.8em rgb(0 0 0 / 0.4);
 }
 .anwyn-button.anwyn-button-glass[data-anwyn-tone]::before {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08) 55%, rgb(255 255 255 / 0.16));
-  -webkit-backdrop-filter: blur(0.9em) saturate(1.5) brightness(0.92);
-  backdrop-filter: blur(0.9em) saturate(1.5) brightness(0.92);
+  --frost: blur(0.7em);
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.12));
+  -webkit-backdrop-filter: var(--frost) saturate(1.5) brightness(0.92);
+  backdrop-filter: var(--frost) var(--anwyn-button-lens,) saturate(1.4) brightness(0.92);
   box-shadow:
-    inset 0 1px 0.5px rgb(255 255 255 / 0.6),
-    inset 0 -1px 0.5px rgb(255 255 255 / 0.2),
-    inset 0 0 0.9em rgb(255 255 255 / 0.12),
-    0 0 0 0.5px rgb(255 255 255 / 0.18),
-    0 0.6em 1.6em -0.5em rgb(0 0 0 / 0.4);
+    inset 0 0.1em 0.5em -0.1em rgb(255 255 255 / 0.4),
+    inset 0 -0.3em 0.7em -0.3em rgb(255 255 255 / 0.3),
+    0 0.15em 0.4em rgb(0 0 0 / 0.12),
+    0 0.9em 2em -0.6em rgb(0 0 0 / 0.45);
+}
+.anwyn-button.anwyn-button-glass[style*="--anwyn-button-lens"]::before {
+  --frost: blur(1px);
+}
+/* The rim shines from above and a little from below, and again wherever the mouse is. */
+.anwyn-button.anwyn-button-glass[data-anwyn-tone]::after {
+  background:
+    radial-gradient(
+      4.5em circle at var(--anwyn-button-x, 50%) var(--anwyn-button-y, 0),
+      rgb(255 255 255 / var(--shine, 0)),
+      transparent
+    ),
+    linear-gradient(165deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12) 40% 62%, rgb(255 255 255 / 0.6));
+  opacity: 1;
+}
+.anwyn-button-glass:hover {
+  --shine: 0.95;
+}
+.anwyn-button-lens {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .anwyn-button.anwyn-button-glass[data-anwyn-tone]::before {
+    background: rgb(40 42 40 / 0.88);
+  }
 }
 
 /* Expand: the words' column opens from nothing to exactly their width. */
@@ -389,7 +451,8 @@
     background: none;
     -webkit-text-fill-color: currentColor;
   }
-  .anwyn-button-flood {
+  .anwyn-button-flood,
+  .anwyn-button-shape {
     display: none;
   }
 }

@@ -3,7 +3,9 @@ import { createElement, useState, type ComponentType, type ReactNode } from "rea
 import {
   Button,
   ExpandButton,
+  GlassButton,
   HoldButton,
+  LiquidButton,
   MagneticButton,
   MorphButton,
   RollButton,
@@ -22,6 +24,7 @@ import { Rose } from "../../dist/rose.js";
 import { HoloCard } from "../../dist/holo-card.js";
 import { Dust } from "../../dist/dust.js";
 import { Develop } from "../../dist/develop.js";
+import { Liquid } from "../../dist/liquid.js";
 import { Pond } from "../../dist/pond.js";
 import { Letter } from "../../dist/letter.js";
 import { Sundial } from "../../dist/sundial.js";
@@ -121,6 +124,8 @@ const pieces = {
   "page-transition": TwoPages,
   "expand-button": ExpandButton,
   "hold-button": HoldButton,
+  "glass-button": GlassButton,
+  "liquid-button": LiquidButton,
   "magnetic-button": MagneticButton,
   "morph-button": MorphButton,
   "roll-button": RollButton,
@@ -130,6 +135,7 @@ const pieces = {
   "holo-card": HoloCard,
   dust: Dust,
   develop: Develop,
+  liquid: Liquid,
   pond: Pond,
   letter: Letter,
   sundial: Sundial,

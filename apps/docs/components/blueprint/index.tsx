@@ -10,6 +10,7 @@ import { DialogBlueprint } from "./dialog";
 import { DustBlueprint } from "./dust";
 import { HoloCardBlueprint } from "./holo-card";
 import { LetterBlueprint } from "./letter";
+import { LiquidBlueprint } from "./liquid";
 import { LitTextBlueprint } from "./lit-text";
 import { PageTransitionBlueprint } from "./page-transition";
 import { PondBlueprint } from "./pond";
@@ -22,6 +23,7 @@ import { ToastBlueprint } from "./toast";
 
 export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
+  liquid: LiquidBlueprint,
   dialog: DialogBlueprint,
   toast: ToastBlueprint,
   "command-menu": CommandMenuBlueprint,

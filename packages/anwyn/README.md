@@ -14,7 +14,7 @@ Anwyn needs React 19 or later.
 
 ### Button
 
-Eight buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton` and `ExpandButton`.
+Nine buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `LiquidButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton` and `ExpandButton`.
 
 ```tsx
 import { Button, HoldButton, RollButton } from "anwyn/button";
@@ -83,6 +83,21 @@ import "anwyn/counter.css";
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/counter)
+
+### Liquid
+
+A hero whose big words, colour and picture are liquid: they smear under the pointer and flow back. The words stay real text, and whatever you put on top stays sharp.
+
+```tsx
+import { Liquid } from "anwyn/liquid";
+import "anwyn/liquid.css";
+
+<Liquid text={"Slow\nwater"} src="/loch.jpg">
+  <a href="/stay">Come and stay</a>
+</Liquid>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/liquid)
 
 ### Dialog
 

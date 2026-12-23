@@ -194,6 +194,8 @@ export function installStubs(): void {
   globalThis.ResizeObserver = FakeRO as unknown as typeof ResizeObserver;
 
   performance.now = () => clock;
+  // jsdom loads no typefaces, so they are always ready.
+  Object.defineProperty(document, "fonts", { configurable: true, value: { ready: Promise.resolve() } });
   Object.defineProperty(document, "hidden", { configurable: true, get: () => hiddenValue });
 
   HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;

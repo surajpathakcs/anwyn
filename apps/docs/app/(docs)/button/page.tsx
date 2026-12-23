@@ -26,8 +26,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Button">
-        Eight buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and
-        motion you can change your mind about halfway.
+        Nine buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and motion
+        you can change your mind about halfway.
       </DocHeader>
 
       <ButtonGallery />
@@ -72,6 +72,13 @@ import "anwyn/button.css";`}</Code>
       </p>
       <Code>{`<RollButton href="/contact">Start a project</RollButton>`}</Code>
 
+      <h3 className={h3}>Liquid</h3>
+      <p className={p}>
+        Its arrow draws away in a drop, on a neck that thins and snaps, and flows back when you leave. The outline is
+        drawn from arcs, so it stays sharp at any size. Pass <C>icon</C> to change the arrow.
+      </p>
+      <Code>{`<LiquidButton href="/visit">Come on in</LiquidButton>`}</Code>
+
       <h3 className={h3}>Magnetic</h3>
       <p className={p}>
         <C>reach</C> is how near the mouse has to come, in pixels. <C>strength</C> is how far the button follows it.
@@ -91,8 +98,9 @@ import "anwyn/button.css";`}</Code>
 
       <h3 className={h3}>Glass</h3>
       <p className={p}>
-        For photographs and video. It softens whatever is behind it, so its words stay readable. On a plain background
-        there is nothing to see through, so use another.
+        For photographs and video. It&apos;s clear in the middle, and its rim bends what&apos;s behind it the way a
+        thick pane does. Only Chrome, Edge and their relatives can bend a page like that; in Safari and Firefox the
+        glass is frosted instead. On a plain background there is nothing to see through, so use another.
       </p>
       <Code>{`<GlassButton href="/book">Book a stay</GlassButton>`}</Code>
 
@@ -178,7 +186,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
       <h2 className={h2}>Props</h2>
       <p className={p}>
         These are for <C>Button</C>. The others take what their examples above show, plus everything a button takes.
-        Roll, Magnetic, Glass and Expand can be links too.
+        Roll, Liquid, Magnetic, Glass and Expand can be links too.
       </p>
       <PropsTable
         rows={[

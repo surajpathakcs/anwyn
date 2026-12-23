@@ -3,7 +3,16 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, setMedia } from "../../test/stubs";
-import { ExpandButton, GlassButton, HoldButton, MagneticButton, MorphButton, RollButton, SlideButton } from "./index";
+import {
+  ExpandButton,
+  GlassButton,
+  HoldButton,
+  LiquidButton,
+  MagneticButton,
+  MorphButton,
+  RollButton,
+  SlideButton,
+} from "./index";
 
 const wait = (ms: number): Promise<void> => act(() => new Promise<void>((r) => void setTimeout(r, ms)));
 const button = (): HTMLElement => screen.getByRole("button");
@@ -12,9 +21,10 @@ describe("the animated buttons", () => {
   beforeEach(resetStubs);
   afterEach(cleanup);
 
-  it("roll, glass and expand keep one plain name, as buttons and as links", () => {
+  it("roll, liquid, glass and expand keep one plain name, as buttons and as links", () => {
     for (const [Piece, props] of [
       [RollButton, {}],
+      [LiquidButton, {}],
       [GlassButton, {}],
       [ExpandButton, { icon: <svg /> }],
     ] as const) {
