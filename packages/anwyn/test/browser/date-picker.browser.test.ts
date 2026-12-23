@@ -60,20 +60,23 @@ describe("date picker in a real browser", () => {
     await page.close();
   });
 
-  it("changes month by dragging, without choosing the day it started on", async () => {
-    const page = await browser.newPage();
-    await openHarness(page, server.url);
-    await mount(page, "date-picker");
-    await opener(page, "Sailing").hover();
-    await opener(page, "Sailing").click();
-    await day(page, "14 January").hover();
-    const box = await day(page, "14 January").boundingBox();
-    assert.ok(box);
-    await page.mouse.down();
-    await page.mouse.move(box.x - 200, box.y + box.height / 2, { steps: 8 });
-    await page.mouse.up();
-    await page.getByRole("grid", { name: "February 2027" }).waitFor();
-    assert.equal(await page.getByRole("textbox", { name: "Sailing" }).inputValue(), "3 Jan 2027");
-    await page.close();
-  });
+  // In one step the mouse is off the month by its first move, as in a quick flick.
+  for (const steps of [8, 1]) {
+    it(`changes month by dragging in ${steps} steps, without choosing the day it started on`, async () => {
+      const page = await browser.newPage();
+      await openHarness(page, server.url);
+      await mount(page, "date-picker");
+      await opener(page, "Sailing").hover();
+      await opener(page, "Sailing").click();
+      await day(page, "14 January").hover();
+      const box = await day(page, "14 January").boundingBox();
+      assert.ok(box);
+      await page.mouse.down();
+      await page.mouse.move(box.x - 200, box.y + box.height / 2, { steps });
+      await page.mouse.up();
+      await page.getByRole("grid", { name: "February 2027" }).waitFor();
+      assert.equal(await page.getByRole("textbox", { name: "Sailing" }).inputValue(), "3 Jan 2027");
+      await page.close();
+    });
+  }
 });

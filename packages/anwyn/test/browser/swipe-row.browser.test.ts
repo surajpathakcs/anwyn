@@ -65,6 +65,22 @@ describe("swipe row in a real browser", () => {
     await page.close();
   });
 
+  it("hears a pull that is off the row by its first move", async () => {
+    const page = await start();
+    await row(page, "Ailsa").hover();
+    const box = await row(page, "Ailsa").boundingBox();
+    assert.ok(box);
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + 30, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x - 60, y);
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    await untilAsleep(page);
+    assert.equal(await state(page, "Ailsa"), "open");
+    await page.close();
+  });
+
   it("can be dragged by its button, which still opens and closes it", async () => {
     const page = await start();
     const more = row(page, "Ailsa").getByRole("button", { name: "More actions" });

@@ -6,12 +6,12 @@ import { createDock } from "./engine";
 import { Glass } from "./glass";
 import type { DockProps } from "./types";
 
-/** Drops of glass in a glass capsule. They swell towards the mouse, and one name travels along them. */
+/** A row of icons on glass. They swell towards the mouse, and one name travels along them. */
 export function Dock({
   items,
   label,
   as,
-  magnify = 1.7,
+  magnify = 1.6,
   reach = 2.5,
   side = "bottom",
   theme = "auto",
@@ -21,7 +21,7 @@ export function Dock({
 }: DockProps): ReactElement {
   const nav = useRef<HTMLElement>(null);
   const merged = useMergedRefs(ref, nav);
-  const most = Number.isFinite(magnify) ? clamp(magnify, 1, 3) : 1.7;
+  const most = Number.isFinite(magnify) ? clamp(magnify, 1, 3) : 1.6;
   const far = Number.isFinite(reach) ? clamp(reach, 1, 6) : 2.5;
   // The engine holds on to the elements, so it starts again when they change.
   const ids = items.map((item) => item.id).join("\n");

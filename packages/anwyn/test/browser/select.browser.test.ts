@@ -79,7 +79,8 @@ describe("select in a real browser", () => {
     await gone(page);
     assert.match((await button(page).textContent()) ?? "", /Room 3/);
     await page.keyboard.press("Enter");
-    await page.keyboard.type("room 6");
+    // All at once: a slow machine leaves gaps between letters, and after a gap the list starts a new word.
+    await Promise.all([..."room 6"].map((key) => page.keyboard.press(key)));
     await page.keyboard.press("Enter");
     await gone(page);
     assert.match((await button(page).textContent()) ?? "", /Room 6/);

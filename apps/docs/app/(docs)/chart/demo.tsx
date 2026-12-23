@@ -24,8 +24,8 @@ const guests = [
 export function ChartDemo() {
   const [kind, setKind] = useState<"area" | "line" | "bar">("area");
   return (
-    <div className="mt-12 mb-8 rounded-3xl border border-rule p-5 sm:p-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+    <div className="mt-12 mb-8">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div>
           <p className="text-sm text-muted">Nights sold this year</p>
           <p className="mt-1 flex items-baseline gap-3 text-4xl font-medium tracking-tight tabular-nums">
@@ -51,7 +51,7 @@ export function ChartDemo() {
         label="Nights sold by month"
         data={nights}
         x="month"
-        height={280}
+        height={260}
         series={[
           { id: "now", name: "This year" },
           { id: "before", name: "Last year" },

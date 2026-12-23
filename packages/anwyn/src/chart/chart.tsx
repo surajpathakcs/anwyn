@@ -24,7 +24,7 @@ export function Chart({
   format,
   locale = "en-US",
   height = 240,
-  yTicks = 4,
+  yTicks = 3,
   stacked = false,
   theme = "auto",
   className,
@@ -208,7 +208,7 @@ export function Chart({
           />
           {series.map((s, i) => {
             if (bars) {
-              const each = (slot.step * 0.64) / (piled ? 1 : series.length);
+              const each = (slot.step * 0.5) / (piled ? 1 : series.length);
               return (
                 <g key={s.id} className="anwyn-chart-bars" style={{ fill: colour(i) }}>
                   {(tops[i] ?? []).map((f, n) => {
@@ -216,11 +216,11 @@ export function Chart({
                     return (
                       <rect
                         key={n}
-                        x={across(n) - slot.step * 0.32 + (piled ? 0 : i * each) + 1}
+                        x={across(n) - slot.step * 0.25 + (piled ? 0 : i * each) + 1}
                         y={up(Math.max(f, floor))}
                         width={Math.max(1, each - 2)}
                         height={Math.abs(f - floor) * tall}
-                        rx={Math.min(6, each / 3)}
+                        rx={Math.min(3, each / 4)}
                         data-anwyn-dim={open && n !== index ? "" : undefined}
                       />
                     );
@@ -234,8 +234,8 @@ export function Chart({
                 {kind === "area" && (
                   <>
                     <linearGradient id={`${id}-${String(i)}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop stopColor="currentColor" stopOpacity={piled ? 0.6 : i === 0 ? 0.34 : 0.1} />
-                      <stop offset="1" stopColor="currentColor" stopOpacity={piled ? 0.35 : 0} />
+                      <stop stopColor="currentColor" stopOpacity={piled ? 0.5 : i === 0 ? 0.09 : 0} />
+                      <stop offset="1" stopColor="currentColor" stopOpacity={piled ? 0.5 : 0} />
                     </linearGradient>
                     <path
                       className="anwyn-chart-area"
@@ -253,7 +253,7 @@ export function Chart({
               <circle
                 key={s.id}
                 className="anwyn-chart-dot"
-                r={5}
+                r={3.5}
                 style={{
                   fill: colour(i),
                   translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,

@@ -53,8 +53,8 @@ export function Tile({ entry, labels, onRemove, onRetry }: TileProps): ReactElem
       <svg className="anwyn-upload-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
         <circle className="anwyn-upload-track" cx="18" cy="18" r="15" />
         <circle className="anwyn-upload-arc" cx="18" cy="18" r="15" pathLength="1" strokeDashoffset={1 - done} />
-        <path className="anwyn-upload-tick" d="M12.6 18.4 16.4 22 23.6 14.4" pathLength="1" />
-        <path className="anwyn-upload-bang" d="M18 12.5V19.5M18 23.3V23.4" />
+        <path className="anwyn-upload-tick" d="M8 19 15 26 28.5 11" pathLength="1" />
+        <path className="anwyn-upload-bang" d="M18 7V20.5M18 28.3V28.4" />
       </svg>
       {status === "failed" ? (
         <button

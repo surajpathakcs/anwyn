@@ -39,7 +39,7 @@ describe("dock in a real browser", () => {
     await page.mouse.move(x, y, { steps: 4 });
     await untilAsleep(page);
     const big = await box(page, "Boots");
-    assert.ok(Math.abs(big.width - rest.width * 1.7) < 1);
+    assert.ok(Math.abs(big.width - rest.width * 1.6) < 1);
     assert.ok(Math.abs(big.x + big.width / 2 - x) < 1);
     const next = await box(page, "Map");
     assert.ok(next.x >= big.x + big.width);
@@ -51,7 +51,7 @@ describe("dock in a real browser", () => {
     await page.close();
   });
 
-  it("bends what is behind it, and the lens grows with the capsule", async () => {
+  it("bends what is behind it, and the lens grows with the bed", async () => {
     const page = await open();
     const lens = page.locator(".anwyn-dock-lens filter");
     await lens.waitFor({ state: "attached" });
@@ -90,7 +90,7 @@ describe("dock in a real browser", () => {
     await page.keyboard.press("Enter");
     await untilAsleep(page);
     assert.equal(await page.locator("output").textContent(), "Key");
-    assert.ok((await box(page, "Key")).width > 90);
+    assert.ok((await box(page, "Key")).width > 85);
     await page.close();
   });
 });

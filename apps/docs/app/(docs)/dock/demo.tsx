@@ -2,81 +2,67 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Dock, type DockItem } from "anwyn/dock";
+import { Dock } from "anwyn/dock";
 import "anwyn/dock.css";
-import { book, camera, hills, house, key, letter, moon, pin } from "./icons";
+import { calendar, github, instagram, linkedin, mail, message, resume, x } from "./icons";
 
-const things = [
-  { id: "kettle", label: "Kitchen", said: "The kettle is on.", icon: house },
-  { id: "key", label: "Rooms", said: "Four rooms, one still free.", icon: key },
-  { id: "hills", label: "Walks", said: "Boots by the back door.", icon: hills },
-  { id: "map", label: "Map", said: "The map of the north end.", icon: pin },
-  { id: "book", label: "Guest book", said: "Sign it before you go.", icon: book },
-  { id: "camera", label: "Photos", said: "Last week's photos.", icon: camera },
-  { id: "post", label: "Post", said: "Three letters waiting for guests.", icon: letter },
-  { id: "moon", label: "Tonight", said: "Clear after ten. Good for stars.", icon: moon },
+const blue = "linear-gradient(#3fb1ff, #0a6cff)";
+const green = "linear-gradient(#6be36f, #14c038)";
+const sunset = "radial-gradient(circle at 28% 108%, #ffd257 8%, #ff6d3a 32%, #e1306c 56%, #a52fc0 78%, #5a55dc)";
+
+const contacts = [
+  { id: "mail", label: "Mail", said: "Opens a new message to you.", tint: blue, icon: mail },
+  { id: "message", label: "Messages", said: "Opens a chat with you.", tint: green, icon: message, badge: 2 },
+  { id: "calendar", label: "Book a call", said: "Shows the hours you have free.", icon: calendar },
+  { id: "github", label: "GitHub", said: "Goes to your code.", tint: "#1b1f24", icon: github, apart: true },
+  { id: "linkedin", label: "LinkedIn", said: "Goes to your profile.", tint: "#0a66c2", icon: linkedin },
+  { id: "x", label: "X", said: "Goes to your posts.", tint: "#000", icon: x },
+  { id: "instagram", label: "Instagram", said: "Goes to your pictures.", tint: sunset, icon: instagram },
+  { id: "resume", label: "R\u00e9sum\u00e9", said: "Downloads your r\u00e9sum\u00e9.", icon: resume, apart: true },
 ];
 
-const tools = [
-  { id: "home", label: "Home", tint: "#34c759", icon: house },
-  { id: "work", label: "Work", tint: "#0a84ff", icon: camera },
-  { id: "words", label: "Writing", tint: "#ff9f0a", icon: book },
-  { id: "mail", label: "Write to me", tint: "#ff375f", icon: letter, apart: true },
-];
-
-export function HouseDemo() {
-  const [chosen, setChosen] = useState("key");
-  const [said, setSaid] = useState("Point along the row, then choose one.");
-  const items: DockItem[] = things.map(({ id, label, said: words, icon }) => ({
-    id,
-    label,
-    icon,
-    current: id === chosen,
-    apart: id === "post",
-    badge: id === "post" ? 3 : undefined,
-    onSelect: () => {
-      setChosen(id);
-      setSaid(words);
-    },
-  }));
+export function ContactDemo() {
+  const [said, setSaid] = useState("Run along the row, then choose one.");
   return (
-    <figure className="relative isolate mt-12 flex aspect-[4/5] flex-col items-center justify-end overflow-hidden rounded-3xl bg-[#22332a] p-3 sm:aspect-[16/9] sm:p-7">
-      <Image
-        src="/samples/p1015-wide.jpg"
-        alt=""
-        fill
-        loading="eager"
-        sizes="(min-width: 832px) 784px, 100vw"
-        className="-z-20 origin-[100%_60%] scale-140 object-cover"
-      />
-      <div className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-linear-to-b from-black/50 to-transparent" />
-      <figcaption
-        aria-live="polite"
-        className="absolute inset-x-6 top-7 text-center text-xl font-medium text-balance text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.5)] sm:text-2xl"
-      >
+    <figure className="mt-12">
+      <div className="relative isolate flex aspect-[4/5] items-end justify-center overflow-hidden rounded-3xl p-3 sm:aspect-[16/10] sm:p-5">
+        <Image
+          src="/samples/p1018.jpg"
+          alt=""
+          fill
+          loading="eager"
+          sizes="(min-width: 832px) 784px, 100vw"
+          className="-z-10 object-cover"
+        />
+        <Dock
+          label="Contact"
+          items={contacts.map(({ said: words, ...contact }) => ({ ...contact, onSelect: () => setSaid(words) }))}
+        />
+      </div>
+      <figcaption aria-live="polite" className="mt-4 text-center text-sm text-muted">
         {said}
       </figcaption>
-      <Dock theme="dark" label="The house" items={items} />
     </figure>
   );
 }
 
 export function SideDemo() {
-  const [chosen, setChosen] = useState("home");
+  const [chosen, setChosen] = useState("github");
   return (
-    <div className="relative isolate mt-6 flex justify-start overflow-hidden rounded-3xl px-5 py-20 sm:px-7">
-      <Image
-        src="/samples/p1018.jpg"
-        alt=""
-        fill
-        sizes="(min-width: 832px) 784px, 100vw"
-        className="-z-10 object-cover"
-      />
+    <div className="mt-6 flex justify-start rounded-3xl border border-rule px-6 py-16">
       <Dock
         side="left"
-        theme="dark"
-        label="Pages"
-        items={tools.map((tool) => ({ ...tool, current: tool.id === chosen, onSelect: () => setChosen(tool.id) }))}
+        label="Elsewhere"
+        items={contacts
+          .filter(({ id }) => ["mail", "github", "linkedin", "x"].includes(id))
+          .map(({ id, label, tint, icon }) => ({
+            id,
+            label,
+            tint,
+            icon,
+            current: id === chosen,
+            onSelect: () => setChosen(id),
+          }))}
       />
     </div>
   );

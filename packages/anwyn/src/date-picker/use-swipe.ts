@@ -1,6 +1,7 @@
 // Drag the month sideways to change it. A finger moving up or down still scrolls the page.
-import { useRef, type PointerEvent, type RefObject } from "react";
+import { useRef, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import { createTrail, type Trail } from "../internal/throw";
+import { useFollow } from "../internal/use-follow";
 
 /** Movement before it counts as a drag, in px. */
 const SLOP = 8;
@@ -17,11 +18,12 @@ interface Drag {
 export function useSwipe(ref: RefObject<HTMLElement | null>, go: (by: -1 | 1) => boolean) {
   const drag = useRef<Drag | null>(null);
   const dragged = useRef(false);
+  const follow = useFollow();
 
-  const end = (event: PointerEvent<HTMLElement>, cancelled: boolean): void => {
+  const end = (event: PointerEvent, cancelled: boolean): void => {
     const now = drag.current;
     const el = ref.current;
-    if (!now || !el || event.pointerId !== now.id) return;
+    if (!now || !el) return;
     drag.current = null;
     if (!now.on) return;
     el.removeAttribute("data-anwyn-dragging");
@@ -34,32 +36,30 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, go: (by: -1 | 1) =>
     go(now.by < 0 !== rtl ? 1 : -1);
   };
 
+  const move = (event: PointerEvent): void => {
+    const now = drag.current;
+    const el = ref.current;
+    if (!now || !el) return;
+    const x = event.clientX - now.x;
+    if (!now.on) {
+      if (Math.abs(x) < SLOP || Math.abs(x) < Math.abs(event.clientY - now.y)) return;
+      now.on = dragged.current = true;
+      el.setAttribute("data-anwyn-dragging", "");
+      if ("setPointerCapture" in el) el.setPointerCapture(now.id);
+    }
+    now.by = x;
+    now.trail.add(event.timeStamp, x);
+    el.style.setProperty("--anwyn-date-drag", `${x}px`);
+  };
+
   return {
-    onPointerDown: (event: PointerEvent<HTMLElement>): void => {
+    onPointerDown: (event: ReactPointerEvent<HTMLElement>): void => {
       dragged.current = false;
       if (event.button !== 0 || !event.isPrimary) return;
       const { pointerId: id, clientX: x, clientY: y, timeStamp } = event;
       drag.current = { id, x, y, by: 0, on: false, trail: createTrail(timeStamp) };
+      follow(id, move, end);
     },
-    onPointerMove: (event: PointerEvent<HTMLElement>): void => {
-      const now = drag.current;
-      const el = ref.current;
-      if (!now || !el || event.pointerId !== now.id) return;
-      const x = event.clientX - now.x;
-      if (!now.on) {
-        // Let go outside before it became a drag.
-        if (event.buttons === 0) drag.current = null;
-        if (Math.abs(x) < SLOP || Math.abs(x) < Math.abs(event.clientY - now.y)) return;
-        now.on = dragged.current = true;
-        el.setAttribute("data-anwyn-dragging", "");
-        if ("setPointerCapture" in el) el.setPointerCapture(now.id);
-      }
-      now.by = x;
-      now.trail.add(event.timeStamp, x);
-      el.style.setProperty("--anwyn-date-drag", `${x}px`);
-    },
-    onPointerUp: (event: PointerEvent<HTMLElement>): void => end(event, false),
-    onPointerCancel: (event: PointerEvent<HTMLElement>): void => end(event, true),
     // A drag that ends on a day hasn't chosen it.
     onClickCapture: (event: { stopPropagation: () => void; detail: number }): void => {
       if (dragged.current && event.detail > 0) event.stopPropagation();

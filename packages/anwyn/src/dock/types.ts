@@ -9,9 +9,9 @@ export interface DockItem {
   id: string;
   /** Its name, shown above it and read by screen readers. */
   label: string;
-  /** An svg that draws in `currentColor`, solid shapes best. An img fills its drop instead. */
+  /** A square svg or img. It fills its tile, or is drawn smaller in white on a `tint`. */
   icon: ReactNode;
-  /** Colours the glass of its drop. */
+  /** The tile's colour, or any css gradient, behind a one-colour icon that draws in `currentColor`. */
   tint?: string;
   /** Whether a fine line sets it apart from the one before. */
   apart?: boolean;
@@ -31,7 +31,7 @@ export interface DockProps extends Omit<ComponentPropsWithRef<"nav">, "children"
   label: string;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
-  /** How large the icon under the mouse grows: 1 to 3. 1 turns the swell off. Default 1.7. */
+  /** How large the icon under the mouse grows: 1 to 3. 1 turns the swell off. Default 1.6. */
   magnify?: number;
   /** How far the swell reaches each way, in icon widths: 1 to 6. Default 2.5. */
   reach?: number;

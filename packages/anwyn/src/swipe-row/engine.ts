@@ -212,7 +212,7 @@ export function createSwipe({ root, front, sides, more }: SwipeParts, host: Swip
     if (event.pointerId !== drag?.id) return;
     const dx = (event.clientX - drag.x) * dir;
     if (!drag.moving) {
-      // A mouse let go outside the row before it had gone far enough never told us.
+      // A mouse let go over an iframe never told us.
       const way = event.pointerType === "mouse" && event.buttons === 0 ? "y" : axis(dx, event.clientY - drag.y);
       if (way === "y") drag = null;
       if (way !== "x" || !drag) return;
@@ -290,9 +290,10 @@ export function createSwipe({ root, front, sides, more }: SwipeParts, host: Swip
   const onDragStart = (event: Event): void => event.preventDefault(); // a picture or a link would be carried off
 
   root.addEventListener("pointerdown", onDown);
-  root.addEventListener("pointermove", onMove);
-  root.addEventListener("pointerup", onUp);
-  root.addEventListener("pointercancel", onCancel);
+  // On the window: a quick pull is off the row by its first move.
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onCancel);
   root.addEventListener("click", onClick, true);
   root.addEventListener("wheel", onWheel, { passive: false });
   root.addEventListener("dragstart", onDragStart);
@@ -313,9 +314,9 @@ export function createSwipe({ root, front, sides, more }: SwipeParts, host: Swip
       clearTimeout(back);
       clearTimeout(turning);
       root.removeEventListener("pointerdown", onDown);
-      root.removeEventListener("pointermove", onMove);
-      root.removeEventListener("pointerup", onUp);
-      root.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
       root.removeEventListener("click", onClick, true);
       root.removeEventListener("wheel", onWheel);
       root.removeEventListener("dragstart", onDragStart);

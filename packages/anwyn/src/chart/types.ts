@@ -24,7 +24,7 @@ export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "child
   locale?: string;
   /** The plot's height in pixels at the default font size. Default 240. */
   height?: number;
-  /** Roughly how many gridlines. Default 4. */
+  /** Roughly how many gridlines. Default 3. */
   yTicks?: number;
   /** Puts areas and bars on top of each other instead of side by side. */
   stacked?: boolean;

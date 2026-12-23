@@ -14,7 +14,7 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
-import { HouseDemo, SideDemo } from "./demo";
+import { ContactDemo, SideDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "dock") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -23,11 +23,10 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Dock">
-        Drops of glass in a capsule that bends whatever is behind it. Run along the row, or slide a finger along it and
-        let go on one.
+        A row of icons on frosted glass that swell towards the mouse, as on a Mac. Here it holds the ways to reach you.
       </DocHeader>
 
-      <HouseDemo />
+      <ContactDemo />
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -43,35 +42,32 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Dock } from "anwyn/dock";
 import "anwyn/dock.css";
-import Link from "next/link";
 
 <Dock
-  label="Main"
-  as={Link}
+  label="Contact"
   items={[
-    { id: "home", label: "Home", icon: <Home />, href: "/", current: true },
-    { id: "post", label: "Post", icon: <Post />, href: "/post", badge: 3 },
-    { id: "search", label: "Search", icon: <Search />, onSelect: openSearch },
+    { id: "mail", label: "Mail", icon: <Envelope />, tint: "#0a84ff", href: "mailto:you@example.com" },
+    { id: "github", label: "GitHub", icon: <GitHub />, tint: "#1b1f24", href: "https://github.com/you" },
+    { id: "resume", label: "Résumé", icon: <img src="/resume-icon.png" alt="" />, href: "/resume.pdf", apart: true },
   ]}
 />`}</Code>
       <p className={p}>
-        Over a photograph give it <C>theme=&quot;dark&quot;</C>, for white icons on the clearest glass. In Chrome and
-        Edge the rim bends what is behind it. Other browsers show frosted glass. It doesn&apos;t place itself. Fix it to
-        an edge of the page yourself, and leave room on the far side for the swell and the name.
+        In Chrome and Edge the rim bends what is behind it a little. Other browsers show plain frosted glass. It
+        doesn&apos;t place itself. Fix it to an edge of the page yourself, and leave room on the far side for the swell
+        and the name.
       </p>
 
       <h3 className={h3}>With the icons you already have</h3>
       <p className={p}>
-        Any svg that draws in <C>currentColor</C> will do, and solid shapes read best on glass. A <C>tint</C> colours
-        its drop, and <C>apart</C> draws a fine line before it. An <C>img</C> fills the drop.
+        A <C>tint</C>, a colour or any gradient, puts a one-colour icon in white on a tile. Without one, a picture fills
+        the tile. <C>apart</C> draws a fine line before it.
       </p>
       <Code>{`<Dock
   side="left"
-  label="Pages"
+  label="Elsewhere"
   items={[
-    { id: "home", label: "Home", tint: "#2f7d5b", icon: <House />, href: "/" },
-    { id: "work", label: "Work", tint: "#3568d4", icon: <Briefcase />, href: "/work" },
-    { id: "mail", label: "Write to me", tint: "#7a4fc0", icon: <Mail />, href: "/contact", apart: true },
+    { id: "github", label: "GitHub", tint: "#1b1f24", icon: <GitHub />, href: "https://github.com/you", current: true },
+    { id: "linkedin", label: "LinkedIn", tint: "#0a66c2", icon: <LinkedIn />, href: "https://linkedin.com/in/you" },
   ]}
 />`}</Code>
       <SideDemo />
@@ -89,7 +85,7 @@ import Link from "next/link";
           {
             name: "magnify",
             type: "number",
-            default: "1.7",
+            default: "1.6",
             children: "How large the pointed icon grows. 1 for none.",
           },
           { name: "reach", type: "number", default: "2.5", children: "How far the swell reaches, in icon widths." },
@@ -109,46 +105,35 @@ import Link from "next/link";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-dock-size", light: "3.5em", dark: "3.5em", children: "A drop at rest." },
-          { name: "--anwyn-dock-pad", light: "0.75em", dark: "0.75em", children: "The capsule round the drops." },
-          { name: "--anwyn-dock-round", light: "50%", dark: "50%", children: "The drops' corners." },
-          { name: "--anwyn-dock-ink", light: "#1c1c1e", dark: "#fff", children: "The icons and the name." },
+          { name: "--anwyn-dock-size", light: "3.5em", dark: "3.5em", children: "An icon at rest." },
+          { name: "--anwyn-dock-pad", light: "0.5em", dark: "0.5em", children: "The glass round the icons." },
+          {
+            name: "--anwyn-dock-round",
+            light: "22.5%",
+            dark: "22.5%",
+            children: "The icons' corners. 38% where the browser draws smooth ones.",
+          },
+          { name: "--anwyn-dock-bed", light: "#f6f6f8 at 42%", dark: "#28282c at 42%", children: "The glass." },
+          { name: "--anwyn-dock-rim", light: "white at 55%", dark: "white at 22%", children: "Its lit edge." },
+          {
+            name: "--anwyn-dock-edge",
+            light: "black at 12%",
+            dark: "black at 45%",
+            children: "The hairline round it.",
+          },
+          { name: "--anwyn-dock-tile", light: "#fff", dark: "#2c2c2e", children: "Behind a clear icon." },
+          { name: "--anwyn-dock-pill", light: "#f6f6f8 at 78%", dark: "#2c2c30 at 78%", children: "The name's glass." },
+          { name: "--anwyn-dock-ink", light: "#1d1d1f", dark: "#f5f5f7", children: "The name." },
           {
             name: "--anwyn-dock-colour",
-            light: "#1c1c1e",
-            dark: "#fff",
+            light: "#1d1d1f",
+            dark: "#f5f5f7",
             children: "The dot, the line between groups and the focus ring.",
           },
           {
-            name: "--anwyn-dock-bed",
-            light: "white at 30%",
-            dark: "#16181c at 30%",
-            children: "The capsule's own tint. Less is clearer.",
-          },
-          { name: "--anwyn-dock-drop", light: "white at 62%", dark: "white at 17%", children: "The drops' tint." },
-          {
-            name: "--anwyn-dock-rim",
-            light: "white at 95%",
-            dark: "white at 80%",
-            children: "The light on every edge.",
-          },
-          {
-            name: "--anwyn-dock-light",
-            light: "white at 60%",
-            dark: "white at 28%",
-            children: "The pool of light under the mouse.",
-          },
-          {
-            name: "--anwyn-dock-edge",
-            light: "black at 9%",
-            dark: "black at 16%",
-            children: "The hairline round the capsule.",
-          },
-          { name: "--anwyn-dock-pill", light: "white at 72%", dark: "#28282c at 50%", children: "The name's glass." },
-          {
             name: "--anwyn-dock-solid",
             light: "#f2f2f4",
-            dark: "#2c2c30",
+            dark: "#2c2c2e",
             children: "In place of glass, for visitors who ask for less transparency.",
           },
           { name: "--anwyn-dock-badge", light: "#ff3b30", dark: "#ff3b30", children: "The count." },
@@ -163,7 +148,7 @@ import Link from "next/link";
 
       <h2 className={h2}>Reduced motion</h2>
       <p className={p}>Nothing swells or hops. The name still shows, and moves at once.</p>
-      <PhotoCredits files={["p1018.jpg", "p1015.jpg"]} />
+      <PhotoCredits files={["p1018.jpg"]} />
     </DocPage>
   );
 }

@@ -57,7 +57,7 @@ import "anwyn/chart.css";
           { name: "format", type: "Intl.NumberFormatOptions", optional: true, children: "How numbers are written." },
           { name: "locale", type: "string", default: '"en-US"', children: "Whose way of writing them." },
           { name: "height", type: "number", default: "240", children: "The plot's height at the default size." },
-          { name: "yTicks", type: "number", default: "4", children: "Roughly how many gridlines." },
+          { name: "yTicks", type: "number", default: "3", children: "Roughly how many gridlines." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -70,16 +70,16 @@ import "anwyn/chart.css";
         rows={[
           {
             name: "--anwyn-chart-1",
-            light: "#f2590d",
-            dark: "#ff7a33",
+            light: "#1d1d1f",
+            dark: "#f5f5f7",
             children: "First series: the one that matters.",
           },
-          { name: "--anwyn-chart-2", light: "#8f8c86", dark: "#85827c", children: "Second series." },
-          { name: "--anwyn-chart-3", light: "#1c1c1e", dark: "#f4f2ec", children: "Third series." },
-          { name: "--anwyn-chart-4", light: "#f0a883", dark: "#a4532a", children: "Fourth series." },
-          { name: "--anwyn-chart-colour", light: "#1c1c1e", dark: "#f4f2ec", children: "Numbers." },
-          { name: "--anwyn-chart-quiet", light: "#6e6b66", dark: "#a19e98", children: "Axes and names." },
-          { name: "--anwyn-chart-grid", light: "black at 7%", dark: "white at 8%", children: "Grid lines." },
+          { name: "--anwyn-chart-2", light: "#b4b4b9", dark: "#636368", children: "Second series." },
+          { name: "--anwyn-chart-3", light: "#6e6e73", dark: "#98989d", children: "Third series." },
+          { name: "--anwyn-chart-4", light: "#d8d8dc", dark: "#48484a", children: "Fourth series." },
+          { name: "--anwyn-chart-colour", light: "#1d1d1f", dark: "#f5f5f7", children: "Numbers." },
+          { name: "--anwyn-chart-quiet", light: "#6e6e73", dark: "#98989d", children: "Axes and names." },
+          { name: "--anwyn-chart-grid", light: "black at 6%", dark: "white at 8%", children: "Grid lines." },
           { name: "--anwyn-chart-glass", light: "white at 80%", dark: "#2c2c2e at 78%", children: "The label." },
         ]}
       />

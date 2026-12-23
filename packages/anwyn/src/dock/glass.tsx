@@ -4,9 +4,9 @@ import { useDomId } from "../internal/dom-id";
 import { lensMap } from "../internal/lens";
 import { canBend } from "../internal/media";
 
-/** A lens in three pieces, so that the capsule can grow without cutting a new one: two ends, and a middle to stretch. */
+/** A lens in three pieces, so that the bed can grow without cutting a new one: two ends, and a middle to stretch. */
 interface Lens {
-  /** The capsule's thickness, and how long each end is (px). */
+  /** The bed's thickness, and how long each end is (px). */
   thick: number;
   cap: number;
   middle: string;
@@ -14,11 +14,12 @@ interface Lens {
   end: string;
 }
 
-function cut(thick: number, upright: boolean): Lens | null {
-  const cap = Math.ceil(thick / 2);
+function cut(thick: number, radius: number, upright: boolean): Lens {
+  const rim = thick * 0.2;
+  const cap = Math.ceil(Math.max(radius, rim));
   const long = cap * 2 + 1;
   const [width, height] = upright ? [thick, long] : [long, thick];
-  const map = new ImageData(lensMap(width, height, thick / 2, thick * 0.3), width, height);
+  const map = new ImageData(lensMap(width, height, radius, rim), width, height);
   const piece = (from: number, length: number): string => {
     const canvas = document.createElement("canvas");
     [canvas.width, canvas.height] = upright ? [thick, length] : [length, thick];
@@ -28,7 +29,7 @@ function cut(thick: number, upright: boolean): Lens | null {
   return { thick, cap, start: piece(0, cap), middle: piece(cap, 1), end: piece(cap + 1, cap) };
 }
 
-/** The dock's bed: a capsule of clear glass. Where the browser can, its rim bends what is behind it. */
+/** The dock's bed: a pane of frosted glass. Where the browser can, its rim bends what is behind it. */
 export function Glass({ upright }: { upright: boolean }): ReactElement {
   const id = useDomId("anwyn-dock-lens");
   const bed = useRef<HTMLSpanElement>(null);
@@ -40,7 +41,10 @@ export function Glass({ upright }: { upright: boolean }): ReactElement {
     if (!el || !canBend()) return;
     const watcher = new ResizeObserver(() => {
       const thick = Math.round(upright ? el.offsetWidth : el.offsetHeight);
-      if (thick > 0) setLens((was) => (was?.thick === thick ? was : cut(thick, upright)));
+      if (thick > 0)
+        setLens((was) =>
+          was?.thick === thick ? was : cut(thick, parseFloat(getComputedStyle(el).borderTopLeftRadius), upright),
+        );
     });
     watcher.observe(el);
     return () => {
@@ -49,7 +53,7 @@ export function Glass({ upright }: { upright: boolean }): ReactElement {
     };
   }, [upright]);
 
-  // The capsule's length changes every frame while it swells, so its pieces are put in place without React.
+  // The bed's length changes every frame while it swells, so its pieces are put in place without React.
   useLayoutEffect(() => {
     const el = bed.current;
     if (!el || !lens) return;
@@ -92,7 +96,7 @@ export function Glass({ upright }: { upright: boolean }): ReactElement {
               <feMergeNode in="start" />
               <feMergeNode in="end" />
             </feMerge>
-            <Dispersion reach={lens.thick * 0.62} />
+            <Dispersion reach={lens.thick * 0.5} />
           </filter>
         </svg>
       ) : null}

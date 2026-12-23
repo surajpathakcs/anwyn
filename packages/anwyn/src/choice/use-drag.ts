@@ -1,8 +1,8 @@
 import { useRef, type MouseEvent, type PointerEvent, type RefObject } from "react";
+import { useFollow } from "../internal/use-follow";
 import { dragged, lands } from "./drag";
 
 interface Grip {
-  id: number;
   x: number;
   was: boolean;
   travel: number;
@@ -13,24 +13,13 @@ interface Grip {
 
 export interface DragHandlers {
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
-  onPointerMove: (event: PointerEvent<HTMLElement>) => void;
-  onPointerUp: (event: PointerEvent<HTMLElement>) => void;
-  onPointerCancel: (event: PointerEvent<HTMLElement>) => void;
   onClick: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /** Lets the thumb be dragged. A plain click is left to the label, so it works before any script has run. */
 export function useDrag(input: RefObject<HTMLInputElement | null>): DragHandlers {
-  const grip = useRef<Grip | null>(null);
   const swallow = useRef(false);
-
-  const release = (face: HTMLElement): Grip | null => {
-    const held = grip.current;
-    grip.current = null;
-    face.removeAttribute("data-anwyn-held");
-    face.style.removeProperty("--anwyn-switch-at");
-    return held;
-  };
+  const follow = useFollow();
 
   return {
     onPointerDown(event) {
@@ -38,8 +27,7 @@ export function useDrag(input: RefObject<HTMLInputElement | null>): DragHandlers
       const box = input.current;
       if (!box || box.disabled || event.button !== 0) return;
       const face = event.currentTarget;
-      grip.current = {
-        id: event.pointerId,
+      const held: Grip = {
         x: event.clientX,
         was: box.checked,
         // The face is 2.75 wide and the thumb travels 1.125 of it.
@@ -48,35 +36,24 @@ export function useDrag(input: RefObject<HTMLInputElement | null>): DragHandlers
         at: box.checked ? 1 : 0,
         moved: false,
       };
-    },
-    onPointerMove(event) {
-      const held = grip.current;
-      if (held?.id !== event.pointerId) return;
-      // Let go somewhere else before it became a drag, so no pointerup came here.
-      if (event.buttons === 0) {
-        release(event.currentTarget);
-        return;
-      }
-      const face = event.currentTarget;
-      const dx = (event.clientX - held.x) * held.sign;
-      if (!held.moved) {
-        if (Math.abs(dx) < 3) return;
-        held.moved = true;
-        if ("setPointerCapture" in face) face.setPointerCapture(event.pointerId);
-      }
-      held.at = dragged(held.was, dx, held.travel);
-      face.setAttribute("data-anwyn-held", "");
-      face.style.setProperty("--anwyn-switch-at", String(held.at));
-    },
-    onPointerUp(event) {
-      if (grip.current?.id !== event.pointerId) return;
-      const held = release(event.currentTarget);
-      if (!held?.moved) return;
-      swallow.current = true;
-      if (lands(held.at, held.was) !== input.current?.checked) input.current?.click();
-    },
-    onPointerCancel(event) {
-      release(event.currentTarget);
+      const move = ({ clientX, pointerId }: globalThis.PointerEvent): void => {
+        const dx = (clientX - held.x) * held.sign;
+        if (!held.moved) {
+          if (Math.abs(dx) < 3) return;
+          held.moved = true;
+          if ("setPointerCapture" in face) face.setPointerCapture(pointerId);
+        }
+        held.at = dragged(held.was, dx, held.travel);
+        face.setAttribute("data-anwyn-held", "");
+        face.style.setProperty("--anwyn-switch-at", String(held.at));
+      };
+      follow(event.pointerId, move, (_, cancelled) => {
+        face.removeAttribute("data-anwyn-held");
+        face.style.removeProperty("--anwyn-switch-at");
+        if (cancelled || !held.moved) return;
+        swallow.current = true;
+        if (lands(held.at, held.was) !== box.checked) box.click();
+      });
     },
     onClick(event) {
       // The click that ends a drag would undo it.

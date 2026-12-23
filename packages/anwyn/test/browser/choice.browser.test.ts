@@ -39,6 +39,13 @@ describe("choice in a real browser", () => {
     await page.mouse.move(box.x, y, { steps: 6 });
     await page.mouse.up();
     assert.equal(await input.isChecked(), false);
+    // A quick flick is off the switch by its first move.
+    await page.mouse.move(box.x + 8, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width + 40, y);
+    await page.mouse.up();
+    assert.equal(await input.isChecked(), true);
+    await face.click();
     // Out and back again ends where it began.
     await page.mouse.move(box.x + 8, y);
     await page.mouse.down();

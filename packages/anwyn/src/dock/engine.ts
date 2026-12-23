@@ -62,7 +62,6 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     }
     nav.style.removeProperty("--anwyn-dock-before");
     nav.style.removeProperty("--anwyn-dock-after");
-    nav.style.removeProperty("--anwyn-dock-at");
   };
 
   const draw = (): void => {
@@ -81,7 +80,6 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     }
     nav.style.setProperty("--anwyn-dock-before", `${before}px`);
     nav.style.setProperty("--anwyn-dock-after", `${total - before}px`);
-    nav.style.setProperty("--anwyn-dock-at", `${at + before}px`);
     place(before);
   };
 
