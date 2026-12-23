@@ -2,7 +2,7 @@
 import { useRef, type RefObject } from "react";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { createMotion, type Motion } from "./motion";
-import { lockScroll } from "./scroll-lock";
+import { lockScroll } from "../internal/scroll-lock";
 import type { DialogSide } from "./types";
 
 interface Presence {

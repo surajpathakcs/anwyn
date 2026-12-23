@@ -55,6 +55,11 @@
       "import": "./dist/toast.js"
     },
     "./toast.css": "./dist/toast.css",
+    "./command-menu": {
+      "types": "./dist/command-menu.d.ts",
+      "import": "./dist/command-menu.js"
+    },
+    "./command-menu.css": "./dist/command-menu.css",
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js"

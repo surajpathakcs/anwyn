@@ -1,0 +1,215 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-command) {
+  --anwyn-command-width: 36rem;
+  --anwyn-command-height: 23rem;
+  --anwyn-command-radius: 1.5rem;
+  --anwyn-command-paper: rgb(253 252 250 / 0.94);
+  --anwyn-command-ink: #1f1e1b;
+  --anwyn-command-quiet: #67635b;
+  --anwyn-command-line: rgb(31 30 27 / 0.09);
+  --anwyn-command-mark: rgb(31 30 27 / 0.07);
+  --anwyn-command-shade: rgb(24 22 18 / 0.32);
+
+  @variant anwyn-dark {
+    --anwyn-command-paper: rgb(32 32 30 / 0.92);
+    --anwyn-command-ink: #ecebe8;
+    --anwyn-command-quiet: #a7a49c;
+    --anwyn-command-line: rgb(255 255 255 / 0.1);
+    --anwyn-command-mark: rgb(255 255 255 / 0.09);
+    --anwyn-command-shade: rgb(0 0 0 / 0.55);
+  }
+}
+
+.anwyn-command {
+  position: fixed;
+  /* High enough that the list can grow without the field moving. */
+  inset: max(1rem, 16dvh) 0 auto;
+  box-sizing: border-box;
+  width: min(100vw - 1.5rem, var(--anwyn-command-width));
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--anwyn-command-ink);
+  text-align: start;
+  transform-origin: 50% 0;
+  transition:
+    opacity 180ms ease,
+    scale 320ms cubic-bezier(0.2, 1.1, 0.3, 1),
+    translate 320ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.anwyn-command::backdrop {
+  background: var(--anwyn-command-shade);
+  transition: opacity 220ms ease;
+}
+@starting-style {
+  .anwyn-command[open] {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -0.75rem;
+  }
+  .anwyn-command[open]::backdrop {
+    opacity: 0;
+  }
+}
+.anwyn-command[data-leaving] {
+  opacity: 0;
+  scale: 0.98;
+  pointer-events: none;
+  transition-duration: 130ms;
+}
+.anwyn-command[data-leaving]::backdrop {
+  opacity: 0;
+  transition-duration: 130ms;
+}
+
+.anwyn-command-panel {
+  overflow: clip;
+  border-radius: var(--anwyn-command-radius);
+  background: var(--anwyn-command-paper);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-command-line),
+    0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.4);
+}
+.anwyn-command-field {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-inline: 1.375rem;
+  border-bottom: 1px solid var(--anwyn-command-line);
+}
+.anwyn-command-field > svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--anwyn-command-quiet);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.anwyn-command-field > input {
+  flex: 1;
+  min-width: 0;
+  height: 4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none; /* it's always the one with the focus, and the caret says so */
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.anwyn-command-field > input::placeholder {
+  color: var(--anwyn-command-quiet);
+  opacity: 1;
+}
+
+.anwyn-command-list {
+  position: relative;
+  box-sizing: border-box;
+  max-height: min(var(--anwyn-command-height), 100dvh - max(1rem, 16dvh) - 5.5rem);
+  padding: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.anwyn-command-list::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-command-mark {
+  position: absolute;
+  inset: 0 0.5rem auto;
+  height: var(--anwyn-mark-height);
+  translate: 0 var(--anwyn-mark-top);
+  border-radius: calc(var(--anwyn-command-radius) - 0.5rem);
+  background: var(--anwyn-command-mark);
+  transition:
+    translate 200ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    height 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.anwyn-command-list[data-mark-jumps] > .anwyn-command-mark {
+  transition: none;
+}
+.anwyn-command-group {
+  margin: 0;
+  padding: 0.875rem 0.875rem 0.375rem;
+  color: var(--anwyn-command-quiet);
+  font-size: 0.8125rem;
+}
+.anwyn-command-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-command-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--anwyn-command-quiet);
+}
+.anwyn-command-row[aria-selected="true"] > .anwyn-command-icon {
+  color: var(--anwyn-command-ink);
+}
+.anwyn-command-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-command-label > mark {
+  background: none;
+  color: inherit;
+  font-weight: 650;
+}
+.anwyn-command-hint {
+  flex: none;
+  color: var(--anwyn-command-quiet);
+  font-size: 0.8125rem;
+}
+.anwyn-command-empty {
+  margin: 0;
+  padding: 2.25rem 1rem;
+  color: var(--anwyn-command-quiet);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-command,
+  .anwyn-command::backdrop,
+  .anwyn-command-mark {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .anwyn-command-panel {
+    background: linear-gradient(var(--anwyn-command-paper) 0 0), Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-command-panel {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-command-mark {
+    border: 2px solid Highlight;
+    box-sizing: border-box;
+  }
+}

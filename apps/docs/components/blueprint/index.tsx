@@ -3,6 +3,7 @@ import type { Slug } from "@/content/pieces";
 import { AnatomyBlueprint } from "./anatomy";
 import { BentoBlueprint } from "./bento";
 import { ButtonBlueprint } from "./button";
+import { CommandMenuBlueprint } from "./command-menu";
 import { CounterBlueprint } from "./counter";
 import { DevelopBlueprint } from "./develop";
 import { DialogBlueprint } from "./dialog";
@@ -23,6 +24,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
   dialog: DialogBlueprint,
   toast: ToastBlueprint,
+  "command-menu": CommandMenuBlueprint,
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,

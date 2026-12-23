@@ -116,6 +116,26 @@ toast.follow(save(), { busy: "Saving", done: "Saved", failed: "Couldn't save" })
 
 [Options, styling and accessibility →](https://anwyn.surajpathak.com/toast)
 
+### Command menu
+
+Everything your site can do, a few letters away. It opens with Ctrl K or ⌘ K, finds by words, initials or keywords, and works from the keyboard throughout.
+
+```tsx
+import { CommandMenu } from "anwyn/command-menu";
+import "anwyn/command-menu.css";
+
+<CommandMenu
+  open={open}
+  onOpenChange={setOpen}
+  commands={[
+    { id: "home", label: "Go home", onSelect: () => router.push("/") },
+    { id: "dark", label: "Dark mode", keywords: "theme night", onSelect: goDark },
+  ]}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/command-menu)
+
 ### Bento
 
 A grid of cards of different sizes under one light, which follows the mouse from card to card. Give a card `detail` and it opens to fill the screen.

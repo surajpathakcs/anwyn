@@ -15,6 +15,7 @@ import { Tabs } from "../../dist/tabs.js";
 import { Bento, BentoCard } from "../../dist/bento.js";
 import { Dialog, type DialogSide } from "../../dist/dialog.js";
 import { toast, Toaster } from "../../dist/toast.js";
+import { CommandMenu } from "../../dist/command-menu.js";
 import { Sortable } from "../../dist/sortable.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
@@ -84,6 +85,19 @@ function Says(): ReactNode {
   );
 }
 
+const commands = Array.from({ length: 30 }, (_, i) => ({
+  id: String(i),
+  label: `Place ${i + 1}`,
+  group: i < 15 ? "Near" : "Far",
+  onSelect: () => {
+    document.title = `Place ${i + 1}`;
+  },
+}));
+function Finds(): ReactNode {
+  const [open, setOpen] = useState(false);
+  return <CommandMenu commands={commands} open={open} onOpenChange={setOpen} />;
+}
+
 function Places(): ReactNode {
   const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
   return (
@@ -98,6 +112,7 @@ function Places(): ReactNode {
 const pieces = {
   dialog: Asks,
   toast: Says,
+  "command-menu": Finds,
   bento: Cards,
   sortable: Places,
   button: Button,

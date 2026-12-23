@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactElement } from "react";
 import { useIsoLayoutEffect } from "../internal/ref";
+import { whenStill } from "../internal/still";
 import type { Lie } from "./arrange";
 import { Mark } from "./mark";
 import type { Message } from "./store";
@@ -43,8 +44,7 @@ export function Card({ message, lie, order, waiting, closeLabel, onHeight }: Car
   useEffect(() => {
     if (!leaving || !item.current) return;
     let current = true;
-    const moves = item.current.getAnimations({ subtree: true }).map((move) => move.finished);
-    void Promise.allSettled(moves).then(() => {
+    void whenStill(item.current).then(() => {
       if (current) store.drop(id);
     });
     return () => {

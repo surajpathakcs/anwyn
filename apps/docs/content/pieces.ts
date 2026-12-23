@@ -2,6 +2,7 @@ export type Slug =
   | "button"
   | "dialog"
   | "toast"
+  | "command-menu"
   | "page-transition"
   | "tabs"
   | "counter"
@@ -33,6 +34,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "toast",
     name: "Toast",
     blurb: "Messages that stack, spread out to be read, and turn from saving into saved. Throw one off the side.",
+  },
+  {
+    slug: "command-menu",
+    name: "Command menu",
+    blurb: "Everything your site can do, a few letters away. Ctrl K, type, Enter.",
   },
   {
     slug: "page-transition",
