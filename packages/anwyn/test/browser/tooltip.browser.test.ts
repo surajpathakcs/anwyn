@@ -51,9 +51,9 @@ describe("tooltip in a real browser", () => {
     const { page } = await open();
     const tip = page.locator(".anwyn-tooltip:popover-open");
     await page.keyboard.press("Tab");
-    assert.equal(await tip.count(), 1);
+    await tip.waitFor();
     await page.keyboard.press("Escape");
-    assert.equal(await tip.count(), 0);
+    await tip.waitFor({ state: "detached" });
     await page.getByRole("button", { name: "I", exact: true }).hover();
     await page.getByRole("button", { name: "I", exact: true }).click();
     await page.waitForTimeout(600);

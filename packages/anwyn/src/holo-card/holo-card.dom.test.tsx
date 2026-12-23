@@ -24,6 +24,26 @@ const flush = async () => {
   });
 };
 
+describe("HoloCard", () => {
+  afterEach(cleanup);
+
+  it("has its foil on words and not on a picture, unless told", () => {
+    const foil = () => document.querySelector(".anwyn-hc-holo") !== null;
+    const { rerender } = render(<HoloCard>Ember</HoloCard>);
+    assert.ok(foil());
+    rerender(<HoloCard foil={false}>Ember</HoloCard>);
+    assert.ok(!foil());
+    rerender(<HoloCard picture={<img src="a.jpg" alt="" />}>Ember</HoloCard>);
+    assert.ok(!foil());
+    rerender(
+      <HoloCard foil picture={<img src="a.jpg" alt="" />}>
+        Ember
+      </HoloCard>,
+    );
+    assert.ok(foil());
+  });
+});
+
 describe("HoloHand", () => {
   beforeEach(() => {
     resetStubs();

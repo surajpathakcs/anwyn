@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode, createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, createEvent, fireEvent, render } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, resize, setMedia } from "../../test/stubs";
 import { Develop, type DevelopPhoto } from "./index";
 import { scatter } from "./scatter";
@@ -163,24 +163,43 @@ describe("Develop", () => {
     assert.equal(fireEvent.keyDown(buttons[0], { key: "ArrowRight" }), true);
   });
 
+  /** A pointer event on the frames' clock. */
+  const point = (type: "Down" | "Move" | "Up", el: Element, clientX: number): void => {
+    const init = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, clientX, clientY: 60 };
+    const event = createEvent[`pointer${type}`](el, init);
+    Object.defineProperty(event, "timeStamp", { value: performance.now() });
+    fireEvent(el, event);
+  };
+
   it("follows a mouse drag and slides on after the release", () => {
     const { container } = render(<Develop photos={five} />);
     const { buttons } = lay(container);
     const b = buttons[0];
     const start = translateX(b) || 0;
-    const init = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0 };
-    fireEvent.pointerDown(b, { ...init, clientX: 50, clientY: 60 });
+    point("Down", b, 50);
     assert.ok(b.hasAttribute("data-anwyn-held"));
     for (let i = 1; i <= 6; i++) {
       frames.run(1);
-      fireEvent.pointerMove(b, { ...init, clientX: 50 + i * 20, clientY: 60 });
+      point("Move", b, 50 + i * 20);
     }
     frames.run(1);
-    fireEvent.pointerUp(b, init);
+    point("Up", b, 170);
     assert.ok(!b.hasAttribute("data-anwyn-held"));
     frames.run(120);
     assert.ok(translateX(b) - start > 120, b.style.transform);
     assert.equal(frames.pending(), 0);
+  });
+
+  it("throws a photo flicked with a single move, let go before the next frame", () => {
+    const { container } = render(<Develop photos={five} />);
+    const b = lay(container).buttons[0];
+    const start = translateX(b) || 0;
+    point("Down", b, 50);
+    frames.run(1);
+    point("Move", b, 110);
+    point("Up", b, 110);
+    frames.run(120);
+    assert.ok(translateX(b) - start > 60, b.style.transform);
   });
 
   it("with reduced motion shows everything developed and schedules no frames", () => {

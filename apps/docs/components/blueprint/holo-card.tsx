@@ -13,7 +13,7 @@ const LEADERS: [string, [number, number], number][] = [
   ["bg", [108, 115], 150],
   ["face · your content", [120, 105], 136],
   ["sheen", [132, 95], 122],
-  ["foil · hard-light", [144, 85], 108],
+  ["foil · color-dodge", [144, 85], 108],
   ["glare · overlay", [156, 75], 94],
 ];
 

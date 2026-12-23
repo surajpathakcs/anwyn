@@ -7,14 +7,16 @@ export interface HoloCardProps extends Omit<ComponentPropsWithRef<"div">, "child
   picture?: ReactNode;
   /** The card's name. In a HoloHand, screen readers announce it when the card is held up. */
   label?: string;
-  /** The foil's colours, as any CSS colours, at least two. Default: a soft pearl. */
+  /** The rainbow foil and its sheen. It suits a card of words; on a photograph it gets in the way. Default true, or false with a `picture`. */
+  foil?: boolean;
+  /** The foil's colours, as any CSS colours, at least two. Default: orange, pink, violet, blue and cream. */
   palette?: readonly string[];
   /** How far it tilts toward the pointer, in degrees, or false to keep it flat (the foil still follows the pointer). Default 11. */
   tilt?: number | false;
 }
 
 export interface HoloScreenProps extends ComponentPropsWithRef<"div"> {
-  /** What shows through the squares: any CSS background. Default: a drift of moss greens. */
+  /** What shows through the squares: any CSS background. Default: a violet-to-pink gradient with a peach glow. */
   background?: string;
 }
 

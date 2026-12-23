@@ -26,6 +26,7 @@ import type { HoloCardProps } from "./types";
 export function HoloCard({
   children,
   picture,
+  foil: foiled = !picture,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the label is read by HoloHand from this element's props; it must not reach the DOM
   label: _label,
   palette,
@@ -92,9 +93,9 @@ export function HoloCard({
     >
       <div className="anwyn-hc-card">
         {picture ? <div className="anwyn-hc-picture">{picture}</div> : null}
-        <div className="anwyn-hc-sheen" aria-hidden />
+        {foiled ? <div className="anwyn-hc-sheen" aria-hidden /> : null}
         <div className="anwyn-hc-face">{children}</div>
-        <div className="anwyn-hc-holo" aria-hidden />
+        {foiled ? <div className="anwyn-hc-holo" aria-hidden /> : null}
         <div className="anwyn-hc-glare" aria-hidden />
       </div>
     </div>

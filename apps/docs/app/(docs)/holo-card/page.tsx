@@ -4,27 +4,19 @@ import "anwyn/holo-card.css";
 
 import { Blueprint, C, Code, DocHeader, DocPage, Table, Install, h2, h3, p } from "@/components/doc";
 import { HoloCardPlayground } from "./playground";
+import { SkillFace, skills } from "./skill-card";
 
 export const metadata: Metadata = {
   title: "Holo card",
   description: "Holographic trading cards with your content on them, alone or as a hand you can hold up.",
 };
 
-/* Sample data. In your app this comes from wherever your content lives. */
-const places = [
-  { id: "ridge", name: "The Ridge", about: "Cloud by noon, most days.", photo: "p1018" },
-  { id: "falls", name: "The Falls", about: "Loudest in the spring thaw.", photo: "p1039" },
-  { id: "valley", name: "The Valley", about: "Still water before breakfast.", photo: "p1043" },
-  { id: "stacks", name: "The Stacks", about: "Best seen from the cliff path.", photo: "p1050" },
-  { id: "summit", name: "The Summit", about: "Two days up, one day down.", photo: "p29" },
-];
-
 export default function HoloCardPage() {
   return (
     <DocPage>
       <DocHeader name="Holo card">
-        Collector&apos;s cards with your pictures and words on them. They tilt toward the pointer and the foil follows
-        it. Use one on its own, or deal a hand of them and hold one up to look at.
+        Holographic trading cards with your content on them. They tilt toward the pointer and the foil follows it. Use
+        one on its own, or deal a hand of them and hold one up to look at.
       </DocHeader>
 
       <p className="mt-10 text-sm text-muted">
@@ -32,10 +24,9 @@ export default function HoloCardPage() {
         <span className="hidden lg:inline">Hover a card, click to hold it up.</span>
       </p>
       <HoloHand className="mt-2">
-        {places.map(({ id, name, about, photo }) => (
-          <HoloCard key={id} label={name} picture={<img src={`/samples/${photo}.jpg`} alt="" />}>
-            <h3 className="text-[2em] font-medium leading-tight tracking-[-0.025em]">{name}</h3>
-            <p className="mt-[0.25em] text-[1.15em] leading-snug text-white/80">{about}</p>
+        {skills.map((skill, i) => (
+          <HoloCard key={skill.id} label={skill.name}>
+            <SkillFace skill={skill} at={i} />
           </HoloCard>
         ))}
       </HoloHand>
@@ -53,8 +44,8 @@ export default function HoloCardPage() {
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-foreground/85">
         <li>
-          <C>HoloCard</C> is the card: the tilt, the pearl foil and glare that follow the pointer, a thin foil edge and
-          a sheen that drifts on its own. Whatever you put inside it is its face.
+          <C>HoloCard</C> is the card: the tilt, the rainbow foil and glare that follow the pointer, a thin foil edge
+          and a sheen that drifts on its own. Whatever you put inside it is its face.
         </li>
         <li>
           <C>HoloScreen</C> is an optional panel for the face: a drifting gradient seen through a grid of small squares.
@@ -95,16 +86,17 @@ export function ProfileCard() {
         Map your data to cards, as you would to anything else. Give each a <C>key</C> and a <C>label</C>.
       </p>
       <Code>{`
-import { HoloCard, HoloHand } from "anwyn/holo-card";
+import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
-export function Places({ places }) {
+export function Skills({ skills }) {
   return (
     <HoloHand>
-      {places.map((place) => (
-        <HoloCard key={place.id} label={place.name} picture={<img src={place.photo} alt="" />}>
-          <h3>{place.name}</h3>
-          <p>{place.about}</p>
+      {skills.map((skill) => (
+        <HoloCard key={skill.id} label={skill.name}>
+          <h3>{skill.name}</h3>
+          <HoloScreen background={skill.art}>{skill.icon}</HoloScreen>
+          <p>{skill.tools.join(" · ")}</p>
         </HoloCard>
       ))}
     </HoloHand>
@@ -112,9 +104,30 @@ export function Places({ places }) {
 }
 `}</Code>
       <p className={p}>
-        The cards in the hand above are exactly that: five rows of sample data, with the words sized by Tailwind. The
-        fan keeps its width and curve however many cards you give it.
+        The cards in the hand above are exactly that: five rows of sample data and one small component for their face,
+        laid out with Tailwind. The fan keeps its width and curve however many cards you give it.
       </p>
+
+      <h3 className={h3}>With a picture</h3>
+      <p className={p}>
+        <C>picture</C> fills the card with a photograph, and your words gather at its foot. The foil stays off, since it
+        gets in a photograph&apos;s way; the tilt and the light stay. Set <C>foil</C> to turn it on or off on any card.
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-6 text-[9px] sm:text-[11px]">
+        <HoloCard picture={<img src="/samples/p1018.jpg" alt="" />}>
+          <p className="text-[2em] font-medium leading-tight tracking-[-0.025em]">The Ridge</p>
+          <p className="mt-[0.25em] text-[1.15em] text-white/80">Cloud by noon, most days.</p>
+        </HoloCard>
+        <HoloCard picture={<img src="/samples/p1039.jpg" alt="" />}>
+          <p className="text-[2em] font-medium leading-tight tracking-[-0.025em]">The Falls</p>
+          <p className="mt-[0.25em] text-[1.15em] text-white/80">Loudest in the spring thaw.</p>
+        </HoloCard>
+      </div>
+      <Code>{`
+<HoloCard picture={<img src="/ridge.jpg" alt="" />}>
+  <h3>The Ridge</h3>
+</HoloCard>
+`}</Code>
 
       <h3 className={h3}>Sizing</h3>
       <p className={p}>
@@ -145,11 +158,18 @@ export function Places({ places }) {
             "An image or video that fills the card. What's on the face then sits at its foot.",
           ],
           [
+            <C key="t">foil</C>,
+            <C key="d">true</C>,
+            <>
+              The rainbow foil and its sheen. Off by default with a <C>picture</C>.
+            </>,
+          ],
+          [
             <C key="t">label</C>,
             "",
             "The card's name. In a hand, screen readers announce it when the card is held up.",
           ],
-          [<C key="t">palette</C>, "a soft pearl", "The foil's colours, any CSS colours, at least two."],
+          [<C key="t">palette</C>, "orange to cream", "The foil's colours, any CSS colours, at least two."],
           [
             <C key="t">tilt</C>,
             <C key="d">11</C>,
@@ -165,7 +185,7 @@ export function Places({ places }) {
         head={["Prop", "Default", "What it does"]}
         rows={[
           [<C key="t">children</C>, "", "What's on the screen, centred. It shifts a little against the pointer."],
-          [<C key="t">background</C>, "moss greens", "What shows through the squares: any CSS background."],
+          [<C key="t">background</C>, "violet to pink", "What shows through the squares: any CSS background."],
           ["…", "", "Any other div props."],
         ]}
       />
@@ -197,21 +217,16 @@ export function Places({ places }) {
       <Table
         head={["Variable", "Default", "What it sets"]}
         rows={[
-          [<C key="v">--anwyn-hc-bg</C>, "warm graphite", "The card's background: any CSS background."],
-          [<C key="v">--anwyn-hc-text</C>, <C key="d">#f6f3ec</C>, "The colour of its text."],
+          [<C key="v">--anwyn-hc-bg</C>, "deep violet", "The card's background: any CSS background."],
+          [<C key="v">--anwyn-hc-text</C>, <C key="d">#f4eeff</C>, "The colour of its text."],
           [<C key="v">--anwyn-hc-radius</C>, <C key="d">1.3em</C>, "Its corners."],
           [<C key="v">--anwyn-hc-padding</C>, <C key="d">1.4em 1.3em 1.2em</C>, "The space around its face."],
           [<C key="v">--anwyn-hc-width</C>, <C key="d">25em</C>, "Its width. The height follows at 5 : 7."],
-          [<C key="v">--anwyn-hc-foil-strength</C>, <C key="d">0.38</C>, "How strongly the foil shows."],
-          [
-            <C key="v">--anwyn-hc-foil-blend</C>,
-            <C key="d">hard-light</C>,
-            "How the foil lies on the card: any blend mode.",
-          ],
-          [<C key="v">--anwyn-hc-edge</C>, "champagne", "The colour the foil edge catches."],
+          [<C key="v">--anwyn-hc-foil-strength</C>, <C key="d">0.42</C>, "How strongly the foil shows."],
+          [<C key="v">--anwyn-hc-edge</C>, "warm orange", "The colour the foil edge catches."],
           [
             <C key="v">--anwyn-hc-grid</C>,
-            <C key="d">#24231f</C>,
+            <C key="d">#0e0b1f</C>,
             "The lines between a screen's squares. Match it to your card's background.",
           ],
           [
@@ -236,7 +251,7 @@ export function Places({ places }) {
             <C key="d">Canvas</C>,
             "The gap inside the focus ring: your page's background.",
           ],
-          [<C key="v">--anwyn-hh-backdrop</C>, "dim graphite", "Behind a held card."],
+          [<C key="v">--anwyn-hh-backdrop</C>, "dim violet", "Behind a held card."],
           [<C key="v">--anwyn-hh-hint</C>, "white at 60%", "The hint under a held card."],
         ]}
       />

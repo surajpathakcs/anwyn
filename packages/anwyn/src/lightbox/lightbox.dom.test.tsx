@@ -100,7 +100,8 @@ describe("Lightbox", () => {
     fireEvent.pointerUp(stage, { pointerId: 1, button: 0, clientX: 100, clientY: 400 });
     assert.deepEqual(asked, [null]);
     assert.equal(stage.style.getPropertyValue("--anwyn-lightbox-y"), "300px");
-    await settle();
+    // It goes back on a timer of no length, set before this one.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
     assert.equal(stage.style.getPropertyValue("--anwyn-lightbox-y"), "");
   });
 });

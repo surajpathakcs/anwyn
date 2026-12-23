@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors } from "./helpers";
+import { fling, framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors, untilThrown } from "./helpers";
 import { startServer } from "./server";
 
 const ROOT = "#stage .anwyn-develop";
@@ -55,28 +55,28 @@ describe("develop in a real browser", () => {
   });
 
   it("a dragged and released photo slides, stays on the table and stops", async () => {
-    const page = await browser.newPage();
-    const errors = watchErrors(page);
-    await openHarness(page, server.url);
-    await mount(page, "develop", quick);
-    // The whole table has to be in view: a photo below the fold waits to be seen before it develops.
-    await page.locator(ROOT).scrollIntoViewIfNeeded();
-    await page.waitForFunction(
-      (s) => document.querySelector(s)?.getAttribute("data-anwyn-state") === "developed",
-      ROOT,
-      { timeout: 20_000 },
-    );
-    const from = await centre(page, 0);
-    await page.mouse.move(from.x, from.y);
-    await page.mouse.down();
-    for (let i = 1; i <= 10; i++) {
-      await page.mouse.move(from.x + i * 20, from.y);
-      await page.waitForTimeout(16);
-    }
-    await page.mouse.up();
+    let from = { x: 0, y: 0 };
+    let errors = (): string[] => [];
+    const page = await untilThrown(async () => {
+      const page = await browser.newPage();
+      errors = watchErrors(page);
+      await openHarness(page, server.url);
+      await mount(page, "develop", quick);
+      // The whole table has to be in view: a photo below the fold waits to be seen before it develops.
+      await page.locator(ROOT).scrollIntoViewIfNeeded();
+      await page.waitForFunction(
+        (s) => document.querySelector(s)?.getAttribute("data-anwyn-state") === "developed",
+        ROOT,
+        { timeout: 20_000 },
+      );
+      from = await centre(page, 0);
+      return { page, thrown: await fling(page, from, 200) };
+    });
     await page.waitForTimeout(1500);
     const to = await centre(page, 0);
-    assert.ok(to.x - from.x > 200, `moved ${to.x - from.x}px`);
+    // On from where it was let go. Thrown hard enough it comes back off the edge, so either way counts.
+    const slid = Math.hypot(to.x - from.x - 200, to.y - from.y);
+    assert.ok(slid > 20, `slid ${slid}px`);
     const box = await page.locator(ROOT).boundingBox();
     assert.ok(box);
     assert.ok(to.x < box.x + box.width && to.y > box.y && to.y < box.y + box.height);

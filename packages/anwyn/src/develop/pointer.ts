@@ -63,7 +63,7 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
     touchBlocker = null;
   }
 
-  function pickUp(i: number, id: number, clientX: number, clientY: number, touch: boolean): void {
+  function pickUp(i: number, id: number, clientX: number, clientY: number, time: number, touch: boolean): void {
     onPickUp();
     measure(desk);
     readRect(desk);
@@ -73,6 +73,8 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
     cx = clientX;
     cy = clientY;
     trail.clear();
+    // Where it began counts too: a flick can be a single move.
+    trail.push(cx, cy, time);
     const dx = cx - desk.rectL - x[i];
     const dy = cy - desk.rectT - y[i];
     const a = rot[i] * DEG;
@@ -94,17 +96,18 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
     }
   }
 
-  function release(): void {
+  function release(t = performance.now()): void {
     const i = heldIdx;
     if (i < 0) return;
+    // A quick hand lets go before the next frame: go the last stretch now.
+    if (!still) drag(0, t);
     heldIdx = -1;
     heldId = -1;
     releaseScroll();
     dropTouchBlocker();
-    const t = performance.now();
     trail.measure(t);
     motion.endHold(i);
-    if (still || trail.count === 0) {
+    if (still) {
       vx[i] = vy[i] = spin[i] = 0;
       return;
     }
@@ -162,13 +165,13 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
         if (idx < 0) return;
         pendingIdx = -1;
         pendingId = -1;
-        pickUp(idx, id, lastTouchX, lastTouchY, true);
+        pickUp(idx, id, lastTouchX, lastTouchY, performance.now(), true);
       }, 350);
       lastTouchX = e.clientX;
       lastTouchY = e.clientY;
       return;
     }
-    pickUp(i, e.pointerId, e.clientX, e.clientY, e.pointerType === "touch");
+    pickUp(i, e.pointerId, e.clientX, e.clientY, e.timeStamp, e.pointerType === "touch");
   };
 
   const move = (e: PointerEvent): void => {
@@ -182,14 +185,14 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
         const idx = pendingIdx;
         const id = pendingId;
         clearPending();
-        pickUp(idx, id, e.clientX, e.clientY, true);
+        pickUp(idx, id, e.clientX, e.clientY, e.timeStamp, true);
       } else if (d >= 8) clearPending();
       return;
     }
     if (heldIdx < 0 || e.pointerId !== heldId) return;
     cx = e.clientX;
     cy = e.clientY;
-    trail.push(cx, cy, performance.now());
+    trail.push(cx, cy, e.timeStamp);
     if (still) {
       const i = heldIdx;
       const a = rot[i] * DEG;
@@ -207,7 +210,7 @@ export function createPointerInput(desk: Desk, motion: Motion, onPickUp: () => v
       clearPending();
       return;
     }
-    if (heldIdx >= 0 && e.pointerId === heldId) release();
+    if (heldIdx >= 0 && e.pointerId === heldId) release(e.timeStamp);
   };
 
   return {
