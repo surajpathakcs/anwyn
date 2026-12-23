@@ -2,7 +2,7 @@ import type { Slug } from "./pieces";
 
 /** What else people might call each piece, for the docs' search. */
 export const searchWords: Record<Slug, string> = {
-  button: "cta press magnetic glass liquid arrow slide confirm loading",
+  button: "like heart cta press magnetic glass liquid arrow slide confirm loading",
   liquid: "hero distortion webgl shader headline fluid water",
   dialog: "modal popup sheet overlay window",
   input: "field text form password label validation otp code",

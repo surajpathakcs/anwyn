@@ -50,6 +50,29 @@
   }
 }
 
+:root[data-anwyn-page="bend"]::view-transition-old(root) {
+  animation-name: anwyn-page-leave;
+}
+:root[data-anwyn-page="bend"]::view-transition-new(root) {
+  animation-name: anwyn-page-bend;
+}
+@keyframes anwyn-page-leave {
+  to {
+    transform: translateY(-28%);
+    opacity: 0.35;
+  }
+}
+/* Its own top edge is bent as well, by the same pull. */
+@keyframes anwyn-page-bend {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 round 50% 50% 0 0 / 16vh 16vh 0 0);
+  }
+  to {
+    clip-path: inset(0 round 50% 50% 0 0 / 0 0 0 0);
+  }
+}
+
 :root[data-anwyn-page="open"]::view-transition-old(root) {
   animation-name: anwyn-page-lift;
 }

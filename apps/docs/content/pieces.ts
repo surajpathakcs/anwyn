@@ -33,7 +33,8 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
   {
     slug: "button",
     name: "Button",
-    blurb: "Nine buttons worth pressing: one that rolls, one that lets go a drop, clear glass, hold, slide and more.",
+    blurb:
+      "Ten buttons worth pressing: one that rolls, one that lets go a drop, clear glass, a like that sheds petals and more.",
   },
   {
     slug: "liquid",
@@ -103,7 +104,7 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
   {
     slug: "page-transition",
     name: "Page transition",
-    blurb: "Six ways to move between pages. Put it round your site once; your links stay as they are.",
+    blurb: "Seven ways to move between pages. Put it round your site once; your links stay as they are.",
   },
   {
     slug: "tabs",

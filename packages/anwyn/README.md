@@ -14,7 +14,7 @@ Anwyn needs React 19 or later.
 
 ### Button
 
-Nine buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `LiquidButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton` and `ExpandButton`.
+Ten buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `LiquidButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton`, `LikeButton` and `ExpandButton`.
 
 ```tsx
 import { Button, HoldButton, RollButton } from "anwyn/button";
@@ -31,7 +31,7 @@ Return a promise from `onClick` or `onConfirm` and the button shows a ring, then
 
 ### Page transition
 
-Six ways to move between pages: rise, open, diagonal, sweep, cover and scribble. Put it round your site once and your links stay as they are.
+Seven ways to move between pages: rise, bend, open, diagonal, sweep, cover and scribble. Put it round your site once and your links stay as they are.
 
 ```tsx
 "use client";
@@ -50,7 +50,7 @@ export function Transitions({ children }: { children: React.ReactNode }) {
 }
 ```
 
-[All six, props and browser support →](https://anwyn.surajpathak.com/page-transition)
+[All seven, props and browser support →](https://anwyn.surajpathak.com/page-transition)
 
 ### Tabs
 
@@ -66,7 +66,7 @@ import "anwyn/tabs.css";
     { id: "month", label: "Monthly", content: <Monthly /> },
     { id: "year", label: "Yearly", content: <Yearly /> },
   ]}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tabs)
@@ -79,7 +79,7 @@ Digits that roll like the wheels of a counter, up as the number grows and down a
 import { Counter } from "anwyn/counter";
 import "anwyn/counter.css";
 
-<Counter value={total} format={{ style: "currency", currency: "USD" }} />
+<Counter value={total} format={{ style: "currency", currency: "USD" }} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/counter)
@@ -94,7 +94,7 @@ import "anwyn/liquid.css";
 
 <Liquid text={"Slow\nwater"} src="/loch.jpg">
   <a href="/stay">Come and stay</a>
-</Liquid>
+</Liquid>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/liquid)
@@ -123,7 +123,7 @@ A switch for dark mode. Night spreads over the page from where it stands, and go
 import { ThemeSwitch } from "anwyn/theme-switch";
 import "anwyn/theme-switch.css";
 
-<ThemeSwitch dark={dark} onDarkChange={setDark} />
+<ThemeSwitch dark={dark} onDarkChange={setDark} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/theme-switch)
@@ -150,7 +150,7 @@ A select that opens with the chosen row exactly over the button. Press, slide an
 import { Select } from "anwyn/select";
 import "anwyn/select.css";
 
-<Select label="Room" options={rooms} value={room} onValueChange={setRoom} />
+<Select label="Room" options={rooms} value={room} onValueChange={setRoom} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/select)
@@ -165,7 +165,7 @@ import "anwyn/skeleton.css";
 
 <Skeleton loading={!guest} label="Loading guest">
   <GuestCard guest={guest ?? example} />
-</Skeleton>
+</Skeleton>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/skeleton)
@@ -180,7 +180,7 @@ import "anwyn/selection.css";
 
 <Selection label="Photos" items={photos} keyOf={(p) => p.id} nameOf={(p) => p.title} actions={actions}>
   {(photo) => <img src={photo.src} alt="" />}
-</Selection>
+</Selection>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/selection)
@@ -196,7 +196,7 @@ import "anwyn/compare.css";
 <Compare
   before={{ src: "/before.jpg", alt: "The byre in 1968" }}
   after={{ src: "/after.jpg", alt: "The byre today" }}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/compare)
@@ -213,7 +213,7 @@ import "anwyn/carousel.css";
   {rooms.map((room) => (
     <RoomCard key={room.id} room={room} />
   ))}
-</Carousel>
+</Carousel>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/carousel)
@@ -242,7 +242,7 @@ import "anwyn/swipe-row.css";
 
 <SwipeRow end={[{ id: "delete", label: "Delete", colour: "danger", onSelect: remove }]}>
   <Message message={message} />
-</SwipeRow>
+</SwipeRow>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/swipe-row)
@@ -255,7 +255,7 @@ Short messages that stack at the edge of the window, spread out when you point a
 import { toast, Toaster } from "anwyn/toast";
 import "anwyn/toast.css";
 
-<Toaster />
+<Toaster />;
 
 toast("Link copied");
 toast.follow(save(), { busy: "Saving", done: "Saved", failed: "Couldn't save" });
@@ -278,7 +278,7 @@ import "anwyn/command-menu.css";
     { id: "home", label: "Go home", onSelect: () => router.push("/") },
     { id: "dark", label: "Dark mode", keywords: "theme night", onSelect: goDark },
   ]}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/command-menu)
@@ -296,7 +296,7 @@ import "anwyn/bento.css";
     <img src="/fjord.jpg" alt="" />
   </BentoCard>
   <BentoCard title="Four rooms" />
-</Bento>
+</Bento>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/bento)
@@ -318,7 +318,7 @@ import "anwyn/sortable.css";
   removable
 >
   {(place) => <p>{place.name}</p>}
-</Sortable>
+</Sortable>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/sortable)
@@ -392,7 +392,7 @@ A picture made of small squares. Move across it and they blow aside like dust, t
 import { Dust } from "anwyn/dust";
 import "anwyn/dust.css";
 
-<Dust src="/river.jpg" width={900} height={1100} alt="Cliffs above a still river" className="w-full max-w-sm" />
+<Dust src="/river.jpg" width={900} height={1100} alt="Cliffs above a still river" className="w-full max-w-sm" />;
 ```
 
 Pictures from another origin need CORS headers and the `crossOrigin` prop.
@@ -412,7 +412,7 @@ import "anwyn/develop.css";
     { src: "/fjord.jpg", alt: "A long blue fjord", caption: "the fjord, early" },
     { src: "/road.jpg", alt: "A wet road under green cliffs", caption: "road to the pass" },
   ]}
-/>
+/>;
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/develop)
@@ -425,7 +425,7 @@ A picture under still water. Your pointer leaves a wake of ripples that bend the
 import { Pond } from "anwyn/pond";
 import "anwyn/pond.css";
 
-<Pond src="/gorge.jpg" width={900} height={1100} alt="A waterfall in a mossy gorge" className="w-full max-w-sm" />
+<Pond src="/gorge.jpg" width={900} height={1100} alt="A waterfall in a mossy gorge" className="w-full max-w-sm" />;
 ```
 
 Give it children instead of `src` to put the water's surface over any content. Pictures from another origin need CORS headers and the `crossOrigin` prop.
@@ -443,7 +443,7 @@ import "anwyn/letter.css";
 <Letter seal="S">
   <p>Dear reader,</p>
   <p>Write any time.</p>
-</Letter>
+</Letter>;
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/letter)
@@ -456,7 +456,7 @@ The real sun's shadow for a place on Earth, right now. Move across the dial to r
 import { Sundial } from "anwyn/sundial";
 import "anwyn/sundial.css";
 
-<Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
+<Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />;
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/sundial)
@@ -469,7 +469,7 @@ Text that lights up word by word as it scrolls past, and dims again when you scr
 import { LitText } from "anwyn/lit-text";
 import "anwyn/lit-text.css";
 
-<LitText as="h2">The difference between good and great is attention to detail.</LitText>
+<LitText as="h2">The difference between good and great is attention to detail.</LitText>;
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/lit-text)
@@ -484,7 +484,7 @@ import "anwyn/anatomy.css";
 
 <Anatomy>
   <div className="card">{/* your card */}</div>
-</Anatomy>
+</Anatomy>;
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/anatomy)

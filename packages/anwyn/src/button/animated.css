@@ -25,6 +25,7 @@
     .anwyn-button-liquid,
     .anwyn-button-expand,
     .anwyn-button-morph,
+    .anwyn-button-like,
     .anwyn-button-glass,
     .anwyn-button-knob
   ) {
@@ -227,6 +228,89 @@
   .anwyn-button-drawer > span {
     opacity: 1;
     filter: none;
+  }
+}
+
+/* Like: the heart gives under the thumb, fills from its middle, and lets a few petals go. */
+.anwyn-button-like {
+  --anwyn-button-like: #cf4a36;
+  gap: 0.45em;
+  min-width: var(--anwyn-button-height);
+  padding-inline: 0.8em;
+  font-variant-numeric: tabular-nums;
+
+  @variant anwyn-dark {
+    --anwyn-button-like: #ef7a66;
+  }
+}
+.anwyn-button-heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.anwyn-button-heart > svg {
+  width: 1.4em;
+  height: 1.4em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.anwyn-button-heart path {
+  transform-origin: 12px 12.5px;
+}
+.anwyn-button-heart path:last-child {
+  fill: var(--anwyn-button-like);
+  stroke: var(--anwyn-button-like);
+  scale: 0;
+  transition: scale 200ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+.anwyn-button-heart[data-liked="true"] path:last-child {
+  scale: 1;
+  transition: scale 560ms linear(0, 0.3 9%, 0.86 20%, 1.17 31%, 1.2 38%, 1.04 54%, 0.97 67%, 0.985 80%, 1);
+}
+.anwyn-button-petals {
+  position: absolute;
+  z-index: -1; /* behind the number, in front of the button's face */
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.anwyn-button-petals > i {
+  position: absolute;
+  width: var(--size);
+  height: calc(var(--size) * 1.7);
+  margin: calc(var(--size) * -0.85) calc(var(--size) * -0.5);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--anwyn-button-like);
+  opacity: 0;
+  transform: rotate(var(--turn)) translateY(calc(var(--far) * -1));
+  animation: anwyn-button-petal 720ms cubic-bezier(0.1, 0.7, 0.3, 1) calc(90ms + var(--wait));
+}
+.anwyn-button-petals > i:nth-child(3n) {
+  background: color-mix(in oklab, var(--anwyn-button-like), #f3c3a4 60%);
+}
+@keyframes anwyn-button-petal {
+  from {
+    opacity: 1;
+    transform: rotate(var(--turn)) translateY(-0.5em) scale(0.6);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(calc(var(--turn) + 14deg)) translateY(calc(var(--far) * -1)) scale(0.35);
+  }
+}
+.anwyn-button-count[data-rise] {
+  animation: anwyn-button-count 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes anwyn-button-count {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
   }
 }
 

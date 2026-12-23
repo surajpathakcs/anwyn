@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Button">
-        Nine buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and motion
+        Ten buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and motion
         you can change your mind about halfway.
       </DocHeader>
 
@@ -110,6 +110,13 @@ import "anwyn/button.css";`}</Code>
         to minus. You keep the state.
       </p>
       <Code>{`<MorphButton icon="play" label="Play" pressed={playing} onClick={() => setPlaying(!playing)} />`}</Code>
+
+      <h3 className={h3}>Like</h3>
+      <p className={p}>
+        A heart that fills and lets a few petals go when it&apos;s pressed. You keep the state and the number. Set{" "}
+        <C>--anwyn-button-like</C> to change its colour.
+      </p>
+      <Code>{`<LikeButton liked={liked} onLikedChange={setLiked} count={liked ? 129 : 128} />`}</Code>
 
       <h3 className={h3}>Expand</h3>
       <p className={p}>

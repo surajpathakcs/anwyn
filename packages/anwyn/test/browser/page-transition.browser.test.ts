@@ -16,7 +16,7 @@ describe("page transition in a real browser", () => {
     await server.close();
   });
 
-  for (const kind of ["rise", "cover"]) {
+  for (const kind of ["rise", "bend", "cover"]) {
     it(`${kind}: animates to the new page and tidies up`, async () => {
       const page = await browser.newPage();
       const errors = watchErrors(page);

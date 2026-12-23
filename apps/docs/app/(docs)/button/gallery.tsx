@@ -7,6 +7,7 @@ import {
   ExpandButton,
   GlassButton,
   HoldButton,
+  LikeButton,
   LiquidButton,
   MagneticButton,
   MorphButton,
@@ -93,6 +94,11 @@ function Morphs() {
   ));
 }
 
+function Likes() {
+  const [liked, setLiked] = useState(false);
+  return <LikeButton className="text-xl" liked={liked} onLikedChange={setLiked} count={liked ? 129 : 128} />;
+}
+
 /** Every button, live. */
 export function ButtonGallery() {
   return (
@@ -124,6 +130,9 @@ export function ButtonGallery() {
       <Tile name="Morph" hint="Press each one">
         <Morphs />
       </Tile>
+      <Tile name="Like" hint="Press it, then again">
+        <Likes />
+      </Tile>
       <Tile name="Expand" hint="Point at one">
         <div className="flex flex-wrap justify-center gap-2">
           <ExpandButton icon={<Heart />} className="text-lg">
@@ -137,7 +146,7 @@ export function ButtonGallery() {
           </ExpandButton>
         </div>
       </Tile>
-      <Tile name="Button" hint="Press it">
+      <Tile name="Button" hint="Press it" wide>
         <Button className="text-lg" onClick={() => after(1400)}>
           Save changes
         </Button>

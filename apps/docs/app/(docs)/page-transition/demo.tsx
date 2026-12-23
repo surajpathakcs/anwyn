@@ -5,6 +5,7 @@ import type { PageTransitionKind } from "anwyn/page-transition";
 
 const kinds: { kind: PageTransitionKind; name: string }[] = [
   { kind: "rise", name: "Rise" },
+  { kind: "bend", name: "Bend" },
   { kind: "open", name: "Open" },
   { kind: "diagonal", name: "Diagonal" },
   { kind: "sweep", name: "Sweep" },

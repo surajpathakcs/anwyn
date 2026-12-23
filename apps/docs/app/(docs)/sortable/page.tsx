@@ -96,6 +96,7 @@ const [places, setPlaces] = useState(trip);
           { name: "children", type: "(item: T) => ReactNode", children: "Draws an item." },
           { name: "label", type: "string", children: "The list's name for screen readers." },
           { name: "removable", type: "boolean", default: "false", children: "Let items be removed, and brought back." },
+          { name: "empty", type: "ReactNode", optional: true, children: "Shown when nothing is left." },
           { name: "words", type: "SortableWords", optional: true, children: "What it says, for translating." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}

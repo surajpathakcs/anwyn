@@ -34,6 +34,8 @@ export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "ch
   label: string;
   /** Let items be removed, with a moment to undo it. Default false. */
   removable?: boolean;
+  /** Shown in the list's place when nothing is left in it. */
+  empty?: ReactNode;
   words?: SortableWords;
   /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
   theme?: Theme;

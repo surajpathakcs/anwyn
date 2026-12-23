@@ -1,4 +1,5 @@
 // Moves between pictures of the two pages, taken by the browser (the View Transitions API). No React.
+import { bendIn } from "./bend";
 import type { PageTransitionKind } from "./types";
 
 /** The page stands still while it waits for the next one, so it doesn't wait long. */
@@ -23,7 +24,12 @@ export function snapshot(kind: PageTransitionKind, link: Element, go: () => void
     if (await Promise.race([arrived, late])) transition.skipTransition();
   });
   latest = transition;
-  transition.ready.catch(() => undefined); // skipped, by a newer visit or by us
+  transition.ready.then(
+    () => {
+      if (kind === "bend") bendIn(document);
+    },
+    () => undefined, // skipped, by a newer visit or by us
+  );
   void transition.finished.finally(() => {
     if (latest !== transition) return;
     delete root.dataset.anwynPage;

@@ -121,6 +121,18 @@ export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"bu
   tone?: ButtonTone;
 }
 
+export interface LikeButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
+  liked: boolean;
+  /** Called when it's pressed, with what it should become. */
+  onLikedChange: (liked: boolean) => void;
+  /** How many people like it, shown beside the heart. Include this visitor's own when `liked` is true. */
+  count?: number;
+  /** Its name for screen readers. Default "Like". */
+  label?: string;
+  /** How much it asks to be pressed. Default "soft". */
+  tone?: ButtonTone;
+}
+
 interface Confirmed extends Themed {
   /** Called once it's confirmed. Return a promise and the button shows the work. */
   onConfirm: () => unknown;

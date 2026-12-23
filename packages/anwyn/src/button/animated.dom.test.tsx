@@ -7,6 +7,7 @@ import {
   ExpandButton,
   GlassButton,
   HoldButton,
+  LikeButton,
   LiquidButton,
   MagneticButton,
   MorphButton,
@@ -54,6 +55,23 @@ describe("the animated buttons", () => {
     rerender(<MorphButton icon="menu" label="Menu" pressed aria-expanded />);
     assert.equal(button().getAttribute("aria-pressed"), null);
     assert.equal(button().getAttribute("aria-expanded"), "true");
+  });
+
+  it("like says whether it's liked, counts, and lets petals go only when pressed", () => {
+    const heard: boolean[] = [];
+    const like = (liked: boolean, count: number) => (
+      <LikeButton liked={liked} count={count} onLikedChange={(next) => heard.push(next)} />
+    );
+    const petals = (): Element | null => document.querySelector(".anwyn-button-petals");
+    const { rerender } = render(like(true, 8));
+    assert.equal(petals(), null);
+    fireEvent.click(button());
+    rerender(like(false, 7));
+    fireEvent.click(button());
+    rerender(like(true, 8));
+    assert.deepEqual(heard, [false, true]);
+    assert.ok(petals());
+    assert.equal(screen.getByRole("button", { name: "Like, 8" }).getAttribute("aria-pressed"), "true");
   });
 
   it("magnetic follows a mouse in reach, and not with reduced motion", () => {

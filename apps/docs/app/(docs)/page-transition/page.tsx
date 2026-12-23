@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Page transition">
-        Six ways to move between pages. Below is a real little site: choose a transition to play it, or use the
+        Seven ways to move between pages. Below is a real little site: choose a transition to play it, or use the
         site&apos;s own links.
       </DocHeader>
 
@@ -66,10 +66,11 @@ export function Transitions({ children }: { children: React.ReactNode }) {
         current path, and a function that goes to a new one.
       </p>
 
-      <h3 className={h3}>The six kinds</h3>
+      <h3 className={h3}>The seven kinds</h3>
       <dl className="mt-5 grid gap-x-8 gap-y-3 leading-7 sm:grid-cols-[7rem_1fr]">
         {[
           ["rise", "The next page slides up from underneath while the old one sinks back and dims."],
+          ["bend", "It slides up while its pictures bend like paper and settle flat. Headings follow."],
           ["open", "The next page opens out of the link you pressed until it fills the screen."],
           ["diagonal", "The next page is drawn across from a corner, sharpening as it comes."],
           ["sweep", "The old page fades, and the new one is wiped in with a soft edge."],
@@ -92,6 +93,14 @@ export function Transitions({ children }: { children: React.ReactNode }) {
       <Code>{`<Link href="/work/skye" data-anwyn-page="open">Skye</Link>
 <Link href="/legal" data-anwyn-page="none">Terms</Link>`}</Code>
 
+      <h3 className={h3}>Choosing what bends</h3>
+      <p className={p}>
+        Bend finds the pictures on the new page by itself. Mark anything else that should bend, such as a card, or leave
+        a picture out.
+      </p>
+      <Code>{`<div data-anwyn-bend>…</div>
+<img data-anwyn-bend="none" src="/map.png" alt="Map" />`}</Code>
+
       <h2 className={h2}>Props</h2>
       <PropsTable
         rows={[
@@ -99,7 +108,7 @@ export function Transitions({ children }: { children: React.ReactNode }) {
           { name: "navigate", type: "(href: string) => void", children: "Goes to a page, such as your router's push." },
           {
             name: "kind",
-            type: '"rise" | "open" | "diagonal" | "sweep" | "cover" | "scribble"',
+            type: '"rise" | "bend" | "open" | "diagonal" | "sweep" | "cover" | "scribble"',
             default: '"rise"',
             children: "How pages arrive.",
           },
@@ -137,8 +146,8 @@ export function Transitions({ children }: { children: React.ReactNode }) {
       <h2 className={h2}>Notes</h2>
       <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-foreground/85">
         <li>
-          Rise, Open, Diagonal and Sweep use the browser&apos;s View Transitions. Where they&apos;re missing, pages
-          simply change. Cover and Scribble work everywhere.
+          Rise, Bend, Open, Diagonal and Sweep use the browser&apos;s View Transitions. Where they&apos;re missing,
+          pages simply change. Cover and Scribble work everywhere.
         </li>
         <li>
           The old page stands still while the next one loads. If that takes longer than 1.5 seconds the animation is

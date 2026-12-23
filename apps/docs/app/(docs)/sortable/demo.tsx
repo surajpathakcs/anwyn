@@ -54,6 +54,19 @@ export function SortableDemo() {
           keyOf={(stop) => stop.id}
           nameOf={(stop) => stop.name}
           removable
+          empty={
+            <div className="grid justify-items-center gap-1 rounded-[1.1rem] border border-dashed border-muted/40 px-6 py-10 text-center">
+              <p className="font-medium tracking-tight">Nowhere to go</p>
+              <p className="text-sm text-muted">Every place is off the list.</p>
+              <button
+                type="button"
+                onClick={() => setStops(trip)}
+                className="mt-4 min-h-11 rounded-full bg-foreground px-5 text-sm font-medium text-background"
+              >
+                Start again
+              </button>
+            </div>
+          }
         >
           {(stop) => (
             <div className="flex items-center gap-4 py-2.5">

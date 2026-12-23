@@ -1,7 +1,7 @@
 // Which clicks are a visit to another page of this site. No React.
 import type { PageTransitionKind } from "./types";
 
-const KINDS: readonly string[] = ["rise", "open", "diagonal", "sweep", "cover", "scribble"];
+const KINDS: readonly string[] = ["rise", "bend", "open", "diagonal", "sweep", "cover", "scribble"];
 const isKind = (value: string | undefined): value is PageTransitionKind => value !== undefined && KINDS.includes(value);
 
 export interface Visit {

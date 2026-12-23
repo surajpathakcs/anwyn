@@ -10,6 +10,7 @@ import type { SortableProps, SortableWords } from "./types";
 import { Undo } from "./undo";
 import { useDrag } from "./use-drag";
 import { useGlide } from "./use-glide";
+import { useStage } from "./use-stage";
 import { useUndo } from "./use-undo";
 
 const WORDS: Required<SortableWords> = {
@@ -35,6 +36,7 @@ export function Sortable<T>({
   children,
   label,
   removable = false,
+  empty,
   words,
   theme = "auto",
   className,
@@ -42,11 +44,17 @@ export function Sortable<T>({
 }: SortableProps<T>): ReactElement {
   const say: Required<SortableWords> = { ...WORDS, ...words };
   const list = useRef<HTMLUListElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [heard, setHeard] = useState("");
   /** The row picked up by key, and the order to go back to. */
   const [lifted, setLifted] = useState<{ key: string; before: readonly T[] } | null>(null);
   const undo = useUndo<T>();
+  // If the app has put it back itself, there's nothing left to undo.
+  const { removed } = undo;
+  const missing = removed && !items.some((item) => keyOf(item) === keyOf(removed.item)) ? removed : null;
   const { measure, settle } = useGlide(list, JSON.stringify(items.map(keyOf)));
+
+  useStage(stage, items.length === 0);
 
   const change = (next: T[]): void => {
     measure();
@@ -95,35 +103,42 @@ export function Sortable<T>({
     if (!el) return;
     fadeAway(el, rowsOf(el)[index]);
     undo.keep({ item: items[index], at: index });
-    change(items.filter((_, i) => i !== index));
+    const hadFocus = rowsOf(el)[index].contains(document.activeElement);
+    flushSync(() => change(items.filter((_, i) => i !== index)));
+    // Its button is gone: the one that took its place is where a keyboard carries on.
+    const next = rowsOf(el).at(Math.min(index, items.length - 2));
+    if (hadFocus) next?.querySelector<HTMLElement>(".anwyn-sortable-remove")?.focus({ preventScroll: true });
   };
   const restore = (): void => {
-    if (undo.removed) change(inserted(items, undo.removed.at, undo.removed.item));
+    if (missing) change(inserted(items, missing.at, missing.item));
     undo.forget();
   };
 
   return (
     <div {...rest} className={cx("anwyn-sortable", className)} data-anwyn-theme={theme}>
-      <ul ref={list} aria-label={label}>
-        {items.map((item, index) => (
-          <Row
-            key={keyOf(item)}
-            id={keyOf(item)}
-            moveLabel={say.move(nameOf(item))}
-            removeLabel={say.remove(nameOf(item))}
-            lifted={lifted?.key === keyOf(item)}
-            onGrab={(event) => grab(event, index)}
-            onHandleKey={(event) => onHandleKey(event, index)}
-            onHandleBlur={() => setLifted(null)}
-            onRemove={removable ? () => remove(index) : undefined}
-          >
-            {children(item)}
-          </Row>
-        ))}
-      </ul>
+      <div ref={stage}>
+        <ul ref={list} className="anwyn-sortable-list" aria-label={label}>
+          {items.map((item, index) => (
+            <Row
+              key={keyOf(item)}
+              id={keyOf(item)}
+              moveLabel={say.move(nameOf(item))}
+              removeLabel={say.remove(nameOf(item))}
+              lifted={lifted?.key === keyOf(item)}
+              onGrab={(event) => grab(event, index)}
+              onHandleKey={(event) => onHandleKey(event, index)}
+              onHandleBlur={() => setLifted(null)}
+              onRemove={removable ? () => remove(index) : undefined}
+            >
+              {children(item)}
+            </Row>
+          ))}
+        </ul>
+        {items.length === 0 && empty !== undefined ? <div className="anwyn-sortable-empty">{empty}</div> : null}
+      </div>
       {removable ? (
         <Undo
-          message={undo.removed ? say.removed(nameOf(undo.removed.item)) : null}
+          message={missing ? say.removed(nameOf(missing.item)) : null}
           action={say.undo}
           onUndo={restore}
           onWait={undo.wait}

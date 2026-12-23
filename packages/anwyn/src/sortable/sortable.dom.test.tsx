@@ -96,6 +96,44 @@ describe("Sortable", () => {
     assert.equal(screen.queryByText("Khumbu removed"), null);
   });
 
+  it("shows what you give it once it's empty, and keeps the focus on the way there", () => {
+    function Short() {
+      const [items, setItems] = useState(["Skye", "Khumbu"]);
+      return (
+        <Sortable
+          label="Places"
+          items={items}
+          onChange={setItems}
+          keyOf={(name) => name}
+          nameOf={(name) => name}
+          removable
+          empty={
+            <p>
+              Nowhere to go <button onClick={() => setItems(["Skye", "Khumbu"])}>Start again</button>
+            </p>
+          }
+        >
+          {(name) => name}
+        </Sortable>
+      );
+    }
+    render(<Short />);
+    const first = screen.getByRole("button", { name: "Remove Skye" });
+    first.focus();
+    fireEvent.click(first);
+    assert.equal(document.activeElement?.getAttribute("aria-label"), "Remove Khumbu");
+    assert.equal(screen.queryByText("Nowhere to go"), null);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Khumbu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    assert.deepEqual(order(), ["Khumbu"]);
+    assert.equal(screen.queryByText("Nowhere to go"), null);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Khumbu" }));
+    assert.ok(screen.getByText("Nowhere to go"));
+    fireEvent.click(screen.getByRole("button", { name: "Start again" }));
+    assert.deepEqual(order(), ["Skye", "Khumbu"]);
+    assert.equal(screen.queryByRole("button", { name: "Undo" }), null); // or Khumbu could come back twice
+  });
+
   it("leaves nothing running when it unmounts mid-drag, with an undo waiting", () => {
     const { unmount } = render(<List />);
     act(() => {
