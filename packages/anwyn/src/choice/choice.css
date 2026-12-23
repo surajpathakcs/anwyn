@@ -257,7 +257,9 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
   gap: 0.625em;
 }
 .anwyn-radio-cards-grid[data-anwyn-columns] {
-  grid-template-columns: repeat(var(--anwyn-choice-columns), minmax(0, 1fr));
+  /* That many at most, and fewer where a card would be too narrow to read. */
+  --share: calc((100% - (var(--anwyn-choice-columns) - 1) * 0.625em) / var(--anwyn-choice-columns) - 0.5px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5em, var(--share))), 1fr));
 }
 .anwyn-radio-card {
   position: relative;

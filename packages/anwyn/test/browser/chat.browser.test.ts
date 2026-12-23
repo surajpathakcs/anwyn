@@ -55,7 +55,11 @@ describe("chat in a real browser", () => {
     await button.hover();
     await button.click();
     await page.waitForFunction(() => !document.querySelector(".anwyn-chat-end"));
-    assert.ok((await page.evaluate(gap)) <= 1);
+    // It glides there, and stays.
+    await page.waitForFunction(() => {
+      const box = document.querySelector(".anwyn-chat-scroller");
+      return box !== null && box.scrollHeight - box.scrollTop - box.clientHeight <= 1;
+    });
     assert.deepEqual(errors(), []);
     await page.close();
   });

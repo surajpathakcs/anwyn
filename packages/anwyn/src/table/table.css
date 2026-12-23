@@ -120,6 +120,10 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
+}
+/* Solid only while something passes beneath, so a table that fits sits on any ground. */
+.anwyn-table [data-anwyn-under] :is(th, td):first-child,
+.anwyn-table[data-anwyn-selectable] [data-anwyn-under] :is(th, td):nth-child(2) {
   background-color: var(--anwyn-table-paper);
 }
 .anwyn-table[data-anwyn-selectable] :is(th, td):nth-child(2) {

@@ -20,6 +20,13 @@ const otherwise =
 export function ChatDemo() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "hello", from: "them", content: "Hello from the guest house. What would you like to know before you come?" },
+    { id: "late", from: "me", content: "We may not get in until ten. Is that too late?" },
+    {
+      id: "late-answer",
+      from: "them",
+      content:
+        "Not at all. The porch light stays on and your key will be under the blue pot. There is soup on the stove if you are hungry.",
+    },
   ]);
   const [busy, setBusy] = useState(false);
   const timer = useRef<number | undefined>(undefined);

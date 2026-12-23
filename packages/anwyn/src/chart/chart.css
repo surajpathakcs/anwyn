@@ -156,6 +156,8 @@
   color: var(--anwyn-chart-quiet);
 }
 .anwyn-chart-tip .anwyn-counter {
+  /* Quick enough to read while the pointer is still moving. */
+  --anwyn-counter-time: 320ms;
   margin-inline-start: auto;
   padding-inline-start: 1.2em;
   color: var(--anwyn-chart-colour);

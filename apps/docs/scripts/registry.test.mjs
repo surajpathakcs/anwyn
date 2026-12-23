@@ -46,5 +46,8 @@ test("keeps the folder shape and adds the styles", () => {
 test("finds a README example and keeps doc comments", () => {
   const readme = '## C\n\n### A\n\nText.\n\n`from "anwyn/a"`\n\n[Props →](x)\n\n## Styles\n';
   assert.equal(readmeSection(readme, "a"), 'Text.\n\n`from "anwyn/a"`');
-  assert.equal(propsOf('import type { X } from "y";\n\n/** One. */\nexport type A = X;\n'), "/** One. */\nexport type A = X;");
+  assert.equal(
+    propsOf('import type { X } from "y";\n\n/** One. */\nexport type A = X;\n'),
+    "/** One. */\nexport type A = X;",
+  );
 });
