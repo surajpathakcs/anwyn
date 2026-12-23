@@ -131,6 +131,7 @@
   translate: 0 var(--anwyn-mark-top);
   border-radius: calc(var(--anwyn-command-radius) - 0.5rem);
   background: var(--anwyn-command-mark);
+  pointer-events: none; /* it lies over the row that's about to be pressed */
   transition:
     translate 200ms cubic-bezier(0.2, 0.9, 0.3, 1),
     height 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -145,6 +146,7 @@
   font-size: 0.8125rem;
 }
 .anwyn-command-row {
+  position: relative; /* its words over the highlight */
   display: flex;
   align-items: center;
   gap: 0.75rem;

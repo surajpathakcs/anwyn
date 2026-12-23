@@ -43,6 +43,16 @@ describe("command menu in a real browser", () => {
     await page.waitForFunction(() => !document.querySelector("dialog"));
     assert.equal(await page.title(), "Place 7");
 
+    // By mouse: the row is highlighted before it's pressed, and the highlight mustn't be in the way.
+    await page.keyboard.press("Control+k");
+    const row = page.getByRole("option", { name: "Place 3", exact: true });
+    await row.hover();
+    await page.waitForFunction(() => document.querySelector('[aria-selected="true"]')?.textContent === "Place 3");
+    await page.waitForTimeout(300);
+    await row.click();
+    await page.waitForFunction(() => !document.querySelector("dialog"));
+    assert.equal(await page.title(), "Place 3");
+
     await page.keyboard.press("Control+k");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => !document.querySelector("dialog"));

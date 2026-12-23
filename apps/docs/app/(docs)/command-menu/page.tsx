@@ -10,16 +10,17 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Command menu">
-        Everything your site can do, a few letters away. This one is real: try <C>pt</C> for Page transition, or{" "}
-        <C>water</C> for Pond.
+        Everything your site can do, a few letters away. This one is real, and works on every page here: try <C>pt</C>{" "}
+        for Page transition, or <C>water</C> for Pond.
       </DocHeader>
 
       <CommandMenuDemo />
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
-        It finds commands by the start of a word, by initials, or by other words you give them, and puts the best match
-        under the highlight, so Enter is usually all that&apos;s left. Accents and capitals don&apos;t matter.
+        It finds commands by the start of a word, by initials, or by other words you give them, forgives a missing
+        letter, and puts the best match under the highlight, so Enter is usually all that&apos;s left. Accents and
+        capitals don&apos;t matter.
       </p>
       <p className={p}>
         The field never moves. Only the list grows and shrinks beneath it, and the highlight glides from row to row,

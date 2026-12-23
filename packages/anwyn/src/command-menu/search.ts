@@ -21,8 +21,13 @@ const plain = (text: string): string =>
 
 const isWordStart = (text: string, at: number): boolean => at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1]);
 
+interface Fit {
+  score: number;
+  marks: [number, number][];
+}
+
 /** How well one typed word fits a label, and where. Null if it doesn't. */
-function fit(word: string, label: string): { score: number; marks: [number, number][] } | null {
+function fit(word: string, label: string): Fit | null {
   let within = -1;
   for (let at = label.indexOf(word); at >= 0; at = label.indexOf(word, at + 1)) {
     if (isWordStart(label, at)) return { score: at === 0 ? 5 : 4, marks: [[at, at + word.length]] };
@@ -38,7 +43,22 @@ function fit(word: string, label: string): { score: number; marks: [number, numb
       marks.push([i, i + 1]);
       next++;
     }
-  return next === word.length && word.length > 1 ? { score: 3, marks } : null;
+  if (next === word.length && word.length > 1) return { score: 3, marks };
+  return word.length > 2 ? fitLoosely(word, label) : null;
+}
+
+/** The typed letters in order within one word, so "buton" and "btn" both find "Button". */
+function fitLoosely(word: string, label: string): Fit | null {
+  for (let start = 0; start < label.length; start++) {
+    if (label[start] !== word[0] || !isWordStart(label, start)) continue;
+    const marks: [number, number][] = [];
+    for (let i = start; i < label.length && marks.length < word.length; i++) {
+      if (i > start && isWordStart(label, i)) break;
+      if (label[i] === word[marks.length]) marks.push([i, i + 1]);
+    }
+    if (marks.length === word.length) return { score: 1.5, marks };
+  }
+  return null;
 }
 
 /** Every word typed has to be found, in the label or the keywords. */

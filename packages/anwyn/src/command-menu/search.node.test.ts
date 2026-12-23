@@ -21,6 +21,13 @@ describe("searching commands", () => {
     assert.deepEqual(labels(all, "page"), ["Page transition", "Go to page", "Repage"]);
     assert.deepEqual(labels(all, "pag"), ["Page transition", "Go to page", "Pan a gecko", "Repage"]);
   });
+  it("forgives missing letters within a word, after everything that fits better", () => {
+    const all = ["Bottom", "Button", "But one thing"].map((label) => command(label));
+    assert.deepEqual(labels(all, "buton"), ["Button"]);
+    assert.deepEqual(labels(all, "btn"), ["Button"]);
+    assert.deepEqual(labels(all, "bttm"), ["Bottom"]);
+    assert.deepEqual(labels(all, "but"), ["Button", "But one thing"]);
+  });
   it("needs every word, in any order, in the label or the keywords", () => {
     const all = [command("Dark mode", { keywords: "theme night" }), command("Light mode", { keywords: "theme day" })];
     assert.deepEqual(labels(all, "mode dark"), ["Dark mode"]);
