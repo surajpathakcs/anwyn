@@ -7,3 +7,5 @@ p1018.jpg: Andrew Ridley, https://unsplash.com/photos/Kt5hRENuotI
 p1039.jpg: Andrew Coelho, https://unsplash.com/photos/VB-w_3dnyvI
 p1043.jpg: Christian Joudrey, https://unsplash.com/photos/mWRR1xj95hg
 p1050.jpg: Joseph Barrientos, https://unsplash.com/photos/xcC5ozHk_N8
+
+Files ending in -wide.jpg are wider crops of the same photographs.

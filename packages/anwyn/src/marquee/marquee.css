@@ -1,0 +1,177 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-marquee) {
+  --anwyn-marquee-colour: #262421;
+  --anwyn-marquee-ink: #fbfaf6;
+
+  @variant anwyn-dark {
+    --anwyn-marquee-colour: #eae7df;
+    --anwyn-marquee-ink: #1b1a17;
+  }
+}
+@layer base {
+  .anwyn-marquee {
+    --anwyn-marquee-gap: 3em;
+    --anwyn-marquee-fade: 8%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .anwyn-marquee[data-anwyn-direction="column"] {
+    height: 20em;
+  }
+}
+
+.anwyn-marquee {
+  position: relative;
+}
+.anwyn-marquee-view {
+  /* Not "hidden": the browser would scroll it to whatever takes focus, on top of our own move. */
+  overflow: clip;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.anwyn-marquee-view[data-anwyn-dragging] {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.anwyn-marquee-view[data-anwyn-dragging] * {
+  cursor: grabbing;
+}
+.anwyn-marquee[data-anwyn-direction="column"] > .anwyn-marquee-view {
+  touch-action: auto;
+}
+.anwyn-marquee[data-anwyn-fade] > .anwyn-marquee-view {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--anwyn-marquee-fade),
+    #000 calc(100% - var(--anwyn-marquee-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--anwyn-marquee-fade),
+    #000 calc(100% - var(--anwyn-marquee-fade)),
+    transparent
+  );
+}
+.anwyn-marquee[data-anwyn-fade][data-anwyn-direction="column"] > .anwyn-marquee-view {
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 var(--anwyn-marquee-fade),
+    #000 calc(100% - var(--anwyn-marquee-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--anwyn-marquee-fade),
+    #000 calc(100% - var(--anwyn-marquee-fade)),
+    transparent
+  );
+}
+/* What has the focus must be seen whole, even at an end. */
+.anwyn-marquee[data-anwyn-fade] > .anwyn-marquee-view:focus-within {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.anwyn-marquee-track {
+  display: flex;
+  width: max-content;
+}
+.anwyn-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--anwyn-marquee-gap);
+  padding-inline-end: var(--anwyn-marquee-gap);
+}
+.anwyn-marquee-group > * {
+  flex: none;
+}
+.anwyn-marquee[data-anwyn-direction="column"] .anwyn-marquee-track {
+  flex-direction: column;
+  width: auto;
+}
+.anwyn-marquee[data-anwyn-direction="column"] .anwyn-marquee-group {
+  flex-direction: column;
+  align-items: stretch;
+  padding-inline-end: 0;
+  padding-bottom: var(--anwyn-marquee-gap);
+}
+
+.anwyn-marquee-pause {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anwyn-marquee-colour);
+  color: var(--anwyn-marquee-ink);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+.anwyn-marquee-pause > svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+.anwyn-marquee:hover > .anwyn-marquee-pause,
+.anwyn-marquee:focus-within > .anwyn-marquee-pause,
+.anwyn-marquee[data-anwyn-paused] > .anwyn-marquee-pause {
+  opacity: 1;
+  transition-duration: 220ms;
+}
+.anwyn-marquee-pause:focus-visible {
+  outline: 2px solid var(--anwyn-marquee-colour);
+  outline-offset: 3px;
+}
+/* With no hover there's nothing to bring it out, so it's always there: under the band, clear of the words. */
+@media (hover: none) {
+  .anwyn-marquee-pause {
+    position: static;
+    margin-inline-start: auto;
+    background: none;
+    color: inherit;
+    opacity: 0.7;
+  }
+  .anwyn-marquee[data-anwyn-direction="column"] {
+    display: flex;
+    flex-direction: column;
+  }
+  .anwyn-marquee[data-anwyn-direction="column"] > .anwyn-marquee-view {
+    flex: 1;
+    min-height: 0;
+  }
+}
+@media (pointer: coarse) {
+  .anwyn-marquee-pause {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+/* Nothing moves by itself, so there's nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-marquee-pause {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .anwyn-marquee-pause {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-marquee-pause {
+    border: 1px solid ButtonText;
+  }
+}

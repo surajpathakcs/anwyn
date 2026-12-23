@@ -65,6 +65,8 @@ export async function mount(
       ),
     [name, props, options] as const,
   );
+  // React runs effects just after it paints, and until then a piece hears nothing.
+  await page.waitForTimeout(60);
 }
 
 /** Frames requested during the next `ms` milliseconds of real time. */

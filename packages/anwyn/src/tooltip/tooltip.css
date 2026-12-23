@@ -1,0 +1,224 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-tooltip) {
+  --anwyn-tooltip-colour: #262421;
+  --anwyn-tooltip-ink: #fbfaf6;
+
+  @variant anwyn-dark {
+    --anwyn-tooltip-colour: #eae7df;
+    --anwyn-tooltip-ink: #1b1a17;
+  }
+}
+:where(.anwyn-preview) {
+  --anwyn-preview-colour: #262421;
+  --anwyn-preview-quiet: #6a665e;
+  --anwyn-preview-paper: #fdfcfa;
+
+  @variant anwyn-dark {
+    --anwyn-preview-colour: #eae7df;
+    --anwyn-preview-quiet: #a19d94;
+    --anwyn-preview-paper: #2a2926;
+  }
+}
+@layer base {
+  .anwyn-tooltip {
+    max-width: min(18em, calc(100vw - 16px));
+    border-radius: 0.625em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .anwyn-preview {
+    width: min(18em, calc(100vw - 16px));
+    border-radius: 1em;
+    font-size: 0.875rem;
+  }
+}
+
+/* Both: out of the flow, in the top layer, growing from where they point. Leaving is the quicker. */
+.anwyn-tooltip,
+.anwyn-preview {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  scale: 0.96;
+  transform-origin: var(--anwyn-arrow) 100%;
+  transition:
+    opacity 90ms ease,
+    scale 90ms ease,
+    display 90ms allow-discrete,
+    overlay 90ms allow-discrete;
+}
+:is(.anwyn-tooltip, .anwyn-preview)[data-side="bottom"] {
+  transform-origin: var(--anwyn-arrow) 0;
+}
+:is(.anwyn-tooltip, .anwyn-preview)[data-side="left"] {
+  transform-origin: 100% var(--anwyn-arrow);
+}
+:is(.anwyn-tooltip, .anwyn-preview)[data-side="right"] {
+  transform-origin: 0 var(--anwyn-arrow);
+}
+.anwyn-tooltip:popover-open,
+.anwyn-preview:popover-open {
+  display: block;
+  opacity: 1;
+  scale: 1;
+  transition-duration: 120ms;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.anwyn-tooltip[data-anwyn-instant],
+.anwyn-preview[data-anwyn-instant] {
+  transition: none;
+}
+
+/* The pill */
+.anwyn-tooltip {
+  background: var(--anwyn-tooltip-colour);
+  color: var(--anwyn-tooltip-ink);
+}
+.anwyn-tooltip::after {
+  content: "";
+  position: absolute;
+  width: 0.625em;
+  height: 0.625em;
+  border-radius: 0.125em;
+  background: inherit;
+  rotate: 45deg;
+  top: calc(100% - 0.3125em);
+  left: calc(var(--anwyn-arrow) - 0.3125em);
+}
+.anwyn-tooltip[data-side="bottom"]::after {
+  top: -0.3125em;
+}
+.anwyn-tooltip[data-side="left"]::after {
+  top: calc(var(--anwyn-arrow) - 0.3125em);
+  left: calc(100% - 0.3125em);
+}
+.anwyn-tooltip[data-side="right"]::after {
+  top: calc(var(--anwyn-arrow) - 0.3125em);
+  left: -0.3125em;
+}
+.anwyn-tooltip-words {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  padding: 0.4375em 0.75em;
+}
+.anwyn-tooltip-keys {
+  display: inline-flex;
+  gap: 0.25em;
+  margin-inline-end: -0.375em; /* the caps sit as far from the end as from top and bottom */
+}
+.anwyn-tooltip-keys > kbd {
+  box-sizing: border-box;
+  min-width: 1.6em;
+  padding: 0 0.375em;
+  border: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+  border-radius: 0.3em;
+  font: inherit;
+  font-size: 0.875em;
+  text-align: center;
+}
+
+/* The link and its card */
+.anwyn-preview-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.anwyn-preview {
+  --anwyn-lean: 0;
+  background: var(--anwyn-preview-paper);
+  color: var(--anwyn-preview-colour);
+  font-weight: 400;
+  translate: calc(var(--anwyn-lean) * 0.75em) 0;
+  rotate: calc(var(--anwyn-lean) * 1.5deg);
+  box-shadow:
+    0 0 0 1px rgb(127 127 127 / 0.14),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.28);
+}
+.anwyn-preview:popover-open {
+  transition:
+    opacity 120ms ease,
+    scale 120ms ease,
+    translate 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    rotate 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    display 120ms allow-discrete,
+    overlay 120ms allow-discrete;
+}
+.anwyn-preview-card {
+  display: block;
+  padding: 0.375em;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.anwyn-preview-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.625em;
+  background: rgb(127 127 127 / 0.14);
+}
+.anwyn-preview-words {
+  display: grid;
+  gap: 0.25em;
+  padding: 0.625em 0.625em 0.5em;
+}
+.anwyn-preview-words > strong {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.anwyn-preview-words > span {
+  color: var(--anwyn-preview-quiet);
+}
+.anwyn-preview-words > small {
+  margin-top: 0.25em;
+  color: var(--anwyn-preview-quiet);
+  font-size: 0.8125em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-tooltip,
+  .anwyn-preview {
+    scale: 1 !important;
+    translate: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-tooltip,
+  .anwyn-preview {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-tooltip::after {
+    display: none;
+  }
+}
+@media print {
+  .anwyn-tooltip,
+  .anwyn-preview {
+    display: none !important;
+  }
+}

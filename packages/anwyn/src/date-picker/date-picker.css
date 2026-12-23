@@ -1,0 +1,604 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-date) {
+  --anwyn-date-colour: #262421;
+  --anwyn-date-ink: #fbfaf6;
+  --anwyn-date-quiet: #6a665e;
+  --anwyn-date-bed: rgb(38 36 33 / 0.065);
+  --anwyn-date-edge: rgb(38 36 33 / 0.16);
+  --anwyn-date-paper: #fdfcfa;
+  --anwyn-date-error: #a8452f;
+  --anwyn-date-radius: 0.875em;
+  --anwyn-date-cell: 2.75em;
+
+  @variant anwyn-dark {
+    --anwyn-date-colour: #eae7df;
+    --anwyn-date-ink: #1b1a17;
+    --anwyn-date-quiet: #a19d94;
+    --anwyn-date-bed: rgb(234 231 223 / 0.09);
+    --anwyn-date-edge: rgb(234 231 223 / 0.2);
+    --anwyn-date-paper: #2a2926;
+    --anwyn-date-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-date {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--anwyn-date-colour);
+    line-height: 1.4;
+  }
+  .anwyn-date-picker {
+    width: 20em;
+    font-size: 1rem;
+  }
+  .anwyn-date.anwyn-date-calendar {
+    font-size: 0.9375rem;
+  }
+}
+
+/* The field */
+.anwyn-date-legend {
+  display: block;
+  margin-block-end: 0.625em;
+  font-weight: 500;
+}
+.anwyn-date-field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 3.5em;
+  padding-inline-end: 0.375em;
+  border-radius: var(--anwyn-date-radius);
+  background: var(--anwyn-date-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-date-edge);
+  transition: box-shadow 200ms ease;
+}
+.anwyn-date-field:has(input:focus) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-colour);
+}
+.anwyn-date-field[data-anwyn-invalid] {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-error);
+}
+.anwyn-date-field[data-anwyn-disabled] {
+  opacity: 0.5;
+}
+.anwyn-date-cell {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.4375em;
+  padding-inline: 1em 0.25em;
+}
+.anwyn-date-field > span + span > .anwyn-date-cell {
+  border-inline-start: 1px solid var(--anwyn-date-edge);
+}
+.anwyn-date-cell > label {
+  display: block;
+  overflow: hidden;
+  color: var(--anwyn-date-quiet);
+  font-size: 0.75em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-date-cell > input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-date-cell > input::placeholder {
+  color: var(--anwyn-date-quiet);
+}
+
+.anwyn-date-open,
+.anwyn-date-step,
+.anwyn-date-title,
+.anwyn-date-day,
+.anwyn-date-chooser > button,
+.anwyn-date-close {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.anwyn-date-open, .anwyn-date-step, .anwyn-date-title, .anwyn-date-day, .anwyn-date-close):focus-visible,
+.anwyn-date-chooser > button:focus-visible {
+  outline: 2px solid var(--anwyn-date-colour);
+  outline-offset: 2px;
+}
+.anwyn-date-open,
+.anwyn-date-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: calc(var(--anwyn-date-radius) - 0.375em);
+  color: var(--anwyn-date-quiet);
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-date-open:hover,
+.anwyn-date-step:hover {
+  background: var(--anwyn-date-bed);
+  color: var(--anwyn-date-colour);
+}
+.anwyn-date-open:active,
+.anwyn-date-step:active {
+  scale: 0.94;
+}
+.anwyn-date-open:disabled,
+.anwyn-date-step[aria-disabled="true"] {
+  background: none;
+  cursor: default;
+}
+.anwyn-date-step[aria-disabled="true"] {
+  opacity: 0.35;
+}
+.anwyn-date svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anwyn-date-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-date-error);
+  font-size: 0.875em;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-date-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-date-error > div {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 1.142857em;
+}
+.anwyn-date-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+
+/* The paper it opens on */
+.anwyn-date-pop {
+  position: fixed;
+  inset: var(--anwyn-date-y, 0) auto auto var(--anwyn-date-x, 0);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 0.75em;
+  border: 0;
+  overflow: auto;
+  border-radius: calc(var(--anwyn-date-radius) + 0.5em);
+  background: var(--anwyn-date-paper);
+  color: var(--anwyn-date-colour);
+  font-size: 0.9375em;
+  text-align: start;
+  box-shadow:
+    0 0 0 1px var(--anwyn-date-bed),
+    0 0.125em 0.375em rgb(0 0 0 / 0.06),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.25);
+  transition:
+    opacity 180ms ease,
+    translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.5em;
+  }
+}
+.anwyn-date-pop[data-anwyn-above] {
+  @starting-style {
+    translate: 0 0.5em;
+  }
+}
+.anwyn-date-pop[data-anwyn-leaving] {
+  opacity: 0;
+  translate: 0 -0.25em;
+  pointer-events: none;
+  transition-duration: 120ms;
+}
+.anwyn-date-pop > .anwyn-date-calendar {
+  font-size: 1em;
+}
+.anwyn-date-close {
+  display: none;
+}
+
+/* The calendar */
+.anwyn-date-calendar {
+  --row: var(--anwyn-date-cell);
+  box-sizing: border-box;
+  width: calc(7 * var(--anwyn-date-cell));
+  max-width: 100%;
+}
+.anwyn-date-calendar[data-anwyn-noted] {
+  --row: calc(var(--anwyn-date-cell) * 1.2);
+}
+.anwyn-date-head {
+  display: flex;
+  align-items: center;
+  margin-block-end: 0.25em;
+}
+.anwyn-date-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 2.75em;
+  margin-inline-end: auto;
+  padding-inline: 0.75em 0.5em;
+  border-radius: calc(var(--anwyn-date-radius) - 0.25em);
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-date-title:hover {
+  background: var(--anwyn-date-bed);
+}
+.anwyn-date-title > svg {
+  color: var(--anwyn-date-quiet);
+  transition: rotate 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-date-calendar:not([data-anwyn-mode="days"]) .anwyn-date-title > svg {
+  rotate: 180deg;
+}
+.anwyn-date-step:dir(rtl) > svg {
+  scale: -1 1;
+}
+.anwyn-date-body {
+  position: relative;
+}
+.anwyn-date-days {
+  transition:
+    opacity 200ms ease 60ms,
+    scale 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s;
+}
+.anwyn-date-days[inert] {
+  opacity: 0;
+  scale: 0.96;
+  visibility: hidden;
+  transition:
+    opacity 100ms ease,
+    scale 200ms ease,
+    visibility 0s 100ms;
+}
+.anwyn-date-weekdays,
+.anwyn-date-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.anwyn-date-weekdays {
+  color: var(--anwyn-date-quiet);
+  font-size: 0.75em;
+  line-height: 2.5;
+  text-align: center;
+}
+.anwyn-date-view {
+  --way: 1;
+  position: relative;
+  height: calc(var(--anwyn-date-weeks) * var(--row));
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: height 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-date-view:dir(rtl) {
+  --way: -1;
+}
+.anwyn-date-month {
+  --side: 0;
+  position: absolute;
+  inset: 0 0 auto;
+  translate: calc(var(--side) * var(--way) * 100% + var(--anwyn-date-drag, 0px));
+  transition:
+    translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 280ms ease,
+    visibility 0s;
+}
+/* Arrived from further off than next door. */
+.anwyn-date-month[data-anwyn-side="0"] {
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-date-month[data-anwyn-side="-1"] {
+  --side: -1;
+}
+.anwyn-date-month[data-anwyn-side="1"] {
+  --side: 1;
+}
+.anwyn-date-month:not([data-anwyn-side="0"]) {
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: 420ms, 200ms, 0s;
+  transition-delay: 0s, 0s, 420ms;
+}
+.anwyn-date-view[data-anwyn-dragging] > .anwyn-date-month {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.anwyn-date-week {
+  position: relative;
+  height: var(--row);
+}
+.anwyn-date-week > [role="gridcell"] {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.anwyn-date-mark,
+.anwyn-date-band {
+  position: absolute;
+  pointer-events: none;
+}
+.anwyn-date-mark {
+  --col: var(--anwyn-date-col);
+  top: 1px;
+  inset-inline-start: 0;
+  width: calc(100% / 7);
+  height: calc(var(--row) - 2px);
+  box-sizing: border-box;
+  border-inline: 1px solid transparent;
+  border-radius: var(--anwyn-date-radius);
+  background: var(--anwyn-date-colour) padding-box;
+  translate: calc(var(--col) * 100% * var(--way)) calc(var(--anwyn-date-row) * var(--row));
+  transition:
+    translate 380ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 160ms ease,
+    scale 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.anwyn-date-band {
+  --from: calc(var(--anwyn-date-start) * 100% / 7);
+  --until: calc((6 - var(--anwyn-date-end)) * 100% / 7);
+  --open: 0px;
+  --close: 0px;
+  inset: 1px 0;
+  /* Under the marks, which come before the weeks. */
+  z-index: -1;
+  background: var(--anwyn-date-bed);
+  clip-path: inset(0 var(--until) 0 var(--from) round var(--open) var(--close) var(--close) var(--open));
+  transition: clip-path 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-date-band[data-anwyn-opens] {
+  --open: var(--anwyn-date-radius);
+}
+.anwyn-date-band[data-anwyn-closes] {
+  --close: var(--anwyn-date-radius);
+}
+.anwyn-date-band:dir(rtl) {
+  scale: -1 1;
+}
+.anwyn-date-band[data-anwyn-none] {
+  visibility: hidden;
+  transition:
+    clip-path 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 240ms;
+}
+
+.anwyn-date-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 1px;
+  border-radius: var(--anwyn-date-radius);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 200ms ease,
+    box-shadow 140ms ease;
+}
+@media (hover: hover) {
+  .anwyn-date-day:hover:not([aria-disabled="true"], [data-anwyn-end]) {
+    box-shadow: inset 0 0 0 1px var(--anwyn-date-edge);
+  }
+}
+.anwyn-date-day[data-anwyn-end] {
+  color: var(--anwyn-date-ink);
+}
+/* Inside the day: the month is clipped at its edges. */
+.anwyn-date-day:focus-visible {
+  outline-offset: -3px;
+}
+.anwyn-date-day[data-anwyn-end]:focus-visible {
+  outline-color: var(--anwyn-date-ink);
+}
+/* We move the focus by script, which browsers may take for the keyboard. */
+[data-anwyn-pointed] :is(.anwyn-date-day, .anwyn-date-chooser > button, .anwyn-date-title):focus-visible {
+  outline: none;
+}
+.anwyn-date-day[aria-disabled="true"] {
+  cursor: default;
+}
+.anwyn-date-day[aria-disabled="true"]:not([data-anwyn-end]),
+.anwyn-date-day[data-anwyn-taken]:not([data-anwyn-end]) {
+  color: var(--anwyn-date-quiet);
+}
+.anwyn-date-day[data-anwyn-outside] {
+  opacity: 0.45;
+}
+.anwyn-date-day[data-anwyn-taken] > .anwyn-date-number {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.anwyn-date-day[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0.25em;
+  width: 0.25em;
+  height: 0.25em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.anwyn-date-note {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--anwyn-date-quiet);
+  font-size: 0.6875em;
+  white-space: nowrap;
+}
+[data-anwyn-end] > .anwyn-date-note {
+  color: inherit;
+}
+
+.anwyn-date-chooser {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.25em;
+  transition:
+    opacity 200ms ease,
+    scale 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    scale: 1.05;
+  }
+}
+.anwyn-date-chooser > button {
+  border-radius: var(--anwyn-date-radius);
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-date-chooser > button:hover {
+  background: var(--anwyn-date-bed);
+}
+.anwyn-date-chooser > button[aria-pressed="true"] {
+  background: var(--anwyn-date-colour);
+  color: var(--anwyn-date-ink);
+}
+.anwyn-date-chooser > button[aria-disabled="true"] {
+  background: none;
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .anwyn-date {
+    --anwyn-date-cell: max(2.75em, 44px);
+  }
+  .anwyn-date-open,
+  .anwyn-date-step,
+  .anwyn-date-title,
+  .anwyn-date-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (width < 30em) {
+  .anwyn-date-pop {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 90dvh;
+    padding: 0.75em 0.5em max(0.75em, env(safe-area-inset-bottom));
+    border-radius: 1.5em 1.5em 0 0;
+    transition: translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+    @starting-style {
+      opacity: 1;
+      translate: 0 100%;
+    }
+  }
+  .anwyn-date-pop[data-anwyn-leaving] {
+    opacity: 1;
+    translate: 0 100%;
+    transition-duration: 240ms;
+  }
+  .anwyn-date-pop::backdrop {
+    background: rgb(0 0 0 / 0.3);
+  }
+  .anwyn-date-pop > .anwyn-date-calendar {
+    width: 100%;
+  }
+  .anwyn-date-close {
+    display: block;
+    width: 100%;
+    min-height: 3em;
+    margin-block-start: 0.5em;
+    border-radius: var(--anwyn-date-radius);
+    background: var(--anwyn-date-bed);
+    font-weight: 500;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-date *,
+  .anwyn-date-pop {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-date-field,
+  .anwyn-date-pop {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-date-field[data-anwyn-invalid] {
+    border-width: 2px;
+  }
+  .anwyn-date-mark {
+    forced-color-adjust: none;
+    background: Highlight padding-box;
+  }
+  .anwyn-date-day[data-anwyn-end] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .anwyn-date-band {
+    border-block: 2px solid Highlight;
+  }
+  .anwyn-date-day[aria-disabled="true"],
+  .anwyn-date-day[data-anwyn-taken] {
+    color: GrayText;
+  }
+  .anwyn-date-chooser > button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

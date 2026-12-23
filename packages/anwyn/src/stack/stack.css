@@ -1,0 +1,154 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-stack) {
+  --anwyn-stack-ground: #f1eee7;
+  --anwyn-stack-colour: #262421;
+  --anwyn-stack-radius: 1.5rem;
+  --anwyn-stack-dim: 0.07;
+  --anwyn-stack-rest: 30svh;
+
+  @variant anwyn-dark {
+    --anwyn-stack-ground: #262421;
+    --anwyn-stack-colour: #eae7df;
+    --anwyn-stack-dim: 0.16;
+  }
+}
+/* Measured values are this stack's own: one inside a card starts clean. */
+:where(.anwyn-stack) {
+  --anwyn-stack-tail: initial;
+  --anwyn-stack-h: initial;
+  --anwyn-stack-back: 0;
+}
+@layer base {
+  .anwyn-stack {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.anwyn-stack {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+/* Room for the last card to rest before the pile leaves. */
+.anwyn-stack::after {
+  content: "";
+  flex: none;
+  height: var(--anwyn-stack-rest);
+}
+.anwyn-stack > .anwyn-stack-mark {
+  flex: none;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.anwyn-stack > .anwyn-stack-mark:not(:first-child) {
+  margin-top: calc(
+    var(--anwyn-stack-gap) - var(--anwyn-stack-tail, calc(var(--anwyn-stack-after) * var(--anwyn-stack-step)))
+  );
+}
+.anwyn-stack > .anwyn-stack-item {
+  position: sticky;
+  /* A card taller than the window stops by its bottom, so it can be read to the end. */
+  top: min(
+    calc(var(--anwyn-stack-top) + var(--anwyn-stack-i) * var(--anwyn-stack-step)),
+    calc(100svh - var(--anwyn-stack-h, 0px) - 1.5rem)
+  );
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  margin-bottom: var(--anwyn-stack-tail, calc(var(--anwyn-stack-after) * var(--anwyn-stack-step)));
+}
+.anwyn-stack-card {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--anwyn-stack-radius);
+  background: var(--anwyn-stack-ground);
+  color: var(--anwyn-stack-colour);
+  box-shadow: 0 -0.25rem 1.5rem rgb(0 0 0 / 0.07);
+  transform-origin: 50% 0;
+}
+.anwyn-stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes anwyn-stack-back {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: var(--anwyn-stack-scale);
+  }
+}
+@keyframes anwyn-stack-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--anwyn-stack-dim);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --a) {
+    .anwyn-stack {
+      timeline-scope: var(--anwyn-stack-scope);
+    }
+    .anwyn-stack-card,
+    .anwyn-stack-card::after {
+      animation-name: var(--anwyn-stack-names);
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      /* Adding scales multiplies them, so each later card takes its share of what is left. */
+      animation-composition: add;
+      animation-timeline: var(--anwyn-stack-timelines);
+      animation-range-start: var(--anwyn-stack-starts);
+      animation-range-end: var(--anwyn-stack-ends);
+    }
+    .anwyn-stack-card::after {
+      animation-name: var(--anwyn-stack-veils);
+    }
+  }
+  /* The same picture from the one number the script writes on each card. */
+  .anwyn-stack[data-anwyn-state="js"] > .anwyn-stack-item > .anwyn-stack-card {
+    scale: pow(var(--anwyn-stack-scale), var(--anwyn-stack-back));
+  }
+  .anwyn-stack[data-anwyn-state="js"] > .anwyn-stack-item > .anwyn-stack-card::after {
+    opacity: calc(var(--anwyn-stack-dim) * var(--anwyn-stack-back));
+  }
+}
+
+@media print {
+  .anwyn-stack::after,
+  .anwyn-stack-card::after {
+    display: none;
+  }
+  .anwyn-stack > .anwyn-stack-mark:not(:first-child) {
+    margin-top: var(--anwyn-stack-gap);
+  }
+  .anwyn-stack > .anwyn-stack-item {
+    position: static;
+    margin-bottom: 0;
+  }
+  .anwyn-stack-card {
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-stack-card {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-stack-card::after {
+    display: none;
+  }
+}

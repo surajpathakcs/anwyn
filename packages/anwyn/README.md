@@ -247,6 +247,132 @@ import "anwyn/swipe-row.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/swipe-row)
 
+### Navbar
+
+A site's header, with panels that glide from link to link and a menu for phones.
+
+```tsx
+import { Navbar } from "anwyn/navbar";
+import "anwyn/navbar.css";
+
+<Navbar
+  brand={<a href="/">Taigh Beag</a>}
+  items={[
+    { id: "rooms", label: "Rooms", panel: <RoomLinks /> },
+    { id: "journal", label: "Journal", href: "/journal" },
+  ]}
+  end={<a href="/book">Book</a>}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/navbar)
+
+### Accordion
+
+Questions that open to their answers.
+
+```tsx
+import { Accordion } from "anwyn/accordion";
+import "anwyn/accordion.css";
+
+<Accordion
+  items={[
+    { id: "dogs", title: "Can I bring my dog?", content: "Yes, and there's a towel by the door." },
+  ]}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/accordion)
+
+### Lightbox
+
+Photos that grow from where they lie, to swipe, zoom and pull away.
+
+```tsx
+import { Lightbox } from "anwyn/lightbox";
+import "anwyn/lightbox.css";
+
+<Lightbox photos={[{ src: "/hills.jpg", alt: "Hills at dawn", width: 1600, height: 1067 }]} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/lightbox)
+
+### Tooltip
+
+A word of help beside what you point at. `Preview` shows a card for a link.
+
+```tsx
+import { Tooltip } from "anwyn/tooltip";
+import "anwyn/tooltip.css";
+
+<Tooltip content="Copy link">
+  <button aria-label="Copy link">…</button>
+</Tooltip>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/tooltip)
+
+### Date picker
+
+A day, or a first and a last, picked or typed.
+
+```tsx
+import { DatePicker, DateRangePicker } from "anwyn/date-picker";
+import "anwyn/date-picker.css";
+
+<DatePicker label="Arriving" onValueChange={setDay} />
+<DateRangePicker label="Your stay" onValueChange={setStay} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/date-picker)
+
+### Dock
+
+A row of icons that swell towards the mouse.
+
+```tsx
+import { Dock } from "anwyn/dock";
+import "anwyn/dock.css";
+
+<Dock label="Main" items={[{ id: "home", label: "Home", icon: <HomeIcon />, href: "/" }]} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/dock)
+
+### Marquee
+
+An endless strip that can be grabbed and thrown.
+
+```tsx
+import { Marquee } from "anwyn/marquee";
+import "anwyn/marquee.css";
+
+<Marquee label="Our partners">
+  {logos.map((logo) => (
+    <img key={logo.name} src={logo.src} alt={logo.name} />
+  ))}
+</Marquee>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/marquee)
+
+### Stack
+
+Cards that pile up as you scroll. Pure CSS where the browser can.
+
+```tsx
+import { Stack } from "anwyn/stack";
+import "anwyn/stack.css";
+
+<Stack>
+  {rooms.map((room) => (
+    <RoomCard key={room.id} room={room} />
+  ))}
+</Stack>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/stack)
+
 ### Toast
 
 Short messages that stack at the edge of the window, spread out when you point at them and can be swiped away. One message can follow a promise from busy to done.

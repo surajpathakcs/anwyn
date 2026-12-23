@@ -13,6 +13,14 @@ export type Slug =
   | "carousel"
   | "progress"
   | "swipe-row"
+  | "navbar"
+  | "accordion"
+  | "lightbox"
+  | "tooltip"
+  | "date-picker"
+  | "dock"
+  | "marquee"
+  | "stack"
   | "page-transition"
   | "tabs"
   | "counter"
@@ -100,6 +108,47 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "swipe-row",
     name: "Swipe row",
     blurb: "Pull a row aside to find what you can do with it. Pull it all the way and it's done.",
+  },
+  {
+    slug: "navbar",
+    name: "Navbar",
+    blurb: "A site's header: panels that glide and reshape from link to link, and a proper menu on a phone.",
+  },
+  {
+    slug: "accordion",
+    name: "Accordion",
+    blurb: "Questions that open to their answers, smoothly, and can be found with the browser's own search.",
+  },
+  {
+    slug: "lightbox",
+    name: "Lightbox",
+    blurb:
+      "Press a photo and it grows from where it lies. Swipe to the next, pinch to look closer, pull it away to close.",
+  },
+  {
+    slug: "tooltip",
+    name: "Tooltip",
+    blurb: "A word of help beside what you point at, and a preview card for links.",
+  },
+  {
+    slug: "date-picker",
+    name: "Date picker",
+    blurb: "A day, or a first and a last, picked from a calendar or typed in.",
+  },
+  {
+    slug: "dock",
+    name: "Dock",
+    blurb: "A row of icons that swell towards the mouse, each pushing the next aside.",
+  },
+  {
+    slug: "marquee",
+    name: "Marquee",
+    blurb: "An endless strip of logos or words. Grab it, throw it, and it leans into the speed.",
+  },
+  {
+    slug: "stack",
+    name: "Stack",
+    blurb: "Cards that pile up as you scroll, each settling onto the last.",
   },
   {
     slug: "page-transition",

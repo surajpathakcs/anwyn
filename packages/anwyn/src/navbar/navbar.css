@@ -1,0 +1,439 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-navbar) {
+  --anwyn-navbar-colour: #262421;
+  --anwyn-navbar-ink: #fbfaf6;
+  --anwyn-navbar-quiet: #6a665e;
+  --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
+  --anwyn-navbar-line: rgb(38 36 33 / 0.1);
+  --anwyn-navbar-ground: #fbfaf6;
+  --anwyn-navbar-frost: rgb(251 250 246 / 0.76);
+  --anwyn-navbar-sheet: #fefdfa;
+
+  @variant anwyn-dark {
+    --anwyn-navbar-colour: #eae7df;
+    --anwyn-navbar-ink: #1b1a17;
+    --anwyn-navbar-quiet: #a19d94;
+    --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
+    --anwyn-navbar-line: rgb(234 231 223 / 0.12);
+    --anwyn-navbar-ground: #1b1a17;
+    --anwyn-navbar-frost: rgb(27 26 23 / 0.76);
+    --anwyn-navbar-sheet: #25241f;
+  }
+}
+@layer base {
+  .anwyn-navbar {
+    position: relative;
+    z-index: 20;
+    margin: 0;
+    color: var(--anwyn-navbar-colour);
+    font-size: 0.9375rem;
+  }
+  .anwyn-navbar[data-anwyn-sticky] {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.anwyn-navbar-sentinel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.anwyn-navbar {
+  container: anwyn-navbar / inline-size;
+  transition: translate 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-navbar[data-anwyn-hidden]:not([data-anwyn-menu], :has([aria-expanded="true"], :focus-visible)) {
+  translate: 0 -100%;
+  transition-duration: 220ms;
+}
+/* The frost is a layer of its own, so it doesn't trap what's positioned inside the bar. */
+.anwyn-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--anwyn-navbar-frost);
+  box-shadow: 0 1px 0 var(--anwyn-navbar-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.anwyn-navbar[data-anwyn-scrolled]::before {
+  opacity: 1;
+}
+.anwyn-navbar[data-anwyn-menu]::before {
+  background: var(--anwyn-navbar-ground);
+  opacity: 1;
+}
+
+.anwyn-navbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 4.25em;
+  padding-inline: 1.25em;
+}
+.anwyn-navbar-brand {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.anwyn-navbar-nav {
+  margin-inline: auto;
+}
+.anwyn-navbar-end {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+/* The row of entries */
+.anwyn-navbar-list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-navbar-list > li {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+.anwyn-navbar-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  box-sizing: border-box;
+  min-height: 2.5em;
+  margin: 0;
+  padding: 0 1em;
+  border: 0;
+  border-radius: 100vmax;
+  background: none;
+  color: var(--anwyn-navbar-quiet);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-navbar-entry:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"]) {
+  color: var(--anwyn-navbar-colour);
+}
+.anwyn-navbar :is(a, button):focus-visible {
+  outline: 2px solid var(--anwyn-navbar-colour);
+  outline-offset: -2px;
+}
+.anwyn-navbar[data-anwyn-pointed] :is(a, button):focus {
+  outline: none;
+}
+.anwyn-navbar svg:where(.anwyn-navbar-entry > svg, .anwyn-navbar-big > svg) {
+  width: 0.75em;
+  height: 0.75em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+[aria-expanded="true"] > svg:where(.anwyn-navbar svg) {
+  rotate: 180deg;
+}
+/* Before its place is known, and without scripts, the current entry marks itself. */
+.anwyn-navbar-list:not([data-anwyn-placed]) .anwyn-navbar-entry[aria-current] {
+  background: var(--anwyn-navbar-bed);
+}
+.anwyn-navbar-list > .anwyn-navbar-mark {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--anwyn-navbar-mark-w, 0);
+  translate: var(--anwyn-navbar-mark-x, 0) 0;
+  border-radius: 100vmax;
+  background: var(--anwyn-navbar-bed);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    width 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 160ms ease;
+}
+.anwyn-navbar-list[data-anwyn-marked] > .anwyn-navbar-mark {
+  opacity: 1;
+}
+.anwyn-navbar-list[data-anwyn-jumps] > .anwyn-navbar-mark {
+  transition-property: opacity;
+}
+
+/* The sheet */
+.anwyn-navbar-drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -0.4em;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.18)) drop-shadow(0 12px 24px rgb(0 0 0 / 0.1));
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    translate 180ms ease,
+    visibility 0s 180ms;
+}
+.anwyn-navbar-nav[data-anwyn-open] > .anwyn-navbar-drop {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 200ms ease,
+    translate 380ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s;
+}
+/* Covers the way from the bar down to the sheet. */
+.anwyn-navbar-bridge {
+  position: absolute;
+  top: -0.75em;
+  left: var(--anwyn-navbar-sheet-left, 0);
+  right: var(--anwyn-navbar-sheet-right, 0);
+  height: 1.25em;
+}
+.anwyn-navbar-nav[data-anwyn-open] .anwyn-navbar-bridge {
+  pointer-events: auto;
+}
+.anwyn-navbar-sheet {
+  position: relative;
+  top: 0.4em;
+  height: var(--anwyn-navbar-sheet-room, 0);
+  background: var(--anwyn-navbar-sheet);
+  clip-path: inset(
+    0 var(--anwyn-navbar-sheet-right, 0)
+      calc(var(--anwyn-navbar-sheet-room, 0px) - var(--anwyn-navbar-sheet-height, 0px))
+      var(--anwyn-navbar-sheet-left, 0) round 1.25em
+  );
+  transition: clip-path 380ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-navbar-nav[data-anwyn-open] .anwyn-navbar-sheet {
+  pointer-events: auto;
+}
+.anwyn-navbar-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100cqi - 24px);
+  padding: 0.5em;
+  transition:
+    opacity 240ms ease 40ms,
+    translate 380ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s;
+}
+.anwyn-navbar-panel[data-side] {
+  visibility: hidden;
+  opacity: 0;
+  transition-duration: 140ms, 380ms, 0s;
+  transition-delay: 0s, 0s, 140ms;
+}
+.anwyn-navbar-nav[data-anwyn-open] .anwyn-navbar-panel[data-side="before"] {
+  translate: -4em 0;
+}
+.anwyn-navbar-nav[data-anwyn-open] .anwyn-navbar-panel[data-side="after"] {
+  translate: 4em 0;
+}
+.anwyn-navbar-nav[data-anwyn-jumps] .anwyn-navbar-sheet {
+  transition: none;
+}
+
+/* The phone form */
+.anwyn-navbar-toggle,
+.anwyn-navbar-menu {
+  display: none;
+}
+
+@container anwyn-navbar (max-width: 44em) {
+  .anwyn-navbar-nav {
+    display: none;
+  }
+  .anwyn-navbar-end {
+    margin-inline-start: auto;
+  }
+  .anwyn-navbar-toggle {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    margin-inline-end: -0.6em;
+    padding: 0;
+    border: 0;
+    border-radius: 100vmax;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .anwyn-navbar-brand + .anwyn-navbar-nav + .anwyn-navbar-toggle {
+    margin-inline-start: auto;
+  }
+  .anwyn-navbar-toggle > span {
+    position: absolute;
+    top: calc(50% - 0.75px);
+    left: calc(50% - 0.625rem);
+    width: 1.25rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    translate: 0 -0.21875rem;
+    transition:
+      translate 280ms cubic-bezier(0.2, 0.9, 0.2, 1),
+      rotate 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .anwyn-navbar-toggle > span + span {
+    translate: 0 0.21875rem;
+  }
+  .anwyn-navbar-toggle[aria-expanded="true"] > span {
+    translate: 0;
+    rotate: 45deg;
+  }
+  .anwyn-navbar-toggle[aria-expanded="true"] > span + span {
+    rotate: -45deg;
+  }
+  .anwyn-navbar-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: block;
+    box-sizing: border-box;
+    height: var(--anwyn-navbar-room, calc(100dvh - 100%));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5em 1.25em 2em;
+    background: var(--anwyn-navbar-ground);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 280ms cubic-bezier(0.2, 0.9, 0.2, 1),
+      visibility 0s 280ms;
+  }
+  .anwyn-navbar[data-anwyn-menu] .anwyn-navbar-menu {
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path 460ms cubic-bezier(0.2, 0.9, 0.2, 1),
+      visibility 0s;
+  }
+  .anwyn-navbar-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .anwyn-navbar-menu li {
+    margin: 0;
+    border-bottom: 1px solid var(--anwyn-navbar-line);
+    opacity: 0;
+    translate: 0 -0.6em;
+    transition:
+      opacity 140ms ease,
+      translate 140ms ease;
+  }
+  .anwyn-navbar[data-anwyn-menu] .anwyn-navbar-menu li {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity 320ms ease calc(80ms + var(--anwyn-navbar-i) * 45ms),
+      translate 480ms cubic-bezier(0.2, 0.9, 0.2, 1) calc(80ms + var(--anwyn-navbar-i) * 45ms);
+  }
+  .anwyn-navbar-big {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.75em;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .anwyn-navbar-big[aria-current]::after {
+    content: "";
+    width: 0.25em;
+    height: 0.25em;
+    margin-inline: auto 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .anwyn-navbar-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  [aria-expanded="true"] + .anwyn-navbar-fold {
+    grid-template-rows: 1fr;
+    transition-duration: 420ms;
+  }
+  .anwyn-navbar-fold > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .anwyn-navbar-fold > div > div {
+    padding-bottom: 1em;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-navbar-entry {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-navbar,
+  .anwyn-navbar::before,
+  .anwyn-navbar * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-navbar::before {
+    background: Canvas;
+    box-shadow: none;
+    border-bottom: 1px solid CanvasText;
+  }
+  .anwyn-navbar-mark {
+    display: none;
+  }
+  .anwyn-navbar-entry:is([aria-current], :hover, [aria-expanded="true"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  .anwyn-navbar-drop {
+    filter: none;
+  }
+  .anwyn-navbar-panel {
+    border: 1px solid CanvasText;
+    border-radius: 1.25em;
+  }
+}

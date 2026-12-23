@@ -34,6 +34,14 @@ import { Anatomy } from "../../dist/anatomy.js";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
+import { Stage as NavbarStage } from "./navbar.stage";
+import { Stage as AccordionStage } from "./accordion.stage";
+import { Stage as LightboxStage } from "./lightbox.stage";
+import { Stage as TooltipStage } from "./tooltip.stage";
+import { Stage as DatePickerStage } from "./date-picker.stage";
+import { Stage as DockStage } from "./dock.stage";
+import { Stage as MarqueeStage } from "./marquee.stage";
+import { Stage as StackStage } from "./stack.stage";
 import { Stage as SwipeRowStage } from "./swipe-row.stage";
 import { Stage as InputStage } from "./input.stage";
 import { Stage as SelectStage } from "./select.stage";
@@ -127,6 +135,14 @@ const pieces = {
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,
+  navbar: NavbarStage,
+  accordion: AccordionStage,
+  lightbox: LightboxStage,
+  tooltip: TooltipStage,
+  "date-picker": DatePickerStage,
+  dock: DockStage,
+  marquee: MarqueeStage,
+  stack: StackStage,
   "swipe-row": SwipeRowStage,
 
   input: InputStage,

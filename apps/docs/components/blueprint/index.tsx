@@ -15,6 +15,14 @@ import { LitTextBlueprint } from "./lit-text";
 import { CompareBlueprint } from "./compare";
 import { CarouselBlueprint } from "./carousel";
 import { ProgressBlueprint } from "./progress";
+import { NavbarBlueprint } from "./navbar";
+import { AccordionBlueprint } from "./accordion";
+import { LightboxBlueprint } from "./lightbox";
+import { TooltipBlueprint } from "./tooltip";
+import { DatePickerBlueprint } from "./date-picker";
+import { DockBlueprint } from "./dock";
+import { MarqueeBlueprint } from "./marquee";
+import { StackBlueprint } from "./stack";
 import { SwipeRowBlueprint } from "./swipe-row";
 import { PageTransitionBlueprint } from "./page-transition";
 import { PondBlueprint } from "./pond";
@@ -44,6 +52,14 @@ export const drawings: Record<Slug, () => ReactElement> = {
   compare: CompareBlueprint,
   carousel: CarouselBlueprint,
   progress: ProgressBlueprint,
+  navbar: NavbarBlueprint,
+  accordion: AccordionBlueprint,
+  lightbox: LightboxBlueprint,
+  tooltip: TooltipBlueprint,
+  "date-picker": DatePickerBlueprint,
+  dock: DockBlueprint,
+  marquee: MarqueeBlueprint,
+  stack: StackBlueprint,
   "swipe-row": SwipeRowBlueprint,
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,

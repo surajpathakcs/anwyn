@@ -1,0 +1,342 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-lightbox, .anwyn-lightbox-viewer) {
+  --anwyn-lightbox-colour: #262421;
+  --anwyn-lightbox-quiet: #6a665e;
+  --anwyn-lightbox-paper: rgb(246 244 239 / 0.97);
+  --anwyn-lightbox-bed: rgb(38 36 33 / 0.065);
+  --anwyn-lightbox-gap: 0.5em;
+  --anwyn-lightbox-radius: 0.625em;
+
+  @variant anwyn-dark {
+    --anwyn-lightbox-colour: #eae7df;
+    --anwyn-lightbox-quiet: #a19d94;
+    --anwyn-lightbox-paper: rgb(17 16 14 / 0.97);
+    --anwyn-lightbox-bed: rgb(234 231 223 / 0.09);
+  }
+}
+@layer base {
+  .anwyn-lightbox:not([data-anwyn-own]) {
+    container-type: inline-size;
+    min-width: 0;
+    width: 100%;
+  }
+  .anwyn-lightbox-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--anwyn-lightbox-gap);
+  }
+}
+
+/* Your own layout: the slots that mark your thumbnails take no part in it. */
+.anwyn-lightbox-slot {
+  display: contents;
+}
+.anwyn-lightbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--anwyn-lightbox-gap);
+}
+/* Grown in proportion to its shape, so a row's photos come out one height. */
+.anwyn-lightbox-cell {
+  flex: calc(var(--anwyn-lightbox-ratio) * 100) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--anwyn-lightbox-ratio);
+}
+.anwyn-lightbox-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--anwyn-lightbox-radius);
+  background: var(--anwyn-lightbox-bed);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-lightbox-thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: filter 220ms ease;
+}
+.anwyn-lightbox-thumb:hover > img {
+  filter: brightness(1.07);
+}
+.anwyn-lightbox-thumb:focus-visible {
+  outline: 2px solid var(--anwyn-lightbox-colour);
+  outline-offset: 2px;
+}
+.anwyn-lightbox [data-anwyn-pointed]:focus-visible {
+  outline: none;
+}
+/* Narrow: the rows give way and the photos wrap. */
+@container (max-width: 28em) {
+  .anwyn-lightbox-rows {
+    flex-flow: row wrap;
+  }
+  .anwyn-lightbox-row {
+    display: contents;
+  }
+  .anwyn-lightbox-cell {
+    flex-basis: calc(var(--anwyn-lightbox-ratio) * 9em);
+  }
+}
+
+/* The viewer */
+.anwyn-lightbox-viewer {
+  --anwyn-lightbox-turn: 1;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--anwyn-lightbox-colour);
+  font-size: 0.9375rem;
+  text-align: start;
+  overscroll-behavior: contain;
+}
+.anwyn-lightbox-viewer:dir(rtl) {
+  --anwyn-lightbox-turn: -1;
+}
+.anwyn-lightbox-viewer::backdrop {
+  background: transparent;
+}
+.anwyn-lightbox-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--anwyn-lightbox-paper);
+  opacity: var(--anwyn-lightbox-dim, 1);
+  pointer-events: none;
+  transition: opacity 360ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@starting-style {
+  .anwyn-lightbox-shade {
+    opacity: 0;
+  }
+}
+
+.anwyn-lightbox-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: zoom-out;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  translate: 0 var(--anwyn-lightbox-y, 0px);
+  scale: var(--anwyn-lightbox-pull, 1);
+  transition:
+    translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    scale 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-lightbox-slide {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 4.5em 1em;
+  translate: calc(var(--anwyn-lightbox-away) * var(--anwyn-lightbox-turn) * (100% + 2em) + var(--anwyn-lightbox-x, 0px))
+    0;
+  transition: translate 480ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  /* So the picture can be sized by the room inside the padding. */
+  container-type: size;
+}
+.anwyn-lightbox-picture {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--anwyn-lightbox-ratio));
+  aspect-ratio: var(--anwyn-lightbox-ratio);
+  cursor: zoom-in;
+  transition: transform 380ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-lightbox-picture > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.anwyn-lightbox-picture > .anwyn-lightbox-full:not([data-anwyn-ready]) {
+  opacity: 0;
+}
+.anwyn-lightbox-viewer[data-anwyn-zoomed] .anwyn-lightbox-picture {
+  cursor: grab;
+}
+/* Springy only when a finger let go. */
+.anwyn-lightbox-stage[data-anwyn-thrown],
+.anwyn-lightbox-stage[data-anwyn-thrown] > .anwyn-lightbox-slide,
+.anwyn-lightbox-stage[data-anwyn-thrown] .anwyn-lightbox-picture {
+  transition-timing-function: cubic-bezier(0.25, 1.08, 0.35, 1);
+}
+.anwyn-lightbox-stage[data-anwyn-held],
+.anwyn-lightbox-stage[data-anwyn-held] > .anwyn-lightbox-slide,
+.anwyn-lightbox-stage[data-anwyn-held] .anwyn-lightbox-picture,
+.anwyn-lightbox-viewer[data-anwyn-held] > .anwyn-lightbox-shade {
+  transition: none;
+}
+/* The neighbours wait out of the way while it's zoomed. */
+.anwyn-lightbox-viewer[data-anwyn-zoomed] .anwyn-lightbox-slide:not([data-anwyn-current]) {
+  visibility: hidden;
+}
+
+/* The chrome */
+.anwyn-lightbox-viewer > button,
+.anwyn-lightbox-viewer > p {
+  position: absolute;
+  margin: 0;
+  transition: opacity 280ms ease;
+}
+.anwyn-lightbox-viewer > button {
+  display: grid;
+  place-items: center;
+  width: 2.9334em;
+  height: 2.9334em;
+  padding: 0;
+  border: 0;
+  border-radius: 100vmax;
+  background: var(--anwyn-lightbox-bed);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-lightbox-viewer > button:focus-visible {
+  outline: 2px solid var(--anwyn-lightbox-colour);
+  outline-offset: 2px;
+}
+.anwyn-lightbox-viewer > button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+.anwyn-lightbox-viewer svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-lightbox-count {
+  inset-block-start: max(0.8em, env(safe-area-inset-top));
+  inset-inline-start: 1.25em;
+  line-height: 2.9334em;
+  font-variant-numeric: tabular-nums;
+  color: var(--anwyn-lightbox-quiet);
+  pointer-events: none;
+}
+.anwyn-lightbox-close {
+  inset-block-start: max(0.8em, env(safe-area-inset-top));
+  inset-inline-end: 0.8em;
+}
+.anwyn-lightbox-back,
+.anwyn-lightbox-on {
+  inset-block-start: calc(50% - 1.4667em);
+}
+.anwyn-lightbox-back {
+  inset-inline-start: 0.8em;
+}
+.anwyn-lightbox-on {
+  inset-inline-end: 0.8em;
+}
+.anwyn-lightbox-back > svg,
+.anwyn-lightbox-on > svg {
+  scale: var(--anwyn-lightbox-turn) 1;
+}
+.anwyn-lightbox-caption {
+  inset-block-end: max(1.2em, env(safe-area-inset-bottom));
+  inset-inline: 1.25em;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+@media (min-width: 48rem) {
+  .anwyn-lightbox-slide {
+    padding-inline: 5em;
+  }
+}
+@media (pointer: coarse) {
+  .anwyn-lightbox-viewer > button {
+    width: max(44px, 2.9334em);
+    height: max(44px, 2.9334em);
+  }
+}
+
+.anwyn-lightbox-viewer[data-anwyn-idle] > button:not(:focus-visible),
+.anwyn-lightbox-viewer[data-anwyn-idle] > p,
+.anwyn-lightbox-viewer[data-anwyn-zoomed] > .anwyn-lightbox-caption {
+  opacity: 0;
+  transition-duration: 700ms;
+}
+/* Or it would be read through the photo being pulled over it. */
+.anwyn-lightbox-viewer[data-anwyn-held] > .anwyn-lightbox-caption {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+.anwyn-lightbox-viewer[data-anwyn-leaving] {
+  pointer-events: none;
+}
+.anwyn-lightbox-viewer[data-anwyn-leaving] > .anwyn-lightbox-shade {
+  opacity: 0;
+  transition-duration: 340ms;
+}
+.anwyn-lightbox-viewer[data-anwyn-leaving] > button,
+.anwyn-lightbox-viewer[data-anwyn-leaving] > p {
+  opacity: 0;
+  transition-duration: 140ms;
+}
+.anwyn-lightbox-viewer[data-anwyn-leaving] .anwyn-lightbox-slide:not([data-anwyn-current]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-lightbox-stage,
+  .anwyn-lightbox-picture,
+  .anwyn-lightbox-thumb > img {
+    transition: none;
+  }
+  /* The next photo fades in where the last one was. */
+  .anwyn-lightbox-slide {
+    translate: var(--anwyn-lightbox-x, 0px) 0;
+    transition: opacity 200ms ease;
+  }
+  .anwyn-lightbox-slide:not([data-anwyn-current]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-lightbox-shade {
+    background: Canvas;
+    opacity: 1;
+  }
+  .anwyn-lightbox-viewer > button {
+    border: 1px solid ButtonText;
+  }
+  .anwyn-lightbox-viewer > button[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+}

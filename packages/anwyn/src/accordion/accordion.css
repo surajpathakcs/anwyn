@@ -1,0 +1,163 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-accordion) {
+  --anwyn-accordion-colour: #262421;
+  --anwyn-accordion-quiet: #6a665e;
+  --anwyn-accordion-line: rgb(38 36 33 / 0.12);
+
+  @variant anwyn-dark {
+    --anwyn-accordion-colour: #eae7df;
+    --anwyn-accordion-quiet: #a19d94;
+    --anwyn-accordion-line: rgb(234 231 223 / 0.15);
+  }
+}
+@layer base {
+  .anwyn-accordion {
+    min-width: 0;
+    color: var(--anwyn-accordion-colour);
+    text-align: start;
+  }
+}
+
+.anwyn-accordion {
+  /* We hold the pressed title in place ourselves. */
+  overflow-anchor: none;
+}
+.anwyn-accordion-item + .anwyn-accordion-item {
+  border-top: 1px solid var(--anwyn-accordion-line);
+}
+.anwyn-accordion-heading {
+  margin: 0;
+  font: inherit;
+  text-wrap: balance;
+}
+.anwyn-accordion-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.5em;
+  margin: 0;
+  padding: 1em 0;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  color: var(--anwyn-accordion-quiet);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-accordion-title:is(:hover, :focus-visible, [aria-expanded="true"]):enabled {
+  color: var(--anwyn-accordion-colour);
+}
+.anwyn-accordion-title:focus-visible {
+  outline: 2px solid var(--anwyn-accordion-colour);
+  outline-offset: 3px;
+}
+.anwyn-accordion-title:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.anwyn-accordion-sign {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.anwyn-accordion-sign > path {
+  transform-origin: center;
+  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-accordion-sign > path + path {
+  rotate: 90deg;
+}
+[data-open] > .anwyn-accordion-heading .anwyn-accordion-sign > path + path {
+  rotate: 0deg;
+}
+
+/* Closing is the quicker of the two. */
+.anwyn-accordion-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-accordion-fold > [role="region"] {
+  min-height: 0;
+  /* Room for a focus ring at the edge of the words. */
+  margin-inline: -0.375em;
+  padding-inline: 0.375em;
+  overflow: clip;
+  /* What's hidden stays until the row has closed over it. */
+  transition:
+    content-visibility 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
+.anwyn-accordion-words {
+  padding-block: 0 1.25em;
+  padding-inline: 0 2.5em;
+  color: var(--anwyn-accordion-quiet);
+  line-height: 1.65;
+  opacity: 0;
+  translate: 0 6px;
+  filter: blur(4px);
+  transition:
+    opacity 140ms ease,
+    translate 260ms ease,
+    filter 140ms ease;
+}
+[data-open] > .anwyn-accordion-fold {
+  grid-template-rows: 1fr;
+  transition-duration: 380ms;
+}
+[data-open] > .anwyn-accordion-fold .anwyn-accordion-words {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition:
+    opacity 300ms ease 70ms,
+    translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1) 50ms,
+    filter 300ms ease 70ms;
+}
+
+.anwyn-accordion[data-anwyn-instant] > .anwyn-accordion-item * {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-accordion * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-accordion-item + .anwyn-accordion-item {
+    border-color: CanvasText;
+  }
+  .anwyn-accordion-title:disabled {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+@media print {
+  .anwyn-accordion-item > .anwyn-accordion-fold {
+    grid-template-rows: 1fr;
+  }
+  .anwyn-accordion-fold > [role="region"] {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  .anwyn-accordion-item .anwyn-accordion-words {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}

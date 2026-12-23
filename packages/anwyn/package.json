@@ -105,6 +105,46 @@
       "import": "./dist/progress.js"
     },
     "./progress.css": "./dist/progress.css",
+    "./navbar": {
+      "types": "./dist/navbar.d.ts",
+      "import": "./dist/navbar.js"
+    },
+    "./navbar.css": "./dist/navbar.css",
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js"
+    },
+    "./accordion.css": "./dist/accordion.css",
+    "./lightbox": {
+      "types": "./dist/lightbox.d.ts",
+      "import": "./dist/lightbox.js"
+    },
+    "./lightbox.css": "./dist/lightbox.css",
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./tooltip.css": "./dist/tooltip.css",
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "import": "./dist/date-picker.js"
+    },
+    "./date-picker.css": "./dist/date-picker.css",
+    "./dock": {
+      "types": "./dist/dock.d.ts",
+      "import": "./dist/dock.js"
+    },
+    "./dock.css": "./dist/dock.css",
+    "./marquee": {
+      "types": "./dist/marquee.d.ts",
+      "import": "./dist/marquee.js"
+    },
+    "./marquee.css": "./dist/marquee.css",
+    "./stack": {
+      "types": "./dist/stack.d.ts",
+      "import": "./dist/stack.js"
+    },
+    "./stack.css": "./dist/stack.css",
     "./swipe-row": {
       "types": "./dist/swipe-row.d.ts",
       "import": "./dist/swipe-row.js"
