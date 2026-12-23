@@ -5,6 +5,7 @@ import { useMergedRefs } from "../internal/ref";
 import { Bar } from "./bar";
 import { Menu } from "./menu";
 import type { NavbarProps } from "./types";
+import { useFit } from "./use-fit";
 import { useHeader } from "./use-header";
 
 /**
@@ -30,6 +31,7 @@ export function Navbar({
   const sentinel = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(header, ref);
   useHeader(header, sentinel, hideOnScroll);
+  useFit(header, end !== undefined);
 
   return (
     <>

@@ -4,6 +4,8 @@ import { prefersReducedMotion } from "../internal/media";
 let turn = 0;
 /** The switch that was pressed. Only it stands in front: the page may have another, in a phone's menu. */
 let pressed: HTMLElement | null = null;
+/** Stops listening for a press on it while the pictures are in the way. */
+let deafen: (() => void) | null = null;
 
 /** The circle about the middle of a box that just covers a window. */
 export function circleFrom(
@@ -31,10 +33,22 @@ export function nightfall(from: HTMLElement, dark: boolean, change: () => void):
   root.style.setProperty("--anwyn-night-at", `${x}px ${y}px`);
   root.style.setProperty("--anwyn-night-size", `${r}px`);
   root.setAttribute("data-anwyn-night", dark ? "falls" : "lifts");
+  // A browser gives a press on a pictured page to the root, not to the switch under the pointer. Pass it on.
+  // Starting the next transition makes the browser skip the one that's running.
+  deafen?.();
+  const passOn = (event: MouseEvent): void => {
+    if (event.target !== root) return;
+    const box = from.getBoundingClientRect();
+    const { clientX: atX, clientY: atY } = event;
+    if (atX >= box.left && atX <= box.right && atY >= box.top && atY <= box.bottom) from.click();
+  };
+  document.addEventListener("click", passOn);
+  deafen = () => document.removeEventListener("click", passOn);
   const over = (): void => {
     if (mine !== turn) return; // pressed again meanwhile: the next one is using all this
     from.removeAttribute("data-anwyn-turning");
     pressed = null;
+    deafen?.();
     root.removeAttribute("data-anwyn-night");
     root.style.removeProperty("--anwyn-night-at");
     root.style.removeProperty("--anwyn-night-size");

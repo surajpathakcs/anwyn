@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { assertClean, resetStubs } from "../../test/stubs";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { assertClean, resetStubs, resize } from "../../test/stubs";
 import { Tabs } from "./index";
 
 const tabs = ["One", "Two", "Three"].map((label) => ({ id: label.toLowerCase(), label, content: `${label}!` }));
@@ -47,6 +47,28 @@ describe("Tabs", () => {
     rerender(<Tabs label="Numbers" tabs={tabs} value="three" />);
     assert.equal(chosen(), "Three");
     assert.equal(screen.getByRole("tablist").dataset.anwynGoing, "right");
+  });
+
+  it("says which side of a narrow list has more tabs", () => {
+    render(<Tabs label="Numbers" tabs={tabs} />);
+    const list = screen.getByRole("tablist");
+    Object.defineProperty(list, "scrollWidth", { configurable: true, value: 300 });
+    const sides = (): boolean[] => ["data-anwyn-under", "data-anwyn-more"].map((name) => list.hasAttribute(name));
+    const scroll = (left: number): void => {
+      list.scrollLeft = left;
+      fireEvent.scroll(list);
+    };
+    act(() => resize(list, 160, 44));
+    assert.deepEqual(sides(), [false, true]);
+    scroll(70);
+    assert.deepEqual(sides(), [true, true]);
+    scroll(140);
+    assert.deepEqual(sides(), [true, false]);
+    scroll(-140); // from right to left
+    assert.deepEqual(sides(), [true, false]);
+    scroll(0);
+    act(() => resize(list, 300, 44));
+    assert.deepEqual(sides(), [false, false]);
   });
 
   it("is a plain switch without contents, and leaves nothing behind", () => {

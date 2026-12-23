@@ -1,36 +1,37 @@
 "use client";
 
-import { HoloCard, HoloScreen } from "anwyn/holo-card";
+import { HoloCard } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 import { Playground, choice, range, type PlaygroundSpec } from "@/components/playground";
 
 const foils = {
-  gold: ["#fff3c4", "#e0b04a", "#a8741f", "#f7dc8b"],
-  ice: ["#e8fbff", "#8fd3e8", "#6f8fd8", "#d9e4ff"],
-  moss: ["#f0f7c8", "#9cc46a", "#3f8f5c", "#d6f28a"],
+  gold: ["#f3e3b8", "#cfa75a", "#9a7436", "#e6cf94"],
+  silver: ["#f2f2ee", "#b4b8ba", "#83898c", "#d9dcdc"],
+  rainbow: ["#ff8a5c", "#f2c14e", "#6fcf97", "#56a8f5", "#b07cf0"],
 } as const;
 
 const paletteOf = (name: "default" | keyof typeof foils) => (name === "default" ? {} : { palette: foils[name] });
 
 const controls = {
   tilt: range(11, 0, 25, 1, { unit: "°" }),
-  foil: choice(["default", "gold", "ice", "moss"], { prop: false }),
+  foil: choice(["default", "gold", "silver", "rainbow"], { prop: false }),
 };
 
 const spec: PlaygroundSpec<typeof controls> = {
   component: "HoloCard",
   entry: "holo-card",
-  also: ["HoloScreen"],
   controls,
   fixed: ({ foil }) => paletteOf(foil),
-  children: "<HoloScreen>✾</HoloScreen>\n<h3>Fern</h3>",
+  children: "<h3>The Falls</h3>",
   render: ({ tilt, foil }, style) => (
     <div className="flex justify-center">
-      <HoloCard tilt={tilt} {...paletteOf(foil)} style={{ fontSize: 13, ...style }}>
-        <HoloScreen>
-          <span className="text-[6.6em] leading-none">✾</span>
-        </HoloScreen>
-        <h3 className="mt-[1em] text-[1.55em] font-medium">Fern</h3>
+      <HoloCard
+        tilt={tilt}
+        {...paletteOf(foil)}
+        picture={<img src="/samples/p1039.jpg" alt="" />}
+        style={{ fontSize: 13, ...style }}
+      >
+        <h3 className="text-[2em] font-medium tracking-[-0.025em]">The Falls</h3>
       </HoloCard>
     </div>
   ),

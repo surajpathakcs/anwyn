@@ -8,7 +8,7 @@ const panel = (name: string, width: number): ReactNode => (
 );
 
 /** A guest house's header over a page long enough to scroll. */
-export function Stage(): ReactNode {
+export function Stage({ more = 0 }: { more?: number }): ReactNode {
   return (
     <div style={{ height: 2000 }}>
       <Navbar
@@ -18,6 +18,7 @@ export function Stage(): ReactNode {
           { id: "rooms", label: "Rooms", panel: panel("loft", 360) },
           { id: "island", label: "Island", panel: panel("quiraing", 240) },
           { id: "journal", label: "Journal", href: "#journal", current: true },
+          ...Array.from({ length: more }, (_, i) => ({ id: `more-${i}`, label: `Getting here ${i}`, href: "#more" })),
         ]}
         end={<button type="button">Book</button>}
       />

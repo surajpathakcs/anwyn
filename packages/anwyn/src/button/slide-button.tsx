@@ -46,7 +46,7 @@ export function SlideButton({
     >
       <span className="anwyn-button-trail" />
       <span className="anwyn-button-slide-words" aria-hidden="true">
-        {children}
+        <span>{children}</span>
       </span>
       <Shell
         {...handlers}

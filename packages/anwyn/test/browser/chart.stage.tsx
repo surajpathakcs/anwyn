@@ -7,6 +7,6 @@ const data = [
   { month: "July", now: 90 },
 ];
 
-export function Stage(): ReactElement {
-  return <Chart label="Nights sold" x="month" data={data} series={[{ id: "now", name: "This year" }]} />;
+export function Stage({ name = "This year" }: { name?: string }): ReactElement {
+  return <Chart label="Nights sold" x="month" data={data} series={[{ id: "now", name }]} />;
 }

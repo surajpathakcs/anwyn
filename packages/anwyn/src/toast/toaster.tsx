@@ -1,9 +1,12 @@
 import { useCallback, useRef, useState, useSyncExternalStore, type ReactElement } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "../internal/cx";
 import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { arrange } from "./arrange";
 import { Card } from "./card";
+import { createHost, followDialogs } from "./host";
+import { moveStill } from "./move";
 import type { Message } from "./store";
 import { store } from "./toast";
 import type { ToasterProps } from "./types";
@@ -30,7 +33,14 @@ export function Toaster({
     [],
   );
   const staying = messages.filter(({ leaving }) => !leaving);
-  const spread = useSpread(root, staying.length > 0);
+  // Only in the browser. The messages are drawn into it, wherever it happens to stand.
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useIsoLayoutEffect(() => {
+    const el = createHost();
+    setHost(el);
+    return () => el.remove();
+  }, []);
+  const spread = useSpread(root, host !== null && staying.length > 0);
   const lies = arrange(
     staying.map(({ id }) => heights[id] ?? 0),
     spread,
@@ -44,12 +54,18 @@ export function Toaster({
 
   // The top layer, so messages show over an open dialog too. Entered afresh by the first message.
   const any = messages.length > 0;
+  // Before it's shown, so a first message said over a dialog makes its entrance there.
+  useIsoLayoutEffect(() => {
+    const el = root.current;
+    if (!any || !host || !el) return;
+    return followDialogs(host, (go) => moveStill(el, go));
+  }, [any, host]);
   useIsoLayoutEffect(() => {
     const el = root.current;
     if (!any || !el || !("showPopover" in el)) return;
     el.showPopover();
     return () => el.hidePopover();
-  }, [any]);
+  }, [any, host]);
 
   const newest = staying.at(0);
   return (
@@ -62,31 +78,36 @@ export function Toaster({
           </>
         ) : null}
       </div>
-      <section
-        {...rest}
-        ref={merged}
-        popover="manual"
-        aria-label={label}
-        className={cx("anwyn-toaster", className)}
-        data-anwyn-theme={theme}
-        data-place={place}
-        data-spread={spread || undefined}
-        hidden={!any}
-      >
-        <ol style={{ height: last ? last.away + last.height : 0 }}>
-          {messages.map((message, i) => (
-            <Card
-              key={message.id}
-              message={message}
-              lie={lieOf(message)}
-              order={messages.length - i}
-              waiting={!spread}
-              closeLabel={closeLabel}
-              onHeight={measured}
-            />
-          ))}
-        </ol>
-      </section>
+      {host
+        ? createPortal(
+            <section
+              {...rest}
+              ref={merged}
+              popover="manual"
+              aria-label={label}
+              className={cx("anwyn-toaster", className)}
+              data-anwyn-theme={theme}
+              data-place={place}
+              data-spread={spread || undefined}
+              hidden={!any}
+            >
+              <ol style={{ height: last ? last.away + last.height : 0 }}>
+                {messages.map((message, i) => (
+                  <Card
+                    key={message.id}
+                    message={message}
+                    lie={lieOf(message)}
+                    order={messages.length - i}
+                    waiting={!spread}
+                    closeLabel={closeLabel}
+                    onHeight={measured}
+                  />
+                ))}
+              </ol>
+            </section>,
+            host,
+          )
+        : null}
     </>
   );
 }

@@ -17,6 +17,6 @@ export interface RoseProps extends Omit<ComponentPropsWithRef<"div">, "children"
    * Default "scroll".
    */
   touch?: "scroll" | "turn";
-  /** Its colours, from shadow to highlight, as #rrggbb. Used in both themes. Defaults to indigo through magenta to orange, with a cream highlight in dark mode. */
+  /** Its colours, from shadow to highlight, as #rrggbb. Used in both themes. Defaults to a garden rose: wine through dusty pink to peach, with a cream highlight in dark mode. */
   palette?: readonly string[];
 }

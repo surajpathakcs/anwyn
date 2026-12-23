@@ -55,6 +55,8 @@ export function Menu({ items, label, labels, Link, id }: MenuProps): ReactElemen
     });
     menu.current?.style.setProperty("--anwyn-navbar-room", `${room(header)}px`);
     watch.observe(header);
+    // The row can come back with no change to the header's size.
+    if (toggle.current) watch.observe(toggle.current);
     header.setAttribute("data-anwyn-menu", "");
     document.addEventListener("keydown", key);
     return () => {

@@ -36,6 +36,16 @@ describe("Bento", () => {
     assertClean();
   });
 
+  it("gives a card without a picture no picture box when opened", () => {
+    render(
+      <Bento>
+        <BentoCard title="Skye" detail={<p>One road.</p>} />
+      </Bento>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Skye" }));
+    assert.equal(screen.getByRole("dialog").querySelector(".anwyn-bento-picture"), null);
+  });
+
   it("opens a card into a named dialog, and closes it by button and by escape", async () => {
     render(
       <Bento>

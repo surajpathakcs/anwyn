@@ -73,4 +73,18 @@ describe("navbar in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  it("becomes the phone menu when its entries don't fit, and the bar again when they do", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await page.setViewportSize({ width: 1600, height: 700 });
+    await mount(page, "navbar", { more: 6 }, { width: 900 });
+    const menu = page.getByRole("button", { name: "Open menu" });
+    await menu.waitFor();
+    assert.ok(await page.locator(".anwyn-navbar-row").evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await page.locator("#stage").evaluate((el) => (el.style.width = "1500px"));
+    await menu.waitFor({ state: "hidden" });
+    assert.ok(await page.locator(".anwyn-navbar-nav").isVisible());
+    await page.close();
+  });
 });

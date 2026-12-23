@@ -54,6 +54,9 @@ export function Held({
     (back: boolean) => {
       const el = cardRef.current;
       if (!el) return null;
+      // Let go on its way up, it turns round from where it is; its own place is measured with it out of the air.
+      const air = back && flying.current?.playState === "running" ? getComputedStyle(el).transform : null;
+      flying.current?.cancel();
       const a = from.getBoundingClientRect();
       const b = el.getBoundingClientRect();
       // Where the slot sits right now: in the fan it is turned and maybe lifted; in the row it is neither.
@@ -67,10 +70,10 @@ export function Held({
       const middle = "perspective(1400px) translate(0px, 0px) rotate(0deg) scale(1) rotateY(360deg)";
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       return el.animate(
-        back ? [{ transform: middle }, { transform: inHand }] : [{ transform: inHand }, { transform: middle }],
+        back ? [{ transform: air ?? middle }, { transform: inHand }] : [{ transform: inHand }, { transform: middle }],
         {
-          duration: still ? 0 : back ? 900 : 950,
-          easing: back ? "cubic-bezier(0.65, 0, 0.35, 1)" : "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          duration: still ? 0 : air ? 700 : back ? 900 : 950,
+          easing: back && !air ? "cubic-bezier(0.65, 0, 0.35, 1)" : "cubic-bezier(0.2, 0.8, 0.2, 1)",
           fill: "forwards",
         },
       );

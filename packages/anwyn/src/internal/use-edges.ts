@@ -1,7 +1,7 @@
-// Says whether there is more table under the pinned column, or past the far edge.
+// Says whether a sideways scroller has more before it (data-anwyn-under) or after it (data-anwyn-more).
 import { useEffect, type RefObject } from "react";
 
-export function useEdges(scroller: RefObject<HTMLElement | null>): void {
+export function useEdges(scroller: RefObject<HTMLElement | null>, count: number): void {
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
@@ -13,12 +13,12 @@ export function useEdges(scroller: RefObject<HTMLElement | null>): void {
     };
     look();
     el.addEventListener("scroll", look, { passive: true });
-    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(look);
-    watch?.observe(el);
-    if (el.firstElementChild) watch?.observe(el.firstElementChild);
+    const watch = new ResizeObserver(look);
+    watch.observe(el);
+    for (const child of el.children) watch.observe(child);
     return () => {
       el.removeEventListener("scroll", look);
-      watch?.disconnect();
+      watch.disconnect();
     };
-  }, [scroller]);
+  }, [scroller, count]);
 }

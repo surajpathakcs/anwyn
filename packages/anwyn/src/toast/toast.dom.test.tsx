@@ -69,6 +69,37 @@ describe("Toaster", () => {
     assert.deepEqual(shown(), ["Couldn't save", "Saved 3"]);
   });
 
+  it("stands in the modal dialog that opened last, and comes home when it's gone", async () => {
+    // jsdom knows nothing of modals: here every open dialog is one.
+    HTMLDialogElement.prototype.matches = function (selector: string) {
+      return selector === ":modal" ? this.hasAttribute("open") : Element.prototype.matches.call(this, selector);
+    };
+    const later = document.createElement("dialog");
+    const sooner = document.createElement("dialog");
+    document.body.append(later, sooner);
+    const { unmount } = render(<Toaster />);
+    act(() => void toast("Deleted"));
+    const region = screen.getByRole("region");
+    const card = screen.getByRole("listitem");
+    const dialogNow = (): Element | null => region.closest("dialog");
+    assert.equal(dialogNow(), null);
+    await settle(() => sooner.setAttribute("open", ""));
+    assert.equal(dialogNow(), sooner);
+    await settle(() => later.setAttribute("open", ""));
+    assert.equal(dialogNow(), later);
+    await settle(() => later.remove());
+    assert.equal(dialogNow(), sooner);
+    await settle(() => sooner.remove());
+    assert.equal(dialogNow(), null);
+    assert.ok(region.isConnected);
+    assert.equal(screen.getByRole("listitem"), card);
+    await settle(() => toast.close());
+    unmount();
+    assert.ok(!region.isConnected);
+    Reflect.deleteProperty(HTMLDialogElement.prototype, "matches");
+    assertClean();
+  });
+
   it("spreads out under the mouse", () => {
     render(<Toaster />);
     act(() => void toast("One"));

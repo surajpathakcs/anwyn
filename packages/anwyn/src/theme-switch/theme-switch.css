@@ -150,6 +150,11 @@
   }
 }
 
+/* Presses go through the pictures, so the switch can be pressed back before the turn is over. */
+:root[data-anwyn-night]::view-transition {
+  pointer-events: none;
+}
+
 /* The page's two pictures: the darker one is always on top, and it's the one that opens or closes. */
 :root[data-anwyn-night]::view-transition-group(root),
 :root[data-anwyn-night]::view-transition-old(root),

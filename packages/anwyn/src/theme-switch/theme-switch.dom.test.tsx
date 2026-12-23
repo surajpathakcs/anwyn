@@ -61,6 +61,27 @@ describe("ThemeSwitch", () => {
     assertClean();
   });
 
+  it("hears a press that the browser gave to the root because the page is pictured", async () => {
+    const ends: (() => void)[] = [];
+    Object.assign(document, {
+      startViewTransition(change: () => void) {
+        change();
+        return { ready: Promise.resolve(), finished: new Promise<void>((resolve) => ends.push(resolve)) };
+      },
+    });
+    render(<Site />);
+    fireEvent.click(screen.getByRole("switch"));
+    fireEvent.click(root, { clientX: 50, clientY: 50 }); // beside the switch
+    assert.equal(checked(), "true");
+    fireEvent.click(root); // jsdom puts every box at 0 0
+    assert.equal(checked(), "false");
+    assert.equal(root.getAttribute("data-anwyn-night"), "lifts");
+    for (const end of ends) end();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fireEvent.click(root);
+    assert.equal(checked(), "false");
+  });
+
   it("skips the show with reduced motion, and does nothing if you prevent the click", () => {
     setMedia("(prefers-reduced-motion: reduce)", true);
     Object.assign(document, { startViewTransition: () => assert.fail("it shouldn't") });

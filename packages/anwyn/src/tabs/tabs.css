@@ -51,6 +51,28 @@
 .anwyn-tabs-list::-webkit-scrollbar {
   display: none;
 }
+/* With no scrollbar, a faded edge says there are more tabs that way. */
+.anwyn-tabs-list:is([data-anwyn-under], [data-anwyn-more]) {
+  --anwyn-tabs-from: #000;
+  --anwyn-tabs-to: #000;
+  --anwyn-tabs-way: to right;
+  mask-image: linear-gradient(
+    var(--anwyn-tabs-way),
+    var(--anwyn-tabs-from),
+    #000 2em,
+    #000 calc(100% - 2em),
+    var(--anwyn-tabs-to)
+  );
+}
+.anwyn-tabs-list[data-anwyn-under] {
+  --anwyn-tabs-from: rgb(0 0 0 / 0.2);
+}
+.anwyn-tabs-list[data-anwyn-more] {
+  --anwyn-tabs-to: rgb(0 0 0 / 0.2);
+}
+.anwyn-tabs-list:is([data-anwyn-under], [data-anwyn-more]):dir(rtl) {
+  --anwyn-tabs-way: to left;
+}
 .anwyn-tabs-list[data-anwyn-going="right"] {
   transition:
     --anwyn-tabs-right var(--lead),

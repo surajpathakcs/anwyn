@@ -21,7 +21,7 @@ import { CommandMenu } from "../../dist/command-menu.js";
 import { Sortable } from "../../dist/sortable.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
-import { HoloCard } from "../../dist/holo-card.js";
+import { HoloCard, HoloHand } from "../../dist/holo-card.js";
 import { Dust } from "../../dist/dust.js";
 import { Develop } from "../../dist/develop.js";
 import { Liquid } from "../../dist/liquid.js";
@@ -94,6 +94,11 @@ function Asks({ side }: { side?: DialogSide }): ReactNode {
 }
 
 function Says(): ReactNode {
+  const [managing, setManaging] = useState(false);
+  const remove = (): void => {
+    const undo = { label: "Undo", onPress: () => (document.body.dataset.undone = "yes") };
+    toast("Deleted", { action: undo, time: 60_000 });
+  };
   return (
     <>
       <button type="button" onClick={() => toast("Plain")}>
@@ -108,6 +113,14 @@ function Says(): ReactNode {
       >
         Save
       </button>
+      <button type="button" onClick={() => setManaging(true)}>
+        Manage
+      </button>
+      <Dialog open={managing} onClose={() => setManaging(false)} title="Skye">
+        <button type="button" onClick={remove}>
+          Delete
+        </button>
+      </Dialog>
       <Toaster />
     </>
   );
@@ -132,6 +145,18 @@ function Places(): ReactNode {
     <Sortable label="Places" items={items} onChange={setItems} keyOf={String} nameOf={String} removable>
       {(place) => place}
     </Sortable>
+  );
+}
+
+function Hand(): ReactNode {
+  return (
+    <HoloHand>
+      {["Ember", "Tide", "Moss"].map((name) => (
+        <HoloCard key={name} label={name}>
+          {name}
+        </HoloCard>
+      ))}
+    </HoloHand>
   );
 }
 
@@ -184,6 +209,7 @@ const pieces = {
   "reading-line": ReadingLine,
   rose: Rose,
   "holo-card": HoloCard,
+  "holo-hand": Hand,
   dust: Dust,
   develop: Develop,
   liquid: Liquid,

@@ -36,6 +36,25 @@ describe("toast in a real browser", () => {
     await page.close();
   });
 
+  it("can be pressed over a modal dialog, which stays open", async () => {
+    const page = await browser.newPage();
+    const errors = watchErrors(page);
+    await openHarness(page, server.url);
+    await mount(page, "toast");
+    await page.getByRole("button", { name: "Manage" }).click();
+    await page.getByRole("button", { name: "Delete" }).click();
+    await page.waitForSelector("dialog .anwyn-toast[data-seen]");
+    await atRest(page);
+    const box = await page.getByRole("button", { name: "Undo" }).boundingBox();
+    assert.ok(box);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await count(page, 0);
+    assert.equal(await page.evaluate(() => document.body.dataset.undone), "yes");
+    assert.equal(await page.locator("dialog[open]:not([data-leaving])").count(), 1);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("spreads out without overlaps under the mouse, and a swipe takes one away", async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);

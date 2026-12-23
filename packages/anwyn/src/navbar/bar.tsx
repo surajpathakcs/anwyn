@@ -45,6 +45,7 @@ export function Bar({ items, label, Link, id }: BarProps): ReactElement {
       if (nav.current && getComputedStyle(nav.current).display === "none") set(null);
     });
     if (header) watch.observe(header);
+    if (nav.current) watch.observe(nav.current);
     document.addEventListener("pointerdown", press, true);
     document.addEventListener("keydown", key);
     return () => {

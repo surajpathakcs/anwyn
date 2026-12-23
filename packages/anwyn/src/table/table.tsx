@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { add, rangeOf, toggle } from "../internal/range";
+import { useEdges } from "../internal/use-edges";
+import { Check } from "./check";
 import { Edge } from "./edge";
 import { nextSort, sortRows, valueIn } from "./sort";
 import type { TableProps, TableSort } from "./types";
-import { useEdges } from "./use-edges";
+import { Tools } from "./tools";
 import { useFlip } from "./use-flip";
 
 /** A table that sorts, selects and stays readable: rows travel to their new places, and narrow spaces get cards. */
@@ -47,7 +49,7 @@ export function Table<Row>({
   const span = columns.length + (selectable ? 1 : 0);
 
   const measure = useFlip(body, JSON.stringify(keys));
-  useEdges(scroller);
+  useEdges(scroller, columns.length);
 
   // The actions go with the last chosen row. Focus that was on one moves to "select all".
   const inBar = useRef(false);
@@ -57,7 +59,13 @@ export function Table<Row>({
     inBar.current = false;
     const at = document.activeElement;
     if (at && at !== document.body && !at.closest(".anwyn-table-bar")) return;
-    head.current?.querySelector("input")?.focus({ preventScroll: true });
+    // The headers' box, or where it's narrow the one that stands in for it: a hidden box doesn't take the focus.
+    const table = head.current?.closest(".anwyn-table");
+    for (const place of ["thead", ".anwyn-table-tools"]) {
+      const box = table?.querySelector<HTMLElement>(`${place} [data-anwyn-all] input`);
+      box?.focus({ preventScroll: true });
+      if (box && document.activeElement === box) return;
+    }
   }, [none]);
 
   const pick = (next: string[]): void => {
@@ -75,8 +83,8 @@ export function Table<Row>({
     const range = rangeOf(keys, from, key);
     pick(on ? add(picked, range) : picked.filter((other) => !range.includes(other)));
   };
-  const order = (column: string): void => {
-    const next = nextSort(by, column);
+  const pickAll = (): void => pick(all ? picked.filter((key) => !keys.includes(key)) : add(picked, keys));
+  const order = (next: TableSort | null): void => {
     measure();
     setOwnSort(next);
     onSortChange?.(next);
@@ -128,20 +136,22 @@ export function Table<Row>({
           {chosen.length > 0 ? actions(chosen, () => pick([])) : null}
         </div>
       ) : null}
+      <Tools
+        title={caption}
+        columns={columns}
+        sort={by}
+        onSort={order}
+        choice={selectable ? { all, some: chosen.length > 0, onToggle: pickAll } : null}
+      />
       <div ref={scroller} className="anwyn-table-scroll">
         <table role="table" aria-busy={loading || undefined} style={fixed}>
           <caption>{caption}</caption>
           <thead role="rowgroup">
             <tr role="row" ref={head}>
               {selectable ? (
-                <th role="columnheader" scope="col" className="anwyn-table-check">
+                <th role="columnheader" scope="col" className="anwyn-table-check" data-anwyn-all="">
                   <label>
-                    <Check
-                      label="Select all rows"
-                      checked={all}
-                      mixed={!all && chosen.length > 0}
-                      onClick={() => pick(all ? picked.filter((key) => !keys.includes(key)) : add(picked, keys))}
-                    />
+                    <Check label="Select all rows" checked={all} mixed={!all && chosen.length > 0} onClick={pickAll} />
                   </label>
                 </th>
               ) : null}
@@ -159,7 +169,7 @@ export function Table<Row>({
                     style={{ width: widths?.[column.id] ?? column.width }}
                   >
                     {column.sortable ? (
-                      <button type="button" onClick={() => order(column.id)}>
+                      <button type="button" onClick={() => order(nextSort(by, column.id))}>
                         <span>{column.header}</span>
                         <svg viewBox="0 0 12 12" aria-hidden="true" data-direction={direction ?? undefined}>
                           <path d="M6 10V2.5M2.75 5.5 6 2.25 9.25 5.5" />
@@ -248,29 +258,5 @@ export function Table<Row>({
         </table>
       </div>
     </div>
-  );
-}
-
-interface CheckProps {
-  label: string;
-  checked: boolean;
-  mixed?: boolean;
-  onClick: (shift: boolean) => void;
-}
-
-function Check({ label, checked, mixed = false, onClick }: CheckProps): ReactElement {
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (input.current) input.current.indeterminate = mixed;
-  });
-  return (
-    <input
-      ref={input}
-      type="checkbox"
-      aria-label={label}
-      checked={checked}
-      // The change event of a checkbox is its click, which knows about Shift.
-      onChange={(event) => onClick((event.nativeEvent as unknown as { shiftKey?: boolean }).shiftKey === true)}
-    />
   );
 }

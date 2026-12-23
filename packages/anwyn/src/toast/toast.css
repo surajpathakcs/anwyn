@@ -39,6 +39,12 @@
   color: var(--anwyn-toast-ink);
   font-size: 0.9375rem;
   text-align: start;
+  /* A dialog on its way out takes no presses, and its messages still should. */
+  pointer-events: auto;
+}
+/* While it's moved into a dialog or out, nothing makes its entrance a second time. */
+.anwyn-toaster[data-anwyn-still] * {
+  transition: none !important;
 }
 .anwyn-toaster[hidden] {
   display: none;

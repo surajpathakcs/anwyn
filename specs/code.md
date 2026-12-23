@@ -1,6 +1,6 @@
 # Code
 
-A block of code that is pleasant to read, and shows what changed when it changes. For docs, blogs, changelogs and developer portfolios. Status: **brief, waiting for the owner's word. Not built.**
+A block of code that is pleasant to read, and shows what changed when it changes. For docs, blogs, changelogs and developer portfolios. Status: **approved by the owner, 2026-12-23. Not built yet.**
 
 The one idea: **code moves like something you edited.** Go from step 1 to step 2 and the lines that stayed glide to their new places, the ones that left fade, and the new ones arrive in the gaps.
 

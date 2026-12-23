@@ -39,6 +39,29 @@ describe("the theme switch in a real browser", () => {
     await page.close();
   });
 
+  it("turns back when pressed again halfway", async () => {
+    const page = await browser.newPage();
+    const errors = watchErrors(page);
+    await openHarness(page, server.url);
+    await mount(page, "theme-switch");
+    const knob = page.getByRole("switch", { name: "Dark mode" });
+    const box = await knob.boundingBox();
+    assert.ok(box);
+    const press = () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await press();
+    await night(page, "falls");
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-anwyn-night")), "falls");
+    await press(); // the mouse itself: Playwright's click waits for the switch to be hittable
+    await night(page, "lifts");
+    await night(page, null);
+    assert.equal(await knob.getAttribute("aria-checked"), "false");
+    assert.equal(await page.locator("[data-anwyn-turning]").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("style") ?? ""), "");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("works with a second switch on the page", async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);

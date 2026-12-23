@@ -47,7 +47,9 @@ export function Sheet({ card, labelledBy, closeLabel, picture, children, onClose
       }}
     >
       <div className="anwyn-bento-scroll">
-        <div className="anwyn-bento-picture">{picture}</div>
+        {picture === undefined || picture === null || picture === false ? null : (
+          <div className="anwyn-bento-picture">{picture}</div>
+        )}
         <div className="anwyn-bento-detail">{children}</div>
       </div>
       <button type="button" className="anwyn-bento-close" aria-label={closeLabel} onClick={() => void close()}>

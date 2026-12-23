@@ -80,6 +80,16 @@ describe("Table", () => {
     assert.ok(document.activeElement === box("Select all rows"));
   });
 
+  it("sorts and chooses from the one line that stands in for the headers", () => {
+    render(<Table caption="B" columns={columns} rows={rows} keyOf={keyOf} selectable />);
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), { target: { value: "guest" } });
+    assert.deepEqual(names(), ["Ailsa", "Bram", "Cara", "Dina"]);
+    fireEvent.click(screen.getByRole("button", { name: "Ascending" }));
+    assert.deepEqual(names(), ["Dina", "Cara", "Bram", "Ailsa"]);
+    fireEvent.click(box("Select all"));
+    assert.equal(document.querySelectorAll("tr[data-picked]").length, 4);
+  });
+
   it("presses rows, shows what is empty, and cleans up", () => {
     const pressed: string[] = [];
     const view = render(

@@ -37,6 +37,30 @@ describe("bento and sortable in a real browser", () => {
     await page.close();
   });
 
+  it("bento: a row grows for long words, never for a picture", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "bento");
+    const heights = (): Promise<number[]> =>
+      page.locator(".anwyn-bento-card").evaluateAll((cards) => cards.map((card) => (card as HTMLElement).offsetHeight));
+    const before = await heights();
+    await page.locator(".anwyn-bento-picture").evaluate((box) => {
+      const picture = document.createElement("div");
+      picture.style.height = "2000px";
+      box.replaceChildren(picture);
+    });
+    assert.deepEqual(await heights(), before);
+    const words = page.locator(".anwyn-bento-words").nth(1);
+    await words.locator("h3").evaluate((title) => {
+      title.textContent = "A very long way round the island ".repeat(12);
+    });
+    const spare = await words.evaluate(
+      (el) => (el.parentElement?.getBoundingClientRect().bottom ?? 0) - el.getBoundingClientRect().bottom,
+    );
+    assert.ok(spare > -1, `cut by ${String(-spare)}px`);
+    await page.close();
+  });
+
   it("sortable: carries a row, glides it home and rests", async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);

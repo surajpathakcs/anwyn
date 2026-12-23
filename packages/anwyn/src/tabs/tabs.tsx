@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
+import { useEdges } from "../internal/use-edges";
 import { moveTo } from "./keys";
 import { Panels } from "./panels";
 import type { TabsProps } from "./types";
@@ -30,6 +31,7 @@ export function Tabs({
   );
   const hasPanels = tabs.some((tab) => tab.content !== undefined);
   useMark(list, chosen, tabs.length);
+  useEdges(list, tabs.length);
 
   const choose = (index: number): void => {
     const next = tabs[index];

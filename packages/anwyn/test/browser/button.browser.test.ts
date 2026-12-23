@@ -143,4 +143,35 @@ describe("button in a real browser", () => {
     );
     await page.close();
   });
+
+  it("long labels stay inside a narrow container, clear of the disc", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    const label = "Extraordinarilylongprojectenquiry about the guesthouses";
+    for (const [name, root] of [
+      ["roll-button", ".anwyn-button-roll"],
+      ["liquid-button", ".anwyn-button-liquid"],
+      ["slide-button", ".anwyn-button-slide"],
+    ] as const) {
+      await mount(page, name, { children: label }, { width: 180 });
+      const over = await page.locator(root).evaluate((el: HTMLElement) => {
+        const outer = el.getBoundingClientRect();
+        const disc = el.querySelector(".anwyn-button-disc")?.getBoundingClientRect();
+        const words = el.querySelector<HTMLElement>(
+          ".anwyn-button-letters, .anwyn-button-words, .anwyn-button-slide-words > span",
+        );
+        if (!words) return [1, 1];
+        // The roll's padding is its fade, which ends in nothing.
+        const end = words.getBoundingClientRect().right - parseFloat(getComputedStyle(words).paddingRight);
+        const limit = disc && el.matches(".anwyn-button-roll, .anwyn-button-liquid") ? disc.left : outer.right;
+        return [outer.width - 180, end - limit];
+      });
+      assert.ok(
+        over.every((by) => by < 1),
+        `${name}: ${over.join(", ")}`,
+      );
+      assert.equal(await page.getByRole("button", { name: label }).count(), 1);
+    }
+    await page.close();
+  });
 });

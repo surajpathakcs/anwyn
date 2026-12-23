@@ -38,6 +38,8 @@
   --disc: calc(var(--anwyn-button-height) - 0.7em);
   --swift: cubic-bezier(0.65, 0, 0.1, 1);
   gap: 0.95em;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.35em 0.35em 0.35em 1.35em;
 }
 .anwyn-button-flood {
@@ -55,6 +57,16 @@
   overflow-clip-margin: 0.05em;
   white-space: pre;
   transition: color 300ms ease 60ms;
+  /* A label too long for its room fades out. The fade sits in spare space, so a label that fits never reaches it. */
+  min-width: 0;
+  margin-inline-end: -1em;
+  padding-inline-end: 1em;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1em), transparent);
+}
+.anwyn-button-letters:dir(rtl) {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1em), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 1em), transparent);
 }
 .anwyn-button-letters > span {
   position: relative;
@@ -102,6 +114,11 @@
 /* Liquid: one flat colour, so nothing shows where the drop leaves. While it flows, the path is the face. */
 .anwyn-button-liquid {
   gap: 1.8em;
+}
+/* Its words wrap, and a word wider than the button breaks rather than spills. */
+.anwyn-button-liquid > .anwyn-button-words {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .anwyn-button-liquid::after,
 .anwyn-button-liquid[data-anwyn-flowing]::before {
@@ -474,6 +491,7 @@
   container-type: inline-size;
   position: relative;
   box-sizing: border-box;
+  min-width: 0;
   height: var(--anwyn-button-height);
   border-radius: 100vmax;
   background: color-mix(in oklab, var(--anwyn-button-colour) 8%, transparent);
@@ -486,6 +504,7 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding-inline: var(--anwyn-button-height) 1em;
   white-space: nowrap;
@@ -503,6 +522,11 @@
   -webkit-text-fill-color: transparent;
   animation: anwyn-button-glimmer 3.6s linear infinite;
   transition: opacity 300ms ease;
+}
+.anwyn-button-slide-words > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .anwyn-button-trail {
   position: absolute;

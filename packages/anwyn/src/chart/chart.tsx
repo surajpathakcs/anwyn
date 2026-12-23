@@ -100,6 +100,9 @@ export function Chart({
     : "";
   const beside = bars ? (series.length > 1 && !piled ? slot.step * 0.36 : slot.step * 0.3) : 12;
   const flip = across(index) > width / 2;
+  // Where the label would sit, held so that neither edge leaves the plot. cqw is the plot, % the label.
+  const at100 = (across(index) / width) * 100;
+  const aside = flip ? `-100% - ${String(beside / EM)}em` : `${String(beside / EM)}em`;
 
   const point = (clientX: number): void => {
     const box = plot.current?.getBoundingClientRect();
@@ -248,6 +251,19 @@ export function Chart({
               </g>
             );
           })}
+          {/* One point makes no line, so it gets a mark that stays. */}
+          {!bars &&
+            data.length === 1 &&
+            series.map((s, i) => (
+              <circle
+                key={s.id}
+                className="anwyn-chart-point"
+                cx={across(0)}
+                cy={up(tops[i]?.[0] ?? 0)}
+                r={3.5}
+                style={{ fill: colour(i) }}
+              />
+            ))}
           {!bars &&
             series.map((s, i) => (
               <circle
@@ -273,21 +289,22 @@ export function Chart({
               </text>
             ))}
         </svg>
-        <div
-          className="anwyn-chart-tip"
-          aria-hidden="true"
-          style={{
-            left: `${String((across(index) / width) * 100)}%`,
-            translate: flip ? `calc(-100% - ${String(beside / EM)}em)` : `${String(beside / EM)}em`,
-          }}
-        >
-          <strong>{names[index]}</strong>
-          {series.map((s, i) => (
-            <span key={s.id} style={{ "--anwyn-chart-ink": colour(i) } as CSSProperties}>
-              <span>{s.name}</span>
-              <Counter value={values[i]?.[index] ?? 0} format={format} locale={locale} />
-            </span>
-          ))}
+        <div className="anwyn-chart-room" aria-hidden="true">
+          <div
+            className="anwyn-chart-tip"
+            style={{
+              left: `${String(at100)}%`,
+              translate: `clamp(${String(-at100)}cqw, ${aside}, ${String(100 - at100)}cqw - 100%)`,
+            }}
+          >
+            <strong>{names[index]}</strong>
+            {series.map((s, i) => (
+              <span key={s.id} style={{ "--anwyn-chart-ink": colour(i) } as CSSProperties}>
+                <span className="anwyn-chart-series">{s.name}</span>
+                <Counter value={values[i]?.[index] ?? 0} format={format} locale={locale} />
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <div style={srOnly}>

@@ -30,4 +30,23 @@ describe("chart in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  it("keeps the label inside a narrow plot, however long the name", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "chart", { name: "Nights sold across every one of our island guesthouses" }, { width: 300 });
+    const plot = page.getByRole("slider", { name: "Nights sold" });
+    await plot.focus();
+    for (const key of ["Home", "ArrowRight", "End"]) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(400); // the glide
+      const [left, right] = await plot.evaluate((el) => {
+        const outer = el.getBoundingClientRect();
+        const inner = el.querySelector(".anwyn-chart-tip")?.getBoundingClientRect();
+        return inner ? [inner.left - outer.left, outer.right - inner.right] : [-1, -1];
+      });
+      assert.ok((left ?? -1) > -1 && (right ?? -1) > -1, `${key}: ${String(left)}, ${String(right)}`);
+    }
+    await page.close();
+  });
 });

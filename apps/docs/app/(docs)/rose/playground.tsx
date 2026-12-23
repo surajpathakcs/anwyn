@@ -5,14 +5,14 @@ import { Playground, choice, type PlaygroundSpec } from "@/components/playground
 
 const palettes = {
   dusk: ["#1b2440", "#4b4f7a", "#a7708f", "#e8b49a", "#f7e6cf"],
-  blush: ["#3d1420", "#8c2f45", "#d46a78", "#f0a9a4", "#fbe6dc"],
+  aurora: ["#1a1466", "#3b32e8", "#7b3bf2", "#f43f8e", "#ff7a3d", "#ffae5c"],
   moss: ["#14241b", "#2f5a3c", "#6f9458", "#b9c97e", "#f1f0cf"],
 } as const;
 
 const paletteOf = (name: "default" | keyof typeof palettes) => (name === "default" ? {} : { palette: palettes[name] });
 
 const controls = {
-  colours: choice(["default", "dusk", "blush", "moss"], { prop: false }),
+  colours: choice(["default", "dusk", "moss", "aurora"], { prop: false }),
   touch: choice(["scroll", "turn"]),
 };
 

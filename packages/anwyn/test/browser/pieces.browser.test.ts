@@ -16,6 +16,37 @@ describe("existing pieces mount cleanly", () => {
     await server.close();
   });
 
+  it("holo-hand: a card let go on its way up turns round from where it is", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "holo-hand");
+    const start = await page.evaluate(async () => {
+      document.querySelector<HTMLElement>(".anwyn-hh-slot")?.click();
+      const frame = (): Promise<unknown> => new Promise(requestAnimationFrame);
+      const card = async (): Promise<Element> => {
+        for (;;) {
+          const el = document.querySelector(".anwyn-hh-held");
+          if (el) return el;
+          await frame();
+        }
+      };
+      const el = await card();
+      const [up] = el.getAnimations();
+      up.pause();
+      up.currentTime = 200;
+      const before = getComputedStyle(el).transform;
+      up.play();
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      while (el.getAnimations()[0] === up) await frame();
+      const [down] = el.getAnimations();
+      const first = (down.effect as KeyframeEffect).getKeyframes()[0];
+      return { before, from: String(first.transform) };
+    });
+    assert.match(start.before, /^matrix3d/);
+    assert.match(start.from, /^matrix3d/, "it starts back from the middle of the screen, wherever it was");
+    await page.close();
+  });
+
   for (const name of ["rose", "holo-card", "reading-line"]) {
     it(`${name}: no errors, and nothing runs after unmount`, async () => {
       const page = await browser.newPage();

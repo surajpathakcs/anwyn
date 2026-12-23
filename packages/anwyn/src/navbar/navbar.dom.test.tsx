@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { assertClean, intersect, resetStubs } from "../../test/stubs";
+import { assertClean, intersect, resetStubs, resize } from "../../test/stubs";
 import { Navbar, type NavbarItem } from "./index";
 
 const items: NavbarItem[] = [
@@ -33,6 +33,24 @@ describe("Navbar", () => {
     const sentinel = document.querySelector(".anwyn-navbar-sentinel") ?? document.body;
     act(() => intersect(sentinel, false));
     assert.ok(ref.current.hasAttribute("data-anwyn-scrolled"));
+    unmount();
+    assertClean();
+  });
+
+  it("turns into the phone menu while the row doesn't fit, and back when it does", () => {
+    const { unmount } = render(<Navbar brand="Ashgrove" items={items} labels={labels} end="Book" />);
+    const part = (name: string): Element => document.querySelector(`.anwyn-navbar-${name}`) ?? document.body;
+    const header = document.querySelector("header") ?? document.body;
+    const widen = (width: number): void => act(() => resize(part("row"), width, 68));
+    resize(part("brand"), 150, 40);
+    resize(part("nav"), 800, 40);
+    resize(part("end"), 80, 40);
+    widen(900);
+    assert.ok(header.hasAttribute("data-anwyn-crowded"));
+    widen(1000);
+    assert.ok(header.hasAttribute("data-anwyn-crowded"));
+    widen(1100);
+    assert.ok(!header.hasAttribute("data-anwyn-crowded"));
     unmount();
     assertClean();
   });

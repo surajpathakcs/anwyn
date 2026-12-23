@@ -103,8 +103,8 @@ export default function Hero() {
 
       <h3 className={h3}>Colours</h3>
       <p className={p}>
-        The default palette runs from indigo shadows through magenta to orange, with a cream highlight on dark pages,
-        since cream would vanish on paper. As it withers it dries to burgundy and rust whatever the palette.
+        The default palette runs from wine shadows through dusty pink to peach, with a cream highlight on dark pages,
+        since cream would vanish on paper. As it withers it dries to umber and straw whatever the palette.
       </p>
       <Code>{`<Rose palette={["#0b3d2e", "#16765a", "#2fb383", "#8ee6b8", "#e8fff3"]} />`}</Code>
 

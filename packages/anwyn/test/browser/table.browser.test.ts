@@ -19,10 +19,10 @@ describe("table in a real browser", () => {
     await server.close();
   });
 
-  const open = async (width?: number): Promise<Page> => {
+  const open = async (width?: number, props = {}): Promise<Page> => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
-    await mount(page, "table", {}, width === undefined ? undefined : { width });
+    await mount(page, "table", props, width === undefined ? undefined : { width });
     return page;
   };
 
@@ -49,11 +49,21 @@ describe("table in a real browser", () => {
     await page.close();
   });
 
-  it("becomes cards in a narrow place, without widening it", async () => {
+  it("becomes a list in a narrow place, without widening it", async () => {
     const page = await open(300);
     const row = page.locator("tbody tr").first();
-    assert.equal(await row.evaluate((el) => getComputedStyle(el).display), "block");
+    assert.equal(await row.evaluate((el) => getComputedStyle(el).display), "grid");
     assert.ok(await page.locator(".anwyn-table-scroll").evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await page.getByRole("combobox", { name: "Sort by" }).selectOption("guest");
+    assert.deepEqual(await names(page), ["Ailsa", "Bram", "Cara", "Dina"]);
+    assert.ok(!(await page.locator("thead").isVisible()));
+    await page.close();
+  });
+
+  it("leaves room beside a very long first column", async () => {
+    const page = await open(560, { long: true });
+    const hidden = await page.locator(".anwyn-table-scroll").evaluate((el) => el.scrollWidth - el.clientWidth);
+    assert.equal(hidden, 0);
     await page.close();
   });
 });
