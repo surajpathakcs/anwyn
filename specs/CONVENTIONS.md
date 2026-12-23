@@ -102,8 +102,8 @@ Prop names say what they do in plain words: `touch`, `theme`, `ambient`, not `en
      }
    }
    ```
-   `anwyn-dark` applies when `data-anwyn-theme="dark"`, or when `data-anwyn-theme="auto"` and the system prefers dark. It compiles to two flat rules (checked: Tailwind 4.3 expands it and `--minify` flattens the nesting). The root always renders `data-anwyn-theme={theme}` so the server HTML is already correct: no flash, no JS needed for CSS-drawn pieces.
-4. **The `theme` prop is the only switch.** Sites with their own light/dark toggle pass their resolved value (`theme={resolvedTheme}`). Pieces do not look at `.dark` classes or other ancestors.
+   `anwyn-dark` applies when `data-anwyn-theme="dark"`. On `"auto"` it follows the site's own switch, a `dark` or `light` class or `data-theme` on an ancestor, and without one the system. It compiles to flat rules (checked: Tailwind 4.3 expands it and `--minify` flattens the nesting). The root always renders `data-anwyn-theme={theme}` so the server HTML is already correct: no flash, no JS needed for CSS-drawn pieces.
+4. **`theme` wins over everything around it.** On `"auto"` a piece follows the site: `theme.css` in the stylesheet and `useColorScheme` (internal/media.ts) in code hold the same rule. Change them together, and never look for `.dark` anywhere else.
 5. **No hard-coded colours outside documented defaults.** No hex, `rgb()`, `hsl()` or named colours in `.tsx` files. Exceptions: `colours.ts` files whose constants are exported or documented as defaults (the rose palette), and the literal `"transparent"`. Enforced by lint (FOUNDATION §3).
 6. **`color-mix()` in variable defaults** gets a solid-colour fallback from Tailwind for old browsers. Where that fallback would be wrong (mixing with `transparent`), write an explicit `rgb(r g b / a)` default instead.
 7. **Re-reading colours.** Canvas pieces re-read colours when the resolved scheme changes (`useColorScheme(theme)` is an effect dependency) and on mount. Changing a variable at runtime by other means is documented as "takes effect on the next theme change or remount".
