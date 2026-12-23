@@ -1,1 +1,410 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-book) {
+  --anwyn-book-colour: #262421;
+  --anwyn-book-ink: #fbfaf6;
+  --anwyn-book-quiet: #6a665e;
+  --anwyn-book-bed: rgb(38 36 33 / 0.065);
+  --anwyn-book-deep: rgb(38 36 33 / 0.13);
+  --anwyn-book-error: #a8452f;
+  --anwyn-book-success: #3f6b4f;
+
+  @variant anwyn-dark {
+    --anwyn-book-colour: #eae7df;
+    --anwyn-book-ink: #1b1a17;
+    --anwyn-book-quiet: #a19d94;
+    --anwyn-book-bed: rgb(234 231 223 / 0.09);
+    --anwyn-book-deep: rgb(234 231 223 / 0.17);
+    --anwyn-book-error: #e08a72;
+    --anwyn-book-success: #8fbf9c;
+  }
+}
+@layer base {
+  .anwyn-book {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 24em;
+    color: var(--anwyn-book-colour);
+    line-height: 1.4;
+    text-align: start;
+  }
+}
+.anwyn-book [hidden] {
+  display: none !important;
+}
+.anwyn-book :where(h3, h4, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.anwyn-book :where(button) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-book :where(button[aria-disabled="true"]) {
+  cursor: default;
+}
+.anwyn-book :is(button, h3):focus-visible,
+.anwyn-book-zone:has(select:focus-visible) {
+  outline: 2px solid var(--anwyn-book-colour);
+  outline-offset: 2px;
+}
+/* We move the focus by script, which browsers may take for the keyboard. */
+.anwyn-book[data-anwyn-pointed] :is(button, h3):focus-visible {
+  outline: none;
+}
+.anwyn-book :where(svg) {
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-book-arrow:dir(rtl) {
+  scale: -1 1;
+}
+
+.anwyn-book-body {
+  overflow: clip;
+  overflow-clip-margin: 0.375em;
+  transition: height 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-book-content {
+  display: flow-root;
+}
+
+.anwyn-book-head {
+  display: flex;
+  align-items: center;
+  min-height: 2.75em;
+}
+.anwyn-book-title {
+  min-width: 0;
+  margin-inline-end: auto;
+  padding-inline-start: 0.5em;
+  font-size: 0.9375em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-book-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75em;
+  border-radius: 0.5em;
+  font-weight: 500;
+}
+.anwyn-book-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+.anwyn-book-step:hover:not([aria-disabled="true"]) {
+  background: var(--anwyn-book-bed);
+}
+.anwyn-book-step[aria-disabled="true"] {
+  opacity: 0.3;
+}
+.anwyn-book-duration {
+  margin-block-end: 0.75em;
+  padding-inline-start: 0.625em;
+  color: var(--anwyn-book-quiet);
+  font-size: 0.8125em;
+}
+.anwyn-book-month {
+  transition: opacity 200ms ease;
+}
+.anwyn-book-month[data-anwyn-loading] {
+  opacity: 0.5;
+}
+.anwyn-book-weekdays,
+.anwyn-book-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.anwyn-book-weekdays {
+  overflow: hidden;
+  color: var(--anwyn-book-quiet);
+  font-size: 0.75em;
+  line-height: 2.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* A week, or the times, folding away */
+.anwyn-book-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 280ms ease,
+    visibility 0s;
+}
+.anwyn-book-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.anwyn-book-fold[data-anwyn-folded] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 140ms ease,
+    visibility 0s 420ms;
+}
+.anwyn-book-panel:not([data-anwyn-folded]) {
+  @starting-style {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.anwyn-book-day {
+  position: relative;
+  display: block;
+  width: calc(100% - 0.375em);
+  aspect-ratio: 1;
+  margin: 0.1875em auto;
+  border-radius: 50%;
+  color: var(--anwyn-book-quiet);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.anwyn-book-day[data-anwyn-free] {
+  background: var(--anwyn-book-bed);
+  color: var(--anwyn-book-colour);
+  font-weight: 500;
+}
+.anwyn-book-day[data-anwyn-free]:hover {
+  background: var(--anwyn-book-deep);
+}
+.anwyn-book-day[data-anwyn-chosen] {
+  background: var(--anwyn-book-colour);
+  color: var(--anwyn-book-ink);
+}
+/* Inside the day: a fold clips at its edges. */
+.anwyn-book button.anwyn-book-day:focus-visible {
+  outline-offset: -3px;
+}
+.anwyn-book button.anwyn-book-day[data-anwyn-chosen]:focus-visible {
+  outline-color: var(--anwyn-book-ink);
+}
+.anwyn-book-day[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 12%;
+  inset-inline-start: calc(50% - 0.125em);
+  width: 0.25em;
+  height: 0.25em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.anwyn-book-date {
+  padding: 0.875em 0.5em 0.5em;
+  border-radius: 0.5em;
+  font-size: 0.9375em;
+  font-weight: 500;
+}
+.anwyn-book .anwyn-book-date:focus-visible {
+  outline-offset: -2px;
+}
+.anwyn-book-gone {
+  padding: 0 0.5em 0.5em;
+  color: var(--anwyn-book-error);
+  font-size: 0.875em;
+}
+.anwyn-book-part {
+  padding: 0.625em 0.625em 0.25em;
+  color: var(--anwyn-book-quiet);
+  font-size: 0.75em;
+  font-weight: 400;
+}
+.anwyn-book-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(5.5em, 100%), 1fr));
+  gap: 0.375em;
+  padding: 0.3125em;
+}
+.anwyn-book-time {
+  min-width: 0;
+  min-height: 2.75em;
+  border-radius: 0.75em;
+  background: var(--anwyn-book-bed);
+  font-variant-numeric: tabular-nums;
+  transition:
+    opacity 200ms ease var(--anwyn-book-delay),
+    translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1) var(--anwyn-book-delay),
+    background-color 160ms ease;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 0.375em;
+  }
+}
+.anwyn-book-time:hover {
+  background: var(--anwyn-book-deep);
+}
+
+.anwyn-book-note {
+  padding: 0.75em 0.5em;
+  color: var(--anwyn-book-quiet);
+  font-size: 0.875em;
+  text-align: center;
+}
+.anwyn-book-soft {
+  min-height: 2.75em;
+  padding-inline: 1em;
+  border-radius: 0.625em;
+  background: var(--anwyn-book-bed);
+  color: var(--anwyn-book-colour);
+}
+.anwyn-book-note > button {
+  margin-block-start: 0.5em;
+}
+
+.anwyn-book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.125em;
+  border-radius: 1em;
+  background: var(--anwyn-book-bed);
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-book-what {
+  max-width: 100%;
+  margin-block-end: 0.375em;
+  border-radius: 0.25em;
+  font-size: 1.125em;
+  font-weight: 500;
+}
+.anwyn-book-booked {
+  display: block;
+  color: var(--anwyn-book-success);
+}
+.anwyn-book-where {
+  color: var(--anwyn-book-quiet);
+  font-size: 0.875em;
+}
+.anwyn-book-change {
+  margin-block-start: 0.75em;
+}
+.anwyn-book-tick {
+  width: 2em;
+  height: 2em;
+  margin-block-end: 0.5em;
+  color: var(--anwyn-book-success);
+}
+.anwyn-book-tick > path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 480ms cubic-bezier(0.2, 0.9, 0.2, 1) 80ms;
+
+  @starting-style {
+    stroke-dashoffset: 1;
+  }
+}
+.anwyn-book-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  min-width: 0;
+  padding: 0.75em 0 0.1875em;
+  transition: opacity 280ms ease 120ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-book-confirm {
+  min-height: 3em;
+  border-radius: 0.75em;
+  background: var(--anwyn-book-colour);
+  color: var(--anwyn-book-ink);
+  font-weight: 500;
+}
+.anwyn-book-confirm[aria-disabled="true"] {
+  opacity: 0.7;
+}
+
+.anwyn-book-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.75em;
+  margin-block-start: 0.5em;
+  border-radius: 0.625em;
+  color: var(--anwyn-book-quiet);
+  font-size: 0.8125em;
+}
+.anwyn-book-zone > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.anwyn-book-zone:hover {
+  color: var(--anwyn-book-colour);
+}
+.anwyn-book-zone > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  /* At least 16px, or a phone zooms in on it. */
+  font-size: max(16px, 1em);
+}
+
+@media (pointer: coarse) {
+  .anwyn-book button:not(.anwyn-book-day) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .anwyn-book-zone {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-book * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-book-day[data-anwyn-free],
+  .anwyn-book-time,
+  .anwyn-book-card,
+  .anwyn-book-confirm,
+  .anwyn-book-soft {
+    border: 1px solid CanvasText !important;
+  }
+  .anwyn-book-day[data-anwyn-chosen] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  .anwyn-book-day:not([data-anwyn-free]) {
+    color: GrayText !important;
+  }
+}

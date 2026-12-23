@@ -1,1 +1,367 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-timeline) {
+  --anwyn-timeline-colour: #262421;
+  --anwyn-timeline-quiet: #6a665e;
+  --anwyn-timeline-line: rgb(38 36 33 / 0.18);
+  --anwyn-timeline-paper: #fbfaf6;
+  --anwyn-timeline-top: 6rem;
+
+  @variant anwyn-dark {
+    --anwyn-timeline-colour: #eae7df;
+    --anwyn-timeline-quiet: #a19d94;
+    --anwyn-timeline-line: rgb(234 231 223 / 0.2);
+    --anwyn-timeline-paper: #1b1a17;
+  }
+}
+@layer base {
+  .anwyn-timeline {
+    width: 100%;
+    min-width: 0;
+    color: var(--anwyn-timeline-colour);
+    text-align: start;
+  }
+}
+
+.anwyn-timeline {
+  position: relative;
+  container-type: inline-size;
+  /* A detail opening must not move what's above it. */
+  overflow-anchor: none;
+}
+.anwyn-timeline :where(ol, li, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-timeline-list {
+  /* The column the line runs down, and how far down an entry its mark sits. */
+  --gutter: 1.75em;
+  --mark: 0.75em;
+}
+.anwyn-timeline-group > ol {
+  min-width: 0;
+  padding-inline-start: var(--gutter);
+}
+.anwyn-timeline-year {
+  position: sticky;
+  top: var(--anwyn-timeline-top);
+  z-index: 1;
+  margin-inline-start: calc(var(--gutter) / 0.875) !important;
+  overflow: hidden;
+  /* What passes under it fades out. */
+  padding-block-end: 0.5em !important;
+  margin-block-end: -0.5em !important;
+  background: linear-gradient(var(--anwyn-timeline-paper) 80%, transparent);
+  font-size: 0.875em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2857em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.anwyn-timeline-entry {
+  position: relative;
+  padding-bottom: 2.5em !important;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.anwyn-timeline-group:last-child .anwyn-timeline-entry:last-child {
+  padding-bottom: 0 !important;
+}
+.anwyn-timeline-when {
+  color: var(--anwyn-timeline-quiet);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7143;
+}
+.anwyn-timeline-title {
+  color: var(--anwyn-timeline-quiet);
+  font-size: 1.125em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3333;
+  text-wrap: balance;
+  transition: color 260ms ease;
+}
+[data-current] > .anwyn-timeline-title {
+  color: var(--anwyn-timeline-colour);
+}
+.anwyn-timeline-place {
+  color: var(--anwyn-timeline-quiet);
+}
+.anwyn-timeline-text,
+.anwyn-timeline-detail {
+  max-width: 34em;
+  padding-top: 0.625em;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.anwyn-timeline-media {
+  max-width: 34em;
+  padding-top: 1em;
+}
+.anwyn-timeline-media > * {
+  display: block;
+  max-width: 100%;
+  border-radius: 0.75em;
+}
+
+.anwyn-timeline-mark {
+  position: absolute;
+  top: calc(var(--mark) - 4.5px);
+  inset-inline-start: calc(var(--gutter) / -2 - 4.5px);
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--anwyn-timeline-quiet);
+  border-radius: 50%;
+  background: var(--anwyn-timeline-paper);
+}
+.anwyn-timeline-mark::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--anwyn-timeline-colour);
+  scale: 0;
+  transition: scale 200ms ease;
+}
+[data-inked] > .anwyn-timeline-mark::after {
+  scale: 1;
+  transition: scale 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.anwyn-timeline-line {
+  position: absolute;
+  top: 0.75em;
+  bottom: 0;
+  inset-inline-start: calc(0.875em - 0.75px);
+  width: 1.5px;
+  background: var(--anwyn-timeline-line);
+  pointer-events: none;
+}
+[data-headed] > .anwyn-timeline-line {
+  top: 2.75em;
+}
+.anwyn-timeline-line > span {
+  display: block;
+  height: 100%;
+  background: var(--anwyn-timeline-colour);
+  transform: scaleY(var(--anwyn-timeline-ink, 0));
+  transform-origin: top;
+}
+
+.anwyn-timeline-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25em;
+  margin: 0.25em 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  color: var(--anwyn-timeline-colour);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--anwyn-timeline-line);
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: text-decoration-color 160ms ease;
+}
+.anwyn-timeline-more:hover {
+  text-decoration-color: currentColor;
+}
+.anwyn-timeline-more:focus-visible {
+  outline: 2px solid var(--anwyn-timeline-colour);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .anwyn-timeline-more {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+.anwyn-timeline-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-timeline-fold > div {
+  min-height: 0;
+  overflow: clip;
+}
+[data-open] > .anwyn-timeline-fold {
+  grid-template-rows: 1fr;
+  transition-duration: 360ms;
+}
+
+/* The one rolling year: only where there's room, and a script to turn it. */
+.anwyn-timeline-column {
+  display: none;
+}
+@container (min-width: 40em) {
+  .anwyn-timeline-list {
+    --gutter: 3em;
+  }
+  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr);
+    align-items: start;
+  }
+  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group > ol {
+    grid-column: 2;
+  }
+  .anwyn-timeline-year {
+    grid-column: 1;
+    margin: -0.1667em 0 0 !important;
+    padding: 0 !important;
+    background: none;
+    font-size: 2.25em;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .anwyn-timeline-line {
+    inset-inline-start: calc(1.5em - 0.75px);
+  }
+  [data-dated] > .anwyn-timeline-line {
+    top: 0.75em;
+    inset-inline-start: calc(6.5em - 0.75px);
+  }
+  @media screen and (scripting: enabled) {
+    .anwyn-timeline-year {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .anwyn-timeline-column {
+      display: block;
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 5em;
+      pointer-events: none;
+    }
+  }
+}
+.anwyn-timeline-wheel {
+  position: sticky;
+  top: var(--anwyn-timeline-top);
+  margin-top: -0.375em;
+  font-size: 2.25em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.anwyn-timeline-digits {
+  display: inline-flex;
+  direction: ltr;
+}
+.anwyn-timeline-digit {
+  height: 1em;
+  /* The letters are set tight, so a digit is a little wider than its place. */
+  margin-inline-end: -0.08em;
+  padding-inline-end: 0.08em;
+  overflow: clip;
+}
+.anwyn-timeline-digit > span {
+  display: block;
+  translate: 0 calc(var(--anwyn-timeline-at) * -1em);
+  transition: translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-timeline-digit > span > span {
+  display: block;
+  height: 1em;
+}
+.anwyn-timeline-fade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.anwyn-timeline-fade > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.anwyn-timeline-fade > [data-on] {
+  opacity: 1;
+  transition-duration: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-timeline *,
+  .anwyn-timeline *::after {
+    transition: none !important;
+  }
+  .anwyn-timeline-line > span {
+    transform: none;
+  }
+  .anwyn-timeline-mark::after {
+    scale: 1;
+  }
+}
+@media (scripting: none) {
+  .anwyn-timeline-line > span {
+    transform: none;
+  }
+  .anwyn-timeline-mark::after {
+    scale: 1;
+  }
+  .anwyn-timeline-title {
+    color: var(--anwyn-timeline-colour);
+  }
+  .anwyn-timeline-fold {
+    grid-template-rows: 1fr;
+  }
+  .anwyn-timeline-more {
+    display: none;
+  }
+}
+@media print {
+  .anwyn-timeline-line > span {
+    transform: none;
+  }
+  .anwyn-timeline-mark::after {
+    scale: 1;
+  }
+  .anwyn-timeline-title {
+    color: var(--anwyn-timeline-colour);
+  }
+  .anwyn-timeline-year {
+    position: static;
+  }
+  .anwyn-timeline-fold {
+    grid-template-rows: 1fr;
+  }
+  .anwyn-timeline-more {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-timeline-line,
+  .anwyn-timeline-line > span,
+  .anwyn-timeline-mark,
+  .anwyn-timeline-mark::after {
+    forced-color-adjust: none;
+  }
+  .anwyn-timeline-line {
+    background: GrayText;
+  }
+  .anwyn-timeline-line > span,
+  .anwyn-timeline-mark::after {
+    background: CanvasText;
+  }
+  .anwyn-timeline-mark {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}

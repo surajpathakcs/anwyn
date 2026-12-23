@@ -97,6 +97,60 @@ import "anwyn/code.css";
 
 [Props, languages and styling →](https://anwyn.surajpathak.com/code)
 
+### Combobox
+
+A field you type in to find one thing, or several. What you pick lifts out of the list and settles in the field as a tag while the others make room. Capitals and accents don't matter, it can search your server, and it can offer to add what isn't there.
+
+```tsx
+import { Combobox, MultiCombobox } from "anwyn/combobox";
+import "anwyn/combobox.css";
+
+<MultiCombobox label="What do you need?" name="kit" options={options} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/combobox)
+
+### Timeline
+
+Years of work, or a changelog, down a line that is inked as you read. The year stays beside you and rolls over to the next, and entries open in place.
+
+```tsx
+import { Timeline } from "anwyn/timeline";
+import "anwyn/timeline.css";
+
+<Timeline label="Work" items={[{ id: "own", year: "2023", title: "Went out on my own" }]} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/timeline)
+
+### Booking
+
+A day, then a time, then a summary to confirm. The month folds to your week and the free times open under it, in the visitor's own time zone. If a time has just gone, they choose another and keep what they typed.
+
+```tsx
+import { Booking } from "anwyn/booking";
+import "anwyn/booking.css";
+
+<Booking title="Introductory call" duration={30} slots={slots} onBook={book}>
+  <input name="email" type="email" aria-label="E-mail" required />
+</Booking>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/booking)
+
+### Crop
+
+Fits a photo into its frame. The photo has weight: throw it and it glides on, pull it past its edge and it springs back. When you're done, it shrinks into the place it was for.
+
+```tsx
+import { Crop } from "anwyn/crop";
+import "anwyn/crop.css";
+
+<Crop src={file} alt="Your portrait" into={avatar} onDone={(blob) => upload(blob)} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/crop)
+
 ### Counter
 
 Digits that roll like the wheels of a counter, up as the number grows and down as it shrinks. It writes any currency, unit or language the browser knows.
