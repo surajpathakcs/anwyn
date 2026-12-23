@@ -29,7 +29,7 @@ export interface MenuProps {
   label: string;
   /** Which edge of the trigger it lines up with. Default "start". */
   align?: "start" | "end";
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** For the menu and its submenus. */
   className?: string;

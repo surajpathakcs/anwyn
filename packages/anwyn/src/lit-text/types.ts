@@ -19,6 +19,6 @@ export interface LitTextProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   spread?: number;
   /** Once fully lit, stay lit (don't dim again on the way back). Default false. */
   once?: boolean;
-  /** Which palette the dimmed words use. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the dimmed words use. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

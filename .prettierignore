@@ -5,3 +5,4 @@ package-lock.json
 *.md
 apps/docs/AGENTS.md
 packages/anwyn/.types
+apps/docs/public/r

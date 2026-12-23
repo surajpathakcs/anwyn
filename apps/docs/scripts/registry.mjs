@@ -70,6 +70,30 @@ export function makeItem({ name, title, description, files, dependencies, styles
   };
 }
 
+/**
+ * The registry item of a section: one file in the project's components/sections, and the pieces it uses, which come
+ * from their own items. Its photographs stay on the docs site until they're changed.
+ */
+export function makeSection({ slug, title, description, code }) {
+  const pieces = new Set();
+  const content = code
+    .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
+      pieces.add(piece);
+      return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
+    })
+    .replaceAll('"/samples/', `"${SITE}/samples/`);
+  const path = `components/sections/${slug}.tsx`;
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `section-${slug}`,
+    type: "registry:block",
+    title,
+    description,
+    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    files: [{ path, content, type: "registry:component", target: path }],
+  };
+}
+
 /** The README section whose example imports the piece, without its heading and docs link. */
 export function readmeSection(readme, slug) {
   const section = readme

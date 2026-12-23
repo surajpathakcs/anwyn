@@ -38,4 +38,24 @@ describe("the theme switch in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  it("works with a second switch on the page", async () => {
+    const page = await browser.newPage();
+    const errors = watchErrors(page);
+    await openHarness(page, server.url);
+    await mount(page, "theme-switch");
+    await page.evaluate(() => {
+      const knob = document.querySelector(".anwyn-theme");
+      const other = knob?.cloneNode(true) as HTMLElement;
+      other.style.left = "200px";
+      knob?.after(other);
+    });
+    const knob = page.getByRole("switch", { name: "Dark mode" }).first();
+    await knob.click();
+    await night(page, "falls");
+    await night(page, null);
+    assert.equal(await page.locator("[data-anwyn-turning]").count(), 0);
+    assert.deepEqual(errors(), []); // two of the same name, and the browser gives the whole thing up
+    await page.close();
+  });
 });

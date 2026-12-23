@@ -28,6 +28,6 @@ export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "child
   yTicks?: number;
   /** Puts areas and bars on top of each other instead of side by side. */
   stacked?: boolean;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

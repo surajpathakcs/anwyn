@@ -12,6 +12,6 @@ export interface StackProps extends ComponentPropsWithRef<"div"> {
   gap?: string;
   /** The element around the cards. With "ul" or "ol" each card is a list item. Default "div". */
   as?: "ul" | "ol" | "div";
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

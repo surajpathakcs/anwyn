@@ -54,6 +54,6 @@ export interface UploadProps extends Omit<ComponentPropsWithRef<"div">, "childre
   /** The file input's name, so the files go with a form. */
   name?: string;
   labels?: Partial<UploadLabels>;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

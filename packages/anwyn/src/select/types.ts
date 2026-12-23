@@ -35,6 +35,6 @@ export interface SelectProps extends Omit<
   name?: string;
   /** The form can't be sent until something is chosen. Needs `name`. Default false. */
   required?: boolean;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

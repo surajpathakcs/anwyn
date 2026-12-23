@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { follow, makeItem, packageOf, propsOf, readmeSection } from "./registry.mjs";
+import { follow, makeItem, makeSection, packageOf, propsOf, readmeSection } from "./registry.mjs";
 
 const src = {
   "a/index.ts": '"use client";\nexport { A } from "./a";\nexport type { P } from "./types";',
@@ -49,5 +49,15 @@ test("finds a README example and keeps doc comments", () => {
   assert.equal(
     propsOf('import type { X } from "y";\n\n/** One. */\nexport type A = X;\n'),
     "/** One. */\nexport type A = X;",
+  );
+});
+
+test("points a section at the copied pieces and the site's photographs", () => {
+  const code = 'import { A } from "anwyn/a-b";\nimport "anwyn/a-b.css";\nconst photo = "/samples/p1.jpg";\n';
+  const item = makeSection({ slug: "hero", title: "Hero", description: "", code });
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/a-b.json"]);
+  assert.equal(
+    item.files[0].content,
+    'import { A } from "@/components/anwyn/a-b";\nimport "@/components/anwyn/a-b/a-b.css";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
   );
 });

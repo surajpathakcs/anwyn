@@ -28,7 +28,7 @@ export interface AnatomyProps {
   name?: string;
   /** Whether to write the note line under the element (name, size, padding, layout, gap, unit). Default true. */
   note?: boolean;
-  /** Which palette the drawing uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the drawing uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** Class names for the drawing's root. Use it to set `--anwyn-an-*` variables. */
   className?: string;

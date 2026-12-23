@@ -41,6 +41,6 @@ export interface ToasterProps extends Omit<ComponentPropsWithRef<"section">, "ch
   label?: string;
   /** The close button's name for screen readers. Default "Close". */
   closeLabel?: string;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

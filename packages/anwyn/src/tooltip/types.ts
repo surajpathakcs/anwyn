@@ -17,7 +17,7 @@ export interface TooltipProps {
   shortcut?: string;
   /** For the pill. */
   className?: string;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 
@@ -36,6 +36,6 @@ export interface PreviewProps extends Omit<ComponentPropsWithRef<"a">, "title" |
   as?: ElementType;
   /** The words of the link. */
   children: ReactNode;
-  /** Which palette the card uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the card uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

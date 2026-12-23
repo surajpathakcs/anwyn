@@ -10,7 +10,7 @@ export interface SwitchProps extends Omit<ComponentPropsWithRef<"input">, "child
   label: ReactNode;
   /** A few words beneath the label. */
   hint?: ReactNode;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 
@@ -47,6 +47,6 @@ export interface RadioCardsProps extends Omit<ComponentPropsWithRef<"fieldset">,
   columns?: number;
   /** A choice must be made before the form is sent. */
   required?: boolean;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -50,6 +50,6 @@ export interface TableProps<Row> extends Omit<ComponentPropsWithRef<"div">, "chi
   stickyHeader?: boolean;
   /** Called when a row is pressed. The first cell becomes a button. */
   onRowPress?: (row: Row) => void;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -163,7 +163,7 @@ export default function Table() {
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
             children:
-              "Which palette the photo paper and shadows use. Auto follows the visitor's system setting. If your site has its own toggle, pass its value.",
+              "Which palette the photo paper and shadows use. Auto follows your site's own switch, or else the visitor's system setting. If your site has its own toggle, pass its value.",
           },
           {
             name: "labels",

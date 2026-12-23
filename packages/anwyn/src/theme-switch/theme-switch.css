@@ -172,8 +172,8 @@
     clip-path: circle(var(--anwyn-night-size) at var(--anwyn-night-at));
   }
 }
-/* The switch stands in front of both, so its own change is seen from the start. */
-:root[data-anwyn-night] .anwyn-theme {
+/* The switch that was pressed stands in front of both, so its own change is seen from the start. */
+:root[data-anwyn-night] .anwyn-theme[data-anwyn-turning] {
   view-transition-name: anwyn-theme;
 }
 :root[data-anwyn-night]::view-transition-group(anwyn-theme),

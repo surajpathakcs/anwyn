@@ -8,7 +8,7 @@ export interface PondBaseProps extends Omit<ComponentPropsWithRef<"div">, "child
   touch?: "scroll" | "ripple";
   /** How strongly the ripples bend what's underneath, 0 to 2. 1 bends up to 18 CSS px. Default 1. */
   strength?: number;
-  /** Which palette the water's tint and light use. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the water's tint and light use. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** Accessible name of the keyboard button that drops a stone. Default "Drop a stone". */
   stoneLabel?: string;

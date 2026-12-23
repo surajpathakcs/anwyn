@@ -10,6 +10,6 @@ export interface SkeletonProps extends ComponentPropsWithRef<"div"> {
   label?: string;
   /** How long to wait before showing any bars, in milliseconds. Default 0. */
   delay?: number;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

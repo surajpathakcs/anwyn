@@ -19,7 +19,7 @@ interface SharedProps extends Omit<ComponentPropsWithRef<"div">, "children" | "d
   /** The name its value is sent under in a form. */
   name?: string;
   disabled?: boolean;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 

@@ -38,7 +38,7 @@ export interface SundialProps extends Omit<ComponentPropsWithRef<"figure">, "chi
   hourCycle?: "h12" | "h23";
   /** The line under the dial. true: the built-in one; false: none; or a function that gets the moment. Default true. */
   caption?: boolean | ((moment: SundialMoment) => ReactNode);
-  /** Which palette the stone uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the stone uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** Accessible name of the dial. Default `Sundial for ${place}`. */
   label?: string;

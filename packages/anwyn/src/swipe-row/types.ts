@@ -27,7 +27,7 @@ export interface SwipeRowProps extends Omit<ComponentPropsWithRef<"div">, "child
   end?: readonly SwipeRowAction[];
   /** A swipe most of the way across does the outermost action of that side. Default true. */
   full?: boolean;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** Words for screen readers. `more` is the three dots button. Default "More actions". */
   labels?: { more?: string };

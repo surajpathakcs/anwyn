@@ -2,6 +2,8 @@
 import { prefersReducedMotion } from "../internal/media";
 
 let turn = 0;
+/** The switch that was pressed. Only it stands in front: the page may have another, in a phone's menu. */
+let pressed: HTMLElement | null = null;
 
 /** The circle about the middle of a box that just covers a window. */
 export function circleFrom(
@@ -21,6 +23,9 @@ export function nightfall(from: HTMLElement, dark: boolean, change: () => void):
     return;
   }
   const mine = ++turn;
+  pressed?.removeAttribute("data-anwyn-turning");
+  pressed = from;
+  from.setAttribute("data-anwyn-turning", "");
   const root = document.documentElement;
   const { x, y, r } = circleFrom(from.getBoundingClientRect(), window.innerWidth, window.innerHeight);
   root.style.setProperty("--anwyn-night-at", `${x}px ${y}px`);
@@ -28,6 +33,8 @@ export function nightfall(from: HTMLElement, dark: boolean, change: () => void):
   root.setAttribute("data-anwyn-night", dark ? "falls" : "lifts");
   const over = (): void => {
     if (mine !== turn) return; // pressed again meanwhile: the next one is using all this
+    from.removeAttribute("data-anwyn-turning");
+    pressed = null;
     root.removeAttribute("data-anwyn-night");
     root.style.removeProperty("--anwyn-night-at");
     root.style.removeProperty("--anwyn-night-size");

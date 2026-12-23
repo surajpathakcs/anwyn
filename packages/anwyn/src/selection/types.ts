@@ -41,6 +41,6 @@ export interface SelectionProps<T> extends Omit<ComponentPropsWithRef<"div">, "c
   countOf?: (n: number) => string;
   /** Name of the button that clears the selection. Default "Clear selection". */
   clearLabel?: string;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

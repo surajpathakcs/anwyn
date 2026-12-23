@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-/** "auto" follows the visitor's system setting. */
+/** "auto" follows the site's own switch, or without one the visitor's system setting. */
 export type Theme = "auto" | "light" | "dark";
 export type Scheme = "light" | "dark";
 
@@ -24,10 +24,24 @@ export function useMediaQuery(query: string, serverValue = false): boolean {
 /** True when the visitor asks for reduced motion. False on the server. */
 export const useReducedMotion = (): boolean => useMediaQuery(REDUCED_MOTION);
 
-/** The scheme to draw in: the prop if forced, else the system's. "light" on the server. */
+/** What the site itself has chosen on its <html>, in either of the usual ways. The same rule as in theme.css. */
+function siteScheme(): Scheme | null {
+  const { classList, dataset } = document.documentElement;
+  if (classList.contains("dark") || dataset.theme === "dark") return "dark";
+  if (classList.contains("light") || dataset.theme === "light") return "light";
+  return null;
+}
+function watchSite(onChange: () => void): () => void {
+  const watch = new MutationObserver(onChange);
+  watch.observe(document.documentElement, { attributeFilter: ["class", "data-theme"] });
+  return () => watch.disconnect();
+}
+
+/** The scheme to draw in: the prop if forced, else the site's, else the system's. "light" on the server. */
 export function useColorScheme(theme: Theme): Scheme {
   const dark = useMediaQuery(PREFERS_DARK);
-  return theme === "auto" ? (dark ? "dark" : "light") : theme;
+  const site = useSyncExternalStore(watchSite, siteScheme, () => null);
+  return theme === "auto" ? (site ?? (dark ? "dark" : "light")) : theme;
 }
 
 /** For event handlers and effects: the current reduced-motion setting. */

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Drawing } from "@/components/blueprint";
+import { SectionGallery } from "@/components/sections/gallery";
 import { pieces } from "@/content/pieces";
+import { sections } from "@/content/sections";
 import { templates } from "@/content/templates";
 
 export default function Home() {
@@ -37,6 +39,14 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-20 flex items-baseline justify-between">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-muted">Sections</h2>
+          <Link href="/sections" className="text-sm text-muted transition-colors hover:text-foreground">
+            All {sections.length}
+          </Link>
+        </div>
+        <SectionGallery sections={sections.slice(0, 3)} />
 
         <h2 className="mt-20 text-sm font-medium uppercase tracking-widest text-muted">Components</h2>
       </div>

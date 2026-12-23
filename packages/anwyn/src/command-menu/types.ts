@@ -29,6 +29,6 @@ export interface CommandMenuProps extends Omit<ComponentPropsWithRef<"dialog">, 
   placeholder?: string;
   /** Shown when nothing matches. Default "Nothing like that here.". */
   empty?: ReactNode;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

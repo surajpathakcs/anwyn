@@ -45,7 +45,7 @@ export interface DevelopProps extends Omit<ComponentPropsWithRef<"div">, "childr
   seed?: number;
   /** What a drag on a photo does on touch screens. "scroll": vertical swipes scroll the page; a sideways drag or a long press picks the photo up. "drag": any drag on a photo picks it up (the page doesn't scroll from swipes that start on a photo). Default "scroll". */
   touch?: "scroll" | "drag";
-  /** Which palette the photo paper and shadows use. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the photo paper and shadows use. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
   /** Screen-reader words. Each one you leave out keeps its default. */
   labels?: DevelopLabels;

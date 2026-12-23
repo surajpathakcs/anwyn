@@ -38,6 +38,6 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
   /** Whether it slides away while going down the page, and back going up. Default false. */
   hideOnScroll?: boolean;
   labels: NavbarLabels;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

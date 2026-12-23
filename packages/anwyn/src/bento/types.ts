@@ -4,7 +4,7 @@ import type { Theme } from "../internal/media";
 export interface BentoProps extends ComponentPropsWithRef<"ul"> {
   /** `BentoCard`s, in reading order. Gaps are filled where a smaller card fits. */
   children: ReactNode;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 

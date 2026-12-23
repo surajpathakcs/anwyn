@@ -26,7 +26,7 @@ interface SharedProps {
   children: ReactNode;
   /** How much it asks to be pressed. Default "solid". */
   tone?: ButtonTone;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 
@@ -66,7 +66,7 @@ export type Action =
     });
 
 interface Themed {
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 

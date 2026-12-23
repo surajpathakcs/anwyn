@@ -25,7 +25,7 @@ export interface InputProps extends Omit<ComponentPropsWithRef<"input">, "childr
   icon?: ReactNode;
   /** Names for the button in a password field. Default "Show password" and "Hide password". */
   labels?: InputLabels;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 
@@ -48,6 +48,6 @@ export interface CodeInputProps extends Omit<
   onComplete?: (value: string) => void;
   /** What is wrong, if anything. The cells give a small nudge when this appears or changes. */
   error?: string | null;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

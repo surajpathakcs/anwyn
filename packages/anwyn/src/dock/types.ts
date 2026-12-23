@@ -37,6 +37,6 @@ export interface DockProps extends Omit<ComponentPropsWithRef<"nav">, "children"
   reach?: number;
   /** Which way it grows. It doesn't place itself on the page. Default "bottom". */
   side?: DockSide;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -184,7 +184,7 @@ import "anwyn/pond.css";
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
             children:
-              "Which palette the water's tint and light use. Auto follows the visitor's system setting; pass your own toggle's value to override it.",
+              "Which palette the water's tint and light use. Auto follows your site's own switch, or else the visitor's system setting; pass your own toggle's value to override it.",
           },
           {
             name: "stoneLabel",

@@ -24,6 +24,6 @@ export interface AccordionProps extends Omit<ComponentPropsWithRef<"div">, "chil
   onValueChange?: (value: string[]) => void;
   /** The level of each title's heading, to fit the page's outline. Default 3. */
   headingLevel?: 2 | 3 | 4 | 5;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

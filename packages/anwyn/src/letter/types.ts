@@ -14,6 +14,6 @@ export interface LetterProps extends Omit<ComponentPropsWithRef<"div">, "childre
   onOpenChange?: (open: boolean) => void;
   /** Whether it folds itself up again when you scroll back up past it. Default true. */
   refold?: boolean;
-  /** Which palette the paper and wax use. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the paper and wax use. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

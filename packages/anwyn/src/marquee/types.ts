@@ -27,6 +27,6 @@ export interface MarqueeProps extends Omit<ComponentPropsWithRef<"div">, "childr
   direction?: "row" | "column";
   /** The pause button's names. */
   labels?: MarqueeLabels;
-  /** Which palette the button uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette the button uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

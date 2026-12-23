@@ -37,6 +37,6 @@ export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "ch
   /** Shown in the list's place when nothing is left in it. */
   empty?: ReactNode;
   words?: SortableWords;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

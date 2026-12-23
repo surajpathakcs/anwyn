@@ -17,7 +17,7 @@ export interface ProgressProps extends Omit<ComponentPropsWithRef<"div">, "child
   note?: ReactNode;
   /** What screen readers hear when it ends. Default { done: "Done", failed: "Failed" }. */
   labels?: { done?: string; failed?: string };
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
 
@@ -40,6 +40,6 @@ export interface StepsProps extends Omit<ComponentPropsWithRef<"div">, "children
   direction?: "row" | "column";
   /** What screen readers hear after a finished step. Default { done: "Done" }. */
   labels?: { done?: string };
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

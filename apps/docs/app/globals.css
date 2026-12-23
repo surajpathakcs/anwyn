@@ -22,6 +22,9 @@
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-code: var(--code);
+  /* The names shadcn themes use, for the sections. */
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--rule);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

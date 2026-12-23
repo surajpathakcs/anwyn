@@ -36,6 +36,6 @@ export interface LightboxProps extends Omit<ComponentPropsWithRef<"div">, "child
   onOpenChange?: (open: number | null) => void;
   /** Words for screen readers and the count, to translate. */
   labels?: Partial<LightboxLabels>;
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

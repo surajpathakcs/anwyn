@@ -25,6 +25,6 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<"div">, "children"
    * Exception to CONVENTIONS §4.8: the two are different shapes of control, for a few choices and for a page's sections.
    */
   mark?: "pill" | "line";
-  /** Which palette it uses. "auto" follows the visitor's system setting. Default "auto". */
+  /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -9,7 +9,7 @@ import type { ComponentPropsWithRef } from "react";
  * at a 3 : 4 aspect ratio unless you set a height.
  */
 export interface RoseProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
-  /** Which palette to draw with. "auto" follows the visitor's system setting. Pass your own site theme here if it has a toggle. Default "auto". */
+  /** Which palette to draw with. "auto" follows your site's own switch, or else the visitor's system setting. Pass your own site theme here if it has a toggle. Default "auto". */
   theme?: "light" | "dark" | "auto";
   /**
    * What a swipe on the rose does on touch screens. "scroll": an up or down swipe scrolls the page and a

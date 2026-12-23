@@ -3,18 +3,22 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { follow, makeItem, propsOf, readmeSection, SITE } from "./registry.mjs";
+import { follow, makeItem, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
 
 const docs = fileURLToPath(new URL("../", import.meta.url));
 const lib = fileURLToPath(new URL("../../../packages/anwyn/", import.meta.url));
 const read = (path) => (existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/g, "\n") : null);
 const source = (path) => read(`${lib}src/${path}`);
 
-// pieces.ts holds only data and types, so it can be turned into a module and imported.
-const js = ts.transpileModule(read(`${docs}content/pieces.ts`), {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext },
-}).outputText;
-const { pieces } = await import(`data:text/javascript,${encodeURIComponent(js)}`);
+/** The files in content/ hold only data and types, so they can be turned into modules and imported. */
+const contentOf = (name) => {
+  const js = ts.transpileModule(read(`${docs}content/${name}.ts`), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext },
+  }).outputText;
+  return import(`data:text/javascript,${encodeURIComponent(js)}`);
+};
+const { pieces } = await contentOf("pieces");
+const { sections } = await contentOf("sections");
 
 const slugs = Object.keys(JSON.parse(read(`${lib}package.json`)).exports)
   .filter((key) => !key.endsWith(".css") && key !== "./package.json")
@@ -55,17 +59,21 @@ const out = `${docs}public/r/`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const json = (name, value) => writeFileSync(`${out}${name}.json`, `${JSON.stringify(value, null, 2)}\n`);
-for (const { slug, item } of built) json(slug, item);
+const blocks = sections.map(({ slug, name, blurb }) =>
+  makeSection({ slug, title: name, description: blurb, code: read(`${docs}sections/${slug}.tsx`) }),
+);
+for (const item of [...built.map(({ item }) => item), ...blocks]) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "anwyn",
   homepage: SITE,
-  items: built.map(({ item }) => ({
+  items: [...built.map(({ item }) => item), ...blocks].map((item) => ({
     name: item.name,
     type: item.type,
     title: item.title,
     description: item.description,
     dependencies: item.dependencies,
+    registryDependencies: item.registryDependencies,
     files: item.files.map(({ path, type, target }) => ({ path, type, target })),
   })),
 });
@@ -94,10 +102,15 @@ Each component has its own stylesheet. Import it beside the component, such as \
 
 ## Theming
 
-Restyle a component by setting its CSS variables, named \`--anwyn-<component>-*\`. Themed components take a \`theme\` prop: "auto" (the default) follows the system, or set "light" or "dark". Page styles are never reset, and every class is prefixed \`anwyn-\`.
+Restyle a component by setting its CSS variables, named \`--anwyn-<component>-*\`. Themed components take a \`theme\` prop: "auto" (the default) follows your site's own switch, or else the visitor's system setting, or set "light" or "dark". Page styles are never reset, and every class is prefixed \`anwyn-\`.
 `;
 const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): ${item.description}`).join("\n");
-writeFileSync(`${docs}public/llms.txt`, `${intro}\n## Components\n\n${list}\n`);
+writeFileSync(
+  `${docs}public/llms.txt`,
+  `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn as one file each.\n\n${blocks
+    .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
+    .join("\n")}\n`,
+);
 
 const readme = read(`${lib}README.md`);
 const full = built.map(({ slug, item }) => {
@@ -114,4 +127,4 @@ const full = built.map(({ slug, item }) => {
 });
 writeFileSync(`${docs}public/llms-full.txt`, `${intro}\n${full.join("\n\n")}\n`);
 
-console.log(`registry: ${built.length} pieces, llms.txt and llms-full.txt`);
+console.log(`registry: ${built.length} pieces, ${blocks.length} sections, llms.txt and llms-full.txt`);
