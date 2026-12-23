@@ -1,14 +1,14 @@
-// Grows the opened photo out of its thumbnail and puts it back. No React.
-import { prefersReducedMotion } from "../internal/media";
-import { cut, onto, type Box } from "./view";
+// Grows an opened picture out of its thumbnail and puts it back. No React.
+import { cut, onto, type Box } from "./box";
+import { prefersReducedMotion } from "./media";
 
-const ID = "anwyn-lightbox";
+const ID = "anwyn-grow";
 const EASE = "cubic-bezier(0.3, 0.95, 0.2, 1)";
 
-export interface Motion {
+export interface Grow {
   /** Called halfway through the other way, it turns round from there. Resolves true if it got to the end. */
   play: (way: "in" | "out") => Promise<boolean>;
-  /** Keeps the thumbnail of the photo being shown out of sight: it's the one that's out. */
+  /** Keeps the thumbnail of the picture being shown out of sight: it's the one that's out. */
   lift: (thumb: HTMLElement | null) => void;
   dispose: () => void;
 }
@@ -23,7 +23,17 @@ function seen(el: HTMLElement): Box | null {
   return box.width > 0 && inView ? box : null;
 }
 
-export function createMotion(dialog: HTMLDialogElement, thumb: () => HTMLElement | null): Motion {
+export interface GrowOptions {
+  dialog: HTMLDialogElement;
+  /** What grows. */
+  picture: () => HTMLElement | null;
+  /** Where it comes from. */
+  thumb: () => HTMLElement | null;
+  /** Undoes whatever a hand did to it, at once, so its place can be measured. Returns what to do after that. */
+  settle: () => () => void;
+}
+
+export function createGrow({ dialog, picture: find, thumb, settle }: GrowOptions): Grow {
   /** An animation, so the thumbnail's own styles stay its own. */
   let hidden: Animation | undefined;
   let lifted: HTMLElement | null = null;
@@ -38,9 +48,8 @@ export function createMotion(dialog: HTMLDialogElement, thumb: () => HTMLElement
   return {
     lift,
     async play(way) {
-      const picture = dialog.querySelector<HTMLElement>("[data-anwyn-current] .anwyn-lightbox-picture");
-      const stage = dialog.querySelector<HTMLElement>(".anwyn-lightbox-stage");
-      if (!picture || !stage || !("animate" in picture)) return true;
+      const picture = find();
+      if (!picture || !("getAnimations" in picture)) return true;
 
       // Where it is now, however it got there: half grown, zoomed or pulled down.
       const moving = running(picture).length > 0;
@@ -60,10 +69,7 @@ export function createMotion(dialog: HTMLDialogElement, thumb: () => HTMLElement
       }
 
       // Back to rest, so that home can be measured.
-      stage.setAttribute("data-anwyn-held", "");
-      picture.style.transform = "";
-      for (const name of ["--anwyn-lightbox-y", "--anwyn-lightbox-pull"]) stage.style.removeProperty(name);
-      dialog.style.removeProperty("--anwyn-lightbox-dim");
+      const resume = settle();
       const home = picture.getBoundingClientRect();
 
       const el = thumb();
@@ -89,14 +95,15 @@ export function createMotion(dialog: HTMLDialogElement, thumb: () => HTMLElement
         easing: EASE,
         fill: way === "out" ? "forwards" : "none",
       });
-      stage.removeAttribute("data-anwyn-held");
+      resume();
       return animation.finished.then(
         () => true,
         () => false, // cancelled: it was turned round
       );
     },
     dispose() {
-      for (const animation of running(dialog)) animation.cancel();
+      const picture = find();
+      for (const animation of [...running(dialog), ...(picture ? running(picture) : [])]) animation.cancel();
       lift(null);
     },
   };

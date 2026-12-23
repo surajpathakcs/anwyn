@@ -71,6 +71,19 @@ import "anwyn/tabs.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tabs)
 
+### Video
+
+The picture is the player: it grows into the middle of the screen, already playing, and goes back to its place when it's over. Chapters, captions, and the frame under the pointer on the timeline. Nothing but the picture loads until someone points at it.
+
+```tsx
+import { Video } from "anwyn/video";
+import "anwyn/video.css";
+
+<Video src="/film.mp4" poster="/film.jpg" title="A day on the coast" />;
+```
+
+[Props, chapters and captions →](https://anwyn.surajpathak.com/video)
+
 ### Code
 
 Code that shows what changed: the lines that stayed glide to their new places, and the new ones arrive in the gaps. Several files, lines to focus on, diffs, folding and copy. No highlighter to install.

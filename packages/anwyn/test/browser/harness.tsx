@@ -32,6 +32,7 @@ import { LitText } from "../../dist/lit-text.js";
 import { Anatomy } from "../../dist/anatomy.js";
 
 import { Stage as CodeStage } from "./code.stage";
+import { Stage as VideoStage } from "./video.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -166,6 +167,7 @@ function Hand(): ReactNode {
 const pieces = {
   dialog: Asks,
   code: CodeStage,
+  video: VideoStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,

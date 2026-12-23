@@ -31,6 +31,7 @@ export type Slug =
   | "page-transition"
   | "tabs"
   | "code"
+  | "video"
   | "counter"
   | "bento"
   | "sortable"
@@ -202,6 +203,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "tabs",
     name: "Tabs",
     blurb: "The mark stretches as it travels, and what it opens arrives from the side you went to.",
+  },
+  {
+    slug: "video",
+    name: "Video",
+    blurb: "The picture is the player: it grows into the middle of the screen, playing, and goes home when it's over.",
   },
   {
     slug: "code",

@@ -13,6 +13,8 @@ const TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".map": "application/json",
   ".svg": "image/svg+xml",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 // A 900 x 1100 landscape, served without CORS headers so tests can check cross-origin behaviour.
@@ -41,6 +43,7 @@ export function startServer(): Promise<{ url: string; close(): Promise<void> }> 
       if (path === "/") file = join(here, "index.html");
       else if (path.startsWith("/dist/")) file = join(here, "dist", path.slice(6));
       else if (path.startsWith("/pkg/")) file = join(pkgDist, path.slice(5));
+      else if (/^\/film\.\w+$/.test(path)) file = join(here, path);
       else if (path === "/fixture.svg") {
         res.writeHead(200, { "content-type": TYPES[".svg"] }).end(FIXTURE_SVG);
         return;
@@ -52,7 +55,17 @@ export function startServer(): Promise<{ url: string; close(): Promise<void> }> 
       try {
         const body = await readFile(file);
         const ext = file.slice(file.lastIndexOf("."));
-        res.writeHead(200, { "content-type": TYPES[ext] ?? "application/octet-stream" }).end(body);
+        const type = { "content-type": TYPES[ext] ?? "application/octet-stream" };
+        // A film is asked for in parts, and can only be moved about in if they're given.
+        const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "") ?? [];
+        if (!from) {
+          res.writeHead(200, { ...type, "accept-ranges": "bytes" }).end(body);
+          return;
+        }
+        const end = to ? Math.min(Number(to), body.length - 1) : body.length - 1;
+        res
+          .writeHead(206, { ...type, "content-range": `bytes ${from}-${String(end)}/${String(body.length)}` })
+          .end(body.subarray(Number(from), end + 1));
       } catch {
         res.writeHead(404).end();
       }

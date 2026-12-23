@@ -1,6 +1,6 @@
 # Video
 
-A film on a page: a still picture with a play button that opens into a player, and folds back when it's over. For portfolios, case studies and landing pages. Status: **waiting for the owner's approval. Not built.**
+A film on a page: a still picture with a play button that opens into a player, and folds back when it's over. For portfolios, case studies and landing pages. Status: **approved by the owner, 2026-12-23. Built.**
 
 The one idea: **the picture is the player.** Press it and that same picture grows from its place into the middle of the screen, already playing. Close it and it goes back to where it was, showing the frame you stopped at.
 
@@ -114,3 +114,13 @@ Budget: 7 KB compressed with styles.
 
 - **YouTube and Vimeo.** They only play in their own frame with their own controls, so none of the above would work. Many people do ask for them: a second piece could give their picture the same opening, and load their player only after a press.
 - Streaming (HLS), speed and quality menus, casting, playlists, adverts.
+
+## Built (2026-12-23)
+
+As above, with these differences:
+
+- While the preview shows, the captions step aside: they'd lie under it.
+- Captions are in their own element, not the browser's drawing, so they can move above the controls. An iPhone's own full screen draws its own.
+- What Lightbox and Video share is in `internal/`: `grow.ts`, `box.ts` and `focus-back.ts`.
+- What's remembered for the visit is in `sessionStorage`. Exception to CONVENTIONS §1.1: films of ours on one page pause each other. They find each other by the page's own "play" events, with no shared state.
+- 12.4 KB compressed with its styles, not 7: the budget was too small for a whole player.

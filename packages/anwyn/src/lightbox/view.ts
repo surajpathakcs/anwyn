@@ -1,18 +1,12 @@
 // Where the opened photo sits: zoomed, panned, or still in the shape of its thumbnail. Pure: no DOM.
 
+import type { Size } from "../internal/box";
+
 export const MAX_SCALE = 4;
 
 export interface Point {
   x: number;
   y: number;
-}
-export interface Size {
-  width: number;
-  height: number;
-}
-export interface Box extends Size {
-  left: number;
-  top: number;
 }
 /** A zoom: the photo scaled about its middle, then moved. */
 export interface View extends Point {
@@ -46,22 +40,4 @@ export function zoomAt(view: View, at: Point, scale: number, picture: Size, stag
 export function resist(at: number, limit: number): number {
   const over = Math.abs(at) - limit;
   return over <= 0 ? at : Math.sign(at) * (limit + over / 3);
-}
-
-const px = (n: number): string => `${String(Math.round(n * 100) / 100)}px`;
-
-/** The transform that puts a photo resting at `home` over `box`, keeping its own shape. */
-export function onto(box: Box, home: Box): string {
-  const x = box.left + box.width / 2 - home.left - home.width / 2;
-  const y = box.top + box.height / 2 - home.top - home.height / 2;
-  const scale = Math.max(box.width / home.width, box.height / home.height);
-  return `translate(${px(x)}, ${px(y)}) scale(${String(Math.round(scale * 10000) / 10000)})`;
-}
-
-/** How a photo resting at `home` is cut to look like a thumbnail at `thumb` that covers its box. */
-export function cut(thumb: Box, home: Box, radius: number): string {
-  const scale = Math.max(thumb.width / home.width, thumb.height / home.height);
-  const x = Math.max(0, (home.width - thumb.width / scale) / 2);
-  const y = Math.max(0, (home.height - thumb.height / scale) / 2);
-  return `inset(${px(y)} ${px(x)} round ${px(radius / scale)})`;
 }

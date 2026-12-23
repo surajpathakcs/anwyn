@@ -41,9 +41,10 @@ it("matchLines stays strictly increasing on noise, and is quick at 400 lines", (
   }
   const a = make(400);
   const b = make(400);
-  const start = performance.now();
+  // This process's own work, so a busy machine doesn't count.
+  const start = process.cpuUsage();
   matchLines(a, b);
-  assert.ok(performance.now() - start < 50);
+  assert.ok(process.cpuUsage(start).user / 1000 < 50);
 });
 
 it("worthMoving says no to nothing, too much and too different", () => {
