@@ -1,0 +1,3 @@
+import{createRequire}from'node:module';const r=createRequire('D:/code/next/mylibrary/seren/package.json'),{chromium}=r('playwright-core'),sharp=r('sharp')
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),p=await b.newPage({viewport:{width:1120,height:700},deviceScaleFactor:2})
+await p.goto('http://127.0.0.1:4417/site.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);const s=await p.screenshot({fullPage:true});await sharp(s).webp({quality:88}).toFile('out/site.webp');console.log((await sharp(s).metadata()).height/2);await b.close()

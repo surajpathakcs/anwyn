@@ -12,6 +12,7 @@ export const searchWords: Record<Slug, string> = {
   selection: "multi select bulk actions checkbox floating toolbar photos",
   toast: "notification snackbar alert message swipe undo promise",
   "command-menu": "search palette shortcut spotlight cmdk find",
+  scene: "device mockup laptop screenshot browser frame portfolio cover case study",
   compare: "before after image slider split difference",
   carousel: "slider gallery slideshow swipe photos",
   progress: "loading bar upload percent steps stepper wizard",

@@ -211,6 +211,33 @@ import "anwyn/selection.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/selection)
 
+### Scene
+
+Your page on the screen of a laptop, in a quiet room. The screen wakes, and lights what is around it.
+
+```tsx
+import { Scene } from "anwyn/scene";
+import "anwyn/scene.css";
+
+<Scene
+  room={{
+    photo: "/desk.jpg",
+    size: [1600, 1200],
+    // Top left, top right, bottom right, bottom left of the screen in the photo.
+    screen: [
+      [512, 240],
+      [1180, 262],
+      [1140, 690],
+      [498, 640],
+    ],
+  }}
+  shot="/my-site.webp"
+  alt="The home page of my site"
+/>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/scene)
+
 ### Compare
 
 Two pictures, or two live interfaces, under one edge you can drag and throw.

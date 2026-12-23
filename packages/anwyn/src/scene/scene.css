@@ -1,0 +1,201 @@
+:where(.anwyn-scene) {
+  --anwyn-scene-off: #060607;
+  --anwyn-scene-backlight: #1b1d20;
+  --anwyn-scene-sheen: 0.055;
+  --anwyn-scene-button: rgb(20 20 21 / 0.72);
+  --anwyn-scene-button-ink: #fbfaf6;
+  --anwyn-scene-ring: #fbfaf6;
+}
+@layer base {
+  .anwyn-scene {
+    border-radius: 0.875em;
+  }
+}
+
+.anwyn-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+/* The photo's own pixels, shrunk to the scene. The engine sets the scale. Until it does, CSS works it out: a length
+   over a length, as a plain number. */
+.anwyn-scene-space {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform: scale(tan(atan2(100cqw, var(--anwyn-scene-across))));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.anwyn-scene[data-anwyn-cut] > .anwyn-scene-space {
+  z-index: 0;
+}
+.anwyn-scene-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+  background: var(--anwyn-scene-off);
+}
+.anwyn-scene-shot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+/* Drawn in slices by now. The picture stays, for its alt text. */
+.anwyn-scene[data-anwyn-sliced] .anwyn-scene-shot {
+  opacity: 0;
+}
+.anwyn-scene-page {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.anwyn-scene-page > canvas {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+.anwyn-scene-live {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.anwyn-scene-live > video,
+.anwyn-scene-live > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.anwyn-scene-cover,
+.anwyn-scene-back,
+.anwyn-scene-sheen,
+.anwyn-scene-mirror {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.anwyn-scene-cover {
+  background: var(--anwyn-scene-off);
+  will-change: opacity;
+}
+.anwyn-scene-back {
+  background: radial-gradient(120% 120% at 50% 50%, var(--anwyn-scene-backlight), var(--anwyn-scene-off));
+  opacity: 0;
+  will-change: opacity;
+}
+.anwyn-scene-mirror {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0.3;
+  will-change: opacity;
+}
+.anwyn-scene-sheen {
+  background: linear-gradient(118deg, #fff, rgb(255 255 255 / 0) 46%);
+  opacity: var(--anwyn-scene-sheen);
+}
+.anwyn-scene-photo,
+.anwyn-scene-dim,
+.anwyn-scene-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+}
+.anwyn-scene-dim,
+.anwyn-scene-glow {
+  will-change: opacity;
+}
+.anwyn-scene-dim {
+  opacity: var(--anwyn-scene-dark);
+}
+.anwyn-scene-glow {
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.anwyn-scene-pause {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anwyn-scene-button);
+  color: var(--anwyn-scene-button-ink);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-scene:hover > .anwyn-scene-pause,
+.anwyn-scene-pause:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .anwyn-scene-pause {
+    opacity: 1;
+  }
+}
+.anwyn-scene-pause:focus-visible {
+  outline: 2px solid var(--anwyn-scene-ring);
+  outline-offset: -5px;
+}
+.anwyn-scene-pause > svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Without scripts nothing wakes it, so it is awake. */
+@media (scripting: none) {
+  .anwyn-scene-cover {
+    opacity: 0;
+  }
+  .anwyn-scene-mirror {
+    opacity: 0.06;
+  }
+  .anwyn-scene-dim {
+    opacity: var(--anwyn-scene-bright);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-scene-pause {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-scene-pause {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    opacity: 1;
+  }
+}
