@@ -74,7 +74,9 @@ export const partOfDay = (hour: number): Part => (hour < 12 ? "morning" : hour <
 /** "GMT+5:45" at that instant. */
 export function offsetOf(at: number, zone: string): string {
   const format = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "shortOffset" });
-  return format.formatToParts(at).find((part) => part.type === "timeZoneName")?.value ?? "";
+  const name = format.formatToParts(at).find((part) => part.type === "timeZoneName")?.value ?? "";
+  // Some systems write no offset as "GMT+0".
+  return name === "GMT+0" ? "GMT" : name;
 }
 
 // Browsers may still report a city's old spelling.
