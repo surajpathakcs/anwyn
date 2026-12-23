@@ -96,14 +96,19 @@ export async function fling(page: Page, from: { x: number; y: number }, by: numb
   const gap = page.evaluate(
     () =>
       new Promise<number>((resolve) => {
-        let last = Number.NEGATIVE_INFINITY;
-        window.addEventListener("pointermove", (event) => (last = event.timeStamp), true);
-        window.addEventListener("pointerup", (event) => resolve(event.timeStamp - last), { capture: true, once: true });
+        // The last move but one: from there to the release is what the speed is taken from.
+        let before = Number.NEGATIVE_INFINITY;
+        let last = before;
+        window.addEventListener("pointermove", (event) => ([before, last] = [last, event.timeStamp]), true);
+        window.addEventListener("pointerup", (event) => resolve(event.timeStamp - before), {
+          capture: true,
+          once: true,
+        });
       }),
   );
   await page.mouse.move(from.x + by, from.y, { steps: 4 });
   await page.mouse.up();
-  return (await gap) < 60;
+  return (await gap) < 80;
 }
 
 /** Runs a throw on fresh pages until one was quick enough. */
