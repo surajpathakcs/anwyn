@@ -141,9 +141,12 @@ interface Confirmed extends Themed {
 }
 
 export interface HoldButtonProps extends Confirmed, Omit<ComponentPropsWithRef<"button">, "children" | "onClick"> {
+  /** What holding does, and that it has to be held: "Hold to delete". */
   children: ReactNode;
   /** How long to hold, in milliseconds. Default 1200. */
   hold?: number;
+  /** Shown in place of its words for a moment, when it's let go too soon. Default "Keep holding". */
+  nudge?: string;
   /** Told to screen readers after its name. Default "Press and hold to confirm". */
   hint?: string;
 }

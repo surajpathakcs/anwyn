@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { toCode } from "./code";
+import { source, toCode, words } from "./code";
 import { choice, defaultsOf, range, text, toggle } from "./controls";
 
 const controls = {
@@ -58,6 +58,16 @@ describe("toCode", () => {
     const code = jsx(toCode(spec, start, vars));
     assert.ok(code.includes('  style={{\n    "--anwyn-letter-paper": "#ffffff",\n'), code);
     assert.ok(code.includes("\n  } as React.CSSProperties}\n/>"), code);
+  });
+  it("prints source as it stands", () => {
+    const code = jsx(toCode({ ...spec, fixed: () => ({ onClick: source("() => save()") }) }, start, {}));
+    assert.equal(code, "<Dust onClick={() => save()} />");
+  });
+  it("writes children from the values, quoting words that JSX would misread", () => {
+    const code = (label: string): string =>
+      jsx(toCode({ ...spec, fixed: undefined, children: (v) => words(v.label) }, { ...start, label }, {}));
+    assert.ok(code("Save it").includes("\n  Save it\n"));
+    assert.ok(code("a < b").includes('\n  {"a < b"}\n'));
   });
   it("indents children between the tags", () => {
     assert.equal(

@@ -107,12 +107,14 @@ describe("the animated buttons", () => {
     fireEvent.click(button(), { detail: 1 });
     await wait(120);
     assert.equal(confirmed, 0);
+    assert.ok(button().hasAttribute("data-anwyn-nudging")); // let go too soon: it says to keep holding
     fireEvent.keyDown(button(), { key: " " });
     fireEvent.keyDown(button(), { key: " ", repeat: true });
     await wait(160);
     fireEvent.keyUp(button(), { key: " " });
     assert.equal(confirmed, 1);
     assert.equal(button().dataset.anwynState, "done");
+    assert.ok(!button().hasAttribute("data-anwyn-nudging"));
   });
 
   it("hold takes a plain press from a screen reader, but not when disabled", () => {

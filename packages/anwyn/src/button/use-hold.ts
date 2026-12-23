@@ -14,11 +14,11 @@ interface HoldHandlers {
 
 const isPressKey = (event: KeyboardEvent): boolean => event.key === " " || event.key === "Enter";
 
-/** Calls `onHeld` after `ms` of holding. Letting go sooner does nothing. */
-export function useHold(ms: number, blocked: () => boolean, onHeld: () => void) {
+/** Calls `onHeld` after `ms` of holding, or `onEarly` when it's let go sooner. */
+export function useHold(ms: number, blocked: () => boolean, onHeld: () => void, onEarly: () => void) {
   const [holding, setHolding] = useState(false);
   const timer = useRef(0);
-  const latest = useLatest({ ms, blocked, onHeld });
+  const latest = useLatest({ ms, blocked, onHeld, onEarly });
 
   const stop = useCallback(() => {
     clearTimeout(timer.current);
@@ -36,12 +36,16 @@ export function useHold(ms: number, blocked: () => boolean, onHeld: () => void) 
         latest.current.onHeld();
       }, latest.current.ms);
     };
+    const letGo = (): void => {
+      if (timer.current) latest.current.onEarly();
+      stop();
+    };
     return {
       onPointerDown: (event) => {
         if (event.button === 0) start();
       },
-      onPointerUp: stop,
-      onPointerLeave: stop,
+      onPointerUp: letGo,
+      onPointerLeave: letGo,
       onPointerCancel: stop,
       onKeyDown: (event) => {
         if (!isPressKey(event)) return;
@@ -51,7 +55,7 @@ export function useHold(ms: number, blocked: () => boolean, onHeld: () => void) 
       onKeyUp: (event) => {
         if (!isPressKey(event)) return;
         event.preventDefault();
-        stop();
+        letGo();
       },
       onBlur: stop,
     };

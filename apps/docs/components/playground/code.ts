@@ -1,7 +1,13 @@
 import type { Colour, Controls, Values } from "./controls";
 
+/** Source to print as it stands, for what isn't a plain value: a handler, a variable, an element. */
+export class Source {
+  constructor(readonly text: string) {}
+}
+export const source = (text: string): Source => new Source(text);
+
 /** Anything that can be written as a JSX attribute. */
-export type Attribute = string | number | boolean | readonly unknown[] | Readonly<Record<string, unknown>>;
+export type Attribute = Source | string | number | boolean | readonly unknown[] | Readonly<Record<string, unknown>>;
 /** Attributes by name. One that is undefined is left out. */
 export type Attributes = Readonly<Record<string, Attribute | undefined>>;
 
@@ -19,15 +25,19 @@ export interface CodeSpec<C extends Controls> {
   /** Attributes the code always shows: required props, and props built from controls that aren't props themselves. */
   fixed?: (values: Values<C>) => Attributes;
   /** What goes between the tags, as source. Left out, the tag closes itself. */
-  children?: string;
+  children?: string | ((values: Values<C>) => string);
 }
 
 const WIDTH = 80;
+
+/** Words as they'd stand between two tags. */
+export const words = (text: string): string => (/[{}<>&]|^\s|\s$|^$/.test(text) ? `{${JSON.stringify(text)}}` : text);
 
 const indent = (source: string): string => source.replace(/^(?=.)/gm, "  ");
 
 /** A value as a person would write it: bare keys, and long objects and lists of objects broken over lines. */
 function literal(value: unknown): string {
+  if (value instanceof Source) return value.text;
   if (Array.isArray(value)) {
     const items = value.map(literal);
     return items.some((item) => item.startsWith("{"))
@@ -65,7 +75,8 @@ export function toCode<C extends Controls>(
   }
   if (Object.keys(colours).length > 0) attributes.push(`style={${literal(colours)} as React.CSSProperties}`);
 
-  const { component, entry, children } = spec;
+  const { component, entry } = spec;
+  const children = typeof spec.children === "function" ? spec.children(values) : spec.children;
   const end = children ? ">" : " />";
   const line = [`<${component}`, ...attributes].join(" ") + end;
   const open =

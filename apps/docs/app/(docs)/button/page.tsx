@@ -42,13 +42,14 @@ export default function Page() {
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
-        It sinks the moment you press it, and springs back when you let go. A thin light on its edge follows the mouse.
-        Its highlight and its shade are mixed from its own colour, so it looks right in any colour you give it.
+        It goes down the moment you press it, and springs back when you let go. A thin light on its edge follows the
+        mouse. Its highlight and its shade are mixed from its own colour, so it looks right in any colour you give it.
       </p>
       <p className={p}>
         Return a promise from <C>onClick</C> and the button shows the work. A ring turns while it runs, then closes
-        around a tick, or around a mark if it failed. You don&apos;t keep a loading state, and a double click can&apos;t
-        send things twice.
+        around a tick, or around a mark if it failed. The ring lasts exactly as long as your request does, and work
+        under 150 ms never shows one. You don&apos;t keep a loading state, and a double click can&apos;t send things
+        twice.
       </p>
 
       <h2 className={h2}>Install</h2>
@@ -87,10 +88,11 @@ import "anwyn/button.css";`}</Code>
 
       <h3 className={h3}>Hold</h3>
       <p className={p}>
-        For what can&apos;t be undone, in place of an &quot;Are you sure?&quot; box. Let go early and it drains. Return
-        a promise from <C>onConfirm</C> and it shows the work.
+        For what can&apos;t be undone, in place of an &quot;Are you sure?&quot; box. Start its words with &quot;Hold
+        to&quot;, so people know. Let go early and it drains and says &quot;Keep holding&quot;. Return a promise from{" "}
+        <C>onConfirm</C> and it shows the work.
       </p>
-      <Code>{`<HoldButton hold={1200} onConfirm={() => deleteProject()}>Delete project</HoldButton>`}</Code>
+      <Code>{`<HoldButton hold={1200} onConfirm={() => deleteProject()}>Hold to delete</HoldButton>`}</Code>
 
       <h3 className={h3}>Slide</h3>
       <p className={p}>For a moment worth meaning, such as paying. The knob becomes the ring, then the tick.</p>

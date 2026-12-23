@@ -47,6 +47,12 @@ export interface Colour {
   default: string;
 }
 
+/** Colours that look well together, chosen with one press. */
+export interface Palette {
+  name: string;
+  colours: Readonly<Record<`--anwyn-${string}`, string>>;
+}
+
 export const range = (
   value: number,
   min: number,
@@ -64,10 +70,10 @@ export const range = (
 
 export const choice = <const T extends string>(
   options: readonly [T, ...T[]],
-  rest: ControlOptions = {},
+  { initial = options[0], ...rest }: ControlOptions & { initial?: NoInfer<T> } = {},
 ): Choice<T> => ({
   kind: "choice",
-  default: options[0],
+  default: initial,
   options,
   ...rest,
 });

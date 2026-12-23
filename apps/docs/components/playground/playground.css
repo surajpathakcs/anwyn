@@ -1,0 +1,96 @@
+/* The browser's own inputs, drawn to match the page. */
+.playground-range {
+  --at: 50%;
+  appearance: none;
+  height: 1.75rem;
+  margin: 0;
+  background: linear-gradient(to right, var(--foreground) var(--at), var(--rule) var(--at)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.playground-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--background);
+  transition: scale 200ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.playground-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--background);
+}
+.playground-range:active::-webkit-slider-thumb {
+  scale: 1.2;
+}
+
+.playground-switch {
+  position: relative;
+  appearance: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.playground-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--background);
+  transition: translate 320ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.playground-switch:checked {
+  background: var(--foreground);
+}
+.playground-switch:checked::before {
+  translate: 1rem;
+}
+
+.playground-well {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 1px var(--rule);
+  cursor: pointer;
+}
+.playground-well::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.playground-well::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+.playground-well::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-range::-webkit-slider-thumb,
+  .playground-switch,
+  .playground-switch::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .playground-range,
+  .playground-switch {
+    appearance: auto;
+  }
+  .playground-switch::before {
+    display: none;
+  }
+}

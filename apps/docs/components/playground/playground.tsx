@@ -1,9 +1,11 @@
 "use client";
 
 import { Fragment, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { MorphButton } from "anwyn/button";
+import "anwyn/button.css";
 import { toCode, type CodeSpec } from "./code";
-import { defaultsOf, type Control, type Controls, type Values } from "./controls";
-import { ColourField, Field } from "./field";
+import { defaultsOf, type Control, type Controls, type Palette, type Values } from "./controls";
+import { ColourField, Field, PaletteField } from "./field";
 import { useCopy } from "./use-copy";
 
 export interface PlaygroundSpec<C extends Controls> extends CodeSpec<C> {
@@ -11,14 +13,22 @@ export interface PlaygroundSpec<C extends Controls> extends CodeSpec<C> {
   render: (values: Values<C>, style: CSSProperties) => ReactNode;
   /** Offer a button that mounts the piece afresh, for one that plays as it arrives. */
   replay?: boolean;
+  palettes?: readonly Palette[];
 }
 
-const button =
-  "rounded-md border border-rule px-3 py-1.5 text-sm transition-colors hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2";
-const COPY_LABEL = { idle: "Copy code", copied: "Copied", failed: "Couldn't copy" } as const;
+const quiet =
+  "min-h-11 rounded-full px-4 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 disabled:opacity-40 disabled:hover:text-muted";
+const COPY_LABEL = { idle: "", copied: "Copied", failed: "Couldn't copy" } as const;
 
 /** A live piece, controls for its props and colours, and the code for what's on screen. */
-export function Playground<C extends Controls>({ spec }: { spec: PlaygroundSpec<C> }): ReactElement {
+export function Playground<C extends Controls>({
+  spec,
+  frame = (piece) => <div className="mb-8 py-2">{piece}</div>,
+}: {
+  spec: PlaygroundSpec<C>;
+  /** Draws what's round the piece. */
+  frame?: (piece: ReactNode) => ReactNode;
+}): ReactElement {
   const [values, setValues] = useState(() => defaultsOf(spec.controls));
   const [colours, setColours] = useState<Readonly<Record<string, string>>>({});
   const [run, setRun] = useState(0);
@@ -36,12 +46,10 @@ export function Playground<C extends Controls>({ spec }: { spec: PlaygroundSpec<
 
   return (
     <section aria-label={`${spec.component} playground`} className="mt-10">
-      <div className="py-2">
-        <Fragment key={restartKey}>{spec.render(values, colours as CSSProperties)}</Fragment>
-      </div>
+      {frame(<Fragment key={restartKey}>{spec.render(values, colours as CSSProperties)}</Fragment>)}
 
-      <div className="mt-8 rounded-xl border border-rule">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-2 p-5 sm:grid-cols-2">
+      <div className="overflow-hidden rounded-3xl border border-rule">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-1 px-5 pt-5 sm:grid-cols-2 sm:px-7">
           {controls.map(([name, control]) => (
             <Field
               key={name}
@@ -51,6 +59,7 @@ export function Playground<C extends Controls>({ spec }: { spec: PlaygroundSpec<
               onChange={(value) => setValues((v) => ({ ...v, [name]: value }))}
             />
           ))}
+          {spec.palettes ? <PaletteField palettes={spec.palettes} colours={colours} onChange={setColours} /> : null}
           {Object.entries(spec.colours ?? {}).map(([name, colour]) => (
             <ColourField
               key={name}
@@ -60,24 +69,26 @@ export function Playground<C extends Controls>({ spec }: { spec: PlaygroundSpec<
             />
           ))}
         </div>
-        <pre className="overflow-x-auto border-t border-rule bg-code px-5 py-4 font-mono text-[13px] leading-6">
-          <code>{code}</code>
-        </pre>
-        <div className="flex flex-wrap items-center gap-2 border-t border-rule px-5 py-3">
-          <button type="button" className={button} onClick={() => copy(code)}>
-            {COPY_LABEL[status]}
-          </button>
+        <div className="flex justify-end px-3 pb-2">
           {spec.replay ? (
-            <button type="button" className={button} onClick={() => setRun((n) => n + 1)}>
+            <button type="button" className={quiet} onClick={() => setRun((n) => n + 1)}>
               Replay
             </button>
           ) : null}
-          <button type="button" className={`${button} disabled:opacity-40`} disabled={!changed} onClick={reset}>
+          <button type="button" className={quiet} disabled={!changed} onClick={reset}>
             Reset
           </button>
-          <span role="status" className="sr-only">
-            {status === "idle" ? "" : COPY_LABEL[status]}
-          </span>
+        </div>
+        <div className="relative bg-code">
+          <pre className="overflow-x-auto py-5 pl-5 pr-20 font-mono text-[13px] leading-6 sm:pl-7">
+            <code>{code}</code>
+          </pre>
+          <div className="absolute right-3 top-3 flex items-center gap-3">
+            <span role="status" className={status === "failed" ? "text-sm" : "sr-only"}>
+              {COPY_LABEL[status]}
+            </span>
+            <MorphButton icon="copy" label="Copy code" pressed={status === "copied"} onClick={() => copy(code)} />
+          </div>
         </div>
       </div>
     </section>

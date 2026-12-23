@@ -116,9 +116,9 @@ export function ButtonGallery() {
       <Tile name="Magnetic" hint="Come near it">
         <MagneticButton className="rounded-full text-lg">Get in touch</MagneticButton>
       </Tile>
-      <Tile name="Hold" hint="Press and hold">
+      <Tile name="Hold" hint="Tap it, then hold it">
         <HoldButton className="text-lg" onConfirm={() => after(900)}>
-          Delete project
+          Hold to delete
         </HoldButton>
       </Tile>
       <Tile name="Glass" hint="For photographs" wide photo>
@@ -147,7 +147,7 @@ export function ButtonGallery() {
         </div>
       </Tile>
       <Tile name="Button" hint="Press it" wide>
-        <Button className="text-lg" onClick={() => after(1400)}>
+        <Button className="text-lg" onClick={() => after(600)}>
           Save changes
         </Button>
       </Tile>
