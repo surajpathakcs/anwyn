@@ -1,0 +1,134 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-skeleton) {
+  --anwyn-skeleton-bar: rgb(38 36 33 / 0.09);
+  --anwyn-skeleton-light: rgb(255 255 255 / 0.5);
+
+  @variant anwyn-dark {
+    --anwyn-skeleton-bar: rgb(234 231 223 / 0.12);
+    --anwyn-skeleton-light: rgb(255 255 255 / 0.07);
+  }
+}
+
+.anwyn-skeleton {
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* While it loads the content keeps its place and its surfaces, but none of its words or pictures. */
+.anwyn-skeleton[data-anwyn-loading] > .anwyn-skeleton-content {
+  isolation: isolate;
+  user-select: none;
+}
+.anwyn-skeleton[data-anwyn-loading] > .anwyn-skeleton-content,
+.anwyn-skeleton[data-anwyn-loading] > .anwyn-skeleton-content *,
+.anwyn-skeleton[data-anwyn-loading] > .anwyn-skeleton-content ::placeholder {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-decoration-color: transparent !important;
+  text-shadow: none !important;
+  transition: none !important;
+}
+.anwyn-skeleton[data-anwyn-measured]
+  > .anwyn-skeleton-content
+  :is(img, video, svg, canvas, button, input, select, textarea) {
+  opacity: 0 !important;
+}
+
+/* Until the bars are measured (on the server, and without scripts) plain CSS stands in for them. */
+.anwyn-skeleton[data-anwyn-loading]:not([data-anwyn-measured])
+  > .anwyn-skeleton-content
+  :is(img, video, svg, canvas, button, input, select, textarea) {
+  border-color: transparent !important;
+  background: var(--anwyn-skeleton-bar) !important;
+  box-shadow: none !important;
+  /* Moves the picture out of its own box, which leaves only the fill. */
+  object-position: -100000px 0 !important;
+}
+.anwyn-skeleton[data-anwyn-loading]:not([data-anwyn-measured]) > .anwyn-skeleton-content :is(svg, button, select) > * {
+  opacity: 0 !important;
+}
+.anwyn-skeleton[data-anwyn-loading]:not([data-anwyn-measured])
+  > .anwyn-skeleton-content
+  :is(p, h1, h2, h3, h4, h5, h6, :not(:has(*), :empty)):not(
+    img,
+    video,
+    svg,
+    svg *,
+    canvas,
+    button,
+    button *,
+    input,
+    select,
+    select *,
+    textarea,
+    :is(p, h1, h2, h3, h4, h5, h6) *
+  ) {
+  background: linear-gradient(
+      transparent calc(50% - 0.31em),
+      var(--anwyn-skeleton-bar) 0 calc(50% + 0.31em),
+      transparent 0
+    )
+    0 0 / 100% 1lh content-box !important;
+}
+/* With a delay nothing is drawn yet, unless there are no scripts to draw it later. */
+@media not (scripting: none) {
+  .anwyn-skeleton[data-anwyn-delayed]:not([data-anwyn-measured]) > .anwyn-skeleton-content {
+    --anwyn-skeleton-bar: transparent;
+  }
+}
+
+.anwyn-skeleton-overlay,
+.anwyn-skeleton-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.anwyn-skeleton-bar {
+  position: absolute;
+  background: var(--anwyn-skeleton-bar);
+}
+.anwyn-skeleton-light {
+  overflow: hidden;
+}
+.anwyn-skeleton-beam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, var(--anwyn-skeleton-light) 50%, transparent 75%);
+  animation: anwyn-skeleton-pass 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.anwyn-skeleton-beam:dir(rtl) {
+  animation-direction: reverse;
+}
+@keyframes anwyn-skeleton-pass {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.anwyn-skeleton-before {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-skeleton-beam {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  /* Forced colours would make the transparent words readable again. */
+  .anwyn-skeleton[data-anwyn-loading] > .anwyn-skeleton-content {
+    opacity: 0;
+  }
+  .anwyn-skeleton-bar {
+    box-sizing: border-box;
+    border: 1px solid GrayText;
+  }
+  .anwyn-skeleton-light {
+    display: none;
+  }
+}

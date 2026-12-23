@@ -1,0 +1,212 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-swipe) {
+  --anwyn-swipe-colour: #262421;
+  --anwyn-swipe-paper: #fdfcfa;
+  --anwyn-swipe-neutral: #6a665e;
+  --anwyn-swipe-good: #3f6b4f;
+  --anwyn-swipe-danger: #a8452f;
+  --anwyn-swipe-ink: #fbfaf6;
+  --anwyn-swipe-action: 4.75em;
+
+  @variant anwyn-dark {
+    --anwyn-swipe-colour: #eae7df;
+    --anwyn-swipe-paper: #2a2926;
+    --anwyn-swipe-neutral: #a19d94;
+    --anwyn-swipe-good: #8fbf9c;
+    --anwyn-swipe-danger: #e08a72;
+    --anwyn-swipe-ink: #1b1a17;
+  }
+}
+@layer base {
+  .anwyn-swipe {
+    margin: 0;
+    color: var(--anwyn-swipe-colour);
+  }
+  .anwyn-swipe-front {
+    background: var(--anwyn-swipe-paper);
+  }
+}
+
+.anwyn-swipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  overflow: clip;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease;
+}
+.anwyn-swipe[data-anwyn-state="gone"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.anwyn-swipe-clip {
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.anwyn-swipe[data-anwyn-state="dragging"] {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anwyn-swipe-front {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anwyn-swipe-side {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  width: 0;
+  overflow: clip;
+}
+.anwyn-swipe-side[data-side="start"] {
+  inset-inline-start: 0;
+}
+.anwyn-swipe-side[data-side="end"] {
+  inset-inline-end: 0;
+}
+.anwyn-swipe-action {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--anwyn-swipe-neutral);
+  color: var(--anwyn-swipe-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-swipe-action[data-colour="good"] {
+  background: var(--anwyn-swipe-good);
+}
+.anwyn-swipe-action[data-colour="danger"] {
+  background: var(--anwyn-swipe-danger);
+}
+.anwyn-swipe-action:focus-visible {
+  outline: 2px solid var(--anwyn-swipe-ink);
+  outline-offset: -5px;
+}
+.anwyn-swipe-word {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  box-sizing: border-box;
+  width: var(--anwyn-swipe-action);
+  padding-inline: 0.25em;
+  font-size: 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+.anwyn-swipe-icon {
+  display: grid;
+  place-items: center;
+  transition: scale 200ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.anwyn-swipe-side[data-turning] > .anwyn-swipe-action {
+  transition: flex-grow 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-swipe-side[data-armed] > .anwyn-swipe-action {
+  flex-grow: 0 !important; /* over the engine's inline share */
+}
+.anwyn-swipe-side[data-armed] > .anwyn-swipe-action[data-outer] {
+  flex-grow: 1 !important;
+}
+.anwyn-swipe-side[data-armed] > [data-outer] .anwyn-swipe-icon {
+  scale: 1.2;
+}
+
+.anwyn-swipe-more {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center end;
+  width: 5.5em;
+  padding: 0;
+  padding-inline-end: 1.25em;
+  border: 0;
+  /* Covers the end of the row from top to bottom, so nothing beneath is cut in half. */
+  background: linear-gradient(to right, transparent, var(--anwyn-swipe-paper) 40%);
+  color: var(--anwyn-swipe-colour);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.anwyn-swipe-more:dir(rtl) {
+  background: linear-gradient(to left, transparent, var(--anwyn-swipe-paper) 40%);
+}
+.anwyn-swipe-more > svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.anwyn-swipe-more:focus-visible,
+.anwyn-swipe-more[aria-expanded="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.anwyn-swipe-front:focus-within > .anwyn-swipe-more {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .anwyn-swipe:hover .anwyn-swipe-more {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.anwyn-swipe-more:focus-visible {
+  outline: none;
+}
+.anwyn-swipe-more:focus-visible > svg {
+  border-radius: 50%;
+  outline: 2px solid var(--anwyn-swipe-colour);
+  outline-offset: 0.375em;
+}
+.anwyn-swipe-more[data-anwyn-pointed] > svg {
+  outline: none;
+}
+
+@media (pointer: coarse) {
+  .anwyn-swipe-action {
+    min-height: 44px;
+  }
+}
+@media (scripting: none) {
+  .anwyn-swipe-more {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-swipe,
+  .anwyn-swipe-more,
+  .anwyn-swipe-icon,
+  .anwyn-swipe-side[data-turning] > .anwyn-swipe-action {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-swipe-action,
+  .anwyn-swipe-more {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-swipe-side[data-armed] > [data-outer] {
+    border: 3px solid Highlight;
+  }
+}

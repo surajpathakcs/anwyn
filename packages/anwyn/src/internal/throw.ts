@@ -14,7 +14,9 @@ export function createTrail(start: number): Trail {
   let points = [{ at: start, by: 0 }];
   return {
     add(at, by) {
-      points = [...points.filter((point) => at - point.at < RECENT), { at, by }];
+      const recent = points.filter((point) => at - point.at < RECENT);
+      // On a slow machine a flick can arrive as one late move: measure it from the point before.
+      points = [...(recent.length > 0 ? recent : points.slice(-1)), { at, by }];
     },
     speed(at) {
       const first = points[0];

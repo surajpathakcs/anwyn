@@ -115,6 +115,138 @@ import "anwyn/dialog.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/dialog)
 
+### Theme switch
+
+A switch for dark mode. Night spreads over the page from where it stands, and goes back the same way.
+
+```tsx
+import { ThemeSwitch } from "anwyn/theme-switch";
+import "anwyn/theme-switch.css";
+
+<ThemeSwitch dark={dark} onDarkChange={setDark} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/theme-switch)
+
+### Input
+
+A text field whose label steps out of the way, with hints, errors that unfold, a tick, and a password you can show. `CodeInput` is for the codes you send people.
+
+```tsx
+import { CodeInput, Input } from "anwyn/input";
+import "anwyn/input.css";
+
+<Input label="Email" type="email" error={error} />
+<CodeInput label="Your code" onComplete={check} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/input)
+
+### Select
+
+A select that opens with the chosen row exactly over the button. Press, slide and let go, or type the first letters.
+
+```tsx
+import { Select } from "anwyn/select";
+import "anwyn/select.css";
+
+<Select label="Room" options={rooms} value={room} onValueChange={setRoom} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/select)
+
+### Skeleton
+
+Wrap your own component. While it waits, its words and pictures are quiet bars in their exact places, so there is no second layout to draw.
+
+```tsx
+import { Skeleton } from "anwyn/skeleton";
+import "anwyn/skeleton.css";
+
+<Skeleton loading={!guest} label="Loading guest">
+  <GuestCard guest={guest ?? example} />
+</Skeleton>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/skeleton)
+
+### Selection
+
+Pick several things. Each one leaves a small copy on a pile, on a toolbar with what you can do to them.
+
+```tsx
+import { Selection } from "anwyn/selection";
+import "anwyn/selection.css";
+
+<Selection label="Photos" items={photos} keyOf={(p) => p.id} nameOf={(p) => p.title} actions={actions}>
+  {(photo) => <img src={photo.src} alt="" />}
+</Selection>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/selection)
+
+### Compare
+
+Two pictures, or two live interfaces, under one edge you can drag and throw.
+
+```tsx
+import { Compare } from "anwyn/compare";
+import "anwyn/compare.css";
+
+<Compare
+  before={{ src: "/before.jpg", alt: "The byre in 1968" }}
+  after={{ src: "/after.jpg", alt: "The byre today" }}
+/>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/compare)
+
+### Carousel
+
+Pictures, or anything else, on a rail with weight. It is native scrolling underneath, so touch, trackpad and keys all work.
+
+```tsx
+import { Carousel } from "anwyn/carousel";
+import "anwyn/carousel.css";
+
+<Carousel label="Rooms">
+  {rooms.map((room) => (
+    <RoomCard key={room.id} room={room} />
+  ))}
+</Carousel>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/carousel)
+
+### Progress
+
+A bar that never jumps or goes back, and `Steps` for things done in order.
+
+```tsx
+import { Progress, Steps } from "anwyn/progress";
+import "anwyn/progress.css";
+
+<Progress label="Sending photos" value={sent} />
+<Steps steps={steps} current={1} />
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/progress)
+
+### Swipe row
+
+Wrap a row of a list, and pull it aside to find what can be done with it. Pull it all the way to do it.
+
+```tsx
+import { SwipeRow } from "anwyn/swipe-row";
+import "anwyn/swipe-row.css";
+
+<SwipeRow end={[{ id: "delete", label: "Delete", colour: "danger", onSelect: remove }]}>
+  <Message message={message} />
+</SwipeRow>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/swipe-row)
+
 ### Toast
 
 Short messages that stack at the edge of the window, spread out when you point at them and can be swiped away. One message can follow a promise from busy to done.

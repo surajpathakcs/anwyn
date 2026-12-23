@@ -65,6 +65,51 @@
       "import": "./dist/liquid.js"
     },
     "./liquid.css": "./dist/liquid.css",
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./input.css": "./dist/input.css",
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./select.css": "./dist/select.css",
+    "./theme-switch": {
+      "types": "./dist/theme-switch.d.ts",
+      "import": "./dist/theme-switch.js"
+    },
+    "./theme-switch.css": "./dist/theme-switch.css",
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "import": "./dist/skeleton.js"
+    },
+    "./skeleton.css": "./dist/skeleton.css",
+    "./selection": {
+      "types": "./dist/selection.d.ts",
+      "import": "./dist/selection.js"
+    },
+    "./selection.css": "./dist/selection.css",
+    "./compare": {
+      "types": "./dist/compare.d.ts",
+      "import": "./dist/compare.js"
+    },
+    "./compare.css": "./dist/compare.css",
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "import": "./dist/carousel.js"
+    },
+    "./carousel.css": "./dist/carousel.css",
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "import": "./dist/progress.js"
+    },
+    "./progress.css": "./dist/progress.css",
+    "./swipe-row": {
+      "types": "./dist/swipe-row.d.ts",
+      "import": "./dist/swipe-row.js"
+    },
+    "./swipe-row.css": "./dist/swipe-row.css",
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js"

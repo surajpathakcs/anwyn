@@ -10,6 +10,11 @@ describe("throwing", () => {
     trail.add(540, 120);
     assert.equal(trail.speed(545), 500);
   });
+  it("still has a speed when a flick arrives as one late move", () => {
+    const trail = createTrail(0);
+    trail.add(100, 60);
+    assert.equal(trail.speed(102), 600);
+  });
   it("is still when the hand stopped before letting go, or never moved", () => {
     const trail = createTrail(0);
     assert.equal(trail.speed(10), 0);

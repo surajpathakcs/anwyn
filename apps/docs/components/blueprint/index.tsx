@@ -12,6 +12,10 @@ import { HoloCardBlueprint } from "./holo-card";
 import { LetterBlueprint } from "./letter";
 import { LiquidBlueprint } from "./liquid";
 import { LitTextBlueprint } from "./lit-text";
+import { CompareBlueprint } from "./compare";
+import { CarouselBlueprint } from "./carousel";
+import { ProgressBlueprint } from "./progress";
+import { SwipeRowBlueprint } from "./swipe-row";
 import { PageTransitionBlueprint } from "./page-transition";
 import { PondBlueprint } from "./pond";
 import { ReadingLineBlueprint } from "./reading-line";
@@ -19,14 +23,28 @@ import { RoseBlueprint } from "./rose";
 import { SortableBlueprint } from "./sortable";
 import { SundialBlueprint } from "./sundial";
 import { TabsBlueprint } from "./tabs";
+import { InputBlueprint } from "./input";
+import { SelectBlueprint } from "./select";
+import { ThemeSwitchBlueprint } from "./theme-switch";
+import { SkeletonBlueprint } from "./skeleton";
+import { SelectionBlueprint } from "./selection";
 import { ToastBlueprint } from "./toast";
 
 export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
   liquid: LiquidBlueprint,
   dialog: DialogBlueprint,
+  input: InputBlueprint,
+  select: SelectBlueprint,
+  "theme-switch": ThemeSwitchBlueprint,
+  skeleton: SkeletonBlueprint,
+  selection: SelectionBlueprint,
   toast: ToastBlueprint,
   "command-menu": CommandMenuBlueprint,
+  compare: CompareBlueprint,
+  carousel: CarouselBlueprint,
+  progress: ProgressBlueprint,
+  "swipe-row": SwipeRowBlueprint,
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,

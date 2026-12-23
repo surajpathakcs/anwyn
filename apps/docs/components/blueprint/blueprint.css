@@ -1,47 +1,29 @@
-/* Blueprint drawings: a spec-sheet language for the docs. Light and dark follow the system. */
+/* Blueprint drawings: a spec-sheet language for the docs. Light and dark follow the page. */
 .blueprint {
-  --blueprint-paper: #f6f4ee;
-  --blueprint-line: #5f5c55;
-  --blueprint-ink: #9a968d;
-  --blueprint-faint: #d9d5cb;
-  --blueprint-label: #6b675f;
-  --blueprint-accent: #6d8fb3;
-  --blueprint-accent-soft: rgb(109 143 179 / 0.12);
-  --blueprint-handle: #ffffff;
+  --blueprint-paper: light-dark(#f6f4ee, #171715);
+  --blueprint-line: light-dark(#5f5c55, #b4b0a7);
+  --blueprint-ink: light-dark(#9a968d, #625f58);
+  --blueprint-faint: light-dark(#d9d5cb, #2c2b28);
+  --blueprint-label: light-dark(#6b675f, #8f8b83);
+  --blueprint-accent: light-dark(#6d8fb3, #8eabc9);
+  --blueprint-accent-soft: light-dark(rgb(109 143 179 / 0.12), rgb(142 171 201 / 0.14));
+  --blueprint-handle: light-dark(#ffffff, #171715);
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
-@media (prefers-color-scheme: dark) {
-  .blueprint {
-    --blueprint-paper: #171715;
-    --blueprint-line: #b4b0a7;
-    --blueprint-ink: #625f58;
-    --blueprint-faint: #2c2b28;
-    --blueprint-label: #8f8b83;
-    --blueprint-accent: #8eabc9;
-    --blueprint-accent-soft: rgb(142 171 201 / 0.14);
-    --blueprint-handle: #171715;
-  }
-}
-
 .blueprint-frame {
   aspect-ratio: 320 / 200;
   border-radius: 0.6rem;
-  background: var(--blueprint-paper, #f6f4ee);
+  background: light-dark(#f6f4ee, #171715);
   overflow: hidden;
 }
 .blueprint-frame-page {
   max-width: 36rem;
   margin-inline: auto;
   border: 1px solid var(--color-rule, #e7e5e0);
-}
-@media (prefers-color-scheme: dark) {
-  .blueprint-frame {
-    background: #171715;
-  }
 }
 
 .blueprint :is(.bp-obj, .bp-key, .bp-keydash, .bp-dim, .bp-con, .bp-pad, .bp-grid) {

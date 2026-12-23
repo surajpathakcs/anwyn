@@ -1,0 +1,390 @@
+@import "../internal/theme.css";
+
+/* All in the base layer, so a class can set the columns for each screen size. */
+@layer base {
+  :where(.anwyn-selection) {
+    --anwyn-selection-colour: #262421;
+    --anwyn-selection-ink: #fbfaf6;
+    --anwyn-selection-quiet: rgb(251 250 246 / 0.12);
+    --anwyn-selection-danger: #e08a72;
+    --anwyn-selection-shadow: rgb(38 36 33 / 0.28);
+    --anwyn-selection-empty: #fff;
+    --anwyn-selection-shade: rgb(27 26 23 / 0.3);
+    --anwyn-selection-radius: 1rem;
+    --anwyn-selection-gap: 0.75rem;
+    --anwyn-selection-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+
+    @variant anwyn-dark {
+      --anwyn-selection-colour: #eae7df;
+      --anwyn-selection-ink: #1b1a17;
+      --anwyn-selection-quiet: rgb(27 26 23 / 0.1);
+      --anwyn-selection-danger: #a8452f;
+      --anwyn-selection-shadow: rgb(0 0 0 / 0.5);
+    }
+  }
+  .anwyn-selection {
+    min-width: 0;
+    font-size: 0.9375rem;
+  }
+}
+.anwyn-selection {
+  position: relative;
+  isolation: isolate;
+}
+
+.anwyn-selection-grid {
+  display: grid;
+  grid-template-columns: var(--anwyn-selection-columns);
+  gap: var(--anwyn-selection-gap);
+}
+/* Lies exactly over the grid, which is the first thing in the root. */
+.anwyn-selection-leaving {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+/* A tile. The ring stays where the tile was; its face draws back inside it. */
+.anwyn-selection-tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: var(--anwyn-selection-radius);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-selection-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--anwyn-selection-colour);
+  border-radius: inherit;
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    scale 200ms ease;
+}
+.anwyn-selection-tile[data-anwyn-picked]::after {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 180ms ease,
+    scale 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* Clicking moves the focus by script, which browsers take for the keyboard. */
+.anwyn-selection-tile:has(:focus-visible):not([data-anwyn-pointed]) {
+  outline: 2px solid var(--anwyn-selection-colour);
+  outline-offset: 3px;
+}
+.anwyn-selection-face {
+  display: block;
+  height: 100%;
+  overflow: clip;
+  border-radius: inherit;
+  transition:
+    scale 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    border-radius 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-selection-tile:active > .anwyn-selection-face {
+  scale: 0.975;
+}
+.anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-face {
+  scale: 0.94;
+  border-radius: max(0.25rem, var(--anwyn-selection-radius) - 0.4rem);
+}
+
+.anwyn-selection-tick {
+  position: absolute;
+  top: 0.9em;
+  inset-inline-end: 0.9em;
+  box-sizing: border-box;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1.5px solid var(--anwyn-selection-empty);
+  border-radius: 50%;
+  background: var(--anwyn-selection-shade);
+  fill: none;
+  stroke: var(--anwyn-selection-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.anwyn-selection-tick > path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* A round end shows as a dot even when none of the line is drawn. */
+  opacity: 0;
+  transition:
+    stroke-dashoffset 120ms ease,
+    opacity 0s 120ms;
+}
+.anwyn-selection[data-anwyn-picking] .anwyn-selection-tick,
+.anwyn-selection-tile:has(:focus-visible) > .anwyn-selection-tick {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .anwyn-selection-tile:hover > .anwyn-selection-tick {
+    opacity: 1;
+  }
+}
+.anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-tick {
+  border-color: var(--anwyn-selection-colour);
+  background: var(--anwyn-selection-colour);
+}
+.anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-tick > path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 260ms cubic-bezier(0.3, 0.7, 0.2, 1) 60ms,
+    opacity 0s 60ms;
+}
+
+/* The toolbar. Its pile never moves with it, so a card can land while the rest is still rising. */
+.anwyn-selection-dock {
+  position: sticky;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.anwyn-selection-tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.4em;
+  color: var(--anwyn-selection-ink);
+  white-space: nowrap;
+}
+.anwyn-selection-tray[data-anwyn-up] {
+  pointer-events: auto;
+}
+.anwyn-selection-bed {
+  position: absolute;
+  inset: 0;
+  border-radius: 100vmax;
+  background: var(--anwyn-selection-colour);
+  box-shadow:
+    0 0.1em 0.2em var(--anwyn-selection-shadow),
+    0 0.9em 2em -0.6em var(--anwyn-selection-shadow);
+}
+.anwyn-selection-bed,
+.anwyn-selection-count,
+.anwyn-selection-actions {
+  transform: translateY(1.6em);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 0.7, 0.6),
+    opacity 160ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-selection-tray[data-anwyn-up] > :is(.anwyn-selection-bed, .anwyn-selection-count, .anwyn-selection-actions) {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 460ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease,
+    visibility 0s;
+}
+
+.anwyn-selection-pile {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  margin-inline: 0.85em 1.05em;
+  pointer-events: none;
+}
+.anwyn-selection-pile > span {
+  position: absolute;
+  inset: 0;
+}
+.anwyn-selection-card {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: 0.35em;
+  background: var(--anwyn-selection-ink);
+  color: var(--anwyn-selection-colour);
+  /* An edge in the toolbar's colour keeps the cards apart. */
+  box-shadow: 0 0 0 1.5px var(--anwyn-selection-colour);
+  rotate: 3deg;
+  transition:
+    rotate 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease;
+}
+.anwyn-selection-card[data-depth="1"] {
+  rotate: -9deg;
+  transform: translateX(-0.5em) scale(0.9);
+}
+.anwyn-selection-card:not([data-depth="0"], [data-depth="1"]) {
+  rotate: 12deg;
+  transform: translateX(0.5em) scale(0.9);
+}
+.anwyn-selection-card:not([data-depth="0"], [data-depth="1"], [data-depth="2"]) {
+  opacity: 0;
+}
+.anwyn-selection-card > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.anwyn-selection-card > .anwyn-selection-letter {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.anwyn-selection-count {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  margin-inline-end: 0.9em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.006em;
+  line-height: 1.5;
+  white-space: pre;
+}
+.anwyn-selection-digit {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+}
+.anwyn-selection-digit > span {
+  display: block;
+}
+.anwyn-selection-digit > span + span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.anwyn-selection-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.anwyn-selection-actions > button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  min-width: 2.5em;
+  min-height: 2.5em;
+  margin: 0;
+  padding: 0 0.9em;
+  border: 0;
+  border-radius: 100vmax;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-selection-actions > button:active {
+  scale: 0.96;
+}
+.anwyn-selection-actions > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .anwyn-selection-actions > button:hover {
+    background: var(--anwyn-selection-quiet);
+  }
+}
+.anwyn-selection-actions > .anwyn-selection-danger {
+  color: var(--anwyn-selection-danger);
+}
+.anwyn-selection-actions > .anwyn-selection-clear {
+  padding: 0;
+}
+.anwyn-selection-action > [aria-hidden] {
+  display: inline-flex;
+}
+.anwyn-selection-actions svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.anwyn-selection-clear > svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Too narrow for words: the icons stay, and the words are still read out. */
+@container (max-width: 30rem) {
+  .anwyn-selection-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (pointer: coarse) {
+  .anwyn-selection-actions > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-selection-tile::after,
+  .anwyn-selection-face,
+  .anwyn-selection-tick,
+  .anwyn-selection-tick > path,
+  .anwyn-selection-card,
+  .anwyn-selection-bed,
+  .anwyn-selection-count,
+  .anwyn-selection-actions,
+  .anwyn-selection-actions > button {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-selection-tile[data-anwyn-picked]::after {
+    border-color: Highlight;
+  }
+  .anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-tick {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    stroke: HighlightText;
+  }
+  .anwyn-selection-bed {
+    box-sizing: border-box;
+    border: 1px solid CanvasText;
+  }
+}

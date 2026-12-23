@@ -1,0 +1,245 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-select, .anwyn-select-pop) {
+  --anwyn-select-colour: #262421;
+  --anwyn-select-quiet: #6a665e;
+  --anwyn-select-bed: rgb(38 36 33 / 0.065);
+  --anwyn-select-paper: #fdfcfa;
+  --anwyn-select-error: #a8452f;
+  --anwyn-select-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-select-colour: #eae7df;
+    --anwyn-select-quiet: #a19d94;
+    --anwyn-select-bed: rgb(234 231 223 / 0.09);
+    --anwyn-select-paper: #2a2926;
+    --anwyn-select-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-select {
+    margin: 0;
+    max-width: 100%;
+    min-height: 2.75em;
+    padding-inline: 1em 0.75em;
+    border-radius: var(--anwyn-select-radius);
+    background: var(--anwyn-select-bed);
+    color: var(--anwyn-select-colour);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.006em;
+  }
+}
+
+.anwyn-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625em;
+  box-sizing: border-box;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-select:focus-visible {
+  outline: 2px solid var(--anwyn-select-colour);
+  outline-offset: 3px;
+}
+/* We move the focus by script, which browsers take for the keyboard. And the open list shows where you are by itself. */
+.anwyn-select:is([data-anwyn-pointed], [aria-expanded="true"]) {
+  outline: none;
+}
+.anwyn-select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.anwyn-select[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-select-error);
+}
+.anwyn-select[aria-invalid="true"] > [data-empty] {
+  color: var(--anwyn-select-error);
+}
+
+/* An option, on the button and in the list alike */
+.anwyn-select-face {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  min-width: 0;
+  line-height: 1.5;
+}
+.anwyn-select-face[data-empty] {
+  color: var(--anwyn-select-quiet);
+}
+.anwyn-select-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--anwyn-select-quiet);
+}
+.anwyn-select-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-select-detail {
+  flex: none;
+  color: var(--anwyn-select-quiet);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.anwyn-select-sign {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-select > .anwyn-select-sign {
+  color: var(--anwyn-select-quiet);
+}
+
+/* The list */
+.anwyn-select-pop {
+  --pad: 0.3125em;
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  border-radius: var(--anwyn-select-radius);
+  background: var(--anwyn-select-paper);
+  color: var(--anwyn-select-colour);
+  text-align: start;
+  box-shadow:
+    0 0 0 1px var(--anwyn-select-bed),
+    0 0.125em 0.375em rgb(0 0 0 / 0.06),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.25);
+  /* Open, the cut is wide enough to leave the shadow whole. */
+  clip-path: inset(-4em round var(--anwyn-select-radius));
+  transition:
+    clip-path 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 260ms ease,
+    opacity 80ms ease;
+}
+.anwyn-select-pop[data-fold] {
+  clip-path: inset(var(--anwyn-select-fold) round var(--anwyn-select-fold-radius));
+  box-shadow:
+    0 0 0 1px transparent,
+    0 0.125em 0.375em transparent,
+    0 1em 2.5em -0.5em transparent;
+}
+.anwyn-select-pop[data-fold="start"] {
+  transition: none;
+}
+.anwyn-select-pop[data-fold="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 140ms;
+}
+.anwyn-select-list {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.anwyn-select-list::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-select-mark {
+  position: absolute;
+  inset: 0 var(--pad) auto;
+  box-sizing: border-box;
+  height: var(--anwyn-mark-height);
+  translate: 0 var(--anwyn-mark-top);
+  border-radius: calc(var(--anwyn-select-radius) - var(--pad));
+  background: var(--anwyn-select-bed);
+  pointer-events: none;
+  transition:
+    translate 160ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    height 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-select-list[data-mark-jumps] > .anwyn-select-mark {
+  transition: none;
+}
+.anwyn-select-list[data-blinks] > .anwyn-select-mark {
+  opacity: 0;
+}
+.anwyn-select-group {
+  margin: 0;
+  padding-block: 0.875em 0.375em;
+  padding-inline: calc((1em - var(--pad)) / 0.8125);
+  color: var(--anwyn-select-quiet);
+  font-size: 0.8125em;
+  font-weight: 400;
+}
+.anwyn-select-row {
+  position: relative; /* its words over the highlight */
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  box-sizing: border-box;
+  min-height: 2.5em;
+  padding-inline: calc(1em - var(--pad)) calc(0.75em - var(--pad));
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-select-row[aria-selected="false"] > .anwyn-select-sign {
+  visibility: hidden;
+}
+.anwyn-select-row[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .anwyn-select,
+  .anwyn-select-row {
+    min-height: max(2.75em, 44px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-select-pop,
+  .anwyn-select-mark {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-select,
+  .anwyn-select-pop {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-select[aria-invalid="true"] {
+    border-width: 2px;
+  }
+  .anwyn-select-mark {
+    border: 2px solid Highlight;
+  }
+  .anwyn-select:disabled,
+  .anwyn-select-row[aria-disabled="true"] {
+    opacity: 1;
+    color: GrayText;
+  }
+}

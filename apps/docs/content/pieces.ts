@@ -2,8 +2,17 @@ export type Slug =
   | "button"
   | "liquid"
   | "dialog"
+  | "input"
+  | "select"
+  | "theme-switch"
+  | "skeleton"
+  | "selection"
   | "toast"
   | "command-menu"
+  | "compare"
+  | "carousel"
+  | "progress"
+  | "swipe-row"
   | "page-transition"
   | "tabs"
   | "counter"
@@ -37,6 +46,31 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     blurb: "It opens out of the button you pressed, and folds back into it. Also a drawer you can pull closed.",
   },
   {
+    slug: "input",
+    name: "Input",
+    blurb: "Fields that answer you: the label steps aside, a mistake is a nudge, and a code can be pasted whole.",
+  },
+  {
+    slug: "select",
+    name: "Select",
+    blurb: "The row you chose opens exactly where it was, so nothing moves under your eyes. Press, slide, let go.",
+  },
+  {
+    slug: "theme-switch",
+    name: "Theme switch",
+    blurb: "Night spreads from the button you pressed, and goes back into it in the morning.",
+  },
+  {
+    slug: "skeleton",
+    name: "Skeleton",
+    blurb: "Your own component, waiting as quiet bars. Each one becomes the thing it stood for.",
+  },
+  {
+    slug: "selection",
+    name: "Selection",
+    blurb: "Pick several, and they gather in a pile on a toolbar with everything you can do to them.",
+  },
+  {
     slug: "toast",
     name: "Toast",
     blurb: "Messages that stack, spread out to be read, and turn from saving into saved. Throw one off the side.",
@@ -45,6 +79,26 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "command-menu",
     name: "Command menu",
     blurb: "Everything your site can do, a few letters away. Ctrl K, type, Enter.",
+  },
+  {
+    slug: "compare",
+    name: "Compare",
+    blurb: "Before and after under one edge. Drag it, throw it, or point at the side you want to see.",
+  },
+  {
+    slug: "carousel",
+    name: "Carousel",
+    blurb: "Pictures on a rail with real weight. Throw it and it settles softly on the nearest one.",
+  },
+  {
+    slug: "progress",
+    name: "Progress",
+    blurb: "How far along it is, said honestly: a bar that never jumps, and steps that hand over to each other.",
+  },
+  {
+    slug: "swipe-row",
+    name: "Swipe row",
+    blurb: "Pull a row aside to find what you can do with it. Pull it all the way and it's done.",
   },
   {
     slug: "page-transition",

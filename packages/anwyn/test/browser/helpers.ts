@@ -43,6 +43,8 @@ export async function openHarness(
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     colorScheme: options.dark ? "dark" : "light",
   });
+  // tsx names the functions inside evaluate() with a helper that the page doesn't have.
+  await page.addInitScript({ content: "globalThis.__name = (f) => f;" });
   await page.goto(url);
   await page.waitForFunction(() => window.__anwyn?.ready === true);
 }
@@ -74,12 +76,44 @@ export async function framesDuring(page: Page, ms: number): Promise<number> {
   return page.evaluate(() => window.__anwyn.frames());
 }
 
-/** Waits until the piece requests no frames for 300ms. Slow machines take longer to settle than any fixed wait. */
+/** Waits until the piece stops requesting frames. Slow machines take longer to settle than any fixed wait. */
 export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
   const end = Date.now() + timeout;
-  while ((await framesDuring(page, 300)) > 0) {
+  // Twice in a row: a busy machine can go 300 ms without a frame in the middle of a movement.
+  for (let quiet = 0; quiet < 2;) {
+    quiet = (await framesDuring(page, 300)) > 0 ? 0 : quiet + 1;
     if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
   }
+}
+
+/**
+ * Drags sideways with the mouse and lets go while moving. False when this machine was too slow about it: a release
+ * long after the last move is a hand that had stopped, not a throw. Then start again on a fresh page.
+ */
+export async function fling(page: Page, from: { x: number; y: number }, by: number): Promise<boolean> {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  const gap = page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        let last = Number.NEGATIVE_INFINITY;
+        window.addEventListener("pointermove", (event) => (last = event.timeStamp), true);
+        window.addEventListener("pointerup", (event) => resolve(event.timeStamp - last), { capture: true, once: true });
+      }),
+  );
+  await page.mouse.move(from.x + by, from.y, { steps: 4 });
+  await page.mouse.up();
+  return (await gap) < 60;
+}
+
+/** Runs a throw on fresh pages until one was quick enough. */
+export async function untilThrown(attempt: () => Promise<{ page: Page; thrown: boolean }>): Promise<Page> {
+  for (let tries = 0; tries < 8; tries++) {
+    const { page, thrown } = await attempt();
+    if (thrown) return page;
+    await page.close();
+  }
+  throw new Error("this machine was too slow to throw anything, 8 times");
 }
 
 /** Byte length of a PNG screenshot of the element: a blank or flat element compresses to a few KB. */

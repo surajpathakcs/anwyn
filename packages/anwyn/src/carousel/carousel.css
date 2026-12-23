@@ -1,0 +1,241 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-carousel) {
+  --anwyn-carousel-colour: #262421;
+  --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
+  --anwyn-carousel-size: min(78%, 28rem);
+  --anwyn-carousel-gap: 1rem;
+  --anwyn-carousel-fade: 1.5rem;
+  --dir: 1;
+
+  @variant anwyn-dark {
+    --anwyn-carousel-colour: #eae7df;
+    --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
+  }
+}
+:where(.anwyn-carousel:dir(rtl)) {
+  --dir: -1;
+}
+@layer base {
+  .anwyn-carousel {
+    margin: 0;
+    color: var(--anwyn-carousel-colour);
+  }
+}
+
+.anwyn-carousel {
+  min-width: 0;
+}
+.anwyn-carousel-rail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--anwyn-carousel-gap);
+  padding-block: 0.375em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+.anwyn-carousel-rail::-webkit-scrollbar {
+  display: none;
+}
+/* The ring goes round the whole piece: the rail's own would fade out with its ends. */
+.anwyn-carousel-rail:focus-visible {
+  outline: none;
+}
+.anwyn-carousel:has(> .anwyn-carousel-rail:focus-visible:not([data-anwyn-pointed])) {
+  border-radius: 0.5em;
+  outline: 2px solid var(--anwyn-carousel-colour);
+  outline-offset: 4px;
+}
+/* A slide at the middle never reaches the ends, so only its neighbours fade. */
+.anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--anwyn-carousel-fade) calc(100% - var(--anwyn-carousel-fade)),
+    transparent
+  );
+}
+.anwyn-carousel:is([data-anwyn-state="drag"], [data-anwyn-state="glide"]) > .anwyn-carousel-rail {
+  scroll-snap-type: none;
+}
+.anwyn-carousel[data-anwyn-state="drag"] > .anwyn-carousel-rail,
+.anwyn-carousel[data-anwyn-state="drag"] > .anwyn-carousel-rail * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (pointer: fine) {
+  .anwyn-carousel-rail {
+    cursor: grab;
+  }
+}
+.anwyn-carousel-slide {
+  flex: 0 0 var(--anwyn-carousel-size);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+/* Room at both ends, so the first and last can rest in the middle. */
+.anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail::before,
+.anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--anwyn-carousel-size)) / 2);
+  margin-inline-end: calc(-1 * var(--anwyn-carousel-gap));
+}
+.anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail::after {
+  margin-inline: calc(-1 * var(--anwyn-carousel-gap)) 0;
+}
+.anwyn-carousel[data-anwyn-align="start"] > .anwyn-carousel-rail > .anwyn-carousel-slide {
+  scroll-snap-align: start;
+}
+
+/* Depth, drawn by the scroll itself where the browser can */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail > .anwyn-carousel-slide {
+      view-timeline: --anwyn-carousel-slide inline;
+    }
+    .anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail > .anwyn-carousel-slide > .anwyn-carousel-inner {
+      animation: anwyn-carousel-depth linear both;
+      animation-timeline: --anwyn-carousel-slide;
+    }
+  }
+}
+@keyframes anwyn-carousel-depth {
+  from {
+    translate: calc(var(--dir) * -2.5%) 0;
+    scale: 0.96;
+  }
+  50% {
+    translate: 0 0;
+    scale: 1;
+  }
+  to {
+    translate: calc(var(--dir) * 2.5%) 0;
+    scale: 0.96;
+  }
+}
+
+.anwyn-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-block-start: 0.625em;
+}
+.anwyn-carousel-controls[hidden],
+.anwyn-carousel-mark[hidden] {
+  display: none;
+}
+.anwyn-carousel-marks {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.anwyn-carousel-mark,
+.anwyn-carousel-arrow {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-carousel-mark {
+  width: calc(max(24px, 1.5em) + var(--on) * 0.875em);
+  height: max(24px, 1.5em);
+  border-radius: 1em;
+}
+.anwyn-carousel-mark::before {
+  content: "";
+  width: calc(0.375em + var(--on) * 0.875em);
+  height: 0.375em;
+  border-radius: 1em;
+  background: currentColor;
+  opacity: calc(0.22 + var(--on) * 0.78);
+}
+.anwyn-carousel-arrows {
+  display: flex;
+  gap: 0.5em;
+  margin-inline-start: auto;
+}
+.anwyn-carousel-arrow {
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  background: var(--anwyn-carousel-bed);
+  transition:
+    opacity 160ms ease,
+    scale 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-carousel-arrow:active {
+  scale: 0.94;
+  transition-duration: 60ms;
+}
+.anwyn-carousel-arrow[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+  scale: 1;
+}
+.anwyn-carousel-arrow > svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-carousel-arrow:dir(rtl) > svg {
+  scale: -1 1;
+}
+.anwyn-carousel-mark:focus-visible,
+.anwyn-carousel-arrow:focus-visible {
+  outline: 2px solid var(--anwyn-carousel-colour);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .anwyn-carousel-mark {
+    height: max(2.75em, 44px);
+  }
+  .anwyn-carousel-arrow {
+    width: max(2.75em, 44px);
+    height: max(2.75em, 44px);
+  }
+}
+@media (scripting: none) {
+  .anwyn-carousel-controls {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-carousel-arrow {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-carousel-mark::before {
+    background: CanvasText;
+    opacity: 1;
+  }
+  .anwyn-carousel-mark[aria-current]::before {
+    background: Highlight;
+  }
+  .anwyn-carousel-arrow {
+    border: 1px solid ButtonText;
+  }
+  .anwyn-carousel-arrow[aria-disabled="true"] {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

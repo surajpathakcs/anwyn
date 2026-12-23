@@ -31,6 +31,16 @@ import { Sundial } from "../../dist/sundial.js";
 import { LitText } from "../../dist/lit-text.js";
 import { Anatomy } from "../../dist/anatomy.js";
 
+import { Stage as CompareStage } from "./compare.stage";
+import { Stage as CarouselStage } from "./carousel.stage";
+import { Stage as ProgressStage } from "./progress.stage";
+import { Stage as SwipeRowStage } from "./swipe-row.stage";
+import { Stage as InputStage } from "./input.stage";
+import { Stage as SelectStage } from "./select.stage";
+import { Stage as ThemeSwitchStage } from "./theme-switch.stage";
+import { Stage as SkeletonStage } from "./skeleton.stage";
+import { Stage as SelectionStage } from "./selection.stage";
+
 /** A site of two pages with a router of one line. */
 function TwoPages({ kind }: { kind: "rise" | "cover" }): ReactNode {
   const [path, setPath] = useState("/one");
@@ -114,6 +124,17 @@ function Places(): ReactNode {
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   dialog: Asks,
+  compare: CompareStage,
+  carousel: CarouselStage,
+  progress: ProgressStage,
+  "swipe-row": SwipeRowStage,
+
+  input: InputStage,
+  select: SelectStage,
+  "theme-switch": ThemeSwitchStage,
+  skeleton: SkeletonStage,
+  selection: SelectionStage,
+
   toast: Says,
   "command-menu": Finds,
   bento: Cards,

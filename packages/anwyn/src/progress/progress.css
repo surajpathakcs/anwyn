@@ -1,0 +1,363 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-progress, .anwyn-steps) {
+  --anwyn-progress-colour: #262421;
+  --anwyn-progress-quiet: #6a665e;
+  --anwyn-progress-bed: rgb(38 36 33 / 0.065);
+  --anwyn-progress-light: rgb(255 255 255 / 0.3);
+  --anwyn-progress-good: #3f6b4f;
+  --anwyn-progress-error: #a8452f;
+
+  @variant anwyn-dark {
+    --anwyn-progress-colour: #eae7df;
+    --anwyn-progress-quiet: #a19d94;
+    --anwyn-progress-bed: rgb(234 231 223 / 0.09);
+    --anwyn-progress-light: rgb(255 255 255 / 0.7);
+    --anwyn-progress-good: #8fbf9c;
+    --anwyn-progress-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-progress,
+  .anwyn-steps {
+    margin: 0;
+    width: 100%;
+    color: var(--anwyn-progress-colour);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: start;
+  }
+}
+
+/* The bar */
+.anwyn-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-block-end: 0.625em;
+}
+.anwyn-progress-label {
+  min-width: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.anwyn-progress-end {
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  min-width: 2.5em;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.anwyn-progress-end > * {
+  grid-area: 1 / 1;
+}
+.anwyn-progress-figure {
+  color: var(--anwyn-progress-quiet);
+  transition: opacity 120ms ease;
+}
+.anwyn-progress-end > svg {
+  width: 1.125em;
+  height: 1.125em;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-progress-end path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 140ms ease,
+    opacity 100ms ease;
+}
+.anwyn-progress-tick {
+  stroke: var(--anwyn-progress-good);
+}
+.anwyn-progress-cross {
+  stroke: var(--anwyn-progress-error);
+}
+.anwyn-progress:is([data-anwyn-state="done"], [data-anwyn-state="failed"]) .anwyn-progress-figure {
+  opacity: 0;
+}
+.anwyn-progress[data-anwyn-state="done"] .anwyn-progress-tick path,
+.anwyn-progress[data-anwyn-state="failed"] .anwyn-progress-cross path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 360ms cubic-bezier(0.2, 0.9, 0.2, 1) 140ms,
+    opacity 1ms linear 140ms;
+}
+.anwyn-progress-track {
+  position: relative;
+  height: 0.375em;
+  border-radius: 1em;
+  background: var(--anwyn-progress-bed);
+  overflow: hidden;
+  transition:
+    scale 180ms ease,
+    opacity 180ms ease;
+}
+.anwyn-progress[data-anwyn-state="done"] .anwyn-progress-track {
+  scale: 1 0;
+  opacity: 0;
+  transition-duration: 360ms;
+}
+.anwyn-progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--anwyn-progress-from);
+  width: calc(var(--anwyn-progress-to) - var(--anwyn-progress-from));
+  border-radius: inherit;
+  background: var(--anwyn-progress-colour);
+  overflow: hidden;
+  transition: background-color 200ms ease;
+}
+.anwyn-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 2.5em;
+  max-width: 100%;
+  background: linear-gradient(to right, transparent, var(--anwyn-progress-light));
+  pointer-events: none;
+}
+.anwyn-progress-fill:dir(rtl)::after {
+  scale: -1 1;
+}
+.anwyn-progress[data-anwyn-state="failed"] .anwyn-progress-fill {
+  background: var(--anwyn-progress-error);
+}
+.anwyn-progress-note {
+  margin-block-start: 0.5em;
+  color: var(--anwyn-progress-quiet);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The steps: a column, and a row where there is room */
+.anwyn-steps {
+  container-type: inline-size;
+}
+.anwyn-steps-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-steps-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75em;
+  padding-block-end: 1.5em;
+  border-radius: 0.5em;
+}
+.anwyn-steps-step:last-child {
+  padding-block-end: 0;
+}
+.anwyn-steps-step:focus {
+  outline: 2px solid var(--anwyn-progress-colour);
+  outline-offset: 3px;
+}
+.anwyn-steps-step[data-anwyn-pointed] {
+  outline: none;
+}
+.anwyn-steps-mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--anwyn-progress-bed);
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-steps-mark > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-steps-ring,
+.anwyn-steps-tick {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.anwyn-steps-ring {
+  rotate: -90deg;
+  transform-origin: center;
+  transition:
+    stroke-dashoffset 200ms ease,
+    opacity 1ms linear 200ms;
+}
+/* Delays put things in order: tick, line, ring going on; ring, line, number going back. */
+.anwyn-steps-step[data-state="current"] .anwyn-steps-ring {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 340ms cubic-bezier(0.2, 0.9, 0.2, 1) 380ms,
+    opacity 1ms linear 380ms;
+}
+.anwyn-steps-tick {
+  transition:
+    stroke-dashoffset 160ms ease 440ms,
+    opacity 1ms linear 600ms;
+}
+.anwyn-steps-step[data-state="done"] .anwyn-steps-tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 280ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 1ms;
+}
+.anwyn-steps-number {
+  transition: opacity 160ms ease 440ms;
+}
+.anwyn-steps-step[data-state="done"] .anwyn-steps-number {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+.anwyn-steps-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block-start: 0.25em;
+  text-wrap: balance;
+  transition: color 200ms ease;
+}
+.anwyn-steps-label {
+  font-weight: 500;
+}
+.anwyn-steps-detail,
+.anwyn-steps-step[data-state="todo"] :is(.anwyn-steps-words, .anwyn-steps-number) {
+  color: var(--anwyn-progress-quiet);
+}
+.anwyn-steps-detail {
+  font-size: 0.875em;
+}
+.anwyn-steps-button {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-steps-button:focus-visible {
+  outline: 2px solid var(--anwyn-progress-colour);
+  outline-offset: 3px;
+}
+.anwyn-steps-step:has(> .anwyn-steps-button:hover) .anwyn-steps-label {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.anwyn-steps-line {
+  position: absolute;
+  inset-inline-start: calc(1em - 1px);
+  top: 2.375em;
+  bottom: 0.375em;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--anwyn-progress-bed);
+  pointer-events: none;
+}
+.anwyn-steps-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--anwyn-progress-colour);
+  scale: 1 0;
+  transform-origin: top;
+  transition: scale 260ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;
+}
+.anwyn-steps-step[data-state="done"] > .anwyn-steps-line::after {
+  scale: 1;
+  transition: scale 320ms cubic-bezier(0.4, 0, 0.2, 1) 100ms;
+}
+.anwyn-steps-step:last-child > .anwyn-steps-line {
+  display: none;
+}
+
+@container (min-width: 30rem) {
+  .anwyn-steps-list[data-direction="row"] {
+    flex-direction: row;
+  }
+  [data-direction="row"] > .anwyn-steps-step {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375em;
+    padding: 0 0.25em;
+    text-align: center;
+  }
+  [data-direction="row"] .anwyn-steps-line {
+    inset-inline-start: calc(50% + 1.5em);
+    top: calc(1em - 1px);
+    bottom: auto;
+    width: calc(100% - 3em);
+    height: 2px;
+  }
+  [data-direction="row"] .anwyn-steps-line::after {
+    scale: 0 1;
+    transform-origin: left;
+  }
+  [data-direction="row"] .anwyn-steps-line:dir(rtl)::after {
+    transform-origin: right;
+  }
+  [data-direction="row"] > [data-state="done"] > .anwyn-steps-line::after {
+    scale: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-steps-step {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-progress *,
+  .anwyn-steps *,
+  .anwyn-steps *::after {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-progress-track,
+  .anwyn-steps-mark {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-progress-fill,
+  .anwyn-steps-line,
+  .anwyn-steps-line::after {
+    background: CanvasText;
+  }
+  .anwyn-progress-fill::after {
+    display: none;
+  }
+  .anwyn-steps-line {
+    background: GrayText;
+  }
+  .anwyn-progress-tick,
+  .anwyn-progress-cross {
+    stroke: CanvasText;
+  }
+}
