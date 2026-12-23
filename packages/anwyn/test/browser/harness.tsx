@@ -31,6 +31,7 @@ import { Sundial } from "../../dist/sundial.js";
 import { LitText } from "../../dist/lit-text.js";
 import { Anatomy } from "../../dist/anatomy.js";
 
+import { Stage as CodeStage } from "./code.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -164,6 +165,7 @@ function Hand(): ReactNode {
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
   dialog: Asks,
+  code: CodeStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,

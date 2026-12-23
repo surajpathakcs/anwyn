@@ -37,6 +37,7 @@ import { ReadingLineBlueprint } from "./reading-line";
 import { RoseBlueprint } from "./rose";
 import { SortableBlueprint } from "./sortable";
 import { SundialBlueprint } from "./sundial";
+import { CodeBlueprint } from "./code";
 import { TabsBlueprint } from "./tabs";
 import { InputBlueprint } from "./input";
 import { SelectBlueprint } from "./select";
@@ -76,6 +77,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   stack: StackBlueprint,
   "swipe-row": SwipeRowBlueprint,
   "page-transition": PageTransitionBlueprint,
+  code: CodeBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
   bento: BentoBlueprint,

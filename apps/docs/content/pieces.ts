@@ -30,6 +30,7 @@ export type Slug =
   | "stack"
   | "page-transition"
   | "tabs"
+  | "code"
   | "counter"
   | "bento"
   | "sortable"
@@ -201,6 +202,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "tabs",
     name: "Tabs",
     blurb: "The mark stretches as it travels, and what it opens arrives from the side you went to.",
+  },
+  {
+    slug: "code",
+    name: "Code",
+    blurb: "Code that shows what changed: the lines that stayed glide to their new places. Files, focus, diffs, copy.",
   },
   {
     slug: "counter",

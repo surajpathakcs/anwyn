@@ -1,6 +1,6 @@
 # Code
 
-A block of code that is pleasant to read, and shows what changed when it changes. For docs, blogs, changelogs and developer portfolios. Status: **approved by the owner, 2026-12-23. Not built yet.**
+A block of code that is pleasant to read, and shows what changed when it changes. For docs, blogs, changelogs and developer portfolios. Status: **approved by the owner, 2026-12-23. Built.**
 
 The one idea: **code moves like something you edited.** Go from step 1 to step 2 and the lines that stayed glide to their new places, the ones that left fade, and the new ones arrive in the gaps.
 
@@ -48,7 +48,7 @@ The one idea: **code moves like something you edited.** Go from step 1 to step 2
 
 The rest goes to the root `<figure>`.
 
-**Highlighting is our own**, because pieces have no dependencies and Shiki is far too large to ship to a visitor. A small scanner per family of languages (script, css, markup, json, shell) that knows comments, strings, keywords, numbers, names of functions, tags and attributes. It runs on the server, so the first paint is coloured. It must never lose or change a character: joining its tokens gives back the text exactly. Being wrong costs a colour and nothing else. Budget: 3 KB compressed for all of them. Anyone who needs more passes `tokens`.
+**Highlighting is our own**, because pieces have no dependencies and Shiki is far too large to ship to a visitor. A small scanner per family of languages (script, css, markup, json, shell) that knows comments, strings, keywords, numbers, names of functions, tags and attributes. It runs on the server, so the first paint is coloured. It must never lose or change a character: joining its tokens gives back the text exactly. Being wrong costs a colour and nothing else. Budget: 3.5 KB compressed for all of them. Anyone who needs more passes `tokens`.
 
 ## How it looks
 
@@ -117,3 +117,11 @@ One file that grows in four steps ("a button", "it's a link", "it knows it's bus
 ## Left out on purpose
 
 Editing, running code, collapsing by function, minimaps, a theme gallery, and every other language: that is what `tokens` is for.
+
+## Built (2026-12-23)
+
+As above, with these differences:
+
+- The highlighter is 3.4 KB, not 3 KB: the rest is what tells JSX, generics and regular expressions apart.
+- Known: a capitalised JSX tag whose text starts with "(" is read as a type parameter. Only its colours suffer.
+- The demo has three steps. The long file is shown under "Long files" instead.

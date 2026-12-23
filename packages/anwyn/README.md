@@ -71,6 +71,19 @@ import "anwyn/tabs.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tabs)
 
+### Code
+
+Code that shows what changed: the lines that stayed glide to their new places, and the new ones arrive in the gaps. Several files, lines to focus on, diffs, folding and copy. No highlighter to install.
+
+```tsx
+import { Code } from "anwyn/code";
+import "anwyn/code.css";
+
+<Code name="send.jsx" code={steps[step]} />;
+```
+
+[Props, languages and styling →](https://anwyn.surajpathak.com/code)
+
 ### Counter
 
 Digits that roll like the wheels of a counter, up as the number grows and down as it shrinks. It writes any currency, unit or language the browser knows.

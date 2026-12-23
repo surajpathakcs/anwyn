@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { moveTo } from "./keys";
+import { moveTo } from "./tab-keys";
 
 it("moveTo goes round the ends and follows the reading direction", () => {
   assert.equal(moveTo("ArrowRight", 2, 3, false), 0);

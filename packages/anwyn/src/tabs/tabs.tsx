@@ -1,11 +1,11 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
+import { moveTo } from "../internal/tab-keys";
+import { useMark } from "../internal/tab-mark";
 import { useEdges } from "../internal/use-edges";
-import { moveTo } from "./keys";
 import { Panels } from "./panels";
 import type { TabsProps } from "./types";
-import { useMark } from "./use-mark";
 
 /**
  * Tabs whose mark stretches as it travels, turning each word's ink exactly where it passes. What they show arrives from
@@ -30,7 +30,7 @@ export function Tabs({
     tabs.findIndex((tab) => tab.id === (value ?? own)),
   );
   const hasPanels = tabs.some((tab) => tab.content !== undefined);
-  useMark(list, chosen, tabs.length);
+  useMark(list, chosen, tabs.length, "--anwyn-tabs");
   useEdges(list, tabs.length);
 
   const choose = (index: number): void => {

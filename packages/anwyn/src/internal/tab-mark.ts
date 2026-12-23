@@ -1,15 +1,16 @@
-// Keeps the mark on the chosen tab: how far each of its sides is from the list's, as CSS variables.
+// Keeps the mark on the chosen tab: how far each of its sides is from the list's, as the CSS variables
+// `${name}-left` and `${name}-right`. Register both as lengths, so each side can move at its own pace.
 import { useRef, type RefObject } from "react";
-import { useIsoLayoutEffect } from "../internal/ref";
+import { useIsoLayoutEffect } from "./ref";
 
 /** Puts the mark on `tab`. Returns false if it was there already. */
-function place(list: HTMLElement, tab: HTMLElement): boolean {
+function place(list: HTMLElement, tab: HTMLElement, name: string): boolean {
   const sides = {
-    "--anwyn-tabs-left": `${tab.offsetLeft}px`,
-    "--anwyn-tabs-right": `${list.scrollWidth - tab.offsetLeft - tab.offsetWidth}px`,
+    [`${name}-left`]: `${tab.offsetLeft}px`,
+    [`${name}-right`]: `${list.scrollWidth - tab.offsetLeft - tab.offsetWidth}px`,
   };
-  const moved = Object.entries(sides).filter(([name, px]) => list.style.getPropertyValue(name) !== px);
-  for (const [name, px] of moved) list.style.setProperty(name, px);
+  const moved = Object.entries(sides).filter(([side, px]) => list.style.getPropertyValue(side) !== px);
+  for (const [side, px] of moved) list.style.setProperty(side, px);
   list.setAttribute("data-anwyn-placed", "");
   return moved.length > 0;
 }
@@ -20,7 +21,7 @@ function reveal(list: HTMLElement, tab: HTMLElement): void {
   list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
 }
 
-export function useMark(ref: RefObject<HTMLElement | null>, chosen: number, count: number): void {
+export function useMark(ref: RefObject<HTMLElement | null>, chosen: number, count: number, name: string): void {
   const last = useRef(chosen);
 
   useIsoLayoutEffect(() => {
@@ -34,14 +35,14 @@ export function useMark(ref: RefObject<HTMLElement | null>, chosen: number, coun
       reveal(list, tab);
     }
     last.current = chosen;
-    place(list, tab);
+    place(list, tab, name);
 
     const watch = new ResizeObserver(() => {
       // A new size isn't a journey, so the mark goes there at once.
-      if (place(list, tab)) list.removeAttribute("data-anwyn-going");
+      if (place(list, tab, name)) list.removeAttribute("data-anwyn-going");
     });
     watch.observe(list);
     watch.observe(tab);
     return () => watch.disconnect();
-  }, [ref, chosen, count]);
+  }, [ref, chosen, count, name]);
 }

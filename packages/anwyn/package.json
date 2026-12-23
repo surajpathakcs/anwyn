@@ -205,6 +205,11 @@
       "import": "./dist/tabs.js"
     },
     "./tabs.css": "./dist/tabs.css",
+    "./code": {
+      "types": "./dist/code.d.ts",
+      "import": "./dist/code.js"
+    },
+    "./code.css": "./dist/code.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
+import { Code as Block, type CodeLang } from "anwyn/code";
+import "anwyn/code.css";
 
 export const h2 = "mt-20 text-2xl font-medium tracking-tight";
 export const h3 = "mt-10 text-lg font-medium tracking-tight";
 export const p = "mt-4 leading-7 text-foreground/85";
 
-export function Code({ children }: { children: string }) {
-  return (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-code px-5 py-4 font-mono text-[13px] leading-6">
-      <code>{children.trim()}</code>
-    </pre>
-  );
+/** What a snippet in the docs is written in, if it doesn't say: most are JSX. */
+function langOf(code: string): CodeLang {
+  if (/^(npm|npx|pnpm|yarn) /.test(code)) return "bash";
+  return /^[.:@#][^{}]*\{/.test(code) ? "css" : "tsx";
+}
+
+export function Code({ children, lang }: { children: string; lang?: CodeLang }) {
+  const code = children.trim();
+  return <Block className="my-6" code={code} lang={lang ?? langOf(code)} />;
 }
 
 /** Both ways to get a piece: the package, or its source copied into your project. */

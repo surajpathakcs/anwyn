@@ -1,0 +1,408 @@
+@import "../internal/theme.css";
+
+/* Registered, so the two sides of the mark can move at their own pace. */
+@property --anwyn-code-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --anwyn-code-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-code) {
+  --anwyn-code-ground: transparent;
+  --anwyn-code-colour: #262421;
+  --anwyn-code-quiet: #6a665e;
+  --anwyn-code-line: rgb(38 36 33 / 0.12);
+  --anwyn-code-bed: rgb(38 36 33 / 0.065);
+  /* The one accent. Give the others below a colour of their own for more. */
+  --anwyn-code-string: #55682f;
+  --anwyn-code-removed: #9a4a36;
+
+  --anwyn-code-comment: var(--anwyn-code-quiet);
+  --anwyn-code-punctuation: var(--anwyn-code-quiet);
+  --anwyn-code-keyword: var(--anwyn-code-colour);
+  --anwyn-code-number: var(--anwyn-code-string);
+  --anwyn-code-function: var(--anwyn-code-colour);
+  --anwyn-code-tag: var(--anwyn-code-colour);
+  --anwyn-code-property: var(--anwyn-code-colour);
+
+  --anwyn-code-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --anwyn-code-radius: 0.875rem;
+  --anwyn-code-tab: 2;
+
+  @variant anwyn-dark {
+    --anwyn-code-colour: #eae7df;
+    --anwyn-code-quiet: #a19d94;
+    --anwyn-code-line: rgb(234 231 223 / 0.14);
+    --anwyn-code-bed: rgb(234 231 223 / 0.09);
+    --anwyn-code-string: #b3c48b;
+    --anwyn-code-removed: #e0a08c;
+  }
+}
+@layer base {
+  .anwyn-code {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+}
+
+.anwyn-code {
+  --inset: 1.25rem;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: clip;
+  border: 1px solid var(--anwyn-code-line);
+  border-radius: var(--anwyn-code-radius);
+  background: var(--anwyn-code-ground);
+  color: var(--anwyn-code-colour);
+}
+
+/* The bar */
+.anwyn-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--inset) 0.375rem;
+  border-bottom: 1px solid var(--anwyn-code-line);
+}
+.anwyn-code-bar > figcaption {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--anwyn-code-quiet);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-code-files {
+  --lead: 240ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  --follow: 460ms cubic-bezier(0.45, 0, 0.1, 1);
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  gap: 1.5em;
+  min-width: 0;
+  margin-bottom: -1px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.anwyn-code-files::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-code-files > button {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  color: var(--anwyn-code-quiet);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-code-files > button:is(:hover, [aria-selected="true"]) {
+  color: var(--anwyn-code-colour);
+}
+/* The line under the open file. The side that leads is quicker, so it stretches on its way. */
+.anwyn-code-files > .anwyn-code-mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  gap: inherit;
+  background: var(--anwyn-code-colour);
+  clip-path: inset(calc(100% - 1.5px) var(--anwyn-code-right) 0 var(--anwyn-code-left));
+  pointer-events: none;
+}
+/* They only give it the width of all the names, also beyond the edge. */
+.anwyn-code-mark > span {
+  visibility: hidden;
+  white-space: nowrap;
+}
+.anwyn-code-files[data-anwyn-going="right"] {
+  transition:
+    --anwyn-code-right var(--lead),
+    --anwyn-code-left var(--follow);
+}
+.anwyn-code-files[data-anwyn-going="left"] {
+  transition:
+    --anwyn-code-left var(--lead),
+    --anwyn-code-right var(--follow);
+}
+
+/* Copy */
+.anwyn-code-copy {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--anwyn-code-quiet);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+.anwyn-code > .anwyn-code-copy {
+  position: absolute;
+  inset: 0.5rem 0.5rem auto auto;
+}
+.anwyn-code-copy:hover {
+  background: var(--anwyn-code-bed);
+  color: var(--anwyn-code-colour);
+}
+.anwyn-code-copy:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.anwyn-code-copy > svg {
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-code-copy path {
+  transition:
+    opacity 200ms ease,
+    stroke-dashoffset 0s 200ms;
+}
+.anwyn-code-copy path:last-child {
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.anwyn-code-copy[data-anwyn-state="copied"] {
+  color: var(--anwyn-code-colour);
+}
+.anwyn-code-copy[data-anwyn-state="copied"] path {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.anwyn-code-copy[data-anwyn-state="copied"] path:last-child {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 0s 60ms,
+    stroke-dashoffset 320ms cubic-bezier(0.3, 0.7, 0.2, 1) 60ms;
+}
+
+/* The code */
+.anwyn-code-scroll {
+  position: relative;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.anwyn-code-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* With no scrollbar, a soft edge says that a line goes on. */
+.anwyn-code-scroll:is([data-anwyn-under], [data-anwyn-more]),
+.anwyn-code-files:is([data-anwyn-under], [data-anwyn-more]) {
+  --from: #000;
+  --to: #000;
+  mask-image: linear-gradient(to right, var(--from), #000 2.5em, #000 calc(100% - 2.5em), var(--to));
+}
+:is(.anwyn-code-scroll, .anwyn-code-files)[data-anwyn-under] {
+  --from: rgb(0 0 0 / 0.1);
+}
+:is(.anwyn-code-scroll, .anwyn-code-files)[data-anwyn-more] {
+  --to: rgb(0 0 0 / 0.1);
+}
+.anwyn-code pre {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 1rem 0;
+  background: none;
+  tab-size: var(--anwyn-code-tab);
+  white-space: pre;
+}
+.anwyn-code[data-anwyn-wrap] pre {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.anwyn-code :is(pre, code, figcaption, .anwyn-code-files, .anwyn-code-ghosts) {
+  font-family: var(--anwyn-code-font);
+  font-size: 1em;
+  line-height: 1.7;
+}
+.anwyn-code code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  counter-reset: anwyn-code;
+}
+.anwyn-code-line {
+  display: block;
+  padding-inline: var(--inset);
+  transition: opacity 300ms ease;
+}
+.anwyn-code-line[hidden] {
+  display: none;
+}
+/* Without a bar, copy sits over the end of the first line. */
+.anwyn-code > .anwyn-code-copy + .anwyn-code-scroll .anwyn-code-line:first-child {
+  padding-inline-end: 3.25rem;
+}
+.anwyn-code[data-anwyn-numbers] .anwyn-code-line {
+  position: relative;
+  padding-inline-start: calc(var(--inset) + 3.5ch);
+  counter-increment: anwyn-code;
+}
+.anwyn-code[data-anwyn-numbers] code > .anwyn-code-line::before {
+  content: counter(anwyn-code) / "";
+  position: absolute;
+  left: 0;
+  width: calc(var(--inset) + 1.75ch);
+  color: var(--anwyn-code-quiet);
+  text-align: end;
+  user-select: none;
+}
+
+.anwyn-code [data-kind="comment"] {
+  color: var(--anwyn-code-comment);
+  font-style: italic;
+}
+.anwyn-code [data-kind="keyword"] {
+  color: var(--anwyn-code-keyword);
+  font-weight: 600;
+}
+.anwyn-code [data-kind="string"] {
+  color: var(--anwyn-code-string);
+}
+.anwyn-code [data-kind="number"] {
+  color: var(--anwyn-code-number);
+}
+.anwyn-code [data-kind="function"] {
+  color: var(--anwyn-code-function);
+}
+.anwyn-code [data-kind="tag"] {
+  color: var(--anwyn-code-tag);
+}
+.anwyn-code [data-kind="property"] {
+  color: var(--anwyn-code-property);
+}
+.anwyn-code [data-kind="punctuation"] {
+  color: var(--anwyn-code-punctuation);
+}
+
+.anwyn-code-line[data-change="added"] {
+  background: color-mix(in srgb, var(--anwyn-code-string) 13%, transparent);
+  color: var(--anwyn-code-string);
+}
+.anwyn-code-line[data-change="removed"] {
+  background: color-mix(in srgb, var(--anwyn-code-removed) 11%, transparent);
+  color: var(--anwyn-code-removed);
+}
+
+/* Lines out of focus step back, until you point at the code or go into it to read them. */
+.anwyn-code:not(:hover, :focus-within) .anwyn-code-line[data-quiet] {
+  opacity: 0.4;
+}
+
+.anwyn-code-ghosts {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  white-space: pre;
+  tab-size: var(--anwyn-code-tab);
+  pointer-events: none;
+  user-select: none;
+}
+.anwyn-code-ghosts > .anwyn-code-line {
+  position: absolute;
+  inset-inline: 0;
+  /* Its fade ends here. */
+  opacity: 0;
+}
+.anwyn-code[data-anwyn-wrap] .anwyn-code-ghosts {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The fold */
+.anwyn-code-more {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 var(--inset);
+  border: 0;
+  border-top: 1px solid var(--anwyn-code-line);
+  background: none;
+  color: var(--anwyn-code-quiet);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-code-more:hover {
+  color: var(--anwyn-code-colour);
+}
+.anwyn-code :is(button, .anwyn-code-scroll):focus-visible {
+  outline: 2px solid var(--anwyn-code-colour);
+  outline-offset: -2px;
+}
+.anwyn-code > .anwyn-code-scroll:last-of-type:focus-visible {
+  border-radius: calc(var(--anwyn-code-radius) - 1px);
+}
+
+@media (pointer: coarse) {
+  .anwyn-code-copy {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .anwyn-code > .anwyn-code-copy {
+    inset: 0.125rem 0.125rem auto auto;
+  }
+  .anwyn-code-files > button {
+    min-width: 2.75rem;
+  }
+}
+@media (prefers-contrast: more) {
+  .anwyn-code .anwyn-code-line[data-quiet] {
+    opacity: 1 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-code,
+  .anwyn-code * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-code-files > button[aria-selected="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+}

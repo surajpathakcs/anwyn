@@ -32,6 +32,7 @@ export const searchWords: Record<Slug, string> = {
   marquee: "logos ticker scroll strip infinite testimonials",
   stack: "scroll cards sticky sections pinned",
   "page-transition": "route navigation view animation",
+  code: "syntax highlighter block snippet shiki prism diff copy terminal",
   tabs: "segmented control switch panels",
   counter: "number ticker odometer count price currency",
   bento: "grid cards layout spotlight expand",
