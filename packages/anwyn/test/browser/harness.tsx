@@ -13,6 +13,7 @@ import { PageTransition } from "../../dist/page-transition.js";
 import { Counter } from "../../dist/counter.js";
 import { Tabs } from "../../dist/tabs.js";
 import { Bento, BentoCard } from "../../dist/bento.js";
+import { Dialog, type DialogSide } from "../../dist/dialog.js";
 import { Sortable } from "../../dist/sortable.js";
 import { ReadingLine } from "../../dist/reading-line.js";
 import { Rose } from "../../dist/rose.js";
@@ -48,6 +49,20 @@ function Cards(): ReactNode {
   );
 }
 
+function Asks({ side }: { side?: DialogSide }): ReactNode {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Leave
+      </button>
+      <Dialog open={open} onClose={() => setOpen(false)} side={side} title="Leave Skye?">
+        <p style={{ height: 160 }}>The ferry goes at four.</p>
+      </Dialog>
+    </>
+  );
+}
+
 function Places(): ReactNode {
   const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
   return (
@@ -60,6 +75,7 @@ function Places(): ReactNode {
 // The harness passes loosely typed fixture props to every piece, so the typed components are
 // cast once here. The tests, not the compiler, check that the props are right.
 const pieces = {
+  dialog: Asks,
   bento: Cards,
   sortable: Places,
   button: Button,

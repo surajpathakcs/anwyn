@@ -84,6 +84,22 @@ import "anwyn/counter.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/counter)
 
+### Dialog
+
+A modal dialog that opens out of the button you pressed and folds back into it. With `side`, it's a drawer you can pull closed. On phones it comes up from the bottom.
+
+```tsx
+import { Dialog } from "anwyn/dialog";
+import "anwyn/dialog.css";
+
+<button onClick={() => setOpen(true)}>Stay here</button>
+<Dialog open={open} onClose={() => setOpen(false)} title="How long will you stay?">
+  {/* anything */}
+</Dialog>
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/dialog)
+
 ### Bento
 
 A grid of cards of different sizes under one light, which follows the mouse from card to card. Give a card `detail` and it opens to fill the screen.

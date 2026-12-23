@@ -1,5 +1,6 @@
 export type Slug =
   | "button"
+  | "dialog"
   | "page-transition"
   | "tabs"
   | "counter"
@@ -21,6 +22,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "button",
     name: "Button",
     blurb: "Eight buttons worth pressing: one that rolls, one that leans to your mouse, glass, hold, slide and more.",
+  },
+  {
+    slug: "dialog",
+    name: "Dialog",
+    blurb: "It opens out of the button you pressed, and folds back into it. Also a drawer you can pull closed.",
   },
   {
     slug: "page-transition",

@@ -1,0 +1,247 @@
+@import "../internal/theme.css";
+
+/* How far in it is, from 0 to 1. Registered, so the backdrop can follow a drag and turn round halfway. */
+@property --anwyn-dialog-shown {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:where(.anwyn-dialog) {
+  --anwyn-dialog-width: 27rem;
+  --anwyn-dialog-radius: 1.75rem;
+  --anwyn-dialog-pad: 1.75rem;
+  --anwyn-dialog-paper: #fdfcfa;
+  --anwyn-dialog-ink: #1f1e1b;
+  --anwyn-dialog-quiet: #67635b;
+  --anwyn-dialog-edge: rgb(31 30 27 / 0.08);
+  --anwyn-dialog-shade: rgb(24 22 18 / 0.42);
+
+  @variant anwyn-dark {
+    --anwyn-dialog-paper: #1d1d1b;
+    --anwyn-dialog-ink: #ecebe8;
+    --anwyn-dialog-quiet: #a19e96;
+    --anwyn-dialog-edge: rgb(255 255 255 / 0.09);
+    --anwyn-dialog-shade: rgb(0 0 0 / 0.6);
+  }
+}
+
+.anwyn-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(100vw - 1.5rem, var(--anwyn-dialog-width));
+  max-width: none;
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  border-radius: var(--anwyn-dialog-radius);
+  background: none;
+  color: var(--anwyn-dialog-ink);
+  text-align: start;
+  transition: --anwyn-dialog-shown 460ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.anwyn-dialog[open] {
+  display: flex;
+}
+@starting-style {
+  .anwyn-dialog {
+    --anwyn-dialog-shown: 0;
+  }
+}
+.anwyn-dialog[data-leaving] {
+  --anwyn-dialog-shown: 0;
+  pointer-events: none;
+  transition-duration: 340ms;
+}
+.anwyn-dialog[data-pulling] {
+  transition: none;
+}
+.anwyn-dialog::backdrop {
+  background: var(--anwyn-dialog-shade);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: var(--anwyn-dialog-shown);
+}
+/* The panel is cut to size as it opens, which would cut a shadow of its own away. */
+.anwyn-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.4);
+  opacity: calc(var(--anwyn-dialog-shown) * 3 - 2);
+  pointer-events: none;
+}
+
+.anwyn-dialog-panel {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--anwyn-dialog-radius);
+  background: var(--anwyn-dialog-paper);
+  box-shadow: inset 0 0 0 1px var(--anwyn-dialog-edge);
+  scrollbar-width: thin;
+}
+.anwyn-dialog-head {
+  padding: var(--anwyn-dialog-pad) calc(var(--anwyn-dialog-pad) + 2.5rem) 0 var(--anwyn-dialog-pad);
+}
+.anwyn-dialog-head:last-of-type:not(:has(+ .anwyn-dialog-body)) {
+  padding-bottom: var(--anwyn-dialog-pad);
+}
+.anwyn-dialog-head > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.anwyn-dialog-head > p {
+  margin: 0.5rem 0 0;
+  color: var(--anwyn-dialog-quiet);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.anwyn-dialog-body {
+  padding: 1.5rem var(--anwyn-dialog-pad) var(--anwyn-dialog-pad);
+}
+
+/* The words arrive once there's room for them, and are gone before it folds. */
+.anwyn-dialog-panel > * {
+  transition: opacity 320ms ease 120ms;
+}
+@starting-style {
+  .anwyn-dialog-panel > * {
+    opacity: 0;
+  }
+}
+.anwyn-dialog[data-side="center"][data-leaving] > .anwyn-dialog-panel > * {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.anwyn-dialog-close {
+  position: absolute;
+  top: calc(var(--anwyn-dialog-pad) - 0.6rem);
+  right: calc(var(--anwyn-dialog-pad) - 0.75rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--anwyn-dialog-quiet);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-dialog-close::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem;
+  border-radius: 50%;
+  background: var(--anwyn-dialog-edge);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 180ms ease,
+    scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anwyn-dialog-close:is(:hover, :focus-visible) {
+  color: var(--anwyn-dialog-ink);
+}
+.anwyn-dialog-close:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  scale: 1;
+}
+.anwyn-dialog-close:focus-visible {
+  outline: 2px solid var(--anwyn-dialog-ink);
+  outline-offset: -4px;
+}
+.anwyn-dialog-close > svg {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Drawers */
+.anwyn-dialog[data-side="right"] {
+  height: calc(100dvh - 1rem);
+  max-height: none;
+  margin: 0.5rem 0.5rem 0.5rem auto;
+}
+.anwyn-dialog[data-side="bottom"] {
+  width: 100%;
+  max-width: 40rem;
+  max-height: calc(100dvh - 2.5rem);
+  margin: auto auto 0;
+}
+.anwyn-dialog[data-side="bottom"],
+.anwyn-dialog[data-side="bottom"] > .anwyn-dialog-panel {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.anwyn-dialog[data-side="bottom"] > .anwyn-dialog-panel {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* More paper past the edge, for when it's pulled further in than it goes. */
+.anwyn-dialog[data-side="bottom"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 6rem;
+  background: var(--anwyn-dialog-paper);
+}
+.anwyn-dialog:not([data-side="center"]) > .anwyn-dialog-panel > .anwyn-dialog-head {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anwyn-dialog[data-pulling] > .anwyn-dialog-panel > .anwyn-dialog-head {
+  cursor: grabbing;
+}
+/* The grip */
+.anwyn-dialog[data-side="bottom"] > .anwyn-dialog-panel > .anwyn-dialog-head::before {
+  content: "";
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  width: 2.25rem;
+  height: 0.25rem;
+  translate: -50%;
+  border-radius: 1rem;
+  background: var(--anwyn-dialog-ink);
+  opacity: 0.16;
+  transition:
+    width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease;
+}
+.anwyn-dialog[data-pulling][data-side="bottom"] > .anwyn-dialog-panel > .anwyn-dialog-head::before {
+  width: 3rem;
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-dialog,
+  .anwyn-dialog * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-dialog-panel {
+    border: 1px solid CanvasText;
+  }
+}

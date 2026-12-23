@@ -1,0 +1,45 @@
+// Shows the dialog, and moves it in and out as `open` changes.
+import { useRef, type RefObject } from "react";
+import { useIsoLayoutEffect, useLatest } from "../internal/ref";
+import { createMotion, type Motion } from "./motion";
+import { lockScroll } from "./scroll-lock";
+import type { DialogSide } from "./types";
+
+interface Presence {
+  open: boolean;
+  side: DialogSide;
+  lastPress: () => HTMLElement | null;
+  onGone: () => void;
+}
+
+export function usePresence(
+  dialog: RefObject<HTMLDialogElement | null>,
+  { open, side, lastPress, onGone }: Presence,
+): void {
+  const motion = useRef<Motion | null>(null);
+  const gone = useLatest(onGone);
+  const at = useLatest(side);
+
+  useIsoLayoutEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const moves = createMotion(el, lastPress());
+    motion.current = moves;
+    const unlock = lockScroll();
+    el.showModal();
+    return () => {
+      moves.dispose();
+      motion.current = null;
+      unlock();
+      el.close();
+    };
+  }, [dialog, lastPress]);
+
+  useIsoLayoutEffect(() => {
+    if (open) void motion.current?.play("in", at.current);
+    else
+      void motion.current?.play("out", at.current).then((finished) => {
+        if (finished) gone.current();
+      });
+  }, [open, at, gone]);
+}

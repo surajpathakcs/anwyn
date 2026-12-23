@@ -50,6 +50,11 @@
     "*.css"
   ],
   "exports": {
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
+    "./dialog.css": "./dist/dialog.css",
     "./bento": {
       "types": "./dist/bento.d.ts",
       "import": "./dist/bento.js"

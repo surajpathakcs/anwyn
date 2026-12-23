@@ -5,6 +5,7 @@ import { BentoBlueprint } from "./bento";
 import { ButtonBlueprint } from "./button";
 import { CounterBlueprint } from "./counter";
 import { DevelopBlueprint } from "./develop";
+import { DialogBlueprint } from "./dialog";
 import { DustBlueprint } from "./dust";
 import { HoloCardBlueprint } from "./holo-card";
 import { LetterBlueprint } from "./letter";
@@ -19,6 +20,7 @@ import { TabsBlueprint } from "./tabs";
 
 export const drawings: Record<Slug, () => ReactElement> = {
   button: ButtonBlueprint,
+  dialog: DialogBlueprint,
   "page-transition": PageTransitionBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
