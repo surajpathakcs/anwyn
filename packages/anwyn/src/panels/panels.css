@@ -1,0 +1,223 @@
+:where(.anwyn-panels) {
+  --anwyn-panels-height: 30rem;
+  --anwyn-panels-closed: 5rem;
+  --anwyn-panels-open: 20rem;
+  --anwyn-panels-row: 3.75rem;
+  --anwyn-panels-gap: 0.5rem;
+  --anwyn-panels-radius: 1.25rem;
+  --anwyn-panels-ink: #fbfaf6;
+  --anwyn-panels-shade: #14130f;
+  --anwyn-panels-ring: currentColor;
+  --anwyn-panels-time: 700ms;
+}
+@layer base {
+  .anwyn-panels {
+    min-width: 0;
+    font-size: 1rem;
+  }
+}
+.anwyn-panels {
+  container-type: inline-size;
+}
+
+.anwyn-panels > ul {
+  /* The size of the open panel. Every photo is this big all the time, so opening one never scales or reflows it. */
+  --wide: calc(100cqi - var(--anwyn-panels-others) * (var(--anwyn-panels-closed) + var(--anwyn-panels-gap)));
+  --tall: var(--anwyn-panels-height);
+  --ease: cubic-bezier(0.3, 0.75, 0.1, 1);
+  display: flex;
+  gap: var(--anwyn-panels-gap);
+  height: var(--anwyn-panels-height);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-panels-panel {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 var(--anwyn-panels-closed);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  contain: layout paint;
+  border-radius: var(--anwyn-panels-radius);
+  color: var(--anwyn-panels-ink);
+  transition: flex-grow var(--anwyn-panels-time) var(--ease);
+}
+/* Far above 1: shares that add up to less than 1 would leave a gap when a move turns back mid way. */
+.anwyn-panels-panel[data-open] {
+  flex-grow: 1000;
+}
+.anwyn-panels-panel:has(> button:focus-visible) {
+  outline: 2px solid var(--anwyn-panels-ring);
+  outline-offset: 3px;
+}
+
+.anwyn-panels-panel > img {
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  left: 50%;
+  width: var(--wide);
+  max-width: none;
+  height: var(--tall);
+  margin: 0;
+  object-fit: cover;
+  /* Here and not on the panel, where it would show as a dark hairline round the corners of a bright photo. */
+  background: var(--anwyn-panels-shade);
+  translate: -50% -50%;
+  user-select: none;
+}
+/* Closed panels stand in the shade; under the words it's always a little darker. */
+.anwyn-panels-panel::before,
+.anwyn-panels-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--anwyn-panels-shade);
+  opacity: 0.36;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+.anwyn-panels-panel::after {
+  inset: auto 0 0;
+  height: min(20rem, 75%);
+  background: linear-gradient(to top, var(--anwyn-panels-shade), transparent);
+  opacity: 0.78;
+}
+.anwyn-panels-panel[data-open]::before {
+  opacity: 0;
+}
+
+.anwyn-panels-panel > button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-panels-panel[data-open] > button {
+  cursor: default;
+}
+/* The upright title, read from the bottom up. It waits for the panel to close before it comes back. */
+.anwyn-panels-panel > button > span {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--anwyn-panels-closed);
+  max-height: 100%;
+  padding-block: 0;
+  padding-inline: 1.5em;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  transition: opacity 300ms ease 260ms;
+}
+.anwyn-panels-panel[data-open] > button > span {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+/* As wide as the open panel from the start, so its lines never break anew on the way. */
+.anwyn-panels-words {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: var(--wide);
+  padding: 1.75em;
+  opacity: 0;
+  translate: 0 0.75em;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    translate 0s 140ms;
+}
+.anwyn-panels-panel[data-open] > .anwyn-panels-words {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 420ms ease 200ms,
+    translate 700ms var(--ease) 200ms;
+}
+.anwyn-panels-title {
+  margin: 0;
+  font-size: 2.25em;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.anwyn-panels-detail {
+  max-width: 34em;
+  margin-top: 0.6em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.anwyn-panels-panel[data-open] :is(a, button, input) {
+  pointer-events: auto;
+}
+
+/* On a phone they lie one above the other and open downwards. */
+@container (width < 40em) {
+  .anwyn-panels > ul {
+    --wide: 100cqi;
+    --tall: var(--anwyn-panels-open);
+    flex-direction: column;
+    height: calc(
+      var(--anwyn-panels-open) + var(--anwyn-panels-others) * (var(--anwyn-panels-row) + var(--anwyn-panels-gap))
+    );
+  }
+  .anwyn-panels-panel {
+    flex-basis: var(--anwyn-panels-row);
+  }
+  .anwyn-panels-panel > button > span {
+    width: auto;
+    max-width: 100%;
+    height: var(--anwyn-panels-row);
+    padding-inline: 1.25em;
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+  .anwyn-panels-words {
+    padding: 1.25em;
+  }
+  .anwyn-panels-title {
+    font-size: 1.75em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-panels-panel,
+  .anwyn-panels-panel::before,
+  .anwyn-panels-panel > button > span,
+  .anwyn-panels-panel > .anwyn-panels-words {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-panels-panel {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-panels-panel > button > span,
+  .anwyn-panels-title,
+  .anwyn-panels-detail {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

@@ -33,6 +33,7 @@ export const searchWords: Record<Slug, string> = {
   stack: "scroll cards sticky sections pinned",
   "page-transition": "route navigation view animation",
   code: "syntax highlighter block snippet shiki prism diff copy terminal",
+  panels: "photo gallery expanding image accordion hover rooms projects services",
   tabs: "segmented control switch panels",
   counter: "number ticker odometer count price currency",
   bento: "grid cards layout spotlight expand",

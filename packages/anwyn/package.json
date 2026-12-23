@@ -210,6 +210,11 @@
       "import": "./dist/code.js"
     },
     "./code.css": "./dist/code.css",
+    "./panels": {
+      "types": "./dist/panels.d.ts",
+      "import": "./dist/panels.js"
+    },
+    "./panels.css": "./dist/panels.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

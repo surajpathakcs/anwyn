@@ -31,6 +31,7 @@ export type Slug =
   | "page-transition"
   | "tabs"
   | "code"
+  | "panels"
   | "counter"
   | "bento"
   | "sortable"
@@ -101,6 +102,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "compare",
     name: "Compare",
     blurb: "Before and after under one edge. Drag it, throw it, or point at the side you want to see.",
+  },
+  {
+    slug: "panels",
+    name: "Panels",
+    blurb: "Tall photos side by side, one open. Point at another and it opens like a window onto its picture.",
   },
   {
     slug: "carousel",
