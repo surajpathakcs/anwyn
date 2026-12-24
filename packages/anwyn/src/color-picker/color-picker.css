@@ -1,1 +1,405 @@
 @import "../internal/theme.css";
+@import "./field.css";
+
+:where(.anwyn-color) {
+  --anwyn-color-ink: #262421;
+  --anwyn-color-quiet: #6a665e;
+  --anwyn-color-bed: rgb(38 36 33 / 0.065);
+  --anwyn-color-edge: rgb(38 36 33 / 0.16);
+  --anwyn-color-paper: #fdfcfa;
+  --anwyn-color-error: #a8452f;
+  --anwyn-color-success: #3f6b4f;
+  --anwyn-color-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-color-ink: #eae7df;
+    --anwyn-color-quiet: #a19d94;
+    --anwyn-color-bed: rgb(234 231 223 / 0.09);
+    --anwyn-color-edge: rgb(234 231 223 / 0.2);
+    --anwyn-color-paper: #2a2926;
+    --anwyn-color-error: #e08a72;
+    --anwyn-color-success: #8fbf9c;
+  }
+}
+@layer base {
+  .anwyn-color {
+    display: grid;
+    width: 17.5em;
+    max-width: 100%;
+    color: var(--anwyn-color-ink);
+    /* Any smaller, and iPhones zoom in on the typed value. */
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+.anwyn-color,
+.anwyn-color-pop {
+  --checks: repeating-conic-gradient(#d9d6cf 0 25%, #fff 0 50%) 0 0 / 0.625em 0.625em;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875em;
+  text-align: start;
+}
+.anwyn-color[data-anwyn-disabled] > * {
+  opacity: 0.5;
+}
+
+/* The square. White comes in from the left and black from below, over the hue at its fullest. */
+.anwyn-color-square {
+  --size: 1.375em;
+  position: relative;
+  direction: ltr;
+  aspect-ratio: 7 / 5;
+  border-radius: var(--anwyn-color-radius);
+  background:
+    linear-gradient(to top, #000, rgb(0 0 0 / 0)), linear-gradient(to right, #fff, rgb(255 255 255 / 0)),
+    hsl(var(--anwyn-color-h) 100% 50%);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-color-square > .anwyn-color-thumb {
+  left: calc(var(--anwyn-color-s) * 100%);
+  top: calc(100% - var(--anwyn-color-v) * 100%);
+}
+
+/* A clear lens: the colour itself, in a ring that is light within and dark without, so one of them always shows. */
+.anwyn-color-thumb {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  box-sizing: border-box;
+  border: 0.1875em solid #fff;
+  border-radius: 50%;
+  background: var(--anwyn-color-solid);
+  background-clip: padding-box;
+  box-shadow:
+    0 0 0 1px rgb(20 18 14 / 0.28),
+    inset 0 0 0 1px rgb(20 18 14 / 0.22),
+    0 0.125em 0.375em rgb(20 18 14 / 0.3);
+  pointer-events: none;
+  transition:
+    left 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    top 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    scale 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+[data-anwyn-held] .anwyn-color-thumb {
+  scale: 1.12;
+  /* In the hand it goes where the hand goes. */
+  transition: scale 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* Wider than a fingertip, so it isn't hidden by one. */
+[data-anwyn-held="finger"] .anwyn-color-thumb {
+  scale: 1.6;
+}
+.anwyn-color-square:has(input:focus-visible:not([data-anwyn-pointed])) > .anwyn-color-thumb,
+.anwyn-color-lane:has(> input:focus-visible:not([data-anwyn-pointed])) > .anwyn-color-thumb {
+  outline: 2px solid var(--anwyn-color-ink);
+  outline-offset: 3px;
+}
+/* On the square itself any colour may lie around it. */
+.anwyn-color-square:has(input:focus-visible:not([data-anwyn-pointed])) > .anwyn-color-thumb {
+  outline-color: #fff;
+  box-shadow:
+    0 0 0 3px rgb(20 18 14 / 0.75),
+    0 0 0 7px rgb(20 18 14 / 0.6);
+}
+
+/* What the keyboard and screen readers move. Under the thumb, where a reader draws its frame. */
+.anwyn-color-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  pointer-events: none;
+}
+
+/* The rails. The thumb travels in the lane, so that it never hangs over the end. */
+.anwyn-color-rails {
+  display: grid;
+  gap: 0.25em;
+  margin-block: -0.25em;
+}
+.anwyn-color-rail {
+  --size: 1.25em;
+  position: relative;
+  direction: ltr;
+  height: 1.75em;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-color-bed {
+  --half: 0.625em;
+  --long: (100% - 1.25em);
+  position: absolute;
+  inset: calc(50% - 0.375em) 0 auto;
+  height: 0.75em;
+  border-radius: 100vmax;
+  box-shadow: inset 0 0 0 1px rgb(20 18 14 / 0.12);
+  background: linear-gradient(
+    to right,
+    #f00 var(--half),
+    #ff0 calc(var(--half) + var(--long) / 6),
+    #0f0 calc(var(--half) + var(--long) / 3),
+    #0ff 50%,
+    #00f calc(var(--half) + var(--long) * 2 / 3),
+    #f0f calc(var(--half) + var(--long) * 5 / 6),
+    #f00 calc(100% - var(--half))
+  );
+}
+[data-anwyn-kind="alpha"] > .anwyn-color-bed {
+  background:
+    linear-gradient(to right, transparent var(--half), var(--anwyn-color-solid) calc(100% - var(--half))), var(--checks);
+}
+.anwyn-color-lane {
+  position: absolute;
+  inset: 0 0.625em;
+}
+.anwyn-color-lane > .anwyn-color-thumb {
+  top: 50%;
+  left: calc(var(--anwyn-color-h) / 360 * 100%);
+  background-color: hsl(var(--anwyn-color-h) 100% 50%);
+}
+[data-anwyn-kind="alpha"] .anwyn-color-thumb {
+  left: calc(var(--anwyn-color-a) * 100%);
+  background:
+    linear-gradient(var(--anwyn-color-now) 0 0) padding-box,
+    repeating-conic-gradient(#d9d6cf 0 25%, #fff 0 50%) 50% / 0.5em 0.5em padding-box;
+}
+
+/* What it's called, and what can be read on it */
+.anwyn-color-reading {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-width: 0;
+}
+.anwyn-color-chip {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: calc(var(--anwyn-color-radius) - 0.125em);
+  background: linear-gradient(var(--anwyn-color-now) 0 0), var(--checks);
+  box-shadow: inset 0 0 0 1px rgb(20 18 14 / 0.12);
+  color: var(--anwyn-color-against);
+}
+.anwyn-color-chip > span {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.anwyn-color-chip[data-anwyn-none] {
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.8px),
+    var(--anwyn-color-error) calc(50% - 0.8px) calc(50% + 0.8px),
+    transparent calc(50% + 0.8px)
+  );
+  box-shadow: inset 0 0 0 1px var(--anwyn-color-edge);
+}
+.anwyn-color-chip[data-anwyn-none] > span {
+  display: none;
+}
+.anwyn-color-words {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.anwyn-color-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.anwyn-color-contrast {
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+  color: var(--anwyn-color-quiet);
+}
+.anwyn-color-contrast[data-anwyn-grade^="AA"] {
+  color: var(--anwyn-color-success);
+}
+.anwyn-color-contrast[data-anwyn-grade="low"] {
+  color: var(--anwyn-color-error);
+}
+
+.anwyn-color-dropper {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--anwyn-color-radius) - 0.125em);
+  background: none;
+  color: var(--anwyn-color-quiet);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.anwyn-color-dropper:hover {
+  background: var(--anwyn-color-bed);
+  color: var(--anwyn-color-ink);
+}
+.anwyn-color-dropper > svg {
+  width: 1.375em;
+  height: 1.375em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-color :is(.anwyn-color-dropper, .anwyn-color-swatch, .anwyn-color-open):focus-visible {
+  outline: 2px solid var(--anwyn-color-ink);
+  outline-offset: 2px;
+}
+
+/* The typed value */
+.anwyn-color-typed {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 2.75em;
+  margin: 0;
+  padding: 0 0.875em;
+  border: 0;
+  border-radius: calc(var(--anwyn-color-radius) - 0.125em);
+  background: var(--anwyn-color-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-color-edge);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: box-shadow 160ms ease;
+}
+.anwyn-color-typed:focus {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-color-ink);
+}
+.anwyn-color-typed[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-color-error);
+}
+
+/* The ready colours */
+.anwyn-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.anwyn-color-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(var(--anwyn-color-own) 0 0), var(--checks);
+  box-shadow: inset 0 0 0 1px rgb(20 18 14 / 0.14);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.anwyn-color-swatch[data-anwyn-ink="dark"] {
+  color: #000;
+}
+.anwyn-color-swatch:active {
+  scale: 0.92;
+  transition-duration: 80ms;
+}
+.anwyn-color-swatch > svg {
+  width: 1.125em;
+  height: 1.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-color-swatch path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    opacity 100ms ease,
+    stroke-dashoffset 0s 100ms;
+}
+.anwyn-color-swatch[aria-checked="true"] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 40ms ease,
+    stroke-dashoffset 260ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.anwyn-color[data-anwyn-disabled] :is(.anwyn-color-square, .anwyn-color-rail, button, input) {
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .anwyn-color-rail {
+    height: max(2.75em, 44px);
+  }
+  .anwyn-color-rails {
+    gap: 0;
+    margin-block: -0.5em;
+  }
+  .anwyn-color-typed {
+    min-height: 44px;
+  }
+  .anwyn-color-dropper {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* The room around each belongs to it too. */
+  .anwyn-color-swatches {
+    gap: 0.75em;
+  }
+  .anwyn-color-swatch::after {
+    content: "";
+    position: absolute;
+    inset: -0.375em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-color *,
+  .anwyn-color-pop {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :is(.anwyn-color-square, .anwyn-color-bed, .anwyn-color-thumb, .anwyn-color-chip, .anwyn-color-swatch) {
+    forced-color-adjust: none;
+  }
+  .anwyn-color-typed,
+  .anwyn-color-dropper {
+    border: 1px solid ButtonText;
+  }
+  .anwyn-color-typed:focus {
+    outline: 2px solid Highlight;
+  }
+}
