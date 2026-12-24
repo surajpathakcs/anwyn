@@ -78,10 +78,11 @@ describe("color picker in a real browser", () => {
 
   it("is as narrow as a grid around it", async () => {
     const { page } = await open();
-    await page.setViewportSize({ width: 240, height: 700 });
     const root = page.getByRole("group", { name: "Door" });
+    const grid = root.locator("xpath=..");
+    await grid.evaluate((el) => (el.style.width = "200px"));
     await eventually(async () => (await root.boundingBox())?.width === 200, "it's 200 px wide");
-    await page.setViewportSize({ width: 700, height: 700 });
+    await grid.evaluate((el) => (el.style.width = "440px"));
     await eventually(async () => (await root.boundingBox())?.width === 280, "it's 280 px wide");
     await page.close();
   });
@@ -122,7 +123,9 @@ describe("color picker in a real browser", () => {
     await opener.hover();
     await opener.click();
     await dialog.waitFor();
-    await page.evaluate(() => window.scrollTo(0, 900));
+    await opener.evaluate((el) => {
+      window.scrollBy(0, el.getBoundingClientRect().bottom + 100);
+    });
     await dialog.waitFor({ state: "hidden" });
     await page.close();
   });

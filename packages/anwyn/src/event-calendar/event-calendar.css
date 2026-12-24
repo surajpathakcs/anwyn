@@ -1010,6 +1010,12 @@
     font-size: 0.75em;
   }
 }
+/* The smallest phones: the dates get a line to themselves. */
+@container anwyn-cal (width < 18rem) {
+  .anwyn-cal-title {
+    flex-basis: 100%;
+  }
+}
 @container anwyn-cal (width >= 30rem) {
   [data-anwyn-unsure] :is(.anwyn-cal-list, .anwyn-cal-none) {
     display: none;
