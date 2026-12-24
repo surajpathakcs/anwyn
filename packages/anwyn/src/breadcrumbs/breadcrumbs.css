@@ -1,1 +1,316 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-crumbs, .anwyn-crumbs-menu) {
+  --anwyn-crumbs-colour: #262421;
+  --anwyn-crumbs-quiet: #6a665e;
+  --anwyn-crumbs-bed: rgb(38 36 33 / 0.065);
+  --anwyn-crumbs-paper: #fdfcfa;
+
+  @variant anwyn-dark {
+    --anwyn-crumbs-colour: #eae7df;
+    --anwyn-crumbs-quiet: #a19d94;
+    --anwyn-crumbs-bed: rgb(234 231 223 / 0.09);
+    --anwyn-crumbs-paper: #2a2926;
+  }
+}
+@layer base {
+  .anwyn-crumbs {
+    /* In a row or a grid it gives way before what's beside it, and takes back what it's given. */
+    display: grid;
+    min-width: 0;
+    color: var(--anwyn-crumbs-colour);
+    font-size: 0.9375rem;
+  }
+}
+.anwyn-crumbs {
+  --pad: 0.4em;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1.5;
+}
+/* As wide as all the crumbs, where there's room: folded, it still asks for the room to unfold. */
+.anwyn-crumbs::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 1;
+  width: calc(var(--anwyn-crumbs-full, 0px) - var(--pad));
+  max-width: 100%;
+  pointer-events: none;
+}
+
+/* Its first word lines up with what's above and below, so its padding hangs out. */
+.anwyn-crumbs-list {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  margin-inline-start: calc(-1 * var(--pad));
+  padding: 0;
+  list-style: none;
+  overflow-x: clip;
+}
+.anwyn-crumbs-list > li {
+  display: flex;
+  align-items: center;
+  /* Until they're measured, and without scripts, the middle gives way first. */
+  flex: 0 1000 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.anwyn-crumbs-list > :is([data-anwyn-crumb="first"], [data-anwyn-crumb="last"]) {
+  flex-shrink: 1;
+}
+.anwyn-crumbs-list > .anwyn-crumbs-more {
+  flex-shrink: 0;
+}
+/* Folded, but still there to be measured. */
+.anwyn-crumbs-list > li[inert] {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.anwyn-crumbs-list[data-anwyn-measuring] > li {
+  flex: none;
+  width: max-content;
+  max-width: none;
+}
+
+.anwyn-crumbs-crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25em var(--pad);
+  border: 0;
+  border-radius: 0.45em;
+  background: none;
+  color: var(--anwyn-crumbs-quiet);
+  font: inherit;
+  letter-spacing: -0.006em;
+  text-align: start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+:is(a, button).anwyn-crumbs-crumb {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.anwyn-crumbs-crumb[aria-current] {
+  color: var(--anwyn-crumbs-colour);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  :is(a, button).anwyn-crumbs-crumb:hover {
+    background: var(--anwyn-crumbs-bed);
+    color: var(--anwyn-crumbs-colour);
+  }
+}
+:is(a, button).anwyn-crumbs-crumb:active,
+.anwyn-crumbs-dots[aria-expanded="true"] {
+  background: var(--anwyn-crumbs-bed);
+  color: var(--anwyn-crumbs-colour);
+}
+/* Inside its edge, since the line is cut at the ends. */
+.anwyn-crumbs-crumb:focus-visible {
+  outline: 2px solid var(--anwyn-crumbs-colour);
+  outline-offset: -2px;
+}
+.anwyn-crumbs-words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-crumbs-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.125em;
+  height: 1.125em;
+}
+.anwyn-crumbs-icon > * {
+  width: 100%;
+  height: 100%;
+}
+/* Still its name for a screen reader. */
+.anwyn-crumbs-list[data-anwyn-tight]:not([data-anwyn-measuring])
+  > [data-anwyn-crumb="first"]
+  .anwyn-crumbs-icon
+  + .anwyn-crumbs-words {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.anwyn-crumbs-between {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 1em;
+  color: var(--anwyn-crumbs-quiet);
+  opacity: 0.7;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anwyn-crumbs-chevron {
+  width: 1em;
+  height: 1em;
+}
+.anwyn-crumbs-chevron:dir(rtl) {
+  scale: -1 1;
+}
+.anwyn-crumbs-dots {
+  align-self: stretch;
+  justify-content: center;
+  min-width: 2em;
+}
+.anwyn-crumbs-dots > svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* The menu */
+.anwyn-crumbs-menu {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: 11em;
+  max-width: min(20em, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  padding: 0.3125em;
+  border: 0;
+  border-radius: 0.875em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--anwyn-crumbs-paper);
+  color: var(--anwyn-crumbs-colour);
+  font-size: 1em;
+  box-shadow:
+    0 0 0 1px var(--anwyn-crumbs-bed),
+    0 0.25em 0.75em rgb(20 18 14 / 0.1),
+    0 1em 2.5em -0.5em rgb(20 18 14 / 0.22);
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  /* Leaving is quicker than coming. */
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 110ms ease,
+    scale 110ms ease,
+    display 110ms allow-discrete,
+    overlay 110ms allow-discrete;
+}
+.anwyn-crumbs-menu:popover-open {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 140ms ease,
+    scale 220ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+@starting-style {
+  .anwyn-crumbs-menu:popover-open {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+.anwyn-crumbs-mark {
+  position: absolute;
+  top: 0;
+  inset-inline: 0.3125em;
+  height: var(--anwyn-mark-height, 0);
+  translate: 0 var(--anwyn-mark-top, 0);
+  border-radius: 0.5625em;
+  background: var(--anwyn-crumbs-bed);
+  pointer-events: none;
+  transition:
+    translate 180ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    height 180ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease;
+}
+.anwyn-crumbs-menu:is([data-mark-jumps], [data-none]) > .anwyn-crumbs-mark {
+  transition-property: opacity;
+}
+.anwyn-crumbs-menu[data-none] > .anwyn-crumbs-mark {
+  opacity: 0;
+}
+.anwyn-crumbs-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25em;
+  margin: 0;
+  padding: 0.25em 0.625em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-crumbs-row[aria-disabled] {
+  color: var(--anwyn-crumbs-quiet);
+  cursor: default;
+}
+.anwyn-crumbs-row > .anwyn-crumbs-icon {
+  color: var(--anwyn-crumbs-quiet);
+}
+
+@media (pointer: coarse) {
+  .anwyn-crumbs-crumb {
+    min-height: 44px;
+  }
+  .anwyn-crumbs-dots {
+    min-width: 44px;
+  }
+  .anwyn-crumbs-row {
+    min-height: max(44px, 2.75em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-crumbs-crumb,
+  .anwyn-crumbs-menu,
+  .anwyn-crumbs-menu:popover-open,
+  .anwyn-crumbs-mark {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-crumbs-menu {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-crumbs-row:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+/* On paper nothing can be opened, so all of it is there, on as many lines as it takes. */
+@media print {
+  .anwyn-crumbs-list {
+    flex-wrap: wrap;
+  }
+  .anwyn-crumbs-list > li[inert] {
+    position: static;
+    visibility: visible;
+  }
+  .anwyn-crumbs-list > .anwyn-crumbs-more {
+    display: none;
+  }
+}
