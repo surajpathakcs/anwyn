@@ -367,11 +367,28 @@ import "anwyn/tree.css";
 
 Anything you like beside the button that opened it. It grows from the button's edge, and goes back into it.
 
+```tsx
+import { Popover } from "anwyn/popover";
+import "anwyn/popover.css";
+
+<Popover label="Rates" content={(close) => <Rates onDone={close} />}>
+  <button>Rates</button>
+</Popover>
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/popover)
 
 ### Color picker
 
 The colour under your finger, with its name, its swatches, and whether words can be read on it.
+
+```tsx
+import { ColorPicker, ColorField } from "anwyn/color-picker";
+import "anwyn/color-picker.css";
+
+<ColorPicker label="Colour of the door" against="#fbfaf6" onValueChange={setColour} />
+<ColorField label="The sign" name="sign" defaultValue="#48596a" />
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/color-picker)
 
@@ -379,11 +396,34 @@ The colour under your finger, with its name, its swatches, and whether words can
 
 There is always someone there: initials first, then the photo. A row of them spreads to show each face.
 
+```tsx
+import { Avatar, AvatarGroup } from "anwyn/avatar";
+import "anwyn/avatar.css";
+
+<AvatarGroup label="Who works here" max={4} onMore={showEveryone}>
+  {staff.map((person) => (
+    <Avatar key={person.id} name={person.name} src={person.photo} status="online" />
+  ))}
+</AvatarGroup>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/avatar)
 
 ### Badge
 
 A small word of status. When it changes, its words roll and its width follows.
+
+```tsx
+import { Badge } from "anwyn/badge";
+import "anwyn/badge.css";
+
+<h2>
+  The Heather room{" "}
+  <Badge tone="good" dot>
+    Confirmed
+  </Badge>
+</h2>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/badge)
 
@@ -391,11 +431,29 @@ A small word of status. When it changes, its words roll and its width follows.
 
 A message that stays in the page, or across the top of it. It makes room for itself, and gives it back.
 
+```tsx
+import { Alert } from "anwyn/alert";
+import "anwyn/alert.css";
+
+<Alert tone="warn" title="No ferry on Thursday afternoon" open={storm} onOpenChange={setStorm}>
+  A gale is forecast from noon.
+</Alert>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/alert)
 
 ### Breadcrumbs
 
 The way back up, always on one line. When there's no room, the middle folds into a menu.
+
+```tsx
+import { Breadcrumbs } from "anwyn/breadcrumbs";
+import "anwyn/breadcrumbs.css";
+
+<Breadcrumbs
+  items={[{ label: "Ashgrove", href: "/" }, { label: "Guests", href: "/guests" }, { label: "Morag Sinclair" }]}
+/>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/breadcrumbs)
 
@@ -403,17 +461,50 @@ The way back up, always on one line. When there's no room, the middle folds into
 
 Pages of a long list. The row never changes width, so Next stays under your finger.
 
+```tsx
+import { Pagination } from "anwyn/pagination";
+import "anwyn/pagination.css";
+
+<Pagination label="Guests" pages={40} onPageChange={(page) => load(page)} />;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/pagination)
 
 ### Resizable
 
 Panes with an edge you can pull. It holds a little at the sizes that matter, and folds away with a clear pull.
 
+```tsx
+import { Resizable, ResizablePanel } from "anwyn/resizable";
+import "anwyn/resizable.css";
+
+<Resizable remember="letters">
+  <ResizablePanel label="Folders" defaultSize={25} min="8rem" collapsible>
+    <Folders />
+  </ResizablePanel>
+  <ResizablePanel label="Letters">
+    <Letters />
+  </ResizablePanel>
+</Resizable>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/resizable)
 
 ### Event calendar
 
 A week, a day or a month of events you can pick up, stretch, and draw on empty space.
+
+```tsx
+import { EventCalendar } from "anwyn/event-calendar";
+import "anwyn/event-calendar.css";
+
+<EventCalendar
+  label="The guest house"
+  events={[{ id: "1", title: "Boiler visit", start: "2026-12-23T10:30", end: "2026-12-23T12:00", tone: "rust" }]}
+  onMove={(event, change) => save(event.id, change)} // a promise: rejected, the event glides back
+  onCreate={(span) => add(span)}
+/>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/event-calendar)
 
