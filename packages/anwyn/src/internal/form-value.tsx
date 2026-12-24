@@ -80,8 +80,9 @@ export function FormValue({
         if (keyOf(found) !== keyOf(values)) onTake?.(found);
       }}
     >
-      {values.map((value) => (
-        <option key={multiple ? value : ""} value={value} ref={keep} />
+      {/* By its place: two may be the same. */}
+      {values.map((value, index) => (
+        <option key={index} value={value} ref={keep} />
       ))}
     </select>
   );

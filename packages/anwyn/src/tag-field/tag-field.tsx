@@ -9,7 +9,7 @@ import { useNudge } from "../internal/use-nudge";
 import { words } from "./labels";
 import { SuggestionList } from "./suggestion-list";
 import { Tag } from "./tag";
-import { TagsValue } from "./tags-value";
+import { FormValue } from "../internal/form-value";
 import type { TagFieldProps } from "./types";
 import { useAfterPress } from "./use-after-press";
 import { undoes, useLine } from "./use-line";
@@ -191,7 +191,14 @@ export function TagField({
         <span className="anwyn-tag-ring" aria-hidden="true" />
       </div>
       {name ? (
-        <TagsValue {...tags.held} name={name} form={rest.form} disabled={disabled} autoComplete={rest.autoComplete} />
+        <FormValue
+          {...tags.held}
+          multiple
+          name={name}
+          form={rest.form}
+          disabled={disabled}
+          autoComplete={rest.autoComplete}
+        />
       ) : null}
       <span id={`${id}-walk`} hidden>
         {labels.walk}
