@@ -1,0 +1,78 @@
+/* The hint, the error and the count beneath a field. */
+.anwyn-field-below {
+  display: flex;
+}
+.anwyn-field-message {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  font-size: 0.875em;
+}
+.anwyn-field-message > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-inline: 1.142857em;
+  overflow-wrap: anywhere;
+}
+.anwyn-field-hint {
+  padding-block-start: 0.5em;
+  color: var(--anwyn-field-quiet);
+  transition: opacity 200ms ease 80ms;
+}
+.anwyn-field-hint[data-anwyn-away] {
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.anwyn-field-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-field-error);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-field-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-field-error > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* The space above belongs to the words, so it folds away with them. */
+.anwyn-field-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+.anwyn-field-count {
+  padding-block-start: 0.5em;
+  padding-inline-end: 1.142857em;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--anwyn-field-quiet);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 140ms ease,
+    visibility 0s 140ms;
+}
+.anwyn-field-count[data-anwyn-near] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 240ms ease,
+    color 200ms ease;
+}
+.anwyn-field-count[data-anwyn-full] {
+  color: var(--anwyn-field-error);
+}

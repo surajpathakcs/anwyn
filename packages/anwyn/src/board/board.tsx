@@ -1,1 +1,70 @@
-export const Board = (): null => null;
+import { useRef, type ReactElement } from "react";
+import { cx } from "../internal/cx";
+import { useDomId } from "../internal/dom-id";
+import { srOnly } from "../internal/sr-only";
+import { Card } from "./card";
+import { Column } from "./column";
+import { WORDS } from "./labels";
+import type { BoardProps, BoardWords } from "./types";
+import { useBoard } from "./use-board";
+
+/** Cards in columns. You carry a card, by mouse, finger or keys, and the board makes room. */
+export function Board<T>({
+  columns,
+  onChange,
+  keyOf,
+  nameOf,
+  children,
+  label,
+  onAdd,
+  empty,
+  words,
+  theme = "auto",
+  className,
+  ...rest
+}: BoardProps<T>): ReactElement {
+  const say: Required<BoardWords> = { ...WORDS, ...words };
+  const id = useDomId("anwyn-board");
+  const track = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  const { heard, lifted, handlers } = useBoard({ columns, onChange, keyOf, nameOf }, say, track, layer);
+
+  return (
+    <div role="group" aria-label={label} {...rest} className={cx("anwyn-board", className)} data-anwyn-theme={theme}>
+      <div ref={track} className="anwyn-board-track">
+        {columns.map((column, c) => (
+          <Column
+            key={column.id}
+            column={column}
+            titleId={`${id}-${c}`}
+            words={say}
+            empty={empty ?? say.empty}
+            onAdd={onAdd}
+          >
+            {column.cards.map((card) => (
+              <Card
+                key={keyOf(card)}
+                id={keyOf(card)}
+                name={nameOf(card)}
+                roleDescription={say.card}
+                helpId={`${id}-help`}
+                lifted={lifted === keyOf(card)}
+                handlers={handlers}
+              >
+                {children(card)}
+              </Card>
+            ))}
+          </Column>
+        ))}
+      </div>
+      {/* Filled by hand with the cards in the air. */}
+      <div ref={layer} className="anwyn-board-layer" popover="manual" aria-hidden="true" />
+      <span id={`${id}-help`} hidden>
+        {say.help}
+      </span>
+      <span role="status" style={srOnly}>
+        {heard}
+      </span>
+    </div>
+  );
+}

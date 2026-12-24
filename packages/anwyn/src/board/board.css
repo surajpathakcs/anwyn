@@ -1,1 +1,264 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-board) {
+  --anwyn-board-column: 18em;
+  --anwyn-board-height: min(36em, 80svh);
+  --anwyn-board-pad: 0.25em;
+  --anwyn-board-paper: #ffffff;
+  --anwyn-board-ink: #262421;
+  --anwyn-board-quiet: #6a665e;
+  --anwyn-board-bed: rgb(38 36 33 / 0.065);
+  --anwyn-board-edge: rgb(38 36 33 / 0.1);
+  --anwyn-board-shade: rgb(40 32 20 / 0.26);
+  --anwyn-board-error: #a8452f;
+
+  @variant anwyn-dark {
+    --anwyn-board-paper: #262523;
+    --anwyn-board-ink: #eae7df;
+    --anwyn-board-quiet: #a19d94;
+    --anwyn-board-bed: rgb(234 231 223 / 0.09);
+    --anwyn-board-edge: rgb(234 231 223 / 0.1);
+    --anwyn-board-shade: rgb(0 0 0 / 0.65);
+    --anwyn-board-error: #e08a72;
+  }
+}
+
+@layer base {
+  .anwyn-board {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--anwyn-board-ink);
+  }
+  .anwyn-board-card {
+    padding: 0.75em;
+    border-radius: 0.75em;
+    background: var(--anwyn-board-paper);
+  }
+}
+
+.anwyn-board-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75em;
+  padding-bottom: 0.25em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.anwyn-board[data-anwyn-carrying] .anwyn-board-track {
+  scroll-snap-type: none;
+}
+.anwyn-board-column {
+  display: flex;
+  flex: 0 0 min(var(--anwyn-board-column), 85%);
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: var(--anwyn-board-height);
+  padding: 0.25em;
+  border-radius: 1em;
+  background: var(--anwyn-board-bed);
+  scroll-snap-align: start;
+  transition: background-color 240ms ease;
+}
+.anwyn-board-column[data-anwyn-over] {
+  background: color-mix(in srgb, var(--anwyn-board-bed), var(--anwyn-board-ink) 6%);
+}
+.anwyn-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.55em 0.75em 0.35em;
+}
+.anwyn-board-title {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.9375em;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.anwyn-board-count {
+  color: var(--anwyn-board-quiet);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+[data-anwyn-full] .anwyn-board-count {
+  color: var(--anwyn-board-error);
+}
+.anwyn-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-height: 3.5em;
+  margin: 0;
+  padding: var(--anwyn-board-pad);
+  overflow: hidden auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.anwyn-board-card {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  box-shadow:
+    0 0 0 1px var(--anwyn-board-edge),
+    0 1px 2px var(--anwyn-board-edge);
+  overflow-wrap: anywhere;
+  list-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 200ms ease;
+}
+.anwyn-board-card :is(input, textarea) {
+  user-select: text;
+}
+.anwyn-board-card img {
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+[data-anwyn-carrying] .anwyn-board-list > .anwyn-board-card {
+  transition: translate 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-board-card:focus-visible {
+  outline: 2px solid var(--anwyn-board-ink);
+  outline-offset: -2px;
+}
+.anwyn-board-card[data-anwyn-pointed] {
+  outline: none;
+}
+.anwyn-board-card[data-anwyn-flying] {
+  opacity: 0;
+}
+.anwyn-board-card:is([data-anwyn-lifted], [data-anwyn-held]) {
+  z-index: 1;
+  scale: 1.03;
+  box-shadow:
+    0 0 0 1px var(--anwyn-board-edge),
+    0 1.2em 2.2em -0.8em var(--anwyn-board-shade);
+}
+
+.anwyn-board-layer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+  direction: inherit;
+  pointer-events: none;
+}
+.anwyn-board-layer > .anwyn-board-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  cursor: grabbing;
+}
+/* Let go, it straightens on the way home. */
+.anwyn-board-layer > .anwyn-board-card:not([data-anwyn-held]) {
+  transition:
+    rotate 200ms ease,
+    scale 200ms ease,
+    box-shadow 200ms ease;
+}
+/* A copy appears already lifted, so it grows from the card it was. */
+@starting-style {
+  .anwyn-board-layer > .anwyn-board-card[data-anwyn-held] {
+    scale: 1;
+  }
+}
+
+.anwyn-board-empty {
+  padding: 0.6em 0.5em;
+  color: var(--anwyn-board-quiet);
+  font-size: 0.875em;
+  text-align: center;
+  list-style: none;
+  transition: opacity 160ms ease;
+}
+[data-anwyn-over] .anwyn-board-empty {
+  opacity: 0;
+}
+.anwyn-board-add {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.5em;
+  margin: 0.15em 0 0;
+  padding: 0 0.75em;
+  border: 0;
+  border-radius: 0.75em;
+  background: none;
+  color: var(--anwyn-board-quiet);
+  font: inherit;
+  font-size: 0.9375em;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+.anwyn-board-add:hover {
+  background: var(--anwyn-board-bed);
+  color: var(--anwyn-board-ink);
+}
+.anwyn-board-add:focus-visible {
+  outline: 2px solid var(--anwyn-board-ink);
+  outline-offset: -2px;
+}
+.anwyn-board-add svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@media (pointer: coarse) {
+  .anwyn-board-add {
+    min-height: 44px;
+  }
+  .anwyn-board-card {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-board-card,
+  .anwyn-board-layer > .anwyn-board-card:not([data-anwyn-held]),
+  [data-anwyn-carrying] .anwyn-board-list > .anwyn-board-card,
+  .anwyn-board-column,
+  .anwyn-board-empty {
+    transition: none;
+  }
+  .anwyn-board-card:is([data-anwyn-lifted], [data-anwyn-held]) {
+    scale: 1;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-board-column,
+  .anwyn-board-card {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-board-column[data-anwyn-over],
+  .anwyn-board-card[data-anwyn-lifted] {
+    border-color: Highlight;
+  }
+  [data-anwyn-full] .anwyn-board-count {
+    text-decoration: underline;
+  }
+}

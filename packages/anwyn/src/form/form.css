@@ -1,1 +1,281 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-form) {
+  --anwyn-form-colour: #262421;
+  --anwyn-form-ink: #fbfaf6;
+  --anwyn-form-quiet: #6a665e;
+  --anwyn-form-bed: rgb(38 36 33 / 0.065);
+  --anwyn-form-error: #a8452f;
+  --anwyn-form-success: #3f6b4f;
+  --anwyn-form-gap: 1em;
+
+  @variant anwyn-dark {
+    --anwyn-form-colour: #eae7df;
+    --anwyn-form-ink: #1b1a17;
+    --anwyn-form-quiet: #a19d94;
+    --anwyn-form-bed: rgb(234 231 223 / 0.09);
+    --anwyn-form-error: #e08a72;
+    --anwyn-form-success: #8fbf9c;
+  }
+}
+@layer base {
+  .anwyn-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--anwyn-form-gap);
+    min-width: 0;
+    color: var(--anwyn-form-colour);
+    overflow-wrap: anywhere;
+  }
+  .anwyn-form-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--anwyn-form-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .anwyn-form-step[hidden] {
+    display: none;
+  }
+  .anwyn-form-title {
+    margin: 0 0 var(--anwyn-form-gap);
+    padding: 0;
+    font-size: 1.25em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .anwyn-form-button {
+    align-self: flex-start;
+  }
+}
+/* Focus is brought here to be read out; there is nothing to press. */
+.anwyn-form-step:focus,
+.anwyn-form-sent:focus {
+  outline: none;
+}
+
+@layer base {
+  .anwyn-form-note {
+    margin: 0.5em 0 0;
+  }
+  /* In our own columns it is drawn up out of the gap, towards its field. */
+  :is(.anwyn-form, .anwyn-form-step) > .anwyn-form-note {
+    margin-block-start: calc(0.5em - var(--anwyn-form-gap, 1em));
+  }
+}
+.anwyn-form-note {
+  padding-inline: 1.142857em;
+  font-size: 0.875em;
+  line-height: 1.4;
+  color: var(--anwyn-form-error);
+  transition:
+    opacity 200ms ease,
+    translate 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.25em;
+  }
+}
+
+.anwyn-form-summary {
+  font-size: 0.875em;
+  line-height: 1.4;
+  color: var(--anwyn-form-error);
+}
+.anwyn-form-summary:empty {
+  position: absolute;
+}
+.anwyn-form-summary > p,
+.anwyn-form-summary > ul {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-form-summary > ul {
+  margin-inline-start: 0.6em;
+}
+.anwyn-form-summary li {
+  display: inline;
+  margin-inline-end: 0.75em;
+}
+.anwyn-form-summary button {
+  display: inline;
+  margin: 0;
+  padding: 0.25em 0;
+  border: 0;
+  border-radius: 0.2em;
+  background: none;
+  color: var(--anwyn-form-colour);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.anwyn-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+}
+.anwyn-form-row > :last-child {
+  margin-inline-start: auto;
+}
+.anwyn-form-button,
+.anwyn-form-back {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  max-width: 100%;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0.25em 1.5em;
+  border: 0;
+  border-radius: 100vmax;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-form-button {
+  overflow: hidden;
+  background: var(--anwyn-form-colour);
+  color: var(--anwyn-form-ink);
+  transition:
+    background-color 200ms ease,
+    scale 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-form-button:not([aria-disabled="true"]):active {
+  scale: 0.97;
+}
+.anwyn-form-button[aria-disabled="true"] {
+  cursor: default;
+}
+.anwyn-form-button[data-anwyn-status="sent"] {
+  background: var(--anwyn-form-success);
+}
+/* One line while the width is on its way. */
+.anwyn-form-button > span {
+  white-space: nowrap;
+}
+.anwyn-form-back {
+  background: var(--anwyn-form-bed);
+  color: var(--anwyn-form-colour);
+}
+.anwyn-form-button:focus-visible,
+.anwyn-form-back:focus-visible,
+.anwyn-form-summary button:focus-visible {
+  outline: 2px solid var(--anwyn-form-colour);
+  outline-offset: 2px;
+}
+
+.anwyn-form-ring {
+  flex: none;
+  width: 0.875em;
+  height: 0.875em;
+  border: 1.5px solid;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: anwyn-form-turn 0.8s linear infinite;
+}
+@keyframes anwyn-form-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+.anwyn-form-tick {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-form-tick > path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 360ms cubic-bezier(0.5, 0, 0.2, 1) 120ms;
+
+  @starting-style {
+    stroke-dashoffset: 1;
+  }
+}
+
+.anwyn-form-sent {
+  transition: opacity 320ms ease 100ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.anwyn-form-count {
+  display: grid;
+  gap: 0.5em;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+  color: var(--anwyn-form-quiet);
+}
+.anwyn-form-line {
+  height: 1px;
+  background: var(--anwyn-form-bed);
+}
+.anwyn-form-line > span {
+  display: block;
+  height: 100%;
+  background: var(--anwyn-form-colour);
+  transform-origin: 0 50%;
+  transition: scale 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-form-line > span:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+
+@media (pointer: coarse) {
+  .anwyn-form-button,
+  .anwyn-form-back {
+    min-height: max(2.75em, 44px);
+    min-width: 44px;
+  }
+  .anwyn-form-summary li {
+    display: flex;
+  }
+  .anwyn-form-summary button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-form-note,
+  .anwyn-form-button,
+  .anwyn-form-tick > path,
+  .anwyn-form-sent,
+  .anwyn-form-line > span {
+    transition: none !important;
+  }
+  .anwyn-form-ring {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-form-button,
+  .anwyn-form-back {
+    border: 1px solid ButtonText;
+  }
+  .anwyn-form-line > span {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

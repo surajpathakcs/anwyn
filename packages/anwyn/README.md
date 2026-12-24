@@ -151,6 +151,92 @@ import "anwyn/crop.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/crop)
 
+### Fields
+
+The two fields a browser does worst. A text area that is always as tall as its words, and a number you can type, step, hold or drag by its label.
+
+```tsx
+import { NumberField, TextArea } from "anwyn/fields";
+import "anwyn/fields.css";
+
+<NumberField label="Nights" name="nights" defaultValue={3} min={1} max={28} />
+<TextArea label="Anything we should know?" name="note" maxLength={300} count />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/fields)
+
+### Form
+
+Takes a mistake to its field, and shows the sending: the button says what is going on and can't send twice. It asks the browser's own rules, so any field works in it, and it can go in steps.
+
+```tsx
+import { Form, FormButton } from "anwyn/form";
+import "anwyn/form.css";
+
+<Form onSubmit={send} sent={<p>Thank you.</p>}>
+  <Input label="Email" name="email" type="email" required />
+  <FormButton>Send</FormButton>
+</Form>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/form)
+
+### Headline
+
+Big words that arrive, line by line, from behind their own edge. Before and after, it is ordinary text that wraps anew at any width.
+
+```tsx
+import { Headline } from "anwyn/headline";
+import "anwyn/headline.css";
+
+<Headline as="h1">
+  A small house on Skye, where the <em>kettle</em> is always on.
+</Headline>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/headline)
+
+### Peek
+
+A list of work. Point at a line and its picture comes to your hand; go down the list and the pictures slide by. On a phone each line has a small picture instead.
+
+```tsx
+import { Peek } from "anwyn/peek";
+import "anwyn/peek.css";
+
+<Peek label="Work" items={[{ id: "ridge", title: "Cloud on the ridge", href: "/ridge", image }]} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/peek)
+
+### Gallery
+
+A wall of photos in their own shapes, with nothing cropped away. Choose a kind and the ones that stay glide to their new places.
+
+```tsx
+import { Gallery } from "anwyn/gallery";
+import "anwyn/gallery.css";
+
+<Gallery photos={photos} layout="rows" onSelect={(photo) => open(photo)} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/gallery)
+
+### Board
+
+Cards in columns. Carry one by mouse, finger or keys, and the board makes room for it.
+
+```tsx
+import { Board } from "anwyn/board";
+import "anwyn/board.css";
+
+<Board label="Jobs" columns={columns} onChange={setColumns} keyOf={(job) => job.id} nameOf={(job) => job.title}>
+  {(job) => job.title}
+</Board>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/board)
+
 ### Counter
 
 Digits that roll like the wheels of a counter, up as the number grows and down as it shrinks. It writes any currency, unit or language the browser knows.

@@ -1,1 +1,347 @@
 @import "../internal/theme.css";
+
+/* Registered, so the two sides of the chips' mark can move at their own pace. */
+@property --anwyn-gallery-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --anwyn-gallery-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-gallery) {
+  --anwyn-gallery-colour: #262421;
+  --anwyn-gallery-ink: #fbfaf6;
+  --anwyn-gallery-quiet: #6a665e;
+  --anwyn-gallery-bed: rgb(38 36 33 / 0.065);
+
+  @variant anwyn-dark {
+    --anwyn-gallery-colour: #eae7df;
+    --anwyn-gallery-ink: #1b1a17;
+    --anwyn-gallery-quiet: #a19d94;
+    --anwyn-gallery-bed: rgb(234 231 223 / 0.09);
+  }
+}
+@layer base {
+  .anwyn-gallery {
+    --anwyn-gallery-radius: 0.75em;
+    min-width: 0;
+    font-size: 0.9375rem;
+  }
+  .anwyn-gallery-chips {
+    margin-bottom: 1.25em;
+  }
+}
+
+.anwyn-gallery-chips {
+  --lead: 240ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  --follow: 460ms cubic-bezier(0.45, 0, 0.1, 1);
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 100vmax;
+  background: var(--anwyn-gallery-bed);
+}
+.anwyn-gallery-chips::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-gallery-chips:is([data-anwyn-under], [data-anwyn-more]) {
+  --from: #000;
+  --to: #000;
+  --way: to right;
+  mask-image: linear-gradient(var(--way), var(--from), #000 2em, #000 calc(100% - 2em), var(--to));
+}
+.anwyn-gallery-chips[data-anwyn-under] {
+  --from: rgb(0 0 0 / 0.2);
+}
+.anwyn-gallery-chips[data-anwyn-more] {
+  --to: rgb(0 0 0 / 0.2);
+}
+.anwyn-gallery-chips:is([data-anwyn-under], [data-anwyn-more]):dir(rtl) {
+  --way: to left;
+}
+.anwyn-gallery-chips[data-anwyn-going="right"] {
+  transition:
+    --anwyn-gallery-right var(--lead),
+    --anwyn-gallery-left var(--follow);
+}
+.anwyn-gallery-chips[data-anwyn-going="left"] {
+  transition:
+    --anwyn-gallery-left var(--lead),
+    --anwyn-gallery-right var(--follow);
+}
+.anwyn-gallery-chips > button,
+.anwyn-gallery-mark > span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-height: 2.5em;
+  margin: 0;
+  padding: 0 1.1em;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.anwyn-gallery-chips > button {
+  border-radius: 100vmax;
+  color: var(--anwyn-gallery-quiet);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-gallery-chips > button:hover {
+  color: var(--anwyn-gallery-colour);
+}
+.anwyn-gallery-chips > button:focus-visible {
+  outline: 2px solid var(--anwyn-gallery-colour);
+  outline-offset: -4px;
+}
+.anwyn-gallery-chips > button[aria-checked="true"]:focus-visible {
+  outline-color: var(--anwyn-gallery-ink);
+}
+.anwyn-gallery-chips:not([data-anwyn-placed]) > button[aria-checked="true"] {
+  background: var(--anwyn-gallery-colour);
+  color: var(--anwyn-gallery-ink);
+}
+.anwyn-gallery-count {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.anwyn-gallery-mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: none;
+  width: max-content;
+  background: var(--anwyn-gallery-colour);
+  color: var(--anwyn-gallery-ink);
+  pointer-events: none;
+  clip-path: inset(3px var(--anwyn-gallery-right) 3px var(--anwyn-gallery-left) round 100vmax);
+}
+/* The words lie where the buttons' do, from either side. */
+.anwyn-gallery-mark:dir(rtl) {
+  inset: 0 0 0 auto;
+}
+.anwyn-gallery-chips[data-anwyn-placed] > .anwyn-gallery-mark {
+  display: flex;
+}
+
+/* Before the script: a flex wall close to the one that follows. */
+.anwyn-gallery-wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--anwyn-gallery-gap);
+}
+.anwyn-gallery[data-anwyn-layout="columns"] > .anwyn-gallery-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--anwyn-gallery-size)), 1fr));
+}
+.anwyn-gallery-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: calc(var(--anwyn-gallery-ratio) * 100) 1 calc(var(--anwyn-gallery-ratio) * var(--anwyn-gallery-size));
+  min-width: 0;
+  max-width: calc(var(--anwyn-gallery-ratio) * var(--anwyn-gallery-size) * 1.25);
+  margin: 0;
+}
+.anwyn-gallery-wall:not([data-anwyn-placed]) > [data-anwyn-off] {
+  display: none;
+}
+.anwyn-gallery[data-anwyn-layout="columns"] > .anwyn-gallery-wall > .anwyn-gallery-tile {
+  max-width: none;
+}
+.anwyn-gallery-wall[data-anwyn-placed] {
+  position: relative;
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  transition: height 560ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-gallery > .anwyn-gallery-wall[data-anwyn-placed] > .anwyn-gallery-tile {
+  --move: 560ms cubic-bezier(0.2, 0.9, 0.2, 1) var(--anwyn-gallery-wait, 0ms);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  max-width: none;
+  transition:
+    translate var(--move),
+    width var(--move),
+    height var(--move),
+    opacity 200ms ease 120ms,
+    scale 360ms cubic-bezier(0.2, 0.9, 0.2, 1) 120ms,
+    visibility 0s;
+}
+.anwyn-gallery > .anwyn-gallery-wall[data-anwyn-placed] > [data-anwyn-jump] {
+  transition:
+    opacity 200ms ease 120ms,
+    scale 360ms cubic-bezier(0.2, 0.9, 0.2, 1) 120ms,
+    visibility 0s;
+}
+.anwyn-gallery > .anwyn-gallery-wall[data-anwyn-placed] > [data-anwyn-gone] {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.92;
+  pointer-events: none;
+  transition:
+    translate var(--move),
+    width var(--move),
+    height var(--move),
+    opacity 200ms ease,
+    scale 200ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-gallery > .anwyn-gallery-wall[data-anwyn-still],
+.anwyn-gallery > .anwyn-gallery-wall[data-anwyn-still] > .anwyn-gallery-tile {
+  transition: none;
+}
+
+.anwyn-gallery-frame {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: var(--anwyn-gallery-ratio);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anwyn-gallery-radius);
+  background: var(--anwyn-gallery-bed);
+  font: inherit;
+  color: var(--anwyn-gallery-quiet);
+}
+.anwyn-gallery-wall[data-anwyn-placed] .anwyn-gallery-frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+button.anwyn-gallery-frame {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.anwyn-gallery-frame:focus-visible {
+  outline: 2px solid var(--anwyn-gallery-colour);
+  outline-offset: 2px;
+}
+.anwyn-gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 320ms ease,
+    scale 560ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-gallery-frame:is([data-anwyn-state="waiting"], [data-anwyn-state="failed"]) .anwyn-gallery-img {
+  opacity: 0;
+}
+.anwyn-gallery-alt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  padding: 0.75em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.anwyn-gallery-tile > figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 2.5em 0.9em 0.8em;
+  border-radius: 0 0 var(--anwyn-gallery-radius) var(--anwyn-gallery-radius);
+  background: linear-gradient(transparent, rgb(12 11 9 / 0.7));
+  color: #fff;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  translate: 0 0.5em;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    translate 200ms ease;
+}
+.anwyn-gallery-tile:focus-within > figcaption {
+  opacity: 1;
+  translate: 0;
+  transition-duration: 240ms, 420ms;
+}
+@media (hover: hover) {
+  .anwyn-gallery-tile:hover .anwyn-gallery-img {
+    scale: 1.03;
+  }
+  .anwyn-gallery-tile:hover > figcaption {
+    opacity: 1;
+    translate: 0;
+    transition-duration: 240ms, 420ms;
+  }
+}
+/* On touch with nothing to press: one quiet line under the photo. */
+.anwyn-gallery[data-anwyn-below] .anwyn-gallery-tile > figcaption {
+  position: static;
+  flex: none;
+  height: 2.25em;
+  padding: 0.4em 0.1em 0;
+  background: none;
+  color: var(--anwyn-gallery-quiet);
+  font-size: 0.875em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 1;
+  translate: none;
+}
+
+@media (pointer: coarse) {
+  .anwyn-gallery-chips > button,
+  .anwyn-gallery-mark > span {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-gallery-chips,
+  .anwyn-gallery .anwyn-gallery-wall,
+  .anwyn-gallery .anwyn-gallery-wall > .anwyn-gallery-tile,
+  .anwyn-gallery .anwyn-gallery-img,
+  .anwyn-gallery .anwyn-gallery-tile > figcaption {
+    transition: none !important;
+  }
+  .anwyn-gallery .anwyn-gallery-img {
+    scale: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-gallery-chips > button[aria-checked="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .anwyn-gallery-chips > .anwyn-gallery-mark {
+    display: none !important;
+  }
+  .anwyn-gallery-frame {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-gallery-tile > figcaption {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

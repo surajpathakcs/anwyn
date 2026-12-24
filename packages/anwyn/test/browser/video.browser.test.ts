@@ -38,7 +38,8 @@ describe("video in a real browser", () => {
   let server: Awaited<ReturnType<typeof startServer>>;
   before(async () => {
     server = await startServer();
-    browser = await launch();
+    // With no limit on frames, a playing film can starve everything else that moves.
+    browser = await launch({ frameLimit: true });
   });
   after(async () => {
     await browser.close();

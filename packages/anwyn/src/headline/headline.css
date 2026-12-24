@@ -1,1 +1,55 @@
-@import "../internal/theme.css";
+/*
+ * Anwyn · Headline. The words are split only while they arrive; before and after, it's ordinary text.
+ * All colour is currentColor, so there is no theme.
+ */
+@layer base {
+  .anwyn-headline {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+/* Letters drawn one by one can't kern, so they never do: nothing moves when the split goes. */
+.anwyn-headline[data-anwyn-by="letter"] {
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+.anwyn-headline-c {
+  display: contents;
+}
+.anwyn-headline-w,
+.anwyn-headline-i {
+  display: inline-block;
+  max-width: 100%;
+  /* A link's underline doesn't pass into an inline-block by itself. */
+  text-decoration: inherit;
+}
+
+/* The mask: a clip takes no room, and reaches far enough for g, y and accents at a tight line height. */
+.anwyn-headline[data-anwyn-effect="rise"] .anwyn-headline-w {
+  clip-path: inset(-0.3em -0.2em);
+}
+
+/* Hidden before the script, only when one will run and movement is welcome. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .anwyn-headline[data-anwyn-state="waiting"] {
+    opacity: 0;
+  }
+  .anwyn-headline[data-anwyn-state="waiting"][data-anwyn-effect="ink"] {
+    opacity: 0.2;
+  }
+  /* The safety, for a script that never comes. */
+  .anwyn-headline[data-anwyn-state="waiting"]:not([data-anwyn-live]) {
+    animation: anwyn-headline-show 0s 3s forwards;
+  }
+  .anwyn-headline[data-anwyn-state="waiting"]:focus-within {
+    opacity: 1;
+  }
+}
+
+@keyframes anwyn-headline-show {
+  to {
+    opacity: 1;
+  }
+}
