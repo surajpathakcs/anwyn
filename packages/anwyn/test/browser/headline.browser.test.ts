@@ -60,6 +60,7 @@ describe("headline in a real browser", () => {
       }
     });
     const head = page.locator(".anwyn-headline");
+    await head.scrollIntoViewIfNeeded();
     const box = await head.boundingBox();
     assert.ok(box);
     const clip = { x: box.x, y: box.y - 30, width: box.width, height: box.height + 60 };

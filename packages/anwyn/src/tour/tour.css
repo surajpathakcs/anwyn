@@ -1,0 +1,238 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-tour) {
+  --anwyn-tour-width: 20em;
+  --anwyn-tour-radius: 1em;
+  --anwyn-tour-paper: #fdfcfa;
+  --anwyn-tour-ink: #1f1e1b;
+  --anwyn-tour-quiet: #67635b;
+  --anwyn-tour-edge: rgb(31 30 27 / 0.12);
+  --anwyn-tour-shade: rgb(20 18 15 / 0.55);
+  /* A hairline round the opening, for pages too dark to show the dimness. */
+  --anwyn-tour-rim: transparent;
+
+  @variant anwyn-dark {
+    --anwyn-tour-paper: #232320;
+    --anwyn-tour-ink: #ecebe8;
+    --anwyn-tour-quiet: #a19e96;
+    --anwyn-tour-edge: rgb(255 255 255 / 0.12);
+    --anwyn-tour-shade: rgb(8 8 7 / 0.72);
+    --anwyn-tour-rim: rgb(255 255 255 / 0.22);
+  }
+}
+
+/* The whole window, with nothing of its own to see. */
+.anwyn-tour {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--anwyn-tour-ink);
+  text-align: start;
+}
+.anwyn-tour::backdrop {
+  background: transparent;
+}
+.anwyn-tour[data-press],
+.anwyn-tour[data-anwyn-state="leaving"] {
+  pointer-events: none;
+}
+
+/* One element: its shadow is the dimness, and the inner one softens the opening's edge. */
+.anwyn-tour-light {
+  position: absolute;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 1px var(--anwyn-tour-rim),
+    0 0 0 200vmax var(--anwyn-tour-shade),
+    inset 0 0 6px var(--anwyn-tour-shade);
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+/* Not @starting-style, which would dim afresh when the dialog changes from modal to not. */
+.anwyn-tour[data-anwyn-state="waiting"] > .anwyn-tour-light {
+  opacity: 0;
+}
+.anwyn-tour[data-anwyn-state="leaving"] > .anwyn-tour-light {
+  opacity: 0;
+  transition:
+    left 320ms ease,
+    top 320ms ease,
+    width 320ms ease,
+    height 320ms ease,
+    border-radius 320ms ease,
+    opacity 320ms ease;
+}
+
+.anwyn-tour-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: min(var(--anwyn-tour-width), 100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: var(--anwyn-tour-radius);
+  background: var(--anwyn-tour-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-tour-edge),
+    0 1.5em 3em -1.5em rgb(0 0 0 / 0.45);
+  pointer-events: auto;
+  transition: opacity 200ms ease;
+}
+@media (max-width: 39.99em) {
+  .anwyn-tour-card {
+    width: calc(100% - 24px);
+  }
+}
+.anwyn-tour[data-anwyn-state="waiting"] > .anwyn-tour-card {
+  visibility: hidden;
+  opacity: 0;
+}
+.anwyn-tour[data-anwyn-state="leaving"] > .anwyn-tour-card {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anwyn-tour-body {
+  position: relative;
+  padding: 1.25em;
+  overflow-wrap: anywhere;
+}
+.anwyn-tour-ghost {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.anwyn-tour-body > h2 {
+  margin: 0;
+  padding-inline-end: 2rem;
+  font-size: 1.125em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.anwyn-tour-body > h2:focus {
+  outline: none;
+}
+.anwyn-tour-body > h2:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.anwyn-tour-text {
+  margin-top: 0.4em;
+  color: var(--anwyn-tour-quiet);
+  font-size: 0.9375em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.anwyn-tour-text > * {
+  margin: 0;
+}
+.anwyn-tour-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-top: 1em;
+}
+.anwyn-tour-dots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.375em;
+}
+.anwyn-tour-dots > span {
+  width: 0.375em;
+  height: 0.375em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.2;
+  transition: opacity 200ms ease;
+}
+.anwyn-tour-dots > [data-on] {
+  opacity: 0.8;
+}
+.anwyn-tour-foot > button {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.4em 1.1em;
+  border: 0;
+  border-radius: 2em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375em;
+  cursor: pointer;
+}
+.anwyn-tour-foot > .anwyn-tour-back {
+  box-shadow: inset 0 0 0 1px var(--anwyn-tour-edge);
+}
+.anwyn-tour-foot > .anwyn-tour-next {
+  background: var(--anwyn-tour-ink);
+  color: var(--anwyn-tour-paper);
+}
+.anwyn-tour-close {
+  position: absolute;
+  top: 0.6em;
+  inset-inline-end: 0.6em;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--anwyn-tour-quiet);
+  cursor: pointer;
+}
+.anwyn-tour-close:hover {
+  color: var(--anwyn-tour-ink);
+}
+.anwyn-tour-body button:focus-visible {
+  outline: 2px solid var(--anwyn-tour-ink);
+  outline-offset: 2px;
+}
+.anwyn-tour-close > svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-tour-light,
+  .anwyn-tour[data-anwyn-state="leaving"] > .anwyn-tour-light {
+    transition: opacity 200ms ease;
+  }
+  .anwyn-tour-dots > span {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-tour-light {
+    outline: 2px solid Highlight;
+  }
+  .anwyn-tour-card {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-tour-dots > span {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,349 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-activity) {
+  --anwyn-activity-colour: #262421;
+  --anwyn-activity-ink: #fbfaf6;
+  --anwyn-activity-quiet: #6a665e;
+  --anwyn-activity-bed: rgb(38 36 33 / 0.065);
+  --anwyn-activity-shade-1: #cfd8c8;
+  --anwyn-activity-shade-2: #a3b79c;
+  --anwyn-activity-shade-3: #6f8f6e;
+  --anwyn-activity-shade-4: #3f6b4f;
+
+  @variant anwyn-dark {
+    --anwyn-activity-colour: #eae7df;
+    --anwyn-activity-ink: #1b1a17;
+    --anwyn-activity-quiet: #a19d94;
+    --anwyn-activity-bed: rgb(234 231 223 / 0.09);
+    --anwyn-activity-shade-1: #2b3a2f;
+    --anwyn-activity-shade-2: #3f5a46;
+    --anwyn-activity-shade-3: #5f8568;
+    --anwyn-activity-shade-4: #8fbf9c;
+  }
+}
+@layer base {
+  .anwyn-activity {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    color: var(--anwyn-activity-colour);
+    line-height: 1.4;
+    text-align: start;
+  }
+}
+
+.anwyn-activity-frame {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+/* Its rows are the table's: a month line of 1.25em, then seven of 0.9375em. */
+.anwyn-activity-side {
+  flex: none;
+  padding-block-start: 1.25em;
+  padding-inline-end: 0.375em;
+  color: var(--anwyn-activity-quiet);
+}
+.anwyn-activity-side > span {
+  display: flex;
+  align-items: center;
+  height: 0.9375em;
+}
+.anwyn-activity-side > span > span {
+  font-size: 0.6875em;
+  line-height: 1;
+  opacity: 0;
+}
+.anwyn-activity-side > [data-anwyn-written] > span,
+.anwyn-activity-side > [data-anwyn-lit] > span {
+  opacity: 1;
+}
+.anwyn-activity [data-anwyn-lit] {
+  color: var(--anwyn-activity-colour);
+}
+
+.anwyn-activity-scroll {
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.anwyn-activity-scroll[data-anwyn-under] {
+  mask-image: linear-gradient(to right, transparent, #000 2em);
+}
+.anwyn-activity-scroll[data-anwyn-more] {
+  mask-image: linear-gradient(to left, transparent, #000 2em);
+}
+.anwyn-activity-scroll[data-anwyn-under][data-anwyn-more] {
+  mask-image: linear-gradient(to right, transparent, #000 2em, #000 calc(100% - 2em), transparent);
+}
+.anwyn-activity-scroll:dir(rtl)[data-anwyn-under]:not([data-anwyn-more]) {
+  mask-image: linear-gradient(to left, transparent, #000 2em);
+}
+.anwyn-activity-scroll:dir(rtl)[data-anwyn-more]:not([data-anwyn-under]) {
+  mask-image: linear-gradient(to right, transparent, #000 2em);
+}
+/* Whole months only: nothing to fade, and nothing to swipe. */
+.anwyn-activity[data-anwyn-narrow] .anwyn-activity-scroll {
+  overflow: hidden;
+  mask-image: none;
+}
+
+.anwyn-activity-grid {
+  width: max-content;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  /* A finger slides from day to day, and up or down still scrolls the page. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Where the year scrolls sideways, a swipe has to move it. */
+.anwyn-activity:not([data-anwyn-narrow]) :is([data-anwyn-under], [data-anwyn-more]) > .anwyn-activity-grid {
+  touch-action: auto;
+}
+.anwyn-activity-grid :is(th, td) {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+}
+.anwyn-activity-grid thead :is(th, td) {
+  width: 0.9375em;
+  height: 1.25em;
+}
+.anwyn-activity-grid thead td,
+.anwyn-activity-grid tbody th {
+  width: 0;
+}
+.anwyn-activity-grid thead span {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0.1364em;
+  color: var(--anwyn-activity-quiet);
+  font-size: 0.6875em;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.anwyn-activity-grid thead span[data-anwyn-lit] {
+  color: var(--anwyn-activity-colour);
+}
+.anwyn-activity-grid tbody td {
+  width: 0.9375em;
+  min-width: 0.9375em;
+  height: 0.9375em;
+}
+.anwyn-activity :where(a, button).anwyn-activity-day {
+  display: block;
+  position: relative;
+  width: 0.9375em;
+  height: 0.9375em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-activity-day {
+  outline: none;
+}
+.anwyn-activity-day::before {
+  content: "";
+  position: absolute;
+  inset: 0.09375em;
+  border-radius: 0.1875em;
+  background: var(--anwyn-activity-bed);
+}
+.anwyn-activity [data-anwyn-shade="1"]::before,
+.anwyn-activity i[data-anwyn-shade="1"] {
+  background: var(--anwyn-activity-shade-1);
+}
+.anwyn-activity [data-anwyn-shade="2"]::before,
+.anwyn-activity i[data-anwyn-shade="2"] {
+  background: var(--anwyn-activity-shade-2);
+}
+.anwyn-activity [data-anwyn-shade="3"]::before,
+.anwyn-activity i[data-anwyn-shade="3"] {
+  background: var(--anwyn-activity-shade-3);
+}
+.anwyn-activity [data-anwyn-shade="4"]::before,
+.anwyn-activity i[data-anwyn-shade="4"] {
+  background: var(--anwyn-activity-shade-4);
+}
+.anwyn-activity-day[data-anwyn-on]::before {
+  box-shadow: 0 0 0 1.5px var(--anwyn-activity-colour);
+}
+.anwyn-activity-day:focus-visible::before {
+  outline: 2px solid var(--anwyn-activity-colour);
+  outline-offset: 2px;
+}
+
+/* The tide: by week, once. */
+.anwyn-activity[data-anwyn-state="waiting"] .anwyn-activity-day::before {
+  opacity: 0;
+  scale: 0.4;
+}
+.anwyn-activity[data-anwyn-state="tide"] .anwyn-activity-day::before {
+  transition:
+    opacity 360ms ease,
+    scale 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: calc(var(--w) * var(--anwyn-activity-each));
+}
+
+.anwyn-activity-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+  margin-block-start: 0.5em;
+}
+.anwyn-activity-pages {
+  display: none;
+  gap: 0.25em;
+}
+.anwyn-activity[data-anwyn-narrow] .anwyn-activity-pages {
+  display: flex;
+}
+.anwyn-activity-pages > button {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5em;
+  background: var(--anwyn-activity-bed);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.anwyn-activity-pages > button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.anwyn-activity-pages > button:focus-visible {
+  outline: 2px solid var(--anwyn-activity-colour);
+  outline-offset: 2px;
+}
+.anwyn-activity-pages svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-activity-pages > button:dir(rtl) svg {
+  scale: -1 1;
+}
+.anwyn-activity-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.1875em;
+  margin-inline-start: auto;
+  color: var(--anwyn-activity-quiet);
+}
+.anwyn-activity-legend > span {
+  margin-inline: 0.25em;
+  font-size: 0.6875em;
+}
+.anwyn-activity-legend > i {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 0.1875em;
+  background: var(--anwyn-activity-bed);
+}
+.anwyn-activity-summary {
+  margin: 0.5em 0 0;
+  color: var(--anwyn-activity-quiet);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.anwyn-activity-tip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(18em, 100vw - 16px);
+  height: max-content;
+  margin: 0;
+  padding: 0.375em 0.625em;
+  border: 0;
+  border-radius: 0.5em;
+  overflow: hidden;
+  background: var(--anwyn-activity-colour);
+  color: var(--anwyn-activity-ink);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.anwyn-activity-tip[data-anwyn-on] {
+  opacity: 1;
+  transition:
+    opacity 160ms ease,
+    translate 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@media (pointer: coarse) {
+  .anwyn-activity-pages > button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-activity .anwyn-activity-day::before,
+  .anwyn-activity-tip,
+  .anwyn-activity-tip[data-anwyn-on] {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-activity .anwyn-activity-day::before,
+  .anwyn-activity-legend > i {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .anwyn-activity [data-anwyn-shade="1"]::before,
+  .anwyn-activity i[data-anwyn-shade="1"] {
+    background: color-mix(in srgb, CanvasText 30%, Canvas);
+  }
+  .anwyn-activity [data-anwyn-shade="2"]::before,
+  .anwyn-activity i[data-anwyn-shade="2"] {
+    background: color-mix(in srgb, CanvasText 55%, Canvas);
+  }
+  .anwyn-activity [data-anwyn-shade="3"]::before,
+  .anwyn-activity i[data-anwyn-shade="3"] {
+    background: color-mix(in srgb, CanvasText 75%, Canvas);
+  }
+  .anwyn-activity [data-anwyn-shade="4"]::before,
+  .anwyn-activity i[data-anwyn-shade="4"] {
+    background: CanvasText;
+  }
+  .anwyn-activity .anwyn-activity-day[data-anwyn-on]::before {
+    outline: 2px solid Highlight;
+  }
+  .anwyn-activity-tip {
+    border: 1px solid CanvasText;
+  }
+}

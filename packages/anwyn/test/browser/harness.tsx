@@ -1,5 +1,5 @@
 import { createRoot, type Root } from "react-dom/client";
-import { createElement, useState, type ComponentType, type ReactNode } from "react";
+import { createElement, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import {
   Button,
   ExpandButton,
@@ -45,6 +45,12 @@ import { Stage as HeadlineStage } from "./headline.stage";
 import { Stage as PeekStage } from "./peek.stage";
 import { Stage as GalleryStage } from "./gallery.stage";
 import { Stage as BoardStage } from "./board.stage";
+import { Stage as TourStage } from "./tour.stage";
+import { Stage as SignatureStage } from "./signature.stage";
+import { Stage as SidebarStage } from "./sidebar.stage";
+import { Stage as ApproachStage } from "./approach.stage";
+import { Stage as SidewaysStage } from "./sideways.stage";
+import { Stage as ActivityStage } from "./activity.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -192,6 +198,12 @@ const pieces = {
   peek: PeekStage,
   gallery: GalleryStage,
   board: BoardStage,
+  tour: TourStage,
+  signature: SignatureStage,
+  sidebar: SidebarStage,
+  approach: ApproachStage,
+  sideways: SidewaysStage,
+  activity: ActivityStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,
@@ -380,6 +392,12 @@ function unmount(): void {
   document.getElementById("article-host")?.remove();
 }
 
+/** Says when the piece's own effects have run: a parent's come after its children's. */
+function Started({ then, children }: { then: () => void; children: ReactNode }): ReactNode {
+  useEffect(then, [then]);
+  return children;
+}
+
 async function mount(name: string, props?: Record<string, unknown>, options: MountOptions = {}): Promise<void> {
   unmount();
   const stage = document.getElementById("stage");
@@ -390,7 +408,10 @@ async function mount(name: string, props?: Record<string, unknown>, options: Mou
   // Functions can't cross from the test into the page, so the confirming buttons get theirs here.
   if (name === "slide-button" || name === "hold-button") resolved.onConfirm = () => undefined;
   root = createRoot(stage);
-  root.render(createElement(Piece, resolved));
+  const own = root;
+  const started = new Promise<void>((then) =>
+    own.render(<Started then={then}>{createElement(Piece, resolved)}</Started>),
+  );
   if (name === "reading-line") {
     const host = document.createElement("div");
     host.id = "article-host";
@@ -408,6 +429,8 @@ async function mount(name: string, props?: Record<string, unknown>, options: Mou
       </article>,
     );
   }
+  // Until then a piece hears nothing, and on a busy machine that can take a while.
+  await started;
   await new Promise<void>((r) => requestAnimationFrame(() => r()));
   if (options.scrollIntoView ?? true) {
     const rect = stage.getBoundingClientRect();

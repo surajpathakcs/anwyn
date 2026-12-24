@@ -1,0 +1,262 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-signature) {
+  --anwyn-signature-colour: #262421;
+  --anwyn-signature-quiet: #6a665e;
+  --anwyn-signature-bed: rgb(38 36 33 / 0.065);
+  --anwyn-signature-edge: rgb(38 36 33 / 0.16);
+  --anwyn-signature-error: #a8452f;
+  --anwyn-signature-radius: 0.875em;
+  --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
+
+  @variant anwyn-dark {
+    --anwyn-signature-colour: #eae7df;
+    --anwyn-signature-quiet: #a19d94;
+    --anwyn-signature-bed: rgb(234 231 223 / 0.09);
+    --anwyn-signature-edge: rgb(234 231 223 / 0.2);
+    --anwyn-signature-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-signature {
+    position: relative;
+    min-width: 0;
+    /* Any smaller, and iPhones zoom in on the typed field. */
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-signature-colour);
+  }
+}
+.anwyn-signature[data-anwyn-disabled] {
+  opacity: 0.5;
+}
+.anwyn-signature-label {
+  margin-block-end: 0.625em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.anwyn-signature-bed {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  border-radius: var(--anwyn-signature-radius);
+  background: var(--anwyn-signature-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-signature-edge);
+  outline: none;
+}
+.anwyn-signature-bed[data-anwyn-invalid] {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-signature-error);
+}
+.anwyn-signature-bed:focus-visible {
+  outline: 2px solid var(--anwyn-signature-ring, currentColor);
+  outline-offset: 3px;
+}
+.anwyn-signature-rule,
+.anwyn-signature-pad {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.anwyn-signature-rule {
+  fill: none;
+  stroke: var(--anwyn-signature-edge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.anwyn-signature-rule path {
+  vector-effect: non-scaling-stroke;
+}
+.anwyn-signature-pad {
+  overflow: hidden;
+  border-radius: inherit;
+  fill: currentColor;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-signature[data-anwyn-disabled] :is(.anwyn-signature-pad, button, input) {
+  cursor: not-allowed;
+}
+.anwyn-signature-leaving {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: anwyn-signature-leave 300ms ease-in forwards;
+}
+@keyframes anwyn-signature-leave {
+  to {
+    stroke-dashoffset: 1.01;
+  }
+}
+.anwyn-signature-hint {
+  position: absolute;
+  inset-inline: 1em;
+  inset-block-start: 76%;
+  overflow: hidden;
+  font-size: 0.875em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--anwyn-signature-quiet);
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.anwyn-signature-bed[data-anwyn-drawing] > .anwyn-signature-hint {
+  opacity: 0;
+}
+/* It stands on the line. */
+.anwyn-signature-typed {
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: 28%;
+  box-sizing: border-box;
+  width: 76%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25em;
+  outline: none;
+  background: none;
+  color: inherit;
+  font-family: var(--anwyn-signature-font);
+  font-size: 2em;
+  line-height: 1.5;
+  text-align: center;
+}
+.anwyn-signature-typed::placeholder {
+  color: var(--anwyn-signature-quiet);
+  font-family: inherit;
+  font-size: 0.6em;
+}
+.anwyn-signature-typed:focus-visible {
+  outline: 2px solid var(--anwyn-signature-ring, currentColor);
+  outline-offset: 3px;
+}
+.anwyn-signature-tools {
+  position: absolute;
+  inset-block-start: 0.25em;
+  inset-inline-end: 0.25em;
+  display: flex;
+}
+.anwyn-signature-tool,
+.anwyn-signature-swap {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--anwyn-signature-quiet);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-signature-tool {
+  display: grid;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  padding: 0;
+  border-radius: 50%;
+}
+.anwyn-signature-tool svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-signature-tool:hover,
+.anwyn-signature-swap:hover {
+  color: var(--anwyn-signature-colour);
+}
+.anwyn-signature-tool[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+.anwyn-signature-tool:focus-visible,
+.anwyn-signature-swap:focus-visible {
+  outline: 2px solid var(--anwyn-signature-ring, currentColor);
+  outline-offset: 0;
+}
+.anwyn-signature-below {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0 1em;
+  font-size: 0.875em;
+}
+.anwyn-signature-message {
+  flex: 1 1 10em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.anwyn-signature-swap {
+  padding: 0.5em 0.25em;
+  border-radius: 0.375em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.anwyn-signature-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-signature-error);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-signature-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-signature-error > div {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 1.142857em 0;
+}
+.anwyn-signature-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+
+@media (pointer: coarse) {
+  .anwyn-signature-tool {
+    width: 44px;
+    height: 44px;
+  }
+  .anwyn-signature-swap {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-signature * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-signature-bed {
+    outline: 1px solid FieldText;
+    outline-offset: -1px;
+  }
+  .anwyn-signature-rule {
+    stroke: FieldText;
+  }
+}

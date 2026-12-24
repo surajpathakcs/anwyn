@@ -1,0 +1,193 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-sideways) {
+  --anwyn-sideways-colour: #262421;
+  --anwyn-sideways-line: rgb(38 36 33 / 0.14);
+  --anwyn-sideways-gap: 1.5rem;
+  --anwyn-sideways-pad: max(1.5rem, (100vw - 72rem) / 2);
+  --dir: 1;
+
+  @variant anwyn-dark {
+    --anwyn-sideways-colour: #eae7df;
+    --anwyn-sideways-line: rgb(234 231 223 / 0.18);
+  }
+}
+:where(.anwyn-sideways:dir(rtl)) {
+  --dir: -1;
+}
+@layer base {
+  .anwyn-sideways {
+    color: var(--anwyn-sideways-colour);
+  }
+}
+
+.anwyn-sideways {
+  position: relative;
+  min-width: 0;
+}
+.anwyn-sideways-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 1.5rem;
+}
+.anwyn-sideways-heading {
+  padding-inline: var(--anwyn-sideways-pad);
+}
+
+/* As it comes, and on the server: an ordinary sideways scroller. */
+.anwyn-sideways-view {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--anwyn-sideways-pad);
+  scrollbar-width: none;
+}
+.anwyn-sideways-view::-webkit-scrollbar {
+  display: none;
+}
+.anwyn-sideways-view:focus-visible {
+  outline: 2px solid var(--anwyn-sideways-colour);
+  outline-offset: -2px;
+}
+.anwyn-sideways-track {
+  display: flex;
+  gap: var(--anwyn-sideways-gap);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.25rem var(--anwyn-sideways-pad);
+  list-style: none;
+}
+.anwyn-sideways-stop {
+  flex: none;
+  max-width: 85cqw;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.anwyn-sideways-progress {
+  height: 1px;
+  margin-inline: var(--anwyn-sideways-pad);
+  background: var(--anwyn-sideways-line);
+}
+.anwyn-sideways-progress > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+}
+.anwyn-sideways-progress > span:dir(rtl) {
+  transform-origin: right;
+}
+.anwyn-sideways[data-anwyn-fits] > .anwyn-sideways-stage > .anwyn-sideways-progress {
+  visibility: hidden;
+}
+
+/* The page's scroll carries the track. */
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) {
+  height: calc(100svh + var(--anwyn-sideways-run, 0px));
+}
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) > .anwyn-sideways-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) > .anwyn-sideways-stage > * {
+  flex: none;
+}
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) .anwyn-sideways-view {
+  /* Clipped, not hidden: the browser can't scroll it behind our back. */
+  overflow: visible;
+  overflow-x: clip;
+  scroll-snap-type: none;
+  touch-action: pan-y;
+}
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) .anwyn-sideways-stop {
+  max-width: none;
+}
+.anwyn-sideways:is([data-anwyn-state="css"], [data-anwyn-state="js"]) [data-anwyn-drift] {
+  scale: 1.08;
+}
+
+@media screen {
+  @supports (animation-timeline: view()) {
+    .anwyn-sideways[data-anwyn-state="css"] {
+      view-timeline: --anwyn-sideways block;
+    }
+    .anwyn-sideways[data-anwyn-state="css"] .anwyn-sideways-track,
+    .anwyn-sideways[data-anwyn-state="css"] [data-anwyn-drift],
+    .anwyn-sideways[data-anwyn-state="css"] .anwyn-sideways-progress > span {
+      animation-name: anwyn-sideways-travel;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --anwyn-sideways;
+      animation-range: contain 0% contain 100%;
+    }
+    .anwyn-sideways[data-anwyn-state="css"] [data-anwyn-drift] {
+      animation-name: anwyn-sideways-drift;
+    }
+    .anwyn-sideways[data-anwyn-state="css"] .anwyn-sideways-progress > span {
+      animation-name: anwyn-sideways-fill;
+    }
+  }
+}
+@keyframes anwyn-sideways-travel {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(var(--dir) * -1 * var(--anwyn-sideways-distance)) 0;
+  }
+}
+@keyframes anwyn-sideways-drift {
+  from {
+    translate: var(--anwyn-sideways-from) 0;
+  }
+  to {
+    translate: var(--anwyn-sideways-to) 0;
+  }
+}
+@keyframes anwyn-sideways-fill {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@media print {
+  .anwyn-sideways {
+    height: auto !important;
+  }
+  .anwyn-sideways > .anwyn-sideways-stage {
+    position: static !important;
+    height: auto !important;
+  }
+  .anwyn-sideways .anwyn-sideways-view {
+    overflow: visible !important;
+  }
+  .anwyn-sideways .anwyn-sideways-track {
+    flex-wrap: wrap;
+    width: auto;
+    translate: none !important;
+  }
+  .anwyn-sideways .anwyn-sideways-stop {
+    max-width: 100%;
+  }
+  .anwyn-sideways-progress {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-sideways-progress > span {
+    background: CanvasText;
+  }
+}

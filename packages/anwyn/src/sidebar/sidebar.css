@@ -1,0 +1,543 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-sidebar) {
+  --anwyn-sidebar-width: 16em;
+  --anwyn-sidebar-height: 100dvh;
+  --anwyn-sidebar-colour: #262421;
+  --anwyn-sidebar-quiet: #6a665e;
+  --anwyn-sidebar-ground: #f6f4ee;
+  --anwyn-sidebar-card: #fefdfa;
+  --anwyn-sidebar-bed: rgb(38 36 33 / 0.085);
+  --anwyn-sidebar-hover: rgb(38 36 33 / 0.045);
+  --anwyn-sidebar-line: rgb(38 36 33 / 0.13);
+  --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
+
+  @variant anwyn-dark {
+    --anwyn-sidebar-colour: #eae7df;
+    --anwyn-sidebar-quiet: #a19d94;
+    --anwyn-sidebar-ground: #1f1e1b;
+    --anwyn-sidebar-card: #2a2925;
+    --anwyn-sidebar-bed: rgb(234 231 223 / 0.11);
+    --anwyn-sidebar-hover: rgb(234 231 223 / 0.06);
+    --anwyn-sidebar-line: rgb(234 231 223 / 0.15);
+    --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
+  }
+}
+@layer base {
+  .anwyn-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex: none;
+    align-self: flex-start;
+    height: var(--anwyn-sidebar-height);
+    color: var(--anwyn-sidebar-colour);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .anwyn-sidebar[data-anwyn-contained] {
+    position: static;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.anwyn-sidebar-column {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--anwyn-sidebar-width);
+  height: 100%;
+  overflow: hidden;
+  background: var(--anwyn-sidebar-ground);
+  box-shadow: inset -1px 0 var(--anwyn-sidebar-line);
+}
+.anwyn-sidebar-column:dir(rtl) {
+  box-shadow: inset 1px 0 var(--anwyn-sidebar-line);
+}
+.anwyn-sidebar-column[data-anwyn-folded] {
+  width: 4em;
+}
+.anwyn-sidebar[data-anwyn-ready] .anwyn-sidebar-column {
+  transition: width 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-sidebar-toggle,
+.anwyn-sidebar-drawer {
+  display: none;
+}
+
+/* The brand and the foot keep their full width, and are clipped. */
+.anwyn-sidebar-brand {
+  position: relative;
+  flex: none;
+  height: 4em;
+  padding-inline: 0.75em;
+}
+.anwyn-sidebar-brand-full,
+.anwyn-sidebar-brand-small {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  transition:
+    opacity 120ms ease,
+    visibility 120ms;
+}
+.anwyn-sidebar-brand-full {
+  width: calc(var(--anwyn-sidebar-width) - 1.5em);
+  overflow: hidden;
+  padding-inline-start: 0.6em;
+  box-sizing: border-box;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.anwyn-sidebar-brand-small {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0.75em;
+  justify-content: center;
+  width: 2.5em;
+  opacity: 0;
+  visibility: hidden;
+}
+[data-anwyn-folded] .anwyn-sidebar-brand-full {
+  opacity: 0;
+  visibility: hidden;
+}
+[data-anwyn-folded] .anwyn-sidebar-brand-small {
+  opacity: 1;
+  visibility: visible;
+}
+.anwyn-sidebar-end {
+  flex: none;
+  width: calc(var(--anwyn-sidebar-width) - 1.5em);
+  margin-inline: 0.75em;
+  padding-block: 0.75em;
+  border-top: 1px solid var(--anwyn-sidebar-line);
+  white-space: nowrap;
+}
+
+.anwyn-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  --anwyn-sidebar-fade-top: 0px;
+  --anwyn-sidebar-fade-bottom: 0px;
+  mask-image: linear-gradient(
+    transparent,
+    black var(--anwyn-sidebar-fade-top),
+    black calc(100% - var(--anwyn-sidebar-fade-bottom)),
+    transparent
+  );
+}
+.anwyn-sidebar-scroll[data-anwyn-under] {
+  --anwyn-sidebar-fade-top: 2em;
+}
+.anwyn-sidebar-scroll[data-anwyn-more] {
+  --anwyn-sidebar-fade-bottom: 2em;
+}
+.anwyn-sidebar-nav {
+  position: relative;
+  isolation: isolate;
+  margin-inline: 0.75em;
+  padding-block: 0.25em 0.75em;
+}
+.anwyn-sidebar :is(ul, li, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-sidebar-group + .anwyn-sidebar-group {
+  margin-top: 0.75em;
+}
+.anwyn-sidebar p.anwyn-sidebar-title {
+  overflow: hidden;
+  height: 2.5em;
+  padding: 0.6em 0.75em 0;
+  box-sizing: border-box;
+  color: var(--anwyn-sidebar-quiet);
+  font-size: 1em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: calc(var(--anwyn-sidebar-width) - 1.5em);
+  transition: opacity 120ms ease;
+}
+[data-anwyn-folded] p.anwyn-sidebar-title {
+  opacity: 0;
+}
+
+.anwyn-sidebar-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.5em;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.65em;
+  background: none;
+  color: var(--anwyn-sidebar-quiet);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-sidebar-row:is(:hover, :focus-visible, [aria-current], [data-anwyn-holds]) {
+  color: var(--anwyn-sidebar-colour);
+}
+.anwyn-sidebar-row:focus-visible,
+.anwyn-sidebar :is(.anwyn-sidebar-toggle, .anwyn-sidebar-close):focus-visible {
+  outline: 2px solid var(--anwyn-sidebar-colour);
+  outline-offset: -2px;
+}
+.anwyn-sidebar [data-anwyn-pointed]:focus {
+  outline: none;
+}
+.anwyn-sidebar-row[data-anwyn-sub] {
+  padding-inline-start: 2.5em;
+}
+.anwyn-sidebar-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5em;
+  height: 100%;
+}
+.anwyn-sidebar-icon > svg,
+.anwyn-sidebar-subicon > svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.anwyn-sidebar-letter {
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+[data-anwyn-folded] .anwyn-sidebar-letter {
+  opacity: 1;
+}
+/* Always as wide as when unfolded: clipped, never squeezed. */
+.anwyn-sidebar-words {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  width: calc(var(--anwyn-sidebar-width) - 4em);
+  padding-inline: 0.25em 0.6em;
+  transition: opacity 120ms ease;
+}
+.anwyn-sidebar-column[data-anwyn-folded] .anwyn-sidebar-scroll .anwyn-sidebar-words {
+  opacity: 0;
+}
+.anwyn-sidebar-subicon {
+  display: flex;
+}
+.anwyn-sidebar-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.anwyn-sidebar-badge {
+  flex: none;
+  min-width: 1.6em;
+  padding: 0 0.45em;
+  border-radius: 100vmax;
+  background: var(--anwyn-sidebar-bed);
+  color: var(--anwyn-sidebar-colour);
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-sidebar svg:where(.anwyn-sidebar-chevron, .anwyn-sidebar-toggle > svg, .anwyn-sidebar-close > svg) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-sidebar-chevron {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transition: rotate 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-sidebar-chevron:dir(rtl) {
+  scale: -1 1;
+}
+[aria-expanded="true"] .anwyn-sidebar-chevron {
+  rotate: 90deg;
+}
+[aria-expanded="true"] .anwyn-sidebar-chevron:dir(rtl) {
+  rotate: -90deg;
+}
+.anwyn-sidebar-holds {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The small dot of a folded folder that holds the current page. */
+.anwyn-sidebar-row[data-anwyn-holds]::after {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  inset-inline-start: 1.75em;
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.anwyn-sidebar-fold {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-sidebar-fold[data-anwyn-open] {
+  grid-template-rows: 1fr;
+}
+.anwyn-sidebar-fold > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+/* The hairline sits under the folder's icon, and stays when folded. */
+.anwyn-sidebar-fold::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.25em;
+  inset-inline-start: 1.25em;
+  width: 1px;
+  background: var(--anwyn-sidebar-line);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.anwyn-sidebar-fold[data-anwyn-open]::before {
+  opacity: 1;
+}
+/* Folded, each of its items is a bead on that line. */
+.anwyn-sidebar-fold .anwyn-sidebar-row::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.15em);
+  inset-inline-start: calc(1.1em + 0.5px);
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  scale: 0;
+  transition: scale 200ms ease;
+}
+.anwyn-sidebar-column[data-anwyn-folded] .anwyn-sidebar-fold .anwyn-sidebar-row::before {
+  scale: 1;
+}
+
+.anwyn-sidebar-bed {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: -1;
+  border-radius: 0.65em;
+  background: var(--anwyn-sidebar-bed);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    height 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 140ms ease;
+}
+.anwyn-sidebar-bed[data-anwyn-bed="pointed"] {
+  background: var(--anwyn-sidebar-hover);
+  transition-duration: 200ms, 200ms, 140ms;
+}
+.anwyn-sidebar-bed[data-anwyn-on] {
+  opacity: 1;
+}
+.anwyn-sidebar-bed[data-anwyn-jumps] {
+  transition-property: opacity;
+}
+
+.anwyn-sidebar-card {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: 11em;
+  max-width: min(18em, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 0.35em;
+  overflow: auto;
+  border: 1px solid var(--anwyn-sidebar-line);
+  border-radius: 0.9em;
+  background: var(--anwyn-sidebar-card);
+  color: var(--anwyn-sidebar-colour);
+  font: inherit;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+  overflow-wrap: anywhere;
+}
+.anwyn-sidebar-card > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.35em 0.6em;
+}
+.anwyn-sidebar-card > ul {
+  border-top: 1px solid var(--anwyn-sidebar-line);
+  padding-top: 0.35em;
+}
+.anwyn-sidebar-card .anwyn-sidebar-row[data-anwyn-sub] {
+  height: auto;
+  min-height: 2.5em;
+  padding-inline-start: 0.35em;
+}
+.anwyn-sidebar-card .anwyn-sidebar-row:is(:hover, [aria-current]) {
+  background: var(--anwyn-sidebar-bed);
+}
+.anwyn-sidebar-card .anwyn-sidebar-words {
+  flex: 1;
+  width: auto;
+}
+.anwyn-sidebar-card .anwyn-sidebar-name {
+  white-space: normal;
+}
+
+/* The phone form */
+.anwyn-sidebar-toggle,
+.anwyn-sidebar-close {
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 100vmax;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+:is(.anwyn-sidebar-toggle, .anwyn-sidebar-close) > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.anwyn-sidebar-drawer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--anwyn-sidebar-scrim);
+  color: inherit;
+}
+.anwyn-sidebar-drawer::backdrop {
+  background: transparent;
+}
+.anwyn-sidebar[data-anwyn-contained] .anwyn-sidebar-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+.anwyn-sidebar-panel {
+  position: relative;
+  width: min(var(--anwyn-sidebar-width), calc(100% - 3rem));
+  height: 100%;
+  touch-action: pan-y;
+}
+.anwyn-sidebar-panel > .anwyn-sidebar-column {
+  width: 100%;
+}
+.anwyn-sidebar-panel .anwyn-sidebar-scroll {
+  touch-action: pan-y;
+}
+.anwyn-sidebar-panel .anwyn-sidebar-brand {
+  padding-inline-end: 3.5rem;
+}
+.anwyn-sidebar-panel .anwyn-sidebar-brand-full,
+.anwyn-sidebar-panel .anwyn-sidebar-end {
+  width: auto;
+}
+.anwyn-sidebar-close {
+  position: absolute;
+  top: calc(2em - 1.375rem);
+  inset-inline-end: 0.5em;
+  display: grid;
+}
+/* With no brand, the button still needs its own room. */
+.anwyn-sidebar-panel .anwyn-sidebar-column > .anwyn-sidebar-scroll:first-child {
+  margin-top: 3.5rem;
+}
+
+@media (width < 48em) {
+  .anwyn-sidebar:not([data-anwyn-contained]) {
+    height: auto;
+  }
+  .anwyn-sidebar:not([data-anwyn-contained]) > .anwyn-sidebar-column {
+    display: none;
+  }
+  .anwyn-sidebar:not([data-anwyn-contained]) > .anwyn-sidebar-toggle {
+    display: grid;
+  }
+  .anwyn-sidebar:not([data-anwyn-contained]) > .anwyn-sidebar-drawer[open] {
+    display: block;
+  }
+}
+@container (width < 48em) {
+  .anwyn-sidebar[data-anwyn-contained] {
+    align-self: flex-start;
+  }
+  .anwyn-sidebar[data-anwyn-contained] > .anwyn-sidebar-column {
+    display: none;
+  }
+  .anwyn-sidebar[data-anwyn-contained] > .anwyn-sidebar-toggle {
+    display: grid;
+  }
+  .anwyn-sidebar[data-anwyn-contained] > .anwyn-sidebar-drawer[open] {
+    display: block;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-sidebar-row {
+    height: max(44px, 2.5em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-sidebar,
+  .anwyn-sidebar * {
+    transition: none !important;
+  }
+  .anwyn-sidebar-fold::before,
+  .anwyn-sidebar-fold .anwyn-sidebar-row::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-sidebar-bed {
+    display: none;
+  }
+  .anwyn-sidebar-row[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  .anwyn-sidebar-row[data-anwyn-holds]::after {
+    background: CanvasText;
+  }
+}

@@ -44,6 +44,12 @@ export type Slug =
   | "peek"
   | "gallery"
   | "board"
+  | "tour"
+  | "signature"
+  | "sidebar"
+  | "approach"
+  | "sideways"
+  | "activity"
   | "counter"
   | "bento"
   | "sortable"
@@ -287,6 +293,36 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "board",
     name: "Board",
     blurb: "Cards in columns. You carry one, and the board makes room.",
+  },
+  {
+    slug: "tour",
+    name: "Tour",
+    blurb: "One light moves through your app, from thing to thing, with a word about each.",
+  },
+  {
+    slug: "signature",
+    name: "Signature",
+    blurb: "A place to sign, with ink that thins when the hand is quick. It gives you a clean SVG.",
+  },
+  {
+    slug: "sidebar",
+    name: "Sidebar",
+    blurb: "The menu at the side of an app. It folds to its icons, and not one of them moves.",
+  },
+  {
+    slug: "approach",
+    name: "Approach",
+    blurb: "Scroll into a picture: it grows until it fills the window, and your words appear on it.",
+  },
+  {
+    slug: "sideways",
+    name: "Sideways",
+    blurb: "A stretch of the page that travels sideways as you scroll down.",
+  },
+  {
+    slug: "activity",
+    name: "Activity",
+    blurb: "A year of days in small squares. The year comes in like a tide, and any day answers.",
   },
   {
     slug: "counter",

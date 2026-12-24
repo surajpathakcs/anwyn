@@ -65,7 +65,7 @@ export async function mount(
       ),
     [name, props, options] as const,
   );
-  // React runs effects just after it paints, and until then a piece hears nothing.
+  // For what a piece learns by observing itself: its size, and whether it is in view.
   await page.waitForTimeout(60);
 }
 

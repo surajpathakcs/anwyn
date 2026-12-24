@@ -275,6 +275,36 @@
       "import": "./dist/board.js"
     },
     "./board.css": "./dist/board.css",
+    "./tour": {
+      "types": "./dist/tour.d.ts",
+      "import": "./dist/tour.js"
+    },
+    "./tour.css": "./dist/tour.css",
+    "./signature": {
+      "types": "./dist/signature.d.ts",
+      "import": "./dist/signature.js"
+    },
+    "./signature.css": "./dist/signature.css",
+    "./sidebar": {
+      "types": "./dist/sidebar.d.ts",
+      "import": "./dist/sidebar.js"
+    },
+    "./sidebar.css": "./dist/sidebar.css",
+    "./approach": {
+      "types": "./dist/approach.d.ts",
+      "import": "./dist/approach.js"
+    },
+    "./approach.css": "./dist/approach.css",
+    "./sideways": {
+      "types": "./dist/sideways.d.ts",
+      "import": "./dist/sideways.js"
+    },
+    "./sideways.css": "./dist/sideways.css",
+    "./activity": {
+      "types": "./dist/activity.d.ts",
+      "import": "./dist/activity.js"
+    },
+    "./activity.css": "./dist/activity.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

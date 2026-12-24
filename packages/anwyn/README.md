@@ -237,6 +237,89 @@ import "anwyn/board.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/board)
 
+### Tour
+
+Shows someone round your app, a step at a time. One light moves through the page and takes the shape of each thing, with a card beside it.
+
+```tsx
+import { Tour } from "anwyn/tour";
+import "anwyn/tour.css";
+
+<Tour open={open} onOpenChange={setOpen} steps={[{ target: "#search", title: "Find anyone", children: "Type a name." }]} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/tour)
+
+### Signature
+
+A place to sign. The line is thin when the hand is quick and swells when it's slow, and it's kept as a small, clean SVG. A name can be typed instead.
+
+```tsx
+import { Signature } from "anwyn/signature";
+import "anwyn/signature.css";
+
+<Signature label="Sign here" name="signature" required />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/signature)
+
+### Sidebar
+
+The menu at the side of an app. It folds to its icons without the icons moving, and in a small window it's a drawer you can pull closed.
+
+```tsx
+import { Sidebar } from "anwyn/sidebar";
+import "anwyn/sidebar.css";
+
+<Sidebar brand="Ashgrove" groups={[{ items: [{ id: "today", label: "Today", href: "/", icon, current: true }] }]} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/sidebar)
+
+### Approach
+
+A photo that comes towards you. It grows as the page scrolls until it fills the window, then your words appear on it.
+
+```tsx
+import { Approach } from "anwyn/approach";
+import "anwyn/approach.css";
+
+<Approach title="The glen comes to you" media={<img src="/glen.jpg" alt="A road under green cliffs" />}>
+  <p>Stay where the road runs out.</p>
+</Approach>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/approach)
+
+### Sideways
+
+A stretch of the page that travels sideways as you scroll down. On a phone it's an ordinary row to swipe.
+
+```tsx
+import { Sideways } from "anwyn/sideways";
+import "anwyn/sideways.css";
+
+<Sideways label="A year on the hill" heading={<h2>A year on the hill</h2>}>
+  <article>January</article>
+  <article>March</article>
+</Sideways>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/sideways)
+
+### Activity
+
+A year of days in small squares: commits, runs, words written. The year comes in like a tide, and any day answers when you touch it.
+
+```tsx
+import { Activity } from "anwyn/activity";
+import "anwyn/activity.css";
+
+<Activity label="Walks in 2026" days={[{ date: "2026-03-04", count: 3 }]} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/activity)
+
 ### Counter
 
 Digits that roll like the wheels of a counter, up as the number grows and down as it shrinks. It writes any currency, unit or language the browser knows.

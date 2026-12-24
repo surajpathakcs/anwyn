@@ -1,0 +1,206 @@
+@import "../internal/theme.css";
+
+/* How far the approach has come, 0 to 1. A scroll timeline moves it, or else the script. */
+@property --anwyn-approach-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:where(.anwyn-approach) {
+  --anwyn-approach-ink: #262421;
+  --anwyn-approach-light: #fbfaf6;
+  --anwyn-approach-dark: #14130f;
+
+  @variant anwyn-dark {
+    --anwyn-approach-ink: #eae7df;
+  }
+}
+
+@layer base {
+  .anwyn-approach {
+    margin: 0;
+  }
+  .anwyn-approach-title {
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+}
+
+.anwyn-approach {
+  position: relative;
+}
+.anwyn-approach-stage {
+  container-type: inline-size;
+}
+.anwyn-approach-window {
+  position: relative;
+}
+.anwyn-approach-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  max-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+.anwyn-approach-media > *,
+.anwyn-approach-media > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+.anwyn-approach-shade {
+  display: none;
+}
+.anwyn-approach-title {
+  margin: 0;
+  padding: 0.4em 1rem;
+  color: var(--anwyn-approach-ink);
+  font-size: clamp(2.25rem, 10cqw, 8rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.anwyn-approach-title > span {
+  display: block;
+}
+.anwyn-approach-title[data-anwyn-over] {
+  display: none;
+}
+.anwyn-approach-words {
+  box-sizing: border-box;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.anwyn-approach-words:empty {
+  padding: 0;
+}
+.anwyn-approach-words > * {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* Still unless there's a screen, a script and no wish for less motion. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .anwyn-approach {
+    --anwyn-approach-distance: calc(var(--anwyn-approach-length) * 100svh);
+  }
+  .anwyn-approach-stage {
+    position: sticky;
+    top: 0;
+    container-type: size;
+    height: 100dvh;
+    /* Takes the same room whether a phone's bar is out or not. */
+    margin-bottom: calc(100svh - 100dvh);
+    overflow: clip;
+
+    --grown: clamp(0, var(--anwyn-approach-p) / 0.75, 1);
+    --eased: calc(var(--grown) * var(--grown) * (3 - 2 * var(--grown)));
+    --width: min(var(--anwyn-approach-from), 100cqw, 80cqh * var(--anwyn-approach-ratio));
+    --height: calc(var(--width) / var(--anwyn-approach-ratio));
+  }
+  .anwyn-approach-window {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(
+      calc((100cqh - var(--height)) / 2 * (1 - var(--eased))) calc((100cqw - var(--width)) / 2 * (1 - var(--eased)))
+        round calc(var(--anwyn-approach-radius) * (1 - var(--eased)))
+    );
+  }
+  .anwyn-approach-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+    scale: calc(1.15 - 0.15 * var(--eased));
+  }
+  .anwyn-approach-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--anwyn-approach-dark);
+    opacity: calc(var(--anwyn-approach-shade) * clamp(0, (var(--anwyn-approach-p) - 0.67) / 0.13, 1));
+    pointer-events: none;
+  }
+  .anwyn-approach-title,
+  .anwyn-approach-title[data-anwyn-over] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: calc(1 - clamp(0, (var(--anwyn-approach-p) - 0.5) / 0.17, 1));
+    pointer-events: none;
+    --dir: 1;
+  }
+  .anwyn-approach-title:dir(rtl) {
+    --dir: -1;
+  }
+  .anwyn-approach-title[data-anwyn-over] {
+    color: var(--anwyn-approach-light);
+  }
+  .anwyn-approach-title > span {
+    translate: calc(var(--eased) * var(--dir) * -60cqw);
+  }
+  .anwyn-approach-title > span + span {
+    translate: calc(var(--eased) * var(--dir) * 60cqw);
+  }
+
+  /* In the flow where the approach ends, and held still on screen until then. Taller words scroll on from there. */
+  .anwyn-approach-words,
+  .anwyn-approach-words:empty {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    margin-top: calc(var(--anwyn-approach-distance) - 100svh);
+    color: var(--anwyn-approach-light);
+    translate: 0 calc((var(--anwyn-approach-p) - 1) * var(--anwyn-approach-distance));
+    pointer-events: none;
+  }
+  .anwyn-approach-words > * {
+    width: 100%;
+    --in: clamp(0, (var(--anwyn-approach-p) - 0.8 - var(--i) * var(--anwyn-approach-step)) / 0.1, 1);
+    opacity: var(--in);
+    translate: 0 calc((1 - var(--in)) * 1.5em);
+    pointer-events: auto;
+  }
+  .anwyn-approach-words[inert] > * {
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .anwyn-approach {
+      view-timeline: --anwyn-approach block;
+      animation: anwyn-approach-p linear both;
+      animation-timeline: --anwyn-approach;
+      animation-range: exit-crossing 0px exit-crossing var(--anwyn-approach-distance);
+    }
+  }
+}
+
+@keyframes anwyn-approach-p {
+  from {
+    --anwyn-approach-p: 0;
+  }
+  to {
+    --anwyn-approach-p: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .anwyn-approach-title,
+  .anwyn-approach-words > * > * {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .anwyn-approach-title[data-anwyn-over] {
+    display: none;
+  }
+}
