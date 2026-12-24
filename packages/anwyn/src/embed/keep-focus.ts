@@ -16,9 +16,9 @@ export function keepFocus(film: HTMLElement): () => void {
   const onPointer = (): void => {
     tabbed = false;
   };
-  /** The window loses the focus when their frame gets it. */
+  /** The window loses the focus when their frame gets it. Firefox says which has it only afterwards, so `back` looks. */
   const onBlur = (): void => {
-    if (tabbed || !inFrame()) return;
+    if (tabbed) return;
     clearTimeout(timer);
     timer = window.setTimeout(back, 0);
   };
