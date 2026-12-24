@@ -25,6 +25,9 @@ interface View {
   items: readonly Item[];
 }
 
+/** How far from the window's edge a field has to be to need no scrolling (px). */
+const ROOM = 80;
+
 const clear: View = { errors: {}, items: [] };
 
 interface Options extends Pick<FormProps, "onSubmit" | "check" | "remember"> {
@@ -146,7 +149,10 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
       steps.go(index, false);
       return;
     }
-    if ("scrollIntoView" in field) {
+    // Left where it is if it can be seen, with room for its message: scrolling would close a list opened meanwhile.
+    const { top, bottom } = field.getBoundingClientRect();
+    const isSeen = top >= ROOM && bottom + ROOM <= window.innerHeight;
+    if (!isSeen && "scrollIntoView" in field) {
       field.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
     field.focus({ preventScroll: true });

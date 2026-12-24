@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --import tsx --test \"{components,sections}/**/*.test.ts\"",
+    "test:browser": "node --import tsx --test \"test/*.browser.test.ts\"",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

@@ -210,6 +210,20 @@ describe("Form", () => {
     await waitFor(() => assert.equal(sessionStorage.getItem("anwyn-form:t"), null));
   });
 
+  it("moves the page to a mistake only when it can't be seen", () => {
+    let scrolls = 0;
+    render(<Ask />);
+    const field = get('[name="name"]');
+    field.scrollIntoView = () => void scrolls++;
+    field.getBoundingClientRect = () => new DOMRect(0, 300, 200, 40);
+    press("Send");
+    assert.equal(scrolls, 0);
+    assert.ok(document.activeElement === field);
+    field.getBoundingClientRect = () => new DOMRect(0, -300, 200, 40);
+    press("Send");
+    assert.equal(scrolls, 1);
+  });
+
   it("shows its line once, above a button of your own", () => {
     render(
       <Form onSubmit={() => undefined}>

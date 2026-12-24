@@ -3,7 +3,7 @@ import { Arrow, Dim, Fill, Frame, Label, Sheet } from "./kit";
 
 export function FormBlueprint(): ReactElement {
   return (
-    <Sheet note="the first wrong field comes to the middle and takes the focus">
+    <Sheet note="the first wrong field comes into view and takes the focus">
       <Frame x={70} y={20} w={150} h={26} r={7} i={0} />
       <Fill d="M80 31 h52 v4 h-52 z" i={1} />
       <Frame x={70} y={58} w={150} h={26} r={7} kind="key" i={2} />

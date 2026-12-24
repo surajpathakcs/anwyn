@@ -39,6 +39,9 @@ jobs:
 
       - run: node --test apps/docs/scripts/*.test.mjs
       - run: npm run build -w docs
+      - run: npm run test:browser -w docs
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
 
   # The pieces every app uses, in Safari's engine and in Firefox.
   engines:
