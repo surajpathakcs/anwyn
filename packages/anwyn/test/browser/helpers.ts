@@ -1,4 +1,4 @@
-import { chromium, type Browser, type FileChooser, type Page } from "playwright-core";
+import { chromium, firefox, webkit, type Browser, type FileChooser, type Page } from "playwright-core";
 
 const CHROME: Record<string, string> = {
   win32: "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -6,8 +6,16 @@ const CHROME: Record<string, string> = {
   darwin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 };
 
-/** The installed Chrome (or CHROME_PATH). Never downloads a browser. SwiftShader gives WebGL in headless mode. */
+/** Which engine the tests run in: ANWYN_BROWSER is "firefox", "webkit" (Safari's) or, left out, Chrome. */
+export const engine = process.env.ANWYN_BROWSER ?? "chrome";
+
+/**
+ * The installed Chrome (or CHROME_PATH). Never downloads a browser: the other two come from
+ * `npx playwright-core install firefox webkit`. SwiftShader gives WebGL in headless mode.
+ */
 export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): Promise<Browser> {
+  if (engine === "firefox") return firefox.launch();
+  if (engine === "webkit") return webkit.launch();
   return chromium.launch({
     executablePath: process.env.CHROME_PATH ?? CHROME[process.platform],
     headless: true,

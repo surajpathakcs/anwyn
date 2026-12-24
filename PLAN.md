@@ -32,6 +32,12 @@ Checked at 1280 and 390 px, by mouse, touch emulation and keyboard, with a look 
 The offer: **everyday UI that feels as good as a showpiece and doesn't fall apart when things go wrong.**
 The parts already do this. Nobody can see it, and nobody has checked it outside Chrome.
 
+What a look at the others changed: we can't say "first" or "only". shadcn.io shows a refused
+card with a retry (scripted, paid), a third-party button already follows promises, and React
+Aria's button announces its work. What we didn't find is one free library where every piece
+takes your real promise and carries it through waiting, failure, retry and focus, by touch and
+keyboard. So the line is **hand it a promise**, and the flow has to run on a real one.
+
 1. **Make it true in every engine.** Run the browser tests in Firefox and WebKit as well as
    Chrome, and fix what breaks in the everyday pieces first. "Works by touch and keyboard" is
    not a promise we can make while the iPhone's engine is untested.
