@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { CodeInput, Input } from "./index";
 
@@ -96,5 +97,25 @@ describe("CodeInput", () => {
     render(<CodeInput label="Code" value="12" length={4} />);
     pasteText("9999");
     assert.equal(screen.getByRole<HTMLInputElement>("textbox").value, "12");
+  });
+
+  it("tells its form of a pasted code", () => {
+    const seen: string[] = [];
+    const done: string[] = [];
+    render(
+      <form>
+        <CodeInput
+          label="Code"
+          name="code"
+          length={4}
+          onValueChange={(code) => seen.push(code)}
+          onComplete={(code) => done.push(code)}
+        />
+      </form>,
+    );
+    const heard = hear("input");
+    fireEvent.focus(screen.getByRole("textbox"));
+    fireEvent.paste(screen.getByRole("textbox"), { clipboardData: { getData: () => "48-29" } });
+    assert.deepEqual([heard, seen, done], [["code=4829"], ["4829"], ["4829"]]);
   });
 });

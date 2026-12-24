@@ -1,5 +1,6 @@
 import { useState, type ComponentPropsWithRef, type RefObject } from "react";
 import { clamp } from "../internal/math";
+import { enter } from "../internal/native-event";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { clean, firstChange, hold, moveCaret, paste, type Range } from "./digits";
 import type { CodeInputProps } from "./types";
@@ -71,7 +72,9 @@ export function useCode(
       const text = event.clipboardData.getData("text");
       if (!clean(text, length)) return;
       const next = paste(code, text, range ?? [code.length, code.length], length);
-      put(next.code, next.at);
+      // Written into the input, so that a form hears of it as it does of typing.
+      if (next.code !== code) enter(event.currentTarget, next.code);
+      setRange(hold(next.at, next.at, next.code.length));
     },
     onKeyDown: (event) => {
       if (!range || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;

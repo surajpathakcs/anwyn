@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { Activity } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { resetStubs } from "../../test/stubs";
 import { Upload } from "./index";
 import type { UploadTools } from "./types";
@@ -109,5 +110,20 @@ describe("Upload", () => {
     choose([file("a.txt")]);
     assert.equal(tiles()[0].dataset.status, "refused");
     assert.match(screen.getByRole("status").textContent, /a\.txt: Not a kind we take/);
+  });
+
+  it("tells its form once it holds the files, and not of what it refused", () => {
+    render(
+      <form>
+        <Upload label="Files here" name="files" accept=".txt" onUpload={() => new Promise(() => undefined)} />
+      </form>,
+    );
+    const heard = hear();
+    choose([file("a.pdf")]);
+    assert.equal(heard.length, 0);
+    choose([file("a.txt")]);
+    assert.equal(heard.length, 1);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel: a.txt" }));
+    assert.equal(heard.length, 2);
   });
 });
