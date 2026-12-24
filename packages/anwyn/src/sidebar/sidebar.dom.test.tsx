@@ -103,6 +103,16 @@ describe("Sidebar", () => {
     assert.ok(document.activeElement === rooms);
   });
 
+  it("folded, a scroll while the mouse comes to rest only makes the card wait, and a later one closes it", async () => {
+    render(<Sidebar groups={groups} defaultFolded />);
+    const scroller = document.querySelector(".anwyn-sidebar-scroll") ?? document.body;
+    fireEvent.pointerOver(button(/Rooms/), { pointerType: "mouse" });
+    fireEvent.scroll(scroller);
+    const card = await screen.findByRole("group", { name: "Rooms" });
+    fireEvent.scroll(scroller);
+    assert.ok(!card.isConnected);
+  });
+
   it("in a small window is a drawer, which closes on Escape or a choice", async () => {
     setMedia("(width < 48em)", true);
     const heard: boolean[] = [];

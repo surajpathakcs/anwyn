@@ -22,13 +22,19 @@ export interface Card {
   leave: () => void;
   stay: () => void;
   close: () => void;
+  /** The list scrolled: a card that shows goes, and one that was about to show waits afresh. */
+  scrolled: () => void;
 }
 
 export function useCard(): Card {
   const [shown, setShown] = useState<Shown | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const waiting = useRef<{ id: string; row: HTMLElement } | null>(null);
 
-  const stay = useCallback(() => clearTimeout(timer.current), []);
+  const stay = useCallback(() => {
+    clearTimeout(timer.current);
+    waiting.current = null;
+  }, []);
   const close = useCallback(() => {
     stay();
     setShown(null);
@@ -43,12 +49,25 @@ export function useCard(): Card {
   const rest = useCallback(
     (id: string, row: HTMLElement, now = false) => {
       stay();
-      const show = (): void => setShown((was) => (was?.id === id ? was : { id, row, held: false, focus: false }));
-      if (now) show();
-      else timer.current = setTimeout(show, REST);
+      const show = (): void => {
+        waiting.current = null;
+        setShown((was) => (was?.id === id ? was : { id, row, held: false, focus: false }));
+      };
+      if (now) {
+        show();
+        return;
+      }
+      waiting.current = { id, row };
+      timer.current = setTimeout(show, REST);
     },
     [stay],
   );
+  // If the row went from under the mouse, the browser says so itself, and that ends the wait.
+  const scrolled = useCallback(() => {
+    const next = waiting.current;
+    close();
+    if (next) rest(next.id, next.row);
+  }, [close, rest]);
   const leave = useCallback(() => {
     stay();
     timer.current = setTimeout(() => setShown((was) => (was?.held ? was : null)), GRACE);
@@ -78,5 +97,5 @@ export function useCard(): Card {
     };
   }, [shown, close]);
 
-  return { shown, press, rest, leave, stay, close };
+  return { shown, press, rest, leave, stay, close, scrolled };
 }
