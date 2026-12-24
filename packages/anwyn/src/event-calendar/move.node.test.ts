@@ -8,17 +8,19 @@ import {
   drawnDays,
   lengthened,
   pressed,
+  seenOn,
   stepped,
   stretched,
   stretchedDays,
 } from "./move";
-import { DAY, stampOf, writeStamp, type Span } from "./stamps";
+import { DAY, dayOf, minuteOf, stampOf, writeStamp, type Span } from "./stamps";
 
 const rules = { step: 15, hours: [0, 24] as const };
 const span = (start: string, end: string): Span => ({ start: stampOf(start), end: stampOf(end) });
 const write = ({ start, end }: Span): string[] => [writeStamp(start, false), writeStamp(end, false)];
 const nine = span("2026-12-24T09:00", "2026-12-24T10:00");
 const day = stampOf("2026-12-24") / DAY;
+const at = (stamp: number): [number, number] => [dayOf(stamp), minuteOf(stamp)];
 
 describe("move", () => {
   it("finds the column under the pointer, and the nearest outside", () => {
@@ -48,6 +50,27 @@ describe("move", () => {
       span("2026-12-24T07:00", "2026-12-24T08:00"),
     );
   });
+  it("isn't drawn or stretched past the hours shown", () => {
+    const short = { step: 15, hours: [8, 18] as const };
+    const five = stampOf("2026-12-24T17:05");
+    const late = span("2026-12-24T17:00", "2026-12-24T18:00");
+    assert.deepEqual(drawn(five, day, 1110, short), late);
+    assert.deepEqual(write(drawn(five, day, 440, short)), ["2026-12-24T08:00", "2026-12-24T17:15"]);
+    assert.deepEqual(stretched(span("2026-12-24T17:00", "2026-12-24T17:30"), "end", day, 1110, short), late);
+    assert.deepEqual(write(stretched(nine, "start", day, 440, short)), ["2026-12-24T08:00", "2026-12-24T10:00"]);
+    assert.deepEqual(lengthened(late, 1, short), late);
+    // Open to midnight, it may end the next day.
+    assert.deepEqual(write(stretched(late, "end", day, 1470, { step: 15, hours: [8, 24] })), [
+      "2026-12-24T17:00",
+      "2026-12-25T00:30",
+    ]);
+  });
+  it("knows the first day shown that it touches", () => {
+    const stay = span("2026-12-20", "2026-12-23");
+    assert.equal(seenOn(stay, [day - 3, day - 2, day]), day - 3);
+    assert.equal(seenOn(stay, [day - 1, day]), undefined);
+    assert.equal(seenOn({ start: nine.start, end: nine.start }, [day]), day);
+  });
   it("crosses the night the clocks change like any other", () => {
     const night = span("2026-03-29T00:30", "2026-03-29T04:30");
     assert.deepEqual(write(carried(night, stampOf("2026-03-29") / DAY, 90, rules)), [
@@ -56,18 +79,30 @@ describe("move", () => {
     ]);
   });
   it("pulls either edge, never past the other", () => {
-    assert.deepEqual(write(stretched(nine, "end", nine.end + 38, 15)), ["2026-12-24T09:00", "2026-12-24T10:45"]);
-    assert.deepEqual(write(stretched(nine, "end", nine.start - 300, 15)), ["2026-12-24T09:00", "2026-12-24T09:15"]);
-    assert.deepEqual(write(stretched(nine, "start", nine.end + 300, 15)), ["2026-12-24T09:45", "2026-12-24T10:00"]);
-    assert.deepEqual(write(stretched(nine, "end", nine.end + DAY, 15)), ["2026-12-24T09:00", "2026-12-25T10:00"]);
+    assert.deepEqual(write(stretched(nine, "end", ...at(nine.end + 38), rules)), [
+      "2026-12-24T09:00",
+      "2026-12-24T10:45",
+    ]);
+    assert.deepEqual(write(stretched(nine, "end", ...at(nine.start - 300), rules)), [
+      "2026-12-24T09:00",
+      "2026-12-24T09:15",
+    ]);
+    assert.deepEqual(write(stretched(nine, "start", ...at(nine.end + 300), rules)), [
+      "2026-12-24T09:45",
+      "2026-12-24T10:00",
+    ]);
+    assert.deepEqual(write(stretched(nine, "end", ...at(nine.end + DAY), rules)), [
+      "2026-12-24T09:00",
+      "2026-12-25T10:00",
+    ]);
     const ten = span("2026-12-24T09:00", "2026-12-24T09:10");
-    assert.deepEqual(stretched(ten, "end", ten.end - 100, 15), ten);
+    assert.deepEqual(stretched(ten, "end", ...at(ten.end - 100), rules), ten);
   });
   it("draws down, up and hardly at all", () => {
-    const at = stampOf("2026-12-24T09:07");
-    assert.deepEqual(write(drawn(at, at + 60, 15)), ["2026-12-24T09:00", "2026-12-24T10:00"]);
-    assert.deepEqual(write(drawn(at, at - 60, 15)), ["2026-12-24T08:00", "2026-12-24T09:15"]);
-    assert.deepEqual(write(drawn(at, at + 1, 15)), ["2026-12-24T09:00", "2026-12-24T09:15"]);
+    const seven = stampOf("2026-12-24T09:07");
+    assert.deepEqual(write(drawn(seven, ...at(seven + 60), rules)), ["2026-12-24T09:00", "2026-12-24T10:00"]);
+    assert.deepEqual(write(drawn(seven, ...at(seven - 60), rules)), ["2026-12-24T08:00", "2026-12-24T09:15"]);
+    assert.deepEqual(write(drawn(seven, ...at(seven + 1), rules)), ["2026-12-24T09:00", "2026-12-24T09:15"]);
   });
   it("makes an hour of a press, from the half hour, within the day", () => {
     assert.deepEqual(write(pressed(stampOf("2026-12-24T09:50"), 15, [0, 24])), [
@@ -93,8 +128,8 @@ describe("move", () => {
     assert.deepEqual(write(stepped(odd, -1, rules)), ["2026-12-24T09:00", "2026-12-24T09:30"]);
     const late = span("2026-12-24T23:45", "2026-12-25T00:15");
     assert.deepEqual(write(stepped(late, 1, rules)), ["2026-12-25T00:00", "2026-12-25T00:30"]);
-    assert.deepEqual(write(lengthened(nine, -1, 15)), ["2026-12-24T09:00", "2026-12-24T09:45"]);
+    assert.deepEqual(write(lengthened(nine, -1, rules)), ["2026-12-24T09:00", "2026-12-24T09:45"]);
     const least = span("2026-12-24T09:00", "2026-12-24T09:15");
-    assert.deepEqual(lengthened(least, -1, 15), least);
+    assert.deepEqual(lengthened(least, -1, rules), least);
   });
 });

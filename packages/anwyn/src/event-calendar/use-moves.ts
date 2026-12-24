@@ -5,8 +5,17 @@ import { useLatest } from "../internal/ref";
 import { itemOf, type Item } from "./items";
 import { same } from "./move";
 import { writeStamp, type Span } from "./stamps";
+import type { Aim } from "./stops";
 import type { TimeWords } from "./time-words";
 import type { EventCalendarLabels, EventCalendarProps } from "./types";
+
+/** An event lifted by key: where it was, and the page and place it was lifted at. */
+export interface Lifted {
+  id: string;
+  home: Span;
+  date: number | null;
+  aim: Aim | null;
+}
 
 type Told = "lifted" | "moved" | "dropped" | "returned" | "refused";
 type Drafts = ReadonlyMap<string, Span>;
@@ -21,6 +30,7 @@ export function useMoves(
 ) {
   const latest = useLatest({ events, onMove, say, words });
   const [drafts, setDrafts] = useState<Drafts>(() => new Map());
+  const [lifted, setLifted] = useState<Lifted | null>(null);
   const [heard, setHeard] = useState("");
   /** The last thing asked for each event: an older answer no longer counts. */
   const asks = useRef(new Map<string, object>());
@@ -39,14 +49,24 @@ export function useMoves(
     setHeard(labels[what](item.event.title, written.when(span, item.allDay)));
   };
 
-  /** Asks the app to move an event. True if it's there now, for good or until the app has answered. */
+  /**
+   * Asks the app to move an event. True if it's there now, for good or until the app has answered. An app that throws
+   * hasn't taken it: its error is reported, and the event goes home.
+   */
   const settle = (item: Item, to: Span): boolean => {
     const { id, event, allDay } = item;
     const ask = {};
     asks.current.set(id, ask);
     let answer: unknown;
     flushSync(() => {
-      answer = latest.current.onMove?.(event, { start: writeStamp(to.start, allDay), end: writeStamp(to.end, allDay) });
+      try {
+        answer = latest.current.onMove?.(event, {
+          start: writeStamp(to.start, allDay),
+          end: writeStamp(to.end, allDay),
+        });
+      } catch (error) {
+        reportError(error);
+      }
       draft(id, isPromise(answer) ? to : null);
     });
     if (isPromise(answer)) {
@@ -66,7 +86,7 @@ export function useMoves(
     return at !== undefined && at !== null && same(at, to);
   };
 
-  return { drafts, draft, settle, heard, tell, say: setHeard };
+  return { drafts, draft, lifted, setLifted, settle, heard, tell, say: setHeard };
 }
 
 export type Moves = ReturnType<typeof useMoves>;

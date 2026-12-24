@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { EventCalendar, type CalendarEvent } from "../../dist/event-calendar.js";
+import { EventCalendar, type CalendarEvent, type EventCalendarProps } from "../../dist/event-calendar.js";
 
 const start: CalendarEvent[] = [
   { id: "stay", title: "The Okafors", start: "2026-12-21", end: "2026-12-23", tone: "slate" },
@@ -7,18 +7,26 @@ const start: CalendarEvent[] = [
   { id: "linen", title: "Linen", start: "2026-12-24T09:00", end: "2026-12-24T10:00" },
 ];
 
-/** `refuse`: every move is turned down a moment later. */
-export function Stage({ refuse = false, view }: { refuse?: boolean; view?: "week" | "month" }): ReactNode {
-  const [events, setEvents] = useState(start);
+interface StageProps extends Pick<EventCalendarProps, "hours" | "views"> {
+  /** Every move is turned down a moment later. */
+  refuse?: boolean;
+  view?: EventCalendarProps["defaultView"];
+  date?: string;
+  first?: CalendarEvent[];
+}
+
+export function Stage({ refuse = false, view, date = "2026-12-24", first = start, ...rest }: StageProps): ReactNode {
+  const [events, setEvents] = useState(first);
   const [said, setSaid] = useState("");
   return (
     <div>
       <EventCalendar
         label="The house"
         locale="en-GB"
-        defaultDate="2026-12-24"
+        defaultDate={date}
         defaultView={view}
         events={events}
+        {...rest}
         onOpen={(event) => setSaid(`open ${event.id}`)}
         onCreate={(span) => setSaid(`create ${span.start} ${span.end}`)}
         onMove={(event, change) => {

@@ -12,10 +12,13 @@ interface MonthProps {
   reach: Reach;
   today: number | null;
   date: number;
+  /** Whether a day opens in a view of its own, and whether pressing one does anything. */
+  opensDays: boolean;
+  acts: boolean;
 }
 
 /** Whole weeks, with a bar for what lasts and a line for what has a time. */
-export function Month({ layout, look, say, reach, today, date }: MonthProps): ReactElement {
+export function Month({ layout, look, say, reach, today, date, opensDays, acts }: MonthProps): ReactElement {
   const { weeks } = layout;
   const { words } = look;
   const month = monthOf(dayOfSerial(date));
@@ -32,13 +35,13 @@ export function Month({ layout, look, say, reach, today, date }: MonthProps): Re
       </div>
       <div data-area="days">
         {weeks.map((week, w) => (
-          <div key={week.days[0]} className="anwyn-cal-week">
+          <div key={week.days[0]} className="anwyn-cal-week" style={vars(numbers({ rows: week.rows }))}>
             {week.days.map((day) => (
               <div
                 key={day}
                 className="anwyn-cal-cell"
                 data-cell={day}
-                role="button"
+                role={acts ? "button" : "group"}
                 aria-label={words.day(day)}
                 aria-current={day === today ? "date" : undefined}
                 data-stop={`d:${day}`}
@@ -48,7 +51,7 @@ export function Month({ layout, look, say, reach, today, date }: MonthProps): Re
                 data-anwyn-today={day === today ? "" : undefined}
                 tabIndex={reach.active === `d:${day}` ? 0 : -1}
               >
-                <span className="anwyn-cal-date" data-open={day}>
+                <span className="anwyn-cal-date" data-open={opensDays ? day : undefined}>
                   {words.date(day)}
                 </span>
               </div>

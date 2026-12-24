@@ -1,24 +1,15 @@
 import { useMemo, useRef, type ReactElement } from "react";
 import { cx } from "../internal/cx";
-import { warnOnce } from "../internal/dev";
 import { useDomId } from "../internal/dom-id";
 import { srOnly } from "../internal/sr-only";
 import { Hours } from "./hours";
-import { itemsOf } from "./items";
-import { layoutOf } from "./layout";
 import { List } from "./list";
 import { Month } from "./month";
-import { nowStamp } from "./now";
 import { AHEAD } from "./range";
-import { minuteOf } from "./stamps";
 import { Toolbar } from "./toolbar";
-import type { EventCalendarProps, EventCalendarView } from "./types";
-import { useGlide } from "./use-glide";
-import { useKeys } from "./use-keys";
-import { useMoves } from "./use-moves";
+import type { EventCalendarProps } from "./types";
+import { useCalendar } from "./use-calendar";
 import { usePage } from "./use-page";
-import { usePointer } from "./use-pointer";
-import { useStops } from "./use-stops";
 import { Waiting } from "./waiting";
 
 /** The week or month a business runs on. An event is a thing you can pick up, by mouse, finger or keys. */
@@ -37,7 +28,7 @@ export function EventCalendar({
   onOpen,
   hours: [from, to] = [0, 24],
   scrollTo = 8,
-  step: askedStep = 15,
+  step = 15,
   weekStart,
   days: weekdays,
   locale,
@@ -52,70 +43,19 @@ export function EventCalendar({
   const layer = useRef<HTMLDivElement>(null);
   const dated = { view: givenView, defaultView, onViewChange, views, date: givenDate, defaultDate, onDateChange };
   const page = usePage({ ...dated, weekStart, days: weekdays, locale, labels }, frame);
-  const { say, words, view, unsure, date, today, rows, setDate, setView } = page;
-  const step = Math.min(60, Math.max(5, Math.round(askedStep) || 15));
-  const days = rows?.flat() ?? [];
+  const { say, words, view, unsure, date, today, rows } = page;
+  const asked = { events, onMove, onCreate, onOpen, hours: [from, to] as const, scrollTo, step };
+  const calendar = useCalendar(asked, page, { frame, body, layer });
+  const { items, layout, days, active, moves, pointer, keys, opensDays, toToday, toView } = calendar;
 
-  const moves = useMoves({ events, onMove }, say, words);
-  const { drafts } = moves;
-  const items = useMemo(() => itemsOf(events, drafts), [events, drafts]);
-  if (items.length < events.length)
-    warnOnce("event-calendar-times", 'EventCalendar left out an event: write its times like "2026-12-24T09:30".');
-  const empties = onCreate !== undefined;
-  const layout = useMemo(
-    () => (rows && view !== "list" ? layoutOf(view, rows, items, [from, to], empties) : null),
-    [view, rows, items, from, to, empties],
-  );
-  const { active, setAim, day } = useStops(layout, days, today, scrollTo);
-  const rules = { step, hours: layout?.kind === "hours" ? layout.hours : ([0, 24] as const) };
-
-  /** The nearest thing to a view of one day that there is. */
-  const near = (["day", "list"] as const).find((one) => page.views.includes(one));
-  const openDay = (on: number): void => {
-    if (near) setView(near, on);
-  };
-  const pointer = usePointer({ items, rules, words, moves, onMove, onCreate, onOpen, openDay }, body, layer);
-  const { create, carry, flying } = pointer;
-  const keys = useKeys(
-    {
-      page,
-      items,
-      stops: layout?.stops ?? null,
-      active,
-      setAim,
-      rules,
-      moves,
-      onMove,
-      onOpen,
-      onCreate,
-      create,
-      openDay,
-      morning: scrollTo * 60,
-    },
-    body,
-  );
-  useGlide(body, items, page.key, carry, flying);
-
-  const toToday = (): void => {
-    if (today === null) return;
-    setAim(null);
-    setDate(today);
-    const scroller = body.current?.querySelector("[data-scroll]");
-    const canvas = scroller?.querySelector("[data-area=hours]");
-    if (!scroller || !canvas || !("scrollTo" in scroller)) return;
-    const hour = canvas.getBoundingClientRect().height / (rules.hours[1] - rules.hours[0]);
-    scroller.scrollTo({ top: (minuteOf(nowStamp()) / 60 - rules.hours[0] - 2) * hour, behavior: "smooth" });
-  };
-  const toView = (to: EventCalendarView): void => setView(to, day ?? undefined);
-
-  const reach = { active: active?.key, lifted: keys.lifted };
+  const reach = { active: active?.key, lifted: moves.lifted?.id ?? null };
   const [movable, opens] = [onMove !== undefined, onOpen !== undefined];
   const look = useMemo(
     () => ({ words, kind: say.event, helpId: `${id}-help`, movable, opens }),
     [words, say.event, id, movable, opens],
   );
   const title = date === null || !rows ? "\u00a0" : words.title(view, date, days);
-  const shared = { look, say, reach, today };
+  const shared = { look, say, reach, today, opensDays };
   const listDays = unsure && date !== null ? Array.from({ length: AHEAD }, (_, i) => date + i) : days;
 
   return (
@@ -147,7 +87,7 @@ export function EventCalendar({
               role="application"
               aria-label={`${label}, ${title}`}
               tabIndex={active ? undefined : 0}
-              data-anwyn-makes={empties ? "" : undefined}
+              data-anwyn-makes={onCreate ? "" : undefined}
               onPointerDown={pointer.onPointerDown}
               onClick={pointer.onClick}
               onKeyDown={keys.onKeyDown}
@@ -155,7 +95,7 @@ export function EventCalendar({
               onBlur={keys.onBlur}
             >
               {layout.kind === "month" ? (
-                <Month layout={layout} date={date} {...shared} />
+                <Month layout={layout} date={date} acts={opensDays || onCreate !== undefined} {...shared} />
               ) : (
                 <Hours layout={layout} date={date} active={active} scrollTo={scrollTo} {...shared} />
               )}

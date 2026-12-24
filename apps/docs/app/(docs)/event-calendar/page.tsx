@@ -31,8 +31,9 @@ export default function Page() {
       </p>
       <p className={p}>
         There is a day, a week, a month and a list. Events that overlap share the width of their day. A day with more
-        than fits says how many more, and opens. Press a day&apos;s name to see it alone. Where the calendar is narrower
-        than 30rem it starts as the list, unless you choose a view.
+        than fits says how many more, and opens. Press a day&apos;s name to see it alone. Without a day or a list among
+        the views, the rest of the day is shown where it is. Where the calendar is narrower than 30rem it starts as the
+        list, unless you choose a view.
       </p>
       <p className={p}>
         An event that lasts a day or more lies in the row at the top, even when it has times. A night that ends in the

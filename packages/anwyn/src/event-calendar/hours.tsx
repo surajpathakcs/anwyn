@@ -3,9 +3,9 @@ import { useRef, type ReactElement } from "react";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { Bars, type Reach } from "./bars";
 import { Chip, numbers, vars, type ChipLook } from "./chip";
-import { isRtl } from "./find";
 import type { HoursLayout } from "./layout";
-import { minutesOn, useNow } from "./now";
+import { Now } from "./now-line";
+import { dayLeft, hourTop } from "./scroll";
 import { DAY } from "./stamps";
 import type { Aim } from "./stops";
 import type { EventCalendarLabels } from "./types";
@@ -20,36 +20,27 @@ interface HoursProps {
   /** The day it's about, brought into sight when there's no room for all of them. */
   date: number;
   scrollTo: number;
+  /** Whether a day opens in a view of its own. */
+  opensDays: boolean;
 }
 
-/** Drawn on its own, so that a minute going by draws nothing else. */
-function Now({ days, hours }: { days: readonly number[]; hours: readonly [number, number] }): ReactElement | null {
-  const now = useNow();
-  if (now === null) return null;
-  const c = days.findIndex((day) => minutesOn(now, day) !== null);
-  const t = c < 0 ? -1 : (minutesOn(now, days[c]) ?? 0) / 60 - hours[0];
-  if (c < 0 || t < 0 || t > hours[1] - hours[0]) return null;
-  return <div className="anwyn-cal-now" aria-hidden="true" style={vars(numbers({ c, t }))} />;
-}
-
-export function Hours({ layout, look, say, reach, active, today, date, scrollTo }: HoursProps): ReactElement {
+export function Hours(props: HoursProps): ReactElement {
+  const { layout, look, say, reach, active, today, date, scrollTo, opensDays } = props;
   const scroller = useRef<HTMLDivElement>(null);
   const { days, hours, segments } = layout;
   const { words } = look;
   const empty = active?.key !== undefined && !/^[em]:/.test(active.key) ? active.key : null;
-  const first = useRef({ scrollTo: scrollTo - hours[0], column: days.indexOf(date), count: days.length });
+  const opening = useRef(scrollTo);
 
   // Once, before it's first seen. From then on it's where the visitor left it.
   useIsoLayoutEffect(() => {
-    const el = scroller.current;
-    const canvas = el?.querySelector<HTMLElement>("[data-area=hours]");
-    if (!el || !canvas) return;
-    const { column, count } = first.current;
-    const hour = canvas.offsetHeight / Number(canvas.style.getPropertyValue("--hours"));
-    el.scrollTop = Math.max(0, first.current.scrollTo) * hour - 8;
-    if (el.scrollWidth > el.clientWidth + 1)
-      el.scrollLeft = (isRtl(el) ? -1 : 1) * Math.max(0, column) * (canvas.offsetWidth / count);
+    if (scroller.current) scroller.current.scrollTop = hourTop(scroller.current, opening.current) - 8;
   }, []);
+  // The day it's about, whenever that's another one or there are more days beside it.
+  useIsoLayoutEffect(() => {
+    const left = scroller.current && dayLeft(scroller.current, date);
+    if (scroller.current && left !== null) scroller.current.scrollLeft = left;
+  }, [date, days.length]);
 
   const mark = (day: number) => (day === today ? "" : undefined);
   return (
@@ -57,7 +48,12 @@ export function Hours({ layout, look, say, reach, active, today, date, scrollTo 
       <div className="anwyn-cal-head" data-head="">
         <div className="anwyn-cal-heads" aria-hidden="true">
           {days.map((day) => (
-            <span key={day} className="anwyn-cal-day" data-open={day} data-anwyn-today={mark(day)}>
+            <span
+              key={day}
+              className="anwyn-cal-day"
+              data-open={opensDays ? day : undefined}
+              data-anwyn-today={mark(day)}
+            >
               {words.weekday(day)} <b>{words.date(day)}</b>
             </span>
           ))}
@@ -65,7 +61,12 @@ export function Hours({ layout, look, say, reach, active, today, date, scrollTo 
         <span className="anwyn-cal-side" aria-hidden="true">
           {say.allDay}
         </span>
-        <div className="anwyn-cal-strip" data-area="days" style={vars(numbers({ rows: layout.rows }))}>
+        <div
+          className="anwyn-cal-strip"
+          data-area="days"
+          data-anwyn-tall={layout.rows > 8 ? "" : undefined}
+          style={vars(numbers({ rows: layout.rows }))}
+        >
           {days.map((day) => (
             <div
               key={day}

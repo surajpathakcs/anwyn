@@ -72,9 +72,8 @@ export function createCarry({ body, layer, area, chip, held, start, rules, write
     if (!surface.holds(x, y)) return null;
     const spot = surface.at(x, y);
     if (overHours) {
-      const at = spot.day * DAY + spot.minute;
-      if (id === null) return drawn(from.day * DAY + from.minute, at, rules.step);
-      if (part !== "all") return stretched(span, part, at, rules.step);
+      if (id === null) return drawn(from.day * DAY + from.minute, spot.day, spot.minute, rules);
+      if (part !== "all") return stretched(span, part, spot.day, spot.minute, rules);
       const top = surface.at(x, y - grip.y).minute - lag;
       const raw = spot.day * DAY + top;
       return opens ? carried(span, spot.day, top, rules) : carried(span, dayOf(raw), minuteOf(raw), rules);

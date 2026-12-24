@@ -100,7 +100,12 @@ export function usePointer(
           own.land();
           return;
         }
-        const { moves } = latest.current;
+        const { moves, items } = latest.current;
+        // The app took it away meanwhile: there's nothing to move, and nothing to say.
+        if (!items.some((one) => one.id === item.id)) {
+          own.land();
+          return;
+        }
         flying.current = item.id;
         const kept = keep && to ? moves.settle(item, to) : null;
         flying.current = null;

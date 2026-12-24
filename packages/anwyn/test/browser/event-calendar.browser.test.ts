@@ -37,9 +37,15 @@ describe("event calendar in a real browser", () => {
     await server.close();
   });
 
-  const open = async (props: object = {}, width = 900): Promise<{ page: Page; errors: () => string[] }> => {
-    const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  const open = async (
+    props: object = {},
+    width = 900,
+    now?: string,
+    hasTouch = false,
+  ): Promise<{ page: Page; errors: () => string[] }> => {
+    const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, hasTouch, isMobile: hasTouch });
     const errors = watchErrors(page);
+    if (now) await page.clock.setFixedTime(new Date(now));
     await openHarness(page, server.url);
     await mount(page, "event-calendar", { ...props }, { width });
     return { page, errors };
@@ -119,12 +125,84 @@ describe("event calendar in a real browser", () => {
     await page.close();
   });
 
+  it("brings today into sight where a week doesn't fit", async () => {
+    const { page, errors } = await open({ view: "week", date: "2026-12-21" }, 360, "2026-12-26T10:00");
+    const seen = (): Promise<boolean> =>
+      page.evaluate(() => {
+        const today = document.querySelector(".anwyn-cal-column[data-anwyn-today]")?.getBoundingClientRect();
+        const view = document.querySelector("[data-scroll]")?.getBoundingClientRect();
+        return !!today && !!view && today.left >= view.left && today.right <= view.right + 1;
+      });
+    assert.equal(await seen(), false);
+    await page.getByRole("button", { name: "Today" }).click();
+    await eventually(seen, "today is in sight");
+    await page.locator("[data-scroll]").evaluate((el) => (el.scrollLeft = 0));
+    assert.equal(await seen(), false);
+    await page.getByRole("button", { name: "Today" }).click();
+    await eventually(seen, "today is back in sight");
+    await page.getByRole("tab", { name: "Day" }).click();
+    await page.getByRole("tab", { name: "Week" }).click();
+    await eventually(seen, "the day is in sight among its week");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("draws and stretches no further than the last hour", async () => {
+    const late = [{ id: "late", title: "Late", start: "2026-12-22T16:00", end: "2026-12-22T17:00" }];
+    const { page } = await open({ view: "week", hours: [8, 18], first: late });
+    await page.locator("[data-scroll]").evaluate((el) => (el.scrollTop = 9999));
+    const box = await page.locator(".anwyn-cal-canvas").boundingBox();
+    assert.ok(box);
+    const [x, end] = [box.x + box.width / 2, box.y + box.height];
+    await page.mouse.move(x, end - 45);
+    await page.mouse.down();
+    await page.mouse.move(x, end + 25, { steps: 5 });
+    await page.mouse.up();
+    assert.match((await said(page)) ?? "", /^create 2026-12-24T17:00 2026-12-24T18:00$/);
+    const own = await event(page, "late").boundingBox();
+    assert.ok(own);
+    await carry(page, "late", { x: 0, y: end + 25 - own.y - own.height }, true);
+    await page.mouse.up();
+    assert.equal(await said(page), "late 2026-12-22T16:00 2026-12-22T18:00");
+    await page.close();
+  });
+
+  it("ends a title that goes on with an ellipsis, on whole lines", async () => {
+    const title = "Ferry in: the Lindqvists, their two dogs, eleven suitcases and a cello that needs a room of its own";
+    const first = [45, 60, 90, 120, 150].map((length, i) => ({
+      id: `f${length}`,
+      title,
+      start: `2026-12-2${i + 1}T09:00`,
+      end: `2026-12-2${i + 1}T${String(9 + Math.floor(length / 60)).padStart(2, "0")}:${String(length % 60).padStart(2, "0")}`,
+    }));
+    const { page } = await open({ view: "week", first }, 760);
+    for (const { id } of first) {
+      const name = await event(page, id)
+        .locator(".anwyn-cal-name")
+        .evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            lines: Number(style.webkitLineClamp),
+            drawn: el.clientHeight / parseFloat(style.lineHeight),
+            cut: el.scrollHeight > el.clientHeight + 2,
+          };
+        });
+      // Only a clamped line has an ellipsis: cut by its height alone, a title just stops.
+      assert.ok(name.cut && Math.abs(name.lines - name.drawn) < 0.15, `${id}: ${JSON.stringify(name)}`);
+    }
+    await page.close();
+  });
+
   it("is a list where it's narrow, and nothing spills", async () => {
-    const { page, errors } = await open({}, 320);
+    const { page, errors } = await open({}, 272, undefined, true);
     await page.getByRole("heading", { name: /24 December/ }).waitFor();
     assert.equal(await page.locator(".anwyn-cal-body").count(), 0);
     const spills = await page.locator(".anwyn-cal").evaluate((el) => el.scrollWidth > el.clientWidth);
     assert.equal(spills, false);
+    const lines = await page
+      .locator(".anwyn-cal-title")
+      .evaluate((el) => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+    assert.ok(lines < 2.2, `the title takes ${lines} lines`);
     assert.deepEqual(errors(), []);
     await page.close();
   });

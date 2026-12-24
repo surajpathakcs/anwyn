@@ -20,7 +20,7 @@ export interface TimeWords {
   brief: (span: Span, allDay: boolean) => string;
   /** While it's carried from day to day: "24 Dec, 09:45", or its days. */
   held: (span: Span, allDay: boolean) => string;
-  /** Of something that lasts for days: "24 Dec, 15:00 � 26 Dec, 11:00", or its days. */
+  /** Of something that lasts for days: "24 Dec, 15:00 – 26 Dec, 11:00", or its days. */
   stay: (span: Span, allDay: boolean) => string;
   /** For the ear: "Thursday 24 December, 09:45 to 10:45". */
   when: (span: Span, allDay: boolean) => string;
@@ -43,6 +43,7 @@ export function timeWordsOf(locale: string, labels: EventCalendarLabels): TimeWo
   const dates = format({ day: "numeric" });
   const months = format({ month: "long", year: "numeric" });
   const stretch = format({ day: "numeric", month: "long", year: "numeric" });
+  const cut = format({ day: "numeric", month: "short", year: "numeric" });
 
   const time = (stamp: number): string => tidy(clock.format(ms(stamp)));
   const day = (serial: number): string => tidy(full.format(ms(serial * DAY)));
@@ -63,7 +64,10 @@ export function timeWordsOf(locale: string, labels: EventCalendarLabels): TimeWo
     title: (view, date, days) => {
       if (view === "month") return tidy(months.format(ms(date * DAY)));
       const [first, last] = [days[0], days[days.length - 1]].map((serial) => ms(serial * DAY));
-      return tidy(first === last ? whole.format(first) : stretch.formatRange(first, last));
+      if (first === last) return tidy(whole.format(first));
+      // The months' names are cut where there are two of them, so that it stays a title.
+      const oneMonth = months.format(first) === months.format(last);
+      return tidy((oneMonth ? stretch : cut).formatRange(first, last));
     },
     brief: (span, allDay) => {
       if (!allDay) return `${time(span.start)}–${time(span.end)}`;
@@ -76,7 +80,7 @@ export function timeWordsOf(locale: string, labels: EventCalendarLabels): TimeWo
     },
     stay: ({ start, end }, allDay) => {
       if (allDay) return tidy(short.formatRange(ms(start), ms(end - DAY)));
-      return [start, end].map((stamp) => `${tidy(short.format(ms(stamp)))}, ${time(stamp)}`).join(" � ");
+      return [start, end].map((stamp) => `${tidy(short.format(ms(stamp)))}, ${time(stamp)}`).join(" – ");
     },
     when,
     name: ({ event, start, end, allDay }) =>

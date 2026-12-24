@@ -31,21 +31,33 @@ export function carried(span: Span, day: number, minute: number, { step, hours }
   return { start, end: start + length };
 }
 
-/** One edge pulled to `at`. The other stays, at least a step away. */
-export function stretched(span: Span, edge: "start" | "end", at: number, step: number): Span {
+/** The step nearest to `minute` of `day`, within the hours shown. Round the clock, it may lie past midnight. */
+function stepAt(day: number, minute: number, { step, hours: [open, shut] }: Rules): number {
+  const least = open === 0 ? -Infinity : open * 60;
+  const most = shut === 24 ? Infinity : shut * 60;
+  return day * DAY + Math.max(least, Math.min(most, snap(minute, step)));
+}
+
+/** One edge pulled to `minute` of `day`. The other stays, at least a step away. */
+export function stretched(span: Span, edge: "start" | "end", day: number, minute: number, rules: Rules): Span {
+  const { step } = rules;
   // Pulled a hair and let go, it's still the time it was.
-  const to = Math.abs(at - span[edge]) < step / 2 ? span[edge] : snap(at, step);
+  const to = Math.abs(day * DAY + minute - span[edge]) < step / 2 ? span[edge] : stepAt(day, minute, rules);
   return edge === "end"
     ? { start: span.start, end: Math.max(to, Math.min(span.end, span.start + step)) }
     : { start: Math.min(to, Math.max(span.start, span.end - step)), end: span.end };
 }
 
-/** Drawn on empty time, from where it was pressed to where the pointer is, either way. */
-export function drawn(from: number, to: number, step: number): Span {
-  const first = Math.floor(from / step) * step;
-  return to < first
-    ? { start: snap(to, step), end: first + step }
-    : { start: first, end: Math.max(first + step, snap(to, step)) };
+/** Drawn on empty time, from where it was pressed (`from`) to `minute` of `day`, either way. */
+export function drawn(from: number, day: number, minute: number, rules: Rules): Span {
+  const { step, hours } = rules;
+  const [open, shut] = hours.map((hour) => dayOf(from) * DAY + hour * 60);
+  const first = Math.max(open, Math.floor(from / step) * step);
+  const next = Math.min(shut, first + step);
+  const to = stepAt(day, minute, rules);
+  return day * DAY + minute < first
+    ? { start: Math.min(to, first), end: next }
+    : { start: first, end: Math.max(next, to) };
 }
 
 /** An hour from `start`, or what's left of the day. */
@@ -91,10 +103,18 @@ export function stepped(span: Span, way: 1 | -1, { step, hours }: Rules): Span {
   return { start: span.start + by, end: span.end + by };
 }
 
-/** Its end moved by a step with a key. */
-export function lengthened(span: Span, way: 1 | -1, step: number): Span {
-  const next = way > 0 ? Math.floor(span.end / step + 1) * step : Math.ceil(span.end / step - 1) * step;
+/** Its end moved by a step with a key, no further than the day's last hour. */
+export function lengthened(span: Span, way: 1 | -1, { step, hours: [, shut] }: Rules): Span {
+  const most = shut === 24 ? Infinity : dayOf(span.end - 1) * DAY + shut * 60;
+  const next =
+    way > 0
+      ? Math.max(span.end, Math.min(most, Math.floor(span.end / step + 1) * step))
+      : Math.ceil(span.end / step - 1) * step;
   return next < span.start + Math.min(step, 5) ? { ...span } : { start: span.start, end: next };
 }
+
+/** The first of `days` it touches, or undefined when it's nowhere in them. */
+export const seenOn = (span: Span, days: readonly number[]): number | undefined =>
+  days.find((day) => span.start < (day + 1) * DAY && Math.max(span.end, span.start + 1) > day * DAY);
 
 export const same = (a: Span, b: Span): boolean => a.start === b.start && a.end === b.end;

@@ -307,7 +307,7 @@
 }
 @media (hover: hover) {
   .anwyn-cal-day[data-open]:not([data-anwyn-today]):hover b,
-  .anwyn-cal-cell:not([data-anwyn-today]) > .anwyn-cal-date:hover {
+  .anwyn-cal-cell:not([data-anwyn-today]) > .anwyn-cal-date[data-open]:hover {
     background: var(--anwyn-cal-bed);
   }
 }
@@ -336,6 +336,16 @@
 .anwyn-cal-strip {
   --top: 0.125em;
   grid-column: 2;
+  height: calc(var(--rows) * var(--row) + 0.5em);
+}
+/* So many that the hours would go out of sight: it scrolls by itself. */
+.anwyn-cal-strip[data-anwyn-tall] {
+  height: calc(8.5 * var(--row));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.anwyn-cal-strip[data-anwyn-tall] > .anwyn-cal-cell {
   height: calc(var(--rows) * var(--row) + 0.5em);
 }
 .anwyn-cal-cell {
@@ -494,7 +504,7 @@
   flex-flow: column wrap;
   align-content: flex-start;
   column-gap: 2em;
-  container: anwyn-cal-event / inline-size;
+  container: anwyn-cal-event / size;
   padding: 0.25em 0.125em 0.25em 0.5em;
 }
 .anwyn-cal:dir(rtl) :is(.anwyn-cal-event[data-shape="block"], .anwyn-cal-slot) {
@@ -518,11 +528,43 @@
 [data-shape="block"] > span:not(.anwyn-cal-edge) {
   width: 100%;
 }
+/* Whole lines only, with room left for the time, and an ellipsis where the title goes on. */
 [data-shape="block"] > .anwyn-cal-name {
+  display: -webkit-box;
   flex: none;
   min-height: 1.3em;
-  /* Whole lines only, with room left for the time. */
-  max-height: round(down, calc(100% - 1.31em), 1.3em);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+@container anwyn-cal-event (height >= 3.50em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 2;
+  }
+}
+@container anwyn-cal-event (height >= 4.66em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 3;
+  }
+}
+@container anwyn-cal-event (height >= 5.82em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 4;
+  }
+}
+@container anwyn-cal-event (height >= 6.98em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 5;
+  }
+}
+@container anwyn-cal-event (height >= 8.15em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 6;
+  }
+}
+@container anwyn-cal-event (height >= 10.47em) {
+  [data-shape="block"] > .anwyn-cal-name {
+    -webkit-line-clamp: 8;
+  }
 }
 [data-shape="block"] > .anwyn-cal-when {
   flex: none;
@@ -547,8 +589,8 @@
   width: auto;
 }
 [data-shape="block"][data-anwyn-short] > .anwyn-cal-name {
+  display: block;
   flex: 0 1 auto;
-  max-height: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -567,7 +609,7 @@
 /* No room to read in: as much of the title as fits, on one line. */
 @container anwyn-cal-event (width < 2.2em) {
   [data-shape="block"] > span.anwyn-cal-name {
-    max-height: none;
+    display: block;
     text-overflow: clip;
     white-space: nowrap;
   }
@@ -815,7 +857,7 @@
 }
 .anwyn-cal-week {
   --top: 2.125em;
-  min-height: calc(var(--top) + 4 * var(--row) + 0.375em);
+  min-height: calc(var(--top) + max(4, var(--rows)) * var(--row) + 0.375em);
   border-top: 1px solid var(--anwyn-cal-line);
 }
 .anwyn-cal-week > .anwyn-cal-cell {
@@ -830,6 +872,8 @@
   font-size: 0.9285em;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+.anwyn-cal-date[data-open] {
   cursor: pointer;
 }
 [data-anwyn-other] > .anwyn-cal-date {

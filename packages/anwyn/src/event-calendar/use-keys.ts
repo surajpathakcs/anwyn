@@ -1,13 +1,13 @@
 // The keyboard: going about in the calendar, and carrying an event with the arrows.
-import { useRef, useState, type FocusEvent, type KeyboardEvent, type RefObject } from "react";
-import { flushSync } from "react-dom";
-import { activeIn, isRtl } from "./find";
+import type { FocusEvent, KeyboardEvent, RefObject } from "react";
+import { isRtl } from "./find";
 import type { Item } from "./items";
-import { byDays, drawnDays, hourFrom, lengthened, same, stepped, type Rules } from "./move";
+import { byDays, drawnDays, hourFrom, lengthened, same, seenOn, stepped, type Rules } from "./move";
 import { shownDay, turned } from "./range";
-import { dayOf, minuteOf, type Span } from "./stamps";
+import { DAY, dayOf, minuteOf, type Span } from "./stamps";
 import { moveStop, type Aim, type Stops } from "./stops";
 import type { EventCalendarProps } from "./types";
+import type { Landing } from "./use-landing";
 import type { Moves } from "./use-moves";
 import type { Page } from "./use-page";
 
@@ -20,6 +20,7 @@ interface KeyContext {
   setAim: (aim: Aim | null) => void;
   rules: Rules;
   moves: Moves;
+  landing: Landing;
   onMove: EventCalendarProps["onMove"];
   onOpen: EventCalendarProps["onOpen"];
   onCreate: EventCalendarProps["onCreate"];
@@ -31,32 +32,10 @@ interface KeyContext {
 
 const ARROWS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]);
 
-/** Brings it out from under the days' names, which stay at the top. */
-function reveal(el: HTMLElement): void {
-  const scroller = el.closest<HTMLElement>("[data-scroll]");
-  const head = scroller?.querySelector<HTMLElement>("[data-head]");
-  if (scroller && head && !head.contains(el)) scroller.style.scrollPaddingTop = `${head.offsetHeight + 8}px`;
-  if ("scrollIntoView" in el) el.scrollIntoView({ block: "nearest", inline: "nearest" });
-}
-
 export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | null>) {
-  const { page, items, stops, active, setAim, rules, moves, onMove, onOpen, onCreate, create, openDay, morning } =
-    context;
-  /** The event lifted by key, and where it was. */
-  const [lifted, setLifted] = useState<{ id: string; home: Span } | null>(null);
-  /** True while a change takes the focused element out of the page and back. */
-  const moving = useRef(false);
-
-  /** Makes a change, and keeps the focus with what it's about. */
-  const keeping = (change: () => void, flush = true): void => {
-    moving.current = true;
-    if (flush) flushSync(change);
-    else change();
-    const el = body.current && (activeIn(body.current) ?? body.current);
-    el?.focus({ preventScroll: true });
-    if (el && el !== body.current) reveal(el);
-    moving.current = false;
-  };
+  const { page, items, stops, active, setAim, rules, moves, landing } = context;
+  const { onMove, onOpen, onCreate, create, openDay, morning } = context;
+  const { last, moving, keeping } = landing;
 
   const goTo = (aim: Aim): void =>
     keeping(() => {
@@ -64,7 +43,13 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
       if (!page.rows?.flat().includes(aim.day)) page.setDate(aim.day);
     });
 
+  const { lifted, setLifted } = moves;
   const liftedItem = lifted && items.find((item) => item.id === lifted.id);
+  if (lifted && !liftedItem) {
+    // The app took it away while it was held.
+    setLifted(null);
+    moves.draft(lifted.id, null);
+  }
 
   const drop = (item: Item, home: Span): void => {
     const to = { start: item.start, end: item.end };
@@ -82,7 +67,7 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
     let to: Span = { start: item.start, end: item.end };
     if (longer) {
       if (sideways && overDays && item.bar) to = { start: item.start, end: item.end + way * 1440 };
-      else if (!sideways && !overDays) to = lengthened(item, way, rules.step);
+      else if (!sideways && !overDays) to = lengthened(item, way, rules);
       if (to.end - to.start < (item.bar ? 1440 : 1)) return;
     } else if (sideways) {
       const day = dayOf(item.start);
@@ -90,10 +75,14 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
     } else if (page.view === "month") to = byDays(item, way * 7);
     else if (!item.bar) to = stepped(item, way, rules);
     if (same(to, item)) return;
+    // The page stays while any of it is in sight, and otherwise turns to the end that's nearer.
+    const days = page.rows?.flat() ?? [];
+    const seen = seenOn(to, days);
+    const day = seen ?? dayOf(to.start < days[0] * DAY ? Math.max(to.start, to.end - 1) : to.start);
     keeping(() => {
       moves.draft(item.id, to);
-      setAim({ day: dayOf(to.start), key: `e:${item.id}`, at: minuteOf(to.start) });
-      if (!page.rows?.flat().includes(dayOf(to.start))) page.setDate(dayOf(to.start));
+      setAim({ day, key: `e:${item.id}`, at: minuteOf(to.start) });
+      if (seen === undefined) page.setDate(day);
     });
     moves.tell("moved", item, to);
   };
@@ -115,9 +104,8 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
         keeping(() => {
           setLifted(null);
           moves.draft(item.id, null);
-          const day = dayOf(lifted.home.start);
-          setAim({ day, key: stop, at: minuteOf(lifted.home.start) });
-          if (!page.rows?.flat().includes(day)) page.setDate(day);
+          setAim(lifted.aim);
+          if (lifted.date !== null) page.setDate(lifted.date);
         });
         moves.tell("returned", item, lifted.home);
       } else return;
@@ -132,7 +120,7 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
         if (key === "Enter" || !onMove) onOpen?.(item.event);
         else if (item.event.locked) moves.say(page.say.locked(item.event.title));
         else {
-          setLifted({ id: item.id, home: { start: item.start, end: item.end } });
+          setLifted({ id: item.id, home: { start: item.start, end: item.end }, date: page.date, aim: active });
           moves.tell("lifted", item, item);
         }
       } else if (stop.startsWith("s:")) create(hourFrom(known, rules.hours), false);
@@ -165,14 +153,16 @@ export function useKeys(context: KeyContext, body: RefObject<HTMLDivElement | nu
 
   const onFocus = (event: FocusEvent<HTMLDivElement>): void => {
     const el = event.target as HTMLElement;
+    last.current = el;
     if (moving.current || el.dataset.stop === undefined || el.dataset.stop === active?.key) return;
     setAim({ day: Number(el.dataset.day), key: el.dataset.stop, at: Number(el.dataset.at) });
   };
 
   // Left while it's lifted, it's put down where it is.
   const onBlur = (): void => {
+    last.current = null;
     if (!moving.current && lifted && liftedItem) drop(liftedItem, lifted.home);
   };
 
-  return { onKeyDown, onFocus, onBlur, lifted: lifted?.id ?? null };
+  return { onKeyDown, onFocus, onBlur };
 }

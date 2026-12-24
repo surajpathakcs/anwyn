@@ -23,13 +23,23 @@ export function List({ days, items, words, say, today, onOpen }: ListProps): Rea
         .sort((a, b) => Number(b.bar) - Number(a.bar)),
     }))
     .filter(({ here }) => here.length > 0);
-  if (byDay.length === 0) return <p className="anwyn-cal-none">{say.empty}</p>;
+  if (byDay.length === 0)
+    return (
+      <p className="anwyn-cal-none" data-land="" tabIndex={-1}>
+        {say.empty}
+      </p>
+    );
 
   return (
     <ol className="anwyn-cal-list">
       {byDay.map(({ day, here }) => (
         <li key={day}>
-          <h3 className="anwyn-cal-listday" data-anwyn-today={day === today ? "" : undefined}>
+          <h3
+            className="anwyn-cal-listday"
+            data-land=""
+            tabIndex={-1}
+            data-anwyn-today={day === today ? "" : undefined}
+          >
             {words.day(day)}
           </h3>
           <ul>

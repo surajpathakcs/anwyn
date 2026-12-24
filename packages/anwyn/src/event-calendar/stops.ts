@@ -79,18 +79,35 @@ export function monthStops(
   return { days: weeks.flatMap((week) => week.days), of: stops, across: weeks[0]?.days.length ?? 7 };
 }
 
+const aimAt = (day: number, stop: Stop): Aim => ({ day, key: stop.key, at: stop.from });
+
 /** The stop an aim means, or null when its day isn't shown or holds none. */
 export function stopAt(stops: Stops, aim: Aim): Stop | null {
   const here = stops.of[stops.days.indexOf(aim.day)] as readonly Stop[] | undefined;
   if (!here || here.length === 0) return null;
   const known = here.find((stop) => stop.key === aim.key);
   if (known) return known;
-  if (stops.across > 0) return here[0];
+  // In a month, one that isn't drawn is among how many more.
+  if (stops.across > 0) {
+    const more = aim.key?.startsWith("e:") ? here.find((stop) => stop.key.startsWith("m:")) : undefined;
+    return more ?? here[0];
+  }
   // What has a time is nearer to a time than what lasts all day.
   const timed = here.filter((stop) => stop.from >= 0);
   const covering = here.find((stop) => stop.from <= aim.at && stop.to > aim.at);
   const away = (stop: Stop): number => Math.abs(stop.from - aim.at);
   return covering ?? (timed.length > 0 ? timed : here).reduce((best, stop) => (away(stop) < away(best) ? stop : best));
+}
+
+/** The same for an aim that may be out of date: an event is looked for on the other days too. */
+export function placeOf(stops: Stops, aim: Aim): Aim | null {
+  if (aim.key?.startsWith("e:") && !stops.of[stops.days.indexOf(aim.day)]?.some((stop) => stop.key === aim.key))
+    for (const [i, here] of stops.of.entries()) {
+      const stop = here.find((one) => one.key === aim.key);
+      if (stop) return aimAt(stops.days[i], stop);
+    }
+  const stop = stopAt(stops, aim);
+  return stop && aimAt(aim.day, stop);
 }
 
 /** Where Tab first lands: an event of `day` or of the next days, else any, else an empty time at `at`. */
@@ -106,8 +123,6 @@ export function firstStop(stops: Stops, day: number, at: number): Aim | null {
   const aim = { day: stops.days[i], at };
   return { ...aim, key: stopAt(stops, aim)?.key };
 }
-
-const aimAt = (day: number, stop: Stop): Aim => ({ day, key: stop.key, at: stop.from });
 
 /**
  * Where a key goes from `aim`. Null when it isn't one of ours or there's nowhere to go. A day that isn't shown means
