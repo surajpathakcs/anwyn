@@ -62,6 +62,10 @@ import { BreadcrumbsBlueprint } from "./breadcrumbs";
 import { PaginationBlueprint } from "./pagination";
 import { ResizableBlueprint } from "./resizable";
 import { EventCalendarBlueprint } from "./event-calendar";
+import { DataGridBlueprint } from "./data-grid";
+import { EditorBlueprint } from "./editor";
+import { FiltersBlueprint } from "./filters";
+import { NotificationsBlueprint } from "./notifications";
 import { TagFieldBlueprint } from "./tag-field";
 import { MentionFieldBlueprint } from "./mention-field";
 import { PhoneFieldBlueprint } from "./phone-field";
@@ -159,6 +163,10 @@ export const drawings: Record<Slug, () => ReactElement> = {
   pagination: PaginationBlueprint,
   resizable: ResizableBlueprint,
   "event-calendar": EventCalendarBlueprint,
+  "data-grid": DataGridBlueprint,
+  editor: EditorBlueprint,
+  filters: FiltersBlueprint,
+  notifications: NotificationsBlueprint,
   "tag-field": TagFieldBlueprint,
   "mention-field": MentionFieldBlueprint,
   "phone-field": PhoneFieldBlueprint,

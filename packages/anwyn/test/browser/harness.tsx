@@ -57,6 +57,10 @@ import { Stage as BreadcrumbsStage } from "./breadcrumbs.stage";
 import { Stage as PaginationStage } from "./pagination.stage";
 import { Stage as ResizableStage } from "./resizable.stage";
 import { Stage as EventCalendarStage } from "./event-calendar.stage";
+import { Stage as DataGridStage } from "./data-grid.stage";
+import { Stage as EditorStage } from "./editor.stage";
+import { Stage as FiltersStage } from "./filters.stage";
+import { Stage as NotificationsStage } from "./notifications.stage";
 import { Stage as TagFieldStage } from "./tag-field.stage";
 import { Stage as MentionFieldStage } from "./mention-field.stage";
 import { Stage as PhoneFieldStage } from "./phone-field.stage";
@@ -229,6 +233,10 @@ const pieces = {
   pagination: PaginationStage,
   resizable: ResizableStage,
   "event-calendar": EventCalendarStage,
+  "data-grid": DataGridStage,
+  editor: EditorStage,
+  filters: FiltersStage,
+  notifications: NotificationsStage,
   "tag-field": TagFieldStage,
   "mention-field": MentionFieldStage,
   "phone-field": PhoneFieldStage,

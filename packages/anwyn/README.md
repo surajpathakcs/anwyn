@@ -277,7 +277,11 @@ Shows someone round your app, a step at a time. One light moves through the page
 import { Tour } from "anwyn/tour";
 import "anwyn/tour.css";
 
-<Tour open={open} onOpenChange={setOpen} steps={[{ target: "#search", title: "Find anyone", children: "Type a name." }]} />;
+<Tour
+  open={open}
+  onOpenChange={setOpen}
+  steps={[{ target: "#search", title: "Find anyone", children: "Type a name." }]}
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tour)
@@ -375,7 +379,7 @@ import "anwyn/popover.css";
 
 <Popover label="Rates" content={(close) => <Rates onDone={close} />}>
   <button>Rates</button>
-</Popover>
+</Popover>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/popover)
@@ -509,6 +513,30 @@ import "anwyn/event-calendar.css";
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/event-calendar)
+
+### Data grid
+
+A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/data-grid)
+
+### Rich text editor
+
+Writes clean text you can keep. What's pasted from Word or a web page comes out as the few things you allow.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/editor)
+
+### Filters
+
+A filter reads as a sentence: Room is Loft or Garden. Press any word of it to change it.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/filters)
+
+### Notification centre
+
+New things wait for you. What you're reading never moves, and what's dealt with leaves by a flick.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/notifications)
 
 ### Tag field
 
@@ -870,7 +898,7 @@ import "anwyn/navbar.css";
     { id: "journal", label: "Journal", href: "/journal" },
   ]}
   end={<a href="/book">Book</a>}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/navbar)
@@ -883,11 +911,7 @@ Questions that open to their answers.
 import { Accordion } from "anwyn/accordion";
 import "anwyn/accordion.css";
 
-<Accordion
-  items={[
-    { id: "dogs", title: "Can I bring my dog?", content: "Yes, and there's a towel by the door." },
-  ]}
-/>
+<Accordion items={[{ id: "dogs", title: "Can I bring my dog?", content: "Yes, and there's a towel by the door." }]} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/accordion)
@@ -900,7 +924,7 @@ Photos that grow from where they lie, to swipe, zoom and pull away.
 import { Lightbox } from "anwyn/lightbox";
 import "anwyn/lightbox.css";
 
-<Lightbox photos={[{ src: "/hills.jpg", alt: "Hills at dawn", width: 1600, height: 1067 }]} />
+<Lightbox photos={[{ src: "/hills.jpg", alt: "Hills at dawn", width: 1600, height: 1067 }]} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/lightbox)
@@ -915,7 +939,7 @@ import "anwyn/tooltip.css";
 
 <Tooltip content="Copy link">
   <button aria-label="Copy link">…</button>
-</Tooltip>
+</Tooltip>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tooltip)
@@ -949,7 +973,7 @@ import "anwyn/menu.css";
     { id: "rename", label: "Rename", onSelect: rename },
     { id: "delete", label: "Delete", danger: true, onSelect: remove },
   ]}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/menu)
@@ -970,7 +994,7 @@ import "anwyn/table.css";
     { id: "guest", header: "Guest", value: (row) => row.guest, sortable: true },
     { id: "nights", header: "Nights", value: (row) => row.nights, align: "end" },
   ]}
-/>
+/>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/table)
@@ -983,7 +1007,7 @@ Line, area and bar charts you can run a finger along.
 import { Chart } from "anwyn/chart";
 import "anwyn/chart.css";
 
-<Chart label="Nights sold" data={rows} x="month" series={[{ id: "now", name: "This year" }]} />
+<Chart label="Nights sold" data={rows} x="month" series={[{ id: "now", name: "This year" }]} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/chart)
@@ -996,7 +1020,7 @@ Drop files in, and see each one land and fill as it goes up.
 import { Upload } from "anwyn/upload";
 import "anwyn/upload.css";
 
-<Upload label="Your photos" accept="image/*" multiple onUpload={send} />
+<Upload label="Your photos" accept="image/*" multiple onUpload={send} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/upload)
@@ -1052,7 +1076,7 @@ A row of icons that swell towards the mouse.
 import { Dock } from "anwyn/dock";
 import "anwyn/dock.css";
 
-<Dock label="Main" items={[{ id: "home", label: "Home", icon: <HomeIcon />, href: "/" }]} />
+<Dock label="Main" items={[{ id: "home", label: "Home", icon: <HomeIcon />, href: "/" }]} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/dock)
@@ -1069,7 +1093,7 @@ import "anwyn/marquee.css";
   {logos.map((logo) => (
     <img key={logo.name} src={logo.src} alt={logo.name} />
   ))}
-</Marquee>
+</Marquee>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/marquee)
@@ -1086,7 +1110,7 @@ import "anwyn/stack.css";
   {rooms.map((room) => (
     <RoomCard key={room.id} room={room} />
   ))}
-</Stack>
+</Stack>;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/stack)

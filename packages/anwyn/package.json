@@ -424,6 +424,26 @@
       "import": "./dist/event-calendar.js"
     },
     "./event-calendar.css": "./dist/event-calendar.css",
+    "./data-grid": {
+      "types": "./dist/data-grid.d.ts",
+      "import": "./dist/data-grid.js"
+    },
+    "./data-grid.css": "./dist/data-grid.css",
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./editor.css": "./dist/editor.css",
+    "./filters": {
+      "types": "./dist/filters.d.ts",
+      "import": "./dist/filters.js"
+    },
+    "./filters.css": "./dist/filters.css",
+    "./notifications": {
+      "types": "./dist/notifications.d.ts",
+      "import": "./dist/notifications.js"
+    },
+    "./notifications.css": "./dist/notifications.css",
     "./tag-field": {
       "types": "./dist/tag-field.d.ts",
       "import": "./dist/tag-field.js"

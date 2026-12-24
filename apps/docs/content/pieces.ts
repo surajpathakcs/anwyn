@@ -74,6 +74,10 @@ export type Slug =
   | "pagination"
   | "resizable"
   | "event-calendar"
+  | "data-grid"
+  | "editor"
+  | "filters"
+  | "notifications"
   | "tag-field"
   | "mention-field"
   | "phone-field"
@@ -129,6 +133,28 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "event-calendar",
     name: "Event calendar",
     blurb: "A week, a day or a month of events you can pick up, stretch, and draw on empty space.",
+  },
+  {
+    slug: "data-grid",
+    name: "Data grid",
+    blurb:
+      "A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.",
+  },
+  {
+    slug: "editor",
+    name: "Rich text editor",
+    blurb:
+      "Writes clean text you can keep. What's pasted from Word or a web page comes out as the few things you allow.",
+  },
+  {
+    slug: "filters",
+    name: "Filters",
+    blurb: "A filter reads as a sentence: Room is Loft or Garden. Press any word of it to change it.",
+  },
+  {
+    slug: "notifications",
+    name: "Notification centre",
+    blurb: "New things wait for you. What you're reading never moves, and what's dealt with leaves by a flick.",
   },
   {
     slug: "tag-field",
@@ -514,6 +540,10 @@ const everyday: readonly Slug[] = [
   "avatar",
   "pagination",
   "breadcrumbs",
+  "data-grid",
+  "editor",
+  "filters",
+  "notifications",
   "tag-field",
   "mention-field",
   "phone-field",
