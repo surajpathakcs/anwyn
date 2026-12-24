@@ -1,0 +1,88 @@
+/* The suggestions. Where they stand is set by script. */
+.anwyn-tag-panel {
+  --pad: 0.3125em;
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  border-radius: var(--anwyn-tag-radius);
+  background: var(--anwyn-tag-paper);
+  color: var(--anwyn-tag-colour);
+  text-align: start;
+  box-shadow:
+    0 0 0 1px var(--anwyn-tag-bed),
+    0 0.125em 0.375em rgb(0 0 0 / 0.06),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.25);
+  transition:
+    opacity 160ms ease,
+    translate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.375em;
+  }
+}
+.anwyn-tag-panel[data-anwyn-leaving] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 110ms;
+}
+.anwyn-tag-list {
+  position: relative;
+  box-sizing: border-box;
+  max-height: min(14em, var(--anwyn-list-room, 14em));
+  padding: var(--pad);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: inherit;
+}
+.anwyn-tag-mark {
+  position: absolute;
+  inset: 0 var(--pad) auto;
+  height: var(--anwyn-mark-height);
+  translate: 0 var(--anwyn-mark-top);
+  border-radius: calc(var(--anwyn-tag-radius) - var(--pad));
+  background: var(--anwyn-tag-bed);
+  pointer-events: none;
+  transition: translate 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-tag-list[data-mark-jumps] > .anwyn-tag-mark {
+  transition: none;
+}
+.anwyn-tag-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 2.5em;
+  padding-block: 0.375em;
+  padding-inline: calc(1em - var(--pad));
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-tag-row b {
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .anwyn-tag-row {
+    min-height: max(2.75em, 44px);
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-tag-panel {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-tag-mark {
+    box-sizing: border-box;
+    border: 2px solid Highlight;
+  }
+}

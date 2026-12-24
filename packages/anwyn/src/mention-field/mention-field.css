@@ -1,1 +1,226 @@
 @import "../internal/theme.css";
+@import "./message.css";
+@import "./list.css";
+
+/* How far the outline has been drawn. Registered, so it can move. */
+@property --anwyn-mention-reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+:where(.anwyn-mention) {
+  --anwyn-mention-colour: #262421;
+  --anwyn-mention-quiet: #6a665e;
+  --anwyn-mention-bed: rgb(38 36 33 / 0.065);
+  --anwyn-mention-fill: rgb(38 36 33 / 0.12);
+  --anwyn-mention-edge: rgb(38 36 33 / 0.16);
+  --anwyn-mention-paper: #fbfaf6;
+  --anwyn-mention-error: #a8452f;
+  --anwyn-mention-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-mention-colour: #eae7df;
+    --anwyn-mention-quiet: #a19d94;
+    --anwyn-mention-bed: rgb(234 231 223 / 0.09);
+    --anwyn-mention-fill: rgb(234 231 223 / 0.17);
+    --anwyn-mention-edge: rgb(234 231 223 / 0.2);
+    --anwyn-mention-paper: #262421;
+    --anwyn-mention-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-mention {
+    min-width: 0;
+    /* Any smaller, and iPhones zoom in on the field. */
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-mention-colour);
+  }
+}
+
+.anwyn-mention-box {
+  position: relative;
+  display: flow-root;
+  border-radius: var(--anwyn-mention-radius);
+  background: var(--anwyn-mention-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-mention-edge);
+  cursor: text;
+}
+.anwyn-mention-box:has(textarea:disabled) {
+  opacity: 0.5;
+}
+/* What scrolls. The room for the label is a margin, so scrolled words never pass under it. */
+.anwyn-mention-view {
+  display: grid;
+  /* Never less than its words, even while its height is on the move */
+  grid-template-rows: minmax(max-content, 1fr);
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: calc(var(--anwyn-mention-min) * 1.4em);
+  max-height: calc(var(--anwyn-mention-max) * 1.4em);
+  margin: 1.5em 0 0.6em;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+/* Everything that says where a letter goes is said once, for both. */
+.anwyn-mention-view > :is(textarea, .anwyn-mention-layer) {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0 1em;
+  border: 0;
+  font: inherit;
+  line-height: 1.4;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-rendering: auto;
+  text-wrap: wrap;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-break: auto;
+  hyphens: manual;
+  tab-size: 8;
+}
+.anwyn-mention-view > textarea {
+  outline: none;
+  appearance: none;
+  resize: none;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  caret-color: var(--anwyn-mention-colour);
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-mention-view > textarea:disabled {
+  cursor: not-allowed;
+}
+.anwyn-mention-view > textarea::placeholder {
+  color: var(--anwyn-mention-quiet);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.anwyn-mention-view > textarea:focus::placeholder {
+  opacity: 1;
+  transition: opacity 200ms ease 100ms;
+}
+.anwyn-mention-layer {
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Under the names. Their places are set by script, from where the letters are. */
+.anwyn-mention-beds {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.anwyn-mention-beds > span {
+  position: absolute;
+  border-radius: 0.2em;
+  background: var(--anwyn-mention-fill);
+  /* It stands out a little at its sides. Not above, where the next line's may be. */
+  box-shadow:
+    -0.08em 0 var(--anwyn-mention-fill),
+    0.08em 0 var(--anwyn-mention-fill);
+}
+
+.anwyn-mention-box > label {
+  position: absolute;
+  inset-block-start: 1.05em;
+  inset-inline-start: 1em;
+  max-width: calc(100% - 2em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--anwyn-mention-quiet);
+  pointer-events: none;
+  transform: translateY(-0.55em) scale(0.75);
+  transform-origin: 0 0;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-mention-box > label:dir(rtl) {
+  transform-origin: 100% 0;
+}
+.anwyn-mention-box:has(textarea:placeholder-shown:not(:focus)) > label {
+  transform: none;
+  transition-duration: 200ms;
+}
+
+/* The outline, drawn outwards from the place you touched */
+.anwyn-mention-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--anwyn-mention-radius);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-mention-colour);
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle farthest-corner at var(--anwyn-mention-x, 50%) 50%,
+    #000 calc(var(--anwyn-mention-reach) - 20%),
+    transparent var(--anwyn-mention-reach)
+  );
+  transition:
+    opacity 140ms ease,
+    --anwyn-mention-reach 0s 140ms;
+}
+.anwyn-mention-box:has(textarea:focus) > .anwyn-mention-ring {
+  --anwyn-mention-reach: 121%;
+  opacity: 1;
+  transition:
+    opacity 60ms ease,
+    --anwyn-mention-reach 480ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-mention-box:is([data-anwyn-invalid], :has([aria-invalid="true"])) {
+  --anwyn-mention-edge: var(--anwyn-mention-error);
+}
+.anwyn-mention-box:is([data-anwyn-invalid], :has([aria-invalid="true"])) > .anwyn-mention-ring {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-mention-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-mention *,
+  .anwyn-mention textarea::placeholder {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-mention-box {
+    outline: 1px solid FieldText;
+    outline-offset: -1px;
+  }
+  .anwyn-mention-ring {
+    box-sizing: border-box;
+    border: 3px solid Highlight;
+  }
+  /* Its colour would be forced too, and the letters seen twice. */
+  .anwyn-mention-layer {
+    forced-color-adjust: none;
+  }
+  /* Or each line is given a ground of its own, over the outlines of the names */
+  .anwyn-mention-view > textarea {
+    forced-color-adjust: none;
+    color: FieldText;
+    caret-color: FieldText;
+  }
+  .anwyn-mention-beds > span {
+    background: none;
+    box-shadow: none;
+    outline: 1px solid FieldText;
+  }
+}
