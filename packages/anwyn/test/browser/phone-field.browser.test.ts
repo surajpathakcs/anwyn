@@ -57,7 +57,9 @@ describe("phone field in a real browser", () => {
   it("with twice the type on a small screen, all of the number shows", async () => {
     for (const width of [232, 180, 151]) {
       const { page, errors, number, keys } = await open({}, width);
-      await page.addStyleTag({ content: "html { font-size: 200% }" });
+      await page.addStyleTag({
+        content: "html { font-size: 200%; font-family: Arial, 'Liberation Sans' } #stage { font-family: inherit }",
+      });
       await number.click();
       await keys.type("07400123456");
       await keys.press("Tab");

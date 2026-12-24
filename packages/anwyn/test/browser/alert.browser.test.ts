@@ -14,7 +14,10 @@ const placesBelow = (page: Page, twice = false): Promise<number[]> =>
     const start = performance.now();
     let pressed = 1;
     toggle?.click();
-    while (performance.now() - start < 1000) {
+    // The first move in a browser that has just started may begin late.
+    const moving = (): boolean =>
+      performance.now() - start < 5000 && document.getAnimations().some((move) => move.playState === "running");
+    while (performance.now() - start < 1000 || moving()) {
       await new Promise(requestAnimationFrame);
       if (again && pressed === 1 && performance.now() - start > 90) {
         pressed++;

@@ -28,15 +28,27 @@ describe("combobox in a real browser", () => {
     await server.close();
   });
 
-  async function open(width = 420): Promise<{ page: Page; errors: () => string[] }> {
+  async function open(width = 420, props = {}): Promise<{ page: Page; errors: () => string[] }> {
     const page = await browser.newPage({ viewport: { width, height: 700 } });
     const errors = watchErrors(page);
     await openHarness(page, server.url);
-    await mount(page, "combobox", {}, { width: width - 20, scrollIntoView: false });
+    await mount(page, "combobox", props, { width: width - 20, scrollIntoView: false });
     return { page, errors };
   }
   const row = (page: Page, name: string) => page.getByRole("option", { name });
   const tags = (page: Page): Promise<string[]> => page.locator(".anwyn-combobox-tag-words").allTextContents();
+
+  it("types over what was chosen, once pressed", async () => {
+    const { page } = await open(420, { one: true });
+    const field = page.getByRole("combobox", { name: "What do you need?" });
+    await field.hover();
+    await field.click();
+    await page.keyboard.type("map");
+    assert.equal(await field.inputValue(), "map");
+    await page.keyboard.press("Enter");
+    assert.equal(await field.inputValue(), "Map");
+    await page.close();
+  });
 
   it("opens under the field at its width, and picks with the mouse", async () => {
     const { page, errors } = await open();

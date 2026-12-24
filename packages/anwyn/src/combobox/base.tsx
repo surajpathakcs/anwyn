@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { FormValue } from "../internal/form-value";
+import { selectOnPress } from "../internal/select-on-press";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { Ends } from "./ends";
@@ -114,6 +115,9 @@ export function Base(props: BaseProps): ReactElement {
           disabled={disabled}
           placeholder={multiple && values.length > 0 ? undefined : placeholder}
           value={text}
+          onPointerDown={(event) => {
+            if (!multiple) selectOnPress(event.currentTarget);
+          }}
           onFocus={(event) => {
             if (!multiple) event.currentTarget.select();
           }}

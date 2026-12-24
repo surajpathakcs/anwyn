@@ -1,6 +1,7 @@
 // A small field to type a page in: the gap between two numbers, or the page itself where there's little room.
 import { useRef, useState, type ElementType, type MouseEvent, type ReactElement } from "react";
 import { prefersReducedMotion } from "../internal/media";
+import { selectOnPress } from "../internal/select-on-press";
 import { srOnly } from "../internal/sr-only";
 import { read } from "./pages";
 
@@ -48,6 +49,7 @@ export function Field({ className, label, pages, page, as: Link, hrefFor, onLink
         aria-label={label}
         placeholder={page === undefined ? "···" : undefined}
         value={typed ?? page ?? ""}
+        onPointerDown={(event) => selectOnPress(event.currentTarget)}
         onFocus={(event) => event.currentTarget.select()}
         onChange={(event) => setTyped(event.currentTarget.value)}
         onBlur={() => setTyped(null)}
