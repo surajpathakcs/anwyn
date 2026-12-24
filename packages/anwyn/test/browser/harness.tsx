@@ -39,6 +39,12 @@ import { Stage as ComboboxStage } from "./combobox.stage";
 import { Stage as TimelineStage } from "./timeline.stage";
 import { Stage as BookingStage } from "./booking.stage";
 import { Stage as CropStage } from "./crop.stage";
+import { Stage as FieldsStage } from "./fields.stage";
+import { Stage as FormStage } from "./form.stage";
+import { Stage as HeadlineStage } from "./headline.stage";
+import { Stage as PeekStage } from "./peek.stage";
+import { Stage as GalleryStage } from "./gallery.stage";
+import { Stage as BoardStage } from "./board.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -180,6 +186,12 @@ const pieces = {
   timeline: TimelineStage,
   booking: BookingStage,
   crop: CropStage,
+  fields: FieldsStage,
+  form: FormStage,
+  headline: HeadlineStage,
+  peek: PeekStage,
+  gallery: GalleryStage,
+  board: BoardStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,

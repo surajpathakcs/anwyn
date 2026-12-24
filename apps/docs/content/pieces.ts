@@ -38,6 +38,12 @@ export type Slug =
   | "timeline"
   | "booking"
   | "crop"
+  | "fields"
+  | "form"
+  | "headline"
+  | "peek"
+  | "gallery"
+  | "board"
   | "counter"
   | "bento"
   | "sortable"
@@ -251,6 +257,36 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     name: "Crop",
     blurb:
       "Fit a photo into its frame. It has weight, springs back at its edges, and shrinks into its place when you're done.",
+  },
+  {
+    slug: "fields",
+    name: "Fields",
+    blurb: "A text area as tall as its words, and a number you can drag like a dial.",
+  },
+  {
+    slug: "form",
+    name: "Form",
+    blurb: "Mistakes are taken to their fields, and you can see it being sent. Long forms go in steps.",
+  },
+  {
+    slug: "headline",
+    name: "Headline",
+    blurb: "Big words that arrive line by line, each from behind its own edge. Real text, at any width.",
+  },
+  {
+    slug: "peek",
+    name: "Peek",
+    blurb: "A list of work. Point at a line and its picture comes to your hand, sliding from one to the next.",
+  },
+  {
+    slug: "gallery",
+    name: "Gallery",
+    blurb: "A wall of photos in their own shapes. Choose a kind, and it rearranges itself.",
+  },
+  {
+    slug: "board",
+    name: "Board",
+    blurb: "Cards in columns. You carry one, and the board makes room.",
   },
   {
     slug: "counter",

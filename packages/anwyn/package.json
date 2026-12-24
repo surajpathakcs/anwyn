@@ -245,6 +245,36 @@
       "import": "./dist/crop.js"
     },
     "./crop.css": "./dist/crop.css",
+    "./fields": {
+      "types": "./dist/fields.d.ts",
+      "import": "./dist/fields.js"
+    },
+    "./fields.css": "./dist/fields.css",
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "import": "./dist/form.js"
+    },
+    "./form.css": "./dist/form.css",
+    "./headline": {
+      "types": "./dist/headline.d.ts",
+      "import": "./dist/headline.js"
+    },
+    "./headline.css": "./dist/headline.css",
+    "./peek": {
+      "types": "./dist/peek.d.ts",
+      "import": "./dist/peek.js"
+    },
+    "./peek.css": "./dist/peek.css",
+    "./gallery": {
+      "types": "./dist/gallery.d.ts",
+      "import": "./dist/gallery.js"
+    },
+    "./gallery.css": "./dist/gallery.css",
+    "./board": {
+      "types": "./dist/board.d.ts",
+      "import": "./dist/board.js"
+    },
+    "./board.css": "./dist/board.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { prefersReducedMotion } from "../internal/media";
+import { prefersReducedMotion } from "./media";
 
 /** One small shake of the head when an error appears or changes. One that was there from the start stays still. */
 export function useNudge(ref: RefObject<HTMLElement | null>, error: string | null | undefined): void {

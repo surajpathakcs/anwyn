@@ -45,6 +45,12 @@ import { ComboboxBlueprint } from "./combobox";
 import { TimelineBlueprint } from "./timeline";
 import { BookingBlueprint } from "./booking";
 import { CropBlueprint } from "./crop";
+import { FieldsBlueprint } from "./fields";
+import { FormBlueprint } from "./form";
+import { HeadlineBlueprint } from "./headline";
+import { PeekBlueprint } from "./peek";
+import { GalleryBlueprint } from "./gallery";
+import { BoardBlueprint } from "./board";
 import { TabsBlueprint } from "./tabs";
 import { InputBlueprint } from "./input";
 import { SelectBlueprint } from "./select";
@@ -92,6 +98,12 @@ export const drawings: Record<Slug, () => ReactElement> = {
   timeline: TimelineBlueprint,
   booking: BookingBlueprint,
   crop: CropBlueprint,
+  fields: FieldsBlueprint,
+  form: FormBlueprint,
+  headline: HeadlineBlueprint,
+  peek: PeekBlueprint,
+  gallery: GalleryBlueprint,
+  board: BoardBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
   bento: BentoBlueprint,

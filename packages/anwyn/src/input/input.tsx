@@ -7,7 +7,7 @@ import { countOf } from "./count";
 import { Message } from "./message";
 import { Reveal, useReveal } from "./reveal";
 import type { InputProps } from "./types";
-import { useNudge } from "./use-nudge";
+import { useNudge } from "../internal/use-nudge";
 
 const names = { show: "Show password", hide: "Hide password" };
 

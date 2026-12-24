@@ -7,7 +7,7 @@ import { useMergedRefs } from "../internal/ref";
 import { Message } from "./message";
 import type { CodeInputProps } from "./types";
 import { useCode } from "./use-code";
-import { useNudge } from "./use-nudge";
+import { useNudge } from "../internal/use-nudge";
 
 /**
  * A one-time code in cells. There is one real input over them all, so pasting, autofill and screen readers work as they
