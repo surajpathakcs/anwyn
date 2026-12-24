@@ -1,1 +1,1021 @@
 @import "../internal/theme.css";
+
+/* The view's mark, moved by its sides so that it stretches on the way. */
+@property --anwyn-cal-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --anwyn-cal-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-cal) {
+  --anwyn-cal-hour: 4em;
+  --anwyn-cal-height: min(42em, 78svh);
+  --anwyn-cal-day: 5.5em;
+  --anwyn-cal-paper: #fdfcfa;
+  --anwyn-cal-ink: #262421;
+  --anwyn-cal-quiet: #6a665e;
+  --anwyn-cal-bed: rgb(38 36 33 / 0.065);
+  --anwyn-cal-line: rgb(38 36 33 / 0.1);
+  --anwyn-cal-shade: rgb(40 32 20 / 0.28);
+  --anwyn-cal-now: #a8452f;
+
+  --anwyn-cal-neutral: #eceae4;
+  --anwyn-cal-neutral-ink: #35322d;
+  --anwyn-cal-neutral-line: #8a857b;
+  --anwyn-cal-moss: #dfe8dd;
+  --anwyn-cal-moss-ink: #2b4534;
+  --anwyn-cal-moss-line: #5d8468;
+  --anwyn-cal-rust: #f4e2db;
+  --anwyn-cal-rust-ink: #6f2f20;
+  --anwyn-cal-rust-line: #b8614a;
+  --anwyn-cal-slate: #dfe7ec;
+  --anwyn-cal-slate-ink: #2b4352;
+  --anwyn-cal-slate-line: #5f8195;
+  --anwyn-cal-straw: #f3ead0;
+  --anwyn-cal-straw-ink: #5a4615;
+  --anwyn-cal-straw-line: #b3923a;
+  --anwyn-cal-heather: #eae2ed;
+  --anwyn-cal-heather-ink: #503a5c;
+  --anwyn-cal-heather-line: #8d7099;
+
+  @variant anwyn-dark {
+    --anwyn-cal-paper: #1f1e1c;
+    --anwyn-cal-ink: #eae7df;
+    --anwyn-cal-quiet: #a19d94;
+    --anwyn-cal-bed: rgb(234 231 223 / 0.09);
+    --anwyn-cal-line: rgb(234 231 223 / 0.11);
+    --anwyn-cal-shade: rgb(0 0 0 / 0.7);
+    --anwyn-cal-now: #e08a72;
+
+    --anwyn-cal-neutral: #3a3834;
+    --anwyn-cal-neutral-ink: #e6e2d9;
+    --anwyn-cal-neutral-line: #8f8a80;
+    --anwyn-cal-moss: #2a3a2f;
+    --anwyn-cal-moss-ink: #c5dcc9;
+    --anwyn-cal-moss-line: #6f9a7b;
+    --anwyn-cal-rust: #46291f;
+    --anwyn-cal-rust-ink: #f0c4b5;
+    --anwyn-cal-rust-line: #c4705a;
+    --anwyn-cal-slate: #26363f;
+    --anwyn-cal-slate-ink: #c0d5e1;
+    --anwyn-cal-slate-line: #6d93a9;
+    --anwyn-cal-straw: #3e3519;
+    --anwyn-cal-straw-ink: #e8d59b;
+    --anwyn-cal-straw-line: #b3964a;
+    --anwyn-cal-heather: #3a2e41;
+    --anwyn-cal-heather-ink: #dccbe4;
+    --anwyn-cal-heather-line: #9b7fa8;
+  }
+}
+
+@layer base {
+  .anwyn-cal {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 1em;
+    background: var(--anwyn-cal-paper);
+    box-shadow: 0 0 0 1px var(--anwyn-cal-line);
+    color: var(--anwyn-cal-ink);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+.anwyn-cal {
+  box-sizing: border-box;
+  container: anwyn-cal / inline-size;
+}
+.anwyn-cal :where(div, span, button, p, h3, ol, ul, li) {
+  box-sizing: border-box;
+}
+/* So that what stays at the top covers what goes beneath, whatever ground the root is given. */
+:is(.anwyn-cal-frame, .anwyn-cal-page, .anwyn-cal-body, .anwyn-cal-scroll, .anwyn-cal-head, .anwyn-cal-clock) {
+  background: inherit;
+}
+.anwyn-cal button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-cal :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--anwyn-cal-ink);
+  outline-offset: 1px;
+}
+
+/* The bar */
+.anwyn-cal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625em 0.75em;
+  padding: 0.75em 0.75em 0.75em 1.125em;
+}
+.anwyn-cal-title {
+  flex: 1 1 9em;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.1875em;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+.anwyn-cal-go {
+  display: flex;
+  align-items: center;
+  gap: 0.125em;
+}
+.anwyn-cal-go > button {
+  display: grid;
+  place-items: center;
+  min-width: 2.375em;
+  height: 2.375em;
+  padding: 0;
+  border-radius: 0.625em;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-cal-go > .anwyn-cal-today {
+  padding-inline: 0.75em;
+  font-weight: 500;
+}
+.anwyn-cal-go > .anwyn-cal-today[data-anwyn-here] {
+  color: var(--anwyn-cal-quiet);
+}
+.anwyn-cal-go > button:active {
+  scale: 0.95;
+}
+.anwyn-cal-step svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-cal:dir(rtl) .anwyn-cal-step svg {
+  scale: -1 1;
+}
+@media (hover: hover) {
+  .anwyn-cal-go > button:hover {
+    background: var(--anwyn-cal-bed);
+  }
+}
+
+.anwyn-cal-views {
+  position: relative;
+  display: flex;
+  padding: 0.1875em;
+  border-radius: 0.75em;
+  background: var(--anwyn-cal-bed);
+}
+.anwyn-cal-views > button {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  height: 2em;
+  padding: 0 0.75em;
+  border-radius: 0.5625em;
+  color: var(--anwyn-cal-quiet);
+  font-weight: 500;
+  transition: color 160ms ease;
+}
+.anwyn-cal-views > [aria-selected="true"] {
+  color: var(--anwyn-cal-ink);
+}
+.anwyn-cal-views[data-anwyn-placed]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.1875em;
+  left: var(--anwyn-cal-left);
+  right: var(--anwyn-cal-right);
+  border-radius: 0.5625em;
+  background: var(--anwyn-cal-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-cal-line),
+    0 1px 2px var(--anwyn-cal-line);
+}
+.anwyn-cal-views[data-anwyn-going]::before {
+  transition:
+    --anwyn-cal-left 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    --anwyn-cal-right 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-cal-views[data-anwyn-going="right"]::before {
+  transition-duration: 340ms, 220ms;
+}
+.anwyn-cal-views[data-anwyn-going="left"]::before {
+  transition-duration: 220ms, 340ms;
+}
+@media (hover: hover) {
+  .anwyn-cal-views > button:hover {
+    color: var(--anwyn-cal-ink);
+  }
+}
+
+/* Pages */
+.anwyn-cal-frame {
+  position: relative;
+  overflow: clip;
+  border-top: 1px solid var(--anwyn-cal-line);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.anwyn-cal-page[data-anwyn-leaving] {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.anwyn-cal-body {
+  outline: none;
+}
+.anwyn-cal-body:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--anwyn-cal-ink);
+}
+.anwyn-cal-scroll {
+  --side: 3.75em;
+  --col: calc(100% / var(--n));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--side) minmax(calc(var(--n) * var(--anwyn-cal-day)), 1fr);
+  align-content: start;
+  height: var(--anwyn-cal-height);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scroll-padding-inline-start: calc(var(--side) + 0.5em);
+}
+
+/* The heads and the all-day strip */
+.anwyn-cal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  box-shadow: 0 1px 0 var(--anwyn-cal-line);
+}
+.anwyn-cal-heads {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.anwyn-cal-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  min-width: 0;
+  min-height: 2.75em;
+  color: var(--anwyn-cal-quiet);
+  font-size: 0.9285em;
+  white-space: nowrap;
+}
+.anwyn-cal-day[data-open] {
+  cursor: pointer;
+}
+.anwyn-cal-day b {
+  min-width: 1.875em;
+  padding: 0.1em 0.3em;
+  border-radius: 99em;
+  color: var(--anwyn-cal-ink);
+  font-size: 1.0769em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: background-color 160ms ease;
+}
+.anwyn-cal-day[data-anwyn-today] b,
+[data-anwyn-today] > .anwyn-cal-date {
+  background: var(--anwyn-cal-ink);
+  color: var(--anwyn-cal-paper);
+}
+@media (hover: hover) {
+  .anwyn-cal-day[data-open]:not([data-anwyn-today]):hover b,
+  .anwyn-cal-cell:not([data-anwyn-today]) > .anwyn-cal-date:hover {
+    background: var(--anwyn-cal-bed);
+  }
+}
+.anwyn-cal-side {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  grid-column: 1;
+  padding: 0.45em 0.5em 0;
+  background: inherit;
+  color: var(--anwyn-cal-quiet);
+  font-size: 0.7857em;
+  text-align: end;
+}
+.anwyn-cal:dir(rtl) .anwyn-cal-side {
+  right: 0;
+  left: auto;
+}
+.anwyn-cal-strip,
+.anwyn-cal-week {
+  --row: 1.75em;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.anwyn-cal-strip {
+  --top: 0.125em;
+  grid-column: 2;
+  height: calc(var(--rows) * var(--row) + 0.5em);
+}
+.anwyn-cal-cell {
+  position: relative;
+  min-width: 0;
+  outline-offset: -3px !important;
+  transition: background-color 120ms ease;
+}
+.anwyn-cal-cell + .anwyn-cal-cell {
+  border-inline-start: 1px solid var(--anwyn-cal-line);
+}
+.anwyn-cal-cell[data-anwyn-over] {
+  background: var(--anwyn-cal-bed);
+}
+
+/* The hours */
+.anwyn-cal-clock {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  grid-column: 1;
+  color: var(--anwyn-cal-quiet);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.anwyn-cal:dir(rtl) .anwyn-cal-clock {
+  right: 0;
+  left: auto;
+}
+.anwyn-cal-clock > span {
+  display: block;
+  height: var(--anwyn-cal-hour);
+  padding-inline-end: 0.625em;
+  white-space: nowrap;
+}
+.anwyn-cal-clock > span::first-line {
+  font-size: 0.7857em;
+  line-height: 0;
+}
+.anwyn-cal-canvas {
+  position: relative;
+  grid-column: 2;
+  height: calc(var(--hours) * var(--anwyn-cal-hour));
+  background: linear-gradient(var(--anwyn-cal-line) 1px, transparent 1px) 0 0 / 100% var(--anwyn-cal-hour);
+}
+.anwyn-cal-column {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--c) * var(--col));
+  width: var(--col);
+  border-inline-start: 1px solid var(--anwyn-cal-line);
+}
+.anwyn-cal-column[data-anwyn-today] {
+  background: color-mix(in srgb, var(--anwyn-cal-bed), transparent 55%);
+}
+.anwyn-cal-now {
+  position: absolute;
+  top: calc(var(--t) * var(--anwyn-cal-hour) - 1px);
+  inset-inline-start: calc(var(--c) * var(--col));
+  z-index: 2;
+  width: var(--col);
+  height: 2px;
+  background: var(--anwyn-cal-now);
+  pointer-events: none;
+}
+.anwyn-cal-now::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  inset-inline-start: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+/* Events */
+/* The words are smaller, not the box: it's placed in ems of the calendar. */
+.anwyn-cal-event > span,
+.anwyn-cal-more > span,
+.anwyn-cal-slot > span {
+  font-size: 0.8929em;
+}
+.anwyn-cal-event,
+.anwyn-cal-slot {
+  color: var(--ink);
+  line-height: 1.3;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-cal [data-tone="neutral"] {
+  --bg: var(--anwyn-cal-neutral);
+  --ink: var(--anwyn-cal-neutral-ink);
+  --edge: var(--anwyn-cal-neutral-line);
+}
+.anwyn-cal [data-tone="moss"] {
+  --bg: var(--anwyn-cal-moss);
+  --ink: var(--anwyn-cal-moss-ink);
+  --edge: var(--anwyn-cal-moss-line);
+}
+.anwyn-cal [data-tone="rust"] {
+  --bg: var(--anwyn-cal-rust);
+  --ink: var(--anwyn-cal-rust-ink);
+  --edge: var(--anwyn-cal-rust-line);
+}
+.anwyn-cal [data-tone="slate"] {
+  --bg: var(--anwyn-cal-slate);
+  --ink: var(--anwyn-cal-slate-ink);
+  --edge: var(--anwyn-cal-slate-line);
+}
+.anwyn-cal [data-tone="straw"] {
+  --bg: var(--anwyn-cal-straw);
+  --ink: var(--anwyn-cal-straw-ink);
+  --edge: var(--anwyn-cal-straw-line);
+}
+.anwyn-cal [data-tone="heather"] {
+  --bg: var(--anwyn-cal-heather);
+  --ink: var(--anwyn-cal-heather-ink);
+  --edge: var(--anwyn-cal-heather-line);
+}
+.anwyn-cal-event {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--anwyn-cal-paper);
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.anwyn-cal-event[data-anwyn-acts] {
+  cursor: pointer;
+}
+.anwyn-cal-event[data-anwyn-pointed] {
+  outline: none;
+}
+.anwyn-cal-event:focus-visible {
+  z-index: 3;
+}
+.anwyn-cal-name {
+  overflow: hidden;
+  font-weight: 550;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.anwyn-cal-when,
+.anwyn-cal-note {
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.anwyn-cal-event[data-shape="block"],
+.anwyn-cal-slot {
+  --gap: 0.6em;
+  display: flex;
+  /* What there's no height for goes into a second column, out of sight. */
+  flex-flow: column wrap;
+  align-content: flex-start;
+  column-gap: 2em;
+  container: anwyn-cal-event / inline-size;
+  padding: 0.25em 0.125em 0.25em 0.5em;
+}
+.anwyn-cal:dir(rtl) :is(.anwyn-cal-event[data-shape="block"], .anwyn-cal-slot) {
+  padding: 0.25em 0.5em 0.25em 0.125em;
+}
+.anwyn-cal-canvas > .anwyn-cal-event {
+  top: calc(var(--t) * var(--anwyn-cal-hour) + 1px);
+  inset-inline-start: calc(var(--c) * var(--col) + 2px + (var(--col) - var(--gap)) * var(--l));
+  width: calc((var(--col) - var(--gap)) * var(--w) - 1px);
+  height: calc(var(--h) * var(--anwyn-cal-hour) - 2px);
+}
+.anwyn-cal-event[data-shape="block"]::before,
+.anwyn-cal-slot[data-anwyn-drawn]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.25em;
+  background: var(--edge);
+}
+[data-shape="block"] > span:not(.anwyn-cal-edge) {
+  width: 100%;
+}
+[data-shape="block"] > .anwyn-cal-name {
+  flex: none;
+  min-height: 1.3em;
+  /* Whole lines only, with room left for the time. */
+  max-height: round(down, calc(100% - 1.31em), 1.3em);
+}
+[data-shape="block"] > .anwyn-cal-when {
+  flex: none;
+  height: 1.3em;
+}
+.anwyn-cal-when > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+[data-shape="block"] > .anwyn-cal-note {
+  flex: none;
+  max-height: 2.6em;
+  opacity: 0.85;
+}
+[data-shape="block"][data-anwyn-short] {
+  flex-flow: row;
+  gap: 0.5em;
+  align-items: center;
+  padding-block: 0;
+}
+[data-shape="block"][data-anwyn-short] > span:not(.anwyn-cal-edge) {
+  width: auto;
+}
+[data-shape="block"][data-anwyn-short] > .anwyn-cal-name {
+  flex: 0 1 auto;
+  max-height: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-shape="block"][data-anwyn-short] > .anwyn-cal-when {
+  flex: 0 1000 auto;
+  min-width: min-content;
+}
+@container anwyn-cal-event (width < 5.5em) {
+  [data-anwyn-short] > .anwyn-cal-when {
+    display: none;
+  }
+}
+[data-anwyn-short] > .anwyn-cal-note {
+  display: none;
+}
+/* No room to read in: as much of the title as fits, on one line. */
+@container anwyn-cal-event (width < 2.2em) {
+  [data-shape="block"] > span.anwyn-cal-name {
+    max-height: none;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+  [data-shape="block"] > :is(.anwyn-cal-when, .anwyn-cal-note) {
+    display: none;
+  }
+}
+/* Cut by midnight, or by the end of a week. */
+[data-shape="block"]:not([data-anwyn-opens]) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+[data-shape="block"]:not([data-anwyn-closes]) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.anwyn-cal-event:is([data-shape="bar"], [data-shape="line"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.375em;
+  height: 1.5em;
+  padding: 0 0.5em;
+  white-space: nowrap;
+}
+:is(.anwyn-cal-strip, .anwyn-cal-week) > :is(.anwyn-cal-event, .anwyn-cal-more) {
+  top: calc(var(--top) + var(--row) * var(--place));
+  inset-inline-start: calc(100% / var(--n) * var(--c) + 2px);
+  width: calc(100% / var(--n) * var(--span, 1) - 5px);
+}
+:is([data-shape="bar"], [data-shape="line"]) > .anwyn-cal-name {
+  text-overflow: ellipsis;
+}
+[data-shape="bar"] > .anwyn-cal-when {
+  display: none;
+}
+/* Its title stays in sight while the days go by sideways. */
+.anwyn-cal-strip > [data-shape="bar"] {
+  overflow: clip;
+}
+.anwyn-cal-strip > [data-shape="bar"] > .anwyn-cal-name {
+  position: sticky;
+  inset-inline-start: calc(var(--side) * 1.12 + 0.5em);
+}
+[data-shape="bar"]:not([data-anwyn-opens]) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+[data-shape="bar"]:not([data-anwyn-closes]) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+[data-shape="line"]:not([data-anwyn-held]) {
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+[data-shape="line"]::before {
+  content: "";
+  flex: none;
+  order: -2;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--edge);
+}
+[data-shape="line"] > .anwyn-cal-when {
+  flex: none;
+  order: 3;
+  margin-inline-start: auto;
+  color: var(--anwyn-cal-quiet);
+}
+@media (hover: hover) {
+  .anwyn-cal-event[data-anwyn-acts]:not([data-shape="line"]):hover {
+    background: color-mix(in srgb, var(--bg), var(--edge) 14%);
+  }
+  .anwyn-cal-event[data-anwyn-acts][data-shape="line"]:hover {
+    background: var(--anwyn-cal-bed);
+  }
+}
+.anwyn-cal-more {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  height: 1.5em;
+  padding: 0 0.5em !important;
+  border-radius: 0.5em;
+  color: var(--anwyn-cal-quiet) !important;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .anwyn-cal-more:hover {
+    background: var(--anwyn-cal-bed);
+  }
+}
+
+/* The edges that can be pulled */
+.anwyn-cal-edge {
+  position: absolute;
+  inset-inline: 0;
+  height: min(0.625em, 30%);
+  cursor: ns-resize;
+}
+[data-edge="start"] {
+  top: 0;
+}
+[data-edge="end"] {
+  bottom: 0;
+}
+[data-anwyn-short] > [data-edge="start"] {
+  display: none;
+}
+[data-shape="bar"] > .anwyn-cal-edge {
+  inset-block: 0;
+  inset-inline: auto;
+  width: min(0.75em, 25%);
+  height: auto;
+  cursor: ew-resize;
+}
+[data-shape="bar"] > [data-edge="start"] {
+  inset-inline-start: 0;
+}
+[data-shape="bar"] > [data-edge="end"] {
+  inset-inline-end: 0;
+}
+/* A small bar to take it by. */
+[data-shape="block"] > [data-edge="end"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: min(1.5em, 40%);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--edge);
+  opacity: 0;
+  translate: -50%;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) {
+  .anwyn-cal-event:hover > [data-edge="end"]::after {
+    opacity: 1;
+  }
+}
+
+/* In hand */
+.anwyn-cal-body[data-anwyn-carrying] {
+  cursor: grabbing;
+}
+.anwyn-cal-event[data-anwyn-away] {
+  opacity: 0.35;
+}
+.anwyn-cal-event:is([data-anwyn-away="start"], [data-anwyn-away="end"], [data-anwyn-flying]) {
+  opacity: 0;
+}
+/* At once, not eased: among 200 others a fade costs several frames just as the hand sets off. */
+.anwyn-cal-event[data-anwyn-lifted],
+.anwyn-cal-layer > [data-anwyn-held] {
+  z-index: 3;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 1.1em 2em -0.7em var(--anwyn-cal-shade);
+}
+.anwyn-cal-layer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+  direction: inherit;
+  pointer-events: none;
+}
+.anwyn-cal-layer > .anwyn-cal-event {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 7.5em;
+  will-change: translate;
+}
+.anwyn-cal-layer > .anwyn-cal-event:not([data-anwyn-held]) {
+  min-width: 0;
+}
+/* What it says about its time comes first while it's carried. */
+[data-anwyn-held] > .anwyn-cal-when {
+  display: block;
+  flex: none !important;
+  order: -1;
+  height: auto;
+  margin: 0 !important;
+  white-space: nowrap;
+  color: inherit !important;
+}
+.anwyn-cal-slot {
+  position: absolute;
+  top: calc(var(--t) * var(--anwyn-cal-hour) + 1px);
+  inset-inline-start: calc(var(--c) * var(--col) + 2px);
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  width: calc(var(--col) - var(--gap) - 1px);
+  height: calc(var(--h) * var(--anwyn-cal-hour) - 2px);
+  border-radius: 0.5em;
+  background: var(--anwyn-cal-bed);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-cal-quiet);
+  pointer-events: none;
+}
+.anwyn-cal-slot[data-anwyn-on] {
+  display: flex;
+}
+.anwyn-cal-slot[data-anwyn-drawn] {
+  z-index: 3;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 0.8em 1.6em -0.7em var(--anwyn-cal-shade);
+}
+.anwyn-cal-slot > span {
+  flex: none;
+  max-height: 2.6em;
+}
+
+/* An empty time, seen only while it has the focus */
+.anwyn-cal-free {
+  position: absolute;
+  top: calc(var(--t) * var(--anwyn-cal-hour) + 1px);
+  inset-inline-start: calc(var(--c) * var(--col) + 2px);
+  width: calc(var(--col) - 0.6em);
+  height: calc(var(--anwyn-cal-hour) / 2 - 2px);
+  border-radius: 0.4em;
+}
+.anwyn-cal-free:focus-visible {
+  background: var(--anwyn-cal-bed);
+}
+
+/* The month */
+.anwyn-cal-month > .anwyn-cal-heads > .anwyn-cal-day {
+  min-height: 2.25em;
+}
+.anwyn-cal-week {
+  --top: 2.125em;
+  min-height: calc(var(--top) + 4 * var(--row) + 0.375em);
+  border-top: 1px solid var(--anwyn-cal-line);
+}
+.anwyn-cal-week > .anwyn-cal-cell {
+  text-align: end;
+}
+.anwyn-cal-date {
+  display: inline-block;
+  min-width: 1.75em;
+  margin: 0.25em;
+  padding: 0.0625em 0.3em;
+  border-radius: 99em;
+  font-size: 0.9285em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+[data-anwyn-other] > .anwyn-cal-date {
+  color: var(--anwyn-cal-quiet);
+}
+[data-anwyn-other] {
+  background: color-mix(in srgb, var(--anwyn-cal-bed), transparent 60%);
+}
+
+/* The list */
+.anwyn-cal-list,
+.anwyn-cal-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-cal-list {
+  max-height: var(--anwyn-cal-height);
+  padding: 0 0.5em 0.75em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: inherit;
+}
+.anwyn-cal-list > li {
+  background: inherit;
+}
+.anwyn-cal-listday {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 1em 0.625em 0.375em;
+  background: inherit;
+  color: var(--anwyn-cal-quiet);
+  font-size: 0.9285em;
+  font-weight: 500;
+}
+.anwyn-cal-listday[data-anwyn-today] {
+  color: var(--anwyn-cal-ink);
+}
+.anwyn-cal .anwyn-cal-row {
+  position: relative;
+  display: flex;
+  gap: 0.25em 1em;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625em 0.625em 0.625em 1.25em;
+  border-radius: 0.625em;
+  text-align: start;
+}
+.anwyn-cal:dir(rtl) .anwyn-cal-row {
+  padding: 0.625em 1.25em 0.625em 0.625em;
+}
+.anwyn-cal-row::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.75em;
+  inset-inline-start: 0.625em;
+  width: 0.25em;
+  border-radius: 1em;
+  background: var(--edge);
+}
+.anwyn-cal-row > .anwyn-cal-when {
+  flex: none;
+  width: 9em;
+  color: var(--anwyn-cal-quiet);
+}
+.anwyn-cal-what {
+  flex: 1;
+  min-width: 0;
+}
+.anwyn-cal-what > span {
+  display: block;
+}
+.anwyn-cal-what > .anwyn-cal-note {
+  color: var(--anwyn-cal-quiet);
+}
+@media (hover: hover) {
+  .anwyn-cal button.anwyn-cal-row:hover {
+    background: var(--anwyn-cal-bed);
+  }
+}
+.anwyn-cal-none {
+  margin: 0;
+  padding: 3.5em 1em;
+  color: var(--anwyn-cal-quiet);
+  text-align: center;
+}
+
+/* Too narrow for a week. The same width as in use-narrow.ts. */
+@container anwyn-cal (width < 30rem) {
+  [data-anwyn-unsure] .anwyn-cal-body {
+    display: none;
+  }
+  .anwyn-cal-title {
+    flex: 1 1 0;
+    font-size: 1.0714em;
+  }
+  .anwyn-cal-views {
+    flex: 1 0 100%;
+  }
+  .anwyn-cal-bar {
+    padding: 0.75em;
+    padding-inline-start: 1em;
+  }
+  .anwyn-cal-scroll {
+    --side: 3.25em;
+  }
+  .anwyn-cal-row {
+    flex-direction: column;
+  }
+  .anwyn-cal-row > .anwyn-cal-when {
+    width: auto;
+  }
+  .anwyn-cal-week .anwyn-cal-event {
+    padding-inline: 0.2em;
+  }
+  .anwyn-cal-week .anwyn-cal-name {
+    text-overflow: clip;
+  }
+  .anwyn-cal-week [data-shape="line"]::before {
+    width: 0.25em;
+    height: 1em;
+    border-radius: 1em;
+  }
+  .anwyn-cal-week [data-shape="line"] > .anwyn-cal-when {
+    display: none;
+  }
+  .anwyn-cal-more {
+    padding: 0 0.2em !important;
+    text-overflow: clip;
+  }
+  .anwyn-cal-week > .anwyn-cal-more > span {
+    font-size: 0.75em;
+  }
+}
+@container anwyn-cal (width >= 30rem) {
+  [data-anwyn-unsure] :is(.anwyn-cal-list, .anwyn-cal-none) {
+    display: none;
+  }
+}
+/* Where a column is slim, a line says its title and leaves the time to its name. */
+@container anwyn-cal (30rem <= width < 60rem) {
+  .anwyn-cal-week [data-shape="line"] > .anwyn-cal-when {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-cal-go > button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .anwyn-cal-views > button {
+    height: 40px;
+  }
+  .anwyn-cal-edge {
+    height: min(1.1em, 35%);
+  }
+  [data-shape="block"] > [data-edge="end"]::after {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-cal-event,
+  .anwyn-cal-cell,
+  .anwyn-cal-go > button,
+  .anwyn-cal-views[data-anwyn-going]::before {
+    transition: none;
+  }
+  .anwyn-cal-go > button:active {
+    scale: 1;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-cal-event:not([data-shape="line"]),
+  .anwyn-cal-slot,
+  .anwyn-cal-views > [aria-selected="true"] {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-cal-event[data-anwyn-lifted],
+  .anwyn-cal-cell[data-anwyn-over] {
+    outline: 2px solid Highlight;
+  }
+  .anwyn-cal-now,
+  .anwyn-cal-row::before {
+    forced-color-adjust: none;
+  }
+}

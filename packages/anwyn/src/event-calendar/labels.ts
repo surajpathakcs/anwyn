@@ -1,0 +1,26 @@
+import type { EventCalendarLabels } from "./types";
+
+export const LABELS: EventCalendarLabels = {
+  day: "Day",
+  week: "Week",
+  month: "Month",
+  list: "List",
+  views: "View",
+  today: "Today",
+  earlier: "Earlier",
+  later: "Later",
+  allDay: "All day",
+  more: (count) => `${count} more`,
+  moreOn: (count, day) => `${count} more on ${day}`,
+  empty: "Nothing planned",
+  event: "event",
+  span: (from, to) => `${from} to ${to}`,
+  free: (when) => `${when}, free`,
+  help: "Space lifts it, the arrows move it, shift with the arrows makes it longer or shorter, space puts it down, escape puts it back.",
+  lifted: (title, when) => `Lifted: ${title}, ${when}`,
+  moved: (_, when) => when,
+  dropped: (title, when) => `Put down: ${title}, ${when}`,
+  returned: (title, when) => `Put back: ${title}, ${when}`,
+  refused: (title, when) => `It couldn't be moved: ${title}, ${when}`,
+  locked: (title) => `${title} can't be moved`,
+};
