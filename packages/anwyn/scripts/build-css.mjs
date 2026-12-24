@@ -1,9 +1,11 @@
 // Compiles each component's stylesheet to dist/<component>.css with Tailwind.
 // No preflight: Anwyn never resets the styles of the page it's used in. Every
 // class and keyframe is prefixed anwyn-, so nothing clashes with the page's own.
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
+import { promisify } from "node:util";
 import { pieces } from "./pieces.mjs";
 
 // The CLI's package doesn't export its entry, so find it by walking up to the
@@ -21,9 +23,15 @@ function tailwind() {
 
 const cli = tailwind();
 
-for (const { name, css } of pieces) {
-  if (!css) continue;
-  execFileSync(process.execPath, [cli, "-i", css, "-o", join("dist", `${name}.css`), "--minify"], {
-    stdio: "inherit",
-  });
+const run = promisify(execFile);
+const waiting = pieces.filter(({ css }) => css);
+
+/** Takes the next stylesheet until there are none. */
+async function work() {
+  for (let piece = waiting.shift(); piece; piece = waiting.shift()) {
+    await run(process.execPath, [cli, "-i", piece.css, "-o", join("dist", `${piece.name}.css`), "--minify"]);
+  }
 }
+
+// Half the processors, to leave room for whatever else is running.
+await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 2)) }, work));
