@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { engine, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("dock in a real browser", () => {
@@ -51,7 +51,8 @@ describe("dock in a real browser", () => {
     await page.close();
   });
 
-  it("bends what is behind it, and the lens grows with the bed", async () => {
+  const chromiumOnly = engine === "chrome" ? false : "only Chromium can bend what is behind an element";
+  it("bends what is behind it, and the lens grows with the bed", { skip: chromiumOnly }, async () => {
     const page = await open();
     const lens = page.locator(".anwyn-dock-lens filter");
     await lens.waitFor({ state: "attached" });
@@ -70,6 +71,17 @@ describe("dock in a real browser", () => {
     await untilAsleep(page);
     await fits();
     assert.ok(Number(await lens.getAttribute("width")) > before + 40);
+    await page.close();
+  });
+
+  it("is frosted where the browser can't bend", { skip: engine === "chrome" && "Chrome can" }, async () => {
+    const page = await open();
+    const frost = await page.locator(".anwyn-dock-bed").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
+    });
+    assert.match(frost, /^blur\(24px\)/);
+    assert.equal(await page.locator(".anwyn-dock-lens").count(), 0);
     await page.close();
   });
 

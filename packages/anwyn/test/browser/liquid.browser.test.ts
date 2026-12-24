@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { engine, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("liquid in a real browser", () => {
@@ -76,7 +76,8 @@ describe("liquid in a real browser", () => {
     await page.close();
   });
 
-  it("the glass button cuts its lens to its own size", async () => {
+  const chromiumOnly = engine === "chrome" ? false : "only Chromium can bend what is behind an element";
+  it("the glass button cuts its lens to its own size", { skip: chromiumOnly }, async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
     await openHarness(page, server.url);
@@ -90,4 +91,21 @@ describe("liquid in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  it(
+    "the glass button is frosted where the browser can't bend",
+    { skip: engine === "chrome" && "Chrome can" },
+    async () => {
+      const page = await browser.newPage();
+      await openHarness(page, server.url);
+      await mount(page, "glass-button", { children: "Book a stay" });
+      const frost = await page.getByRole("button").evaluate((el) => {
+        const style = getComputedStyle(el, "::before");
+        return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
+      });
+      assert.match(frost, /^blur\((?!1px)[\d.]+px\) saturate/);
+      assert.equal(await page.locator(".anwyn-button-lens").count(), 0);
+      await page.close();
+    },
+  );
 });
