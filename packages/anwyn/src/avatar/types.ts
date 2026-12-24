@@ -22,7 +22,7 @@ export interface AvatarProps extends Omit<ComponentPropsWithRef<"span">, "childr
 export interface AvatarGroupProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** The Avatars, or links and buttons with an Avatar in them. */
   children: ReactNode;
-  /** How many faces to show before "+5". A single one left over is shown, as it takes the same room. Default 4. */
+  /** How many faces to show before "+5", where there's room. A single one left over is shown, as it takes the same room. Default 4. */
   max?: number;
   /** How many people there are, when you haven't loaded them all. Default: as many as the children. */
   total?: number;

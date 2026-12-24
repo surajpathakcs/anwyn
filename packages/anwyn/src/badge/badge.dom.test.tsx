@@ -64,6 +64,28 @@ describe("Badge", () => {
     assertClean();
   });
 
+  it("shows the newest at once while changes come fast, and rolls again when it's calm", () => {
+    const now = performance.now.bind(performance);
+    let at = 1000;
+    performance.now = () => at;
+    const leaving = (): number => document.querySelector(".anwyn-badge-was")?.childElementCount ?? -1;
+    try {
+      const { rerender } = render(<Badge>1</Badge>);
+      rerender(<Badge>2</Badge>);
+      assert.equal(leaving(), 1);
+      for (const says of ["3", "4", "5"]) {
+        at += 100;
+        rerender(<Badge>{says}</Badge>);
+        assert.equal(leaving(), 0);
+      }
+      at += 500;
+      rerender(<Badge>6</Badge>);
+      assert.equal(leaving(), 1);
+    } finally {
+      performance.now = now;
+    }
+  });
+
   it("changes at once with reduced motion", () => {
     setMedia(REDUCED_MOTION, true);
     const { rerender } = render(<Badge>Held</Badge>);

@@ -19,7 +19,8 @@ export default function Page() {
       <h2 className={h2}>What it does</h2>
       <p className={p}>
         Its height, its padding and the space around it open and close together, so what&apos;s below glides to its new
-        place. That holds in a column with gaps too, where the last few pixels usually jump.
+        place. That holds in a column with gaps too, where the last few pixels usually jump, and when several come or go
+        at once.
       </p>
       <p className={p}>Each tone has its own colour and its own outline: a circle, a tick, a triangle, an octagon.</p>
 
@@ -136,6 +137,11 @@ import "anwyn/alert.css";
         One that&apos;s in the page from the start is read in its place, like any text. One that appears later is a live
         region: a bad one is an alert, the others wait for a pause. <C>live</C> overrules that. The kind of message is
         said before it, as the icon can&apos;t be seen by everyone.
+      </p>
+      <p className={p}>
+        In an app without a server, the start is the first thing the page shows. If that&apos;s a loading screen, or the
+        visitor has come from another page of the app, a message counts as a later one: it opens, and it&apos;s told.
+        Give it <C>live=&quot;off&quot;</C> if it shouldn&apos;t be.
       </p>
       <p className={p}>
         If the focus is inside when it closes, it goes on to what comes next in the page, or back to what came before.

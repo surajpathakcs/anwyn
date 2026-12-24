@@ -12,6 +12,7 @@ import { cx } from "../internal/cx";
 import { useMergedRefs } from "../internal/ref";
 import { LABELS } from "./labels";
 import type { AvatarGroupProps } from "./types";
+import { useFit } from "./use-fit";
 import { useSpread } from "./use-spread";
 
 /** The children one by one, those in a fragment too. */
@@ -24,6 +25,10 @@ const facesIn = (children: ReactNode): ReactNode[] =>
 
 const place = (index: number): CSSProperties => ({ "--anwyn-avatar-n": index }) as CSSProperties;
 
+/** About how long the number is, in figures, for the size it's written in. */
+const long = (count: string): CSSProperties =>
+  ({ "--anwyn-avatar-long": count.replace(/[.,]/g, "").length + (/[.,]/.test(count) ? 0.5 : 0) }) as CSSProperties;
+
 /** People in a row, each cut to fit round the one before. Pointed at, the row spreads so every face can be seen. */
 export function AvatarGroup({
   children,
@@ -34,6 +39,7 @@ export function AvatarGroup({
   labels,
   theme = "auto",
   className,
+  style,
   ref,
   onPointerEnter,
   onPointerLeave,
@@ -49,10 +55,18 @@ export function AvatarGroup({
   const all = Math.max(faces.length, Math.floor(total ?? 0));
   const room = Math.max(1, Math.floor(max));
   // One more than there's room for would only be a "+1" in the place of a face.
-  const shown = all <= room + 1 ? faces : faces.slice(0, room);
+  const wanted = all <= room + 1 ? faces : faces.slice(0, room);
+  const fit = useFit(root, { faces: wanted.length, more: all > wanted.length });
+  const shown = fit ? wanted.slice(0, fit.faces) : wanted;
   const more = all - shown.length;
   const { tapped, tap, measure, forget } = useSpread(root, shown.length - (more ? 0 : 1));
-  const count = <span aria-hidden="true">{words.count(more)}</span>;
+  const number = words.count(more);
+  const count = (
+    <span aria-hidden="true" style={long(number)}>
+      {number}
+    </span>
+  );
+  const tight = fit ? ({ "--anwyn-avatar-tight": `${fit.tight}px` } as CSSProperties) : undefined;
 
   return (
     <div
@@ -61,6 +75,7 @@ export function AvatarGroup({
       {...rest}
       ref={merged}
       className={cx("anwyn-avatar-group", className)}
+      style={{ ...style, ...tight }}
       data-anwyn-theme={theme}
       data-anwyn-spread={tapped ? "" : undefined}
       onPointerEnter={both(onPointerEnter, measure)}
@@ -79,7 +94,7 @@ export function AvatarGroup({
         </span>
       ))}
       {more ? (
-        <span className="anwyn-avatar-place" style={place(shown.length)}>
+        <span className="anwyn-avatar-place" data-anwyn-more="" style={place(shown.length)}>
           {onMore ? (
             <button type="button" className="anwyn-avatar-more" aria-label={words.more(more)} onClick={() => onMore()}>
               {count}

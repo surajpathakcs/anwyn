@@ -11,7 +11,7 @@ export default function Page() {
     <DocPage>
       <DocHeader name="Badge">
         When it changes, you see it change: the words roll from the old to the new, and the width goes with them. Take
-        the booking along, quickly too.
+        the booking along.
       </DocHeader>
 
       <BookingDemo />
@@ -19,7 +19,8 @@ export default function Page() {
       <h2 className={h2}>What it does</h2>
       <p className={p}>
         The old words leave through the top as the new ones come from below, and whatever stands after them moves over
-        smoothly. A count that shrinks rolls the other way. Change it again halfway and it carries on from there.
+        smoothly. A count that shrinks rolls the other way. While changes come fast, each new word is simply there, so
+        that it can be read; it rolls again once it&apos;s calm.
       </p>
       <p className={p}>
         It sits on the line like any other word. Its padding is drawn but takes no height, so a line with a badge is as

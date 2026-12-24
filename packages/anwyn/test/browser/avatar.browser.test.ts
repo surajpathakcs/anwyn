@@ -49,6 +49,45 @@ describe("avatar in a real browser", () => {
     await page.close();
   });
 
+  it("is never wider than the page: closer together first, then fewer", async () => {
+    for (const [many, all] of [
+      [12, true],
+      [40, false],
+    ] as const) {
+      const page = await browser.newPage();
+      await page.setViewportSize({ width: 390, height: 700 });
+      await openHarness(page, server.url);
+      await mount(page, "avatar", { many }, { width: 390 });
+      await page.evaluate(() => document.getElementById("stage")?.style.setProperty("width", "auto"));
+      const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      const { faces } = await row(page);
+      assert.ok((await wide()) <= 0);
+      assert.ok(faces.every(({ right }) => right <= 390.5));
+      assert.equal(faces.length === many + 1, all);
+      await page.setViewportSize({ width: 1000, height: 700 });
+      await eventually(async () => (await row(page)).faces.length > (all ? 12 : faces.length), "it takes the room");
+      await page.setViewportSize({ width: 390, height: 700 });
+      await eventually(async () => (await wide()) <= 0, "and gives it back");
+      await page.close();
+    }
+  });
+
+  it("writes the number in the part of the circle that can be seen", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "avatar", { many: 4 });
+    const room = await page.evaluate(() => {
+      const more = document.querySelector(".anwyn-avatar-more");
+      const face = more?.parentElement?.previousElementSibling?.getBoundingClientRect();
+      const words = more?.firstElementChild?.getBoundingClientRect();
+      const edge = more?.getBoundingClientRect();
+      return face && words && edge ? [words.left - face.right, edge.right - words.right] : [];
+    });
+    assert.equal(await page.locator(".anwyn-avatar-more").textContent(), "+116");
+    for (const side of room) assert.ok(side > 1, room.join());
+    await page.close();
+  });
+
   it("spreads for the keyboard", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);

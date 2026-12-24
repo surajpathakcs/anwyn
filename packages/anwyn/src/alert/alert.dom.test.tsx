@@ -64,6 +64,24 @@ describe("Alert", () => {
     box.remove();
   });
 
+  it("isn't told when it's in the first thing the page shows, without a server too", () => {
+    const getEntriesByName = performance.getEntriesByName.bind(performance);
+    const types = Object.getOwnPropertyDescriptor(PerformanceObserver, "supportedEntryTypes");
+    let shown = false;
+    Object.defineProperty(PerformanceObserver, "supportedEntryTypes", { configurable: true, get: () => ["paint"] });
+    performance.getEntriesByName = () => (shown ? [{} as PerformanceEntry] : []);
+    try {
+      const { rerender } = render(<Alert key="a" tone="bad" title="Refused" />);
+      assert.ok(screen.queryByRole("alert") === null);
+      shown = true;
+      rerender(<Alert key="b" tone="bad" title="Refused" />);
+      assert.ok(screen.getByRole("alert"));
+    } finally {
+      performance.getEntriesByName = getEntriesByName;
+      if (types) Object.defineProperty(PerformanceObserver, "supportedEntryTypes", types);
+    }
+  });
+
   it("closes first and tells the app after, and hands the focus on", async () => {
     const seen: boolean[] = [];
     const App = (): ReactNode => {

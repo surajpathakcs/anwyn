@@ -48,6 +48,27 @@ describe("badge in a real browser", () => {
     await page.close();
   });
 
+  it("can be read while it changes ten times a second", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "badge");
+    const seen = await page.evaluate(async () => {
+      const next = [...document.querySelectorAll("button")].find((el) => el.textContent === "Next");
+      const words = document.querySelector(".anwyn-badge-words");
+      const all: number[] = [];
+      const timer = setInterval(() => next?.click(), 100);
+      const start = performance.now();
+      while (performance.now() - start < 1200) {
+        await new Promise(requestAnimationFrame);
+        if (words && performance.now() - start > 300) all.push(Number(getComputedStyle(words).opacity));
+      }
+      clearInterval(timer);
+      return all;
+    });
+    assert.ok(seen.length > 10 && seen.every((opacity) => opacity === 1));
+    await page.close();
+  });
+
   it("closes the gap of a chip before it goes, so nothing jumps", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);

@@ -12,6 +12,17 @@
   inherits: true;
   initial-value: 0px;
 }
+@property --anwyn-avatar-lap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+/* Registered, as the number that uses it has a smaller font size. */
+@property --anwyn-avatar-covered {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 
 :where(.anwyn-avatar) {
   /* Stone, for a name that isn't known. */
@@ -98,6 +109,8 @@
     position: relative;
     display: inline-block;
     width: 2.5em;
+    /* Not "auto", or a row that stretches what's in it would pull it out of shape. */
+    height: max-content;
     aspect-ratio: 1;
     border-radius: 50%;
     background-color: var(--anwyn-avatar-colour);
@@ -272,7 +285,9 @@ svg.anwyn-avatar-initials {
   }
 }
 :where(.anwyn-avatar-group) {
-  --anwyn-avatar-step: calc(var(--anwyn-avatar-overlap) + var(--anwyn-avatar-gap));
+  --anwyn-avatar-lap: var(--anwyn-avatar-overlap);
+  /* A script sets how tight, where there's no room for the overlap you gave. */
+  --anwyn-avatar-step: calc(var(--anwyn-avatar-tight, var(--anwyn-avatar-overlap)) + var(--anwyn-avatar-gap));
 }
 @layer base {
   .anwyn-avatar-group {
@@ -281,8 +296,17 @@ svg.anwyn-avatar-initials {
     vertical-align: middle;
   }
 }
+/* Nothing can count what fits: what doesn't is cut off, and the page isn't pushed wide. */
+@media (scripting: none) {
+  .anwyn-avatar-group:not(:hover, :focus-within) {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
 .anwyn-avatar-group {
   --way: 1;
+  flex-shrink: 0;
+  align-items: center;
   isolation: isolate;
   transition: --anwyn-avatar-open 280ms cubic-bezier(0.3, 0.7, 0.2, 1);
 }
@@ -312,15 +336,33 @@ svg.anwyn-avatar-initials {
 }
 
 .anwyn-avatar-place {
+  --lap: var(--anwyn-avatar-tight, var(--anwyn-avatar-overlap));
+  /* How far each of those before it goes from the last, and how far this one does. */
   --moved: calc(var(--anwyn-avatar-open) * var(--anwyn-avatar-step));
+  --shift: var(--moved);
   position: relative;
   z-index: calc(99 - var(--anwyn-avatar-n));
   display: flex;
   flex: none;
   translate: calc(
-      var(--way) * (var(--anwyn-avatar-n) * var(--moved) - var(--anwyn-avatar-open) * var(--anwyn-avatar-back, 0px))
+      var(--way) *
+        (
+          (var(--anwyn-avatar-n) - 1) * var(--moved) + var(--shift) - var(--anwyn-avatar-open) *
+            var(--anwyn-avatar-back, 0px)
+        )
     )
     0;
+}
+/* Never tighter than you set it, so that the number can be read. It has less far to go. */
+.anwyn-avatar-place[data-anwyn-more] {
+  --lap: var(--anwyn-avatar-overlap);
+  --shift: calc(
+    var(--anwyn-avatar-open) *
+      max(
+        0px,
+        var(--anwyn-avatar-step) - var(--anwyn-avatar-tight, var(--anwyn-avatar-overlap)) + var(--anwyn-avatar-overlap)
+      )
+  );
 }
 /* Holds the pointer where the row has opened between two faces. */
 .anwyn-avatar-place + .anwyn-avatar-place::before {
@@ -335,14 +377,16 @@ svg.anwyn-avatar-initials {
  * another size too. The second cut is round the other's mark, if it has one.
  */
 .anwyn-avatar-place + .anwyn-avatar-place {
-  --off: calc(100% - var(--anwyn-avatar-overlap) + var(--moved));
+  --off: calc(100% - var(--lap) + var(--shift));
+  /* How much of it is under the one before, with the cut. */
+  --anwyn-avatar-covered: max(0px, var(--lap) + 0.09em - var(--shift));
   --round-face: radial-gradient(
     ellipse 50% 50% at calc(50% - var(--way) * var(--off)) 50%,
     transparent calc(100% + 0.09em - 0.5px),
     #000 calc(100% + 0.09em + 0.5px)
   );
   --round-mark: linear-gradient(#000 0 0);
-  margin-inline-start: calc(-1 * var(--anwyn-avatar-overlap));
+  margin-inline-start: calc(-1 * var(--lap));
   -webkit-mask-image: var(--round-mark), var(--round-face);
   -webkit-mask-composite: source-in;
   mask-image: var(--round-mark), var(--round-face);
@@ -362,7 +406,7 @@ svg.anwyn-avatar-initials {
  * leaves its box.
  */
 .anwyn-avatar-place:has([data-anwyn-shape="square"]) + .anwyn-avatar-place {
-  --edge: calc(var(--anwyn-avatar-overlap) - var(--moved));
+  --edge: calc(var(--lap) - var(--shift));
   --corner: 0.79em;
   --side: left;
   --near: 0%;
@@ -428,8 +472,10 @@ svg.anwyn-avatar-initials {
   /* "+5" is "+5" in a page that runs from right to left too. */
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 0.85em;
+  font-size: min(0.85em, 2.75em / var(--anwyn-avatar-long, 2));
   letter-spacing: -0.02em;
+  /* In the middle of what can be seen, not of the whole circle. */
+  translate: calc(var(--way) * var(--anwyn-avatar-covered) / 2);
 }
 button.anwyn-avatar-more {
   cursor: pointer;

@@ -103,6 +103,25 @@ describe("AvatarGroup", () => {
     assert.deepEqual(shown(), ["Ada", "Bea", "Cy", "6 more"]);
   });
 
+  it("says how many in few enough figures, and smaller when there are more", () => {
+    const { rerender } = render(<div />);
+    for (const [total, says, long] of [
+      [12, "+8", "2"],
+      [120, "+116", "4"],
+      [1234, "+1.2k", "4.5"],
+      [25_404, "+25k", "4"],
+    ] as const) {
+      rerender(
+        <AvatarGroup label="Staff" total={total}>
+          {faces(4)}
+        </AvatarGroup>,
+      );
+      const count = document.querySelector<HTMLElement>(".anwyn-avatar-more > span");
+      assert.equal(count?.textContent, says);
+      assert.equal(count.style.getPropertyValue("--anwyn-avatar-long"), long);
+    }
+  });
+
   it("makes the rest a button", () => {
     let asked = 0;
     render(

@@ -74,6 +74,10 @@ import "anwyn/avatar.css";
 </AvatarGroup>`}</Code>
       <GroupDemo />
       <p className={p}>
+        The row is never wider than its place. When there isn&apos;t room the faces move closer together, and past half
+        a face the last ones join the number.
+      </p>
+      <p className={p}>
         If you&apos;ve loaded only some of them, say how many there are with <C>total</C>. An Avatar can be inside a
         link.
       </p>
@@ -108,7 +112,8 @@ import "anwyn/avatar.css";
             name: "max",
             type: "number",
             default: "4",
-            children: "Faces to show before “+5”. A single one left over is shown too, as it takes the same room.",
+            children:
+              "Faces to show before “+5”, where there's room. A single one left over is shown too, as it takes the same room.",
           },
           { name: "total", type: "number", optional: true, children: "How many people there are in all." },
           { name: "onMore", type: "() => void", optional: true, children: "Makes “+5” a button." },

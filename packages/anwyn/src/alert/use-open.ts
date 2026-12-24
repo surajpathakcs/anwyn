@@ -9,6 +9,15 @@ import { besides } from "./focus";
 /** How long the app has to close it before it opens again. */
 const PATIENCE = 600;
 
+/**
+ * Whether the page has shown anything yet. Without a page from the server, a message there from the start is drawn like
+ * one that comes later; but nobody has seen the page without it, so it hasn't come.
+ */
+const seen = (): boolean =>
+  typeof PerformanceObserver === "undefined" ||
+  !PerformanceObserver.supportedEntryTypes.includes("paint") ||
+  performance.getEntriesByName("first-contentful-paint").length > 0;
+
 interface Options {
   open: boolean | undefined;
   defaultOpen: boolean;
@@ -22,8 +31,8 @@ export function useOpen(root: RefObject<HTMLDivElement | null>, { open, defaultO
   const [own, setOwn] = useState(defaultOpen);
   const wanted = (open ?? own) && !before;
   const [gone, setGone] = useState(!wanted);
-  // One that is in the server's page has always been there. Any other has just come.
-  const [appeared, setAppeared] = useState(hydrated);
+  // One in the server's page, or in the first thing the page shows, has always been there. Any other has just come.
+  const [appeared, setAppeared] = useState(() => hydrated && seen());
   if (wanted && gone) {
     setGone(false);
     setAppeared(true);

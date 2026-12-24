@@ -63,6 +63,62 @@ describe("alert in a real browser", () => {
     await page.close();
   });
 
+  it("moves several at once without a jump, in a grid and by their own margins", async () => {
+    for (const four of ["grid", "flow"]) {
+      const page = await browser.newPage();
+      await openHarness(page, server.url);
+      await mount(page, "alert", { four });
+      await settled(page);
+      const lastStep = (places: number[]): number => {
+        const end = places[places.length - 1];
+        return Math.abs(end - (places.findLast((place) => Math.abs(place - end) > 0.01) ?? NaN));
+      };
+      const shut: number[] = [];
+      const opened: number[] = [];
+      for (let i = 0; i < 3; i++) {
+        const shutting = await placesBelow(page);
+        const opening = await placesBelow(page);
+        assert.ok(shutting[0] - shutting[shutting.length - 1] > 200, four);
+        assert.ok(Math.abs(opening[opening.length - 1] - shutting[0]) < 0.5, four);
+        shut.push(lastStep(shutting));
+        opened.push(lastStep(opening));
+      }
+      // Each jumped by its gap at the very end, every time. A picture that comes late moves further too, but not always.
+      for (const steps of [shut, opened]) assert.ok(Math.min(...steps) < 12, `${four} ${steps.join()}`);
+      await page.close();
+    }
+  });
+
+  it("closes them one after another without a jump", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "alert", { four: "grid" });
+    await settled(page);
+    const step = async (): Promise<number> => {
+      // All shut and all open again, which also gets the page's slow first pictures out of the way.
+      await placesBelow(page);
+      await placesBelow(page);
+      return page.evaluate(async () => {
+        const at = (): number => document.querySelector('a[href="#below"]')?.getBoundingClientRect().top ?? 0;
+        const [first, second] = document.querySelectorAll<HTMLElement>(".anwyn-alert");
+        const press = (el: HTMLElement): void => el.querySelector<HTMLElement>(".anwyn-alert-close")?.click();
+        press(first);
+        setTimeout(() => press(second), 100);
+        let last = NaN;
+        for (;;) {
+          await new Promise(requestAnimationFrame);
+          if (first.hidden) return last - at();
+          last = at();
+        }
+      });
+    };
+    // Where the first is hidden while the other still moves is where its gap would go at once. A picture that comes
+    // late moves further too, but not three times running.
+    const steps = [await step(), await step(), await step()];
+    assert.ok(Math.min(...steps.filter((far) => !Number.isNaN(far))) < 12, steps.join());
+    await page.close();
+  });
+
   it("turns back halfway", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
