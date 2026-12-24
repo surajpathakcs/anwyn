@@ -22,10 +22,15 @@ const seen = (page: Page): Record<string, Locator> => ({
   papers: page.locator('input[type="file"]'),
 });
 
+const boxOf = async (at: Locator) => {
+  const box = await at.boundingBox();
+  assert.ok(box, "it has no box");
+  return box;
+};
 const draw = async (page: Page): Promise<void> => {
   const pad = page.locator(".anwyn-signature-pad");
   await pad.scrollIntoViewIfNeeded();
-  const box = (await pad.boundingBox())!;
+  const box = await boxOf(pad);
   await page.mouse.move(box.x + 40, box.y + 40);
   await page.mouse.down();
   await page.mouse.move(box.x + 90, box.y + 70, { steps: 4 });
@@ -56,7 +61,7 @@ const fill: Record<string, (page: Page, at: Locator) => Promise<void>> = {
   warmth: async (page) => {
     const rail = page.locator(".anwyn-slider").nth(0).locator(".anwyn-slider-lane");
     await rail.scrollIntoViewIfNeeded();
-    const box = (await rail.boundingBox())!;
+    const box = await boxOf(rail);
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   },
   price: async (page, at) => at.press("ArrowRight"),
@@ -139,7 +144,7 @@ describe("controls in a form in a real browser", () => {
     await page.waitForTimeout(100);
     assert.equal((await heard(page)).length, before);
     const left = await page.evaluate(() => {
-      const data = new FormData(document.querySelector("form")!);
+      const data = new FormData(document.forms[0]);
       return ["room", "kit", "ferry", "stay.to", "guests", "warmth", "signature"].map((name) => data.get(name));
     });
     assert.deepEqual(left, ["", null, "", "", "", "0", ""]);
@@ -154,7 +159,7 @@ describe("controls in a form in a real browser", () => {
       /** Everything a border or a colour could show, around the control. */
       const look = (name: string): Promise<string> =>
         at[name].evaluate((el) => {
-          const root = el.closest("[data-anwyn-theme]:not(form)")!;
+          const root = el.closest("[data-anwyn-theme]:not(form)") ?? el;
           return [root, ...root.querySelectorAll("*")]
             .map((one) => getComputedStyle(one))
             .map((style) => style.boxShadow + style.backgroundColor)
@@ -173,7 +178,7 @@ describe("controls in a form in a real browser", () => {
         // Beneath the control, not in it.
         const [note, control] = await Promise.all([
           page.locator(".anwyn-form-note", { hasText: `Wrong ${name}` }).boundingBox(),
-          at[name].evaluate((el) => el.closest("[data-anwyn-theme]:not(form)")!.getBoundingClientRect().top),
+          at[name].evaluate((el) => (el.closest("[data-anwyn-theme]:not(form)") ?? el).getBoundingClientRect().top),
         ]);
         assert.ok(note && note.height > 0 && note.y > control, `${name}: its note is out of place`);
       }
@@ -216,7 +221,7 @@ describe("controls in a form in a real browser", () => {
     for (const name of kept) await fill[name](page, at[name]);
     const held = (): Promise<unknown[]> =>
       page.evaluate((all) => {
-        const data = new FormData(document.querySelector("form")!);
+        const data = new FormData(document.forms[0]);
         return all.map((name) => data.getAll(name));
       }, kept);
     const before = await held();
@@ -237,7 +242,7 @@ describe("controls in a form in a real browser", () => {
     await mount(page, "controls-in-form", { plain: true }, { width: 390 });
     const lane = page.locator(".anwyn-slider").nth(0).locator(".anwyn-slider-lane");
     await lane.scrollIntoViewIfNeeded();
-    const box = (await lane.boundingBox())!;
+    const box = await boxOf(lane);
     await page.touchscreen.tap(box.x + box.width / 4, box.y + box.height / 2);
     assert.deepEqual(await heard(page), ["warmth=25"]);
     await context.close();

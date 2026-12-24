@@ -192,7 +192,15 @@ describe("controls in a Form", () => {
     if (!needs) continue;
     it(`${name}: goes to it when it's required and empty`, async () => {
       let sends = 0;
-      render(<Ask onSubmit={() => void sends++}>{field(true)}</Ask>);
+      render(
+        <Ask
+          onSubmit={() => {
+            sends += 1;
+          }}
+        >
+          {field(true)}
+        </Ask>,
+      );
       // Judging another field must not take the focus.
       const other = screen.getByRole("textbox", { name: "Other" });
       other.focus();
