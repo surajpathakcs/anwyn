@@ -1,1 +1,239 @@
 @import "../internal/theme.css";
+
+/* How far the outline has been drawn. Registered, so it can move. */
+@property --anwyn-masked-reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+:where(.anwyn-masked) {
+  --anwyn-masked-colour: #262421;
+  --anwyn-masked-quiet: #6a665e;
+  --anwyn-masked-bed: rgb(38 36 33 / 0.065);
+  --anwyn-masked-edge: rgb(38 36 33 / 0.16);
+  --anwyn-masked-error: #a8452f;
+  --anwyn-masked-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-masked-colour: #eae7df;
+    --anwyn-masked-quiet: #a19d94;
+    --anwyn-masked-bed: rgb(234 231 223 / 0.09);
+    --anwyn-masked-edge: rgb(234 231 223 / 0.2);
+    --anwyn-masked-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-masked {
+    min-width: 0;
+    /* Any smaller, and iPhones zoom in on the field. */
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-masked-colour);
+  }
+}
+
+/* The field */
+.anwyn-masked-field {
+  position: relative;
+  height: 3.5em;
+  text-align: start;
+  border-radius: var(--anwyn-masked-radius);
+  background: var(--anwyn-masked-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-masked-edge);
+}
+.anwyn-masked-field:has(> input:disabled) {
+  opacity: 0.5;
+}
+/* The guide lies exactly behind what's typed, so both are set the same. */
+.anwyn-masked-field > input,
+.anwyn-masked-guide {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1.5em 1em 0.6em;
+  border: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  letter-spacing: inherit;
+  /* They run from left to right on any page, but start where the rest of it does. */
+  text-align: match-parent;
+}
+.anwyn-masked-field > input {
+  position: relative;
+  border-radius: inherit;
+  outline: none;
+  appearance: none;
+  background: none;
+  color: inherit;
+  caret-color: var(--anwyn-masked-colour);
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-masked-field > input:disabled {
+  cursor: not-allowed;
+}
+.anwyn-masked-field > input::placeholder {
+  color: var(--anwyn-masked-quiet);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.anwyn-masked-field > input:focus::placeholder {
+  opacity: 1;
+  transition: opacity 200ms ease 100ms;
+}
+/* The browser's own tint can't be overruled, but it can be clipped away. */
+.anwyn-masked-field > input:autofill {
+  background-clip: text;
+  -webkit-text-fill-color: var(--anwyn-masked-colour);
+}
+.anwyn-masked-guide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--anwyn-masked-quiet);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 200ms ease 100ms;
+}
+.anwyn-masked-guide > span {
+  visibility: hidden;
+}
+.anwyn-masked-field > input:placeholder-shown:not(:focus) ~ .anwyn-masked-guide {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.anwyn-masked-field > label {
+  position: absolute;
+  inset-block-start: 1.05em;
+  inset-inline-start: 1em;
+  max-width: calc(100% - 2em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--anwyn-masked-quiet);
+  pointer-events: none;
+  transform: translateY(-0.55em) scale(0.75);
+  transform-origin: 0 0;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-masked-field > label:dir(rtl) {
+  transform-origin: 100% 0;
+}
+.anwyn-masked-field > input:placeholder-shown:not(:focus, :autofill) ~ label {
+  transform: none;
+  transition-duration: 200ms;
+}
+
+/* The outline, drawn outwards from the place you touched */
+.anwyn-masked-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--anwyn-masked-radius);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-masked-colour);
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle farthest-corner at var(--anwyn-masked-x, 50%) 50%,
+    #000 calc(var(--anwyn-masked-reach) - 20%),
+    transparent var(--anwyn-masked-reach)
+  );
+  transition:
+    opacity 140ms ease,
+    --anwyn-masked-reach 0s 140ms;
+}
+.anwyn-masked-field > input:focus ~ .anwyn-masked-ring {
+  --anwyn-masked-reach: 121%;
+  opacity: 1;
+  transition:
+    opacity 60ms ease,
+    --anwyn-masked-reach 480ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-masked-field:is([data-anwyn-invalid], :has(> input[aria-invalid="true"])) {
+  --anwyn-masked-edge: var(--anwyn-masked-error);
+}
+.anwyn-masked-field:is([data-anwyn-invalid], :has(> input[aria-invalid="true"])) > .anwyn-masked-ring {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-masked-error);
+}
+
+/* Beneath */
+.anwyn-masked-message {
+  display: grid;
+  font-size: 0.875em;
+}
+.anwyn-masked-message > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-inline: 1.142857em;
+  overflow-wrap: anywhere;
+}
+.anwyn-masked-hint {
+  padding-block-start: 0.5em;
+  color: var(--anwyn-masked-quiet);
+  transition: opacity 200ms ease 80ms;
+}
+.anwyn-masked-hint[data-anwyn-away] {
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.anwyn-masked-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-masked-error);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-masked-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-masked-error > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* The space above belongs to the words, so it folds away with them. */
+.anwyn-masked-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+
+@media (pointer: coarse) {
+  .anwyn-masked-field {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-masked-field *,
+  .anwyn-masked-field > input::placeholder,
+  .anwyn-masked-message * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-masked-field {
+    outline: 1px solid FieldText;
+    outline-offset: -1px;
+  }
+  .anwyn-masked-guide {
+    color: GrayText;
+    opacity: 1;
+  }
+  .anwyn-masked-ring {
+    box-sizing: border-box;
+    border: 3px solid Highlight;
+  }
+}
