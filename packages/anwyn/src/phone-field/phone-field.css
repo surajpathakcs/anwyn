@@ -193,7 +193,7 @@
   .anwyn-phone-line > input {
     padding-inline: 0.5em 0.2em;
     /* As large as eleven digits and a space can be there. */
-    font-size: clamp(0.75em, 14cqi, 1em);
+    font-size: clamp(0.72em, 13.5cqi, 1em);
   }
 }
 /* No room beside the country either, so the code stands at the end of the label. */

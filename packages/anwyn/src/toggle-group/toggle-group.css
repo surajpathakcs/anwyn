@@ -63,6 +63,7 @@
     width: 100%;
   }
   .anwyn-toggle {
+    position: relative;
     display: inline-flex;
     min-width: calc(2.5em + 6px);
     min-height: calc(2.5em + 6px);

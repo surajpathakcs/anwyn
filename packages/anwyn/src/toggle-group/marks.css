@@ -109,7 +109,6 @@ button.anwyn-toggle-cell[aria-pressed="true"] + button:has(+ button[aria-pressed
 }
 
 .anwyn-toggle {
-  position: relative;
   align-items: center;
   justify-content: center;
   overflow: hidden;
