@@ -39,3 +39,25 @@ jobs:
 
       - run: node --test apps/docs/scripts/*.test.mjs
       - run: npm run build -w docs
+
+  # The pieces every app uses, in Safari's engine and in Firefox.
+  engines:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build -w anwyn
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - run: npm run test:everyday -w anwyn
+        env:
+          ANWYN_BROWSER: ${{ matrix.browser }}

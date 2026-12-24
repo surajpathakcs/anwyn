@@ -395,6 +395,7 @@
     "test:node": "node --import tsx --test \"src/**/*.node.test.ts\" \"src/**/*.ssr.test.tsx\"",
     "test:dom": "node --import tsx --import ./test/setup-dom.ts --test \"src/**/*.dom.test.tsx\"",
     "test:browser": "node scripts/build-harness.mjs && node --import tsx --test --test-concurrency=1 \"test/browser/*.browser.test.ts\"",
+    "test:everyday": "node scripts/build-harness.mjs && node --import tsx --test --test-concurrency=2 \"test/browser/{button,select,dialog,input,form,fields,combobox,booking,menu,toast,tabs-counter,choice,slider,upload,tooltip,controls-in-form}.browser.test.ts\"",
     "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "peerDependencies": {

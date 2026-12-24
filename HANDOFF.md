@@ -34,7 +34,7 @@ Written 2026-12-24 for the engineer taking over. `specs/CONVENTIONS.md` is the c
 
 ## Known bugs and weak spots
 
-**Never tested:** Safari, Firefox, a real phone, a real screen reader. All browser tests run in Chrome. Expect real bugs here; start here.
+**Never tested:** Safari itself, a real phone, a real screen reader. The browser tests also run in Firefox and in WebKit, Safari's engine, but WebKit on Linux isn't Safari on a Mac: it focuses a button that's clicked, for one.
 
 - A toast shown behind a modal may not be announced.
 - Upload's tiles survive a form reset. Table widths go stale if the columns change after a resize. A retried Chat answer may not stream again.
@@ -56,9 +56,10 @@ npm run typecheck && npm run lint && npm run format:check
 npm test                    # logic, server render, jsdom
 npm run build               # library, then docs
 npm run test:browser        # real Chrome; build the library first
-node --test apps/docs/scripts/*.test.mjs   # registry tests; CI does NOT run these
+node --test apps/docs/scripts/*.test.mjs   # registry tests
 ```
 
+- `ANWYN_BROWSER=firefox` or `webkit` runs the browser tests there, after `npx playwright-core install firefox webkit`. Smart App Control stops WebKit on the owner's Windows machine; there, run a Playwright server in its Docker image and give its address as `ANWYN_WEBKIT`.
 - Browser tests use `dist/`. Forget to rebuild and you test old code.
 - The full browser run takes over ten minutes. Three parallel lanes work; run Compare and Develop alone, because load makes them fail.
 - Film and view-transition tests need `launch({ frameLimit: true })`, or they stall.
@@ -71,7 +72,7 @@ node --test apps/docs/scripts/*.test.mjs   # registry tests; CI does NOT run the
 1. **Stop adding pieces.** 66 is too many for something nobody has used. I'd release the best 20 and let real use pick the rest.
 2. **Don't trust the evenness.** Most later pieces were written by small AI agents from a brief, then reviewed once by a stronger model. Tests are good; judgement varies. Reread each piece before calling it stable.
 3. **Add visual regression tests.** Looks are the product, and they're checked only by someone looking at screenshots.
-4. **Run WebKit and Firefox in CI** before writing another line of CSS.
+4. ~~Run WebKit and Firefox in CI.~~ The everyday pieces do now, in the `engines` job. Add the rest.
 5. **Settle the unlayered CSS question before 0.1.0.** It will be the most common complaint, and changing it later breaks people.
 6. **Finish sharing the drag code.** Board and Tree now share press handling and edge scrolling. Sortable and others still have their own, and the same bugs were fixed more than once.
 7. **Bring the decision log into git.** `LOG.md` is excluded and lives only on the owner's machine. Ask for it: it holds the reasons behind most of this page.
