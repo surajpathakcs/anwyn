@@ -154,4 +154,9 @@ export interface HoldButtonProps extends Confirmed, Omit<ComponentPropsWithRef<"
 export interface SlideButtonProps extends Confirmed, Omit<ComponentPropsWithRef<"div">, "children"> {
   /** What sliding does, such as "Slide to pay". Also the knob's name for screen readers. */
   children: string;
+  /**
+   * The status to show, if you track the work yourself, such as a form's. The knob waits at the end while it's
+   * "busy" or "done", and goes home otherwise. Left out, it follows the promise from `onConfirm`.
+   */
+  status?: ButtonStatus;
 }

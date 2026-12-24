@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createRef } from "react";
+import { createRef, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, setMedia } from "../../test/stubs";
 import {
@@ -154,5 +154,28 @@ describe("the animated buttons", () => {
     await wait(20);
     assert.equal(confirmed, 1);
     assert.equal(screen.getByRole("status").textContent, "Paid");
+  });
+
+  it("slide: follows a status it is given, and goes home when confirming led to nothing", async () => {
+    let confirmed = 0;
+    const ref = createRef<HTMLDivElement>();
+    const slide = (status: "idle" | "busy" | "failed"): ReactElement => (
+      <SlideButton ref={ref} status={status} onConfirm={() => confirmed++}>
+        Slide to pay
+      </SlideButton>
+    );
+    const at = (): string | undefined => ref.current?.style.getPropertyValue("--slide");
+    const { rerender } = render(slide("idle"));
+    fireEvent.click(button(), { detail: 0 });
+    await wait(0);
+    assert.equal(at(), "0.0000");
+    rerender(slide("busy"));
+    fireEvent.click(button(), { detail: 0 });
+    assert.equal(confirmed, 1);
+    assert.equal(button().getAttribute("aria-disabled"), "true");
+    rerender(slide("failed"));
+    assert.equal(at(), "0.0000");
+    fireEvent.click(button(), { detail: 0 });
+    assert.equal(confirmed, 2);
   });
 });

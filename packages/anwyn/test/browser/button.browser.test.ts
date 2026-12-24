@@ -91,9 +91,15 @@ describe("button in a real browser", () => {
     const at = await middle(page, ".anwyn-button");
     await page.mouse.move(at.x + 40, at.y);
     await page.waitForFunction(
-      () =>
-        document.querySelector<HTMLElement>(".anwyn-button")?.style.getPropertyValue("--anwyn-button-lean-x") ===
-        "10.00px",
+      () => {
+        // A quarter of 40. Engines round the mouse's place to a pixel in their own ways.
+        const lean = document
+          .querySelector<HTMLElement>(".anwyn-button")
+          ?.style.getPropertyValue("--anwyn-button-lean-x");
+        return Math.abs(Number.parseFloat(lean ?? "") - 10) < 0.3;
+      },
+      undefined,
+      { polling: 20 },
     );
     await page.mouse.move(at.x + 400, at.y);
     await page.waitForFunction(
@@ -141,6 +147,13 @@ describe("button in a real browser", () => {
     await page.waitForFunction(
       () => document.querySelector<HTMLElement>(".anwyn-button-slide")?.dataset.anwynState === "done",
     );
+    // As far from this end as it was from the other.
+    const gap = knob.x - knob.width / 2 - (track.x - track.width / 2);
+    await page.waitForFunction((gap) => {
+      const bed = document.querySelector(".anwyn-button-slide")?.getBoundingClientRect();
+      const end = document.querySelector(".anwyn-button-knob")?.getBoundingClientRect();
+      return bed && end && Math.abs(bed.right - end.right - gap) < 1;
+    }, gap);
     await page.close();
   });
 

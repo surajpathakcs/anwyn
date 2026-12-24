@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent, type ReactElement } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useMergedRefs } from "../internal/ref";
 import { Announce } from "./announce";
@@ -12,6 +12,7 @@ import { useWork } from "./use-work";
 export function SlideButton({
   children,
   onConfirm,
+  status,
   labels,
   theme = "auto",
   ref,
@@ -21,17 +22,26 @@ export function SlideButton({
   const track = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(track, ref);
   const work = useWork();
-  const confirm = (): void => work.follow(Promise.resolve(onConfirm()));
-  const { handlers, place } = useSlide(track, () => work.running.current, confirm);
+  const shown = status ?? work.status;
+  const isBlocked = (): boolean => shown === "busy" || work.running.current;
+  const [confirms, setConfirms] = useState(0);
+  const confirm = (): void => {
+    const result = onConfirm();
+    if (status === undefined) work.follow(Promise.resolve(result));
+    else setConfirms((n) => n + 1);
+  };
+  const { handlers, place } = useSlide(track, isBlocked, confirm);
 
-  // The result has been shown: the knob goes home.
+  // Nothing is going on, or no longer: the knob goes home. Also when confirming led to nothing, such as a form that
+  // found a mistake. A failure we show ourselves is over in a moment; one that's told to us may stay, so it goes now.
+  const isHome = shown === "idle" || status === "failed";
   useEffect(() => {
-    if (work.status === "idle") place(0);
-  }, [work.status, place]);
+    if (isHome) place(0);
+  }, [isHome, confirms, place]);
 
   // Keys, screen readers and voices press the knob instead of dragging it.
   const click = (event: MouseEvent): void => {
-    if (event.detail !== 0 || work.running.current) return;
+    if (event.detail !== 0 || isBlocked()) return;
     place(1);
     confirm();
   };
@@ -42,7 +52,7 @@ export function SlideButton({
       ref={merged}
       className={cx("anwyn-button-slide", className)}
       data-anwyn-theme={theme}
-      data-anwyn-state={work.status}
+      data-anwyn-state={shown}
     >
       <span className="anwyn-button-trail" />
       <span className="anwyn-button-slide-words" aria-hidden="true">
@@ -52,9 +62,9 @@ export function SlideButton({
         {...handlers}
         onClick={click}
         theme={theme}
-        state={work.status}
+        state={shown}
         aria-label={children}
-        aria-disabled={work.status === "busy" || undefined}
+        aria-disabled={shown === "busy" || undefined}
         className="anwyn-button-knob"
       >
         <span className="anwyn-button-words">
@@ -64,7 +74,7 @@ export function SlideButton({
         </span>
         <Mark />
       </Shell>
-      <Announce status={work.status} labels={labels} />
+      <Announce status={shown} labels={labels} />
     </div>
   );
 }

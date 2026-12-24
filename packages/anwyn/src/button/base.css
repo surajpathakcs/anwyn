@@ -48,6 +48,8 @@
   letter-spacing: -0.006em;
   text-align: center;
   text-decoration: none;
+  /* A form or a card may let its words break anywhere. Not here, where the room is taken from the button. */
+  overflow-wrap: break-word;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;

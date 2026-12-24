@@ -487,6 +487,8 @@
   --slide: 0;
   --inset: 0.3em;
   --knob: calc(var(--anwyn-button-height) - 2 * var(--inset));
+  /* The knob is a button and has a height of its own, so it's told the bed's by another name. */
+  --bed: var(--anwyn-button-height);
   --home: cubic-bezier(0.25, 1.1, 0.35, 1);
   container-type: inline-size;
   position: relative;
@@ -549,7 +551,7 @@
   font-size: inherit;
   cursor: grab;
   touch-action: pan-y;
-  transform: translateX(calc(var(--slide) * (100cqw - var(--anwyn-button-height))));
+  transform: translateX(calc(var(--slide) * (100cqw - var(--bed))));
   transition: transform 520ms var(--home);
 }
 .anwyn-button-slide[data-anwyn-dragging] :is(.anwyn-button-knob, .anwyn-button-trail, .anwyn-button-slide-words) {
