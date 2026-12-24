@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { engine, eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("mention field in a real browser", () => {
@@ -33,6 +33,8 @@ describe("mention field in a real browser", () => {
     const { page, errors, area, selected, keys, panel } = await open();
     await keys.type("Table for @el");
     await panel.waitFor();
+    // Once it has come in.
+    await panel.evaluate((el) => Promise.allSettled(el.getAnimations().map((move) => move.finished)));
     const at = await page.evaluate(() => {
       const text = document.querySelector(".anwyn-mention-layer")?.firstChild;
       const list = document.querySelector(".anwyn-mention-panel");
@@ -113,7 +115,7 @@ describe("mention field in a real browser", () => {
     await page.close();
   });
 
-  it("whole words from a phone's keyboard work, and so does a tap", async () => {
+  it("whole words from a phone's keyboard work, and so does a tap", { skip: engine !== "chrome" }, async () => {
     const { page, errors, area, panel } = await open();
     const phone = await page.context().newCDPSession(page);
     await phone.send("Input.insertText", { text: "For " });

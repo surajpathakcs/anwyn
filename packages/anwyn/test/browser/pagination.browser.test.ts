@@ -85,7 +85,7 @@ describe("pagination in a real browser", () => {
   });
 
   it("puts the mark back when a page fails", async () => {
-    const { page, errors } = await open({ slow: 80 });
+    const { page, errors } = await open({ slow: 400 });
     const gap = page.getByRole("textbox", { name: "Go to a page, 6 to 39" });
     await gap.click();
     await page.keyboard.type("13");

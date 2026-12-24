@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { engine, eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("tag field in a real browser", () => {
@@ -82,29 +82,33 @@ describe("tag field in a real browser", () => {
     await page.close();
   });
 
-  it("words a phone puts in whole make tags too, and nameless backspaces take them", async () => {
-    const { page, errors, line, tags } = await open({ start: ["moss"] });
-    const phone = await page.context().newCDPSession(page);
-    await line.click();
-    await phone.send("Input.insertText", { text: "fern, ivy, ru" });
-    assert.deepEqual(await tags(), ["moss", "fern", "ivy"]);
-    assert.equal(await line.inputValue(), "ru");
-    await line.fill("");
-    const erase = () =>
-      phone.send("Input.dispatchKeyEvent", {
-        type: "keyDown",
-        key: "Unidentified",
-        windowsVirtualKeyCode: 229,
-        commands: ["deleteBackward"],
-      });
-    await erase();
-    assert.equal(await page.locator("ul [data-anwyn-marked]").textContent(), "ivy");
-    await page.waitForTimeout(150); // or it's a held key
-    await erase();
-    assert.deepEqual(await tags(), ["moss", "fern"]);
-    assert.deepEqual(errors(), []);
-    await page.close();
-  });
+  it(
+    "words a phone puts in whole make tags too, and nameless backspaces take them",
+    { skip: engine !== "chrome" },
+    async () => {
+      const { page, errors, line, tags } = await open({ start: ["moss"] });
+      const phone = await page.context().newCDPSession(page);
+      await line.click();
+      await phone.send("Input.insertText", { text: "fern, ivy, ru" });
+      assert.deepEqual(await tags(), ["moss", "fern", "ivy"]);
+      assert.equal(await line.inputValue(), "ru");
+      await line.fill("");
+      const erase = () =>
+        phone.send("Input.dispatchKeyEvent", {
+          type: "keyDown",
+          key: "Unidentified",
+          windowsVirtualKeyCode: 229,
+          commands: ["deleteBackward"],
+        });
+      await erase();
+      assert.equal(await page.locator("ul [data-anwyn-marked]").textContent(), "ivy");
+      await page.waitForTimeout(150); // or it's a held key
+      await erase();
+      assert.deepEqual(await tags(), ["moss", "fern"]);
+      assert.deepEqual(errors(), []);
+      await page.close();
+    },
+  );
 
   it("in a form it's asked for, told of and sent, and the first press on the button counts", async () => {
     const { page, errors, line, tags, keys } = await open({ required: true });
