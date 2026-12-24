@@ -89,14 +89,14 @@ export function CheckoutCard() {
 function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
   const form = useRef<HTMLFormElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const slide = useRef<HTMLDivElement>(null);
   const [payment] = useState(() => createPayment(charge, cancel));
   const [delivery, setDelivery] = useState(deliveries[0].value);
   const [card, setCard] = useState(cards[0].value);
   const [receipt, setReceipt] = useState<{ number: string; to: string } | null>(null);
   /** No answer came, so nobody knows whether it's paid. Nothing may change until somebody does. */
   const [unsure, setUnsure] = useState<FormData | null>(null);
-  const [cancelling, setCancelling] = useState(false);
+  /** Whether they asked for that payment to be cancelled, and how it went. */
+  const [leaving, setLeaving] = useState<"no" | "asking" | "unanswered">("no");
   const way = deliveries.find(({ value }) => value === delivery) ?? deliveries[0];
   const total = item.price + way.cost;
 
@@ -104,15 +104,8 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
     if (again) heading.current?.focus({ preventScroll: true });
   }, [again]);
 
-  // The connection is back: ask again without being told to.
-  useEffect(() => {
-    if (!unsure || cancelling) return;
-    const ask = (): void => form.current?.requestSubmit();
-    window.addEventListener("online", ask);
-    return () => window.removeEventListener("online", ask);
-  }, [unsure, cancelling]);
-
   const send = async (order: FormData): Promise<Errors | void> => {
+    setLeaving("no");
     try {
       const answer = await payment.pay(order);
       setUnsure(null);
@@ -124,17 +117,31 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
     }
   };
 
-  /** Back to an order that can be changed. If even this gets no answer, it stays held and the button says so. */
+  /** Back to an order that can be changed. If even this gets no answer, it stays held and we say so. */
   const letGo = async (): Promise<void> => {
-    setCancelling(true);
+    setLeaving("asking");
     try {
       await payment.cancel();
-      setUnsure(null);
-      slide.current?.querySelector("button")?.focus();
-    } finally {
-      setCancelling(false);
+    } catch {
+      setLeaving("unanswered");
+      return;
     }
+    setLeaving("no");
+    setUnsure(null);
+    // Not to the slide: another press of Enter, meant for Cancel, would pay.
+    heading.current?.focus({ preventScroll: true });
   };
+
+  // The connection is back: ask again for the last thing they wanted. Never pay once they've asked to cancel.
+  useEffect(() => {
+    if (!unsure || leaving === "asking") return;
+    const ask = (): void => {
+      if (leaving === "unanswered") void letGo();
+      else form.current?.requestSubmit();
+    };
+    window.addEventListener("online", ask);
+    return () => window.removeEventListener("online", ask);
+  });
 
   return (
     <div className="@container w-full max-w-4xl">
@@ -155,15 +162,18 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
           <Form
             ref={form}
             aria-label="Checkout"
-            className="mt-6"
+            // The line above the slide is good news once it's cancelled.
+            className={`mt-6 ${unsure ? "" : "[&[data-anwyn-status=failed]_.anwyn-form-summary]:text-muted-foreground"}`}
             onSubmit={send}
             check={(order) => (order.get("card") === "new" ? checkCard(order, new Date()) : {})}
             labels={{
               sending: "Paying",
               sent: "Paid. Thank you.",
-              failed: unsure
-                ? "The connection dropped, so we can’t tell if you were charged. Try again and it’s still one payment. To change anything, cancel it first."
-                : "Cancelled. Nothing will be taken, and you can change your order.",
+              failed: !unsure
+                ? "Cancelled. Nothing will be taken, and you can change your order."
+                : leaving === "unanswered"
+                  ? "We couldn’t reach the bank to cancel, so you may still be charged. Cancel again, or slide to pay after all."
+                  : "The connection dropped, so we can’t tell if you were charged. Try again and it’s still one payment. To change anything, cancel it first.",
             }}
             sent={receipt ? <Receipt {...receipt} way={way.label} total={total} onAgain={onAgain} /> : null}
           >
@@ -205,7 +215,7 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
                       options={cards}
                     />
                   </Choice>
-                  {card === "new" ? <NewCard errors={errors} /> : null}
+                  <NewCard isUsed={card === "new"} errors={errors} />
                 </div>
                 <div className="mt-6 flex flex-wrap items-baseline justify-between border-t border-border pt-4">
                   <span className="text-muted-foreground">In all</span>
@@ -213,16 +223,24 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
                 </div>
                 <FormSummary />
                 <SlideButton
-                  ref={slide}
-                  status={status === "sending" || cancelling ? "busy" : "idle"}
+                  status={status === "sending" || leaving === "asking" ? "busy" : "idle"}
                   labels={{ busy: "" }} // the form says it
                   onConfirm={() => form.current?.requestSubmit()}
                   style={{ width: "100%" }}
                 >
                   {unsure ? "Slide to try again" : `Slide to pay ${write(total)}`}
                 </SlideButton>
-                {unsure && status !== "sending" ? (
-                  <Button tone="plain" className="mt-2 w-full" onClick={letGo}>
+                {/* There while it's asked again too, or the focus would have nowhere to be. */}
+                {unsure ? (
+                  <Button
+                    tone="plain"
+                    className="mt-2 w-full aria-disabled:opacity-50"
+                    status={leaving === "asking" ? "busy" : "idle"}
+                    aria-disabled={status === "sending" || leaving === "asking"}
+                    onClick={() => {
+                      if (status !== "sending") void letGo();
+                    }}
+                  >
                     Cancel this payment
                   </Button>
                 ) : null}
@@ -305,11 +323,11 @@ function Details({ errors }: { errors: Errors }) {
 
 /**
  * Put your payment provider's own card field here, such as Stripe's. Theirs keeps card numbers away from your server,
- * and these don't.
+ * and these don't. While another card is chosen they keep what was typed, but aren't sent.
  */
-function NewCard({ errors }: { errors: Errors }) {
+function NewCard({ isUsed, errors }: { isUsed: boolean; errors: Errors }) {
   return (
-    <div className="grid gap-3 @xs:grid-cols-2">
+    <fieldset disabled={!isUsed} hidden={!isUsed} className="grid gap-3 @xs:grid-cols-2 [&[hidden]]:hidden">
       <Input
         label="Card number"
         name="number"
@@ -329,7 +347,7 @@ function NewCard({ errors }: { errors: Errors }) {
         error={errors.expires}
       />
       <Input label="Security code" name="code" inputMode="numeric" autoComplete="cc-csc" required error={errors.code} />
-    </div>
+    </fieldset>
   );
 }
 

@@ -57,7 +57,9 @@ export function checkCard(order: FormData, now: Date): Record<string, string> {
   const number = digits("number").length;
   if (number < 12 || number > 19) wrong.number = "Type the long number on the front of the card";
 
-  const [, month, year] = /^(0[1-9]|1[0-2])(\d\d)$/.exec(digits("expires")) ?? [];
+  // As people write it: 08/29, 8/29, 0829 or 08/2029.
+  const [, month, year] =
+    /^\s*(0?[1-9]|1[0-2])\s*[/.-]?\s*(?:20)?(\d\d)\s*$/.exec(String(order.get("expires") ?? "")) ?? [];
   if (!month) wrong.expires = "Month and year, such as 08/29";
   // The first day after it ends. A card is good for the whole of its last month.
   else if (new Date(2000 + Number(year), Number(month), 1) <= now) wrong.expires = "This card has expired";

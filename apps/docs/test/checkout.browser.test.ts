@@ -86,6 +86,49 @@ describe("the checkout", () => {
     await page.close();
   });
 
+  it("never pays once it was asked to cancel", async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(site);
+    await page.getByRole("combobox", { name: "Pay with" }).press("v");
+    await context.setOffline(true);
+    await knob(page).press("Enter");
+    const cancel = page.getByRole("button", { name: "Cancel this payment" });
+    await cancel.click();
+    await page.getByText("We couldn’t reach the bank to cancel").waitFor();
+    // Back online, it finishes the cancelling. Enter pressed over and over is still about Cancel.
+    await cancel.focus();
+    await context.setOffline(false);
+    const end = Date.now() + 3500;
+    while (Date.now() < end) {
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(150);
+    }
+    assert.equal(await page.getByText("Cancelled.").count(), 1);
+    assert.equal(await page.getByText("Paid.").count(), 0);
+    assert.equal(await page.locator("form").getAttribute("data-anwyn-status"), "failed", "nothing new was sent");
+    await context.close();
+  });
+
+  it("keeps a card typed by hand while another is tried", async () => {
+    const page = await browser.newPage();
+    await page.goto(site);
+    await choose(page, "Another card");
+    await page.getByLabel("Card number").fill("1234");
+    await page.getByLabel("Expires").fill("8/2099");
+    await knob(page).press("Enter");
+    await page.getByText("Type the long number").first().waitFor();
+    await page.getByLabel("Card number").fill("4242 4242 4242 4242");
+    await choose(page, "Visa ending 4242");
+    await choose(page, "Another card");
+    assert.equal(await page.getByLabel("Card number").inputValue(), "4242 4242 4242 4242");
+    assert.equal(await page.getByLabel("Card number").getAttribute("aria-invalid"), null);
+    await choose(page, "Visa ending 4242");
+    await knob(page).press("Enter");
+    await paid(page);
+    await page.close();
+  });
+
   it("can be paid without a mouse", async () => {
     const page = await browser.newPage();
     await page.goto(site);

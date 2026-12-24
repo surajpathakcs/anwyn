@@ -89,6 +89,15 @@ describe("a card typed by hand", () => {
     assert.deepEqual(checkCard(card("4242-4242-4242-4242", "0829", "1234"), december), {});
   });
 
+  it("takes a date however it's written", () => {
+    for (const date of ["8/30", "08/2030", "8 / 2030", "0830", "08-30", "1/30", "11/30", "1130"]) {
+      assert.deepEqual(checkCard(card("4242424242424242", date, "123"), december), {}, date);
+    }
+    for (const date of ["", "13/30", "00/30", "2030", "8/3", "8/20301"]) {
+      assert.ok(checkCard(card("4242424242424242", date, "123"), december).expires, date);
+    }
+  });
+
   it("says what is wrong", () => {
     assert.deepEqual(Object.keys(checkCard(card("1234", "13/29", "1"), december)), ["number", "expires", "code"]);
     assert.deepEqual(checkCard(card("4242424242424242", "11/26", "123"), december), {
