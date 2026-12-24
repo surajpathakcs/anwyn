@@ -163,7 +163,7 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
             ref={form}
             aria-label="Checkout"
             // The line above the slide is good news once it's cancelled.
-            className={`mt-6 ${unsure ? "" : "[&[data-anwyn-status=failed]_.anwyn-form-summary]:text-muted-foreground"}`}
+            className={`mt-6 ${unsure ? "" : "[&[data-anwyn-status=failed]_.anwyn-form-summary]:text-muted-foreground!"}`}
             onSubmit={send}
             check={(order) => (order.get("card") === "new" ? checkCard(order, new Date()) : {})}
             labels={{
