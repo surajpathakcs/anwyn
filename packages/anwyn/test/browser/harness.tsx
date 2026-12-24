@@ -57,6 +57,13 @@ import { Stage as BreadcrumbsStage } from "./breadcrumbs.stage";
 import { Stage as PaginationStage } from "./pagination.stage";
 import { Stage as ResizableStage } from "./resizable.stage";
 import { Stage as EventCalendarStage } from "./event-calendar.stage";
+import { Stage as TagFieldStage } from "./tag-field.stage";
+import { Stage as MentionFieldStage } from "./mention-field.stage";
+import { Stage as PhoneFieldStage } from "./phone-field.stage";
+import { Stage as MaskedFieldStage } from "./masked-field.stage";
+import { Stage as RatingStage } from "./rating.stage";
+import { Stage as ToggleGroupStage } from "./toggle-group.stage";
+import { Stage as ScrollAreaStage } from "./scroll-area.stage";
 import { Stage as SidebarStage } from "./sidebar.stage";
 import { Stage as ApproachStage } from "./approach.stage";
 import { Stage as SidewaysStage } from "./sideways.stage";
@@ -222,6 +229,13 @@ const pieces = {
   pagination: PaginationStage,
   resizable: ResizableStage,
   "event-calendar": EventCalendarStage,
+  "tag-field": TagFieldStage,
+  "mention-field": MentionFieldStage,
+  "phone-field": PhoneFieldStage,
+  "masked-field": MaskedFieldStage,
+  rating: RatingStage,
+  "toggle-group": ToggleGroupStage,
+  "scroll-area": ScrollAreaStage,
   sidebar: SidebarStage,
   approach: ApproachStage,
   sideways: SidewaysStage,

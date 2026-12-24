@@ -62,6 +62,13 @@ import { BreadcrumbsBlueprint } from "./breadcrumbs";
 import { PaginationBlueprint } from "./pagination";
 import { ResizableBlueprint } from "./resizable";
 import { EventCalendarBlueprint } from "./event-calendar";
+import { TagFieldBlueprint } from "./tag-field";
+import { MentionFieldBlueprint } from "./mention-field";
+import { PhoneFieldBlueprint } from "./phone-field";
+import { MaskedFieldBlueprint } from "./masked-field";
+import { RatingBlueprint } from "./rating";
+import { ToggleGroupBlueprint } from "./toggle-group";
+import { ScrollAreaBlueprint } from "./scroll-area";
 import { SidebarBlueprint } from "./sidebar";
 import { ApproachBlueprint } from "./approach";
 import { SidewaysBlueprint } from "./sideways";
@@ -152,6 +159,13 @@ export const drawings: Record<Slug, () => ReactElement> = {
   pagination: PaginationBlueprint,
   resizable: ResizableBlueprint,
   "event-calendar": EventCalendarBlueprint,
+  "tag-field": TagFieldBlueprint,
+  "mention-field": MentionFieldBlueprint,
+  "phone-field": PhoneFieldBlueprint,
+  "masked-field": MaskedFieldBlueprint,
+  rating: RatingBlueprint,
+  "toggle-group": ToggleGroupBlueprint,
+  "scroll-area": ScrollAreaBlueprint,
 };
 
 export function Drawing({ slug }: { slug: Slug }) {

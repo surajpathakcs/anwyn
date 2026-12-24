@@ -77,4 +77,11 @@ export const searchWords: Record<Slug, string> = {
   pagination: "pages next previous pager list table",
   resizable: "split pane splitter layout drag divider panels sidebar",
   "event-calendar": "schedule scheduler agenda week month day appointments google calendar drag planner",
+  "tag-field": "tags input chips tokens multi email recipients keywords labels",
+  "mention-field": "mentions at tag people users comment autocomplete textarea hashtag",
+  "phone-field": "telephone number tel mobile country code international dial e164 input",
+  "masked-field": "mask input format pattern card number sort code expiry date serial",
+  rating: "stars review score feedback rate half",
+  "toggle-group": "segmented control button group switch toolbar tabs view pressed",
+  "scroll-area": "scrollbar custom overflow scroller container fade log",
 };

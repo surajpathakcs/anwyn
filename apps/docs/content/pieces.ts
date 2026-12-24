@@ -73,7 +73,14 @@ export type Slug =
   | "breadcrumbs"
   | "pagination"
   | "resizable"
-  | "event-calendar";
+  | "event-calendar"
+  | "tag-field"
+  | "mention-field"
+  | "phone-field"
+  | "masked-field"
+  | "rating"
+  | "toggle-group"
+  | "scroll-area";
 
 export const pieces: { slug: Slug; name: string; blurb: string }[] = [
   {
@@ -122,6 +129,41 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "event-calendar",
     name: "Event calendar",
     blurb: "A week, a day or a month of events you can pick up, stretch, and draw on empty space.",
+  },
+  {
+    slug: "tag-field",
+    name: "Tag field",
+    blurb: "Tags in the line of your typing. The caret walks through them, and a pasted list is sorted out for you.",
+  },
+  {
+    slug: "mention-field",
+    name: "Mention field",
+    blurb: "Type @ and the list opens where you're typing. A name goes in as one thing, and comes out as one.",
+  },
+  {
+    slug: "phone-field",
+    name: "Phone field",
+    blurb: "Type or paste a number any way you like. It's written as its country writes it, and the caret stays put.",
+  },
+  {
+    slug: "masked-field",
+    name: "Masked field",
+    blurb: "The shape of what's wanted, there to be filled in: a sort code, a reference, a date.",
+  },
+  {
+    slug: "rating",
+    name: "Rating",
+    blurb: "Slide along the stars and they fill beneath your finger. Let go, and it's given.",
+  },
+  {
+    slug: "toggle-group",
+    name: "Toggle group",
+    blurb: "The mark slides to what you chose. Where several can be on, neighbours join into one.",
+  },
+  {
+    slug: "scroll-area",
+    name: "Scroll area",
+    blurb: "The browser's own scrolling, with a thin bar when you want one, and edges that show there's more.",
   },
   {
     slug: "button",
@@ -472,6 +514,13 @@ const everyday: readonly Slug[] = [
   "avatar",
   "pagination",
   "breadcrumbs",
+  "tag-field",
+  "mention-field",
+  "phone-field",
+  "masked-field",
+  "rating",
+  "toggle-group",
+  "scroll-area",
   "tabs",
   "table",
   "slider",

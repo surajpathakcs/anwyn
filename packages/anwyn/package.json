@@ -424,6 +424,41 @@
       "import": "./dist/event-calendar.js"
     },
     "./event-calendar.css": "./dist/event-calendar.css",
+    "./tag-field": {
+      "types": "./dist/tag-field.d.ts",
+      "import": "./dist/tag-field.js"
+    },
+    "./tag-field.css": "./dist/tag-field.css",
+    "./mention-field": {
+      "types": "./dist/mention-field.d.ts",
+      "import": "./dist/mention-field.js"
+    },
+    "./mention-field.css": "./dist/mention-field.css",
+    "./phone-field": {
+      "types": "./dist/phone-field.d.ts",
+      "import": "./dist/phone-field.js"
+    },
+    "./phone-field.css": "./dist/phone-field.css",
+    "./masked-field": {
+      "types": "./dist/masked-field.d.ts",
+      "import": "./dist/masked-field.js"
+    },
+    "./masked-field.css": "./dist/masked-field.css",
+    "./rating": {
+      "types": "./dist/rating.d.ts",
+      "import": "./dist/rating.js"
+    },
+    "./rating.css": "./dist/rating.css",
+    "./toggle-group": {
+      "types": "./dist/toggle-group.d.ts",
+      "import": "./dist/toggle-group.js"
+    },
+    "./toggle-group.css": "./dist/toggle-group.css",
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "import": "./dist/scroll-area.js"
+    },
+    "./scroll-area.css": "./dist/scroll-area.css",
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
