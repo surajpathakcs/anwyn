@@ -214,7 +214,9 @@ describe("Form", () => {
     let scrolls = 0;
     render(<Ask />);
     const field = get('[name="name"]');
-    field.scrollIntoView = () => void scrolls++;
+    field.scrollIntoView = () => {
+      scrolls++;
+    };
     field.getBoundingClientRect = () => new DOMRect(0, 300, 200, 40);
     press("Send");
     assert.equal(scrolls, 0);
