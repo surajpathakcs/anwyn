@@ -8,9 +8,13 @@
 :where(.anwyn-counter) {
   --anwyn-counter-time: 900ms;
 }
+@layer base {
+  .anwyn-counter {
+    position: relative;
+    display: inline-block;
+  }
+}
 .anwyn-counter {
-  position: relative;
-  display: inline-block;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

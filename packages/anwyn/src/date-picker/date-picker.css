@@ -240,11 +240,15 @@
 }
 
 /* The calendar */
+@layer base {
+  .anwyn-date-calendar {
+    width: calc(7 * var(--anwyn-date-cell));
+    max-width: 100%;
+  }
+}
 .anwyn-date-calendar {
   --row: var(--anwyn-date-cell);
   box-sizing: border-box;
-  width: calc(7 * var(--anwyn-date-cell));
-  max-width: 100%;
 }
 .anwyn-date-calendar[data-anwyn-noted] {
   --row: calc(var(--anwyn-date-cell) * 1.2);

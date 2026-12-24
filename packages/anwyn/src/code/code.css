@@ -45,6 +45,13 @@
 }
 @layer base {
   .anwyn-code {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--anwyn-code-line);
+    border-radius: var(--anwyn-code-radius);
+    background: var(--anwyn-code-ground);
+    color: var(--anwyn-code-colour);
     margin: 0;
     font-size: 0.8125rem;
   }
@@ -52,15 +59,8 @@
 
 .anwyn-code {
   --inset: 1.25rem;
-  position: relative;
   box-sizing: border-box;
-  min-width: 0;
-  max-width: 100%;
   overflow: clip;
-  border: 1px solid var(--anwyn-code-line);
-  border-radius: var(--anwyn-code-radius);
-  background: var(--anwyn-code-ground);
-  color: var(--anwyn-code-colour);
 }
 
 /* The bar */

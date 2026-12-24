@@ -23,12 +23,12 @@
     }
   }
   .anwyn-selection {
+    position: relative;
     min-width: 0;
     font-size: 0.9375rem;
   }
 }
 .anwyn-selection {
-  position: relative;
   isolation: isolate;
 }
 

@@ -8,13 +8,13 @@
 }
 @layer base {
   .anwyn-scene {
+    position: relative;
+    width: 100%;
     border-radius: 0.875em;
   }
 }
 
 .anwyn-scene {
-  position: relative;
-  width: 100%;
   overflow: hidden;
   isolation: isolate;
   container-type: inline-size;

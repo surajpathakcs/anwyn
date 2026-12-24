@@ -17,12 +17,12 @@
 }
 @layer base {
   .anwyn-sideways {
+    position: relative;
     color: var(--anwyn-sideways-colour);
   }
 }
 
 .anwyn-sideways {
-  position: relative;
   min-width: 0;
 }
 .anwyn-sideways-stage {

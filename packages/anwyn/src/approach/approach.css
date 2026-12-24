@@ -19,6 +19,7 @@
 
 @layer base {
   .anwyn-approach {
+    position: relative;
     margin: 0;
   }
   .anwyn-approach-title {
@@ -27,10 +28,6 @@
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
-}
-
-.anwyn-approach {
-  position: relative;
 }
 .anwyn-approach-stage {
   container-type: inline-size;

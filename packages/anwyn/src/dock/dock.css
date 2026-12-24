@@ -27,6 +27,8 @@
     --anwyn-dock-size: 3.5em;
     --anwyn-dock-pad: 0.5em;
     --anwyn-dock-round: 22.5%;
+    position: relative;
+    color: var(--anwyn-dock-colour);
     width: fit-content;
     max-width: 100%;
     margin: 0;
@@ -35,10 +37,8 @@
 }
 
 .anwyn-dock {
-  position: relative;
   box-sizing: border-box;
   padding: var(--anwyn-dock-pad);
-  color: var(--anwyn-dock-colour);
   /* A finger going along the row is ours; going across it scrolls the page. */
   touch-action: pan-y;
   -webkit-user-select: none;

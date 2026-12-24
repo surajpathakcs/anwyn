@@ -4,6 +4,10 @@
     --anwyn-liquid-paper: #2f4a3c;
     --anwyn-liquid-ink: #f3ecd9;
     --anwyn-liquid-pad: 1.5rem;
+    position: relative;
+    display: flex;
+    background-color: var(--anwyn-liquid-paper);
+    color: var(--anwyn-liquid-ink);
     min-height: min(44rem, 88svh);
   }
   .anwyn-liquid-words {
@@ -14,14 +18,10 @@
 
 .anwyn-liquid {
   container-type: inline-size;
-  position: relative;
   isolation: isolate;
-  display: flex;
   flex-direction: column;
   box-sizing: border-box;
   overflow: clip;
-  background-color: var(--anwyn-liquid-paper);
-  color: var(--anwyn-liquid-ink);
   touch-action: pan-y;
 }
 .anwyn-liquid > canvas,

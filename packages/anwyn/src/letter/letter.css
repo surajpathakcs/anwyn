@@ -28,18 +28,23 @@
   }
 }
 
+@layer base {
+  .anwyn-letter {
+    position: relative;
+    display: block;
+    width: var(--anwyn-letter-width);
+    max-width: 100%;
+    color: var(--anwyn-letter-ink);
+    font-family: var(--anwyn-letter-font);
+  }
+}
+
 .anwyn-letter {
   /* Set by JS while moving; these are the resting (open) values. */
   --anwyn-letter-top: 0deg;
   --anwyn-letter-bottom: 0deg;
   --anwyn-letter-crack: 0;
-  position: relative;
-  display: block;
-  width: var(--anwyn-letter-width);
-  max-width: 100%;
   container-type: inline-size;
-  color: var(--anwyn-letter-ink);
-  font-family: var(--anwyn-letter-font);
 }
 
 .anwyn-letter-stage {

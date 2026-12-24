@@ -19,13 +19,13 @@
 }
 @layer base {
   .anwyn-embed {
+    position: relative;
     width: 100%;
     margin: 0;
   }
 }
 
 .anwyn-embed {
-  position: relative;
   box-sizing: border-box;
 }
 

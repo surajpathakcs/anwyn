@@ -2,7 +2,7 @@
 
 /*
  * What a className should be able to change sits in the base layer, so Tailwind's utilities win over it (rounded-full,
- * text-lg, [--anwyn-button-colour:...]). Everything is sized in em: change the font size and the whole button follows.
+ * px-8, bg-red-600, hidden). Everything is sized in em: change the font size and the whole button follows.
  */
 @layer base {
   .anwyn-button {
@@ -12,9 +12,20 @@
     --anwyn-button-pad: 1.2em;
     --anwyn-button-ring: var(--anwyn-button-colour);
     --anwyn-button-glint: rgb(255 255 255 / 0.75);
-    --anwyn-button-top: 20%;
+    --anwyn-button-top: 17%;
     --anwyn-button-under: 45%;
     --anwyn-button-shade: 34 28 20;
+    position: relative;
+    display: inline-flex;
+    min-height: var(--anwyn-button-height);
+    padding: 0.4em var(--anwyn-button-pad);
+    border: 0;
+    background: none;
+    color: var(--anwyn-button-ink);
+    font-family: inherit;
+    letter-spacing: -0.006em;
+    text-align: center;
+    text-decoration: none;
 
     border-radius: 0.72em;
     font-size: 0.9375rem;
@@ -25,29 +36,19 @@
       --anwyn-button-ink: #1b1a17;
       --anwyn-button-glint: rgb(255 255 255 / 0.95);
       --anwyn-button-top: 35%;
-      --anwyn-button-under: 18%;
+      --anwyn-button-under: 23%;
       --anwyn-button-shade: 0 0 0;
     }
   }
 }
 
 .anwyn-button {
-  position: relative;
   isolation: isolate;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: var(--anwyn-button-height);
-  padding: 0.4em var(--anwyn-button-pad);
-  border: 0;
-  background: none;
-  color: var(--anwyn-button-ink);
-  font-family: inherit;
+  /* Tailwind's text-lg brings a line height too, looser than a button wants. */
   line-height: 1.25;
-  letter-spacing: -0.006em;
-  text-align: center;
-  text-decoration: none;
   /* A form or a card may let its words break anywhere. Not here, where the room is taken from the button. */
   overflow-wrap: break-word;
   cursor: pointer;
@@ -59,11 +60,16 @@
   transition: translate 520ms
     linear(0, 0.28 8%, 0.72 18%, 0.98 28%, 1.075 37%, 1.07 45%, 1.02 57%, 0.995 68%, 0.994 77%, 1);
 }
-.anwyn-button:not([data-anwyn-tone="solid"]) {
-  color: var(--anwyn-button-colour);
+@layer base {
+  .anwyn-button[data-anwyn-tone="solid"] {
+    background-color: var(--anwyn-button-colour);
+  }
+  .anwyn-button:not([data-anwyn-tone="solid"]) {
+    color: var(--anwyn-button-colour);
+  }
 }
 
-/* The face, behind the words. Tones differ only in how much of it shows. */
+/* The face, behind the words. On a solid button it's only light and shade; on the others it's a little colour. */
 .anwyn-button::before {
   content: "";
   position: absolute;
@@ -75,11 +81,11 @@
     opacity 180ms ease,
     box-shadow 260ms ease;
 }
-/* Its light and shade are mixed from its own colour, so any colour you give it looks lit, not coated. */
+/* Clear, so they fall on whatever colour the button is given. */
 .anwyn-button[data-anwyn-tone="solid"]::before {
-  --lit: color-mix(in oklab, var(--anwyn-button-colour), white var(--anwyn-button-top));
-  --shaded: color-mix(in oklab, var(--anwyn-button-colour), black var(--anwyn-button-under));
-  background-image: linear-gradient(color-mix(in oklab, var(--anwyn-button-colour), white 7%), transparent 80%);
+  --lit: rgb(255 255 255 / var(--anwyn-button-top));
+  --shaded: rgb(0 0 0 / var(--anwyn-button-under));
+  background: linear-gradient(rgb(255 255 255 / 0.06), transparent 80%);
   box-shadow:
     inset 0 1px 0 var(--lit),
     inset 0 -1px 0 var(--shaded),

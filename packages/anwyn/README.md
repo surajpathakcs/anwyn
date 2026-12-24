@@ -10,6 +10,28 @@ npm i anwyn
 
 Anwyn needs React 19 or later.
 
+## Make it yours
+
+Tailwind classes work on the outside of every component, with no `!` needed:
+
+```tsx
+<Button className="rounded-full bg-red-600 px-8 text-white">Delete</Button>
+<Select className="hidden md:inline-flex" />
+```
+
+So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid button takes its colour from `--anwyn-button-colour`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
+
+**Not using Tailwind?** Put your page's reset in a layer, or it will also reset the components' padding and link colours:
+
+```css
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}
+```
+
 ## Components
 
 ### Button

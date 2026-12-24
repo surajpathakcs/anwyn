@@ -8,6 +8,8 @@
 }
 @layer base {
   .anwyn-compare {
+    position: relative;
+    display: grid;
     margin: 0;
     border-radius: 0.875em;
     background: rgb(128 125 118 / 0.12);
@@ -15,8 +17,6 @@
 }
 
 .anwyn-compare {
-  position: relative;
-  display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
   isolation: isolate;

@@ -45,9 +45,14 @@
   --anwyn-hc-glyph-glow: rgba(255, 224, 176, 0.65);
 }
 
+@layer base {
+  .anwyn-hc {
+    position: relative;
+    width: var(--anwyn-hc-width);
+  }
+}
+
 .anwyn-hc {
-  position: relative;
-  width: var(--anwyn-hc-width);
   aspect-ratio: 5 / 7;
   perspective: 900px;
 }

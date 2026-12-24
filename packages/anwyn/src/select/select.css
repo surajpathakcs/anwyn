@@ -18,6 +18,8 @@
 }
 @layer base {
   .anwyn-select {
+    display: inline-flex;
+    border: 0;
     margin: 0;
     max-width: 100%;
     min-height: 2.75em;
@@ -33,11 +35,9 @@
 }
 
 .anwyn-select {
-  display: inline-flex;
   align-items: center;
   gap: 0.625em;
   box-sizing: border-box;
-  border: 0;
   text-align: start;
   cursor: pointer;
   user-select: none;

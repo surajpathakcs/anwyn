@@ -18,9 +18,11 @@
   }
 }
 
-.anwyn-sortable {
-  position: relative;
-  color: var(--anwyn-sortable-ink);
+@layer base {
+  .anwyn-sortable {
+    position: relative;
+    color: var(--anwyn-sortable-ink);
+  }
 }
 .anwyn-sortable-list {
   display: grid;

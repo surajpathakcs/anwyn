@@ -24,11 +24,16 @@
   }
 }
 
+@layer base {
+  .anwyn-pond {
+    position: relative;
+    display: block;
+    border-radius: var(--anwyn-pond-radius);
+  }
+}
+
 .anwyn-pond {
-  position: relative;
-  display: block;
   overflow: hidden;
-  border-radius: var(--anwyn-pond-radius);
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }

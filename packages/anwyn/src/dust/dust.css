@@ -9,9 +9,14 @@
   --anwyn-dust-focus: 50% 50%;
 }
 
+@layer base {
+  .anwyn-dust {
+    position: relative;
+    display: block;
+  }
+}
+
 .anwyn-dust {
-  position: relative;
-  display: block;
   touch-action: pan-y;
 }
 

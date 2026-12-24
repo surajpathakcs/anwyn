@@ -24,12 +24,17 @@
   }
 }
 
+@layer base {
+  .anwyn-develop {
+    position: relative;
+    display: block;
+    padding: var(--anwyn-develop-pad);
+    background: var(--anwyn-develop-table);
+  }
+}
+
 .anwyn-develop {
-  position: relative;
-  display: block;
   isolation: isolate;
-  padding: var(--anwyn-develop-pad);
-  background: var(--anwyn-develop-table);
 }
 
 .anwyn-develop-table {

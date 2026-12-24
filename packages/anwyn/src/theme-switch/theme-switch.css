@@ -25,13 +25,13 @@
 
 @layer base {
   .anwyn-theme {
+    position: relative;
     font-size: 1rem;
   }
 }
 
 .anwyn-theme {
   --glide: 520ms cubic-bezier(0.3, 1.15, 0.35, 1);
-  position: relative;
   flex: none;
   box-sizing: border-box;
   width: 3.5em;

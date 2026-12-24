@@ -27,14 +27,14 @@
     color: var(--anwyn-chat-colour);
   }
   .anwyn-chat {
+    position: relative;
+    display: flex;
     height: 28em;
   }
 }
 
 /* The conversation */
 .anwyn-chat {
-  position: relative;
-  display: flex;
   flex-direction: column;
 }
 .anwyn-chat-scroller {

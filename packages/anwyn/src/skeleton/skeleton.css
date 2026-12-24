@@ -10,8 +10,13 @@
   }
 }
 
+@layer base {
+  .anwyn-skeleton {
+    position: relative;
+  }
+}
+
 .anwyn-skeleton {
-  position: relative;
   box-sizing: border-box;
 }
 

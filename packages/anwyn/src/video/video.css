@@ -17,13 +17,13 @@
 }
 @layer base {
   .anwyn-video {
+    position: relative;
     width: 100%;
     margin: 0;
   }
 }
 
 .anwyn-video {
-  position: relative;
   box-sizing: border-box;
 }
 

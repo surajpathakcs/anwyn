@@ -20,6 +20,7 @@
 }
 @layer base {
   .anwyn-tree {
+    position: relative;
     width: 100%;
     color: var(--anwyn-tree-colour);
     font-size: 0.9375rem;
@@ -29,7 +30,6 @@
 
 /* The rows' offsets are counted from here: nothing between may be positioned. */
 .anwyn-tree {
-  position: relative;
   isolation: isolate;
   container-type: inline-size;
 }

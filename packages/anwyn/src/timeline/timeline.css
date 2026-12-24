@@ -16,6 +16,7 @@
 }
 @layer base {
   .anwyn-timeline {
+    position: relative;
     width: 100%;
     min-width: 0;
     color: var(--anwyn-timeline-colour);
@@ -24,7 +25,6 @@
 }
 
 .anwyn-timeline {
-  position: relative;
   container-type: inline-size;
   /* A detail opening must not move what's above it. */
   overflow-anchor: none;

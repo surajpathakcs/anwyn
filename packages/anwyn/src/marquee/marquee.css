@@ -13,16 +13,13 @@
   .anwyn-marquee {
     --anwyn-marquee-gap: 3em;
     --anwyn-marquee-fade: 8%;
+    position: relative;
     min-width: 0;
     max-width: 100%;
   }
   .anwyn-marquee[data-anwyn-direction="column"] {
     height: 20em;
   }
-}
-
-.anwyn-marquee {
-  position: relative;
 }
 .anwyn-marquee-view {
   /* Not "hidden": the browser would scroll it to whatever takes focus, on top of our own move. */

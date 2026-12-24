@@ -34,13 +34,17 @@
 }
 
 /* Roll: the disc floods the button, the letters roll one after another, the arrow flies through. */
+@layer base {
+  :is(.anwyn-button-roll, .anwyn-button-liquid) {
+    gap: 0.95em;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.35em 0.35em 0.35em 1.35em;
+  }
+}
 :is(.anwyn-button-roll, .anwyn-button-liquid) {
   --disc: calc(var(--anwyn-button-height) - 0.7em);
   --swift: cubic-bezier(0.65, 0, 0.1, 1);
-  gap: 0.95em;
-  min-width: 0;
-  max-width: 100%;
-  padding: 0.35em 0.35em 0.35em 1.35em;
 }
 .anwyn-button-flood {
   position: absolute;
@@ -112,8 +116,10 @@
 }
 
 /* Liquid: one flat colour, so nothing shows where the drop leaves. While it flows, the path is the face. */
-.anwyn-button-liquid {
-  gap: 1.8em;
+@layer base {
+  .anwyn-button-liquid {
+    gap: 1.8em;
+  }
 }
 /* Its words wrap, and a word wider than the button breaks rather than spills. */
 .anwyn-button-liquid > .anwyn-button-words {
@@ -154,6 +160,13 @@
 }
 .anwyn-button-magnetic > .anwyn-button-words {
   transform: translate(calc(var(--anwyn-button-lean-x, 0px) * 0.25), calc(var(--anwyn-button-lean-y, 0px) * 0.25));
+}
+
+/* These two draw their face themselves. */
+@layer base {
+  .anwyn-button:is(.anwyn-button-liquid, .anwyn-button-glass) {
+    background: none;
+  }
 }
 
 /* Glass: clear in the middle, and bent at the rim where the browser can. Elsewhere it's frosted instead. */
@@ -204,10 +217,14 @@
 }
 
 /* Expand: the words' column opens from nothing to exactly their width. */
+@layer base {
+  .anwyn-button-expand {
+    min-width: var(--anwyn-button-height);
+    padding: 0 calc((var(--anwyn-button-height) - 1.3em) / 2);
+  }
+}
 .anwyn-button-expand {
   flex: none;
-  min-width: var(--anwyn-button-height);
-  padding: 0 calc((var(--anwyn-button-height) - 1.3em) / 2);
 }
 .anwyn-button-drawer {
   display: grid;
@@ -249,11 +266,15 @@
 }
 
 /* Like: the heart gives under the thumb, fills from its middle, and lets a few petals go. */
+@layer base {
+  .anwyn-button-like {
+    gap: 0.45em;
+    min-width: var(--anwyn-button-height);
+    padding-inline: 0.8em;
+  }
+}
 .anwyn-button-like {
   --anwyn-button-like: #cf4a36;
-  gap: 0.45em;
-  min-width: var(--anwyn-button-height);
-  padding-inline: 0.8em;
   font-variant-numeric: tabular-nums;
 
   @variant anwyn-dark {
@@ -332,9 +353,11 @@
 }
 
 /* Morph: the same strokes, moved. */
-.anwyn-button-morph {
-  width: var(--anwyn-button-height);
-  padding: 0;
+@layer base {
+  .anwyn-button-morph {
+    width: var(--anwyn-button-height);
+    padding: 0;
+  }
 }
 .anwyn-button-icon[data-pressed] * {
   transform-origin: 12px 12px;
@@ -472,6 +495,11 @@
     --anwyn-button-colour: #262421;
     --anwyn-button-ink: #fbfaf6;
     --anwyn-button-height: 3.4em;
+    position: relative;
+    border-radius: 100vmax;
+    background: color-mix(in oklab, var(--anwyn-button-colour) 8%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
+    color: var(--anwyn-button-colour);
     width: 19em;
     max-width: 100%;
     font-size: 0.9375rem;
@@ -491,14 +519,9 @@
   --bed: var(--anwyn-button-height);
   --home: cubic-bezier(0.25, 1.1, 0.35, 1);
   container-type: inline-size;
-  position: relative;
   box-sizing: border-box;
   min-width: 0;
   height: var(--anwyn-button-height);
-  border-radius: 100vmax;
-  background: color-mix(in oklab, var(--anwyn-button-colour) 8%, transparent);
-  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
-  color: var(--anwyn-button-colour);
   user-select: none;
   direction: ltr;
 }

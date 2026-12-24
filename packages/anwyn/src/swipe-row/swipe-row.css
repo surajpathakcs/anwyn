@@ -20,6 +20,7 @@
 }
 @layer base {
   .anwyn-swipe {
+    display: grid;
     margin: 0;
     color: var(--anwyn-swipe-colour);
   }
@@ -29,7 +30,6 @@
 }
 
 .anwyn-swipe {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr;
   overflow: clip;
