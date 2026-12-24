@@ -98,7 +98,7 @@ export function Form({
           </Layout>
         )}
         <span role="status" style={srOnly}>
-          {state.status === "sending" ? words.sending : state.status === "sent" && !done ? words.sent : ""}
+          {state.status === "sending" ? words.sending : state.status === "sent" ? words.sent : ""}
         </span>
       </form>
     </FormContext>

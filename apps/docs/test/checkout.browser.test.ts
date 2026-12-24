@@ -29,6 +29,7 @@ describe("the checkout", () => {
     await page.getByRole("combobox", { name: "Pay with" }).click();
     await page.getByRole("option", { name: card }).click();
   };
+  const paid = (page: Page) => page.locator(".anwyn-form-sent", { hasText: "Paid." }).waitFor();
   const slide = async (page: Page): Promise<void> => {
     await knob(page).hover();
     const bed = await page.locator(".anwyn-button-slide").boundingBox();
@@ -50,12 +51,38 @@ describe("the checkout", () => {
     await page.locator(".anwyn-form-note").waitFor({ state: "detached" });
     await slide(page);
     await page.getByText("The connection dropped").waitFor();
-    assert.equal(await page.locator("form [inert]").count(), 1);
+    assert.equal(await page.getByRole("combobox").count(), 0, "nothing can be changed while it's held");
     assert.equal(await focused(page), "Slide to try again");
 
     await slide(page);
-    await page.getByText("Paid. Thank you.").waitFor();
+    await paid(page);
     assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("lets go of a held order once it's cancelled, with nothing typed lost", async () => {
+    const page = await browser.newPage();
+    await page.goto(site);
+    await page.getByRole("button", { name: "Change" }).click();
+    await page.getByLabel("Name").fill("Bea Corrin");
+    await page.getByRole("combobox", { name: "Pay with" }).press("a");
+    // Held down, it presses once: it doesn't go straight through the failure.
+    await knob(page).focus();
+    const failed = page.getByText("The connection dropped").waitFor();
+    let isDown = true;
+    const holding = (async () => {
+      while (isDown) await page.keyboard.down("Enter");
+    })();
+    await failed;
+    isDown = false;
+    await holding;
+    await page.keyboard.up("Enter");
+    await page.getByRole("button", { name: "Cancel this payment" }).click();
+    await page.getByText("Cancelled.").waitFor();
+    assert.equal(await page.getByLabel("Name").inputValue(), "Bea Corrin");
+    await page.getByRole("combobox", { name: "Pay with" }).press("v");
+    await knob(page).press("Enter");
+    await paid(page);
     await page.close();
   });
 
@@ -64,7 +91,7 @@ describe("the checkout", () => {
     await page.goto(site);
     await page.getByRole("combobox", { name: "Pay with" }).press("v");
     await knob(page).press("Enter");
-    await page.getByText("Paid. Thank you.").waitFor();
+    await paid(page);
     await page.close();
   });
 });

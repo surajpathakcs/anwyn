@@ -5,8 +5,10 @@ import type { FormShared } from "./context";
 /** The line above the button: how many things are wrong, each a way to it, or why it didn't send. */
 export function Summary({ status, labels, items, go }: Omit<FormShared, "back" | "register">): ReactElement {
   return (
-    <div className="anwyn-form-summary" aria-live="polite">
-      {status === "failed" ? <p>{labels.failed}</p> : null}
+    <div className="anwyn-form-summary">
+      {/* Only this is read out by itself. A mistake is read when its field takes the focus, and the list below changes
+          with every one that's put right. */}
+      <div aria-live="polite">{status === "failed" ? <p>{labels.failed}</p> : null}</div>
       {status !== "failed" && items.length ? (
         <>
           <p>{labels.look(items.length)}</p>

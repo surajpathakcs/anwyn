@@ -18,8 +18,8 @@ export default function Home() {
           Everyday UI that holds up when things go wrong
         </h1>
         <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
-          Hand these React components a promise. They carry it through the wait, the failure and the second try. Go on,
-          pay: the first card gets refused.
+          React components that see your promise through the wait, the failure and the second try. Go on, pay for this:
+          the first card gets refused.
         </p>
         <div className="mt-6">
           <CheckoutCard />

@@ -87,10 +87,11 @@
   line-height: 1.4;
   color: var(--anwyn-form-error);
 }
-.anwyn-form-summary:empty {
+.anwyn-form-summary:not(:has(p)) {
   position: absolute;
 }
-.anwyn-form-summary > p,
+.anwyn-form-summary > div,
+.anwyn-form-summary p,
 .anwyn-form-summary > ul {
   display: inline;
   margin: 0;

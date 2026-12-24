@@ -6,7 +6,7 @@ import { Counter } from "anwyn/counter";
 import { Form, FormSummary, type Errors } from "anwyn/form";
 import { Input } from "anwyn/input";
 import { Select } from "anwyn/select";
-import { createPayment, type Answer } from "./checkout-payment";
+import { checkCard, createPayment, type Answer } from "./checkout-payment";
 import "anwyn/button.css";
 import "anwyn/counter.css";
 import "anwyn/form.css";
@@ -44,6 +44,8 @@ const cards = [
 const money = { style: "currency", currency: "GBP", minimumFractionDigits: 0 } as const;
 const write = (amount: number): string => new Intl.NumberFormat("en-GB", money).format(amount);
 
+const place = (order: FormData): string => String(order.get("address"));
+
 /** What this pretend server has been asked before. A real one's memory is its payment provider's. */
 const seen = new Set<string>();
 
@@ -53,6 +55,7 @@ const seen = new Set<string>();
  */
 async function charge(order: FormData, key: string): Promise<Answer> {
   await new Promise((resolve) => setTimeout(resolve, 1400));
+  if (!navigator.onLine) throw new Error("Offline");
   const card = order.get("card");
   if (card === "0002") return { refused: { card: "Your bank refused this card. Nothing was taken." } };
   if (card === "0119" && !seen.has(key)) {
@@ -60,6 +63,12 @@ async function charge(order: FormData, key: string): Promise<Answer> {
     throw new Error("The connection dropped");
   }
   return { paid: "1047" };
+}
+
+/** Ask your server to cancel the payment, or give the money back. It's called with the key it was charged under. */
+async function cancel(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  if (!navigator.onLine) throw new Error("Offline");
 }
 
 /** Delivery, a card and a slide to pay, with every way it can go wrong finished. */
@@ -80,13 +89,16 @@ export function CheckoutCard() {
 function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
   const form = useRef<HTMLFormElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [pay] = useState(() => createPayment(charge));
+  const slide = useRef<HTMLDivElement>(null);
+  const [payment] = useState(() => createPayment(charge, cancel));
   const [delivery, setDelivery] = useState(deliveries[0].value);
   const [card, setCard] = useState(cards[0].value);
-  const [receipt, setReceipt] = useState("");
+  const [receipt, setReceipt] = useState<{ number: string; to: string } | null>(null);
   /** No answer came, so nobody knows whether it's paid. Nothing may change until somebody does. */
-  const [unsure, setUnsure] = useState(false);
-  const total = item.price + (deliveries.find(({ value }) => value === delivery)?.cost ?? 0);
+  const [unsure, setUnsure] = useState<FormData | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const way = deliveries.find(({ value }) => value === delivery) ?? deliveries[0];
+  const total = item.price + way.cost;
 
   useEffect(() => {
     if (again) heading.current?.focus({ preventScroll: true });
@@ -94,33 +106,45 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
 
   // The connection is back: ask again without being told to.
   useEffect(() => {
-    if (!unsure) return;
+    if (!unsure || cancelling) return;
     const ask = (): void => form.current?.requestSubmit();
     window.addEventListener("online", ask);
     return () => window.removeEventListener("online", ask);
-  }, [unsure]);
+  }, [unsure, cancelling]);
 
   const send = async (order: FormData): Promise<Errors | void> => {
     try {
-      const answer = await pay(order);
-      setUnsure(false);
+      const answer = await payment.pay(order);
+      setUnsure(null);
       if ("refused" in answer) return answer.refused;
-      setReceipt(answer.paid);
+      setReceipt({ number: answer.paid, to: place(unsure ?? order) });
     } catch (error) {
-      setUnsure(true);
+      setUnsure((held) => held ?? order);
       throw error;
+    }
+  };
+
+  /** Back to an order that can be changed. If even this gets no answer, it stays held and the button says so. */
+  const letGo = async (): Promise<void> => {
+    setCancelling(true);
+    try {
+      await payment.cancel();
+      setUnsure(null);
+      slide.current?.querySelector("button")?.focus();
+    } finally {
+      setCancelling(false);
     }
   };
 
   return (
     <div className="@container w-full max-w-4xl">
       {/* As tall paid as unpaid, so that nothing below it moves. */}
-      <div className="grid overflow-hidden rounded-3xl border border-border bg-background @2xl:min-h-[33rem] @2xl:grid-cols-2">
-        <div className="relative min-h-40 @2xl:min-h-0">
+      <div className="grid grid-cols-1 overflow-clip rounded-3xl border border-border bg-background @2xl:min-h-[33rem] @2xl:grid-cols-2">
+        <div className="relative min-h-32 @2xl:min-h-0">
           <img src={item.photo.src} alt={item.photo.alt} className="absolute inset-0 size-full object-cover" />
         </div>
-        <div className="p-5 @md:p-8">
-          <div className="flex items-baseline justify-between gap-4">
+        <div className="min-w-0 p-5 @md:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h2 ref={heading} tabIndex={-1} className="text-2xl font-medium tracking-[-0.03em] outline-none">
               {item.name}
             </h2>
@@ -133,17 +157,31 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
             aria-label="Checkout"
             className="mt-6"
             onSubmit={send}
+            check={(order) => (order.get("card") === "new" ? checkCard(order, new Date()) : {})}
             labels={{
               sending: "Paying",
-              failed:
-                "The connection dropped before your bank could answer. Your order is held as it was. Slide again: you can’t be charged twice.",
+              sent: "Paid. Thank you.",
+              failed: unsure
+                ? "The connection dropped, so we can’t tell if you were charged. Try again and it’s still one payment. To change anything, cancel it first."
+                : "Cancelled. Nothing will be taken, and you can change your order.",
             }}
-            sent={<Receipt number={receipt} total={total} onAgain={onAgain} />}
+            sent={receipt ? <Receipt {...receipt} way={way.label} total={total} onAgain={onAgain} /> : null}
           >
             {({ errors, status }) => (
               <>
+                {unsure ? (
+                  <Facts
+                    facts={{
+                      To: place(unsure),
+                      Delivery: way.label,
+                      "Paying with": cards.find(({ value }) => value === card)?.label,
+                    }}
+                  />
+                ) : null}
+                {/* Kept while the order is held, so that nothing typed is lost. */}
                 <div
-                  inert={unsure || status === "sending"}
+                  hidden={unsure !== null}
+                  inert={status === "sending"}
                   className="space-y-4 transition-opacity duration-300 inert:opacity-50 motion-reduce:transition-none"
                 >
                   <Details errors={errors} />
@@ -169,19 +207,25 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
                   </Choice>
                   {card === "new" ? <NewCard errors={errors} /> : null}
                 </div>
-                <div className="mt-6 flex items-baseline justify-between border-t border-border pt-4">
+                <div className="mt-6 flex flex-wrap items-baseline justify-between border-t border-border pt-4">
                   <span className="text-muted-foreground">In all</span>
                   <Counter value={total} format={money} locale="en-GB" className="text-2xl font-medium" />
                 </div>
                 <FormSummary />
                 <SlideButton
-                  status={status === "sending" ? "busy" : "idle"}
+                  ref={slide}
+                  status={status === "sending" || cancelling ? "busy" : "idle"}
                   labels={{ busy: "" }} // the form says it
                   onConfirm={() => form.current?.requestSubmit()}
                   style={{ width: "100%" }}
                 >
                   {unsure ? "Slide to try again" : `Slide to pay ${write(total)}`}
                 </SlideButton>
+                {unsure && status !== "sending" ? (
+                  <Button tone="plain" className="mt-2 w-full" onClick={letGo}>
+                    Cancel this payment
+                  </Button>
+                ) : null}
                 <Slow waiting={status === "sending"} />
               </>
             )}
@@ -216,7 +260,7 @@ function Details({ errors }: { errors: Errors }) {
   return (
     <>
       {isOpen ? null : (
-        <div className="flex items-start justify-between gap-4 text-sm leading-6">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 text-sm leading-6">
           <p>
             {customer?.name}
             <span className="block text-muted-foreground">{customer?.address}</span>
@@ -265,36 +309,26 @@ function Details({ errors }: { errors: Errors }) {
  */
 function NewCard({ errors }: { errors: Errors }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid gap-3 @xs:grid-cols-2">
       <Input
         label="Card number"
         name="number"
         inputMode="numeric"
         autoComplete="cc-number"
-        pattern="(\d ?){12,19}"
-        title="The long number on the front"
         required
         error={errors.number}
-        className="col-span-2"
+        className="@xs:col-span-2"
       />
       <Input
         label="Expires"
         name="expires"
         placeholder="MM/YY"
         autoComplete="cc-exp"
-        pattern="(0[1-9]|1[0-2]) ?/ ?\d{2}"
+        inputMode="numeric"
         required
         error={errors.expires}
       />
-      <Input
-        label="Security code"
-        name="code"
-        inputMode="numeric"
-        autoComplete="cc-csc"
-        pattern="\d{3,4}"
-        required
-        error={errors.code}
-      />
+      <Input label="Security code" name="code" inputMode="numeric" autoComplete="cc-csc" required error={errors.code} />
     </div>
   );
 }
@@ -317,16 +351,34 @@ function Slow({ waiting }: { waiting: boolean }) {
   );
 }
 
-function Receipt({ number, total, onAgain }: { number: string; total: number; onAgain: () => void }) {
+function Facts({ facts }: { facts: Record<string, string | undefined> }) {
+  return (
+    <dl className="space-y-2">
+      {Object.entries(facts).map(([name, value]) => (
+        <div key={name} className="flex flex-wrap justify-between gap-x-6">
+          <dt className="text-muted-foreground">{name}</dt>
+          <dd className="tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+interface ReceiptProps {
+  number: string;
+  to: string;
+  way: string;
+  total: number;
+  onAgain: () => void;
+}
+
+function Receipt({ number, to, way, total, onAgain }: ReceiptProps) {
   return (
     <>
       <p className="text-3xl font-medium tracking-[-0.03em]">Paid. Thank you.</p>
-      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-border pt-4">
-        <dt className="text-muted-foreground">Order</dt>
-        <dd className="text-right tabular-nums">{number}</dd>
-        <dt className="text-muted-foreground">Paid</dt>
-        <dd className="text-right tabular-nums">{write(total)}</dd>
-      </dl>
+      <div className="mt-6 border-t border-border pt-4">
+        <Facts facts={{ Order: number, Paid: write(total), Delivery: way, To: to }} />
+      </div>
       <Button tone="soft" className="mt-6" onClick={onAgain}>
         Buy another
       </Button>
