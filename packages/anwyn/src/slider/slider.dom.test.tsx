@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { RangeSlider, Slider } from "./index";
 
@@ -55,5 +56,25 @@ describe("Slider", () => {
     const low = screen.getByRole<HTMLInputElement>("slider", { name: "Price, lowest" });
     fireEvent.change(low, { target: { value: "90" } });
     assert.equal(low.value, "40");
+  });
+
+  it("tells its form of a drag as a native range does", () => {
+    const { container } = render(
+      <form>
+        <Slider label="Warmth" name="warmth" />
+      </form>,
+    );
+    const lane = container.querySelector(".anwyn-slider-lane");
+    const rail = container.querySelector(".anwyn-slider-rail");
+    assert.ok(lane && rail);
+    lane.getBoundingClientRect = () => new DOMRect(0, 0, 100, 10);
+    const moves = hear("input");
+    const ends = hear("change");
+    fireEvent.pointerDown(rail, { pointerId: 1, button: 0, clientX: 20 });
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 40 });
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 40.1 });
+    fireEvent.pointerUp(window, { pointerId: 1, clientX: 40 });
+    assert.deepEqual(moves, ["warmth=20", "warmth=40"]);
+    assert.deepEqual(ends, ["warmth=40"]);
   });
 });

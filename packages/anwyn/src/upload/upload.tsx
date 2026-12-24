@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
-import { useMergedRefs } from "../internal/ref";
+import { tell } from "../internal/native-event";
+import { useLatest, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { Tile } from "./tile";
 import type { UploadLabels, UploadProps } from "./types";
@@ -23,6 +24,14 @@ const words: UploadLabels = {
   count: "Too many files",
   added: (count) => (count === 1 ? "1 file added" : `${count} files added`),
 };
+
+/** Keeps the real input holding the same files, so that a form sends them. */
+function carry(el: HTMLInputElement, entries: readonly Entry[]): void {
+  if (!el.name || typeof DataTransfer === "undefined") return;
+  const carried = new DataTransfer();
+  for (const entry of entries) if (entry.status !== "refused") carried.items.add(entry.file);
+  el.files = carried.files;
+}
 
 /** A sheet to drop files on. Each lands as a tile whose ring fills as it goes up, then closes round a tick. */
 export function Upload({
@@ -72,14 +81,46 @@ export function Upload({
   const ids = entries.map((entry) => entry.id).join();
   useGlide(list, from, ids);
 
-  // Keep the real input holding the same files, so that a form sends them.
+  /** Set while the input is telling the form of files we put in it. */
+  const telling = useRef(false);
+  const pick = useLatest((el: HTMLInputElement): void => {
+    const files = Array.from(el.files ?? []);
+    // Emptied, so that choosing the same file again counts.
+    el.value = "";
+    if (files.length) take(files, null);
+    else carry(el, entries);
+  });
+  // Listened to on the input itself, or the form would hear of a choice before we have taken it, or refused it.
   useEffect(() => {
     const el = input.current;
-    if (!el || !name || typeof DataTransfer === "undefined") return;
-    const carried = new DataTransfer();
-    for (const entry of entries) if (entry.status !== "refused") carried.items.add(entry.file);
-    el.files = carried.files;
-  }, [entries, name]);
+    if (!el) return;
+    const heard = (event: Event): void => {
+      if (telling.current) return;
+      if (el.name) event.stopPropagation();
+      if (event.type === "change") pick.current(el);
+    };
+    el.addEventListener("input", heard);
+    el.addEventListener("change", heard);
+    return () => {
+      el.removeEventListener("input", heard);
+      el.removeEventListener("change", heard);
+    };
+  }, [pick]);
+
+  // The form is told once the input holds what we do.
+  const carried = entries.flatMap((entry) => (entry.status === "refused" ? [] : [entry.id])).join();
+  const told = useRef(carried);
+  useEffect(() => {
+    const el = input.current;
+    if (!el || !name) return;
+    carry(el, entries);
+    if (told.current === carried) return;
+    told.current = carried;
+    telling.current = true;
+    tell(el, "input");
+    tell(el, "change");
+    telling.current = false;
+  }, [entries, carried, name]);
 
   // After a removal the focus goes to the tile that moved into its place, or back to the input.
   useEffect(() => {
@@ -141,16 +182,11 @@ export function Upload({
         className="anwyn-upload-input"
         type="file"
         name={name}
+        data-anwyn-field={name}
         accept={accept}
         multiple={multiple}
         aria-describedby={hint ? `${id}-hint` : undefined}
         aria-labelledby={`${id}-label`}
-        onChange={(event) => {
-          const files = Array.from(event.currentTarget.files ?? []);
-          // Emptied, so that choosing the same file again counts.
-          event.currentTarget.value = "";
-          if (files.length) take(files, null);
-        }}
       />
       <label className="anwyn-upload-face" htmlFor={`${id}-input`}>
         <svg className="anwyn-upload-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs, setMedia } from "../../test/stubs";
 import { Select } from "./index";
 
@@ -91,5 +92,34 @@ describe("Select", () => {
     assert.equal(new FormData(form).get("room"), "garden");
     act(() => form.reset());
     assert.equal(button().textContent, "Choose");
+  });
+
+  it("tells its form of a choice once, and not of a reset or of what the app sets", async () => {
+    const view = (value?: string) => (
+      <StrictMode>
+        <form>
+          <Select label="Room" name="room" options={options} value={value} />
+        </form>
+      </StrictMode>
+    );
+    render(view());
+    const heard = hear();
+    await key("g");
+    assert.deepEqual(heard, ["room=garden"]);
+    act(() => document.querySelector("form")?.reset());
+    assert.equal(button().textContent, "Choose");
+    cleanup();
+
+    const { rerender } = render(view("loft"));
+    const quiet = hear();
+    rerender(view("loft"));
+    rerender(view("garden"));
+    await key("s"); // the app doesn't take it
+    assert.deepEqual([...heard, ...quiet], ["room=garden"]);
+  });
+
+  it("keeps a caller's own aria-invalid", () => {
+    render(<Select label="Room" options={options} aria-invalid="true" />);
+    assert.equal(button().getAttribute("aria-invalid"), "true");
   });
 });

@@ -1,7 +1,8 @@
 // What's typed, chosen, open and said, and the verbs that change it.
 import { useEffect, useRef, useState } from "react";
 import { useDomId } from "../internal/dom-id";
-import { useLatest } from "../internal/ref";
+import { useFormValue } from "../internal/form-value";
+import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { rowsOf, step } from "./rows";
 import type { ComboboxOption, ComboboxSharedProps } from "./types";
 import { useTravel } from "./use-travel";
@@ -83,6 +84,19 @@ export function useCombobox({
   const at = rows.findIndex((row) => row.option.value === pointed && !row.disabled);
   const active = at >= 0 ? at : fresh ? step(rows, -1, 1) : -1;
 
+  const missing = required && !disabled && values.length === 0;
+  useIsoLayoutEffect(() => {
+    input.current?.setCustomValidity(missing ? words.required : "");
+  }, [missing, words.required]);
+  const { ask, held } = useFormValue(values, (found) => {
+    setDraft(null);
+    onValues(multiple ? found.slice(0, max) : found.slice(0, 1));
+  });
+  const change = (next: string[]): void => {
+    ask(next);
+    onValues(next);
+  };
+
   const travel = useTravel(root, box, values.join("\n"));
 
   const write = (next: string | null): void => {
@@ -102,7 +116,7 @@ export function useCombobox({
     travel.note();
     setMarked(null);
     setSaid(words.removed(known(value).label));
-    onValues(values.filter((one) => one !== value));
+    change(values.filter((one) => one !== value));
   };
   const choose = (index: number): void => {
     const row = rows.at(index);
@@ -125,7 +139,7 @@ export function useCombobox({
       if (from) travel.note({ value: option.value, label: option.label, row: from });
       setKept((now) => new Map(now).set(option.value, option));
       setSaid(words.added(option.label));
-      onValues(multiple ? [...values, option.value] : [option.value]);
+      change(multiple ? [...values, option.value] : [option.value]);
     }
     write(null);
     if (!multiple) close();
@@ -135,7 +149,7 @@ export function useCombobox({
   const clear = (): void => {
     if (values.length > 0) {
       setSaid(words.removed(chosen[0].label));
-      onValues([]);
+      change([]);
     }
     write(null);
   };
@@ -160,11 +174,6 @@ export function useCombobox({
     const timer = setTimeout(() => setSaid(results), PAUSE);
     return () => clearTimeout(timer);
   }, [isOpen, fresh, loading, results]);
-
-  const missing = required && !disabled && values.length === 0;
-  useEffect(() => {
-    input.current?.setCustomValidity(missing ? words.required : "");
-  }, [missing, words.required]);
 
   const reset = useLatest(() => {
     setDraft(null);
@@ -194,6 +203,7 @@ export function useCombobox({
     isOpen,
     marked,
     said,
+    held,
     mark: setMarked,
     point: setPointed,
     /** Says something to screen readers. */

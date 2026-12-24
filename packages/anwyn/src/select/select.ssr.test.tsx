@@ -12,6 +12,6 @@ it("Select on the server is its button, and a field the form can already send", 
   const html = renderToString(<Select label="Room" name="room" defaultValue="loft" options={options} />);
   assert.match(html, /role="combobox"[^>]*data-anwyn-theme="auto"|data-anwyn-theme="auto"[^>]*role="combobox"/);
   assert.match(html, />Loft</);
-  assert.match(html, /<option value="loft">/);
+  assert.match(html, /<option value="loft" selected="">/);
   assert.doesNotMatch(html, /listbox"[^>]*id=|Stable/);
 });

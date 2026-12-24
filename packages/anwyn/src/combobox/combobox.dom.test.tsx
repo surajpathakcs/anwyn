@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs, setMedia } from "../../test/stubs";
 import { Combobox, MultiCombobox } from "./index";
 
@@ -168,5 +169,22 @@ describe("Combobox", () => {
     fireEvent.keyDown(input(), { key: "ArrowDown", isComposing: true });
     assert.equal(input().getAttribute("aria-expanded"), "false");
     assert.equal(input().getAttribute("aria-invalid"), "true");
+  });
+
+  it("tells its form of each choice once, and not of a reset", async () => {
+    render(
+      <StrictMode>
+        <form>
+          <MultiCombobox label="Kit" name="kit" options={options} defaultValue={["map"]} />
+        </form>
+      </StrictMode>,
+    );
+    const heard = hear();
+    type("fla");
+    await key("Enter");
+    fireEvent.click(screen.getByRole("button", { name: "Remove Map" }));
+    act(() => document.querySelector("form")?.reset());
+    assert.deepEqual(tags(), ["Map"]);
+    assert.deepEqual(heard, ["kit=map,flask", "kit=flask"]);
   });
 });

@@ -1,18 +1,19 @@
 // Writes the error beneath a field that shows none of its own, and takes it away again. No React.
-import { groupOf, type Field } from "./fields";
+import { controlsOf, labelsOf } from "./fields";
 import type { Errors } from "./types";
 
 interface Note {
   el: HTMLParagraphElement;
   /** Each field it speaks for, with the aria-invalid it had before. */
-  fields: Map<Field, string | null>;
+  fields: Map<HTMLElement, string | null>;
 }
 
 export type Notes = Map<string, Note>;
 
-const tokens = (field: Field): string[] => (field.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+const tokens = (field: HTMLElement): string[] =>
+  (field.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
 
-function describe(field: Field, id: string, on: boolean): void {
+function describe(field: HTMLElement, id: string, on: boolean): void {
   const list = tokens(field).filter((token) => token !== id);
   if (on) list.push(id);
   if (list.length) field.setAttribute("aria-describedby", list.join(" "));
@@ -20,15 +21,16 @@ function describe(field: Field, id: string, on: boolean): void {
 }
 
 /** Whether an element is only there to serve this field: its label, its picture, a few small words. */
-const serves = (el: Element, group: readonly Field[]): boolean =>
-  el.matches("label, small, svg, br, [aria-hidden='true'], .anwyn-form-note") ||
-  group.some((field) => [...(field.labels ?? [])].some((label) => el.contains(label))) ||
+const serves = (el: Element, group: readonly HTMLElement[]): boolean =>
+  el.matches("label, small, svg, br, [aria-hidden='true'], .anwyn-form-note, [data-anwyn-value]") ||
+  group.some((field) => labelsOf(field).some((label) => el.contains(label))) ||
   group.some((field) => el.contains(field));
 
-/** What the note goes after: the field, its label, or the box that holds nothing but the two. */
-function placeOf(group: readonly Field[]): Element {
+/** What the note goes after: the field or its whole control, its label, or the box that holds nothing but those. */
+function placeOf(group: readonly HTMLElement[]): Element {
   const last = group[group.length - 1];
-  let at: Element = last.closest("label") ?? last;
+  const whole = last.dataset.anwynField === undefined ? last : (last.closest("[data-anwyn-theme]") ?? last);
+  let at: Element = whole.closest("label") ?? whole;
   for (let up = at.parentElement; up && !up.matches("form, fieldset"); up = up.parentElement) {
     const inner = at;
     if (![...up.children].every((child) => child === inner || serves(child, group))) break;
@@ -62,7 +64,7 @@ export function syncNotes(form: HTMLFormElement, errors: Errors, notes: Notes, p
     if (!message) continue;
     let note = notes.get(name);
     if (!note) {
-      const group = groupOf(form, name).filter((field) => field.type !== "hidden");
+      const group = controlsOf(form, name);
       // A field that says it's wrong by itself shows its own words.
       if (!group.length || group.some((field) => field.getAttribute("aria-invalid") === "true")) continue;
       const el = form.ownerDocument.createElement("p");

@@ -57,7 +57,7 @@ export interface ComboboxSharedProps extends Omit<
   loading?: boolean;
   /** Offers 'Add "text"' as the last row when no label equals the text, and is called with it. */
   onCreate?: (text: string) => void;
-  /** The name in a form: one hidden input for each chosen value. */
+  /** The name in a form: each chosen value is sent under it. */
   name?: string;
   /** The form can't be sent until something is chosen. Default false. */
   required?: boolean;

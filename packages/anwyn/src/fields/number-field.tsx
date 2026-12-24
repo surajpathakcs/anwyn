@@ -1,7 +1,8 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactElement } from "react";
+import { useRef, type KeyboardEvent, type ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
+import { FormValue } from "../internal/form-value";
 import { useMergedRefs } from "../internal/ref";
 import { useNudge } from "../internal/use-nudge";
 import { numberLabels } from "./labels";
@@ -48,13 +49,11 @@ export function NumberField(props: NumberFieldProps): ReactElement {
   const input = useRef<HTMLInputElement>(null);
   const ghost = useRef<HTMLSpanElement>(null);
   const setInput = useMergedRefs(ref, input);
-  const number = useNumber(input, ghost, props);
+  const needed = required === true ? (labels.required ?? numberLabels.required) : "";
+  const number = useNumber(input, ghost, props, needed);
   const repeat = useRepeat();
   const scrub = useScrub(input, (count) => number.move(count, false));
   useNudge(box, error);
-
-  const missing = required === true && !number.text.trim() ? (labels.required ?? numberLabels.required) : "";
-  useEffect(() => input.current?.setCustomValidity(missing), [missing]);
 
   const off = (rest.disabled ?? false) || (rest.readOnly ?? false);
   const atEnd = (limit: number | undefined): boolean => limit !== undefined && number.value === limit;
@@ -108,6 +107,7 @@ export function NumberField(props: NumberFieldProps): ReactElement {
               {...rest}
               ref={setInput}
               id={id}
+              data-anwyn-field={name}
               type="text"
               role="spinbutton"
               inputMode="decimal"
@@ -118,7 +118,7 @@ export function NumberField(props: NumberFieldProps): ReactElement {
               aria-valuemax={max}
               aria-required={required === true ? true : undefined}
               aria-describedby={cx(describedBy, error ? `${id}-error` : hint ? `${id}-hint` : null) || undefined}
-              onChange={(event) => number.type(event.target.value)}
+              onChange={(event) => number.type(event.currentTarget)}
               onPointerDown={both(rest.onPointerDown, scrub.onPointerDown)}
               onKeyDown={both(onKeyDown, onKeys)}
               onBlur={both(onBlur, number.commit)}
@@ -136,9 +136,7 @@ export function NumberField(props: NumberFieldProps): ReactElement {
         />
         <span className="anwyn-field-ring" aria-hidden="true" />
       </div>
-      {name ? (
-        <input type="hidden" name={name} form={rest.form} disabled={rest.disabled} value={number.value ?? ""} />
-      ) : null}
+      {name ? <FormValue {...number.held} name={name} form={rest.form} disabled={rest.disabled} /> : null}
       <div className="anwyn-field-below">
         <Message id={id} hint={hint} error={error} />
       </div>

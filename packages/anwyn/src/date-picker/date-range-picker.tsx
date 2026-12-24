@@ -1,6 +1,8 @@
-import { useState, type ReactElement } from "react";
+import { useRef, useState, type ReactElement } from "react";
 import { useDomId } from "../internal/dom-id";
+import { FormValue, useFormValue } from "../internal/form-value";
 import { clamp } from "../internal/math";
+import { useIsoLayoutEffect } from "../internal/ref";
 import { Board } from "./board";
 import { isDay } from "../internal/days";
 import { Field } from "./field";
@@ -58,10 +60,30 @@ export function DateRangePicker({
   };
   const message = [props.error, problems.from, problems.to].find(Boolean) ?? "";
 
-  const change = (next: DateRange): void => {
-    if (next.from === from && next.to === to) return;
+  // Kept apart from state: a Form puts both ends back before React renders again.
+  const now = useRef(range);
+  useIsoLayoutEffect(() => {
+    now.current = range;
+  });
+  const put = (next: DateRange): void => {
+    now.current = next;
     setOwn(next);
     onValueChange?.(next);
+  };
+  const take = (end: End, day: string): void => {
+    if (day && !(isDay(day) && inBounds(day, rules))) return;
+    const next = { ...now.current, [end]: day };
+    if (next.from && next.to && !canSpan(next.from, next.to, rules)) return;
+    put(next);
+  };
+  const values = {
+    from: useFormValue([from], ([day]) => take("from", day)),
+    to: useFormValue([to], ([day]) => take("to", day)),
+  };
+  const change = (next: DateRange): void => {
+    if (next.from === from && next.to === to) return;
+    for (const end of ENDS) values[end].ask([next[end]]);
+    put(next);
   };
   const type = (end: End, text: string): string => {
     if (!text.trim()) {
@@ -99,6 +121,7 @@ export function DateRangePicker({
         <span key={end} style={{ display: "contents" }}>
           <Field
             id={`${id}-${end}`}
+            name={name && `${name}.${end}`}
             label={tongue.labels[end]}
             text={range[end] && tongue.words.field(range[end])}
             value={range[end]}
@@ -111,9 +134,7 @@ export function DateRangePicker({
             onOpen={pop.open}
             missing={tongue.labels.missing}
           />
-          {name === undefined ? null : (
-            <input type="hidden" name={`${name}.${end}`} value={range[end]} disabled={disabled} />
-          )}
+          {name === undefined ? null : <FormValue {...values[end].held} name={`${name}.${end}`} disabled={disabled} />}
         </span>
       ))}
       calendar={

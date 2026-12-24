@@ -8,22 +8,34 @@ export const isField = (el: unknown): el is Field =>
 
 export const fieldsIn = (scope: ParentNode): Field[] => [...scope.querySelectorAll<Field>("input, textarea, select")];
 
-/** What a field's errors go by: its name, or failing that its id. */
-export const nameOf = (field: Field): string => field.name || field.id;
+/** What a field's errors go by: its name or that of the field it stands for, or failing those its id. */
+export const nameOf = (field: Field): string => field.name || (field.dataset.anwynField ?? field.id);
 
 export const groupOf = (scope: ParentNode, name: string): Field[] =>
   fieldsIn(scope).filter((field) => nameOf(field) === name);
 
-/** The first of that name that can be gone to. */
-export const targetOf = (scope: ParentNode, name: string): Field | undefined =>
-  groupOf(scope, name).find((field) => field.type !== "hidden" && !field.disabled);
+/** What a person sees of that name: the control that stands for the field, or else the fields themselves. */
+export function controlsOf(scope: ParentNode, name: string): HTMLElement[] {
+  const faces = [...scope.querySelectorAll<HTMLElement>("[data-anwyn-field]")].filter(
+    (el) => el.dataset.anwynField === name,
+  );
+  if (faces.length) return faces;
+  return groupOf(scope, name).filter((field) => field.type !== "hidden");
+}
 
-/** The browser's own rules, in its own words. */
+/** The first of that name that can be gone to. */
+export const targetOf = (scope: ParentNode, name: string): HTMLElement | undefined =>
+  controlsOf(scope, name).find((el) => !el.matches(":disabled"));
+
+export const labelsOf = (el: HTMLElement): HTMLLabelElement[] =>
+  isField(el) || el instanceof HTMLButtonElement ? [...(el.labels ?? [])] : [];
+
+/** The browser's own rules, in its own words. Read quietly: checkValidity() has some controls take the focus. */
 export function browserErrors(scope: ParentNode): Errors {
   const found = new Map<string, string>();
   for (const field of fieldsIn(scope)) {
     const name = nameOf(field);
-    if (name && !found.has(name) && field.willValidate && !field.checkValidity()) {
+    if (name && !found.has(name) && field.willValidate && !field.validity.valid) {
       found.set(name, field.validationMessage);
     }
   }
@@ -42,8 +54,9 @@ function textWithout(node: Node): string {
 export function wordsOf(scope: ParentNode, name: string): string {
   const field = targetOf(scope, name);
   if (!field) return "";
-  const legend = groupOf(scope, name).length > 1 ? field.closest("fieldset")?.querySelector("legend") : null;
-  const label = legend ?? field.labels?.[0];
+  const legend = controlsOf(scope, name).length > 1 ? field.closest("fieldset")?.querySelector("legend") : null;
+  const by = field.getAttribute("aria-labelledby")?.split(/\s+/)[0];
+  const label = legend ?? labelsOf(field).at(0) ?? (by ? field.ownerDocument.getElementById(by) : null);
   const words = [label ? textWithout(label) : "", field.getAttribute("aria-label") ?? ""];
   return words.map((text) => text.trim()).find(Boolean) ?? name;
 }

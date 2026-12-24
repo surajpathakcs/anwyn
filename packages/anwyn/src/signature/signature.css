@@ -43,7 +43,14 @@
   box-shadow: inset 0 0 0 1px var(--anwyn-signature-edge);
   outline: none;
 }
-.anwyn-signature-bed[data-anwyn-invalid] {
+.anwyn-signature:focus {
+  outline: none;
+}
+.anwyn-signature:focus-visible > .anwyn-signature-bed {
+  outline: 2px solid var(--anwyn-signature-ring, currentColor);
+  outline-offset: 3px;
+}
+.anwyn-signature-bed:is([data-anwyn-invalid], [aria-invalid="true"] > *, :has(> input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-signature-error);
 }
 .anwyn-signature-bed:focus-visible {

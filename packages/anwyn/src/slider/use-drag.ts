@@ -1,4 +1,5 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
+import { tell } from "../internal/native-event";
 import { createTrail } from "../internal/throw";
 import { give, nearest, pull, type Scale } from "./steps";
 
@@ -11,8 +12,8 @@ interface Options {
   marks: readonly number[];
   values: readonly number[];
   disabled: boolean;
-  set: (index: number, to: number) => void;
-  commit: () => void;
+  slide: (index: number, to: number) => void;
+  commit: () => boolean;
 }
 
 /** A press anywhere on the track calls the nearest thumb, which then follows until it's let go. */
@@ -53,9 +54,9 @@ export function useDrag(options: Options): (event: ReactPointerEvent<HTMLDivElem
     if ("setPointerCapture" in rail) rail.setPointerCapture(id);
 
     const place = (x: number): void => {
-      const { scale, marks, set } = latest.current;
+      const { scale, marks, slide } = latest.current;
       const reach = (REACH / (box.width || 1)) * (scale.max - scale.min);
-      set(index, pull(valueAt(x), marks, reach));
+      slide(index, pull(valueAt(x), marks, reach));
     };
     const onMove = (e: PointerEvent): void => {
       if (e.pointerId !== id) return;
@@ -82,13 +83,13 @@ export function useDrag(options: Options): (event: ReactPointerEvent<HTMLDivElem
     const onUp = (e: PointerEvent): void => {
       if (e.pointerId !== id) return;
       release();
-      latest.current.commit();
+      if (latest.current.commit()) tell(input, "change");
     };
     // The page took the finger to scroll: nothing was meant.
     const onCancel = (e: PointerEvent): void => {
       if (e.pointerId !== id) return;
       release();
-      latest.current.set(index, before);
+      latest.current.slide(index, before);
       // Back where it was, so this reports nothing and only closes the gesture.
       latest.current.commit();
     };

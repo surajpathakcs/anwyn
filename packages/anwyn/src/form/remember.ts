@@ -1,4 +1,5 @@
 // Keeps what's typed in sessionStorage and puts it back. No React.
+import { enter, tell } from "../internal/native-event";
 import { fieldsIn, type Field } from "./fields";
 import { mayKeep, pack, ticks, unpack, type Kept } from "./keep";
 
@@ -43,6 +44,15 @@ export function forget(name: string): void {
   }
 }
 
+/** Hands values to a control through its select, which only has the ones chosen now. */
+function hand(select: HTMLSelectElement, values: readonly string[]): void {
+  const extra = values.map((value) => new window.Option(value, value));
+  select.append(...extra);
+  for (const option of select.options) option.selected = extra.includes(option);
+  tell(select, "change");
+  for (const option of extra) option.remove();
+}
+
 /** Sets values the way React hears them: the element's own setter and an input event, or a click on a box. */
 export function restore(form: HTMLFormElement, name: string): void {
   let text: string | null;
@@ -60,16 +70,16 @@ export function restore(form: HTMLFormElement, name: string): void {
       const on = values.includes(field.value);
       // A radio is unticked by ticking another.
       if (field.checked !== on && (on || field.type === "checkbox")) field.click();
+    } else if (field instanceof HTMLSelectElement && field.dataset.anwynValue !== undefined) {
+      hand(field, values);
     } else if (field instanceof HTMLSelectElement && field.multiple) {
       for (const option of field.options) option.selected = values.includes(option.value);
-      field.dispatchEvent(new window.Event("change", { bubbles: true }));
+      tell(field, "change");
     } else {
       const at = used.get(field.name) ?? 0;
       used.set(field.name, at + 1);
       if (at >= values.length || values[at] === field.value) continue;
-      const proto = Object.getPrototypeOf(field) as object;
-      Object.getOwnPropertyDescriptor(proto, "value")?.set?.call(field, values[at]);
-      field.dispatchEvent(new window.Event(field instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }));
+      enter(field, values[at]);
     }
   }
 }

@@ -40,7 +40,7 @@ describe("signature in a real browser", () => {
     const { page, errors } = await open();
     await sign(page);
     await eventually(async () => (await page.getByRole("img", { name: "Signed, 1 stroke" }).count()) === 1, "signed");
-    const value = await page.locator('input[name="signature"]').inputValue();
+    const value = await page.locator('select[name="signature"]').inputValue();
     assert.match(value, /^<svg [^>]*viewBox=.*<path d="M.*Z"\/><\/svg>$/);
     const ink = await page.locator(".anwyn-signature-pad path").first().boundingBox();
     assert.ok(ink && ink.width > 100 && ink.height > 30);
@@ -48,7 +48,7 @@ describe("signature in a real browser", () => {
     await page.getByRole("button", { name: "Clear" }).click();
     await eventually(async () => (await page.locator(".anwyn-signature-pad path[d]").count()) === 0, "drawn out");
     await page.getByRole("button", { name: "Undo" }).click();
-    assert.equal(await page.locator('input[name="signature"]').inputValue(), value);
+    assert.equal(await page.locator('select[name="signature"]').inputValue(), value);
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -57,7 +57,7 @@ describe("signature in a real browser", () => {
     const { page, errors } = await open({ width: 320, dark: true });
     await page.getByRole("button", { name: "Type it instead" }).click();
     await page.getByRole("textbox", { name: "Your name" }).fill("W".repeat(60));
-    assert.match(await page.locator('input[name="signature"]').inputValue(), /<text [^>]*>W{60}<\/text>/);
+    assert.match(await page.locator('select[name="signature"]').inputValue(), /<text [^>]*>W{60}<\/text>/);
     assert.equal(await page.locator("form").evaluate((el) => el.scrollWidth <= el.clientWidth), true);
     const colour = await page.locator(".anwyn-signature").evaluate((el) => getComputedStyle(el).color);
     assert.equal(colour, "rgb(234, 231, 223)");

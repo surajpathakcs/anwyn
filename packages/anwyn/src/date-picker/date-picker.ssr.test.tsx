@@ -13,9 +13,9 @@ it("the fields on the server hold their dates, written and as the form sends the
   const html = renderToString(tree);
   assert.equal(html, renderToString(tree));
   assert.match(html, /value="3 Jan 2027"/);
-  assert.match(html, /type="hidden" name="ferry" value="2027-01-03"/);
-  assert.match(html, /name="stay.from" value="2027-01-03"/);
-  assert.match(html, /name="stay.to" value="2027-01-05"/);
+  assert.match(html, /<select name="ferry"[^>]*><option value="2027-01-03" selected=""/);
+  assert.match(html, /name="stay.from"[^>]*><option value="2027-01-03" selected=""/);
+  assert.match(html, /name="stay.to"[^>]*><option value="2027-01-05" selected=""/);
   assert.match(html, /data-anwyn-theme="auto"/);
   assert.match(html, /data-anwyn-theme="dark"/);
   assert.doesNotMatch(html, /role="dialog"/);

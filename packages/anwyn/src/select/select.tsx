@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactElement } fr
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
+import { useFormValue } from "../internal/form-value";
 import { prefersReducedMotion } from "../internal/media";
 import { useMergedRefs } from "../internal/ref";
 import { Face, Sign } from "./face";
@@ -54,6 +55,14 @@ export function Select({
   const isOpen = phase === "open";
   const isMissing = missed && chosen < 0;
 
+  const put = (next: string): void => {
+    setOwn(next);
+    onValueChange?.(next);
+  };
+  const { ask, held } = useFormValue([chosen >= 0 && option ? option.value : ""], ([next]) => {
+    if (options.some((one) => one.value === next && !one.disabled)) put(next);
+  });
+
   const open = (): void => {
     setActive(chosen < 0 ? firstOf(options) : chosen);
     setPhase("open");
@@ -62,8 +71,8 @@ export function Select({
   const change = (index: number): void => {
     const next = options.at(index);
     if (index < 0 || !next || next.disabled || index === chosen) return;
-    setOwn(next.value);
-    onValueChange?.(next.value);
+    ask([next.value]);
+    put(next.value);
   };
   const choose = (index: number): void => {
     if (!isOpen || index < 0 || options[index].disabled) return;
@@ -129,7 +138,8 @@ export function Select({
         aria-controls={isOpen ? `${id}-list` : undefined}
         aria-activedescendant={isOpen && active >= 0 ? `${id}-${active}` : undefined}
         aria-required={required || undefined}
-        aria-invalid={isMissing || undefined}
+        aria-invalid={isMissing ? true : rest["aria-invalid"]}
+        data-anwyn-field={name}
         onPointerDown={both(onPointerDown, (event) => {
           if (event.button !== 0) return;
           pointer.onPress(event);
@@ -163,9 +173,9 @@ export function Select({
       </button>
       {name === undefined ? null : (
         <Field
+          {...held}
           name={name}
           form={form}
-          value={chosen >= 0 && option ? option.value : ""}
           required={required}
           disabled={disabled}
           onMissing={() => {

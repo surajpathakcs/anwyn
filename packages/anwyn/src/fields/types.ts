@@ -43,7 +43,7 @@ export interface NumberFieldLabels {
 
 /**
  * Most of what an `<input>` takes. `className` and `style` go to the root `<div>`; `name` and `form` also go to a
- * hidden input that carries the plain number; `ref` and all other props go to the text `<input>`.
+ * hidden field that carries the plain number; `ref` and all other props go to the text `<input>`.
  */
 export interface NumberFieldProps
   extends

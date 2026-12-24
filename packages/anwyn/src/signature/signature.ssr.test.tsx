@@ -9,6 +9,6 @@ it("Signature on the server has its label, its empty pad and the input a form re
   assert.match(html, /data-anwyn-state="empty"/);
   assert.match(html, />Your signature</);
   assert.match(html, /role="img" aria-label="Not signed"/);
-  assert.match(html, /name="signature" value=""/);
+  assert.match(html, /name="signature"[^>]*><option value="" selected=""/);
   assert.equal(html, renderToString(<Signature label="Your signature" name="signature" />));
 });

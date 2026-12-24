@@ -40,6 +40,7 @@ import { Stage as TimelineStage } from "./timeline.stage";
 import { Stage as BookingStage } from "./booking.stage";
 import { Stage as CropStage } from "./crop.stage";
 import { Stage as FieldsStage } from "./fields.stage";
+import { Stage as ControlsInFormStage } from "./controls-in-form.stage";
 import { Stage as FormStage } from "./form.stage";
 import { Stage as HeadlineStage } from "./headline.stage";
 import { Stage as PeekStage } from "./peek.stage";
@@ -195,6 +196,7 @@ const pieces = {
   booking: BookingStage,
   crop: CropStage,
   fields: FieldsStage,
+  "controls-in-form": ControlsInFormStage,
   form: FormStage,
   headline: HeadlineStage,
   peek: PeekStage,

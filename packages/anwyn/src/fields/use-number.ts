@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
+import { useFormValue, type Held } from "../internal/form-value";
 import { useHydrated } from "../internal/hydrated";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { parseNumber, tidy } from "./parse";
@@ -17,7 +18,10 @@ export interface NumberState {
   /** What is in the text field: what is being typed, or else the number as written. */
   text: string;
   formatted: string;
-  type: (text: string) => void;
+  /** What the form knows of it. */
+  held: Held;
+  /** Takes what has been typed into the field. */
+  type: (field: HTMLInputElement) => void;
   /** Turns what was typed into the number, or goes back to the last one. */
   commit: () => void;
   /** Steps up or down. Buttons and keys roll; a drag doesn't. */
@@ -29,6 +33,8 @@ export function useNumber(
   input: RefObject<HTMLInputElement | null>,
   ghost: RefObject<HTMLElement | null>,
   options: Options,
+  /** Said when it is empty, or "" if it may be. */
+  needed: string,
 ): NumberState {
   const { value: given, defaultValue = null, format, locale: ownLocale } = options;
   const hydrated = useHydrated();
@@ -59,7 +65,12 @@ export function useNumber(
     }
   });
 
-  const set = (next: number | null): void => {
+  const rule = (field: HTMLInputElement): void => field.setCustomValidity(field.value.trim() ? "" : needed);
+  useIsoLayoutEffect(() => {
+    if (input.current) rule(input.current);
+  });
+
+  const put = (next: number | null): void => {
     setDraft(null);
     if (next === current.current) return;
     if (now.current.value === undefined) {
@@ -67,6 +78,14 @@ export function useNumber(
       setOwn(next);
     }
     now.current.onValueChange?.(next);
+  };
+  const { ask, held } = useFormValue([String(value ?? "")], ([text]) => {
+    const { min, max } = now.current;
+    if (Number.isFinite(Number(text))) put(text ? clamp(Number(text), min, max) : null);
+  });
+  const set = (next: number | null): void => {
+    ask([String(next ?? "")]);
+    put(next);
   };
   /** The number as it stands, counting what has been typed but not yet tidied. */
   const read = (): number | null => {
@@ -76,9 +95,9 @@ export function useNumber(
     if (typed === undefined) return current.current;
     return typed === null ? null : clamp(tidy(typed, locale, format), min, max);
   };
-  const held = (): boolean => (now.current.disabled ?? false) || (now.current.readOnly ?? false);
+  const off = (): boolean => (now.current.disabled ?? false) || (now.current.readOnly ?? false);
   const change = (next: number, rolls: boolean): void => {
-    if (held()) return;
+    if (off()) return;
     const from = current.current;
     if (rolls && next !== from) rolling.current = { before: now.current.text, way: next > (from ?? next - 1) ? 1 : -1 };
     set(next);
@@ -88,7 +107,7 @@ export function useNumber(
   useEffect(() => {
     const onReset = (event: Event): void => {
       if (event.target !== input.current?.form || event.defaultPrevented) return;
-      set(initial.current);
+      put(initial.current);
     };
     document.addEventListener("reset", onReset);
     return () => document.removeEventListener("reset", onReset);
@@ -98,8 +117,13 @@ export function useNumber(
     value,
     text,
     formatted,
-    type: setDraft,
-    // At once, so the hidden input is right if this same key press sends the form.
+    held,
+    type: (field) => {
+      // At once: the form judges the field on this same event.
+      rule(field);
+      setDraft(field.value);
+    },
+    // At once, so the form's value is right if this same key press sends the form.
     commit: () => {
       if (now.current.draft !== null) flushSync(() => set(read()));
     },

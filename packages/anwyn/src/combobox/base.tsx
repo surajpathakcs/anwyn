@@ -2,6 +2,7 @@
 import type { ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
+import { FormValue } from "../internal/form-value";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { Ends } from "./ends";
@@ -49,7 +50,7 @@ export function Base(props: BaseProps): ReactElement {
     labels,
   });
   const press = useKeys(combo, { multiple, values, disabled });
-  const { id, root, box, input, words, chosen, rows, active, query, text, phase, isOpen, marked, said } = combo;
+  const { id, root, box, input, words, chosen, rows, active, query, text, phase, isOpen, marked, said, held } = combo;
   const { point, gone, type, open, close, back, choose, remove, clear, settle } = combo;
   const merged = useMergedRefs(root, ref);
 
@@ -103,6 +104,7 @@ export function Base(props: BaseProps): ReactElement {
           aria-expanded={isOpen}
           aria-controls={isOpen ? `${id}-list` : undefined}
           aria-activedescendant={isOpen && active >= 0 ? `${id}-${active}` : undefined}
+          data-anwyn-field={name}
           aria-required={required || undefined}
           aria-invalid={message ? true : undefined}
           aria-describedby={message ? `${id}-message` : undefined}
@@ -142,9 +144,7 @@ export function Base(props: BaseProps): ReactElement {
       <div aria-live="polite" style={srOnly}>
         {said}
       </div>
-      {name === undefined
-        ? null
-        : values.map((value) => <input key={value} type="hidden" name={name} value={value} disabled={disabled} />)}
+      {name === undefined ? null : <FormValue {...held} multiple name={name} disabled={disabled} />}
       {phase === "closed" || disabled ? null : (
         <List
           field={box}
