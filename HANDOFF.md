@@ -77,7 +77,7 @@ node --test apps/docs/scripts/*.test.mjs   # registry tests
 2. **Don't trust the evenness.** Most later pieces were written by small AI agents from a brief, then reviewed once by a stronger model. Tests are good; judgement varies. Reread each piece before calling it stable.
 3. **Add visual regression tests.** Looks are the product, and they're checked only by someone looking at screenshots.
 4. ~~Run WebKit and Firefox in CI.~~ The everyday pieces do now, in the `engines` job. Add the rest.
-5. **Settle the unlayered CSS question before 0.1.0.** It will be the most common complaint, and changing it later breaks people.
+5. ~~Settle the unlayered CSS question.~~ Done: see the end of `PLAN.md`, and `restyle.browser.test.ts`.
 6. **Finish sharing the drag code.** Board and Tree now share press handling and edge scrolling. Sortable and others still have their own, and the same bugs were fixed more than once.
 7. **Bring the decision log into git.** `LOG.md` is excluded and lives only on the owner's machine. Ask for it: it holds the reasons behind most of this page.
 8. **Rewrite the root README's "Add a component".** The build entries and docs aliases it tells you to add are automatic now (`scripts/pieces.mjs`); only `exports` is by hand. It also wrongly says every piece works with no props.

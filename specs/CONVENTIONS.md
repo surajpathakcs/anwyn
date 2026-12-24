@@ -90,7 +90,8 @@ Prop names say what they do in plain words: `touch`, `theme`, `ambient`, not `en
 ## 6. Theming and colour
 
 1. **Colours live in CSS variables.** Every colour a piece uses is a `--anwyn-<short>-*` variable with a documented light and dark default, declared in the piece's stylesheet. Canvas and WebGL pieces read their colours from those same variables at runtime with `readCssColours` (internal/colour.ts), so CSS is the single source of truth for every piece.
-2. **Defaults have zero specificity.** Declare variable defaults inside `:where(.anwyn-<short>) { ... }` so a user's single class (or inline style) always wins, whichever stylesheet loads last. Structural rules (`position`, `display`, sizing) use the normal class selector.
+2. **Defaults have zero specificity.** Declare variable defaults inside `:where(.anwyn-<short>) { ... }` so a user's single class (or inline style) always wins, whichever stylesheet loads last. 
+   **What a `className` should change goes in `@layer base`:** on the root, that's `display`, `position`, size, padding, margin, border, radius, background, colour, font and shadow. Tailwind's utilities then win, whichever stylesheet loads first. Everything inside the root, and what the piece can't work without, stays out of the layer: a page's own `* { padding: 0 }` beats anything in one. `test/browser/restyle.browser.test.ts` holds each root to this, and lists the exceptions.
 3. **Dark values** use the shared variant from `src/internal/theme.css`:
    ```css
    @import "../internal/theme.css";

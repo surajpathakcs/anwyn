@@ -102,7 +102,7 @@ Each component has its own stylesheet. Import it beside the component, such as \
 
 ## Theming
 
-Restyle a component by setting its CSS variables, named \`--anwyn-<component>-*\`. Themed components take a \`theme\` prop: "auto" (the default) follows your site's own switch, or else the visitor's system setting, or set "light" or "dark". Page styles are never reset, and every class is prefixed \`anwyn-\`.
+Tailwind classes and your own CSS work on the outside of a component through \`className\`. If you don't use Tailwind, put your page's reset in \`@layer base\`, or it will also reset the components' padding. For the parts inside, set the component's CSS variables, named \`--anwyn-<component>-*\`. Themed components take a \`theme\` prop: "auto" (the default) follows your site's own switch, or else the visitor's system setting, or set "light" or "dark". Page styles are never reset, and every class is prefixed \`anwyn-\`.
 `;
 const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): ${item.description}`).join("\n");
 writeFileSync(

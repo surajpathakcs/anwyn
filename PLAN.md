@@ -65,6 +65,8 @@ in `HANDOFF.md`, under known bugs and weak spots.
 
 ## For the owner to decide
 
-- **Should piece CSS move into a cascade layer before 0.1.0?** Today `className="w-80"` often
-  loses to a piece's own styles. It will be a common complaint and is hard to change later.
 - **Which pieces go in the first release?** All 66 at once spreads trust thin.
+
+**Decided, 24 December 2026:** Tailwind classes win on the outside of a piece, and the inside stays out of the layer.
+Moving everything into a layer was the first idea. Measured, a page's own `* { margin: 0; padding: 0 }` would then have
+broken the spacing of 10 to 121 elements a page, against 3 to 19 now.
