@@ -2,7 +2,7 @@
 // No preflight: Anwyn never resets the styles of the page it's used in. Every
 // class and keyframe is prefixed anwyn-, so nothing clashes with the page's own.
 import { execFile } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
@@ -35,3 +35,7 @@ async function work() {
 
 // Half the processors, to leave room for whatever else is running.
 await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 2)) }, work));
+
+// And all of them in one, for an app that uses many: import "anwyn/styles.css".
+const sheets = pieces.filter(({ css }) => css).map(({ name }) => readFileSync(join("dist", `${name}.css`), "utf8"));
+writeFileSync(join("dist", "styles.css"), sheets.join("\n"));

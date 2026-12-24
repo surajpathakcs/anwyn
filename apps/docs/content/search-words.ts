@@ -68,4 +68,13 @@ export const searchWords: Record<Slug, string> = {
   "reading-line": "progress scroll toc table of contents article",
   "lit-text": "scroll reveal words highlight heading",
   anatomy: "inspect measure debug spacing",
+  popover: "popup dropdown floating hover card panel info",
+  "color-picker": "colour swatch hex rgb hsl oklch palette eyedropper contrast input",
+  avatar: "user profile picture initials face people team stack group status online",
+  badge: "tag chip pill label status count notification new",
+  alert: "banner callout notice warning error info message announcement",
+  breadcrumbs: "breadcrumb navigation path trail hierarchy seo",
+  pagination: "pages next previous pager list table",
+  resizable: "split pane splitter layout drag divider panels sidebar",
+  "event-calendar": "schedule scheduler agenda week month day appointments google calendar drag planner",
 };

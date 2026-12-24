@@ -53,6 +53,15 @@ import { GalleryBlueprint } from "./gallery";
 import { BoardBlueprint } from "./board";
 import { TourBlueprint } from "./tour";
 import { SignatureBlueprint } from "./signature";
+import { PopoverBlueprint } from "./popover";
+import { ColorPickerBlueprint } from "./color-picker";
+import { AvatarBlueprint } from "./avatar";
+import { BadgeBlueprint } from "./badge";
+import { AlertBlueprint } from "./alert";
+import { BreadcrumbsBlueprint } from "./breadcrumbs";
+import { PaginationBlueprint } from "./pagination";
+import { ResizableBlueprint } from "./resizable";
+import { EventCalendarBlueprint } from "./event-calendar";
 import { SidebarBlueprint } from "./sidebar";
 import { ApproachBlueprint } from "./approach";
 import { SidewaysBlueprint } from "./sideways";
@@ -134,6 +143,15 @@ export const drawings: Record<Slug, () => ReactElement> = {
   "reading-line": ReadingLineBlueprint,
   "lit-text": LitTextBlueprint,
   anatomy: AnatomyBlueprint,
+  popover: PopoverBlueprint,
+  "color-picker": ColorPickerBlueprint,
+  avatar: AvatarBlueprint,
+  badge: BadgeBlueprint,
+  alert: AlertBlueprint,
+  breadcrumbs: BreadcrumbsBlueprint,
+  pagination: PaginationBlueprint,
+  resizable: ResizableBlueprint,
+  "event-calendar": EventCalendarBlueprint,
 };
 
 export function Drawing({ slug }: { slug: Slug }) {

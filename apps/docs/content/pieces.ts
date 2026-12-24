@@ -64,9 +64,65 @@ export type Slug =
   | "sundial"
   | "reading-line"
   | "lit-text"
-  | "anatomy";
+  | "anatomy"
+  | "popover"
+  | "color-picker"
+  | "avatar"
+  | "badge"
+  | "alert"
+  | "breadcrumbs"
+  | "pagination"
+  | "resizable"
+  | "event-calendar";
 
 export const pieces: { slug: Slug; name: string; blurb: string }[] = [
+  {
+    slug: "popover",
+    name: "Popover",
+    blurb:
+      "Anything you like beside the button that opened it. It grows from the button's edge, and goes back into it.",
+  },
+  {
+    slug: "color-picker",
+    name: "Color picker",
+    blurb: "The colour under your finger, with its name, its swatches, and whether words can be read on it.",
+  },
+  {
+    slug: "avatar",
+    name: "Avatar",
+    blurb: "There is always someone there: initials first, then the photo. A row of them spreads to show each face.",
+  },
+  {
+    slug: "badge",
+    name: "Badge",
+    blurb: "A small word of status. When it changes, its words roll and its width follows.",
+  },
+  {
+    slug: "alert",
+    name: "Alert",
+    blurb: "A message that stays in the page, or across the top of it. It makes room for itself, and gives it back.",
+  },
+  {
+    slug: "breadcrumbs",
+    name: "Breadcrumbs",
+    blurb: "The way back up, always on one line. When there's no room, the middle folds into a menu.",
+  },
+  {
+    slug: "pagination",
+    name: "Pagination",
+    blurb: "Pages of a long list. The row never changes width, so Next stays under your finger.",
+  },
+  {
+    slug: "resizable",
+    name: "Resizable",
+    blurb:
+      "Panes with an edge you can pull. It holds a little at the sizes that matter, and folds away with a clear pull.",
+  },
+  {
+    slug: "event-calendar",
+    name: "Event calendar",
+    blurb: "A week, a day or a month of events you can pick up, stretch, and draw on empty space.",
+  },
   {
     slug: "button",
     name: "Button",
@@ -410,6 +466,12 @@ const everyday: readonly Slug[] = [
   "toast",
   "menu",
   "tooltip",
+  "popover",
+  "alert",
+  "badge",
+  "avatar",
+  "pagination",
+  "breadcrumbs",
   "tabs",
   "table",
   "slider",

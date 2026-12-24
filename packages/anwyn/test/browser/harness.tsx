@@ -48,6 +48,15 @@ import { Stage as GalleryStage } from "./gallery.stage";
 import { Stage as BoardStage } from "./board.stage";
 import { Stage as TourStage } from "./tour.stage";
 import { Stage as SignatureStage } from "./signature.stage";
+import { Stage as PopoverStage } from "./popover.stage";
+import { Stage as ColorPickerStage } from "./color-picker.stage";
+import { Stage as AvatarStage } from "./avatar.stage";
+import { Stage as BadgeStage } from "./badge.stage";
+import { Stage as AlertStage } from "./alert.stage";
+import { Stage as BreadcrumbsStage } from "./breadcrumbs.stage";
+import { Stage as PaginationStage } from "./pagination.stage";
+import { Stage as ResizableStage } from "./resizable.stage";
+import { Stage as EventCalendarStage } from "./event-calendar.stage";
 import { Stage as SidebarStage } from "./sidebar.stage";
 import { Stage as ApproachStage } from "./approach.stage";
 import { Stage as SidewaysStage } from "./sideways.stage";
@@ -204,6 +213,15 @@ const pieces = {
   board: BoardStage,
   tour: TourStage,
   signature: SignatureStage,
+  popover: PopoverStage,
+  "color-picker": ColorPickerStage,
+  avatar: AvatarStage,
+  badge: BadgeStage,
+  alert: AlertStage,
+  breadcrumbs: BreadcrumbsStage,
+  pagination: PaginationStage,
+  resizable: ResizableStage,
+  "event-calendar": EventCalendarStage,
   sidebar: SidebarStage,
   approach: ApproachStage,
   sideways: SidewaysStage,

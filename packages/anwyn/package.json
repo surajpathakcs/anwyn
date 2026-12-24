@@ -379,6 +379,52 @@
       "import": "./dist/anatomy.js"
     },
     "./anatomy.css": "./dist/anatomy.css",
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js"
+    },
+    "./popover.css": "./dist/popover.css",
+    "./color-picker": {
+      "types": "./dist/color-picker.d.ts",
+      "import": "./dist/color-picker.js"
+    },
+    "./color-picker.css": "./dist/color-picker.css",
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.js"
+    },
+    "./avatar.css": "./dist/avatar.css",
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js"
+    },
+    "./badge.css": "./dist/badge.css",
+    "./alert": {
+      "types": "./dist/alert.d.ts",
+      "import": "./dist/alert.js"
+    },
+    "./alert.css": "./dist/alert.css",
+    "./breadcrumbs": {
+      "types": "./dist/breadcrumbs.d.ts",
+      "import": "./dist/breadcrumbs.js"
+    },
+    "./breadcrumbs.css": "./dist/breadcrumbs.css",
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "import": "./dist/pagination.js"
+    },
+    "./pagination.css": "./dist/pagination.css",
+    "./resizable": {
+      "types": "./dist/resizable.d.ts",
+      "import": "./dist/resizable.js"
+    },
+    "./resizable.css": "./dist/resizable.css",
+    "./event-calendar": {
+      "types": "./dist/event-calendar.d.ts",
+      "import": "./dist/event-calendar.js"
+    },
+    "./event-calendar.css": "./dist/event-calendar.css",
+    "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
   "files": [

@@ -10,6 +10,12 @@ npm i anwyn
 
 Anwyn needs React 19 or later.
 
+Each component has its own small stylesheet, so you only ship what you use. If you use many, import them all at once, in one place:
+
+```tsx
+import "anwyn/styles.css";
+```
+
 ## Make it yours
 
 Tailwind classes work on the outside of every component, with no `!` needed:
@@ -356,6 +362,60 @@ import "anwyn/tree.css";
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tree)
+
+### Popover
+
+Anything you like beside the button that opened it. It grows from the button's edge, and goes back into it.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/popover)
+
+### Color picker
+
+The colour under your finger, with its name, its swatches, and whether words can be read on it.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/color-picker)
+
+### Avatar
+
+There is always someone there: initials first, then the photo. A row of them spreads to show each face.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/avatar)
+
+### Badge
+
+A small word of status. When it changes, its words roll and its width follows.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/badge)
+
+### Alert
+
+A message that stays in the page, or across the top of it. It makes room for itself, and gives it back.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/alert)
+
+### Breadcrumbs
+
+The way back up, always on one line. When there's no room, the middle folds into a menu.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/breadcrumbs)
+
+### Pagination
+
+Pages of a long list. The row never changes width, so Next stays under your finger.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/pagination)
+
+### Resizable
+
+Panes with an edge you can pull. It holds a little at the sizes that matter, and folds away with a clear pull.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/resizable)
+
+### Event calendar
+
+A week, a day or a month of events you can pick up, stretch, and draw on empty space.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/event-calendar)
 
 ### Embed
 
