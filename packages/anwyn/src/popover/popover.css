@@ -1,1 +1,167 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-popover-shell, .anwyn-popover) {
+  --anwyn-popover-colour: #262421;
+  --anwyn-popover-paper: #fdfcfa;
+  --anwyn-popover-edge: rgb(38 36 33 / 0.09);
+  --anwyn-popover-width: 24rem;
+  --anwyn-popover-ring: var(--anwyn-popover-colour);
+
+  @variant anwyn-dark {
+    --anwyn-popover-colour: #eae7df;
+    --anwyn-popover-paper: #2a2926;
+    --anwyn-popover-edge: rgb(234 231 223 / 0.13);
+  }
+}
+@layer base {
+  .anwyn-popover {
+    max-width: var(--anwyn-popover-width);
+    padding: 1em;
+    border: 0;
+    border-radius: 1em;
+    background: var(--anwyn-popover-paper);
+    color: var(--anwyn-popover-colour);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+    box-shadow:
+      0 0 0 1px var(--anwyn-popover-edge),
+      0 0.25em 0.75em rgb(20 18 14 / 0.08),
+      0 1.25em 2.5em -0.75em rgb(20 18 14 / 0.24);
+  }
+}
+
+/* In the top layer, so nothing clips it. It takes the font from around its button, and nothing else. */
+.anwyn-popover-shell {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--anwyn-popover-view, calc(100vw - 16px));
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  cursor: auto;
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  white-space: normal;
+  user-select: text;
+  -webkit-user-select: text;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.96;
+  /* Leaving is quicker than coming. Either can turn back halfway. */
+  transition:
+    opacity 130ms ease,
+    scale 130ms ease;
+}
+.anwyn-popover-shell[data-anwyn-state="open"] {
+  pointer-events: auto;
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 140ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* A flex item, so that even a width of its own gives way to the window. */
+.anwyn-popover-shell:popover-open {
+  display: flex;
+}
+.anwyn-popover {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-height: var(--anwyn-popover-room, calc(100vh - 16px));
+  overflow: auto;
+  overflow-wrap: break-word;
+  outline: none;
+}
+/* Only then, or a wheel over a short panel would hold the page still. */
+.anwyn-popover-shell[data-anwyn-scrolls] > .anwyn-popover {
+  overscroll-behavior: contain;
+}
+.anwyn-popover:focus-visible {
+  outline: 2px solid var(--anwyn-popover-ring);
+  outline-offset: 2px;
+}
+
+/* Between the button and the panel, so a mouse on its way across is still on it. */
+.anwyn-popover-shell[data-anwyn-hover]::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+}
+.anwyn-popover-shell[data-anwyn-side="bottom"]::before {
+  inset: -12px 0 100%;
+}
+.anwyn-popover-shell[data-anwyn-side="top"]::before {
+  inset: 100% 0 -12px;
+}
+.anwyn-popover-shell[data-anwyn-side="left"]::before {
+  inset: 0 -12px 0 100%;
+}
+.anwyn-popover-shell[data-anwyn-side="right"]::before {
+  inset: 0 100% 0 -12px;
+}
+
+/* Drawn pointing down. It covers the hairline where it meets the panel. */
+.anwyn-popover-arrow {
+  position: absolute;
+  top: 100%;
+  left: var(--anwyn-popover-arrow);
+  width: 16px;
+  height: 8px;
+  margin: -0.5px 0 0 -8px;
+  overflow: visible;
+  fill: var(--anwyn-popover-arrow-colour, var(--anwyn-popover-paper));
+  filter: drop-shadow(0 1px 0 var(--anwyn-popover-edge));
+  pointer-events: none;
+}
+.anwyn-popover-shell[data-anwyn-side="bottom"] > .anwyn-popover-arrow {
+  top: auto;
+  bottom: 100%;
+  margin-block: 0 -0.5px;
+  rotate: 180deg;
+}
+.anwyn-popover-shell[data-anwyn-side="left"] > .anwyn-popover-arrow,
+.anwyn-popover-shell[data-anwyn-side="right"] > .anwyn-popover-arrow {
+  top: var(--anwyn-popover-arrow);
+  left: 100%;
+  margin: -4px 0 0 -4.5px;
+  rotate: -90deg;
+}
+.anwyn-popover-shell[data-anwyn-side="right"] > .anwyn-popover-arrow {
+  left: auto;
+  right: 100%;
+  margin: -4px -4.5px 0 0;
+  rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-popover-shell,
+  .anwyn-popover-shell[data-anwyn-state="open"] {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-popover {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-popover-arrow {
+    fill: CanvasText;
+    filter: none;
+  }
+}
