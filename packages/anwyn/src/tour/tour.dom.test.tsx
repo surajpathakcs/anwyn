@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode, useState, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { assertClean, resetStubs, setMedia } from "../../test/stubs";
+import { assertClean, fakeDialogs, resetStubs, setMedia } from "../../test/stubs";
 import { Tour, type TourStep } from "./index";
 
 interface DeskProps {
@@ -62,16 +62,7 @@ describe("Tour", () => {
     setMedia("(prefers-reduced-motion: reduce)", true);
     warned = [];
     console.warn = (text: string) => void warned.push(text);
-    // jsdom has neither of these.
-    HTMLDialogElement.prototype.showModal = function () {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.show = function () {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function () {
-      this.open = false;
-    };
+    fakeDialogs();
   });
   afterEach(() => {
     cleanup();

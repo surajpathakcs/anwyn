@@ -78,9 +78,10 @@ export function Menu({
         event.preventDefault(); // so it leaves, instead of vanishing
         onClose();
       }}
-      onClose={() => {
-        // The browser closed it by itself, as it does for a second Escape.
-        if (!open) return;
+      onClose={(event) => {
+        // The browser closed it by itself, as it does for a second Escape. It says so late: if it's open again by then,
+        // as when StrictMode mounts it twice, that's old news.
+        if (!open || event.currentTarget.open) return;
         onClose();
         onGone();
       }}

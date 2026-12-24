@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createRef, useState, type ReactElement } from "react";
+import { createRef, StrictMode, useState, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { assertClean, resetStubs, setMedia } from "../../test/stubs";
+import { assertClean, fakeDialogs, resetStubs, setMedia } from "../../test/stubs";
 import { Dialog, type DialogProps } from "./index";
 
 function Leave(props: Partial<DialogProps>): ReactElement {
@@ -35,13 +35,7 @@ describe("Dialog", () => {
   beforeEach(() => {
     resetStubs();
     setMedia("(prefers-reduced-motion: reduce)", true);
-    // jsdom has neither of these.
-    HTMLDialogElement.prototype.showModal = function () {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function () {
-      this.open = false;
-    };
+    fakeDialogs();
     Element.prototype.getAnimations = () => [];
   });
   afterEach(cleanup);
@@ -88,9 +82,20 @@ describe("Dialog", () => {
   it("follows when the browser closes it by itself", async () => {
     render(<Leave />);
     const dialog = openIt();
-    await settle(() => fireEvent(dialog, new window.Event("close")));
+    await settle(() => (dialog as HTMLDialogElement).close());
     assert.ok(gone());
     assert.ok(openIt()); // and it can open again
+  });
+
+  it("stays open when React mounts it twice, as in development", async () => {
+    render(
+      <StrictMode>
+        <Leave />
+      </StrictMode>,
+    );
+    const dialog = openIt();
+    await settle(() => {}); // the first mount's closing is announced now
+    assert.equal(screen.getByRole("dialog"), dialog);
   });
 
   it("becomes a drawer on a narrow screen", () => {

@@ -70,7 +70,8 @@ export function Panel({
       }}
       onClose={(event) => {
         // The browser closed it by itself, as it does for a second Escape or a form with method="dialog".
-        if (isOutside(event) && open) {
+        // It says so late: if it's open again by then, as when StrictMode mounts it twice, that's old news.
+        if (isOutside(event) && open && !event.currentTarget.open) {
           onClose();
           onGone();
         }

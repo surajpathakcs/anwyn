@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { useState, type ReactElement } from "react";
+import { StrictMode, useState, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { assertClean, resetStubs, setMedia } from "../../test/stubs";
+import { assertClean, fakeDialogs, resetStubs, setMedia } from "../../test/stubs";
 import { CommandMenu, type Command } from "./index";
 
 let chosen: string[] = [];
@@ -36,16 +36,21 @@ describe("CommandMenu", () => {
     resetStubs();
     chosen = [];
     setMedia("(prefers-reduced-motion: reduce)", true);
-    // jsdom has none of these.
-    HTMLDialogElement.prototype.showModal = function () {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function () {
-      this.open = false;
-    };
+    fakeDialogs();
     Element.prototype.getAnimations = () => [];
   });
   afterEach(cleanup);
+
+  it("stays open when React mounts it twice, as in development", async () => {
+    render(
+      <StrictMode>
+        <Site />
+      </StrictMode>,
+    );
+    await shortcut();
+    await act(async () => Promise.resolve());
+    assert.ok(screen.getByRole("dialog"));
+  });
 
   it("opens and closes by its shortcut, and starts afresh each time", async () => {
     const { unmount } = render(<Site />);

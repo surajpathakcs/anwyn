@@ -379,3 +379,18 @@ export function resetStubs(): void {
   listeners = new Map();
   hiddenValue = false;
 }
+
+/** jsdom can't show a dialog. Like a browser, this says it closed a moment later, when it may be open again. */
+export function fakeDialogs(): void {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.show = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    if (!this.open) return;
+    this.open = false;
+    queueMicrotask(() => this.dispatchEvent(new window.Event("close")));
+  };
+}
