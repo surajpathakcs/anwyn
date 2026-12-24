@@ -136,7 +136,15 @@ export function NumberField(props: NumberFieldProps): ReactElement {
         />
         <span className="anwyn-field-ring" aria-hidden="true" />
       </div>
-      {name ? <FormValue {...number.held} name={name} form={rest.form} disabled={rest.disabled} /> : null}
+      {name ? (
+        <FormValue
+          {...number.held}
+          name={name}
+          form={rest.form}
+          disabled={rest.disabled}
+          autoComplete={rest.autoComplete}
+        />
+      ) : null}
       <div className="anwyn-field-below">
         <Message id={id} hint={hint} error={error} />
       </div>

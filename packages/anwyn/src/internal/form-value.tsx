@@ -51,10 +51,20 @@ export function useFormValue(values: readonly string[], onTake?: Held["onTake"])
 }
 
 type FormValueProps = Held &
-  Pick<ComponentProps<"select">, "name" | "form" | "disabled" | "required" | "multiple" | "onInvalid">;
+  Pick<ComponentProps<"select">, "name" | "form" | "disabled" | "required" | "multiple" | "onInvalid" | "autoComplete">;
 
-/** The select itself. With `multiple` it sends nothing when there are no values. */
-export function FormValue({ ref, values, onTake, multiple = false, ...rest }: FormValueProps): ReactElement {
+/**
+ * The select itself. With `multiple` it sends nothing when there are no values. Give it the `autoComplete` the app gave
+ * the control: a Form goes by it to know a secret, such as a card's number, which it mustn't remember.
+ */
+export function FormValue({
+  ref,
+  values,
+  onTake,
+  multiple = false,
+  autoComplete,
+  ...rest
+}: FormValueProps): ReactElement {
   return (
     <select
       {...rest}
@@ -63,7 +73,7 @@ export function FormValue({ ref, values, onTake, multiple = false, ...rest }: Fo
       value={multiple ? values : values[0]}
       data-anwyn-value=""
       // A secret to whoever keeps what was filled in, if it couldn't be put back.
-      autoComplete={onTake ? undefined : "off"}
+      autoComplete={onTake ? autoComplete : "off"}
       style={{ display: "none" }}
       onChange={(event) => {
         const found = Array.from(event.currentTarget.selectedOptions, (option) => option.value);
