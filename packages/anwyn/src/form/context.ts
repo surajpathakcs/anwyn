@@ -15,7 +15,7 @@ export interface FormShared {
   items: readonly Item[];
   go: (name: string) => void;
   back: () => void;
-  /** A FormButton says it is here, and so shows the line itself. */
+  /** A FormSummary says it is here, and so shows the line itself. */
   register: () => () => void;
 }
 

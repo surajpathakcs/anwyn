@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { assertClean, resetStubs } from "../../test/stubs";
-import { Form, FormButton, FormStep } from "./index";
+import { Form, FormButton, FormStep, FormSummary } from "./index";
 import type { FormProps } from "./types";
 
 const get = (selector: string): HTMLInputElement => {
@@ -208,6 +208,20 @@ describe("Form", () => {
     assert.equal(get('[value="l"]').checked, true);
     press("Send");
     await waitFor(() => assert.equal(sessionStorage.getItem("anwyn-form:t"), null));
+  });
+
+  it("shows its line once, above a button of your own", () => {
+    render(
+      <Form onSubmit={() => undefined}>
+        <input name="name" required aria-label="Name" />
+        <FormSummary />
+        <button>Go</button>
+      </Form>,
+    );
+    press("Go");
+    assert.equal(document.querySelectorAll(".anwyn-form-summary").length, 1);
+    assert.match(summary(), /1 thing to look at/);
+    assert.equal(document.querySelector(".anwyn-form-summary")?.nextElementSibling?.textContent, "Go");
   });
 
   it("leaves a field with its own words alone, and leaves nothing behind", () => {

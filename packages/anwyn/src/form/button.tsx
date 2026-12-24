@@ -3,8 +3,8 @@ import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { FormContext, StepContext } from "./context";
+import { FormSummary } from "./form-summary";
 import { glide, running } from "./motion";
-import { Summary } from "./summary";
 import type { FormButtonProps, FormStatus } from "./types";
 
 /** The width glides as the words change. */
@@ -47,8 +47,6 @@ export function FormButton({ children, className, ref, onClick, ...rest }: FormB
   const status = form?.status ?? "idle";
   const own = useWidth(status);
   const setRef = useMergedRefs(ref, own);
-  const register = form?.register;
-  useIsoLayoutEffect(() => register?.(), [register]);
 
   const labels = form?.labels;
   const words = { idle: children, sending: labels?.sending, sent: labels?.sent, failed: labels?.again }[status];
@@ -80,10 +78,7 @@ export function FormButton({ children, className, ref, onClick, ...rest }: FormB
   if (!form) return button;
   return (
     <>
-      {/* In a step that isn't showing, the form shows the line itself. */}
-      {step?.shown === false ? null : (
-        <Summary status={form.status} labels={form.labels} items={form.items} go={form.go} />
-      )}
+      <FormSummary />
       {step && !step.first ? (
         <div className="anwyn-form-row">
           <button type="button" className="anwyn-form-back" onClick={form.back}>
