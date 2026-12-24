@@ -85,12 +85,27 @@ it("ownerOf tells the countries of one code apart, where the digits can", () => 
 describe("choices", () => {
   const all = choicesIn("en", () => true);
   const ids = (typed: string): string[] => search(all, typed).map((choice) => choice.id);
+  it("found by what else people call them", () => {
+    const wanted = {
+      US: ["USA", "America"],
+      AE: ["UAE"],
+      GB: ["England", "Scotland", "Great Britain", "scot"],
+      NL: ["Holland"],
+      CI: ["Ivory Coast"],
+      TR: ["Turkey"],
+    };
+    for (const [id, names] of Object.entries(wanted)) for (const name of names) assert.equal(ids(name)[0], id, name);
+  });
   it("found by name, letters, code or number", () => {
     assert.equal(ids("united k")[0], "GB");
     assert.equal(ids("uk")[0], "GB");
     assert.equal(ids("gb")[0], "GB");
     assert.equal(ids("cote")[0], "CI");
     assert.equal(ids("+47")[0], "NO");
+    assert.deepEqual([ids("+44")[0], ids("+1")[0], ids("+7")[0]], ["GB", "US", "RU"], "the main one first");
+    assert.ok(ids("+1").length > 20);
+    assert.deepEqual(ids("1 268"), ["AG"]);
+    assert.deepEqual(ids("+1 268 464 1234"), ["AG"]);
     assert.equal(ids("0047 22 12")[0], "NO");
     assert.deepEqual(ids("zzz"), []);
     assert.equal(ids(" ").length, 245);

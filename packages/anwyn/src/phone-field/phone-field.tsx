@@ -52,9 +52,10 @@ export function PhoneField({
     country: startingCountry,
     countries,
     required,
+    locale,
     labels,
   });
-  const { country, field, refused } = phone;
+  const { country, field, news } = phone;
   useNudge(box, error);
 
   return (
@@ -117,9 +118,17 @@ export function PhoneField({
         </div>
         <span className="anwyn-phone-ring" aria-hidden="true" />
       </div>
-      {name ? <FormValue {...phone.held} name={name} form={rest.form} disabled={rest.disabled} /> : null}
+      {name ? (
+        <FormValue
+          {...phone.held}
+          name={name}
+          form={rest.form}
+          disabled={rest.disabled}
+          autoComplete={rest.autoComplete}
+        />
+      ) : null}
       <span aria-live="polite" style={{ ...srOnly, margin: 0 }}>
-        {refused ? <span key={refused.count}>{labels.refused(refused.char)}</span> : null}
+        {news ? <span key={news.count}>{news.text}</span> : null}
       </span>
       <FieldMessage prefix="anwyn-phone" id={id} hint={hint} error={error} />
     </div>

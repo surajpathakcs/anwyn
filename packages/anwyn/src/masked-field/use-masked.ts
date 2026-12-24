@@ -5,19 +5,21 @@ import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { refuse } from "../internal/refuse";
 import type { Edit } from "../internal/typed-text";
 import { useTypedText } from "../internal/use-typed-text";
-import { fillWith, held as heldBy, maskFor, write, type Cell, type Shape } from "./mask";
+import { fillWith } from "./fill";
+import { held as heldBy, maskFor, write, type Cell, type Shape } from "./mask";
 import type { MaskedFieldLabels, MaskedFieldProps } from "./types";
 
-type Options = Pick<MaskedFieldProps, "mask" | "value" | "defaultValue" | "onValueChange" | "submit" | "required"> & {
-  labels: MaskedFieldLabels;
-};
+type Options = Pick<
+  MaskedFieldProps,
+  "mask" | "value" | "defaultValue" | "onValueChange" | "submit" | "required" | "pad" | "read"
+> & { labels: MaskedFieldLabels };
 
 interface Masked {
   cells: readonly Cell[];
   shape: Shape;
   field: ReturnType<typeof useTypedText>;
   /** What was last turned away, to be said. `count` tells one from the next. */
-  refused: { char: string; count: number } | null;
+  refused: { text: string; count: number } | null;
   held: Held;
 }
 
@@ -39,6 +41,8 @@ export function useMasked(
   const { cells, plain, shape } = shapeOf(mask, given ?? own);
   const now = useLatest({ ...options, plain, defaultValue });
   const said = useRef(plain);
+  /** How much of a beginning such as +44 has been typed by hand. */
+  const gone = useRef(0);
   useIsoLayoutEffect(() => {
     said.current = plain;
   });
@@ -57,7 +61,9 @@ export function useMasked(
   };
   const sent = (plain: string): string => (submit === "shown" ? shapeOf(mask, plain).shape.text : plain);
   const { ask, held } = useFormValue([sent(plain)], ([text]) => {
-    put(fillWith(mask, "", { start: 0, end: 0, text }).plain);
+    // It came from here, with any gaps it had.
+    const next = submit === "shown" ? fillWith(mask, "", { start: 0, end: 0, text }) : null;
+    put(next?.refused === null ? next.plain : heldBy(maskFor(mask, text), text));
   });
   const set = (next: string): void => {
     ask([sent(next)]);
@@ -68,12 +74,16 @@ export function useMasked(
     written: shape,
     state: plain,
     onEdit: (edit: Edit) => {
-      const next = fillWith(now.current.mask, now.current.plain, edit);
+      const { mask, plain, pad, read } = now.current;
+      const isWhole = edit.text.length > 1 && edit.start === 0 && edit.end === Array.from(plain).length;
+      const text = isWhole && read ? read(edit.text) : edit.text;
+      const next = fillWith(mask, plain, { ...edit, text }, { pad, gone: gone.current });
+      gone.current = next.gone;
       if (next.refused === null) setRefused(null);
       else {
-        const char = next.refused;
+        const text = next.refused;
         refuse(box.current);
-        setRefused((last) => ({ char, count: (last?.count ?? 0) + 1 }));
+        setRefused((last) => ({ text, count: (last?.count ?? 0) + 1 }));
       }
       set(next.plain);
       return next.caret;

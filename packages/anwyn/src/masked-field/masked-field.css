@@ -60,6 +60,7 @@
   line-height: 1.4;
   letter-spacing: inherit;
   /* They run from left to right on any page, but start where the rest of it does. */
+  text-align: -webkit-match-parent;
   text-align: match-parent;
 }
 .anwyn-masked-field > input {
@@ -94,8 +95,8 @@
   inset: 0;
   overflow: hidden;
   white-space: pre;
+  /* The only sign of the shape there may be, so it has to be readable. */
   color: var(--anwyn-masked-quiet);
-  opacity: 0.6;
   pointer-events: none;
   transition: opacity 200ms ease 100ms;
 }

@@ -116,7 +116,10 @@
 }
 .anwyn-phone-middle {
   position: relative;
-  flex: 1 1 8.5em;
+  /* Room for a long number and its code. With less than that it's on a row of its own, and asks how wide that is. */
+  flex: 1 1 9.25em;
+  container: anwyn-phone-middle / inline-size;
+  contain-intrinsic-inline-size: 14em;
   min-width: 0;
   height: 3.5em;
 }
@@ -165,6 +168,48 @@
   line-height: 1.4;
   caret-color: var(--anwyn-phone-colour);
   -webkit-tap-highlight-color: transparent;
+}
+@container anwyn-phone-middle (width < 11em) {
+  .anwyn-phone-line > input {
+    padding-right: 0.5em;
+  }
+}
+/* The code goes up beside the country, and the number has the whole row. */
+@container anwyn-phone-middle (width < 9.25em) {
+  .anwyn-phone-middle > label {
+    inset-inline: 0.667em 0.333em;
+  }
+  .anwyn-phone-prefix {
+    position: absolute;
+    left: 4.6em;
+    bottom: 100%;
+    padding: 0;
+    line-height: 3.5em;
+  }
+  .anwyn-phone-field:dir(rtl) .anwyn-phone-prefix {
+    left: auto;
+    right: 4.6em;
+  }
+  .anwyn-phone-line > input {
+    padding-inline: 0.5em 0.2em;
+    /* As large as eleven digits and a space can be there. */
+    font-size: clamp(0.75em, 14cqi, 1em);
+  }
+}
+/* No room beside the country either, so the code stands at the end of the label. */
+@container anwyn-phone-middle (width < 7.5em) {
+  .anwyn-phone-middle > label {
+    inset-inline-end: 3.75em;
+  }
+  .anwyn-phone-prefix,
+  .anwyn-phone-field:dir(rtl) .anwyn-phone-prefix {
+    inset: 0.667em 0.5em auto auto;
+    font-size: 0.75em;
+    line-height: 1.4;
+  }
+  .anwyn-phone-field:dir(rtl) .anwyn-phone-prefix {
+    inset-inline: 0.5em auto;
+  }
 }
 .anwyn-phone-line > input:first-child {
   padding-left: 0.25em;

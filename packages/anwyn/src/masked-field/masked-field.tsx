@@ -20,6 +20,8 @@ export function MaskedField({
   defaultValue,
   onValueChange,
   guide = true,
+  pad,
+  read,
   submit,
   type = "text",
   hint,
@@ -35,6 +37,7 @@ export function MaskedField({
   placeholder = " ",
   onPointerDown,
   onBlur,
+  onScroll,
   onKeyDown,
   onCompositionEnd,
   onDragEnd,
@@ -47,7 +50,8 @@ export function MaskedField({
   const input = useRef<HTMLInputElement>(null);
   const setInput = useMergedRefs(ref, input);
   const labels = { ...words, ...ownLabels };
-  const masked = useMasked(input, box, { mask, value, defaultValue, onValueChange, submit, required, labels });
+  const shaping = { mask, pad, read, value, defaultValue, onValueChange, submit, required, labels };
+  const masked = useMasked(input, box, shaping);
   const { cells, shape, field, refused } = masked;
   useNudge(box, error);
 
@@ -83,6 +87,10 @@ export function MaskedField({
             event.currentTarget.parentElement?.style.setProperty("--anwyn-masked-x", `${x}px`);
           })}
           onBlur={both(onBlur, (event) => event.currentTarget.parentElement?.style.removeProperty("--anwyn-masked-x"))}
+          // The guide goes along when there's more than the field can show.
+          onScroll={both(onScroll, ({ currentTarget }) => {
+            currentTarget.nextElementSibling?.scrollTo({ left: currentTarget.scrollLeft, behavior: "instant" });
+          })}
           onChange={field.onChange}
           onKeyDown={both(onKeyDown, field.onKeyDown)}
           onCompositionEnd={both(onCompositionEnd, field.onCompositionEnd)}
@@ -95,9 +103,17 @@ export function MaskedField({
         <label htmlFor={id}>{label}</label>
         <span className="anwyn-masked-ring" aria-hidden="true" />
       </div>
-      {name ? <FormValue {...masked.held} name={name} form={rest.form} disabled={rest.disabled} /> : null}
+      {name ? (
+        <FormValue
+          {...masked.held}
+          name={name}
+          form={rest.form}
+          disabled={rest.disabled}
+          autoComplete={rest.autoComplete}
+        />
+      ) : null}
       <span aria-live="polite" style={{ ...srOnly, margin: 0 }}>
-        {refused ? <span key={refused.count}>{labels.refused(refused.char)}</span> : null}
+        {refused ? <span key={refused.count}>{labels.refused(refused.text)}</span> : null}
       </span>
       <FieldMessage prefix="anwyn-masked" id={id} hint={hint} error={error} />
     </div>

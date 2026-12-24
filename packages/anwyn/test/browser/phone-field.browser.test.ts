@@ -54,6 +54,23 @@ describe("phone field in a real browser", () => {
     await page.close();
   });
 
+  it("with twice the type on a small screen, all of the number shows", async () => {
+    for (const width of [232, 180, 151]) {
+      const { page, errors, number, keys } = await open({}, width);
+      await page.addStyleTag({ content: "html { font-size: 200% }" });
+      await number.click();
+      await keys.type("07400123456");
+      await keys.press("Tab");
+      const [room, wanted] = await number.evaluate((el) => [el.clientWidth, el.scrollWidth]);
+      assert.ok(wanted <= room, `${wanted} in ${room}`);
+      const field = page.locator(".anwyn-phone-field");
+      const spill = await field.evaluate((el) => el.scrollWidth - el.clientWidth);
+      assert.ok(spill <= 0, `nothing spills at ${width}`);
+      assert.deepEqual(errors(), []);
+      await page.close();
+    }
+  });
+
   it("the list opens beside it, finds a country by mouse and keyboard, and lets go", async () => {
     const { page, errors, number, country, keys } = await open({}, 320);
     const search = page.getByRole("combobox", { name: "Name or code" });

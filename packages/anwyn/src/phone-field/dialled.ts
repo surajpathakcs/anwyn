@@ -9,6 +9,8 @@ export interface Dialled {
   isPicked: boolean;
   /** Digits, with the 0 people put first at home if they did. Or from the plus on, while its country isn't clear. */
   typed: string;
+  /** A plus has just been put before the digits, and its country's code is still on the way. */
+  isOpen?: boolean;
 }
 /** Which countries the field takes. */
 export type Allowed = (country: Country) => boolean;
@@ -63,21 +65,24 @@ export interface Reading {
   isTaken: boolean;
 }
 
-export function understand({ chosen, isPicked, typed }: Dialled, allowed: Allowed): Reading {
+export function understand({ chosen, isPicked, typed, isOpen = false }: Dialled, allowed: Allowed): Reading {
   const home = countryOf(chosen);
   const away = abroad(typed, home);
   if (away) {
-    const code = codeIn(away.rest);
+    const code = isOpen ? undefined : codeIn(away.rest);
     const country = code === undefined ? undefined : mainOf(code);
     const prefix = typed.slice(0, away.length);
     if (!country) return { country, national: away.rest, trunk: "", prefix, isTaken: true };
     const national = withoutZero(country, away.rest.slice(country.code.length));
-    return { country: ownerOf(country, national), national, trunk: "", prefix, isTaken: false };
+    const owner = ownerOf(country, national);
+    return { country: owner, national, trunk: "", prefix, isTaken: allowed(owner) };
   }
   if (!home) return { country: home, national: typed, trunk: "", prefix: "", isTaken: true };
   const { trunk, national } = split(home, typed);
-  const owner = isPicked ? home : ownerOf(home, national);
-  return { country: allowed(owner) ? owner : home, national, trunk, prefix: "", isTaken: true };
+  const owner = ownerOf(home, national);
+  const isTaken = allowed(owner);
+  // One that shares the code but isn't taken is named for what it is.
+  return { country: isPicked && isTaken ? home : owner, national, trunk, prefix: "", isTaken };
 }
 
 /** The whole number, as "+447400123456". "" if there is none yet. */
@@ -133,15 +138,41 @@ function resolve(dialled: Dialled, allowed: Allowed): Dialled {
       { ...dialled, typed: `+${code}${national}` };
 }
 
-/** The digits in some text, and the plus if it begins with one. What follows an "ext." is no part of the number. */
-function digitsIn(text: string): string {
-  const bare = Array.from(text.replace(/[\s;,]*(?:ext|x|#)\D*\d+\s*$/i, "").normalize("NFKC"));
+/** "ext. 12", "x 12 34" or "#12" behind a number. */
+const EXTENSION = /(^|\d[\s)]*)[;,\s]*(?:ext|x|#)[^\d+]*\d[\d\s]*$/i;
+
+/** The digits in some text, and the plus if it begins with one. An extension is no part of the number. */
+function digitsIn(text: string, isMore = false): string {
+  const cut = text.replace(EXTENSION, (all, before: string) => (before || isMore ? before : all));
+  const bare = Array.from(cut.normalize("NFKC"));
   const kept = bare.map((char) => (char === "+" ? char : (digitOf(char) ?? ""))).join("");
   return kept.slice(0, 1) + kept.slice(1).replaceAll("+", "");
 }
 
-/** Reads a number that arrives whole: pasted, filled in by the browser, or given by the app. */
+/** What parts two numbers. A bare slash comes last, for it may also stand within one: 089/1234567. */
+const BETWEEN = [/\s\/\s|[,;|\n#]|\p{L}+/u, /\//];
+
+/**
+ * Reads a number that arrives whole: pasted, filled in by the browser, or given by the app. Of several it takes the
+ * first, if all of the digits together make no number and that one does.
+ */
 export function read(text: string, chosen: string, allowed: Allowed): Dialled {
+  const all = readOne(text, chosen, allowed);
+  if (isNumber(all, allowed)) return all;
+  for (const between of BETWEEN) {
+    const first = text.split(between).find((part) => digitsIn(part) !== "") ?? "";
+    const one = readOne(first, chosen, allowed);
+    if (isNumber(one, allowed)) return one;
+  }
+  return all;
+}
+
+function isNumber(dialled: Dialled, allowed: Allowed): boolean {
+  const { country, national } = understand(dialled, allowed);
+  return country !== undefined && isWhole(country, national);
+}
+
+function readOne(text: string, chosen: string, allowed: Allowed): Dialled {
   const typed = digitsIn(text).slice(0, MOST + 5);
   const home = countryOf(chosen);
   if (home && !abroad(typed, home) && typed.startsWith(home.code)) {
@@ -169,13 +200,14 @@ export function take(dialled: Dialled, edit: Edit, allowed: Allowed): Taken {
   const head = dialled.typed.slice(0, edit.start);
   const tail = dialled.typed.slice(edit.end);
   const isTyped = Array.from(edit.text).length === 1;
-  let text = digitsIn(edit.text);
+  let text = digitsIn(edit.text, head !== "");
   let refused = edit.text && text === "" && !(isTyped && isSpacing(edit.text)) ? Array.from(edit.text)[0] : null;
   if (text.startsWith("+") && (head !== "" || tail.startsWith("+"))) {
     if (isTyped) [text, refused] = ["", edit.text];
   }
 
-  const isWholeNumber = !isTyped && (head + tail === "" || text.startsWith("+") || abroad(text, undefined) !== null);
+  // A part may begin with 00 too, as in 020 7946 0018, so only a plus says it's all of one.
+  const isWholeNumber = !isTyped && (head + tail === "" || text.startsWith("+"));
   if (isWholeNumber && text.length > 3) {
     const next = read(edit.text, dialled.chosen, allowed);
     return { dialled: next, caret: next.typed.length, refused };
@@ -192,13 +224,19 @@ export function take(dialled: Dialled, edit: Edit, allowed: Allowed): Taken {
   }
   const typed = head + text + tail;
   if (typed === dialled.typed && edit.start === edit.end) return { dialled, caret: head.length, refused };
-  const next = resolve({ chosen: dialled.chosen, isPicked: false, typed }, allowed);
+  // A plus put before digits that are there: they aren't its code, so that has to come before the caret.
+  const before = head + text;
+  const isOpen = tail !== "" && typed.startsWith("+") && codeIn(before.slice(1)) === undefined;
+  const now = { chosen: dialled.chosen, isPicked: false, typed };
+  const next = isOpen ? { ...now, isOpen } : resolve(now, allowed);
   // What was taken away stood before the caret.
   return { dialled: next, caret: Math.max(0, head.length + text.length - (typed.length - next.typed.length)), refused };
 }
 
 /** Without what's only dialled at home, since the code stands before it. */
-export function settle(dialled: Dialled): Dialled {
+export function settle(open: Dialled, allowed: Allowed): Dialled {
+  const { isOpen, ...rest } = open;
+  const dialled = isOpen ? resolve(rest, allowed) : open;
   const home = countryOf(dialled.chosen);
   if (!home || abroad(dialled.typed, home)) return dialled;
   const { trunk, national } = split(home, dialled.typed);

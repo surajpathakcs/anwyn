@@ -29,7 +29,8 @@ export default function Page() {
       </p>
       <p className={p}>
         A character that doesn&apos;t fit isn&apos;t taken, and the field gives a small nudge to say so. A full field
-        takes no more; it never pushes the last one out.
+        takes no more; it never pushes the last one out. What you paste is taken whole or not at all, since a part of it
+        might pass for something else: <C>12/2027</C> cut short would be December 2020.
       </p>
 
       <Blueprint slug="masked-field">Only what was typed is kept. The rest of the mask is written around it.</Blueprint>
@@ -47,6 +48,21 @@ import "anwyn/masked-field.css";
         whatever follows a backslash. To show other words than the mask&apos;s own zeros, draw the guide yourself:
       </p>
       <Code>{`<MaskedField label="Expiry date" mask="99/99" guide="MM/YY" autoComplete="cc-exp" />`}</Code>
+      <p className={p}>
+        With <C>pad</C>, <C>1/</C> becomes <C>01/</C>. To take what the mask has no room for, such as a year of four
+        digits, <C>read</C> rewrites what&apos;s pasted or filled in:
+      </p>
+      <Code>{`<MaskedField
+  label="Expiry date"
+  mask="99/99"
+  guide="MM/YY"
+  pad
+  read={(text) => text.replace(/(\\d)\\D*20(\\d\\d)\\s*$/, "$1/$2")}
+/>`}</Code>
+      <p className={p}>
+        A mask may begin with digits of its own, as in <C>+44 9999 999999</C>. They&apos;re recognised in what you
+        paste, with or without the plus.
+      </p>
       <p className={p}>A mask can depend on what has been typed, such as a card number&apos;s:</p>
       <Code>{`<MaskedField
   label="Card number"
@@ -85,6 +101,18 @@ import "anwyn/masked-field.css";
             children: 'Shows what is still to come. A string is drawn in the mask\'s place, such as "MM/YY".',
           },
           {
+            name: "pad",
+            type: "boolean",
+            default: "false",
+            children: "Puts zeros before a short group when its separator is typed or pasted.",
+          },
+          {
+            name: "read",
+            type: "(text) => string",
+            optional: true,
+            children: "Rewrites a value that arrives whole, before it meets the mask.",
+          },
+          {
             name: "submit",
             type: '"plain" | "shown"',
             default: '"plain"',
@@ -104,8 +132,8 @@ import "anwyn/masked-field.css";
             optional: true,
             children: (
               <>
-                <C>required</C>, <C>incomplete</C> and <C>refused(character)</C>: what it says when it&apos;s empty,
-                when it&apos;s unfinished, and when a character isn&apos;t taken.
+                <C>required</C>, <C>incomplete</C> and <C>refused(text)</C>: what it says when it&apos;s empty, when
+                it&apos;s unfinished, and when something isn&apos;t taken.
               </>
             ),
           },
@@ -115,7 +143,8 @@ import "anwyn/masked-field.css";
       <p className={p}>
         All other props go to the real <C>input</C>; <C>className</C> and <C>style</C> go to the root. The <C>name</C>{" "}
         goes to a hidden field that holds the value. A field that&apos;s half filled in is invalid, so a form isn&apos;t
-        sent with it.
+        sent with it. Our <C>Form</C> doesn&apos;t remember one whose <C>autoComplete</C> says it&apos;s a secret, such
+        as <C>cc-number</C>, <C>one-time-code</C> or <C>off</C>.
       </p>
 
       <h2 className={h2}>Styling</h2>

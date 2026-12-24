@@ -9,5 +9,6 @@ export const words: PhoneFieldLabels = {
   incomplete: "This number isn't complete.",
   long: "This number is too long.",
   elsewhere: "Numbers from there can't be used here.",
+  changed: (country) => `Country: ${country}`,
   refused: (character) => `${character} doesn't fit here`,
 };

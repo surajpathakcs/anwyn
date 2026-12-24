@@ -1,5 +1,5 @@
 // The countries as they're listed: named, in order, and found by name, code or number. No React.
-import { COUNTRIES, countryOf, type Country } from "./numbering";
+import { codeIn, COUNTRIES, countryOf, mainOf, ownerOf, type Country } from "./numbering";
 
 export interface Choice {
   id: string;
@@ -36,6 +36,24 @@ export function choicesIn(locale: string, allowed: (country: Country) => boolean
   return choices.sort((a, b) => order.compare(a.name, b.name));
 }
 
+/** What people also look for, where neither the name nor its short form says it. In English, whatever the page is. */
+const ALSO: Record<string, readonly string[] | undefined> = {
+  AE: ["uae", "emirates"],
+  CD: ["zaire"],
+  CI: ["ivory coast"],
+  CV: ["cape verde"],
+  CZ: ["czech republic"],
+  GB: ["england", "scotland", "wales", "northern ireland", "great britain", "britain"],
+  MK: ["macedonia"],
+  MM: ["burma"],
+  NL: ["holland"],
+  SZ: ["swaziland"],
+  TL: ["east timor"],
+  TR: ["turkey"],
+  US: ["usa", "america"],
+  VA: ["vatican"],
+};
+
 /** Without capitals, accents or marks. */
 const plain = (text: string): string =>
   text
@@ -45,12 +63,26 @@ const plain = (text: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
+/** By calling code, the main country of several first, or the one place whose numbers begin like that. */
+function scoreOf(id: string, code: string, digits: string): number | null {
+  const main = mainOf(code);
+  const isMain = main?.id === id;
+  if (code.startsWith(digits)) return isMain ? 0 : 1;
+  if (!main || codeIn(digits) !== code) return null;
+  const national = digits.slice(code.length);
+  const owner = ownerOf(main, national);
+  if (owner.id === id) return 0;
+  // Too few digits yet to tell them apart.
+  return owner === main && national.length < 3 ? 1 : null;
+}
+
 /** 0 for just what was meant, more for less. Null: not found. */
 function score({ id, code, name, also }: Choice, text: string, digits: string): number | null {
-  if (digits) return code === digits ? 0 : code.startsWith(digits) || digits.startsWith(code) ? 1 : null;
-  if (id.toLowerCase() === text || plain(also) === text) return 0;
+  if (digits) return scoreOf(id, code, digits);
+  const others = ALSO[id] ?? [];
+  if (id.toLowerCase() === text || plain(also) === text || others.includes(text)) return 0;
   const label = plain(name);
-  if (label.startsWith(text)) return 1;
+  if (label.startsWith(text) || others.some((other) => other.startsWith(text))) return 1;
   if (label.includes(` ${text}`)) return 2;
   return label.includes(text) ? 3 : null;
 }

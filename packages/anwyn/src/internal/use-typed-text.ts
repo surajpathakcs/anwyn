@@ -36,6 +36,11 @@ interface Options<T> {
   onReset: () => void;
 }
 
+interface Range {
+  start: number;
+  end: number;
+}
+
 interface TypedText {
   /** What the field shows. */
   text: string;
@@ -45,8 +50,9 @@ interface TypedText {
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
 }
 
-const erasedBy = (type: string | undefined): Erased =>
-  type === "deleteContentBackward" ? "back" : type === "deleteContentForward" ? "forward" : null;
+/** By letter, by word or by line: deleteWordForward and the like. */
+const erasedBy = (type = ""): Erased =>
+  /^delete\w+Backward$/.test(type) ? "back" : /^delete\w+Forward$/.test(type) ? "forward" : null;
 
 /** Not letters yet, but the way to some: か on the way to 蚊. Phones compose plain words too, and those count at once. */
 const isOnTheWay = (text: string): boolean => /[^\p{ASCII}]/u.test(text);
@@ -56,6 +62,15 @@ function kindOf({ start, end, text }: Edit, isRange: boolean): string | null {
   if (isRange) return null;
   if (text.length === 1 && start === end) return "type";
   return text === "" && end - start === 1 ? "erase" : null;
+}
+
+/** The edit, when what was selected is known: whatever came took its place, even if it begins as that did. */
+function editOver(was: Written, now: string, { start, end }: Range): Edit | null {
+  const rest = was.text.slice(end);
+  const text = now.slice(start, now.length - rest.length);
+  if (now !== was.text.slice(0, start) + text + rest) return null;
+  const first = countBefore(was, start);
+  return { start: first, end: Math.max(first, was.from.filter((at) => at < end).length), text };
 }
 
 function show(el: HTMLInputElement, text: string, caret: number): void {
@@ -75,7 +90,7 @@ export function useTypedText<T>(input: RefObject<HTMLInputElement | null>, optio
   const caret = useRef<number | null>(null);
   const past = useRef<Past<T>>(noPast);
   /** What was selected as the edit began. */
-  const selected = useRef<{ start: number; end: number } | null>(null);
+  const selected = useRef<Range | null>(null);
   const text = draft ?? written.text;
 
   useIsoLayoutEffect(() => {
@@ -86,24 +101,31 @@ export function useTypedText<T>(input: RefObject<HTMLInputElement | null>, optio
     show(el, text, caretOf(written, count));
   });
 
-  const take = (el: HTMLInputElement, type: string | undefined, isComposing = false): void => {
+  const take = (el: HTMLInputElement, type: string | undefined, composing?: "still" | "done"): void => {
+    const isComposing = composing === "still";
     const { written, state, onEdit } = now.current;
-    const from = selected.current;
+    // A value nobody typed, as when the browser fills it in, comes without a word of what was selected.
+    const isGiven = !composing && (type === undefined || type === "insertReplacementText");
+    const from = selected.current ?? (isGiven ? { start: 0, end: written.text.length } : null);
     selected.current = null;
     // Written over while it's being composed, a word comes again whole behind what's there.
     setDraft(isComposing ? el.value : null);
     if (el.value === written.text) return;
     const isRange = from !== null && from.start !== from.end;
-    const edit = editOf(written, el.value, el.selectionStart ?? el.value.length, isRange ? null : erasedBy(type));
-    const isWord = isComposing && past.current.run?.kind === "word";
+    const edit =
+      (isRange && !composing ? editOver(written, el.value, from) : null) ??
+      editOf(written, el.value, el.selectionStart ?? el.value.length, isRange ? null : erasedBy(type));
+    const isWord = composing !== undefined && past.current.run?.kind === "word";
     const at = isWord ? past.current.run?.caret : from && !isRange ? countBefore(written, from.start) : undefined;
     const count = onEdit(edit);
     past.current = remember(
       past.current,
       { state, caret: at ?? edit.end },
-      isComposing ? "word" : kindOf(edit, isRange),
+      // Writing the word with our marks in it is no edit of its own.
+      isComposing || isWord ? "word" : kindOf(edit, isRange),
       count,
     );
+    if (composing === "done") past.current = { ...past.current, run: null };
     if (isComposing) return;
     caret.current = count;
     redraw();
@@ -156,10 +178,10 @@ export function useTypedText<T>(input: RefObject<HTMLInputElement | null>, optio
       // Dragged from one place in it to another: the browser has yet to put it down.
       const isHeld = (isComposing === true && isOnTheWay(el.value)) || inputType === "deleteByDrag";
       if (isHeld) setDraft(el.value);
-      else take(el, inputType, isComposing);
+      else take(el, inputType, isComposing === true ? "still" : undefined);
     },
-    onCompositionEnd: (event) => take(event.currentTarget, undefined),
-    onDragEnd: (event) => take(event.currentTarget, undefined),
+    onCompositionEnd: (event) => take(event.currentTarget, undefined, "done"),
+    onDragEnd: (event) => take(event.currentTarget, "deleteByDrag"),
     onKeyDown: (event) => {
       if (event.altKey || !(event.ctrlKey || event.metaKey)) return;
       const key = event.key.toLowerCase();

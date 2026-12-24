@@ -6,8 +6,8 @@ export interface MaskedFieldLabels {
   required: string;
   /** What it says when only part of it is filled in. Default "This isn't finished yet." */
   incomplete: string;
-  /** Said to screen readers when a character isn't taken. Default "x doesn't fit here". */
-  refused: (character: string) => string;
+  /** Said to screen readers when a character, or a whole value, isn't taken. Default "x doesn't fit here". */
+  refused: (text: string) => string;
 }
 
 /** What the mask has made of what was typed. */
@@ -44,6 +44,16 @@ export interface MaskedFieldProps extends Omit<
    * character: "MM/YY" for "99/99". Default true.
    */
   guide?: boolean | string;
+  /**
+   * Puts zeros before a short group when its separator is typed or pasted: "1/" becomes "01/" in "99/99". For dates and
+   * times. Default false.
+   */
+  pad?: boolean;
+  /**
+   * Rewrites a value that arrives whole, pasted or filled in by the browser, before it meets the mask: "12/2027" as
+   * "12/27". One that doesn't fit the mask is refused, never cut short.
+   */
+  read?: (text: string) => string;
   /** What the form is sent: only what was typed, or the text as it's shown. Default "plain". */
   submit?: "plain" | "shown";
   /** Which kind of field it is to the browser. Default "text". */

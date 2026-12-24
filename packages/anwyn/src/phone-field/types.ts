@@ -18,6 +18,8 @@ export interface PhoneFieldLabels {
   long: string;
   /** What it says of one from a country that isn't among `countries`. Default "Numbers from there can't be used here." */
   elsewhere: string;
+  /** Said to screen readers when typing or pasting has changed the country. Default "Country: Norway +47". */
+  changed: (country: string) => string;
   /** Said to screen readers when a character isn't taken. Default "x doesn't fit here". */
   refused: (character: string) => string;
 }

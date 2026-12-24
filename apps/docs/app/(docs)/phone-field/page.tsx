@@ -27,6 +27,11 @@ export default function Page() {
         countries share a code, the first digits tell them apart if they can: +1 506 is Canada.
       </p>
       <p className={p}>
+        Of two numbers pasted together the first is taken, and an extension is left out. A code without its plus is
+        understood if that&apos;s the only way it makes a number. In Germany, whose numbers have many lengths,{" "}
+        <C>4915112345678</C> makes one either way, so it stays as it was typed: put a plus before it.
+      </p>
+      <p className={p}>
         The two letters open a list of countries, found by name, by code, or by a whole number. They aren&apos;t flags,
         because Windows doesn&apos;t draw those.
       </p>
@@ -49,6 +54,10 @@ import "anwyn/phone-field.css";
         take numbers from a few countries only:
       </p>
       <Code>{`<PhoneField label="Mobile" country="NO" countries={["NO", "SE", "DK"]} />`}</Code>
+      <p className={p}>
+        A number from anywhere else is shown, but it can&apos;t be sent. That goes for countries that share a code too:
+        with <C>{`countries={["US"]}`}</C>, a Canadian number is turned down.
+      </p>
 
       <h2 className={h2}>Props</h2>
       <PropsTable
@@ -86,7 +95,7 @@ import "anwyn/phone-field.css";
               <>
                 The list&apos;s words: <C>country</C>, <C>search</C>, <C>empty</C>, <C>results(count)</C>. What it says
                 when something is wrong: <C>required</C>, <C>incomplete</C>, <C>long</C>, <C>elsewhere</C>,{" "}
-                <C>refused(character)</C>.
+                <C>refused(character)</C>. And what screen readers are told: <C>changed(country)</C>.
               </>
             ),
           },
@@ -117,9 +126,9 @@ import "anwyn/phone-field.css";
         The number is an ordinary field of the kind <C>tel</C>, so a phone brings up its number keys and a browser can
         fill it in. The button reads the country&apos;s name and code. It opens with a press or an arrow key; type to
         search, go through the countries with the arrows, Page Up and Page Down, choose with Enter, leave with Escape.
-        Tab goes on to the number. How many were found is spoken politely, and so is a character that isn&apos;t taken.
-        On a touch screen the list opens without the keyboard, which comes when you press the search. Numbers run from
-        left to right on every page.
+        Tab goes on to the number. How many were found is spoken politely, and so are a character that isn&apos;t taken
+        and a country that changes as you type or paste. On a touch screen the list opens without the keyboard, which
+        comes when you press the search. Numbers run from left to right on every page.
       </p>
 
       <h2 className={h2}>Reduced motion</h2>

@@ -4,6 +4,7 @@ import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
+import { Form } from "../form";
 import { PhoneField } from "./index";
 
 const box = (): HTMLInputElement => screen.getByLabelText<HTMLInputElement>("Phone");
@@ -64,6 +65,7 @@ describe("PhoneField", () => {
     type("+4722123456");
     assert.equal(button().getAttribute("aria-label"), "Country: Norway +47");
     assert.equal(box().value, "22 12 34 56");
+    assert.ok(screen.getByText("Country: Norway +47"), "said, since nobody sees it change");
     type("07400123456");
     assert.equal(sent(), "+4707400123456", "a Norwegian field takes it as it is");
   });
@@ -111,6 +113,22 @@ describe("PhoneField", () => {
     rerender(<PhoneField label="Phone" value="" />);
     assert.equal(box().value, "");
     assert.equal(button().getAttribute("aria-label"), "Country: Norway +47");
+  });
+
+  it("a Form that remembers doesn't keep one the app calls a secret", async () => {
+    sessionStorage.clear();
+    render(
+      <Form remember="phones" onSubmit={() => undefined}>
+        <PhoneField label="Phone" name="phone" country="GB" autoComplete="off" />
+        <input aria-label="Other" name="other" />
+      </Form>,
+    );
+    type("7400123456");
+    fireEvent.change(screen.getByLabelText("Other"), { target: { value: "kept" } });
+    await new Promise((later) => setTimeout(later, 600));
+    const kept = JSON.stringify(Object.entries(sessionStorage));
+    assert.match(kept, /kept/);
+    assert.doesNotMatch(kept, /7400/);
   });
 
   it("in a form: required, unfinished, too long, from elsewhere, reset", () => {

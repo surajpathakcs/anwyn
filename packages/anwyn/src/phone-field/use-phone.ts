@@ -6,7 +6,7 @@ import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { refuse } from "../internal/refuse";
 import type { Edit } from "../internal/typed-text";
 import { useTypedText } from "../internal/use-typed-text";
-import { countryFrom } from "./choices";
+import { countryFrom, nameOf } from "./choices";
 import {
   isComplete,
   isTooLong,
@@ -24,7 +24,7 @@ import type { PhoneFieldLabels, PhoneFieldProps } from "./types";
 
 type Options = Pick<
   PhoneFieldProps,
-  "value" | "defaultValue" | "onValueChange" | "country" | "countries" | "required"
+  "value" | "defaultValue" | "onValueChange" | "country" | "countries" | "required" | "locale"
 > & { labels: PhoneFieldLabels };
 
 interface Phone {
@@ -32,8 +32,8 @@ interface Phone {
   /** Whether the code stands before the field, and isn't still being typed in it. */
   isApart: boolean;
   field: ReturnType<typeof useTypedText>;
-  /** What was last turned away, to be said. `count` tells one from the next. */
-  refused: { char: string; count: number } | null;
+  /** What a screen reader has to be told: a new country, or what wasn't taken. `count` tells one from the next. */
+  news: { text: string; count: number } | null;
   held: Held;
   allowed: (country: Country) => boolean;
   pick: (id: string) => void;
@@ -66,7 +66,7 @@ export function usePhone(
 
   const [own, setOwn] = useState<Dialled>(() => read(given ?? defaultValue, from, allowed));
   const mine = own.chosen ? own : { ...own, chosen: from };
-  const [refused, setRefused] = useState<Phone["refused"]>(null);
+  const [news, setNews] = useState<Phone["news"]>(null);
   const isMine = given === undefined || valueOf(understand(mine, allowed)) === given;
   const dialled = isMine ? mine : read(given, mine.chosen, allowed);
   // The country stays when the app empties the field.
@@ -81,8 +81,11 @@ export function usePhone(
 
   const now = useLatest({ dialled, defaultValue, from, onValueChange: options.onValueChange });
   const told = useRef("");
+  /** The last country anyone saw there. */
+  const seen = useRef("");
   useIsoLayoutEffect(() => {
     told.current = `${country?.id ?? ""} ${value}`;
+    if (country) seen.current = country.id;
   });
 
   const wrong = wrongWith(dialled.typed, reading, required, labels);
@@ -110,15 +113,19 @@ export function usePhone(
     state: dialled,
     onEdit: (edit: Edit) => {
       const next = take(now.current.dialled, edit, allowed);
-      if (next.refused === null) setRefused(null);
-      else {
-        const char = next.refused;
+      const { country } = understand(next.dialled, allowed);
+      let text = "";
+      if (next.refused !== null) {
         refuse(box.current);
-        setRefused((last) => ({ char, count: (last?.count ?? 0) + 1 }));
+        text = labels.refused(next.refused);
+      } else if (country && seen.current && country.id !== seen.current) {
+        const locale = options.locale ?? (document.documentElement.lang || "en");
+        text = labels.changed(`${nameOf(country.id, locale)} +${country.code}`);
       }
+      if (text) setNews((last) => ({ text, count: (last?.count ?? 0) + 1 }));
       // Filled in by the browser, with nobody there to leave the field.
       const isLeft = input.current !== document.activeElement;
-      set(isLeft ? settle(next.dialled) : next.dialled);
+      set(isLeft ? settle(next.dialled, allowed) : next.dialled);
       return next.caret;
     },
     onRestore: set,
@@ -129,15 +136,15 @@ export function usePhone(
     country,
     isApart: reading.prefix === "",
     field,
-    refused,
+    news,
     held,
     allowed,
     pick: (id) => {
       const { dialled } = now.current;
       // Of a number from elsewhere, nothing would be right there.
-      const typed = understand(dialled, allowed).prefix ? "" : settle(dialled).typed;
+      const typed = understand(dialled, allowed).prefix ? "" : settle(dialled, allowed).typed;
       set({ chosen: id, isPicked: true, typed });
     },
-    settle: () => put(settle(now.current.dialled)),
+    settle: () => put(settle(now.current.dialled, allowed)),
   };
 }

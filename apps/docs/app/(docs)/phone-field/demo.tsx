@@ -13,7 +13,7 @@ export function PhoneFieldDemo() {
   const [copied, setCopied] = useState("");
   return (
     <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-5 rounded-3xl border p-5 sm:p-7"
+      className="border-rule mx-auto mt-12 grid max-w-md grid-cols-1 gap-5 rounded-3xl border p-[min(1.25rem,20px)] sm:p-7"
       onSubmit={(event) => event.preventDefault()}
     >
       <p className="text-foreground text-xl font-medium text-balance">In case the ferry is late</p>
@@ -29,7 +29,7 @@ export function PhoneFieldDemo() {
         }}
         hint="We only ring on the day you arrive"
       />
-      <div className="grid gap-2 text-sm">
+      <div className="grid grid-cols-1 gap-2 text-sm">
         <p className="text-muted">Copy one of these, and paste it in:</p>
         <ul className="flex flex-wrap gap-2">
           {EXAMPLES.map((number) => (
@@ -50,7 +50,7 @@ export function PhoneFieldDemo() {
           {copied ? `${copied} is copied.` : ""}
         </p>
         <p className="text-muted">
-          Sent as <span className="text-foreground tabular-nums">{value || "nothing yet"}</span>
+          Sent as <span className="text-foreground break-words tabular-nums">{value || "nothing yet"}</span>
           {value ? (about.complete ? ", complete" : ", not complete yet") : ""}
         </p>
       </div>

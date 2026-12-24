@@ -7,6 +7,9 @@ import "anwyn/masked-field.css";
 /** Whether MM/YY has a month that exists. */
 const isMonth = (expiry: string) => Number(expiry.slice(0, 2)) >= 1 && Number(expiry.slice(0, 2)) <= 12;
 
+/** A year of four digits as its last two: 12/2027 as 12/27. */
+const shortYear = (text: string) => text.replace(/(\d)\D*20(\d\d)\s*$/, "$1/$2");
+
 export function MaskedFieldDemo() {
   const [reference, setReference] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +34,8 @@ export function MaskedFieldDemo() {
           name="expiry"
           mask="99/99"
           guide="MM/YY"
+          pad
+          read={shortYear}
           autoComplete="cc-exp"
           hint="Month and year"
           error={error}

@@ -62,6 +62,54 @@ describe("masked field in a real browser", () => {
     await page.close();
   });
 
+  it("Ctrl and Delete goes on past a dash", { skip: process.platform === "darwin" }, async () => {
+    const { page, sort, keys } = await open();
+    await keys.type("123456");
+    await keys.press("Home");
+    for (let i = 0; i < 4; i++) await keys.press("Control+Delete");
+    assert.equal(await sort.inputValue(), "");
+    await page.close();
+  });
+
+  it("the guide can be read, and goes along when the text is longer than the field", async () => {
+    const { page, sort, keys } = await open({}, 70);
+    await keys.type("12345");
+    const apart = (): Promise<number> =>
+      page.evaluate(() => {
+        const input = document.querySelector<HTMLInputElement>(".anwyn-masked input");
+        const guide = document.querySelector(".anwyn-masked-guide");
+        return Math.abs((input?.scrollLeft ?? 0) - (guide?.scrollLeft ?? 0));
+      });
+    assert.ok((await sort.evaluate((el) => el.scrollLeft)) > 0, "it's longer than the field");
+    await eventually(async () => (await apart()) < 1, "together at the end");
+    await keys.press("Home");
+    await eventually(async () => (await apart()) < 1, "and at the start");
+    const contrast = (): Promise<number> =>
+      page.evaluate(() => {
+        const guide = document.querySelector<HTMLElement>(".anwyn-masked-guide");
+        const box = document.querySelector<HTMLElement>(".anwyn-masked-field");
+        if (!guide || !box) return 0;
+        const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const light = (...layers: string[]): number => {
+          if (!canvas) return 0;
+          for (const layer of ["#fff", ...layers]) {
+            canvas.fillStyle = layer;
+            canvas.fillRect(0, 0, 1, 1);
+          }
+          const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((part) => {
+            const c = part / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const bed = getComputedStyle(box).backgroundColor;
+        if (getComputedStyle(guide).opacity !== "1") return 0;
+        return (light(bed) + 0.05) / (light(bed, getComputedStyle(guide).color) + 0.05);
+      });
+    await eventually(async () => (await contrast()) >= 4.5, "dark enough to read");
+    await page.close();
+  });
+
   it("a phone that puts in whole words gets its letters once", { skip: engine !== "chrome" }, async () => {
     const { page, errors, keys } = await open();
     const reference = page.getByRole("textbox", { name: "Booking reference" });
@@ -109,6 +157,7 @@ describe("masked field in a real browser", () => {
       });
       assert.ok(Math.abs(end - next) < 1, `${end} and ${next}`);
       assert.equal(await sort.inputValue(), "12-3");
+      assert.equal(await sort.evaluate((el) => getComputedStyle(el).textAlign), dir ? "right" : "left");
       const spills = await page
         .locator(".anwyn-masked, .anwyn-masked-field")
         .evaluateAll((all) => all.filter((el) => el.scrollWidth > el.clientWidth).length);
