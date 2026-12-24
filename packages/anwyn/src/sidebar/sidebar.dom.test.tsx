@@ -120,8 +120,7 @@ describe("Sidebar", () => {
     const withChoice = [{ items: [{ id: "a", label: "Guests", onSelect: () => chosen++ }] }];
     const { unmount } = render(<Sidebar groups={withChoice} onOpenChange={(open) => heard.push(open)} />);
     const toggle = button(/Open menu/);
-    toggle.focus();
-    fireEvent.click(toggle);
+    fireEvent.click(toggle); // not focused, as in Safari on a Mac
     const drawer = screen.getByRole("dialog", { name: "Main" });
     assert.equal(document.documentElement.style.overflow, "hidden");
     await act(async () => {
