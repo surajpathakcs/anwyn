@@ -61,7 +61,7 @@ describe("ThemeSwitch", () => {
     assertClean();
   });
 
-  it("hears a press that the browser gave to the root because the page is pictured", async () => {
+  it("hears a press that the browser gave to something else because the page is pictured", async () => {
     const ends: (() => void)[] = [];
     Object.assign(document, {
       startViewTransition(change: () => void) {
@@ -69,17 +69,28 @@ describe("ThemeSwitch", () => {
         return { ready: Promise.resolve(), finished: new Promise<void>((resolve) => ends.push(resolve)) };
       },
     });
-    render(<Site />);
+    let behind = 0;
+    render(
+      <div onClick={(event) => (behind += Number(event.target === event.currentTarget))} data-testid="behind">
+        <Site />
+      </div>,
+    );
     fireEvent.click(screen.getByRole("switch"));
     fireEvent.click(root, { clientX: 50, clientY: 50 }); // beside the switch
     assert.equal(checked(), "true");
     fireEvent.click(root); // jsdom puts every box at 0 0
     assert.equal(checked(), "false");
     assert.equal(root.getAttribute("data-anwyn-night"), "lifts");
+    fireEvent.click(screen.getByTestId("behind"), { detail: 1 }); // Firefox
+    assert.equal(checked(), "true");
+    assert.equal(behind, 0);
+    fireEvent.click(screen.getByTestId("behind")); // a key, not a press
+    assert.equal(checked(), "true");
+    assert.equal(behind, 1);
     for (const end of ends) end();
     await new Promise((resolve) => setTimeout(resolve, 0));
     fireEvent.click(root);
-    assert.equal(checked(), "false");
+    assert.equal(checked(), "true");
   });
 
   it("skips the show with reduced motion, and does nothing if you prevent the click", () => {
