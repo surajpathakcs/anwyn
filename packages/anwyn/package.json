@@ -305,6 +305,16 @@
       "import": "./dist/activity.js"
     },
     "./activity.css": "./dist/activity.css",
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "import": "./dist/tree.js"
+    },
+    "./tree.css": "./dist/tree.css",
+    "./embed": {
+      "types": "./dist/embed.d.ts",
+      "import": "./dist/embed.js"
+    },
+    "./embed.css": "./dist/embed.css",
     "./counter": {
       "types": "./dist/counter.d.ts",
       "import": "./dist/counter.js"

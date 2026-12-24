@@ -7,9 +7,20 @@ export function Stage(): ReactNode {
     { id: "doing", title: "Doing", cards: ["Beds"] },
   ]);
   const [pressed, setPressed] = useState(0);
+  const [opened, setOpened] = useState("");
+  const write = (text: string, to: string): void =>
+    setColumns((now) => now.map((c) => (c.id === to ? { ...c, cards: [...c.cards, text] } : c)));
   return (
     <div style={{ minHeight: 300 }}>
-      <Board label="Jobs" columns={columns} onChange={setColumns} keyOf={String} nameOf={String}>
+      <Board
+        label="Jobs"
+        columns={columns}
+        onChange={setColumns}
+        onWrite={write}
+        onOpen={setOpened}
+        keyOf={String}
+        nameOf={String}
+      >
         {(card) => (
           <>
             <p style={{ margin: 0 }}>{card}</p>
@@ -20,6 +31,7 @@ export function Stage(): ReactNode {
         )}
       </Board>
       <output>{pressed}</output>
+      <p data-testid="opened">{opened}</p>
     </div>
   );
 }

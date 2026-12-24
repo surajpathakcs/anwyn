@@ -57,6 +57,8 @@ import { SidebarBlueprint } from "./sidebar";
 import { ApproachBlueprint } from "./approach";
 import { SidewaysBlueprint } from "./sideways";
 import { ActivityBlueprint } from "./activity";
+import { TreeBlueprint } from "./tree";
+import { EmbedBlueprint } from "./embed";
 import { TabsBlueprint } from "./tabs";
 import { InputBlueprint } from "./input";
 import { SelectBlueprint } from "./select";
@@ -116,6 +118,8 @@ export const drawings: Record<Slug, () => ReactElement> = {
   approach: ApproachBlueprint,
   sideways: SidewaysBlueprint,
   activity: ActivityBlueprint,
+  tree: TreeBlueprint,
+  embed: EmbedBlueprint,
   tabs: TabsBlueprint,
   counter: CounterBlueprint,
   bento: BentoBlueprint,

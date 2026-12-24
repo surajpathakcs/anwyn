@@ -30,6 +30,9 @@ export interface CodeSpec<C extends Controls> {
 
 const WIDTH = 80;
 
+/** A picture's address as the code shows it: the visitor's own has no address anyone else could use. */
+export const pictureInCode = (src: string): string => (src.startsWith("blob:") ? "/your-photo.jpg" : src);
+
 /** Words as they'd stand between two tags. */
 export const words = (text: string): string => (/[{}<>&]|^\s|\s$|^$/.test(text) ? `{${JSON.stringify(text)}}` : text);
 
@@ -71,7 +74,8 @@ export function toCode<C extends Controls>(
   );
   for (const [name, control] of Object.entries(spec.controls)) {
     const value = values[name];
-    if (control.prop !== false && value !== control.default) attributes.push(attribute(name, value));
+    if (control.prop === false || value === control.default) continue;
+    attributes.push(attribute(name, control.kind === "picture" ? pictureInCode(String(value)) : value));
   }
   if (Object.keys(colours).length > 0) attributes.push(`style={${literal(colours)} as React.CSSProperties}`);
 

@@ -43,7 +43,8 @@ export function press(start: Start, { lift, move, end }: PressHandlers): () => v
     window.getSelection()?.removeAllRanges();
     lift(x, y);
   };
-  const finish = (keep: boolean): void => {
+  /** `released`: the pointer is already up, so its click is on the way. */
+  const finish = (keep: boolean, released: boolean): void => {
     stop();
     if (!lifted) return;
     // The click that follows a drag is not a click on anything.
@@ -52,7 +53,22 @@ export function press(start: Start, { lift, move, end }: PressHandlers): () => v
       event.stopPropagation();
     };
     window.addEventListener("click", swallow, true);
-    setTimeout(() => window.removeEventListener("click", swallow, true), 0);
+    const allow = (): void => window.removeEventListener("click", swallow, true);
+    const later = (): void => {
+      window.removeEventListener("pointerdown", pressed, true);
+      window.removeEventListener("pointerup", later, true);
+      setTimeout(allow, 0);
+    };
+    // A new press means the old one's click is never coming.
+    const pressed = (): void => {
+      later();
+      allow();
+    };
+    if (released) later();
+    else {
+      window.addEventListener("pointerup", later, true);
+      window.addEventListener("pointerdown", pressed, true);
+    }
     end(keep);
   };
 
@@ -70,18 +86,18 @@ export function press(start: Start, { lift, move, end }: PressHandlers): () => v
     move(event.clientX, event.clientY);
   });
   const up = (keep: boolean) => (event: PointerEvent) => {
-    if (event.pointerId === start.pointerId) finish(keep);
+    if (event.pointerId === start.pointerId) finish(keep, true);
   };
   listen("pointerup", up(true));
   listen("pointercancel", up(false));
-  listen("blur", () => finish(false));
+  listen("blur", () => finish(false, false));
   listen(
     "keydown",
     (event) => {
       if (event.key !== "Escape" || !lifted) return;
       event.preventDefault();
       event.stopPropagation();
-      finish(false);
+      finish(false, false);
     },
     { capture: true },
   );

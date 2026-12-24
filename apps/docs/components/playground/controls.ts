@@ -34,7 +34,14 @@ export interface Text extends ControlOptions {
   maxLength: number;
 }
 
-export type Control = Range | Choice | Toggle | Text;
+/** A photograph: one of a few samples by its address, or the visitor's own by a blob: one. */
+export interface Picture extends ControlOptions {
+  kind: "picture";
+  default: string;
+  options: readonly { src: string; alt: string }[];
+}
+
+export type Control = Range | Choice | Toggle | Text | Picture;
 export type Controls = Readonly<Record<string, Control>>;
 
 /** The current value of every control, typed from the controls themselves. */
@@ -89,6 +96,16 @@ export const text = (value: string, maxLength: number, options: ControlOptions =
   default: value,
   maxLength,
   ...options,
+});
+
+export const picture = (
+  options: readonly [Picture["options"][number], ...Picture["options"][number][]],
+  rest: ControlOptions = {},
+): Picture => ({
+  kind: "picture",
+  default: options[0].src,
+  options,
+  ...rest,
 });
 
 export function defaultsOf<C extends Controls>(controls: C): Values<C> {

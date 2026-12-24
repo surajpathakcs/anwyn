@@ -1,5 +1,13 @@
 // The board's state and verbs: moving by key or pointer, and saying what happened.
-import { useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
+import {
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type RefObject,
+} from "react";
 import { flushSync } from "react-dom";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { createDrag, type Drag } from "./drag";
@@ -23,10 +31,11 @@ export interface CardHandlers {
   onPointerDown: (event: PointerEvent<HTMLLIElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLLIElement>) => void;
   onBlur: (event: FocusEvent<HTMLLIElement>) => void;
+  onClick: (event: MouseEvent<HTMLLIElement>) => void;
 }
 
 export function useBoard<T>(
-  props: Pick<BoardProps<T>, "columns" | "onChange" | "keyOf" | "nameOf">,
+  props: Pick<BoardProps<T>, "columns" | "onChange" | "onOpen" | "keyOf" | "nameOf">,
   say: Required<BoardWords>,
   track: RefObject<HTMLDivElement | null>,
   layer: RefObject<HTMLDivElement | null>,
@@ -102,14 +111,28 @@ export function useBoard<T>(
     tell(taken ? then : "refused", key);
   };
 
+  /** True for a press or key that belongs to something on the card. */
+  const onInner = (card: HTMLElement, target: EventTarget): boolean => {
+    const inner = (target as Element).closest(OWN);
+    return !card.contains(target as Node) || (inner !== null && card.contains(inner));
+  };
+
+  const open = (key: string): void => {
+    const { columns, onOpen, keyOf } = latest.current;
+    const at = find(columns, key, keyOf);
+    if (at) onOpen?.(columns[at.column].cards[at.index]);
+  };
+
   const onPointerDown = (event: PointerEvent<HTMLLIElement>): void => {
     const card = event.currentTarget;
-    const inner = (event.target as Element).closest(OWN);
-    if (event.button !== 0 || drag.current || (inner && card.contains(inner))) return;
+    if (event.button !== 0 || drag.current || onInner(card, event.target)) return;
     card.setAttribute("data-anwyn-pointed", "");
     off.current?.();
     off.current = press(event, {
       lift(x, y) {
+        // A card still being written is kept first, so that what gets measured holds.
+        const writing = document.activeElement;
+        if (writing instanceof HTMLTextAreaElement && writing.closest(".anwyn-board-writer")) writing.blur();
         if (!track.current || !flights.current || !card.isConnected) return;
         setLifted(null);
         drag.current = createDrag(track.current, card, flights.current, { x, y });
@@ -138,7 +161,12 @@ export function useBoard<T>(
     if (!at) return;
     const up = lifted?.key === key;
     if (event.key === " " || event.key === "Enter") {
-      if (!up && event.key === "Enter") return;
+      if (!up && event.key === "Enter") {
+        if (!latest.current.onOpen) return;
+        event.preventDefault();
+        if (!event.repeat) open(key);
+        return;
+      }
       event.preventDefault();
       setLifted(up ? null : { key, home: at });
       tell(up ? "dropped" : "lifted", key);
@@ -173,6 +201,12 @@ export function useBoard<T>(
     tell("dropped", key);
   };
 
-  const handlers: CardHandlers = { onPointerDown, onKeyDown, onBlur };
-  return { heard, lifted: lifted?.key, handlers };
+  // A drag's own click never gets here: press swallows it.
+  const onClick = (event: MouseEvent<HTMLLIElement>): void => {
+    const card = event.currentTarget;
+    if (!event.defaultPrevented && !onInner(card, event.target)) open(card.dataset.key ?? "");
+  };
+
+  const handlers: CardHandlers = { onPointerDown, onKeyDown, onBlur, onClick };
+  return { heard, announce: setHeard, lifted: lifted?.key, handlers };
 }

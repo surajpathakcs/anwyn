@@ -31,6 +31,8 @@ export interface BoardWords {
   card?: string;
   /** How to move a card, read with it. */
   help?: string;
+  /** Read after `help` when `onOpen` is given. */
+  openHelp?: string;
   /** Said when a card is lifted by key. */
   lifted?: (name: string, column: string, place: number, count: number) => string;
   /** Said as it moves by key. Default "Paint the gate, Doing, 2 of 4". */
@@ -51,6 +53,10 @@ export interface BoardWords {
   countName?: (count: number, limit?: number) => string;
   /** Shown in an empty column, unless you give `empty`. Default "Nothing here". */
   empty?: string;
+  /** Names the field a new card is written in, and lies in it. Default "What needs doing?". */
+  write?: string;
+  /** Said when a written card is kept. Default "Added to Doing: Paint the gate". */
+  added?: (text: string, column: string) => string;
 }
 
 export interface BoardProps<T> extends Omit<ComponentPropsWithRef<"div">, "children" | "onChange"> {
@@ -68,6 +74,13 @@ export interface BoardProps<T> extends Omit<ComponentPropsWithRef<"div">, "child
   label: string;
   /** Shows "Add" under each column, and is called with that column's id. */
   onAdd?: (column: string) => void;
+  /**
+   * Shows "Add" under each column, which opens an empty card to write on. Called with what was written, once for each
+   * line pasted. Wins over `onAdd`.
+   */
+  onWrite?: (text: string, column: string) => void;
+  /** Called when a card is pressed, or Enter is pressed on it. */
+  onOpen?: (card: T) => void;
   /** Shown in a column with no cards. Default: `words.empty`. */
   empty?: ReactNode;
   words?: BoardWords;

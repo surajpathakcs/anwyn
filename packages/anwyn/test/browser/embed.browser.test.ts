@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import type { Browser, Page } from "playwright-core";
+import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { startServer } from "./server";
+
+/** Stands in for their players: says it is 40 seconds in when asked, and ends when pressed. */
+const PLAYER = `<!doctype html><body style="margin:0;background:#333">
+<button style="width:100vw;height:100vh">end</button>
+<script>
+  const youtube = location.hostname.includes("youtube");
+  const say = (message) => parent.postMessage(JSON.stringify(message), "*");
+  addEventListener("message", () =>
+    say(youtube ? { event: "infoDelivery", info: { currentTime: 40 } } : { event: "timeupdate", data: { seconds: 40 } }));
+  document.querySelector("button").onclick = () =>
+    say(youtube ? { event: "onStateChange", info: 0 } : { event: "ended" });
+</script>`;
+
+describe("embed in a real browser", () => {
+  let browser: Browser;
+  let server: Awaited<ReturnType<typeof startServer>>;
+  before(async () => {
+    server = await startServer();
+    browser = await launch({ frameLimit: true });
+  });
+  after(async () => {
+    await browser.close();
+    await server.close();
+  });
+  const open = async (props: Record<string, unknown> = {}) => {
+    const page = await browser.newPage({ viewport: { width: 1000, height: 640 } });
+    const errors = watchErrors(page);
+    const asked: string[] = [];
+    await page.route(/^https:\/\/(www\.youtube-nocookie\.com|player\.vimeo\.com)\//, (route) => {
+      asked.push(route.request().url());
+      return route.fulfill({ contentType: "text/html", body: PLAYER });
+    });
+    await openHarness(page, server.url);
+    await mount(page, "embed", props);
+    await page.locator(".anwyn-embed").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    return { page, errors, asked };
+  };
+  const press = async (page: Page): Promise<void> => {
+    const still = page.getByRole("button", { name: /^Play Bunny/ });
+    await still.hover();
+    await still.click();
+    await page.frameLocator("iframe").getByRole("button", { name: "end" }).waitFor();
+    await eventually(() => page.locator(".anwyn-embed-film[data-anwyn-shown]").count().then(Boolean), "it loaded");
+    await eventually(
+      () => page.evaluate(() => document.getAnimations().every(({ id }) => id !== "anwyn-grow")),
+      "it has grown",
+    );
+  };
+  const gone = (page: Page): Promise<void> =>
+    eventually(async () => (await page.locator("dialog[open], iframe").count()) === 0, "it's gone");
+  /** The message from their frame takes a moment to arrive, and nothing shows that it has. */
+  const heard = (page: Page): Promise<unknown> =>
+    page.evaluate(
+      () => new Promise((resolve) => window.addEventListener("message", resolve, { once: true, capture: true })),
+    );
+
+  it("asks them for nothing until pressed, and carries on after Escape", async () => {
+    const { page, errors, asked } = await open();
+    assert.equal(asked.length, 0);
+    const home = await page.locator(".anwyn-embed-still").boundingBox();
+    const first = heard(page);
+    await press(page);
+    await first;
+    assert.equal(asked.length, 1);
+    await page.keyboard.press("Escape");
+    await gone(page);
+    assert.deepEqual(await page.locator(".anwyn-embed-still").boundingBox(), home);
+    await press(page);
+    assert.equal(new URL(asked[1]).searchParams.get("start"), "40");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("folds back on a press outside, and by itself at the end", async () => {
+    const { page } = await open({ src: "https://vimeo.com/123" });
+    await press(page);
+    await page.mouse.move(8, 320);
+    await page.mouse.click(8, 320);
+    await gone(page);
+    await press(page);
+    await page.frameLocator("iframe").getByRole("button", { name: "end" }).click();
+    await gone(page);
+    await page.getByRole("button", { name: "Play Bunny again" }).waitFor();
+    await page.close();
+  });
+
+  it("plays in its place when asked to", async () => {
+    const { page, errors } = await open({ open: "inline" });
+    const home = await page.locator(".anwyn-embed").boundingBox();
+    await press(page);
+    assert.equal(await page.locator("dialog").count(), 0);
+    assert.deepEqual(await page.locator("iframe").boundingBox(), home);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+});

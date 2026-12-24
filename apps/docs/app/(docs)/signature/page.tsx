@@ -24,6 +24,10 @@ export default function Page() {
         What you draw becomes a small SVG, cropped to the ink and drawn in <C>currentColor</C>. It can be typed instead,
         which also gives an SVG.
       </p>
+      <p className={p}>
+        An SVG is text, so a signature is a string of a few thousand characters: every curve of the ink, written down.
+        That is 5 to 30 KB, less than a small photo, and it stays sharp at any size. Keep it in a text column.
+      </p>
 
       <Blueprint slug="signature">One stroke: thin where the hand was quick, full where it was slow.</Blueprint>
 

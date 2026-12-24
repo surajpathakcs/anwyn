@@ -7,10 +7,12 @@ interface ColumnProps {
   words: Required<BoardWords>;
   empty: ReactNode;
   onAdd?: (column: string) => void;
+  /** The card being written here, in Add's place. */
+  writer: ReactNode;
   children: ReactNode;
 }
 
-export function Column({ column, titleId, words, empty, onAdd, children }: ColumnProps): ReactElement {
+export function Column({ column, titleId, words, empty, onAdd, writer, children }: ColumnProps): ReactElement {
   const count = column.cards.length;
   const { limit } = column;
   return (
@@ -30,9 +32,10 @@ export function Column({ column, titleId, words, empty, onAdd, children }: Colum
       </header>
       <ul className="anwyn-board-list" data-column={column.id} aria-labelledby={titleId}>
         {children}
-        {count === 0 ? <li className="anwyn-board-empty">{empty}</li> : null}
+        {count === 0 && !writer ? <li className="anwyn-board-empty">{empty}</li> : null}
+        {writer}
       </ul>
-      {onAdd ? (
+      {onAdd && !writer ? (
         <button
           type="button"
           className="anwyn-board-add"

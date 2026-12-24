@@ -51,6 +51,8 @@ import { Stage as SidebarStage } from "./sidebar.stage";
 import { Stage as ApproachStage } from "./approach.stage";
 import { Stage as SidewaysStage } from "./sideways.stage";
 import { Stage as ActivityStage } from "./activity.stage";
+import { Stage as TreeStage } from "./tree.stage";
+import { Stage as EmbedStage } from "./embed.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
@@ -204,6 +206,8 @@ const pieces = {
   approach: ApproachStage,
   sideways: SidewaysStage,
   activity: ActivityStage,
+  tree: TreeStage,
+  embed: EmbedStage,
   compare: CompareStage,
   carousel: CarouselStage,
   progress: ProgressStage,

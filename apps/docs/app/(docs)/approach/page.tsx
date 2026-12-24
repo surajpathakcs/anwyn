@@ -15,6 +15,7 @@ import {
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { ApproachDemo } from "./demo";
+import { ApproachPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "approach") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -41,6 +42,8 @@ export default function Page() {
       </p>
 
       <Blueprint slug="approach">The photo in the page, halfway open, and filling the window with its words.</Blueprint>
+
+      <ApproachPlayground />
 
       <h2 className={h2}>Install</h2>
       <Install slug="approach" />
@@ -115,7 +118,7 @@ import "anwyn/approach.css";
         The picture is at full width at once, with the title above it and the words below, and the section is no taller
         than what it holds. A video does not start by itself. Print and pages without scripts get the same.
       </p>
-      <PhotoCredits files={["p1018.jpg"]} />
+      <PhotoCredits files={["p1018.jpg", "p1015.jpg", "p29.jpg", "p1043.jpg"]} />
     </DocPage>
   );
 }

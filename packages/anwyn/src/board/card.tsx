@@ -7,17 +7,28 @@ interface CardProps {
   roleDescription: string;
   helpId: string;
   lifted: boolean;
+  opens: boolean;
   handlers: CardHandlers;
   children: ReactNode;
 }
 
-export function Card({ id, name, roleDescription, helpId, lifted, handlers, children }: CardProps): ReactElement {
+export function Card({
+  id,
+  name,
+  roleDescription,
+  helpId,
+  lifted,
+  opens,
+  handlers,
+  children,
+}: CardProps): ReactElement {
   return (
     <li
       {...handlers}
       className="anwyn-board-card"
       data-key={id}
       data-anwyn-lifted={lifted || undefined}
+      data-anwyn-opens={opens || undefined}
       tabIndex={0}
       aria-label={name}
       aria-roledescription={roleDescription}

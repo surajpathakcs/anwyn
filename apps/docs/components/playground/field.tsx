@@ -1,39 +1,8 @@
-import { useId, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactElement } from "react";
 import type { Choice, Colour, Control, Palette } from "./controls";
+import { PictureField } from "./picture-field";
+import { box, ring, Row } from "./row";
 import "./playground.css";
-
-const ring = "focus-visible:outline-2 focus-visible:outline-offset-2";
-const box = `rounded-full bg-foreground/[0.06] px-3.5 py-1.5 text-sm ${ring}`;
-
-/** `id` names the control the label is for; a group of several is named by the label's own id instead. */
-function Row({
-  id,
-  labelId,
-  label,
-  value,
-  children,
-}: {
-  id?: string;
-  labelId?: string;
-  label: string;
-  value?: string;
-  children: ReactNode;
-}): ReactElement {
-  const Label = id === undefined ? "span" : "label";
-  return (
-    <div className="flex min-h-11 items-center gap-4">
-      <Label id={labelId} htmlFor={id} className="w-20 shrink-0 text-sm text-muted">
-        {label}
-      </Label>
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-3">
-        {children}
-        {value === undefined ? null : (
-          <span className="w-16 shrink-0 whitespace-nowrap text-right text-sm tabular-nums text-muted">{value}</span>
-        )}
-      </div>
-    </div>
-  );
-}
 
 /** Longer than this altogether and a row of options no longer fits beside its label (characters). */
 const ROOM = 26;
@@ -117,6 +86,8 @@ export function Field({ name, control, value, onChange }: FieldProps): ReactElem
       );
     case "choice":
       return <ChoiceField label={label} control={control} value={String(value)} onChange={onChange} />;
+    case "picture":
+      return <PictureField label={label} control={control} value={String(value)} onChange={onChange} />;
     case "toggle":
       return (
         <Row id={id} label={label}>

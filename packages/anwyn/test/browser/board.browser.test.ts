@@ -76,4 +76,39 @@ describe("board in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  it("opens a card on a press, and not after carrying it", async () => {
+    const { page } = await open();
+    const opened = page.getByTestId("opened");
+    const title = page.locator('.anwyn-board-list [data-key="Gutter"] p');
+    await title.scrollIntoViewIfNeeded();
+    const box = await title.boundingBox();
+    assert.ok(box);
+    await carry(page, "Gutter", { x: box.x + 30, y: box.y + 4 });
+    await page.mouse.up();
+    await eventually(async () => (await inTheAir(page)) === 0, "the card landed");
+    assert.equal(await opened.textContent(), "");
+    await title.click();
+    assert.equal(await opened.textContent(), "Gutter");
+    await page.close();
+  });
+
+  it("writes cards at the foot of a column", async () => {
+    const { page, errors } = await open();
+    const add = page.getByRole("button", { name: "Add to To do" });
+    await add.scrollIntoViewIfNeeded();
+    await add.click();
+    await page.keyboard.type("Slates");
+    await page.keyboard.press("Shift+Enter");
+    await page.keyboard.type("for the shed");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("Wood");
+    await page.keyboard.press("Enter");
+    assert.deepEqual(await inColumn(page, "todo"), ["Gate", "Gutter", "Slates\nfor the shed", "Wood"]);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("textarea").count(), 0);
+    assert.ok(await add.evaluate((button) => button === document.activeElement));
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
 });

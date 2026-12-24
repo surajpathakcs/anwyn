@@ -4,6 +4,9 @@ import { useState } from "react";
 import { Signature, type SignatureValue } from "anwyn/signature";
 import "anwyn/signature.css";
 
+/** An ink drawing is plain ASCII, and a typed name nearly so: a character is a byte. */
+const sizeOf = (svg: string): string => `${Math.max(0.1, svg.length / 1000).toFixed(1)} KB`;
+
 export function SignatureDemo() {
   const [signature, setSignature] = useState<SignatureValue | null>(null);
   return (
@@ -17,7 +20,7 @@ export function SignatureDemo() {
       <Signature label="I will keep them" name="signature" required onChange={setSignature} />
       <div className="border-rule border-t pt-4 text-sm">
         <p className="text-muted">
-          {signature ? `As it would be stored, ${signature.svg.length} characters` : "Sign to see what is stored"}
+          {signature ? `What you would store: one SVG, ${sizeOf(signature.svg)}` : "Sign to see what is stored"}
         </p>
         {signature ? (
           <div

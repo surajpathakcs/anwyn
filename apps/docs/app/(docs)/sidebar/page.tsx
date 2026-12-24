@@ -16,6 +16,12 @@ export default function Page() {
 
       <SidebarDemo />
 
+      <p className="mt-3 text-sm">
+        <a href="/frames/sidebar" target="_blank" rel="noreferrer" className="text-muted hover:text-foreground">
+          Open it full screen<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+
       <h2 className={h2}>What it does</h2>
       <p className={p}>
         A column at the side of your app that folds to its icons, with Ctrl or Cmd and B or with your own button. One

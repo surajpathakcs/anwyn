@@ -29,7 +29,8 @@
     max-width: 100%;
     color: var(--anwyn-board-ink);
   }
-  .anwyn-board-card {
+  .anwyn-board-card,
+  .anwyn-board-writer {
     padding: 0.75em;
     border-radius: 0.75em;
     background: var(--anwyn-board-paper);
@@ -98,6 +99,42 @@
   overflow: hidden auto;
   list-style: none;
   scrollbar-width: thin;
+}
+
+.anwyn-board-card[data-anwyn-opens] {
+  cursor: pointer;
+}
+.anwyn-board-writer {
+  flex: none;
+  scroll-margin-block: 0.5em;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  box-shadow:
+    0 0 0 1px var(--anwyn-board-edge),
+    0 1px 2px var(--anwyn-board-edge);
+  list-style: none;
+}
+.anwyn-board-writer:focus-within {
+  outline: 2px solid var(--anwyn-board-ink);
+  outline-offset: -2px;
+}
+.anwyn-board-writer textarea {
+  display: block;
+  width: 100%;
+  max-height: 8.7em; /* six lines */
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+  resize: none;
+}
+.anwyn-board-writer textarea::placeholder {
+  color: var(--anwyn-board-quiet);
 }
 
 .anwyn-board-card {
@@ -236,6 +273,10 @@
   .anwyn-board-card {
     min-height: 44px;
   }
+  /* Under 16px a phone zooms in on the field. */
+  .anwyn-board-writer textarea {
+    font-size: max(1em, 16px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .anwyn-board-card,
@@ -251,7 +292,8 @@
 }
 @media (forced-colors: active) {
   .anwyn-board-column,
-  .anwyn-board-card {
+  .anwyn-board-card,
+  .anwyn-board-writer {
     border: 1px solid CanvasText;
   }
   .anwyn-board-column[data-anwyn-over],

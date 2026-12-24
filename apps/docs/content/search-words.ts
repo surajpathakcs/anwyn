@@ -50,6 +50,8 @@ export const searchWords: Record<Slug, string> = {
   approach: "hero scroll zoom expand image video reveal sticky full screen",
   sideways: "horizontal scroll pinned section story gallery sticky",
   activity: "heatmap calendar contributions github streak commits graph",
+  tree: "file tree folder explorer directory files nested navigation",
+  embed: "youtube vimeo video player iframe lite facade privacy",
   code: "syntax highlighter block snippet shiki prism diff copy terminal",
   panels: "photo gallery expanding image accordion hover rooms projects services",
   tabs: "segmented control switch panels",

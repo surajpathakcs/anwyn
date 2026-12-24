@@ -37,6 +37,12 @@ export default function Page() {
         Near an edge the board or a column scrolls. If you move a card to another column yourself, it glides there too.
       </p>
 
+      <p className={p}>
+        With <C>onWrite</C>, Add opens an empty card at the foot of the column. Enter keeps it and leaves a fresh one,
+        Shift with Enter makes a new line, and Escape closes it. Words left in it are kept. Pasting several lines makes
+        a card for each, up to 50. With <C>onOpen</C>, a press or Enter on a card calls it.
+      </p>
+
       <Blueprint slug="board">The others step aside by the height of the card in hand.</Blueprint>
 
       <h2 className={h2}>Install</h2>
@@ -61,6 +67,37 @@ const [columns, setColumns] = useState(spring);
         <C>onChange</C> gets the new columns and what moved. Leave <C>columns</C> as they were and the card goes back.
       </p>
 
+      <h2 className={h2}>Saving it</h2>
+      <p className={p}>
+        Board draws and moves cards. Where they are kept is yours. Change the screen at once, then put it back and say
+        so if the server refuses.
+      </p>
+      <Code>{`const [error, setError] = useState("");
+
+async function move(next, change) {
+  const before = columns;
+  setColumns(next);
+  setError("");
+  try {
+    const answer = await fetch("/api/cards/" + change.card, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ column: change.to, position: change.index }),
+    });
+    if (!answer.ok) throw new Error();
+  } catch {
+    setColumns(before);
+    setError("That move wasn't saved.");
+  }
+}
+
+<Board {...props} columns={columns} onChange={move} />
+<p role="alert">{error}</p>`}</Code>
+      <p className={p}>In a database, keep a column id and a position for each card.</p>
+      <p className={p}>
+        It isn&apos;t a project tool. People, comments and due dates are yours to draw, in <C>children</C>.
+      </p>
+
       <h2 className={h2}>Props</h2>
       <PropsTable
         rows={[
@@ -78,7 +115,19 @@ const [columns, setColumns] = useState(spring);
             name: "onAdd",
             type: "(column: string) => void",
             optional: true,
-            children: "Shows Add under each column.",
+            children: "Shows Add under each column, for opening something of your own.",
+          },
+          {
+            name: "onWrite",
+            type: "(text: string, column: string) => void",
+            optional: true,
+            children: "Add opens a card to write on. Wins over onAdd.",
+          },
+          {
+            name: "onOpen",
+            type: "(card) => void",
+            optional: true,
+            children: "Called on a press or Enter on a card.",
           },
           { name: "empty", type: "ReactNode", default: '"Nothing here"', children: "Shown in an empty column." },
           { name: "words", type: "BoardWords", optional: true, children: "What it says, for translating." },
@@ -117,7 +166,8 @@ const [columns, setColumns] = useState(spring);
       <p className={p}>
         Each card is one tab stop. The arrows go from card to card. Space lifts a card, the arrows then move it, space
         or enter puts it down and escape puts it back. Moving to another card or elsewhere puts it down where it is.
-        Each step is said politely, such as &quot;Paint the gate, Doing, 2 of 4&quot;, and focus stays with the card.
+        With <C>onOpen</C>, Enter opens a card that isn&apos;t lifted. Each step is said politely, such as &quot;Paint
+        the gate, Doing, 2 of 4&quot;, and focus stays with the card.
       </p>
 
       <h2 className={h2}>Reduced motion</h2>

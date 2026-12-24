@@ -235,6 +235,8 @@ import "anwyn/board.css";
 </Board>;
 ```
 
+Give it `onWrite(text, column)` and Add opens a card to write on. Give it `onOpen(card)` and a press or Enter opens one. Where cards are kept is yours.
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/board)
 
 ### Tour
@@ -319,6 +321,32 @@ import "anwyn/activity.css";
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/activity)
+
+### Tree
+
+Files and folders. A folder opens like a drawer, and with `onMove` anything can be dragged, or moved with Ctrl and the arrows.
+
+```tsx
+import { Tree } from "anwyn/tree";
+import "anwyn/tree.css";
+
+<Tree label="Files" items={files} onSelect={(file) => show(file.id)} onMove={setFiles} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/tree)
+
+### Embed
+
+A film from YouTube or Vimeo. Until someone presses play, none of their player is on your page.
+
+```tsx
+import { Embed } from "anwyn/embed";
+import "anwyn/embed.css";
+
+<Embed src="https://youtu.be/eRsGyueVLvQ" title="Sintel" poster="/sintel.jpg" />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/embed)
 
 ### Counter
 

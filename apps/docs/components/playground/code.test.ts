@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { source, toCode, words } from "./code";
-import { choice, defaultsOf, range, text, toggle } from "./controls";
+import { choice, defaultsOf, picture, range, text, toggle } from "./controls";
 
 const controls = {
   cell: range(6, 3, 24, 1),
@@ -58,6 +58,11 @@ describe("toCode", () => {
     const code = jsx(toCode(spec, start, vars));
     assert.ok(code.includes('  style={{\n    "--anwyn-letter-paper": "#ffffff",\n'), code);
     assert.ok(code.includes("\n  } as React.CSSProperties}\n/>"), code);
+  });
+  it("never prints the address of a picture of the visitor's own", () => {
+    const photo = { component: "Dust", entry: "dust", controls: { src: picture([{ src: "/a.jpg", alt: "A" }]) } };
+    assert.ok(jsx(toCode(photo, { src: "blob:http://x/1" }, {})).includes('src="/your-photo.jpg"'));
+    assert.ok(!jsx(toCode(photo, { src: "/a.jpg" }, {})).includes("src="));
   });
   it("prints source as it stands", () => {
     const code = jsx(toCode({ ...spec, fixed: () => ({ onClick: source("() => save()") }) }, start, {}));

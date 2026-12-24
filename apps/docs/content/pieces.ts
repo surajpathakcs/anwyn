@@ -50,6 +50,8 @@ export type Slug =
   | "approach"
   | "sideways"
   | "activity"
+  | "tree"
+  | "embed"
   | "counter"
   | "bento"
   | "sortable"
@@ -323,6 +325,16 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "activity",
     name: "Activity",
     blurb: "A year of days in small squares. The year comes in like a tide, and any day answers.",
+  },
+  {
+    slug: "tree",
+    name: "Tree",
+    blurb: "Files and folders that open in place. Walk it with the arrows, or drag a file to where it belongs.",
+  },
+  {
+    slug: "embed",
+    name: "Embed",
+    blurb: "A YouTube or Vimeo film that loads nothing until you press play, then grows from its picture.",
   },
   {
     slug: "counter",

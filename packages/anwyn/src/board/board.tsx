@@ -7,6 +7,8 @@ import { Column } from "./column";
 import { WORDS } from "./labels";
 import type { BoardProps, BoardWords } from "./types";
 import { useBoard } from "./use-board";
+import { useWrite } from "./use-write";
+import { Writer } from "./writer";
 
 /** Cards in columns. You carry a card, by mouse, finger or keys, and the board makes room. */
 export function Board<T>({
@@ -17,6 +19,8 @@ export function Board<T>({
   children,
   label,
   onAdd,
+  onWrite,
+  onOpen,
   empty,
   words,
   theme = "auto",
@@ -27,7 +31,13 @@ export function Board<T>({
   const id = useDomId("anwyn-board");
   const track = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
-  const { heard, lifted, handlers } = useBoard({ columns, onChange, keyOf, nameOf }, say, track, layer);
+  const { heard, announce, lifted, handlers } = useBoard(
+    { columns, onChange, onOpen, keyOf, nameOf },
+    say,
+    track,
+    layer,
+  );
+  const writing = useWrite({ columns, onWrite }, say, announce);
 
   return (
     <div role="group" aria-label={label} {...rest} className={cx("anwyn-board", className)} data-anwyn-theme={theme}>
@@ -39,7 +49,17 @@ export function Board<T>({
             titleId={`${id}-${c}`}
             words={say}
             empty={empty ?? say.empty}
-            onAdd={onAdd}
+            onAdd={onWrite ? writing.open : onAdd}
+            writer={
+              onWrite && writing.column === column.id ? (
+                <Writer
+                  label={say.write}
+                  count={column.cards.length}
+                  onKeep={(lines) => writing.keep(column.id, lines)}
+                  onClose={() => writing.close(column.id)}
+                />
+              ) : null
+            }
           >
             {column.cards.map((card) => (
               <Card
@@ -49,6 +69,7 @@ export function Board<T>({
                 roleDescription={say.card}
                 helpId={`${id}-help`}
                 lifted={lifted === keyOf(card)}
+                opens={onOpen !== undefined}
                 handlers={handlers}
               >
                 {children(card)}
@@ -60,7 +81,7 @@ export function Board<T>({
       {/* Filled by hand with the cards in the air. */}
       <div ref={layer} className="anwyn-board-layer" popover="manual" aria-hidden="true" />
       <span id={`${id}-help`} hidden>
-        {say.help}
+        {onOpen ? `${say.help} ${say.openHelp}` : say.help}
       </span>
       <span role="status" style={srOnly}>
         {heard}
