@@ -395,3 +395,52 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     blurb: "Wrap any element and its real measurements are drawn over it: size, padding and gaps.",
   },
 ];
+
+/** What nearly every app needs, in the order someone would try them. */
+const everyday: readonly Slug[] = [
+  "button",
+  "form",
+  "input",
+  "select",
+  "combobox",
+  "fields",
+  "choice",
+  "date-picker",
+  "dialog",
+  "toast",
+  "menu",
+  "tooltip",
+  "tabs",
+  "table",
+  "slider",
+  "upload",
+];
+
+/** Something to look at first, and to use once. */
+const showpieces: readonly Slug[] = [
+  "liquid",
+  "scene",
+  "rose",
+  "pond",
+  "dust",
+  "develop",
+  "letter",
+  "holo-card",
+  "sundial",
+  "reading-line",
+  "lit-text",
+  "anatomy",
+  "signature",
+];
+
+const those = (slugs: readonly Slug[]) => slugs.flatMap((slug) => pieces.filter((piece) => piece.slug === slug));
+
+/** Every piece once, the everyday ones first. */
+export const shelves = [
+  { name: "Every day", pieces: those(everyday) },
+  {
+    name: "Pages and apps",
+    pieces: pieces.filter(({ slug }) => !everyday.includes(slug) && !showpieces.includes(slug)),
+  },
+  { name: "Showpieces", pieces: those(showpieces) },
+];

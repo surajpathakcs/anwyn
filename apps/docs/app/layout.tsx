@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "Anwyn", template: "%s · Anwyn" },
-  description: "A tiny UI library of quiet, crafted effects for React, by Suraj Pathak.",
+  description: "Everyday UI for React that holds up when things go wrong. By Suraj Pathak.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
