@@ -5,6 +5,8 @@ export interface Heard {
   /** Where it is, in seconds. */
   at?: number;
   ended?: boolean;
+  playing?: boolean;
+  muted?: boolean;
   /** Vimeo says when it can be asked. */
   ready?: boolean;
 }
@@ -26,14 +28,20 @@ export function hear(provider: Provider, data: unknown): Heard | null {
   if (provider === "vimeo") {
     if (event === "ready") return { ready: true };
     if (event === "ended" || event === "finish") return { ended: true };
+    if (event === "play" || event === "pause") return { playing: event === "play" };
     const at = bag(message.data).seconds;
-    return event === "timeupdate" && typeof at === "number" ? { at } : null;
+    // Asked for "timeupdate", it answers with the older name.
+    return (event === "timeupdate" || event === "playProgress") && typeof at === "number" ? { at } : null;
   }
   if (event === "onStateChange") return info === 0 ? { ended: true } : null;
   if (event !== "infoDelivery") return null;
-  const { currentTime: at, playerState } = bag(info);
-  if (playerState === 0) return { ended: true };
-  return typeof at === "number" ? { at } : null;
+  const { currentTime: at, playerState: state, muted } = bag(info);
+  if (state === 0) return { ended: true };
+  const heard: Heard = {};
+  if (typeof at === "number") heard.at = at;
+  if (state === 1 || state === 2) heard.playing = state === 1;
+  if (typeof muted === "boolean") heard.muted = muted;
+  return Object.keys(heard).length > 0 ? heard : null;
 }
 
 /** Listens to one frame. Call `hello` once it has loaded. A player that never answers is left alone. */
@@ -41,13 +49,13 @@ export function listen(
   frame: HTMLIFrameElement,
   provider: Provider,
   on: (heard: Heard) => void,
-): { hello: () => void; dispose: () => void } {
+): { hello: () => void; tell: (message: object) => void; dispose: () => void } {
   const origin = ORIGINS[provider];
   let again: ReturnType<typeof setInterval> | undefined;
   const post = (message: object): void => frame.contentWindow?.postMessage(JSON.stringify(message), origin);
   const ask = (): void => {
     if (provider === "youtube") post({ event: "listening", id: 1, channel: "widget" });
-    else for (const value of ["timeupdate", "ended"]) post({ method: "addEventListener", value });
+    else for (const value of ["timeupdate", "play", "pause", "ended"]) post({ method: "addEventListener", value });
   };
   const stop = (): void => clearInterval(again);
   const onMessage = (event: MessageEvent): void => {
@@ -70,6 +78,7 @@ export function listen(
         if (++tries === 20) stop();
       }, 250);
     },
+    tell: post,
     dispose() {
       stop();
       window.removeEventListener("message", onMessage);

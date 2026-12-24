@@ -8,12 +8,18 @@ describe("embed messages", () => {
     assert.deepEqual(hear("youtube", '{"event":"infoDelivery","info":{"playerState":0}}'), { ended: true });
     assert.deepEqual(hear("youtube", '{"event":"onStateChange","info":0}'), { ended: true });
     assert.equal(hear("youtube", '{"event":"onStateChange","info":1}'), null);
+    assert.deepEqual(hear("youtube", { event: "infoDelivery", info: { playerState: 2, muted: true } }), {
+      playing: false,
+      muted: true,
+    });
   });
 
   it("reads Vimeo's", () => {
     assert.deepEqual(hear("vimeo", { event: "ready" }), { ready: true });
     assert.deepEqual(hear("vimeo", '{"event":"timeupdate","data":{"seconds":7}}'), { at: 7 });
+    assert.deepEqual(hear("vimeo", '{"event":"playProgress","data":{"seconds":0.196,"percent":0.001}}'), { at: 0.196 });
     assert.deepEqual(hear("vimeo", { event: "ended" }), { ended: true });
+    assert.deepEqual(hear("vimeo", { event: "pause" }), { playing: false });
   });
 
   it("ignores anything else", () => {

@@ -20,11 +20,11 @@ describe("tree in a real browser", () => {
     await server.close();
   });
 
-  const open = async (): Promise<{ page: Page; errors: () => string[] }> => {
+  const open = async (props: { many?: number } = {}): Promise<{ page: Page; errors: () => string[] }> => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
     await openHarness(page, server.url);
-    await mount(page, "tree", {}, { width: 320 });
+    await mount(page, "tree", props, { width: 320 });
     return { page, errors };
   };
 
@@ -73,6 +73,28 @@ describe("tree in a real browser", () => {
     await page.mouse.up();
     await eventually(async () => (await item(page, "home.html").getAttribute("aria-level")) === "2", "it moved in");
     assert.equal(await page.locator("[data-anwyn-carrying]").count(), 0);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("scrolls what it's in while a file is held near the edge", async () => {
+    const { page, errors } = await open({ many: 40 });
+    const frame = page.locator("[data-box]");
+    await frame.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const box = await frame.boundingBox();
+    assert.ok(box);
+    await rowOf(page, "home.html").hover();
+    await page.mouse.down();
+    await page.mouse.move(box.x + 80, box.y + box.height - 6, { steps: 6 });
+    const top = (): Promise<number> => frame.evaluate((el) => el.scrollTop);
+    await eventually(async () => (await top()) > 200, "it scrolled down");
+    await page.mouse.move(box.x + 80, box.y + 8, { steps: 6 });
+    await eventually(async () => (await top()) === 0, "and back up");
+    // Called off: it isn't moved, and letting go afterwards chooses nothing.
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    assert.equal(await page.locator("[aria-selected=true], [data-anwyn-carrying]").count(), 0);
+    assert.equal(await item(page, "home.html").getAttribute("aria-level"), "1");
     assert.deepEqual(errors(), []);
     await page.close();
   });

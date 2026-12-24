@@ -10,8 +10,9 @@ const PLAYER = `<!doctype html><body style="margin:0;background:#333">
 <script>
   const youtube = location.hostname.includes("youtube");
   const say = (message) => parent.postMessage(JSON.stringify(message), "*");
+  addEventListener("message", ({ data }) => (document.title += data));
   addEventListener("message", () =>
-    say(youtube ? { event: "infoDelivery", info: { currentTime: 40 } } : { event: "timeupdate", data: { seconds: 40 } }));
+    say(youtube ? { event: "infoDelivery", info: { currentTime: 40 } } : { event: "playProgress", data: { seconds: 40 } }));
   document.querySelector("button").onclick = () =>
     say(youtube ? { event: "onStateChange", info: 0 } : { event: "ended" });
 </script>`;
@@ -78,14 +79,42 @@ describe("embed in a real browser", () => {
 
   it("folds back on a press outside, and by itself at the end", async () => {
     const { page } = await open({ src: "https://vimeo.com/123" });
+    const first = heard(page);
     await press(page);
+    await first;
     await page.mouse.move(8, 320);
     await page.mouse.click(8, 320);
     await gone(page);
     await press(page);
+    assert.match((await page.locator("iframe").getAttribute("src")) ?? "", /#t=40s$/);
     await page.frameLocator("iframe").getByRole("button", { name: "end" }).click();
     await gone(page);
     await page.getByRole("button", { name: "Play Bunny again" }).waitFor();
+    await page.close();
+  });
+
+  it("keeps the keyboard after a press on their player, but not after Tab", async () => {
+    const { page, errors } = await open();
+    await press(page);
+    const inside = page.frameLocator("iframe").locator("body");
+    const holds = (selector: string): Promise<boolean> =>
+      page.evaluate((to) => document.activeElement?.matches(to) === true, selector);
+    await inside.evaluate((body) => (body.innerHTML = "their controls"));
+    await page.mouse.click(500, 320);
+    await eventually(() => holds(".anwyn-embed-film"), "the focus came back");
+    await page.keyboard.press("m");
+    const told = (): Promise<string> => inside.evaluate(() => document.title);
+    await eventually(async () => (await told()).includes('"func":"mute"'), "their player was told");
+    await inside.evaluate((body) => (body.innerHTML = "<button>theirs</button>"));
+    await page.keyboard.press("Tab");
+    await eventually(() => holds("iframe"), "Tab goes in");
+    await page.waitForTimeout(100); // nothing says that it stays
+    assert.ok(await holds("iframe"));
+    await page.keyboard.press("Shift+Tab");
+    await eventually(() => holds("button"), "and out again, to Close");
+    await page.keyboard.press("Escape");
+    await gone(page);
+    assert.deepEqual(errors(), []);
     await page.close();
   });
 

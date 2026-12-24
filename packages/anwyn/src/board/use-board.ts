@@ -9,11 +9,11 @@ import {
   type RefObject,
 } from "react";
 import { flushSync } from "react-dom";
+import { press } from "../internal/press";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { createDrag, type Drag } from "./drag";
 import { cardOf, createFlights, type Flights } from "./flight";
 import { find, moved, step, type Place } from "./landing";
-import { press } from "./press";
 import type { BoardProps, BoardWords } from "./types";
 
 /** Things on a card that keep their own presses. */

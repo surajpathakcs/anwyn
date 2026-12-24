@@ -49,6 +49,7 @@ export function Embed({
       provider={film.provider}
       title={title}
       poster={picture}
+      keeps={!inline}
       onHear={(heard) => player.hear(heard)}
     />
   ) : null;

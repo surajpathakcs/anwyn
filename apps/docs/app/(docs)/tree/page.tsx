@@ -35,7 +35,8 @@ export default function Page() {
       </p>
       <p className={p}>
         With <C>onMove</C>, things can be dragged: by mouse at once, by finger after a short hold. A line shows where it
-        would land, a folder lights up to take it, and resting on a closed folder opens it.
+        would land, a folder lights up to take it, and resting on a closed folder opens it. Near an edge, whatever the
+        tree is in scrolls.
       </p>
 
       <Blueprint slug="tree">The items slide out from under their folder.</Blueprint>

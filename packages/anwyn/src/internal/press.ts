@@ -1,6 +1,6 @@
-// Waits to see what a press on a card turns into: a click, a scroll or carrying it. No React.
+// Waits to see what a press on a thing turns into: a click, a scroll or carrying it. No React.
 
-/** A mouse takes the card after this far (px); a finger after holding this long (ms), if it stays this still (px). */
+/** A mouse takes the thing after this far (px); a finger after holding this long (ms), if it stays this still (px). */
 const SLOP = 5;
 const HOLD = 220;
 const STILL = 8;
@@ -11,7 +11,7 @@ export interface PressHandlers {
   end: (keep: boolean) => void;
 }
 
-interface Start {
+export interface PressStart {
   pointerId: number;
   pointerType: string;
   clientX: number;
@@ -19,7 +19,7 @@ interface Start {
 }
 
 /** Returns a way to call it off, leaving nothing behind. */
-export function press(start: Start, { lift, move, end }: PressHandlers): () => void {
+export function press(start: PressStart, { lift, move, end }: PressHandlers): () => void {
   const touch = start.pointerType === "touch";
   const added: (() => void)[] = [];
   // Removed one by one: each listener that goes on the window comes off it by name.

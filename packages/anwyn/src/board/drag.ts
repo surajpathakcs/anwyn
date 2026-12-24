@@ -1,17 +1,11 @@
 // One card carried by a pointer, from lifting it to letting go. Measures once, then moves only what changes. No React.
+import { createNudge, EDGE, edgeSpeed } from "../internal/edge-scroll";
 import { createLoop } from "../internal/loop";
 import { clamp, damp } from "../internal/math";
 import { prefersReducedMotion } from "../internal/media";
 import { createTrail } from "../internal/throw";
 import type { Flights, Point } from "./flight";
 import { landing, topsOf, type Lane, type Place } from "./landing";
-
-/** How near an edge a drag starts to scroll (px), and how fast at most (px/s). */
-const EDGE = 56;
-const SPEED = 900;
-
-const near = (at: number, start: number, end: number): number =>
-  clamp((at - (end - EDGE)) / EDGE) - clamp((start + EDGE - at) / EDGE);
 
 interface Column {
   el: HTMLElement;
@@ -113,31 +107,17 @@ export function createDrag(track: HTMLElement, card: HTMLElement, flights: Fligh
     open(at);
   };
 
+  const page = document.scrollingElement ?? document.documentElement;
+  const nudge = { track: createNudge(), list: createNudge() };
   const scroll = (dt: number): boolean => {
-    let scrolled = false;
-    const sideways = near(pointer.x, Math.max(0, view.left), Math.min(window.innerWidth, view.right));
-    if (sideways !== 0) {
-      const before = track.scrollLeft;
-      track.scrollBy({ left: sideways * SPEED * dt, behavior: "instant" });
-      scrolled = track.scrollLeft !== before;
-    }
+    const sideways = edgeSpeed(pointer.x, Math.max(0, view.left), Math.min(window.innerWidth, view.right));
+    const across = nudge.track(track, "x", sideways * dt);
     if (at) {
-      const column = columns[at.column];
-      const box = column.list.getBoundingClientRect();
-      const by = near(pointer.y, box.top, box.bottom) * SPEED * dt;
-      if (by !== 0) {
-        const before = column.list.scrollTop;
-        column.list.scrollTop += by;
-        if (column.list.scrollTop !== before) return true;
-      }
+      const { list } = columns[at.column];
+      const box = list.getBoundingClientRect();
+      if (nudge.list(list, "y", edgeSpeed(pointer.y, box.top, box.bottom) * dt)) return true;
     }
-    const by = near(pointer.y, 0, window.innerHeight) * SPEED * dt;
-    if (by !== 0) {
-      const before = window.scrollY;
-      window.scrollBy({ top: by, behavior: "instant" });
-      scrolled ||= window.scrollY !== before;
-    }
-    return scrolled;
+    return nudge.list(page, "y", edgeSpeed(pointer.y, 0, window.innerHeight) * dt) || across;
   };
 
   const loop = createLoop({

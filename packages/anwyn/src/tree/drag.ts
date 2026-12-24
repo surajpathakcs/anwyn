@@ -1,10 +1,9 @@
-// One press on a row, to see whether it becomes a drag, and the drag itself. No React.
+// Carrying a row: where it would land, what lights up, and what scrolls. No React.
+import { createLoop } from "../internal/loop";
+import { press, type PressStart } from "../internal/press";
+import { createEdgeScroll } from "./edge-scroll";
 import type { Place, Zone } from "./move";
 
-/** A mouse lifts after this far (px); a finger after holding this long (ms), if it stays this still (px). */
-const SLOP = 5;
-const HOLD = 220;
-const STILL = 8;
 /** Resting this long on a closed folder opens it (ms). */
 const REST = 600;
 
@@ -18,28 +17,11 @@ export interface DragHandlers {
   end: (place: Place | null) => void;
 }
 
-interface Start {
-  pointerId: number;
-  pointerType: string;
-  clientX: number;
-  clientY: number;
-}
-
-/** Returns a way to call it off, leaving nothing behind. */
-export function drag(root: HTMLElement, item: HTMLElement, start: Start, on: DragHandlers): () => void {
-  const touch = start.pointerType === "touch";
+/** Follows one press on a row, in case it becomes a drag. Returns a way to call it off, leaving nothing behind. */
+export function drag(root: HTMLElement, item: HTMLElement, start: PressStart, on: DragHandlers): () => void {
   const line = root.querySelector<HTMLElement>(".anwyn-tree-line");
-  const added: (() => void)[] = [];
-  const listen = <K extends keyof WindowEventMap>(
-    type: K,
-    act: (event: WindowEventMap[K]) => void,
-    options?: AddEventListenerOptions,
-  ): void => {
-    window.addEventListener(type, act, options);
-    added.push(() => window.removeEventListener(type, act, options));
-  };
-  let lifted = false;
-  let timer = 0;
+  let pointer = { x: start.clientX, y: start.clientY };
+  let scroll: ReturnType<typeof createEdgeScroll> | undefined;
   let resting = 0;
   let restingOn = "";
   let place: Place | null = null;
@@ -86,71 +68,42 @@ export function drag(root: HTMLElement, item: HTMLElement, start: Start, on: Dra
     if (rests) resting = window.setTimeout(() => on.rest(rests), REST);
   };
 
-  const stop = (): void => {
-    clearTimeout(timer);
+  const loop = createLoop({
+    step(dt) {
+      const scrolled = scroll?.(pointer.y, dt) ?? false;
+      // The rows went by under a pointer that didn't move.
+      if (scrolled) over(pointer.x, pointer.y);
+      return scrolled;
+    },
+  });
+  const tidy = (): void => {
+    loop.dispose();
     clearTimeout(resting);
-    for (const remove of added.splice(0)) remove();
     item.removeAttribute("data-anwyn-carried");
     root.removeAttribute("data-anwyn-carrying");
     show(null, "before");
   };
-  const take = (): void => {
-    lifted = true;
-    window.getSelection()?.removeAllRanges();
-    item.setAttribute("data-anwyn-carried", "");
-    root.setAttribute("data-anwyn-carrying", "");
-    on.lift();
-  };
-  const finish = (keep: boolean): void => {
-    stop();
-    if (!lifted) return;
-    // The click that follows a drag is not a click on anything.
-    const swallow = (event: Event): void => {
-      event.preventDefault();
-      event.stopPropagation();
-    };
-    window.addEventListener("click", swallow, true);
-    setTimeout(() => window.removeEventListener("click", swallow, true), 0);
-    on.end(keep ? place : null);
-  };
 
-  listen("pointermove", (event) => {
-    if (event.pointerId !== start.pointerId) return;
-    if (!lifted) {
-      const far = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
-      if (touch) {
-        if (far > STILL) stop();
-        return;
-      }
-      if (far < SLOP) return;
-      take();
-    }
-    over(event.clientX, event.clientY);
-  });
-  const up = (keep: boolean) => (event: PointerEvent) => {
-    if (event.pointerId === start.pointerId) finish(keep);
-  };
-  listen("pointerup", up(true));
-  listen("pointercancel", up(false));
-  listen("blur", () => finish(false));
-  listen(
-    "keydown",
-    (event) => {
-      if (event.key !== "Escape" || !lifted) return;
-      event.preventDefault();
-      event.stopPropagation();
-      finish(false);
+  const letGo = press(start, {
+    lift() {
+      scroll = createEdgeScroll(root);
+      item.setAttribute("data-anwyn-carried", "");
+      root.setAttribute("data-anwyn-carrying", "");
+      on.lift();
     },
-    { capture: true },
-  );
-  const hold = (event: Event): void => {
-    if (lifted) event.preventDefault();
-  };
-  // Asked for before the finger's touch begins, or the browser won't let it stop the scrolling.
-  listen("touchmove", hold, { passive: false });
-  listen("contextmenu", hold);
-  listen("dragstart", (event) => event.preventDefault());
-  if (touch) timer = window.setTimeout(take, HOLD);
+    move(x, y) {
+      pointer = { x, y };
+      over(x, y);
+      loop.wake();
+    },
+    end(keep) {
+      tidy();
+      on.end(keep ? place : null);
+    },
+  });
 
-  return stop;
+  return () => {
+    letGo();
+    tidy();
+  };
 }

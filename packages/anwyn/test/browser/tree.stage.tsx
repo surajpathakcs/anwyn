@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Tree } from "../../dist/tree.js";
 
-export function Stage(): ReactNode {
+/** `many` files in a box that scrolls. */
+export function Stage({ many = 0 }: { many?: number }): ReactNode {
   const [items, setItems] = useState([
     {
       id: "rooms",
@@ -13,9 +14,10 @@ export function Stage(): ReactNode {
     },
     { id: "photos", name: "photos", items: [] },
     { id: "home", name: "home.html" },
+    ...Array.from({ length: many }, (_, i) => ({ id: `n${i}`, name: `note-${i}.md` })),
   ]);
   return (
-    <div style={{ minHeight: 300 }}>
+    <div data-box style={{ height: 300, overflow: "auto" }}>
       <Tree label="Files" items={items} onMove={setItems} />
     </div>
   );

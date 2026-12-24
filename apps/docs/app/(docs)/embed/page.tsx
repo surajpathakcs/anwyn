@@ -114,8 +114,12 @@ import "anwyn/embed.css";
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
         The picture is one button that says the film&apos;s name and length. Opened, it&apos;s a modal dialog, and the
-        focus returns to the picture. <C>Escape</C> closes it. Once the focus is inside their player, the keys are
-        theirs, and <C>Escape</C> no longer reaches the page: the close button is one <C>Shift</C> <C>Tab</C> away.
+        focus returns to the picture. <C>Escape</C> closes it, also after a press on their player: the keyboard stays
+        with the dialog, which passes on space, K, M, F and the left and right arrows.
+      </p>
+      <p className={p}>
+        Tab goes into their player, to its own buttons. There the keys are theirs, and <C>Escape</C> doesn&apos;t reach
+        the page until you Tab out again.
       </p>
 
       <h2 className={h2}>Reduced motion</h2>
