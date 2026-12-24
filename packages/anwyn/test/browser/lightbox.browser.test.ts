@@ -83,8 +83,10 @@ describe("lightbox in a real browser", () => {
     await page.mouse.move(x, y);
     await page.mouse.dblclick(x, y);
     assert.ok((await rest(page)).width > box.width * 2);
+    // From the top of the window to the bottom, further than it can go. Outside it, engines report the mouse differently.
+    await page.mouse.move(x, 10);
     await page.mouse.down();
-    await page.mouse.move(x, y + 2000, { steps: 4 });
+    await page.mouse.move(x, 690, { steps: 4 });
     await page.mouse.up();
     // Held to its edge: the top of the photo can't come below the top of the window.
     assert.ok(Math.abs((await rest(page)).y) < 1.5);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, screenshotBytes, untilAsleep, watchErrors } from "./helpers";
+import { engine, framesDuring, launch, mount, openHarness, screenshotBytes, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("dust in a real browser", () => {
@@ -100,7 +100,9 @@ describe("dust in a real browser", () => {
     const errors: string[] = [];
     page.on("console", (m) => {
       if (m.type() === "warning" && m.text().startsWith("[anwyn]")) warnings.push(m.text());
-      if (m.type() === "error") errors.push(m.text());
+      // Safari says this itself whenever pixels are refused, and there is no asking beforehand.
+      const own = engine === "webkit" && m.text().startsWith("Unable to get image data from canvas");
+      if (m.type() === "error" && !own) errors.push(m.text());
     });
     await mount(page, "dust", { src: `${other.url}/fixture.svg`, alt: "Fixture", loading: "eager" });
     await page.waitForTimeout(1500);

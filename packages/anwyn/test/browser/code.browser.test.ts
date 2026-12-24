@@ -106,14 +106,18 @@ describe("code in a real browser", () => {
 
   it("copies a selection exactly as it is", async () => {
     const { page } = await open();
-    const text = await page.evaluate(() => {
+    await page.evaluate(() => {
       const code = document.querySelector("code");
-      if (!code) return "";
-      window.getSelection()?.selectAllChildren(code);
-      const data = new DataTransfer();
-      code.dispatchEvent(new ClipboardEvent("copy", { clipboardData: data, bubbles: true, cancelable: true }));
-      return data.getData("text/plain");
+      if (code) window.getSelection()?.selectAllChildren(code);
+      // Last to hear of it. Read here and not from the clipboard, which other tests may be using.
+      window.addEventListener("copy", (event) => {
+        document.body.dataset.copied = event.clipboardData?.getData("text/plain");
+      });
     });
+    // The real key: Firefox gives a made-up copy event a clipboard of its own.
+    await page.keyboard.press("ControlOrMeta+c");
+    await page.waitForFunction(() => document.body.dataset.copied !== undefined);
+    const text = await page.evaluate(() => document.body.dataset.copied);
     assert.equal(text, "export function Send() {\n  return (\n    <button>Send</button>\n  );\n}");
     await page.close();
   });
