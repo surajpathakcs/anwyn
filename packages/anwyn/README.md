@@ -38,6 +38,8 @@ So does any CSS of your own. The parts inside a component, such as the rows of a
 }
 ```
 
+**Right to left?** Set the language as well as the direction, as in `<html lang="ar" dir="rtl">`. Next.js builds the styles to go by the language, so with `dir` alone some components won't turn round. Vite and others that build with Lightning CSS may do the same.
+
 ## Components
 
 ### Button
@@ -524,11 +526,25 @@ Type @ and the list opens where you're typing. A name goes in as one thing, and 
 
 Type or paste a number any way you like. It's written as its country writes it, and the caret stays put.
 
+```tsx
+import { PhoneField } from "anwyn/phone-field";
+import "anwyn/phone-field.css";
+
+<PhoneField label="Your phone number" name="phone" country="GB" favourites={["GB", "IE"]} />;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/phone-field)
 
 ### Masked field
 
 The shape of what's wanted, there to be filled in: a sort code, a reference, a date.
+
+```tsx
+import { MaskedField } from "anwyn/masked-field";
+import "anwyn/masked-field.css";
+
+<MaskedField label="Sort code" name="sort" mask="99-99-99" hint="Six digits" />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/masked-field)
 
@@ -536,17 +552,53 @@ The shape of what's wanted, there to be filled in: a sort code, a reference, a d
 
 Slide along the stars and they fill beneath your finger. Let go, and it's given.
 
+```tsx
+import { Rating } from "anwyn/rating";
+import "anwyn/rating.css";
+
+<Rating label="How was your stay?" name="stay" words={["Poor", "Fair", "Good", "Lovely", "Wonderful"]} />;
+<Rating readOnly label="Harbour House" value={4.3} />;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/rating)
 
 ### Toggle group
 
 The mark slides to what you chose. Where several can be on, neighbours join into one.
 
+```tsx
+import { Toggle, ToggleGroup } from "anwyn/toggle-group";
+import "anwyn/toggle-group.css";
+
+<ToggleGroup
+  label="Show"
+  defaultValue="week"
+  options={[
+    { value: "day", label: "Day" },
+    { value: "week", label: "Week" },
+  ]}
+/>;
+<ToggleGroup many label="Style" options={styles} value={on} onValueChange={setOn} />;
+<Toggle defaultPressed>Quiet hours</Toggle>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/toggle-group)
 
 ### Scroll area
 
 The browser's own scrolling, with a thin bar when you want one, and edges that show there's more.
+
+```tsx
+import { ScrollArea } from "anwyn/scroll-area";
+import "anwyn/scroll-area.css";
+
+<ScrollArea label="Guests" style={{ maxHeight: 320 }}>
+  <GuestList />
+</ScrollArea>;
+<ScrollArea label="Log" stickToEnd style={{ height: 240 }}>
+  {lines}
+</ScrollArea>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/scroll-area)
 

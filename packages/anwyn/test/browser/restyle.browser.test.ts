@@ -57,7 +57,9 @@ const roots: Record<string, string[]> = {
   "anwyn-pond": [],
   "anwyn-popover": [],
   "anwyn-resize": [],
+  "anwyn-rating": [],
   "anwyn-scene": [],
+  "anwyn-scroll": [],
   "anwyn-select": [],
   "anwyn-selection": [],
   "anwyn-sideways": [],
@@ -68,6 +70,8 @@ const roots: Record<string, string[]> = {
   "anwyn-swipe": [],
   "anwyn-theme": ["padding", "width", "radius", "background"],
   "anwyn-timeline": [],
+  "anwyn-toggle": [],
+  "anwyn-toggles": [],
   "anwyn-tree": [],
   "anwyn-video": [],
 };
