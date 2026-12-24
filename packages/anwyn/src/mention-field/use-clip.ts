@@ -5,6 +5,11 @@ import { typeOver, type useNote } from "./use-note";
 
 type Area = HTMLTextAreaElement;
 
+const plain = (text: string): string => text.replace(/\r\n?/g, "\n");
+
+/** What was last taken from a field on this page: a browser may keep only the plain text of it. */
+let last = { text: "", packed: "" };
+
 interface Clip {
   onCopy: (event: ClipboardEvent<Area>) => void;
   onCut: (event: ClipboardEvent<Area>) => void;
@@ -19,14 +24,16 @@ export function useClip(notes: ReturnType<typeof useNote>, triggers: readonly st
     const { selectionStart: start, selectionEnd: end } = el;
     const packed = pack(notes.note, start, end);
     if (packed === null) return false;
-    data.setData("text/plain", el.value.slice(start, end));
+    last = { text: el.value.slice(start, end), packed };
+    data.setData("text/plain", last.text);
     data.setData(TYPE, packed);
     return true;
   };
   /** The browser puts in the text itself, so it can be undone. */
   const get = (data: DataTransfer): void => {
-    const text = data.getData("text/plain").replace(/\r\n?/g, "\n");
-    notes.expect(unpack(data.getData(TYPE), text, triggers), text);
+    const text = plain(data.getData("text/plain"));
+    const packed = data.getData(TYPE) || (text === plain(last.text) ? last.packed : "");
+    notes.expect(unpack(packed, text, triggers), text);
   };
 
   return {
