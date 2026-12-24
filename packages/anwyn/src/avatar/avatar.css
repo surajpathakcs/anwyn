@@ -1,1 +1,479 @@
 @import "../internal/theme.css";
+
+/* Registered, so the whole row and the cuts in it move by one number, and it can turn back halfway. */
+@property --anwyn-avatar-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+/* Registered, so a script can read it in pixels. */
+@property --anwyn-avatar-step {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-avatar) {
+  /* Stone, for a name that isn't known. */
+  --anwyn-avatar-colour: #dfdbd2;
+  --anwyn-avatar-ink: #5d584e;
+  --anwyn-avatar-edge: rgb(38 36 33 / 0.1);
+  --anwyn-avatar-online: #4c8a60;
+  --anwyn-avatar-away: #b8842a;
+  --anwyn-avatar-busy: #b14c34;
+  --anwyn-avatar-offline: #8b867c;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #3d3a34;
+    --anwyn-avatar-ink: #c9c4b8;
+    --anwyn-avatar-edge: rgb(255 255 255 / 0.12);
+    --anwyn-avatar-online: #7fbd92;
+    --anwyn-avatar-away: #dcae5c;
+    --anwyn-avatar-busy: #e08a72;
+    --anwyn-avatar-offline: #8f8a80;
+  }
+}
+/* Moss, rust, slate, straw, heather, sea. */
+:where(.anwyn-avatar[data-anwyn-tint="0"]) {
+  --anwyn-avatar-colour: #d3decf;
+  --anwyn-avatar-ink: #3a5a43;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #2f4034;
+    --anwyn-avatar-ink: #b9d3bf;
+  }
+}
+:where(.anwyn-avatar[data-anwyn-tint="1"]) {
+  --anwyn-avatar-colour: #edd6ca;
+  --anwyn-avatar-ink: #843f2b;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #4d3127;
+    --anwyn-avatar-ink: #eabba9;
+  }
+}
+:where(.anwyn-avatar[data-anwyn-tint="2"]) {
+  --anwyn-avatar-colour: #d2dbe3;
+  --anwyn-avatar-ink: #3b5167;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #2d3a47;
+    --anwyn-avatar-ink: #b5c9da;
+  }
+}
+:where(.anwyn-avatar[data-anwyn-tint="3"]) {
+  --anwyn-avatar-colour: #ebdfbd;
+  --anwyn-avatar-ink: #6b5314;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #453a20;
+    --anwyn-avatar-ink: #e2cd92;
+  }
+}
+:where(.anwyn-avatar[data-anwyn-tint="4"]) {
+  --anwyn-avatar-colour: #e1d5e4;
+  --anwyn-avatar-ink: #674a75;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #40324a;
+    --anwyn-avatar-ink: #d3bede;
+  }
+}
+:where(.anwyn-avatar[data-anwyn-tint="5"]) {
+  --anwyn-avatar-colour: #cbdedc;
+  --anwyn-avatar-ink: #2d5957;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-colour: #263f3e;
+    --anwyn-avatar-ink: #a9d0cd;
+  }
+}
+
+/*
+ * The size is 2.5 times the font size, so text-4xl works; so does a width, as what's inside is measured against it.
+ * No font size of its own: a row of them is sized from the row.
+ */
+@layer base {
+  .anwyn-avatar {
+    position: relative;
+    display: inline-block;
+    width: 2.5em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--anwyn-avatar-colour);
+    color: var(--anwyn-avatar-ink);
+    vertical-align: middle;
+  }
+  .anwyn-avatar[data-anwyn-shape="square"] {
+    border-radius: 28%;
+  }
+}
+
+.anwyn-avatar {
+  --at: 0.8536;
+  flex: none;
+  box-sizing: border-box;
+  container-type: inline-size;
+  user-select: none;
+}
+.anwyn-avatar[data-anwyn-shape="square"] {
+  --at: 0.87;
+}
+/*
+ * The mark sits in a real hole, so it's right on any ground. One mask cuts the hole and draws the mark's shape in it:
+ * its hands or bar, taken out of (its disc, and all that's outside the hole). In parts of half the width, as Chrome
+ * takes sums only for a gradient's stops and not for its radius.
+ */
+.anwyn-avatar[data-anwyn-status] {
+  --x: var(--at);
+  --core: -1px;
+  --taken: linear-gradient(transparent 0 0);
+  --taken-size: auto;
+  --taken-at: 0 0;
+  mask-image:
+    var(--taken),
+    radial-gradient(
+      ellipse 50% 50% at calc(var(--x) * 100%) calc(var(--at) * 100%),
+      transparent calc(var(--core) - 0.5px),
+      #000 calc(var(--core) + 0.5px) 25.5%,
+      transparent calc(25.5% + 0.75px)
+    ),
+    radial-gradient(
+      ellipse 50% 50% at calc(var(--x) * 100%) calc(var(--at) * 100%),
+      transparent calc(25% + max(8%, 1.5px) - 0.5px),
+      #000 calc(25% + max(8%, 1.5px) + 0.5px)
+    );
+  mask-size: var(--taken-size), auto, auto;
+  mask-position:
+    var(--taken-at),
+    0 0,
+    0 0;
+  mask-repeat: no-repeat, repeat, repeat;
+  mask-composite: exclude, add;
+  /* A ring or a shadow you give it lies outside its box, and stays. */
+  mask-clip: no-clip;
+}
+.anwyn-avatar[data-anwyn-status]:dir(rtl) {
+  --x: calc(1 - var(--at));
+}
+/* A disc, a clock, a no-entry sign, a ring: told apart without their colours. A box of `w` with its middle at `x`. */
+.anwyn-avatar[data-anwyn-status="busy"] {
+  --taken: linear-gradient(#000 0 0);
+  --taken-size: 14% 4.6%;
+  --taken-at: calc((var(--x) - 0.07) / 0.86 * 100%) calc((var(--at) - 0.023) / 0.954 * 100%);
+}
+.anwyn-avatar[data-anwyn-status="away"] {
+  --taken: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  --taken-size: 3.4% 9.4%, 6% 3.4%;
+  --taken-at:
+    calc((var(--x) - 0.017) / 0.966 * 100%) calc((var(--at) - 0.077) / 0.906 * 100%),
+    calc((var(--x) + 0.017) / 0.94 * 100%) calc((var(--at) - 0.017) / 0.966 * 100%);
+  mask-repeat: no-repeat, no-repeat, repeat, repeat;
+  mask-composite: exclude, exclude, add;
+}
+.anwyn-avatar[data-anwyn-status="offline"] {
+  --core: 13%;
+}
+
+.anwyn-avatar-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.anwyn-avatar-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--anwyn-avatar-edge);
+}
+.anwyn-avatar-initials {
+  font-size: 38cqi;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+svg.anwyn-avatar-initials {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+.anwyn-avatar-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  opacity: 0;
+}
+.anwyn-avatar-photo:not([data-state="waiting"]) {
+  opacity: 1;
+}
+.anwyn-avatar-photo[data-state="arrived"] {
+  transition: opacity 360ms ease;
+}
+/* Gone once they're covered, or they'd be seen through a photo with a clear ground. */
+.anwyn-avatar-photo:not([data-state="waiting"]) + .anwyn-avatar-initials {
+  opacity: 0;
+}
+.anwyn-avatar-photo[data-state="arrived"] + .anwyn-avatar-initials {
+  transition: opacity 200ms ease 200ms;
+}
+@media (scripting: none) {
+  .anwyn-avatar-photo {
+    opacity: 1;
+  }
+}
+
+.anwyn-avatar-status {
+  position: absolute;
+  top: calc(var(--at) * 100%);
+  inset-inline-start: calc(var(--at) * 100%);
+  /* A little more than shows, for the mask to cut. */
+  width: 28%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--anwyn-avatar-online);
+  transition: background-color 200ms ease;
+}
+.anwyn-avatar-status:dir(rtl) {
+  translate: 50% -50%;
+}
+.anwyn-avatar[data-anwyn-status="away"] > .anwyn-avatar-status {
+  background: var(--anwyn-avatar-away);
+}
+.anwyn-avatar[data-anwyn-status="busy"] > .anwyn-avatar-status {
+  background: var(--anwyn-avatar-busy);
+}
+.anwyn-avatar[data-anwyn-status="offline"] > .anwyn-avatar-status {
+  background: var(--anwyn-avatar-offline);
+}
+
+/* A row of them */
+:where(.anwyn-avatar-group) {
+  --anwyn-avatar-bed: rgb(38 36 33 / 0.08);
+  --anwyn-avatar-quiet: #5d584e;
+  --anwyn-avatar-overlap: 0.55em;
+  --anwyn-avatar-gap: 0.15em;
+
+  @variant anwyn-dark {
+    --anwyn-avatar-bed: rgb(234 231 223 / 0.13);
+    --anwyn-avatar-quiet: #c9c4b8;
+  }
+}
+:where(.anwyn-avatar-group) {
+  --anwyn-avatar-step: calc(var(--anwyn-avatar-overlap) + var(--anwyn-avatar-gap));
+}
+@layer base {
+  .anwyn-avatar-group {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+}
+.anwyn-avatar-group {
+  --way: 1;
+  isolation: isolate;
+  transition: --anwyn-avatar-open 280ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.anwyn-avatar-group:dir(rtl) {
+  --way: -1;
+}
+@media (hover: hover) {
+  .anwyn-avatar-group:hover {
+    --anwyn-avatar-open: 1;
+    z-index: 1;
+    transition-duration: 440ms;
+    transition-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+}
+.anwyn-avatar-group[data-anwyn-spread],
+.anwyn-avatar-group:focus-visible {
+  --anwyn-avatar-open: 1;
+  z-index: 1;
+  transition-duration: 440ms;
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-avatar-group:has(:focus-visible) {
+  --anwyn-avatar-open: 1;
+  z-index: 1;
+  transition-duration: 440ms;
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.anwyn-avatar-place {
+  --moved: calc(var(--anwyn-avatar-open) * var(--anwyn-avatar-step));
+  position: relative;
+  z-index: calc(99 - var(--anwyn-avatar-n));
+  display: flex;
+  flex: none;
+  translate: calc(
+      var(--way) * (var(--anwyn-avatar-n) * var(--moved) - var(--anwyn-avatar-open) * var(--anwyn-avatar-back, 0px))
+    )
+    0;
+}
+/* Holds the pointer where the row has opened between two faces. */
+.anwyn-avatar-place + .anwyn-avatar-place::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  inset-inline-start: calc(-1 * var(--anwyn-avatar-gap) - 1px);
+  z-index: -1;
+}
+/*
+ * Each is cut round the one before it, wherever that one now is. All in parts of its own width, so it fits faces of
+ * another size too. The second cut is round the other's mark, if it has one.
+ */
+.anwyn-avatar-place + .anwyn-avatar-place {
+  --off: calc(100% - var(--anwyn-avatar-overlap) + var(--moved));
+  --round-face: radial-gradient(
+    ellipse 50% 50% at calc(50% - var(--way) * var(--off)) 50%,
+    transparent calc(100% + 0.09em - 0.5px),
+    #000 calc(100% + 0.09em + 0.5px)
+  );
+  --round-mark: linear-gradient(#000 0 0);
+  margin-inline-start: calc(-1 * var(--anwyn-avatar-overlap));
+  -webkit-mask-image: var(--round-mark), var(--round-face);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--round-mark), var(--round-face);
+  mask-composite: intersect;
+  mask-clip: no-clip;
+}
+.anwyn-avatar-place:has([data-anwyn-status]) + .anwyn-avatar-place {
+  --hole: calc(25% + max(8%, 1.5px));
+  --round-mark: radial-gradient(
+    ellipse 50% 50% at calc(50% - var(--way) * (var(--off) - 35.36%)) 85.36%,
+    transparent calc(var(--hole) - 0.5px),
+    #000 calc(var(--hole) + 0.5px)
+  );
+}
+/*
+ * A square's edge is a straight line and two corners, which lap over it by a pixel so no seam shows. Its mark never
+ * leaves its box.
+ */
+.anwyn-avatar-place:has([data-anwyn-shape="square"]) + .anwyn-avatar-place {
+  --edge: calc(var(--anwyn-avatar-overlap) - var(--moved));
+  --corner: 0.79em;
+  --side: left;
+  --near: 0%;
+  -webkit-mask: none;
+  mask-image:
+    linear-gradient(#000 0 0),
+    radial-gradient(
+      circle at var(--near) 100%,
+      transparent calc(var(--corner) - 0.5px),
+      #000 calc(var(--corner) + 0.5px)
+    ),
+    radial-gradient(circle at var(--near) 0%, transparent calc(var(--corner) - 0.5px), #000 calc(var(--corner) + 0.5px));
+  mask-size:
+    calc(100% - var(--edge) - 0.09em) 100%,
+    calc(var(--corner) + 1px) var(--corner),
+    calc(var(--corner) + 1px) var(--corner);
+  mask-position:
+    var(--side) calc(var(--edge) + 0.09em) top 0,
+    var(--side) calc(var(--edge) - 0.7em) top -0.09em,
+    var(--side) calc(var(--edge) - 0.7em) bottom -0.09em;
+  mask-repeat: no-repeat;
+  mask-composite: add;
+  mask-clip: border-box;
+}
+.anwyn-avatar-place:has([data-anwyn-shape="square"]) + .anwyn-avatar-place:dir(rtl) {
+  --side: right;
+  --near: 100%;
+}
+/* A ring round a link would be cut too. */
+.anwyn-avatar-place + .anwyn-avatar-place:has(:focus-visible) {
+  z-index: 100;
+  -webkit-mask: none;
+  mask: none;
+}
+.anwyn-avatar-place > a,
+.anwyn-avatar-place > button:not(.anwyn-avatar-more) {
+  display: flex;
+  border-radius: 50%;
+}
+
+.anwyn-avatar-more {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.5em;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anwyn-avatar-bed);
+  color: var(--anwyn-avatar-quiet);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-avatar-place:has([data-anwyn-shape="square"]) + .anwyn-avatar-place > .anwyn-avatar-more {
+  border-radius: 28%;
+}
+.anwyn-avatar-more > span {
+  /* "+5" is "+5" in a page that runs from right to left too. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 0.85em;
+  letter-spacing: -0.02em;
+}
+button.anwyn-avatar-more {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease;
+}
+button.anwyn-avatar-more:hover {
+  background: color-mix(in srgb, var(--anwyn-avatar-bed), var(--anwyn-avatar-quiet) 14%);
+}
+button.anwyn-avatar-more:active > span {
+  scale: 0.94;
+}
+.anwyn-avatar-group :is(a, button):focus-visible,
+.anwyn-avatar-group:focus-visible {
+  outline: 2px solid var(--anwyn-avatar-quiet);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  button.anwyn-avatar-more::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 44px);
+    translate: 0 -50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-avatar-group,
+  .anwyn-avatar-group:hover,
+  .anwyn-avatar-photo,
+  .anwyn-avatar-initials,
+  .anwyn-avatar-status {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-avatar-face::after,
+  .anwyn-avatar-more {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-avatar-status {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+}
