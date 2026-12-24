@@ -24,8 +24,8 @@ export default function Page() {
       </p>
       <p className={p}>
         Give back a promise and the mark goes ahead while the page loads, with a quiet light round it if that takes more
-        than a moment. If the page fails, the mark goes back to where it was. Pressed quickly, only the last page asked
-        for counts.
+        than a moment. If the page fails, the mark goes back to the last one that loaded. Pressed quickly, only the last
+        page asked for counts.
       </p>
 
       <Blueprint slug="pagination">On page 5 and on page 6. The cells stay, and the numbers move by one.</Blueprint>

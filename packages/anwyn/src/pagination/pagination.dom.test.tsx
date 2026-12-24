@@ -107,6 +107,50 @@ describe("Pagination", () => {
     assert.equal(screen.getByRole("status").textContent, "Page 4 didn't load");
   });
 
+  it("lets a new page from outside win over one on its way", async () => {
+    let fail = (): void => undefined;
+    const load = (): Promise<void> => new Promise((_, no) => (fail = () => no(new Error("no"))));
+    const { rerender } = render(<Pagination pages={40} page={1} onPageChange={load} />);
+    fireEvent.click(button("Next page"));
+    assert.equal(current(), "2");
+    rerender(<Pagination pages={40} page={9} onPageChange={load} />);
+    assert.equal(current(), "9");
+    assert.equal(screen.getByRole("navigation").getAttribute("aria-busy"), null);
+    await settle(fail);
+    assert.equal(current(), "9");
+    assert.equal(screen.getByRole("status").textContent, "", "nobody waits for page 2 any more");
+  });
+
+  it("stays on the last one asked for while earlier ones arrive outside", () => {
+    const load = (): Promise<void> => new Promise(() => undefined);
+    const { rerender } = render(<Pagination pages={40} page={1} onPageChange={load} />);
+    for (let i = 0; i < 3; i++) fireEvent.click(button("Next page"));
+    rerender(<Pagination pages={40} page={2} onPageChange={load} />);
+    assert.equal(current(), "4");
+  });
+
+  it("says only a page that's shown", () => {
+    const { rerender } = render(<Pagination pages={40} page={1} onPageChange={() => undefined} />);
+    fireEvent.click(button("Page 3"));
+    assert.equal(current(), "1");
+    assert.equal(screen.getByRole("status").textContent, "");
+    rerender(<Pagination pages={40} page={3} onPageChange={() => undefined} />);
+    assert.equal(screen.getByRole("status").textContent, "Page 3 of 40");
+  });
+
+  it("goes back to the last page that loaded", async () => {
+    const waiting: { done: () => void; fail: () => void }[] = [];
+    const load = (): Promise<void> =>
+      new Promise((done, no) => waiting.push({ done, fail: () => no(new Error("no")) }));
+    render(<Pagination pages={40} onPageChange={load} />);
+    fireEvent.click(button("Next page"));
+    fireEvent.click(button("Next page"));
+    await settle(waiting[0].done);
+    assert.equal(current(), "3", "still the one asked for");
+    await settle(waiting[1].fail);
+    assert.equal(current(), "2");
+  });
+
   it("follows a page kept outside while it loads", async () => {
     const App = (): ReactElement => {
       const [page, setPage] = useState(1);
