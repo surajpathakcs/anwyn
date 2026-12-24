@@ -169,6 +169,9 @@ describe("the animated buttons", () => {
     fireEvent.click(button(), { detail: 0 });
     await wait(0);
     assert.equal(at(), "0.0000");
+    // A key that's held down presses once: the browser makes no click of a key press that was prevented.
+    assert.equal(fireEvent.keyDown(button(), { key: "Enter" }), true);
+    assert.equal(fireEvent.keyDown(button(), { key: "Enter", repeat: true }), false);
     rerender(slide("busy"));
     fireEvent.click(button(), { detail: 0 });
     assert.equal(confirmed, 1);

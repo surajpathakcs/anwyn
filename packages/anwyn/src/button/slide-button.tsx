@@ -61,6 +61,10 @@ export function SlideButton({
       <Shell
         {...handlers}
         onClick={click}
+        onKeyDown={(event) => {
+          // Still held down from before: once is enough, or it would go straight through a failure.
+          if (event.repeat && event.key === "Enter") event.preventDefault();
+        }}
         theme={theme}
         state={shown}
         aria-label={children}
