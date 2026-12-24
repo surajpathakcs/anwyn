@@ -1,1 +1,332 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-pages) {
+  --anwyn-pages-colour: #262421;
+  --anwyn-pages-ink: #fbfaf6;
+  --anwyn-pages-quiet: #6a665e;
+  --anwyn-pages-bed: rgb(38 36 33 / 0.065);
+  --anwyn-pages-radius: 0.72em;
+
+  @variant anwyn-dark {
+    --anwyn-pages-colour: #eae7df;
+    --anwyn-pages-ink: #1b1a17;
+    --anwyn-pages-quiet: #a19d94;
+    --anwyn-pages-bed: rgb(234 231 223 / 0.09);
+  }
+}
+@layer base {
+  .anwyn-pages {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--anwyn-pages-colour);
+    font-size: 0.9375rem;
+  }
+}
+/* A cell holds the longest number there is, so no page is wider than another. */
+.anwyn-pages {
+  --cell: max(2.6em, calc(var(--anwyn-pages-digits) * 1ch + 1em));
+  --wide: calc((var(--anwyn-pages-count) + 2) * var(--cell));
+  /* It goes by its own room, and still asks for enough of it in a row of things. */
+  container-type: inline-size;
+  contain-intrinsic-inline-size: var(--wide);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-pages[data-anwyn-compact="always"] {
+  --wide: calc(5 * var(--cell) + 2em);
+}
+.anwyn-pages[data-anwyn-compact="never"] {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* Centred, but never past the start, where it couldn't be scrolled to. */
+.anwyn-pages[data-anwyn-compact="never"] > .anwyn-pages-row {
+  margin-inline: auto;
+}
+.anwyn-pages-row {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.anwyn-pages-list {
+  position: relative;
+  flex: none;
+  width: calc(var(--anwyn-pages-count) * var(--cell));
+}
+.anwyn-pages-list > ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-pages-list li {
+  flex: none;
+  width: var(--cell);
+  margin: 0;
+  padding: 0;
+}
+
+.anwyn-pages-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cell);
+  height: var(--cell);
+  max-height: 2.6em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anwyn-pages-radius);
+  background: none;
+  color: var(--anwyn-pages-quiet);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+/* What shows under the mouse is a little smaller than what can be pressed, so there's no seam between two. */
+.anwyn-pages-cell:not(input)::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: calc(var(--anwyn-pages-radius) - 2px);
+  background: var(--anwyn-pages-bed);
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    scale 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-pages-row {
+  isolation: isolate;
+}
+@media (hover: hover) {
+  .anwyn-pages-cell:not([aria-disabled], [aria-current]):hover {
+    color: var(--anwyn-pages-colour);
+  }
+  .anwyn-pages-cell:not([aria-disabled], [aria-current]):hover::before {
+    opacity: 1;
+  }
+}
+.anwyn-pages-cell:not([aria-disabled], [aria-current]):active::before {
+  opacity: 1;
+  scale: 0.92;
+  transition-duration: 60ms;
+}
+.anwyn-pages-cell:focus-visible {
+  outline: 2px solid var(--anwyn-pages-colour);
+  outline-offset: 0;
+  z-index: 1;
+}
+.anwyn-pages-cell[aria-current] {
+  color: var(--anwyn-pages-ink);
+  cursor: default;
+}
+.anwyn-pages-cell[aria-disabled] {
+  cursor: default;
+  opacity: 0.4;
+}
+.anwyn-pages-step {
+  flex: none;
+  color: var(--anwyn-pages-colour);
+}
+.anwyn-pages-step > svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.anwyn-pages-step:dir(rtl) > svg {
+  scale: -1 1;
+}
+
+/* The mark lies under the numbers, which change ink as they meet it. */
+.anwyn-pages-mark {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  width: var(--cell);
+  height: 100%;
+  translate: calc(var(--anwyn-pages-slot) * var(--cell)) 0;
+  pointer-events: none;
+  transition: translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-pages-mark:dir(rtl) {
+  translate: calc(var(--anwyn-pages-slot) * var(--cell) * -1) 0;
+}
+.anwyn-pages-mark::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(var(--anwyn-pages-radius) - 2px);
+  background: var(--anwyn-pages-colour);
+}
+
+/* On its way: a light goes round the edge. Not at once, since most pages come sooner than that. */
+@property --anwyn-pages-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.anwyn-pages-mark::after,
+.anwyn-pages-short::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: calc(var(--anwyn-pages-radius) + 1.5px);
+  background: conic-gradient(from var(--anwyn-pages-turn), transparent 35%, var(--anwyn-pages-colour) 95%, transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.anwyn-pages [data-anwyn-busy]::after {
+  opacity: 1;
+  transition: opacity 240ms ease 180ms;
+  animation: anwyn-pages-turn 1100ms linear infinite;
+}
+@keyframes anwyn-pages-turn {
+  to {
+    --anwyn-pages-turn: 360deg;
+  }
+}
+
+/* The fields: dots, until there's a hand on them. */
+input.anwyn-pages-cell {
+  display: block;
+  place-items: normal;
+  appearance: none;
+  outline-offset: -2px;
+  cursor: text;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+.anwyn-pages-gap {
+  caret-color: var(--anwyn-pages-colour);
+}
+.anwyn-pages-gap::placeholder {
+  color: var(--anwyn-pages-quiet);
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+.anwyn-pages-gap:focus::placeholder {
+  opacity: 0;
+}
+input.anwyn-pages-cell:is(:focus, :hover) {
+  background: var(--anwyn-pages-bed) content-box;
+  padding: 2px;
+  color: var(--anwyn-pages-colour);
+}
+input.anwyn-pages-cell:focus {
+  outline: 2px solid var(--anwyn-pages-colour);
+}
+
+/* Little room */
+.anwyn-pages-short {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  margin-inline: 0.25em;
+  padding-inline-end: 0.75em;
+  border-radius: var(--anwyn-pages-radius);
+  color: var(--anwyn-pages-quiet);
+  white-space: nowrap;
+}
+.anwyn-pages-now {
+  background: var(--anwyn-pages-bed);
+  color: var(--anwyn-pages-colour);
+}
+input.anwyn-pages-now:is(:focus, :hover) {
+  padding: 0;
+  background: var(--anwyn-pages-bed);
+}
+.anwyn-pages:is([data-anwyn-compact="always"], [data-anwyn-compact="auto"][data-anwyn-narrow]) {
+  .anwyn-pages-short {
+    display: flex;
+  }
+  /* Out of sight and out of reach, but still there to be measured. */
+  .anwyn-pages-list {
+    position: absolute;
+    visibility: hidden;
+  }
+}
+/* Its place isn't kept while it's away, or it would make the page wider. */
+.anwyn-pages:is([data-anwyn-compact="always"], [data-anwyn-narrow]:not([data-anwyn-compact="never"])) {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+/* Before it has been measured, a good guess, so a phone doesn't see it change. */
+@container (max-width: 26em) {
+  .anwyn-pages[data-anwyn-compact="auto"][data-anwyn-long]:not([data-anwyn-placed]) .anwyn-pages-short {
+    display: flex;
+  }
+  .anwyn-pages[data-anwyn-compact="auto"][data-anwyn-long]:not([data-anwyn-placed]) .anwyn-pages-list {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-pages {
+    --cell: max(2.6em, 44px, calc(var(--anwyn-pages-digits) * 1ch + 1em));
+  }
+  .anwyn-pages-cell {
+    max-height: max(2.6em, 44px);
+  }
+  /* A phone zooms in on a field with smaller letters than this. */
+  input.anwyn-pages-cell {
+    font-size: max(16px, 1em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-pages-mark,
+  .anwyn-pages-cell,
+  .anwyn-pages-cell::before,
+  .anwyn-pages-gap::placeholder {
+    transition: none;
+  }
+  .anwyn-pages-cell:active::before {
+    scale: none;
+  }
+  /* A still ring says the same. */
+  .anwyn-pages [data-anwyn-busy]::after {
+    animation: none;
+    background: var(--anwyn-pages-colour);
+    opacity: 0.5;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-pages-mark::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .anwyn-pages-page[aria-current] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .anwyn-pages-cell[aria-disabled] {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+@media print {
+  .anwyn-pages {
+    display: none;
+  }
+}
