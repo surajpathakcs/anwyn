@@ -55,11 +55,9 @@ describe("accordion in a real browser", () => {
     await page.getByRole("button", { name: "Dogs" }).focus();
     await page.keyboard.press("End");
     await page.keyboard.press("Enter");
-    await page.waitForTimeout(600);
-    assert.ok((await foldHeight(page, 2)) > 200);
+    await eventually(async () => (await foldHeight(page, 2)) > 200, "the last row opens");
     await page.keyboard.press("Space");
-    await page.waitForTimeout(600);
-    assert.equal(await foldHeight(page, 2), 0);
+    await eventually(async () => (await foldHeight(page, 2)) === 0, "the last row closes");
     assert.equal(await page.locator('[hidden="until-found"]').count(), 3);
     await page.close();
   });
