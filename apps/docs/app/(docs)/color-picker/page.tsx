@@ -23,8 +23,9 @@ export default function Page() {
         where it was when the colour goes grey or black.
       </p>
       <p className={p}>
-        Type a colour in any spelling: hex, rgb, hsl, oklch, or a name such as <C>tomato</C>. It&apos;s read on Enter
-        and when you leave. One that can&apos;t be read goes back with a nudge.
+        Type a colour in any spelling: hex, rgb, hsl, oklch, or a name such as <C>tomato</C>. It&apos;s read as you
+        type. What can&apos;t be read stays there with a nudge, and holds up the form until it&apos;s mended. Escape
+        brings back the colour from before.
       </p>
 
       <Blueprint slug="color-picker">Saturation across, brightness up, and the lens where they meet.</Blueprint>
@@ -47,8 +48,8 @@ import "anwyn/color-picker.css";
   onValueChange={setColour}
 />`}</Code>
       <p className={p}>
-        <C>onValueChange</C> is called while the colour is dragged, and <C>onValueCommitted</C> once it&apos;s let go.
-        Save in the second.
+        <C>onValueChange</C> is called while the colour is dragged or typed, and <C>onValueCommitted</C> once that is
+        done. Save in the second.
       </p>
 
       <h3 className={h3}>As a field</h3>
@@ -67,8 +68,8 @@ import "anwyn/color-picker.css";
       <h3 className={h3}>In a form</h3>
       <p className={p}>
         With a <C>name</C>, both are sent with the form and go back with it on a reset. A form hears of a colour once
-        it&apos;s let go. A field can be empty, with <C>defaultValue=&quot;&quot;</C> or by clearing it, unless
-        it&apos;s <C>required</C>.
+        it&apos;s let go, or as soon as what is typed can be read. A field can be empty, with{" "}
+        <C>defaultValue=&quot;&quot;</C> or by clearing it, unless it&apos;s <C>required</C>.
       </p>
 
       <h2 className={h2}>Props</h2>
@@ -87,13 +88,13 @@ import "anwyn/color-picker.css";
             name: "onValueChange",
             type: "(value: string) => void",
             optional: true,
-            children: "Called whenever it changes, also while it's dragged.",
+            children: "Called whenever it changes, also while it's dragged or typed.",
           },
           {
             name: "onValueCommitted",
             type: "(value: string) => void",
             optional: true,
-            children: "Called once it's let go.",
+            children: "Called once it's let go, or the typing is done.",
           },
           {
             name: "format",

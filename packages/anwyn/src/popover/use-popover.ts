@@ -1,8 +1,8 @@
 // Whether a panel is open, what opens and closes it, and where the focus goes.
 import { createContext, useContext, useEffect, useRef, useState, type RefObject } from "react";
+import { watchOutside } from "../internal/outside";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { hasLayer, stopsIn, takesText } from "./focus";
-import { watchOutside } from "./outside";
 import { stand } from "./stand";
 import type { PopoverProps } from "./types";
 

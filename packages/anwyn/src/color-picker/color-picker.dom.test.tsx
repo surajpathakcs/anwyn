@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode, createRef, useState, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { assertClean, resetStubs, resize } from "../../test/stubs";
+import { assertClean, intersect, resetStubs, resize } from "../../test/stubs";
 import { ColorField, ColorPicker, type ColorPickerProps } from "./index";
+
+const UNREAD = "That can't be read as a colour. Try one like #a8452f.";
 
 const slider = (name: string): HTMLInputElement => screen.getByRole("slider", { name });
 const typed = (name = "Door"): HTMLInputElement => screen.getByRole("textbox", { name });
@@ -118,7 +120,7 @@ describe("ColorPicker", () => {
     resetStubs(); // they can't see listeners that an AbortSignal took away
   });
 
-  it("reads what is typed in any spelling, and goes back from what it can't read", () => {
+  it("reads what is typed in any spelling, and keeps what it can't read", () => {
     const { commits, props } = heard();
     render(<ColorPicker label="Door" {...props} />);
     type(typed(), "hsl(120, 100%, 50%)");
@@ -126,12 +128,40 @@ describe("ColorPicker", () => {
     fireEvent.change(typed(), { target: { value: "0000ff" } });
     fireEvent.blur(typed());
     assert.equal(typed().value, "#0000ff");
-    type(typed(), "blurple");
-    assert.equal(typed().value, "#0000ff");
-    assert.equal(screen.getByRole("status").textContent, "That isn't a colour. Back to #0000ff");
-    type(typed(), "");
-    assert.equal(typed().value, "#0000ff");
     assert.deepEqual(commits, ["#00ff00", "#0000ff"]);
+    fireEvent.change(typed(), { target: { value: "blurple" } });
+    assert.equal(typed().validationMessage, UNREAD);
+    assert.equal(screen.getByRole("status").textContent, "", "nothing is said while they type");
+    fireEvent.blur(typed());
+    assert.equal(typed().value, "blurple");
+    assert.equal(screen.getByRole("status").textContent, UNREAD);
+    fireEvent.keyDown(typed(), { key: "Escape" });
+    assert.equal(typed().value, "#0000ff");
+    assert.equal(typed().validity.valid, true);
+    type(typed(), "");
+    assert.equal(typed().validity.valid, false);
+    assert.equal(commits.length, 2);
+  });
+
+  it("forgets what was typed once the colour comes from elsewhere", () => {
+    render(<ColorPicker label="Door" swatches={["#a8452f", "#ffffff"]} />);
+    for (const at of [0, 1]) {
+      type(typed(), "#12");
+      fireEvent.click(screen.getAllByRole("radio")[at]);
+      assert.equal(typed().value, ["#a8452f", "#ffffff"][at]);
+      assert.equal(typed().validity.valid, true);
+    }
+  });
+
+  it("takes the typing back on Escape", () => {
+    const { changes, commits, props } = heard();
+    render(<ColorPicker label="Door" defaultValue="#ff0000" {...props} />);
+    fireEvent.change(typed(), { target: { value: "#fff" } });
+    fireEvent.change(typed(), { target: { value: "#fff0" } });
+    fireEvent.change(typed(), { target: { value: "#fff00" } });
+    fireEvent.keyDown(typed(), { key: "Escape" });
+    assert.equal(typed().value, "#ff0000");
+    assert.deepEqual([changes, commits], [["#ffffff", "#ff0000"], []]);
   });
 
   it("writes in the format asked for, and leaves alpha out unless it's wanted", () => {
@@ -183,15 +213,50 @@ describe("ColorPicker", () => {
     type(typed(), "#112233");
     assert.equal(held(), "#112233");
     assert.deepEqual(told, ["door=#112233"]);
+    // As it's typed: the press on Save that ends the typing would come too late.
+    fireEvent.change(typed(), { target: { value: "#445566" } });
+    assert.equal(held(), "#445566");
+    assert.deepEqual(told, ["door=#112233", "door=#445566"]);
+    fireEvent.change(typed(), { target: { value: "#4455" } });
+    fireEvent.change(typed(), { target: { value: "#44556" } });
+    assert.equal(form.checkValidity(), false);
+    told.length = 0;
     act(() => form.reset());
     await waitFor(() => assert.equal(held(), "#a8452f"));
-    assert.equal(told.length, 1);
+    assert.equal(typed().value, "#a8452f");
+    assert.equal(form.checkValidity(), true);
+    assert.deepEqual(told, []);
   });
 
   it("can't be changed while it's disabled", () => {
     render(<ColorPicker label="Door" name="door" disabled swatches={["#fff"]} />);
     for (const el of [...screen.getAllByRole("slider"), typed(), screen.getByRole("radio")])
       assert.equal(el.matches(":disabled"), true);
+  });
+
+  it("can't be dragged in a disabled fieldset, and lets go when it's disabled", () => {
+    const { changes, commits, props } = heard();
+    const both = (disabled: boolean): ReactElement => (
+      <fieldset disabled={disabled}>
+        <ColorPicker label="Door" defaultValue="#ff0000" {...props} />
+      </fieldset>
+    );
+    const { container, rerender } = render(both(true));
+    const square = container.querySelector<HTMLElement>(".anwyn-color-square");
+    assert.ok(square);
+    resize(square, 100, 100);
+    const at = { pointerId: 1, buttons: 1, button: 0, clientX: 50, clientY: 50 };
+    fireEvent.pointerDown(square, at);
+    assert.deepEqual(changes, []);
+    rerender(both(false));
+    fireEvent.pointerDown(square, at);
+    assert.equal(changes.length, 1);
+    rerender(both(true));
+    fireEvent.pointerMove(window, { ...at, clientX: 90 });
+    fireEvent.pointerUp(window, at);
+    assert.equal(typed().value, "#ff0000");
+    assert.deepEqual(commits, []);
+    resetStubs(); // as above
   });
 
   it("opens beside its field, and gives the focus back", async () => {
@@ -207,6 +272,53 @@ describe("ColorPicker", () => {
     fireEvent.keyDown(slider("Saturation"), { key: "Escape" });
     await waitFor(() => assert.ok(screen.queryByRole("dialog") === null));
     assert.ok(document.activeElement === opener);
+  });
+
+  it("closes only the picker on Escape, with the focus in the text or nowhere", async () => {
+    const seen: boolean[] = [];
+    render(
+      <div onKeyDown={(event) => seen.push(event.defaultPrevented)}>
+        <ColorField label="Sign" />
+      </div>,
+    );
+    const isGone = (): Promise<void> => waitFor(() => assert.ok(screen.queryByRole("dialog") === null));
+    const opener = screen.getByRole("button", { name: "Choose: Sign" });
+    fireEvent.click(opener);
+    const field = typed("Sign");
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "#12" } });
+    fireEvent.keyDown(field, { key: "Escape" });
+    await isGone();
+    assert.ok(document.activeElement === field);
+    assert.equal(field.value, "#12");
+    assert.deepEqual(seen, [], "nothing around it hears of that one");
+
+    fireEvent.click(opener);
+    assert.equal(fireEvent.keyDown(document.body, { key: "Escape" }), false);
+    await isGone();
+    fireEvent.keyDown(opener, { key: "Escape" });
+    assert.deepEqual(seen, [false], "with nothing open it's for what is around it");
+  });
+
+  it("closes when its field leaves the view, or is disabled by a fieldset", async () => {
+    const both = (disabled: boolean): ReactElement => (
+      <fieldset disabled={disabled}>
+        <ColorField label="Sign" />
+      </fieldset>
+    );
+    const { container, rerender } = render(both(false));
+    const isGone = (): Promise<void> => waitFor(() => assert.ok(screen.queryByRole("dialog") === null));
+    const opener = screen.getByRole("button", { name: "Choose: Sign" });
+    const box = container.querySelector(".anwyn-color-box");
+    assert.ok(box);
+    fireEvent.click(opener);
+    act(() => intersect(box, true));
+    assert.ok(screen.getByRole("dialog"));
+    act(() => intersect(box, false));
+    await isGone();
+    fireEvent.click(opener);
+    rerender(both(true));
+    await isGone();
   });
 
   it("can be an empty field, unless it's required", () => {

@@ -1,11 +1,13 @@
 // Keeps an open panel beside its button, and says when to let it go. No React.
-import { subscribeScrollFrame } from "../internal/scroll";
-import { SPARE, place } from "./place";
+import { followAnchor, viewSize } from "../internal/follow-anchor";
+import { SPARE, place } from "../internal/place";
 import type { PopoverAlign, PopoverSide } from "./types";
 
 /** Between the button and the panel, in CSS pixels. */
 const GAP = 8;
 const WITH_ARROW = 12;
+/** With less room than this it lies over its button instead. */
+const LEAST = 160;
 
 export interface Stand {
   button: HTMLElement;
@@ -24,8 +26,7 @@ export function stand({ button, shell, panel, options, onAway }: Stand): () => v
   const set = (name: string, value: number): void => shell.style.setProperty(`--anwyn-popover-${name}`, `${value}px`);
 
   const lay = (): void => {
-    const page = document.documentElement;
-    const view = { width: page.clientWidth || window.innerWidth, height: page.clientHeight || window.innerHeight };
+    const view = viewSize();
     const { side, align, arrow } = options();
     if (room === Infinity) set("room", view.height - 2 * SPARE);
     set("view", view.width - 2 * SPARE);
@@ -39,6 +40,7 @@ export function stand({ button, shell, panel, options, onAway }: Stand): () => v
       side,
       align,
       gap: arrow ? WITH_ARROW : GAP,
+      least: LEAST,
       rtl: getComputedStyle(button).direction === "rtl",
     });
     room = spot.room;
@@ -53,30 +55,5 @@ export function stand({ button, shell, panel, options, onAway }: Stand): () => v
     if (arrow) shell.style.setProperty("--anwyn-popover-arrow-colour", getComputedStyle(panel).backgroundColor);
   };
 
-  lay();
-  const stopFollowing = subscribeScrollFrame(lay);
-  const sizes = new ResizeObserver(lay);
-  for (const el of [button, panel, document.body]) sizes.observe(el);
-
-  // It may start out of sight, when it's opened by the app. Only leaving counts.
-  let seen = false;
-  const sight = new IntersectionObserver((entries) => {
-    const inView = entries[entries.length - 1].isIntersecting;
-    if (seen && !inView && !isTyping(panel)) onAway();
-    seen = seen || inView;
-  });
-  sight.observe(button);
-
-  return () => {
-    stopFollowing();
-    sizes.disconnect();
-    sight.disconnect();
-  };
+  return followAnchor({ anchor: button, panel, lay, onAway });
 }
-
-/** A phone moves the page out of the way of its keyboard, and the button with it. */
-const isTyping = (panel: HTMLElement): boolean =>
-  window.matchMedia("(pointer: coarse)").matches &&
-  document.activeElement !== null &&
-  panel.contains(document.activeElement) &&
-  document.activeElement.matches("input, textarea, [contenteditable]");

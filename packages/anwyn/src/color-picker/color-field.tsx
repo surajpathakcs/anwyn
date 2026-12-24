@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactElement } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { FormValue } from "../internal/form-value";
@@ -33,6 +33,7 @@ export function ColorField({
   className,
   style,
   "aria-describedby": describedBy,
+  onKeyDown,
   ...rest
 }: ColorFieldProps): ReactElement {
   const id = useDomId("anwyn-color");
@@ -44,9 +45,22 @@ export function ColorField({
   const close = (): void => setPhase((now) => (now === "open" ? "leaving" : now));
   useNudge(box, error);
 
+  /** Closes only the picker, wherever in the field the focus is. */
+  const onEscape = (event: KeyboardEvent): void => {
+    if (event.key !== "Escape" || phase !== "open") return;
+    event.preventDefault();
+    event.stopPropagation(); // a dialog around it stays open
+    if (box.current?.contains(document.activeElement) === false) opener.current?.focus({ preventScroll: true });
+    close();
+  };
+
   return (
     <div
       {...rest}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (!event.defaultPrevented) onEscape(event);
+      }}
       className={cx("anwyn-color", "anwyn-color-field", className)}
       style={{ ...paint(state, against), ...style }}
       data-anwyn-theme={theme}
@@ -81,6 +95,7 @@ export function ColorField({
             labels={words}
             empties={{ needed: required ? words.required : "" }}
             disabled={disabled}
+            onKeyDown={onEscape}
           />
         </div>
         <Contrast state={state} against={against} labels={words} />

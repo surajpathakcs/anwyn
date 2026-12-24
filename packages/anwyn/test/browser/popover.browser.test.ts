@@ -91,6 +91,21 @@ describe("popover in a real browser", () => {
     await page.close();
   });
 
+  it("closes both on two quick Escapes, the inner one still on its way out", async () => {
+    const { page } = await open();
+    await button(page, "Rates").focus();
+    await page.keyboard.press("Enter");
+    await button(page, "Why?").focus();
+    await page.keyboard.press("Enter");
+    await panel(page, "Why").waitFor();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await gone(page, "Why");
+    await gone(page);
+    assert.equal(await isFocused(button(page, "Rates")), true);
+    await page.close();
+  });
+
   it("closes both on a press outside, which still does its work", async () => {
     const { page } = await open();
     await page.evaluate(() => window.scrollTo(0, 0));

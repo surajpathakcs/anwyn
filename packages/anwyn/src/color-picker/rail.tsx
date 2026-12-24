@@ -21,7 +21,6 @@ export function Rail({ kind, state, label, text, disabled }: RailProps): ReactEl
   const value = Math.round(kind === "hue" ? state.colour.h : state.colour.a * 100);
   const move = (to: number): void => state.change(kind === "hue" ? { h: to } : { a: to / 100 });
   const drag = useDrag({
-    disabled,
     onPlace: (x) => move(x * max),
     onEnd: state.commit,
     onCancel: state.undo,

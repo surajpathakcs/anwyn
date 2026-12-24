@@ -21,7 +21,6 @@ export function Square({ state, labels, name, disabled }: SquareProps): ReactEle
   const root = useRef<HTMLDivElement>(null);
   const [upright, setUpright] = useState(false);
   const drag = useDrag({
-    disabled,
     onPlace: (x, y) => state.change({ s: x, v: 1 - y }),
     onEnd: state.commit,
     onCancel: state.undo,

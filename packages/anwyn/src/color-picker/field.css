@@ -19,7 +19,7 @@
 .anwyn-color-box:focus-within:has(input:focus) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-color-ink);
 }
-.anwyn-color-box:is([data-anwyn-invalid], :has([aria-invalid="true"])) {
+.anwyn-color-box:is([data-anwyn-invalid], :has([aria-invalid="true"], [data-anwyn-unread])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-color-error);
 }
 .anwyn-color-open {

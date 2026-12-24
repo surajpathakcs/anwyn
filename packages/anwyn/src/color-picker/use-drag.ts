@@ -4,7 +4,6 @@ import { clamp } from "../internal/math";
 import { useFollow } from "../internal/use-follow";
 
 interface Options {
-  disabled: boolean;
   /** Where the pointer is, 0 to 1 from the left and from the top. */
   onPlace: (x: number, y: number) => void;
   onEnd: () => void;
@@ -20,7 +19,7 @@ export interface Drag {
   drop: () => boolean;
 }
 
-export function useDrag({ disabled, onPlace, onEnd, onCancel }: Options): Drag {
+export function useDrag({ onPlace, onEnd, onCancel }: Options): Drag {
   const follow = useFollow();
   const [heldBy, setHeldBy] = useState<Drag["heldBy"]>();
   const held = useRef(false);
@@ -39,9 +38,12 @@ export function useDrag({ disabled, onPlace, onEnd, onCancel }: Options): Drag {
       return true;
     },
     onPointerDown: (event) => {
-      if (disabled || event.button !== 0 || held.current) return;
-      event.preventDefault(); // or it would select the words around it, and take the focus from the thumb
       const pad = event.currentTarget;
+      const thumb = pad.querySelector<HTMLInputElement>('input[tabindex="0"]');
+      // By its own prop, or by a fieldset around it.
+      const isOff = (): boolean => thumb?.matches(":disabled") ?? false;
+      if (event.button !== 0 || held.current || isOff()) return;
+      event.preventDefault(); // or it would select the words around it, and take the focus from the thumb
       const lane = pad.querySelector("[data-anwyn-lane]") ?? pad;
       const box = lane.getBoundingClientRect();
       const place = (x: number, y: number): void =>
@@ -50,19 +52,23 @@ export function useDrag({ disabled, onPlace, onEnd, onCancel }: Options): Drag {
       held.current = true;
       setHeldBy(event.pointerType === "mouse" ? "mouse" : "finger");
       if ("setPointerCapture" in pad) pad.setPointerCapture(event.pointerId);
-      const thumb = pad.querySelector<HTMLInputElement>('input[tabindex="0"]');
       thumb?.setAttribute("data-anwyn-pointed", "");
       thumb?.focus({ preventScroll: true });
       place(event.clientX, event.clientY);
       follow(
         event.pointerId,
         (move) => {
-          if (held.current) place(move.clientX, move.clientY);
+          if (!held.current) return;
+          if (!isOff()) place(move.clientX, move.clientY);
+          else {
+            over();
+            onCancel();
+          }
         },
         (_, cancelled) => {
           if (!held.current) return;
           over();
-          if (cancelled) onCancel();
+          if (cancelled || isOff()) onCancel();
           else onEnd();
         },
       );

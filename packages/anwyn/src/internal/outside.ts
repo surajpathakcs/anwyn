@@ -4,7 +4,7 @@
 const STILL = 10;
 
 interface Outside {
-  /** The panel and its button. */
+  /** The panel and what it belongs to. */
   inside: () => (HTMLElement | null)[];
   /** Pressed, or the focus went there. */
   onLeave: () => void;

@@ -1,11 +1,11 @@
 // Where a panel goes beside its button, how tall it may be, and the point it grows from. Pure.
-import { clamp } from "../internal/math";
-import type { PopoverAlign, PopoverSide } from "./types";
+import { clamp } from "./math";
+
+export type Side = "top" | "bottom" | "left" | "right";
+export type Align = "start" | "center" | "end";
 
 /** The least room to the edge of the window, in CSS pixels. */
 export const SPARE = 8;
-/** With less room than this on either side, it lies over its button instead. */
-const LEAST = 160;
 /** How near a corner the arrow may come. */
 const CORNER = 18;
 
@@ -23,17 +23,19 @@ interface Measures {
   /** The panel, as tall as it would like to be. */
   size: Size;
   view: Size;
-  side: PopoverSide;
-  align: PopoverAlign;
+  side: Side;
+  align: Align;
   /** Between the button and the panel. */
   gap: number;
+  /** With less room than this above and below, it lies over its button instead. */
+  least: number;
   rtl: boolean;
 }
 
 export interface Place {
   left: number;
   top: number;
-  side: PopoverSide;
+  side: Side;
   /** The tallest it may be. Any more scrolls inside. */
   room: number;
   /** The middle of the button's edge, from the panel's own corner. */
@@ -44,8 +46,8 @@ export interface Place {
 
 const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
 
-function pick(side: PopoverSide, size: Size, room: Record<PopoverSide, number>): PopoverSide {
-  const fits = (to: PopoverSide): boolean => room[to] >= (to === "top" || to === "bottom" ? size.height : size.width);
+function pick(side: Side, size: Size, room: Record<Side, number>): Side {
+  const fits = (to: Side): boolean => room[to] >= (to === "top" || to === "bottom" ? size.height : size.width);
   const other = OPPOSITE[side];
   if (fits(side)) return side;
   if (side === "top" || side === "bottom") return room[other] > room[side] ? other : side;
@@ -54,7 +56,7 @@ function pick(side: PopoverSide, size: Size, room: Record<PopoverSide, number>):
   return pick("bottom", size, room);
 }
 
-export function place({ anchor, size, view, side, align, gap, rtl }: Measures): Place {
+export function place({ anchor, size, view, side, align, gap, least, rtl }: Measures): Place {
   const right = anchor.left + anchor.width;
   const bottom = anchor.top + anchor.height;
   const rooms = {
@@ -66,7 +68,7 @@ export function place({ anchor, size, view, side, align, gap, rtl }: Measures): 
   const to = pick(side, size, rooms);
   const upright = to === "top" || to === "bottom";
   const whole = Math.max(0, view.height - 2 * SPARE);
-  const room = Math.min(whole, upright ? Math.max(rooms[to], LEAST) : whole);
+  const room = Math.min(whole, upright ? Math.max(rooms[to], least) : whole);
   const width = size.width;
   const height = Math.min(size.height, room);
 

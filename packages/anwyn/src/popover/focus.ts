@@ -26,9 +26,13 @@ export const takesText = (el: HTMLElement): boolean =>
     'textarea, [contenteditable], input:not([type="button"], [type="checkbox"], [type="color"], [type="file"], [type="image"], [type="radio"], [type="range"], [type="reset"], [type="submit"])',
   );
 
+/** On its way out. The next Escape is no longer for that. */
+const LEAVING = "[data-leaving], [data-anwyn-leaving], [data-anwyn-state='leaving']";
+
 /** Whether something in `root` is open above it: a list, a menu, a dialog or another panel. Escape is for that first. */
 export const hasLayer = (root: HTMLElement): boolean =>
   [...root.querySelectorAll<HTMLElement>("dialog[open], [popover]:not([role='tooltip'])")].some((el) => {
+    if (el.matches(LEAVING)) return false;
     if (el.matches("dialog, [data-anwyn-state='open']")) return true;
     try {
       return el.matches(":popover-open");

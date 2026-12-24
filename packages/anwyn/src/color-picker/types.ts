@@ -27,11 +27,11 @@ export interface ColorPickerLabels {
   name: (colour: { l: number; c: number; h: number }) => string;
   /** What the contrast is good for: any words, large words only, or none. */
   grade: Record<"AAA" | "AA" | "large" | "low", string>;
-  /** Said when what was typed can't be read, with the colour it went back to. */
-  unread: (value: string) => string;
+  /** Said, and shown by the form, when what was typed can't be read. */
+  unread: string;
   /** Names the field's button, with the field's label. */
   open: (label: string) => string;
-  /** Shown by the form when a required field is empty. */
+  /** Shown by the form when it's empty and may not be. */
   required: string;
 }
 
@@ -41,9 +41,9 @@ export interface ColorPickerProps extends Omit<ComponentPropsWithRef<"div">, "ch
   value?: string;
   /** The colour to start with. Default "#a8452f". */
   defaultValue?: string;
-  /** Called with the colour whenever it changes, also while it's being dragged. */
+  /** Called with the colour whenever it changes, also while it's being dragged or typed. */
   onValueChange?: (value: string) => void;
-  /** Called with the colour once it's let go. */
+  /** Called with the colour once it's let go, or once the typing is done. */
   onValueCommitted?: (value: string) => void;
   /** Adds a rail for opacity. Without it, every colour is solid. Default false. */
   alpha?: boolean;

@@ -12,7 +12,7 @@ export const defaultLabels: ColorPickerLabels = {
   eyedropper: "Take a colour from the screen",
   name: nameOf,
   grade: { AAA: "AAA", AA: "AA", large: "Large words only", low: "Hard to read" },
-  unread: (value) => `That isn't a colour. Back to ${value}`,
+  unread: "That can't be read as a colour. Try one like #a8452f.",
   open: (label) => `Choose: ${label}`,
   required: "Please choose a colour.",
 };

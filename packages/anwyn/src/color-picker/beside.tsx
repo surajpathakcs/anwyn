@@ -1,7 +1,8 @@
 import { useRef, type KeyboardEvent, type ReactElement, type ReactNode, type RefObject } from "react";
+import { followAnchor, viewSize } from "../internal/follow-anchor";
+import { watchOutside } from "../internal/outside";
+import { place } from "../internal/place";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
-import { subscribeScrollFrame } from "../internal/scroll";
-import { place } from "./place";
 
 interface BesideProps {
   id: string;
@@ -9,7 +10,7 @@ interface BesideProps {
   /** The field it stands beside. */
   field: RefObject<HTMLElement | null>;
   /** The button that opened it, which gets the focus back. */
-  opener: RefObject<HTMLElement | null>;
+  opener: RefObject<HTMLButtonElement | null>;
   leaving: boolean;
   onClose: () => void;
   /** Called when it has finished leaving. */
@@ -27,64 +28,55 @@ export function Beside(props: BesideProps): ReactElement {
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    const from = field.current;
-    if (!el || !from) return;
+    if (!el) return;
     if ("showPopover" in el) el.showPopover();
+    return () => {
+      if ("hidePopover" in el) el.hidePopover();
+    };
+  }, []);
+
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    const from = field.current;
+    if (!el || !from || leaving) return;
+    const close = (): void => latest.current.onClose();
     const lay = (): void => {
-      const page = document.documentElement;
-      const at = place(
-        from.getBoundingClientRect(),
-        { width: el.offsetWidth, height: el.scrollHeight },
-        { width: page.clientWidth || window.innerWidth, height: page.clientHeight || window.innerHeight },
-        getComputedStyle(from).direction === "rtl",
-      );
+      const at = place({
+        anchor: from.getBoundingClientRect(),
+        size: { width: el.offsetWidth, height: el.scrollHeight },
+        view: viewSize(),
+        side: "bottom",
+        align: "start",
+        gap: 8,
+        least: 240,
+        rtl: getComputedStyle(from).direction === "rtl",
+      });
       el.style.left = `${at.left}px`;
       el.style.top = `${at.top}px`;
       el.style.maxHeight = `${at.room}px`;
-      el.toggleAttribute("data-anwyn-above", at.above);
+      el.toggleAttribute("data-anwyn-above", at.side === "top");
     };
-    lay();
-    const sizes = new ResizeObserver(lay);
-    sizes.observe(el);
-    sizes.observe(from);
-
-    // A finger may be about to scroll: only a tap closes it.
-    let touch: { id: number; x: number; y: number } | null = null;
-    const isIn = (target: EventTarget | null): boolean =>
-      target instanceof Node && (el.contains(target) || from.contains(target));
-    const onDown = (event: PointerEvent): void => {
-      touch = null;
-      if (isIn(event.target)) return;
-      if (event.pointerType === "touch") touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      else latest.current.onClose();
-    };
-    const onUp = (event: PointerEvent): void => {
-      if (touch?.id !== event.pointerId) return;
-      const far = Math.hypot(event.clientX - touch.x, event.clientY - touch.y);
-      touch = null;
-      if (far < 10) latest.current.onClose();
-    };
-    const onCancel = (): void => {
-      touch = null;
-    };
-    const onFocus = (event: FocusEvent): void => {
-      if (event.target !== document && !isIn(event.target)) latest.current.onClose();
-    };
-    document.addEventListener("pointerdown", onDown, true);
-    document.addEventListener("pointerup", onUp, true);
-    document.addEventListener("pointercancel", onCancel, true);
-    document.addEventListener("focusin", onFocus);
-    const stopFollowing = subscribeScrollFrame(lay);
+    const stopFollowing = followAnchor({ anchor: from, panel: el, lay, onAway: close });
+    const stopWatching = watchOutside({
+      inside: () => [el, from],
+      onLeave: close,
+      // With the focus on nothing. The field hears it everywhere else.
+      onEscape: (event) => {
+        event.preventDefault();
+        close();
+      },
+    });
+    // A fieldset around it can be disabled too, and says so only in its own attribute.
+    const off = new MutationObserver(() => {
+      if (opener.current?.matches(":disabled")) close();
+    });
+    off.observe(from.getRootNode(), { subtree: true, attributeFilter: ["disabled"] });
     return () => {
-      document.removeEventListener("pointerdown", onDown, true);
-      document.removeEventListener("pointerup", onUp, true);
-      document.removeEventListener("pointercancel", onCancel, true);
-      document.removeEventListener("focusin", onFocus);
       stopFollowing();
-      sizes.disconnect();
-      if ("hidePopover" in el) el.hidePopover();
+      stopWatching();
+      off.disconnect();
     };
-  }, [field, latest]);
+  }, [field, opener, latest, leaving]);
 
   // On opening, and on being opened again on its way out.
   useIsoLayoutEffect(() => {
@@ -110,16 +102,9 @@ export function Beside(props: BesideProps): ReactElement {
   }, [leaving, opener, latest]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    if (event.defaultPrevented) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation(); // a dialog around it stays open
-      opener.current?.focus({ preventScroll: true });
-      onClose();
-    } else if (event.key === "Tab" && !event.shiftKey) {
-      // Past the end. The browser goes on from here, to whatever comes after the field.
-      if (event.target === [...event.currentTarget.querySelectorAll(STOPS)].at(-1)) onClose();
-    }
+    if (event.defaultPrevented || event.key !== "Tab" || event.shiftKey) return;
+    // Past the end. The browser goes on from here, to whatever comes after the field.
+    if (event.target === [...event.currentTarget.querySelectorAll(STOPS)].at(-1)) onClose();
   };
 
   return (
