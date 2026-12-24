@@ -15,6 +15,9 @@ export const engine = process.env.ANWYN_BROWSER ?? "chrome";
  */
 export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): Promise<Browser> {
   if (engine === "firefox") return firefox.launch();
+  // Where Windows won't run WebKit, ANWYN_WEBKIT is the address of a Playwright server that has it.
+  const elsewhere = process.env.ANWYN_WEBKIT;
+  if (engine === "webkit" && elsewhere) return webkit.connect(elsewhere, { exposeNetwork: "<loopback>" });
   if (engine === "webkit") return webkit.launch();
   return chromium.launch({
     executablePath: process.env.CHROME_PATH ?? CHROME[process.platform],

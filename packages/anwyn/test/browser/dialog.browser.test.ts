@@ -31,15 +31,27 @@ describe("dialog in a real browser", () => {
   it("starts over its button, turns round halfway, and gives the focus back", async () => {
     const { page, errors, opener } = await start();
     const button = await opener.boundingBox();
+    // Catch it at its very first moment, however slow the machine: its centre is the button's.
+    const catching = page.evaluate(
+      () =>
+        new Promise<{ x: number; y: number }>((resolve) => {
+          const look = (): void => {
+            const el = document.querySelector("dialog");
+            const moves = document.getAnimations().filter(({ id }) => id === "anwyn-dialog");
+            if (!el || !moves.length) {
+              setTimeout(look);
+              return;
+            }
+            for (const move of moves) move.currentTime = 0;
+            const box = el.getBoundingClientRect();
+            resolve({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+          };
+          look();
+        }),
+    );
     await opener.click();
-    // Hold it at its very first moment: its centre is the button's.
-    const first = await page.evaluate(() => {
-      const el = document.querySelector("dialog");
-      for (const a of document.getAnimations()) if (a.id === "anwyn-dialog") a.currentTime = 0;
-      const box = el?.getBoundingClientRect();
-      return box && { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    });
-    assert.ok(first && button);
+    const first = await catching;
+    assert.ok(button);
     assert.ok(Math.abs(first.x - (button.x + button.width / 2)) < 1);
     assert.ok(Math.abs(first.y - (button.y + button.height / 2)) < 1);
     await page.keyboard.press("Escape");
