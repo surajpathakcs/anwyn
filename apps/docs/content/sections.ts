@@ -1,4 +1,5 @@
 export type SectionSlug =
+  | "checkout"
   | "hero-name"
   | "hero-product"
   | "project-list"
@@ -23,6 +24,11 @@ export interface Section {
  * The registry script reads this file, so it holds only data and types.
  */
 export const sections: readonly Section[] = [
+  {
+    slug: "checkout",
+    name: "Checkout",
+    blurb: "Slide to pay. One card is refused, one loses its connection halfway, and nobody is charged twice.",
+  },
   { slug: "hero-name", name: "Hero, your name", blurb: "Your name as wide as the page, over one photograph." },
   { slug: "hero-product", name: "Hero, your product", blurb: "What it does in one line, with the product under it." },
   { slug: "project-list", name: "Project list", blurb: "Big names. A picture of each follows the mouse." },

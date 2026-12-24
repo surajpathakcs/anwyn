@@ -54,10 +54,19 @@ test("finds a README example and keeps doc comments", () => {
 
 test("points a section at the copied pieces and the site's photographs", () => {
   const code = 'import { A } from "anwyn/a-b";\nimport "anwyn/a-b.css";\nconst photo = "/samples/p1.jpg";\n';
-  const item = makeSection({ slug: "hero", title: "Hero", description: "", code });
+  const item = makeSection({ slug: "hero", title: "Hero", description: "", source: () => code });
   assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/a-b.json"]);
   assert.equal(
     item.files[0].content,
     'import { A } from "@/components/anwyn/a-b";\nimport "@/components/anwyn/a-b/a-b.css";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
+  );
+});
+
+test("a section brings the files beside it", () => {
+  const files = { "pay.tsx": 'import { ask } from "./pay-rules";', "pay-rules.ts": "export const ask = 1;" };
+  const item = makeSection({ slug: "pay", title: "Pay", description: "", source: (name) => files[name] });
+  assert.deepEqual(
+    item.files.map(({ path }) => path),
+    ["components/sections/pay.tsx", "components/sections/pay-rules.ts"],
   );
 });

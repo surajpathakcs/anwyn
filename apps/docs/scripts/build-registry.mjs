@@ -60,7 +60,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const json = (name, value) => writeFileSync(`${out}${name}.json`, `${JSON.stringify(value, null, 2)}\n`);
 const blocks = sections.map(({ slug, name, blurb }) =>
-  makeSection({ slug, title: name, description: blurb, code: read(`${docs}sections/${slug}.tsx`) }),
+  makeSection({ slug, title: name, description: blurb, source: (name) => read(`${docs}sections/${name}`) }),
 );
 for (const item of [...built.map(({ item }) => item), ...blocks]) json(item.name, item);
 json("registry", {
@@ -80,7 +80,7 @@ json("registry", {
 
 const intro = `# Anwyn
 
-> A tiny UI library of quiet, crafted effects for React. Each component is its own import, so you only ship what you use.
+> Everyday UI for React that holds up when things go wrong: waiting, failure and another try, by touch and by keyboard. Each component is its own import, so you only ship what you use.
 
 Anwyn needs React 19 or later.
 
@@ -107,7 +107,7 @@ Restyle a component by setting its CSS variables, named \`--anwyn-<component>-*\
 const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): ${item.description}`).join("\n");
 writeFileSync(
   `${docs}public/llms.txt`,
-  `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn as one file each.\n\n${blocks
+  `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n`,
 );

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,8 +25,6 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
   const item = JSON.parse(readFileSync(join(process.cwd(), "public/r", `section-${slug}.json`), "utf8")) as {
     files: { path: string; content: string }[];
   };
-  const [file] = item.files;
-
   return (
     <main data-wide className="mx-auto w-full max-w-6xl flex-1 px-6 pt-16 pb-32">
       <Link href="/sections" className="text-sm text-muted transition-colors hover:text-foreground">
@@ -38,11 +37,16 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
         <h2 className={h2}>Put it in your project</h2>
         <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/section-${slug}.json`}</Code>
         <p className={p}>
-          It arrives as one file, along with any pieces it uses. Change the words at the top of it, and the photographs
-          for your own. It needs Tailwind, and takes its colours from your shadcn theme.
+          It arrives as a file or two, along with any pieces it uses. Change the words at the top of it, and the
+          photographs for your own. It needs Tailwind, and takes its colours from your shadcn theme.
         </p>
         <h2 className={h2}>The code</h2>
-        <Code>{file.content}</Code>
+        {item.files.map(({ path, content }) => (
+          <Fragment key={path}>
+            {item.files.length > 1 ? <p className={p}>{path}</p> : null}
+            <Code>{content}</Code>
+          </Fragment>
+        ))}
       </div>
     </main>
   );

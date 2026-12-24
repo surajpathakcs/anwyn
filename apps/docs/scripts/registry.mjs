@@ -71,18 +71,23 @@ export function makeItem({ name, title, description, files, dependencies, styles
 }
 
 /**
- * The registry item of a section: one file in the project's components/sections, and the pieces it uses, which come
- * from their own items. Its photographs stay on the docs site until they're changed.
+ * The registry item of a section: its file and any beside it that it imports, in the project's components/sections,
+ * and the pieces it uses, which come from their own items. Its photographs stay on the docs site until they're changed.
  */
-export function makeSection({ slug, title, description, code }) {
+export function makeSection({ slug, title, description, source }) {
   const pieces = new Set();
-  const content = code
-    .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
-      pieces.add(piece);
-      return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
-    })
-    .replaceAll('"/samples/', `"${SITE}/samples/`);
-  const path = `components/sections/${slug}.tsx`;
+  const file = (name) => {
+    const content = source(name)
+      .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
+        pieces.add(piece);
+        return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
+      })
+      .replaceAll('"/samples/', `"${SITE}/samples/`);
+    const path = `components/sections/${name}`;
+    return { path, content, type: "registry:component", target: path };
+  };
+  const main = file(`${slug}.tsx`);
+  const beside = [...main.content.matchAll(/from "\.\/([\w-]+)"/g)].map(([, name]) => file(`${name}.ts`));
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: `section-${slug}`,
@@ -90,7 +95,7 @@ export function makeSection({ slug, title, description, code }) {
     title,
     description,
     registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
-    files: [{ path, content, type: "registry:component", target: path }],
+    files: [main, ...beside],
   };
 }
 

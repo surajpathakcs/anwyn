@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { SectionSlug } from "@/content/sections";
+import { Checkout } from "./checkout";
 import { Contact } from "./contact";
 import { Experience } from "./experience";
 import { FeaturesScroll } from "./features-scroll";
@@ -14,6 +15,7 @@ import { Quotes } from "./quotes";
 import { SignIn } from "./sign-in";
 
 export const sectionComponents: Record<SectionSlug, ComponentType> = {
+  checkout: Checkout,
   "hero-name": HeroName,
   "hero-product": HeroProduct,
   "project-list": ProjectList,
