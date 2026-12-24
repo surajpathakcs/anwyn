@@ -56,7 +56,6 @@ in `HANDOFF.md`, under known bugs and weak spots.
 
 ## What we won't do
 
-- No new pieces. 66 is already more than anyone can judge. Checkout is built from them.
 - No side-by-side with "an ordinary select" for now. The flow makes the same point without
   running anyone else down.
 - No sign-in, upload or onboarding flows until Checkout has been used by someone.
@@ -70,3 +69,6 @@ in `HANDOFF.md`, under known bugs and weak spots.
 **Decided, 24 December 2026:** Tailwind classes win on the outside of a piece, and the inside stays out of the layer.
 Moving everything into a layer was the first idea. Measured, a page's own `* { margin: 0; padding: 0 }` would then have
 broken the spacing of 10 to 121 elements a page, against 3 to 19 now.
+
+**Decided by the owner, 24 December 2026:** the library should be large. People should find what they're looking for,
+ready made, in one place. This replaces the earlier "no new pieces".
