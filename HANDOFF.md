@@ -37,6 +37,10 @@ Written 2026-12-24 for the engineer taking over. `specs/CONVENTIONS.md` is the c
 **Never tested:** Safari itself, a real phone, a real screen reader. The browser tests also run in Firefox and in WebKit, Safari's engine, but WebKit on Linux isn't Safari on a Mac: it focuses a button that's clicked, for one.
 
 - A toast shown behind a modal may not be announced.
+- A required Select in a plain `<form>` holds it back without a message. Inside our Form it says why.
+- An emptied MultiCombobox gets its default back when Form restores a draft, and Signature isn't restored at all.
+- Booking still shows the browser's own bubbles for its mistakes, not our Form's messages.
+- At 200% text on a phone, Select and Slide shorten their words with an ellipsis.
 - Upload's tiles survive a form reset. Table widths go stale if the columns change after a resize. A retried Chat answer may not stream again.
 - Code reads a capitalised JSX tag as a generic when its text starts with "(".
 - Compare, Command menu, Date picker, Toast and Swipe row: very long labels are unproven.

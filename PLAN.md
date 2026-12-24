@@ -51,6 +51,9 @@ keyboard. So the line is **hand it a promise**, and the flow has to run on a rea
    focus and the error when it's wrong. Found while building Checkout: none of them did. Also,
    Booking's demo now uses our own Input.
 
+**Where it stands, 24 December 2026:** all four are done on `best-in-class`. What's still unproven is
+in `HANDOFF.md`, under known bugs and weak spots.
+
 ## What we won't do
 
 - No new pieces. 66 is already more than anyone can judge. Checkout is built from them.
