@@ -33,6 +33,8 @@ export interface MentionFieldLabels {
   failed: string;
   /** The row that searches again after that. Default "Try again". */
   retry: string;
+  /** Beneath the field, when a name was chosen that `maxLength` has no room for. Default "No room for Ana Reid.". */
+  full: (name: string) => string;
   /** Said after typing stops. Default "4 results". */
   results: (count: number) => string;
   /** The name of the list, from the field's label. Default "Note to the kitchen, names". */

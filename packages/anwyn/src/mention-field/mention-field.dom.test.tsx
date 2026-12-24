@@ -177,6 +177,66 @@ describe("MentionField", () => {
     await waitFor(() => assert.equal(document.querySelector("[aria-live]")?.textContent, "Nothing found"));
   });
 
+  it("puts in no name that there's no room for, and says why", () => {
+    start({ maxLength: 12 });
+    type("Hello @una");
+    fireEvent.keyDown(area(), { key: "Enter" });
+    assert.equal(area().value, "Hello @una");
+    const why = screen.getByText("No room for Una Vaz.");
+    assert.ok(why.closest("[aria-live]"));
+    assert.equal(area().getAttribute("aria-describedby"), why.id);
+    // Room for the name, and not for a space after it.
+    area().setSelectionRange(0, 6);
+    type("abc ");
+    assert.equal(area().getAttribute("aria-describedby"), null);
+    area().setSelectionRange(4, 8);
+    type("@un");
+    fireEvent.keyDown(area(), { key: "Enter" });
+    assert.equal(area().value, "abc @Una Vaz");
+  });
+
+  it("keeps a name that's cut and pasted, and takes words from elsewhere as words", () => {
+    const seen: string[] = [];
+    start({ defaultValue: "Hi @[Una Vaz](p3) x", onValueChange: (next) => seen.push(next) });
+    const board = new Map<string, string>();
+    const clipboardData = {
+      setData: (kind: string, text: string) => board.set(kind, text),
+      getData: (kind: string) => board.get(kind) ?? "",
+    };
+    area().setSelectionRange(3, 11);
+    assert.equal(fireEvent.cut(area(), { clipboardData }), false);
+    assert.equal(seen.at(-1), "Hi  x");
+    assert.equal(board.get("text/plain"), "@Una Vaz");
+    const paste = (): void => {
+      fireEvent.paste(area(), { clipboardData });
+      type(board.get("text/plain") ?? "", "insertFromPaste");
+    };
+    area().setSelectionRange(0, 0);
+    paste();
+    assert.equal(seen.at(-1), "@[Una Vaz](p3)Hi  x");
+    assert.equal(list(), null);
+    board.clear();
+    board.set("text/plain", " @una");
+    area().setSelectionRange(area().value.length, area().value.length);
+    paste();
+    assert.ok(seen.at(-1)?.endsWith("x @una"));
+    assert.equal(list(), null);
+  });
+
+  it("opens no list for someone who changes the letters of a name", () => {
+    start({ defaultValue: "@[Una Vaz](p3)" });
+    area().setSelectionRange(3, 3);
+    type("x");
+    assert.equal(list(), null);
+    type("y");
+    assert.equal(list(), null);
+    // Straight after it, it's another name that's being asked for.
+    cleanup();
+    start({ defaultValue: "@[Una](p9)", triggers: { "@": [{ id: "p8", name: "Unabel" }] } });
+    type("b");
+    assert.deepEqual(rows(), ["Unabel"]);
+  });
+
   it("holds to what the app says", () => {
     function Held(): ReactElement {
       const [value, setValue] = useState("Hi @[Una Vaz](p3)");

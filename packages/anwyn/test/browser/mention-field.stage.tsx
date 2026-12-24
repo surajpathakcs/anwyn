@@ -32,6 +32,9 @@ interface StageProps {
   slow?: boolean;
   minRows?: number;
   maxRows?: number;
+  maxLength?: number;
+  /** Another one beneath it. */
+  pair?: boolean;
 }
 
 let failures = 0;
@@ -48,7 +51,17 @@ function search(query: string, signal: AbortSignal): Promise<MentionOption[]> {
 }
 
 /** A note to the kitchen, and beneath it what the form was told and what it sent. */
-export function Stage({ dir, start = "", plain, dialog, strict, disabled, slow, ...rest }: StageProps): ReactNode {
+export function Stage({
+  dir,
+  start = "",
+  plain,
+  dialog,
+  strict,
+  disabled,
+  slow,
+  pair,
+  ...rest
+}: StageProps): ReactNode {
   const [value, setValue] = useState(start);
   const [heard, setHeard] = useState("");
   const [sent, setSent] = useState("");
@@ -70,6 +83,7 @@ export function Stage({ dir, start = "", plain, dialog, strict, disabled, slow, 
         {...(strict ? held : { defaultValue: start })}
         {...rest}
       />
+      {pair ? <MentionField label="Note to self" name="self" triggers={{ "@": PEOPLE }} /> : null}
     </fieldset>
   );
   const listen = (event: FormEvent<HTMLFormElement>): void => {

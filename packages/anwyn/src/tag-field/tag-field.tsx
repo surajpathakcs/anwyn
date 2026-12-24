@@ -3,13 +3,13 @@ import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { FieldMessage } from "../internal/field-message";
+import { FormValue } from "../internal/form-value";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { useNudge } from "../internal/use-nudge";
 import { words } from "./labels";
 import { SuggestionList } from "./suggestion-list";
 import { Tag } from "./tag";
-import { FormValue } from "../internal/form-value";
 import type { TagFieldProps } from "./types";
 import { useAfterPress } from "./use-after-press";
 import { undoes, useLine } from "./use-line";
@@ -42,7 +42,6 @@ export function TagField({
   className,
   style,
   ref,
-
   onBlur,
   onKeyDown,
   onPaste,
@@ -75,7 +74,7 @@ export function TagField({
     panel,
     results: labels.results,
   });
-  const typing = useLine({ input, box, tags, list, separators });
+  const typing = useLine({ input, tags, list, separators });
   const wrong = refusal ?? error;
   useNudge(box, wrong);
 

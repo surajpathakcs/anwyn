@@ -82,6 +82,26 @@ describe("tag field in a real browser", () => {
     await page.close();
   });
 
+  it("two quick Deletes take two tags, and the focus stays in the field", async () => {
+    const { page, errors, line, tags, at, keys } = await open({ start: ["moss", "fern", "ivy", "rush"] });
+    await line.click();
+    await keys.press("ArrowLeft");
+    await keys.press("ArrowLeft");
+    assert.equal(await at(), "ivy");
+    // Both on the page itself: the first is still fading when the second comes.
+    await page.evaluate(async () => {
+      for (let i = 0; i < 2; i++) {
+        const key = new KeyboardEvent("keydown", { key: "Delete", bubbles: true, cancelable: true });
+        document.activeElement?.dispatchEvent(key);
+        await new Promise((then) => setTimeout(then, 20));
+      }
+    });
+    assert.deepEqual(await tags(), ["moss", "fern"]);
+    assert.equal(await at(), "fern");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it(
     "words a phone puts in whole make tags too, and nameless backspaces take them",
     { skip: engine !== "chrome" },

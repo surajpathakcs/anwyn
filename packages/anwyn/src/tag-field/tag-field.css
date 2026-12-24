@@ -74,7 +74,7 @@
 }
 /* The beds of the tags come higher than words do. */
 .anwyn-tag-box:not([data-anwyn-empty]) > label {
-  transform: translateY(-0.62em) scale(0.75);
+  transform: translateY(-0.8em) scale(0.75);
 }
 .anwyn-tag-box > label:dir(rtl) {
   transform-origin: 100% 0;

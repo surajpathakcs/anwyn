@@ -27,18 +27,21 @@ interface Notes {
   held: Held;
   /** Takes in what the browser made of the text. */
   take: (el: HTMLTextAreaElement, inputType: string | undefined) => Note;
+  /** The names in what's about to be pasted or dropped. They're put in once the browser has put in the text. */
+  expect: (names: readonly Placed[], text: string) => void;
+  /** The name that there was no room for. */
+  unfit: string | null;
   /** Writes a name where the text from `start` to `end` is, as if it had been typed. */
   put: (start: number, end: number, name: Pick<Placed, "trigger" | "id" | "name">) => void;
 }
 
 /** Types over a part of the text. The browser's own way is the only one that its undo knows of. */
-function typeOver(el: HTMLTextAreaElement, start: number, end: number, text: string): void {
+export function typeOver(el: HTMLTextAreaElement, start: number, end: number, text: string): void {
   const now = el.value.slice(0, start) + text + el.value.slice(end);
   el.focus({ preventScroll: true });
   el.setSelectionRange(start, end);
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- nothing else writes in a field and can be undone
-  if ("execCommand" in document) document.execCommand("insertText", false, text);
-  if (el.value === now) return;
+  if ("execCommand" in document && document.execCommand(text ? "insertText" : "delete", false, text)) return;
   enter(el, now);
   el.setSelectionRange(start + text.length, start + text.length);
 }
@@ -66,6 +69,8 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
   const asked = useRef<{ text: string; caret: number } | null>(null);
   /** The name being written now. */
   const adding = useRef<Placed | null>(null);
+  const coming = useRef<{ names: readonly Placed[]; text: string } | null>(null);
+  const [unfit, setUnfit] = useState<string | null>(null);
   const now = useLatest({ note, defaultValue, triggers, onValueChange });
 
   const set = (next: Note): void => {
@@ -80,7 +85,7 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
   const take: Notes["take"] = (el, inputType) => {
     const was = now.current.note;
     if (el.value === was.text) return was;
-    const edit = editOf(was.text, el.value, el.selectionStart);
+    const edit = editOf(was.text, el.value, el.selectionEnd);
     const way = WAYS[inputType ?? ""];
     const old = way && past.find(el.value, way);
     const half = touched(was.names, edit).at(0);
@@ -91,6 +96,19 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
     }
     let next = old ?? apply(was, edit);
     if (adding.current) next = mention(next, adding.current);
+    if (coming.current && (inputType === "insertFromPaste" || inputType === "insertFromDrop")) {
+      const { names, text } = coming.current;
+      // What was dropped is left selected, and what was pasted has the caret after it.
+      const from = el.selectionEnd - text.length;
+      if (el.value.slice(Math.max(0, from), el.selectionEnd) === text) {
+        next = names.reduce(
+          (all, name) => mention(all, { ...name, start: name.start + from, end: name.end + from }),
+          next,
+        );
+      }
+      coming.current = null;
+    }
+    setUnfit(null);
     if (!old) past.add(was, next);
     asked.current = { text: next.text, caret: el.selectionStart };
     ask([write(next, triggers)]);
@@ -112,6 +130,7 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
 
   const reset = useLatest(() => {
     past.clear();
+    setUnfit(null);
     const start = read(defaultValue, triggers);
     if (write(start, triggers) !== write(note, triggers)) set(start);
   });
@@ -144,13 +163,23 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
     note,
     held,
     take,
+    unfit,
+    expect: (names, text) => {
+      coming.current = names.length > 0 ? { names, text } : null;
+    },
     put: (start, end, { trigger, id, name }) => {
       const el = area.current;
       if (!el) return;
       const text = trigger + name;
       const after = el.value.slice(end, end + 1);
+      const room = el.maxLength < 0 ? Infinity : el.maxLength - (el.value.length - (end - start));
+      if (text.length > room) {
+        setUnfit(name);
+        return;
+      }
+      const isSpaced = /[^\S\n]|\p{P}/u.test(after) || text.length === room;
       adding.current = { trigger, id, name, start, end: start + text.length };
-      typeOver(el, start, end, /[^\S\n]|\p{P}/u.test(after) ? text : `${text} `);
+      typeOver(el, start, end, isSpaced ? text : `${text} `);
       adding.current = null;
       if (after === " ") el.setSelectionRange(start + text.length + 1, start + text.length + 1);
     },

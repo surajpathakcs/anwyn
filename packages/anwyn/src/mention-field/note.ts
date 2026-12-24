@@ -1,4 +1,5 @@
 // A text and the names in it: how it's written down, and what an edit does to it. Pure.
+import { goesOnAt } from "./letters";
 import type { Mention } from "./types";
 
 /** A name, and where it stands in the text, its trigger included. */
@@ -91,12 +92,15 @@ export function editOf(was: string, now: string, caret: number): Edit {
 export const touched = (names: readonly Placed[], { start, end }: Edit): Placed[] =>
   names.filter((name) => name.start < end && name.end > start && !(start === end && start === name.start));
 
-/** The note after an edit. A name that was touched becomes plain words. */
+/** The note after an edit. A name that was touched becomes plain words, and so does one that now reads as another. */
 export function apply({ text, names }: Note, edit: Edit): Note {
   const gone = touched(names, edit);
   const by = edit.text.length - (edit.end - edit.start);
+  const now = text.slice(0, edit.start) + edit.text + text.slice(edit.end);
+  // "@Ana" with "bel" typed straight after it: whoever reads it thinks of someone else.
+  gone.push(...names.filter(({ end }) => end === edit.start && goesOnAt(now, end)));
   return {
-    text: text.slice(0, edit.start) + edit.text + text.slice(edit.end),
+    text: now,
     names: names
       .filter((name) => !gone.includes(name))
       .map((name) => (name.start >= edit.end ? { ...name, start: name.start + by, end: name.end + by } : name)),

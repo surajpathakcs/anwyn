@@ -2,7 +2,7 @@
 import { useEffect, useState, type KeyboardEvent, type RefObject, type SyntheticEvent } from "react";
 import type { Box } from "../internal/place";
 import { rowAfter, useSideList } from "../internal/use-side-list";
-import type { Note } from "./note";
+import type { Note, Placed } from "./note";
 import { questionAt, type Question } from "./question";
 import type { MentionFieldLabels, MentionFieldProps } from "./types";
 import type { useNote } from "./use-note";
@@ -10,6 +10,9 @@ import { useOptions, type Row } from "./use-options";
 
 /** How long typing has to stop before the number of results is said, in milliseconds. */
 const PAUSE = 400;
+
+/** Not typing: what has come from elsewhere, or has come back. */
+const MOVES = /^history|^insertFrom(Paste|Drop)|^deleteBy(Cut|Drag)/;
 
 interface Options {
   notes: ReturnType<typeof useNote>;
@@ -119,8 +122,12 @@ export function useAsking({ notes, triggers, labels, box, panel, spotOf }: Optio
     choose,
     close,
     onText: (note, caret, inputType) => {
-      const next = inputType?.startsWith("history") ? null : ask(note, caret);
-      const isQuiet = quiet !== null && next?.start === quiet;
+      const next = MOVES.test(inputType ?? "") ? null : ask(note, caret);
+      // Someone who's changing the letters of a name isn't asking for another.
+      const isIn = ({ start, end }: Placed): boolean => start === next?.start && next.query !== "" && caret <= end;
+      const broken = notes.note.names.some(isIn);
+      if (broken && next) setQuiet(next.start);
+      const isQuiet = broken || (quiet !== null && next?.start === quiet);
       if (!isQuiet) setQuiet(null);
       setQuestion(isQuiet ? null : next);
     },

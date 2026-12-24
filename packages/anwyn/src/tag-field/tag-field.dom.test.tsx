@@ -214,6 +214,107 @@ describe("TagField", () => {
     assert.deepEqual(all(), ["other"]);
   });
 
+  it("keeps its hands on the tag being changed while others go", () => {
+    start({ defaultValue: ["ana", "bob", "cat", "dan"] });
+    act(() => tag("bob").focus());
+    key("F2");
+    fireEvent.click(screen.getByRole("button", { name: "Remove ana" }));
+    type("Bo");
+    act(() => line().blur());
+    assert.deepEqual(all(), ["Bo", "cat", "dan"]);
+    // The edit is one step, and what went during it another.
+    act(() => line().focus());
+    key("z", { ctrlKey: true });
+    assert.deepEqual(all(), ["bob", "cat", "dan"]);
+    key("z", { ctrlKey: true });
+    assert.deepEqual(all(), ["ana", "bob", "cat", "dan"]);
+  });
+
+  it("goes on with an edit when the app changes other tags, and ends it when that one has gone", () => {
+    let set: (value: string[]) => void = () => {};
+    function App(): ReactElement {
+      const [value, setValue] = useState(["a", "b", "c"]);
+      set = setValue;
+      return <TagField label="Plants" value={value} onValueChange={setValue} />;
+    }
+    render(<App />);
+    act(() => tag("b").focus());
+    key("F2");
+    type("bee");
+    act(() => set(["new", "a", "b", "c"]));
+    assert.equal(line().value, "bee");
+    key("Enter");
+    assert.deepEqual(all(), ["new", "a", "bee", "c"]);
+    key("F2");
+    act(() => set(["a", "c"]));
+    assert.equal(line().value, "");
+    assert.deepEqual(all(), ["a", "c"]);
+  });
+
+  it("takes only its own answer for one", () => {
+    let set: (value: string[]) => void = () => {};
+    function App(): ReactElement {
+      const [value, setValue] = useState(["a"]);
+      set = setValue;
+      return <TagField label="Plants" value={value} />;
+    }
+    render(<App />);
+    act(() => line().focus());
+    type("foo");
+    key("Enter");
+    act(() => set(["a", "b"]));
+    assert.equal(line().value, "foo");
+    assert.equal(said(), "");
+    // Late, but what was asked for.
+    key("Enter");
+    act(() => set(["a", "b", "foo"]));
+    assert.equal(line().value, "");
+    assert.equal(said(), "foo added");
+  });
+
+  it("cuts and pastes tags where the focus is", () => {
+    start({ defaultValue: ["a", "b", "c"] });
+    const board = new Map<string, string>();
+    const clipboardData = {
+      setData: (type: string, text: string) => board.set(type, text),
+      getData: (type: string) => board.get(type) ?? "",
+    };
+    act(() => tag("b").focus());
+    fireEvent.cut(tag("b"), { clipboardData });
+    assert.deepEqual(all(), ["a", "c"]);
+    assert.ok(document.activeElement === tag("a"));
+    fireEvent.paste(tag("a"), { clipboardData });
+    assert.deepEqual(all(), ["a", "b", "c"]);
+    assert.ok(document.activeElement === tag("b"));
+    board.set("text/plain", "x, y");
+    fireEvent.paste(tag("b"), { clipboardData });
+    assert.deepEqual(all(), ["a", "b", "x", "y", "c"]);
+  });
+
+  it("keeps pasted pieces apart that were turned away, when only a key ends a tag", () => {
+    let isStrict = true;
+    start({ separators: ["Enter"], check: (tag) => (isStrict && tag !== "ivy" ? { error: "no" } : tag) });
+    paste("sea pink\nivy\nred campion");
+    assert.equal(line().value, "sea pink, red campion");
+    isStrict = false;
+    key("Enter");
+    assert.deepEqual(all(), ["moss", "fern", "ivy", "sea pink", "red campion"]);
+    type("a, b");
+    key("Enter");
+    assert.equal(all().at(-1), "a, b");
+  });
+
+  it("undoes a composed word in one step", () => {
+    start();
+    type("a");
+    fireEvent.compositionStart(line());
+    fireEvent.input(line(), { target: { value: "aか" }, isComposing: true });
+    fireEvent.input(line(), { target: { value: "aかき" }, isComposing: true });
+    fireEvent.compositionEnd(line());
+    key("z", { ctrlKey: true });
+    assert.equal(line().value, "a");
+  });
+
   it("tells a form, is reset with it, and makes a tag of what's left when it's left", () => {
     render(
       <form>

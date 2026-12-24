@@ -68,3 +68,13 @@ describe("edits", () => {
     assert.equal(at(13, "on"), undefined);
   });
 });
+
+it("a name with letters typed straight after it is another word, unless that's how its script goes", () => {
+  const ana = read("Hi @[Ana](1) x", ["@"]);
+  const after = (text: string, end = 7) => apply(ana, { start: 7, end, text }).names.length;
+  assert.equal(after("bel"), 0);
+  assert.equal(after("2"), 0);
+  // Joined by taking out the space.
+  assert.equal(after("", 8), 0);
+  for (const text of [" b", "'s", ",", "さん", "ครับ"]) assert.equal(after(text), 1, text);
+});

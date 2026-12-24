@@ -2,14 +2,21 @@ import { useRef, type ReactElement, type RefObject } from "react";
 import type { Box } from "../internal/place";
 import { useIsoLayoutEffect } from "../internal/ref";
 import type { Note, Placed } from "./note";
+import type { MentionFieldProps } from "./types";
+
+interface LayerProps extends Pick<MentionFieldProps, "dir" | "lang"> {
+  note: Note;
+  layer: RefObject<HTMLDivElement | null>;
+}
 
 /**
  * The same words as in the text area, behind it and unseen: they're what it gets its height from, and what tells where
  * a letter stands. They're one piece of text, as they are in the text area. Cut up into names and the rest they'd each be
  * rounded to a sixteenth of a pixel, and one line in two thousand would break somewhere else.
  */
-export function Layer({ note, layer }: { note: Note; layer: RefObject<HTMLDivElement | null> }): ReactElement {
+export function Layer({ note, layer, ...rest }: LayerProps): ReactElement {
   const beds = useRef<HTMLDivElement>(null);
+  const gauge = useRef<HTMLSpanElement>(null);
   const { names } = note;
 
   useIsoLayoutEffect(() => {
@@ -18,23 +25,22 @@ export function Layer({ note, layer }: { note: Note; layer: RefObject<HTMLDivEle
     const draw = (): void => drawBeds(words, under, names);
     draw();
     if (names.length === 0) return;
-    // Lines break elsewhere in another width, or once a font has come.
+    // The words tell of another width, in which lines break elsewhere; the gauge of all else that moves a letter.
     const watcher = new ResizeObserver(draw);
     watcher.observe(words);
-    // jsdom has no fonts
-    const fonts = "fonts" in document && "addEventListener" in document.fonts ? document.fonts : null;
-    fonts?.addEventListener("loadingdone", draw);
-    return () => {
-      watcher.disconnect();
-      fonts?.removeEventListener("loadingdone", draw);
-    };
+    if (gauge.current) watcher.observe(gauge.current, { box: "border-box" });
+    return () => watcher.disconnect();
   });
 
   return (
     <>
       <div ref={beds} className="anwyn-mention-beds" aria-hidden="true" />
+      {/* All in one line, so that its width changes with the spacing, the weight, the font and the direction. */}
+      <span className="anwyn-mention-gauge" aria-hidden="true">
+        <span ref={gauge} data-anwyn-text={names.length > 0 ? note.text : undefined} />
+      </span>
       {/* A last line with nothing on it yet has no height of its own, hence the space without width. */}
-      <div ref={layer} className="anwyn-mention-layer" aria-hidden="true">{`${note.text}\u200b`}</div>
+      <div {...rest} ref={layer} className="anwyn-mention-layer" aria-hidden="true">{`${note.text}\u200b`}</div>
     </>
   );
 }

@@ -17,7 +17,6 @@ const HELD = 100;
 
 interface Options {
   input: RefObject<HTMLInputElement | null>;
-  box: RefObject<HTMLElement | null>;
   tags: Tags;
   list: Suggestions;
   separators: readonly string[];
@@ -39,7 +38,7 @@ export function undoes(event: KeyboardEvent): "back" | "on" | null {
 
 export const isRtl = (el: Element): boolean => getComputedStyle(el).direction === "rtl";
 
-export function useLine({ input, box, tags, list, separators }: Options) {
+export function useLine({ input, tags, list, separators }: Options) {
   const { line, gap, marked } = tags;
   /** Where the caret stood before the browser changed anything. */
   const stood = useRef<number | null>(null);
@@ -120,8 +119,7 @@ export function useLine({ input, box, tags, list, separators }: Options) {
       event.stopPropagation(); // a dialog around it stays open
     } else if ((key === "ArrowLeft" || key === "ArrowRight") && !event.shiftKey) {
       const isBack = (key === "ArrowLeft") !== isRtl(el);
-      const all = Array.from(box.current?.querySelectorAll<HTMLElement>(".anwyn-tag-words") ?? []);
-      const next = isBack ? (gap > 0 ? all.at(gap - 1) : undefined) : all.at(gap);
+      const next = tags.wordsAt(isBack ? gap - 1 : line.editing === null ? gap : gap + 1);
       if (!next || !isAt(el, isBack ? 0 : el.value.length)) return;
       list.close();
       next.focus();

@@ -21,7 +21,7 @@ describe("mention field in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url);
     await mount(page, "mention-field", props, { width });
-    const area = page.locator(".anwyn-mention-view > textarea");
+    const area = page.locator(".anwyn-mention-view > textarea").first();
     await area.click();
     await page.keyboard.press("Control+End");
     const selected = (): Promise<string> =>
@@ -142,6 +142,72 @@ describe("mention field in a real browser", () => {
     await panel.getByText("Try again").waitFor();
     await keys.press("Enter");
     await panel.getByText("Wei Tan").waitFor();
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("a name that there's no room for stays out, and what was typed can still be undone", async () => {
+    const { page, errors, area, keys, panel } = await open({ maxLength: 20 });
+    await keys.type("Hello from me @ail");
+    await panel.waitFor();
+    await keys.press("Enter");
+    assert.equal(await area.inputValue(), "Hello from me @ail");
+    await page.getByText("No room for Ailsa Munro.").waitFor();
+    await keys.press("ControlOrMeta+z");
+    assert.ok((await area.inputValue()).length < 18);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("the beds follow the letters when only the spacing, the weight or the direction changes", async () => {
+    const { page, errors } = await open({ start: "Hi, tell @[Una Vaz](p4) and @[Wei Tan](p5)" });
+    const styles = ["letter-spacing: 0.12em", "word-spacing: 0.16em", "font-weight: 700", "direction: rtl", ""];
+    for (const style of styles) {
+      await page.locator(".anwyn-mention").evaluate((el, css) => el.setAttribute("style", css), style);
+      const gap = (): Promise<number> =>
+        page.evaluate(() => {
+          const text = document.querySelector(".anwyn-mention-layer")?.firstChild;
+          const bed = document.querySelector(".anwyn-mention-beds > span:last-child");
+          if (!text || !bed) return 99;
+          const range = document.createRange();
+          range.setStart(text, 22);
+          range.setEnd(text, 30);
+          const [name, box] = [range.getBoundingClientRect(), bed.getBoundingClientRect()];
+          return Math.abs(name.left - box.left) + Math.abs(name.right - box.right);
+        });
+      await eventually(async () => (await gap()) < 0.5, `beds in their place with "${style}"`);
+    }
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("a name that's cut and pasted, or dragged to another field, stays one", async () => {
+    const { page, errors, area, keys, panel } = await open({ start: "Ask @[Una Vaz](p4) now", pair: true });
+    const heard = page.locator("#heard");
+    await area.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(4, 13));
+    await keys.press("ControlOrMeta+x");
+    assert.equal(await heard.textContent(), '["Ask now"]');
+    await keys.press("ControlOrMeta+Home");
+    await keys.press("ControlOrMeta+v");
+    assert.equal(await heard.textContent(), '["@[Una Vaz](p4) Ask now"]');
+    assert.equal(await panel.count(), 0);
+    await keys.press("ControlOrMeta+z");
+    await keys.press("ControlOrMeta+z");
+    assert.equal(await heard.textContent(), '["Ask @[Una Vaz](p4) now"]');
+
+    await area.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(4, 12));
+    const bed = await page.locator(".anwyn-mention-beds > span").boundingBox();
+    const other = page.getByLabel("Note to self");
+    const to = await other.boundingBox();
+    assert.ok(bed && to);
+    await page.mouse.move(bed.x + 20, bed.y + 8);
+    await page.mouse.down();
+    await page.mouse.move(to.x + 30, to.y + 8, { steps: 8 });
+    await page.mouse.up();
+    await eventually(async () => (await other.inputValue()) === "@Una Vaz", "the name in the other field");
+    const self = await page.evaluate(() => new FormData(document.querySelector("form") ?? undefined).get("self"));
+    assert.equal(self, "@[Una Vaz](p4)");
+    assert.equal(await panel.count(), 0);
     assert.deepEqual(errors(), []);
     await page.close();
   });

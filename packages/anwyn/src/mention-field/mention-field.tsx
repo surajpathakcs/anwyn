@@ -13,6 +13,7 @@ import { Layer, letterAt } from "./layer";
 import { OptionList } from "./option-list";
 import type { MentionFieldProps } from "./types";
 import { useAsking } from "./use-asking";
+import { useClip } from "./use-clip";
 import { useGlide, useReveal } from "./use-glide";
 import { useNote } from "./use-note";
 
@@ -59,7 +60,9 @@ export function MentionField({
     return el && layer.current && el === document.activeElement ? letterAt(layer.current, el.selectionEnd) : null;
   };
   useReveal(scroller, caretLine, note.text);
-  useNudge(box, error);
+  const wrong = notes.unfit === null ? error : labels.full(notes.unfit);
+  useNudge(box, wrong);
+  const clip = useClip(notes, Object.keys(triggers));
 
   const spotOf = (at: number): Box | null => {
     const [view, letter] = [scroller.current, layer.current && letterAt(layer.current, at)];
@@ -79,7 +82,7 @@ export function MentionField({
       <div
         ref={box}
         className="anwyn-mention-box"
-        data-anwyn-invalid={error ? "" : undefined}
+        data-anwyn-invalid={wrong ? "" : undefined}
         onPointerDown={(event) => {
           const x = event.clientX - event.currentTarget.getBoundingClientRect().left;
           event.currentTarget.style.setProperty("--anwyn-mention-x", `${x}px`);
@@ -92,7 +95,7 @@ export function MentionField({
         }}
       >
         <div ref={scroller} className="anwyn-mention-view" style={rows}>
-          <Layer note={note} layer={layer} />
+          <Layer note={note} layer={layer} dir={rest.dir} lang={rest.lang} />
           <textarea
             aria-invalid={error ? true : undefined}
             {...rest}
@@ -103,7 +106,7 @@ export function MentionField({
             value={note.text}
             // The label rests while the placeholder is showing, so there must always be one.
             placeholder={placeholder === "" ? " " : placeholder}
-            aria-describedby={cx(describedBy, error ? `${id}-error` : hint ? `${id}-hint` : null) || undefined}
+            aria-describedby={cx(describedBy, wrong ? `${id}-error` : hint ? `${id}-hint` : null) || undefined}
             aria-autocomplete="list"
             aria-haspopup="listbox"
             aria-controls={asking.isOpen ? `${id}-list` : undefined}
@@ -114,6 +117,11 @@ export function MentionField({
               const next = notes.take(el, inputType);
               asking.onText(next, el.selectionStart, inputType);
             }}
+            onCopy={both(rest.onCopy, clip.onCopy)}
+            onCut={both(rest.onCut, clip.onCut)}
+            onPaste={both(rest.onPaste, clip.onPaste)}
+            onDragStart={both(rest.onDragStart, clip.onDragStart)}
+            onDrop={both(rest.onDrop, clip.onDrop)}
             onSelect={both(onSelect, asking.onSelect)}
             onKeyDown={both(onKeyDown, asking.onKeyDown)}
             onBlur={both(onBlur, (event) => {
@@ -129,7 +137,7 @@ export function MentionField({
       <span aria-live="polite" style={{ ...srOnly, margin: 0 }}>
         {asking.said}
       </span>
-      <FieldMessage prefix="anwyn-mention" id={id} hint={hint} error={error} />
+      <FieldMessage prefix="anwyn-mention" id={id} hint={hint} error={wrong} />
       {asking.phase === "closed" ? null : (
         <OptionList id={id} label={labels.list(label)} asking={asking} labels={labels} panel={panel} />
       )}

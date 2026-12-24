@@ -116,11 +116,34 @@
   opacity: 1;
   transition: opacity 200ms ease 100ms;
 }
+/* As a text area does: each paragraph goes its own way. */
+.anwyn-mention-layer:where([dir="auto" i]) {
+  unicode-bidi: plaintext;
+}
 .anwyn-mention-layer {
   color: transparent;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
+}
+/* Never seen. Its width is what tells the script that letters have moved. */
+.anwyn-mention-gauge {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.anwyn-mention-gauge > span {
+  display: block;
+  width: max-content;
+  /* One pixel wider from right to left */
+  padding-left: 1px;
+  padding-inline-start: 2px;
+  white-space: nowrap;
+}
+.anwyn-mention-gauge > span::before {
+  content: attr(data-anwyn-text);
 }
 /* Under the names. Their places are set by script, from where the letters are. */
 .anwyn-mention-beds {

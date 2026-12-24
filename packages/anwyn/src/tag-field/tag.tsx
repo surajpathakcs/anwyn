@@ -28,15 +28,12 @@ export function Tag({ tags, index, labels, disabled, readOnly, help, onType }: T
   const press = (event: KeyboardEvent<HTMLButtonElement>): void => {
     const { key, currentTarget } = event;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const all = Array.from(
-      currentTarget.closest(".anwyn-tag-box")?.querySelectorAll<HTMLElement>(".anwyn-tag-words") ?? [],
-    );
     const isOn = (key === "ArrowRight") !== isRtl(currentTarget);
     if (key === "ArrowLeft" || key === "ArrowRight") {
-      const next = all.at(isOn ? index + 1 : index - 1);
-      if (next && (isOn || index > 0)) next.focus();
+      const next = tags.wordsAt(isOn ? index + 1 : index - 1);
+      if (next) next.focus();
       else goTo(isOn ? null : 0);
-    } else if (key === "Home") all.at(0)?.focus();
+    } else if (key === "Home") tags.wordsAt(0)?.focus();
     else if (key === "End") goTo(null);
     else if (key === "Delete" || key === "Backspace") {
       if (!event.repeat) tags.remove(index, key === "Delete" ? "on" : "back");
@@ -76,6 +73,16 @@ export function Tag({ tags, index, labels, disabled, readOnly, help, onType }: T
           onCopy={(event) => {
             event.clipboardData.setData("text/plain", tag);
             event.preventDefault();
+          }}
+          onCut={(event) => {
+            event.clipboardData.setData("text/plain", tag);
+            event.preventDefault();
+            // Back, so that pasting it puts it where it was.
+            tags.remove(index, "back");
+          }}
+          onPaste={(event) => {
+            event.preventDefault();
+            tags.pasteAfter(index, event.clipboardData.getData("text/plain"));
           }}
         >
           {tag}

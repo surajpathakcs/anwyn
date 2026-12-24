@@ -19,7 +19,8 @@ export default function Page() {
       <h2 className={h2}>What it does</h2>
       <p className={p}>
         A name in the text is one thing. Backspace marks all of it, and takes it the second time. Type in the middle of
-        it and it&apos;s plain words again; Control Z, or Command Z, makes it a name once more.
+        it, or put letters straight after it, and it&apos;s plain words again; Control Z, or Command Z, makes it a name
+        once more.
       </p>
       <p className={p}>
         The list opens only where a word begins, so an address such as <C>ana@example.com</C> is left in peace. It
@@ -109,8 +110,8 @@ const people = [
             optional: true,
             children: (
               <>
-                The words in the list: <C>empty</C>, <C>loading</C>, <C>failed</C>, <C>retry</C>. What a screen reader
-                hears: <C>results(count)</C>, <C>list(label)</C>.
+                The words in the list: <C>empty</C>, <C>loading</C>, <C>failed</C>, <C>retry</C>. Beneath the field:{" "}
+                <C>full(name)</C>. What a screen reader hears: <C>results(count)</C>, <C>list(label)</C>.
               </>
             ),
           },
@@ -119,7 +120,8 @@ const people = [
       />
       <p className={p}>
         All other props go to the real <C>textarea</C>; <C>className</C> and <C>style</C> go to the root. Limits such as{" "}
-        <C>maxLength</C> count the text as it&apos;s read, not the value.
+        <C>maxLength</C> count the text as it&apos;s read, not the value. A name that doesn&apos;t fit isn&apos;t put
+        in, and the field says so.
       </p>
       <h3 className={h3}>MentionOption</h3>
       <PropsTable
@@ -162,8 +164,13 @@ const people = [
 
       <h2 className={h2}>Notes</h2>
       <p className={p}>
-        Copied text has the plain name in it, without the id, so pasting it gives plain words. If somebody types{" "}
-        <C>@[</C> by hand, the value has a backslash in it, and it isn&apos;t taken for a mention.
+        A name that&apos;s cut, copied or dragged to a mention field stays a name; anywhere else it&apos;s the plain
+        words. If somebody types <C>@[</C> by hand, the value has a backslash in it, and it isn&apos;t taken for a
+        mention.
+      </p>
+      <p className={p}>
+        The mentions in a value are found by its triggers, so have those there from the first render. Their lists may
+        come later.
       </p>
     </DocPage>
   );
