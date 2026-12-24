@@ -1,1 +1,178 @@
 @import "../internal/theme.css";
+@import "./marks.css";
+
+/* Registered, so the two sides can move at their own pace. */
+@property --anwyn-toggle-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --anwyn-toggle-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:where(.anwyn-toggles, .anwyn-toggle) {
+  --anwyn-toggle-colour: #262421;
+  --anwyn-toggle-ink: #fbfaf6;
+  --anwyn-toggle-quiet: #6a665e;
+  --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
+  --anwyn-toggle-error: #a8452f;
+  --anwyn-toggle-radius: 0.5625em;
+
+  @variant anwyn-dark {
+    --anwyn-toggle-colour: #eae7df;
+    --anwyn-toggle-ink: #1b1a17;
+    --anwyn-toggle-quiet: #a19d94;
+    --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
+    --anwyn-toggle-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-toggles,
+  .anwyn-toggle {
+    box-sizing: border-box;
+    border-radius: calc(var(--anwyn-toggle-radius) + 3px);
+    background: var(--anwyn-toggle-bed);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .anwyn-toggles {
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    padding: 3px;
+    color: var(--anwyn-toggle-quiet);
+  }
+  .anwyn-toggles[data-anwyn-size="small"] {
+    font-size: 0.8125rem;
+  }
+  .anwyn-toggles[data-anwyn-fill] {
+    width: 100%;
+  }
+  .anwyn-toggle {
+    display: inline-flex;
+    min-width: calc(2.5em + 6px);
+    min-height: calc(2.5em + 6px);
+    margin: 0;
+    padding: 0 0.95em;
+    border: 0;
+    color: var(--anwyn-toggle-quiet);
+    font-family: inherit;
+    font-weight: 500;
+  }
+}
+
+.anwyn-toggle-list {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--anwyn-toggle-radius);
+  outline: none;
+  touch-action: pan-y;
+}
+.anwyn-toggle-list::-webkit-scrollbar {
+  display: none;
+}
+/* With no scrollbar, a faded edge says there are more that way. */
+.anwyn-toggle-list:is([data-anwyn-under], [data-anwyn-more]) {
+  --from: #000;
+  --to: #000;
+  --way: to right;
+  touch-action: auto;
+  mask-image: linear-gradient(var(--way), var(--from), #000 2em, #000 calc(100% - 2em), var(--to));
+}
+.anwyn-toggle-list[data-anwyn-under] {
+  --from: rgb(0 0 0 / 0.15);
+}
+.anwyn-toggle-list[data-anwyn-more] {
+  --to: rgb(0 0 0 / 0.15);
+}
+.anwyn-toggle-list:is([data-anwyn-under], [data-anwyn-more]):dir(rtl) {
+  --way: to left;
+}
+.anwyn-toggle-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+.anwyn-toggle-cell {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  min-width: 2.75em;
+  min-height: 2.5em;
+  margin: 0;
+  padding: 0 0.95em;
+  border: 0;
+  border-radius: var(--anwyn-toggle-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+[data-anwyn-fill] .anwyn-toggle-cell {
+  flex: 1 0 0;
+  /* An equal share, unless the words need more. */
+  min-width: max-content;
+}
+:is(.anwyn-toggle-cell, .anwyn-toggle) svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+.anwyn-toggle-cell:has(> svg:only-child),
+.anwyn-toggle-cell:has(> input + svg:last-child),
+.anwyn-toggle-cell:has(> span > svg:only-child),
+.anwyn-toggle:has(> span > svg:only-child) {
+  padding-inline: 0.7em;
+}
+@media (hover: hover) {
+  :is(.anwyn-toggle-cell, .anwyn-toggle):not([aria-pressed="true"], :has(> input:checked)):hover {
+    color: var(--anwyn-toggle-colour);
+  }
+}
+:is(.anwyn-toggle-cell, .anwyn-toggle):is(:disabled, :has(> input:disabled)) {
+  opacity: 0.4;
+  cursor: default;
+}
+/* The radio lies over its words, unseen: it is what is pressed. */
+.anwyn-toggle-cell > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.anwyn-toggles:has([aria-invalid="true"], input:user-invalid) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-toggle-error);
+}
+
+@media (pointer: coarse) {
+  .anwyn-toggle-cell {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  @layer base {
+    .anwyn-toggle {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}

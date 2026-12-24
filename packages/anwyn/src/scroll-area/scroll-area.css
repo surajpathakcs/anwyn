@@ -1,1 +1,304 @@
 @import "../internal/theme.css";
+
+/* How far each edge fades. Registered, so it can grow and shrink. */
+@property --anwyn-scroll-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --anwyn-scroll-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --anwyn-scroll-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --anwyn-scroll-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:where(.anwyn-scroll) {
+  --anwyn-scroll-bar: rgb(38 36 33 / 0.5);
+  --anwyn-scroll-bar-held: rgb(38 36 33 / 0.75);
+  --anwyn-scroll-ring: #262421;
+  --anwyn-scroll-fade: 2rem;
+
+  @variant anwyn-dark {
+    --anwyn-scroll-bar: rgb(234 231 223 / 0.45);
+    --anwyn-scroll-bar-held: rgb(234 231 223 / 0.75);
+    --anwyn-scroll-ring: #eae7df;
+  }
+}
+@layer base {
+  .anwyn-scroll {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+.anwyn-scroll {
+  /* The scroller takes whatever size this is given, a height or only a limit. */
+  flex-direction: column;
+}
+
+.anwyn-scroll-viewport {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: auto;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.anwyn-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+[data-anwyn-axis="x"] > .anwyn-scroll-viewport {
+  overflow: auto hidden;
+}
+[data-anwyn-axis="both"] > .anwyn-scroll-viewport {
+  overflow: auto;
+}
+/* Kept at the end by us, and not at what was there by the browser. */
+.anwyn-scroll-viewport[data-anwyn-stuck] {
+  overflow-anchor: none;
+}
+/* It keeps its margins to itself, and grows with what's in it. */
+.anwyn-scroll-content {
+  display: flow-root;
+}
+:is([data-anwyn-axis="x"], [data-anwyn-axis="both"]) > .anwyn-scroll-viewport > .anwyn-scroll-content {
+  width: fit-content;
+  min-width: 100%;
+}
+.anwyn-scroll:has(> .anwyn-scroll-viewport:focus-visible) {
+  outline: 2px solid var(--anwyn-scroll-ring);
+  outline-offset: 2px;
+}
+.anwyn-scroll-viewport:focus-visible {
+  outline: none;
+}
+
+/* The edges */
+[data-anwyn-fade] > .anwyn-scroll-viewport {
+  /* What is brought into view stops short of them. */
+  scroll-padding: var(--anwyn-scroll-fade);
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--anwyn-scroll-top),
+      #000 calc(100% - var(--anwyn-scroll-bottom)),
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      transparent,
+      #000 var(--anwyn-scroll-left),
+      #000 calc(100% - var(--anwyn-scroll-right)),
+      transparent
+    );
+  mask-composite: intersect;
+  transition:
+    --anwyn-scroll-top 200ms ease,
+    --anwyn-scroll-bottom 200ms ease,
+    --anwyn-scroll-left 200ms ease,
+    --anwyn-scroll-right 200ms ease;
+}
+.anwyn-scroll-viewport[data-anwyn-more~="top"] {
+  --anwyn-scroll-top: var(--anwyn-scroll-fade);
+}
+.anwyn-scroll-viewport[data-anwyn-more~="bottom"] {
+  --anwyn-scroll-bottom: var(--anwyn-scroll-fade);
+}
+.anwyn-scroll-viewport[data-anwyn-more~="left"] {
+  --anwyn-scroll-left: var(--anwyn-scroll-fade);
+}
+.anwyn-scroll-viewport[data-anwyn-more~="right"] {
+  --anwyn-scroll-right: var(--anwyn-scroll-fade);
+}
+
+/* The bar */
+.anwyn-scroll-rail {
+  --length: 0px;
+  --travel: 0px;
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  user-select: none;
+  touch-action: none;
+}
+.anwyn-scroll-rail[data-anwyn-rail="y"] {
+  inset-block: 3px;
+  inset-inline-end: 0;
+  width: 14px;
+}
+.anwyn-scroll-rail[data-anwyn-rail="x"] {
+  inset-inline: 3px;
+  inset-block-end: 0;
+  height: 14px;
+}
+/* They stay out of each other's corner. */
+[data-anwyn-scrolls="y x"] > .anwyn-scroll-rail[data-anwyn-rail="y"] {
+  inset-block-end: 14px;
+}
+[data-anwyn-scrolls="y x"] > .anwyn-scroll-rail[data-anwyn-rail="x"] {
+  inset-inline-end: 14px;
+}
+.anwyn-scroll-bar {
+  position: absolute;
+}
+.anwyn-scroll-bar::before {
+  content: "";
+  position: absolute;
+  border-radius: 100vmax;
+  background: var(--anwyn-scroll-bar);
+  transition:
+    inset 160ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 160ms ease;
+}
+[data-anwyn-rail="y"] > .anwyn-scroll-bar {
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: var(--length);
+  translate: 0 calc(var(--at-y, 0) * var(--travel));
+}
+[data-anwyn-rail="x"] > .anwyn-scroll-bar {
+  --go: var(--travel);
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--length);
+  translate: calc(var(--at-x, 0) * var(--go)) 0;
+}
+[data-anwyn-rail="x"] > .anwyn-scroll-bar:dir(rtl) {
+  --go: calc(-1 * var(--travel));
+}
+[data-anwyn-rail="y"] > .anwyn-scroll-bar::before {
+  inset-block: 0;
+  inset-inline: 7px 3px;
+}
+[data-anwyn-rail="x"] > .anwyn-scroll-bar::before {
+  inset-inline: 0;
+  inset-block: 7px 3px;
+}
+/* It grows towards the mouse. */
+:is(.anwyn-scroll-rail[data-anwyn-rail="y"]:hover, [data-anwyn-held="y"] > [data-anwyn-rail="y"])
+  > .anwyn-scroll-bar::before {
+  inset-inline-start: 3px;
+}
+:is(.anwyn-scroll-rail[data-anwyn-rail="x"]:hover, [data-anwyn-held="x"] > [data-anwyn-rail="x"])
+  > .anwyn-scroll-bar::before {
+  inset-block-start: 3px;
+}
+:is(.anwyn-scroll-bar:hover, [data-anwyn-held] > .anwyn-scroll-rail > .anwyn-scroll-bar)::before {
+  background: var(--anwyn-scroll-bar-held);
+}
+:is(.anwyn-scroll:hover, [data-anwyn-moving], [data-anwyn-held], [data-anwyn-bars="always"]) > .anwyn-scroll-rail,
+.anwyn-scroll:has(> .anwyn-scroll-viewport:focus-visible) > .anwyn-scroll-rail {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+.anwyn-scroll:not([data-anwyn-scrolls~="y"]) > [data-anwyn-rail="y"],
+.anwyn-scroll:not([data-anwyn-scrolls~="x"]) > [data-anwyn-rail="x"] {
+  visibility: hidden;
+}
+
+/* Where the browser can, the bar follows the scroller with no script at all. */
+@supports (timeline-scope: --a) {
+  .anwyn-scroll {
+    timeline-scope: --anwyn-scroll-y, --anwyn-scroll-x;
+  }
+  .anwyn-scroll-viewport {
+    scroll-timeline:
+      --anwyn-scroll-y y,
+      --anwyn-scroll-x x;
+  }
+  [data-anwyn-rail="y"] > .anwyn-scroll-bar {
+    animation: anwyn-scroll-y linear both;
+    animation-timeline: --anwyn-scroll-y;
+  }
+  [data-anwyn-rail="x"] > .anwyn-scroll-bar {
+    animation: anwyn-scroll-x linear both;
+    animation-timeline: --anwyn-scroll-x;
+  }
+}
+@keyframes anwyn-scroll-y {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 var(--travel);
+  }
+}
+@keyframes anwyn-scroll-x {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: var(--go) 0;
+  }
+}
+
+/* Under a finger, without scripts and in forced colours, the browser's own bar is the better one. */
+@media (pointer: coarse) {
+  .anwyn-scroll:not([data-anwyn-bars="hidden"]) > .anwyn-scroll-viewport {
+    scrollbar-width: auto;
+
+    &::-webkit-scrollbar {
+      display: revert;
+    }
+  }
+  .anwyn-scroll > .anwyn-scroll-rail {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .anwyn-scroll > .anwyn-scroll-viewport {
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      display: revert;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-scroll > .anwyn-scroll-viewport {
+    scrollbar-width: auto;
+    mask-image: none;
+
+    &::-webkit-scrollbar {
+      display: revert;
+    }
+  }
+  .anwyn-scroll > .anwyn-scroll-rail {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-scroll-viewport,
+  .anwyn-scroll-rail,
+  .anwyn-scroll-bar::before {
+    transition: none !important;
+  }
+}
+@media print {
+  .anwyn-scroll {
+    height: auto !important;
+    max-height: none !important;
+  }
+  .anwyn-scroll > .anwyn-scroll-viewport {
+    overflow: visible !important;
+    mask-image: none;
+  }
+  .anwyn-scroll > .anwyn-scroll-rail {
+    display: none;
+  }
+}

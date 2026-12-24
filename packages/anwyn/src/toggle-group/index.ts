@@ -1,3 +1,5 @@
 "use client";
 
-export { ToggleGroup, Toggle } from "./toggle-group";
+export { ToggleGroup } from "./toggle-group";
+export { Toggle } from "./toggle";
+export type { ToggleGroupOption, ToggleGroupProps, ToggleProps } from "./types";

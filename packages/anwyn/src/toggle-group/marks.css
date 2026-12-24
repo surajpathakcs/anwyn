@@ -1,0 +1,152 @@
+/* What marks an option that is on. */
+
+/* One: a mark that travels, its words cut out of the same place in the chosen ink. */
+.anwyn-toggle-track {
+  --lead: 240ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  --follow: 460ms cubic-bezier(0.45, 0, 0.1, 1);
+}
+.anwyn-toggle-track[data-anwyn-going="right"] {
+  transition:
+    --anwyn-toggle-right var(--lead),
+    --anwyn-toggle-left var(--follow);
+}
+.anwyn-toggle-track[data-anwyn-going="left"] {
+  transition:
+    --anwyn-toggle-left var(--lead),
+    --anwyn-toggle-right var(--follow);
+}
+.anwyn-toggle-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--anwyn-toggle-colour);
+  color: var(--anwyn-toggle-ink);
+  clip-path: inset(0 var(--anwyn-toggle-right) 0 var(--anwyn-toggle-left) round var(--anwyn-toggle-radius));
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.anwyn-toggle-track:not([data-anwyn-placed]) > .anwyn-toggle-mark {
+  opacity: 0;
+}
+/* Before its place is known (and without scripts), the chosen one marks itself. */
+.anwyn-toggle-track:not([data-anwyn-placed]) > .anwyn-toggle-cell:has(> input:checked) {
+  background: var(--anwyn-toggle-colour);
+  color: var(--anwyn-toggle-ink);
+}
+
+/* Many: each has a ground of its own, that opens from the middle, or out of a neighbour that is on already. */
+:is(.anwyn-toggle-cell, .anwyn-toggle) > span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+:is(button.anwyn-toggle-cell, .anwyn-toggle)::before {
+  --before: 50%;
+  --after: 50%;
+  --at-start: var(--anwyn-toggle-radius);
+  --at-end: var(--anwyn-toggle-radius);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--anwyn-toggle-colour);
+  clip-path: inset(0 var(--after) 0 var(--before) round var(--at-start) var(--at-end) var(--at-end) var(--at-start));
+  opacity: 0;
+  transition:
+    clip-path 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0s 170ms;
+}
+:is(button.anwyn-toggle-cell, .anwyn-toggle):dir(rtl)::before {
+  clip-path: inset(0 var(--before) 0 var(--after) round var(--at-end) var(--at-start) var(--at-start) var(--at-end));
+}
+button.anwyn-toggle-cell[aria-pressed="true"] + button::before {
+  --before: 0%;
+  --after: 100%;
+  --at-start: 0px;
+}
+button.anwyn-toggle-cell:has(+ button[aria-pressed="true"])::before {
+  --before: 100%;
+  --after: 0%;
+  --at-end: 0px;
+}
+/* Over the seam, which would show between pixels. */
+button.anwyn-toggle-cell[aria-pressed="true"]:has(+ button[aria-pressed="true"])::before {
+  inset-inline-end: -1px;
+}
+button.anwyn-toggle-cell[aria-pressed="true"] + button:has(+ button[aria-pressed="true"])::before {
+  --before: 50%;
+  --after: 50%;
+}
+:is(button.anwyn-toggle-cell, .anwyn-toggle)[aria-pressed="true"]::before {
+  /* Beats the rules above, that say where it opens from. */
+  --before: 0% !important;
+  --after: 0% !important;
+  opacity: 1;
+  transition:
+    clip-path 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0s;
+}
+:is(.anwyn-toggle-cell, .anwyn-toggle)[aria-pressed="true"] {
+  color: var(--anwyn-toggle-ink);
+}
+
+/* The ring lies inside, where nothing can cut it off, and above the mark. */
+:is(.anwyn-toggle-cell, .anwyn-toggle):focus-visible {
+  outline: none;
+}
+:is(.anwyn-toggle-cell:is(:focus-visible, :has(> input:focus-visible)), .anwyn-toggle:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  border: 2px solid var(--anwyn-toggle-colour);
+  border-radius: calc(var(--anwyn-toggle-radius) - 2px);
+  pointer-events: none;
+}
+.anwyn-toggle-cell:has(> input:checked)::after,
+:is(.anwyn-toggle-cell, .anwyn-toggle)[aria-pressed="true"]::after {
+  border-color: var(--anwyn-toggle-ink) !important;
+}
+
+.anwyn-toggle {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-toggle > span {
+  gap: 0.45em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-toggle-track,
+  .anwyn-toggle-mark,
+  .anwyn-toggle-cell,
+  .anwyn-toggle,
+  :is(.anwyn-toggle-cell, .anwyn-toggle)::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-toggles,
+  .anwyn-toggle {
+    border: 1px solid ButtonBorder;
+  }
+  .anwyn-toggle-mark {
+    display: none;
+  }
+  :is(.anwyn-toggle-cell, .anwyn-toggle):is([aria-pressed="true"], :has(> input:checked)) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    --anwyn-toggle-ink: HighlightText;
+  }
+  :is(.anwyn-toggle-cell, .anwyn-toggle)::before {
+    display: none;
+  }
+}
