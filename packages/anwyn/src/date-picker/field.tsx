@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useRef, useState, type ReactElement } from "react";
 import { flushSync } from "react-dom";
-import { useLatest } from "../internal/ref";
+import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 
 interface FieldProps {
   id: string;
+  /** The form field it stands for. */
+  name: string | undefined;
   label: string;
   /** How the chosen day is written, "" for none. */
   text: string;
@@ -25,27 +27,35 @@ interface FieldProps {
 
 /** One typed date. It tidies itself once you leave it. */
 export function Field(props: FieldProps): ReactElement {
-  const { id, label, text, value, required, disabled, invalid, describedBy, onType, onProblem, onOpen, missing } =
-    props;
+  const { id, name, label, text, value, required, disabled, invalid, describedBy, missing } = props;
+  const { onType, onProblem, onOpen } = props;
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{ text: string; value: string } | null>(null);
   const shown = draft?.value === value ? draft.text : text;
 
+  /** What is wrong with what was typed. The form can't be sent with it, nor with nothing where a day is required. */
+  const fault = useRef("");
+  const rule = (el: HTMLInputElement): void =>
+    el.setCustomValidity(fault.current || (required && !el.value.trim() ? missing : ""));
+
   // A day chosen some other way settles whatever was wrong.
   const problem = useLatest(onProblem);
   const last = useRef(value);
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (last.current === value) return;
     last.current = value;
-    input.current?.setCustomValidity("");
+    fault.current = "";
     problem.current("");
   }, [value, problem]);
+  useIsoLayoutEffect(() => {
+    if (input.current) rule(input.current);
+  });
 
   const commit = (): void => {
     if (draft?.value !== value) return;
     const wrong = draft.text === text ? "" : onType(draft.text);
-    // Nor can the form be sent with it.
-    input.current?.setCustomValidity(wrong);
+    fault.current = wrong;
+    if (input.current) rule(input.current);
     if (!wrong) setDraft(null);
     onProblem(wrong);
   };
@@ -60,13 +70,15 @@ export function Field(props: FieldProps): ReactElement {
         autoComplete="off"
         spellCheck={false}
         value={shown}
+        data-anwyn-field={name}
         required={required}
         disabled={disabled}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         placeholder="—"
         onChange={(event) => {
-          event.currentTarget.setCustomValidity("");
+          fault.current = "";
+          rule(event.currentTarget);
           setDraft({ text: event.currentTarget.value, value });
         }}
         onBlur={commit}
@@ -81,7 +93,7 @@ export function Field(props: FieldProps): ReactElement {
         }}
         onInvalid={(event) => {
           event.preventDefault(); // the message goes under the field, in our own words
-          onProblem(event.currentTarget.validity.customError ? event.currentTarget.validationMessage : missing);
+          onProblem(event.currentTarget.validationMessage);
           // The browser tells every wrong field; only the first one takes the focus.
           const first = event.currentTarget.form?.querySelector(":is(input, select, textarea):invalid");
           if (first === event.currentTarget) event.currentTarget.focus();

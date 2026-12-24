@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, before, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { Calendar, DatePicker, DateRangePicker } from "./index";
 
@@ -149,5 +150,26 @@ describe("date picker", () => {
     assert.equal(day("3 January").closest('[role="gridcell"]')?.getAttribute("aria-selected"), "true");
     rerender(<Calendar value="2027-05-04" />);
     assert.ok(screen.getByRole("grid", { name: "May 2027" }));
+  });
+
+  it("tells its form of a new day once it holds it, and not of a reset", () => {
+    render(
+      <StrictMode>
+        <form>
+          <DatePicker label="Sailing" name="ferry" required />
+          <DateRangePicker label="Stay" name="stay" defaultValue={{ from: "2027-01-03", to: "2027-01-09" }} />
+        </form>
+      </StrictMode>,
+    );
+    const heard = hear();
+    type("Sailing", "3/1/27");
+    type("Sailing", "3/1/2027");
+    type("To", "8/1/27");
+    type("From", "12/1/27"); // later than the last day, which goes
+    assert.deepEqual(heard, ["ferry=2027-01-03", "stay.to=2027-01-08", "stay.from=2027-01-12", "stay.to="]);
+    act(() => document.querySelector("form")?.reset());
+    assert.equal(hidden("stay.to"), "2027-01-09");
+    assert.equal(input("Sailing").validationMessage, "Please choose a date");
+    assert.equal(heard.length, 4);
   });
 });

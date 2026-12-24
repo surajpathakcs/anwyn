@@ -15,6 +15,6 @@ it("NumberField on the server shows the number and carries it under its name", (
   const html = renderToString(<NumberField label="Guests" name="guests" defaultValue={2} min={1} max={6} />);
   assert.match(html, /role="spinbutton"/);
   assert.match(html, /inputMode="decimal"/i);
-  assert.match(html, /type="hidden" name="guests" value="2"/);
+  assert.match(html, /<select name="guests"[^>]*><option value="2" selected=""/);
   assert.match(html, /aria-label="More"/);
 });

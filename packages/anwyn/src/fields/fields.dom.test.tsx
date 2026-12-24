@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { NumberField, TextArea } from "./index";
 
 const spin = (): HTMLInputElement => screen.getByRole<HTMLInputElement>("spinbutton");
-const hidden = (): string | undefined => document.querySelector<HTMLInputElement>('input[type="hidden"]')?.value;
+const hidden = (): string | undefined => document.querySelector<HTMLSelectElement>("[name]")?.value;
 
 describe("NumberField", () => {
   beforeEach(resetStubs);
@@ -92,6 +93,24 @@ describe("NumberField", () => {
     fireEvent.keyDown(guests, { key: "ArrowUp" });
     fireEvent.reset(screen.getByRole("form"));
     assert.equal(guests.value, "2");
+  });
+
+  it("tells its form of each new number once, and not of a reset", () => {
+    render(
+      <StrictMode>
+        <form>
+          <NumberField label="Guests" name="guests" defaultValue={2} />
+        </form>
+      </StrictMode>,
+    );
+    const heard = hear();
+    fireEvent.keyDown(spin(), { key: "ArrowUp" });
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    fireEvent.change(spin(), { target: { value: "7" } });
+    fireEvent.blur(spin());
+    fireEvent.reset(spin().form ?? spin());
+    assert.equal(hidden(), "2");
+    assert.deepEqual(heard, ["guests=3", "guests=4", "guests=7"]);
   });
 });
 

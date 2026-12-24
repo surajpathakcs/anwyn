@@ -1,41 +1,32 @@
-// The input a form reads: out of sight, but one the browser will still check, unlike type="hidden".
+// The field a form reads, with the browser's own check that something required isn't missing.
 
-import { useEffect, useRef, type ReactElement } from "react";
-import { srOnly } from "../internal/sr-only";
-import { useLatest } from "../internal/ref";
+import { useEffect, type ComponentProps, type ReactElement, type RefObject } from "react";
+import { FormValue as Value } from "../internal/form-value";
+import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 
-interface FormValueProps {
-  name: string | undefined;
-  value: string;
-  disabled: boolean;
+interface FormValueProps extends Omit<ComponentProps<typeof Value>, "onInvalid" | "ref"> {
+  ref: RefObject<HTMLSelectElement | null>;
   /** The message while something required is missing, else "". */
   missing: string;
   onInvalid: () => void;
   onReset: () => void;
 }
 
-export function FormValue({ name, value, disabled, missing, onInvalid, onReset }: FormValueProps): ReactElement {
-  const input = useRef<HTMLInputElement>(null);
+export function FormValue({ ref, missing, onInvalid, onReset, ...rest }: FormValueProps): ReactElement {
   const reset = useLatest(onReset);
-  useEffect(() => input.current?.setCustomValidity(missing), [missing]);
+  useIsoLayoutEffect(() => ref.current?.setCustomValidity(missing), [ref, missing]);
   useEffect(() => {
     const heard = (event: Event): void => {
-      if (event.target === input.current?.form && !event.defaultPrevented) reset.current();
+      if (event.target === ref.current?.form && !event.defaultPrevented) reset.current();
     };
     document.addEventListener("reset", heard);
     return () => document.removeEventListener("reset", heard);
-  }, [reset]);
+  }, [ref, reset]);
 
   return (
-    <input
-      ref={input}
-      style={srOnly}
-      name={name}
-      value={value}
-      disabled={disabled}
-      tabIndex={-1}
-      aria-hidden="true"
-      onChange={() => {}}
+    <Value
+      {...rest}
+      ref={ref}
       onInvalid={(event) => {
         // Said beneath the pad instead of in the browser's bubble.
         event.preventDefault();

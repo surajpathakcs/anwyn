@@ -38,7 +38,7 @@ export function Signature({
   const field = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const pad = useSignature(root, { onChange, disabled, handle }, labels);
-  const { content, drawing, leaving } = pad;
+  const { content, leaving } = pad;
 
   const [asked, setAsked] = useState(false);
   const done = signed(content);
@@ -56,6 +56,7 @@ export function Signature({
 
   return (
     <div
+      tabIndex={-1}
       {...rest}
       ref={setRoot}
       className={cx("anwyn-signature", className)}
@@ -63,6 +64,7 @@ export function Signature({
       aria-labelledby={`${id}-label`}
       aria-describedby={wrong ? `${id}-error` : undefined}
       data-anwyn-theme={theme}
+      data-anwyn-field={content.typing ? undefined : name}
       data-anwyn-state={done ? "signed" : "empty"}
       data-anwyn-disabled={disabled ? "" : undefined}
     >
@@ -77,6 +79,7 @@ export function Signature({
           <input
             ref={field}
             className="anwyn-signature-typed"
+            data-anwyn-field={name}
             value={content.name}
             aria-label={labels.typed}
             aria-invalid={wrong ? true : undefined}
@@ -127,8 +130,8 @@ export function Signature({
         {pad.said}
       </div>
       <FormValue
+        {...pad.held}
         name={name}
-        value={drawing?.svg ?? ""}
         disabled={disabled}
         missing={missing}
         onInvalid={() => {

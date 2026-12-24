@@ -57,7 +57,7 @@
 .anwyn-date-field:has(input:focus) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-date-colour);
 }
-.anwyn-date-field[data-anwyn-invalid] {
+.anwyn-date-field:is([data-anwyn-invalid], :has(input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-date-error);
 }
 .anwyn-date-field[data-anwyn-disabled] {
@@ -578,7 +578,7 @@
   .anwyn-date-pop {
     border: 1px solid CanvasText;
   }
-  .anwyn-date-field[data-anwyn-invalid] {
+  .anwyn-date-field:is([data-anwyn-invalid], :has(input[aria-invalid="true"])) {
     border-width: 2px;
   }
   .anwyn-date-mark {

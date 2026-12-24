@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from "react";
 import { useDomId } from "../internal/dom-id";
+import { FormValue, useFormValue } from "../internal/form-value";
 import { Board } from "./board";
 import { isDay } from "../internal/days";
 import { Field } from "./field";
@@ -25,11 +26,18 @@ export function DatePicker({ value, defaultValue = "", onValueChange, ...props }
   const rules: Rules = { min, max, isUnavailable, minNights: 0, maxNights: Infinity };
   const message = [props.error, problem].find(Boolean) ?? "";
 
+  const put = (day: string): void => {
+    setOwn(day);
+    onValueChange?.(day);
+  };
+  const { ask, held } = useFormValue([chosen], ([day]) => {
+    if (!day || (isDay(day) && canStart(day, rules))) put(day);
+  });
   const change = (day: string): void => {
     setProblem("");
     if (day === chosen) return;
-    setOwn(day);
-    onValueChange?.(day);
+    ask([day]);
+    put(day);
   };
   const type = (text: string): string => {
     if (!text.trim()) {
@@ -60,6 +68,7 @@ export function DatePicker({ value, defaultValue = "", onValueChange, ...props }
         <>
           <Field
             id={`${id}-input`}
+            name={name}
             label={props.label}
             text={chosen && tongue.words.field(chosen)}
             value={chosen}
@@ -72,7 +81,7 @@ export function DatePicker({ value, defaultValue = "", onValueChange, ...props }
             onOpen={pop.open}
             missing={tongue.labels.missing}
           />
-          {name === undefined ? null : <input type="hidden" name={name} value={chosen} disabled={disabled} />}
+          {name === undefined ? null : <FormValue {...held} name={name} disabled={disabled} />}
         </>
       }
       calendar={

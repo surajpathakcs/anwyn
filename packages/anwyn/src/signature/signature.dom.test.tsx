@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { hear } from "../../test/hear";
 import { assertClean, frames, resetStubs, resize, setMedia } from "../../test/stubs";
 import { Signature, type SignatureHandle, type SignatureValue } from "./index";
 
 const pad = (): Element => screen.getByRole("img");
 const paths = (): number => pad().querySelectorAll("path[d]").length;
-const hidden = (): HTMLInputElement => {
-  const input = document.querySelector<HTMLInputElement>('input[aria-hidden="true"]');
+const hidden = (): HTMLSelectElement => {
+  const input = document.querySelector("select");
   assert.ok(input);
   return input;
 };
@@ -116,5 +117,21 @@ describe("Signature", () => {
     act(() => scribble());
     assert.equal(paths(), 0);
     assert.equal(screen.queryByRole("button"), null);
+  });
+
+  it("tells its form of each stroke, and not of a reset", () => {
+    render(
+      <form>
+        <Signature label="Guest" name="sig" />
+      </form>,
+    );
+    const heard = hear();
+    act(() => scribble());
+    act(() => scribble());
+    assert.equal(heard.length, 2);
+    assert.match(heard[0], /^sig=<svg/);
+    act(() => document.querySelector("form")?.reset());
+    assert.equal(hidden().value, "");
+    assert.equal(heard.length, 2);
   });
 });

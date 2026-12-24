@@ -74,7 +74,7 @@ describe("fields in a real browser", () => {
     await page.keyboard.press("Enter");
     assert.equal(await guests.inputValue(), "6");
     await page.keyboard.press("ArrowDown");
-    assert.equal(await page.locator('input[type="hidden"][name="guests"]').inputValue(), "5");
+    assert.equal(await page.locator('select[name="guests"]').inputValue(), "5");
     assert.equal(await page.locator("form").evaluate((el) => el.scrollWidth <= el.clientWidth), true);
     assert.deepEqual(errors(), []);
     await page.close();
