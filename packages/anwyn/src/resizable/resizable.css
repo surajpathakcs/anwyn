@@ -1,1 +1,263 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-resize) {
+  --anwyn-resize-colour: #262421;
+  --anwyn-resize-line: rgb(38 36 33 / 0.14);
+
+  @variant anwyn-dark {
+    --anwyn-resize-colour: #eae7df;
+    --anwyn-resize-line: rgb(234 231 223 / 0.16);
+  }
+}
+@layer base {
+  .anwyn-resize {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .anwyn-resize-pane {
+    overflow: auto;
+  }
+}
+.anwyn-resize {
+  --anwyn-resize-squeeze: 1;
+  --hit: 9px;
+  box-sizing: border-box;
+  overflow: clip;
+}
+.anwyn-resize[data-anwyn-direction="column"] {
+  flex-direction: column;
+}
+
+/* The sizes are all here, so the server's picture is right and a window can change without scripts. */
+.anwyn-resize-pane {
+  --anwyn-resize-kept: 0px;
+  flex: 1 1 0px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+.anwyn-resize[data-anwyn-direction="row"] > .anwyn-resize-pane {
+  min-width: calc(var(--anwyn-resize-min) * var(--anwyn-resize-squeeze));
+  max-width: var(--anwyn-resize-max);
+}
+.anwyn-resize[data-anwyn-direction="column"] > .anwyn-resize-pane {
+  min-height: calc(var(--anwyn-resize-min) * var(--anwyn-resize-squeeze));
+  max-height: var(--anwyn-resize-max);
+}
+.anwyn-resize-inside {
+  box-sizing: border-box;
+  height: 100%;
+}
+/* Folded, whatever it's made of must not keep it open. */
+.anwyn-resize > .anwyn-resize-pane[data-anwyn-folded] {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.anwyn-resize[data-anwyn-gliding] > .anwyn-resize-pane {
+  overflow: hidden;
+  transition:
+    flex-grow 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    min-width 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    min-height 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 240ms;
+}
+
+.anwyn-resize[data-anwyn-direction="row"][data-anwyn-gliding] > .anwyn-resize-pane > .anwyn-resize-inside,
+.anwyn-resize[data-anwyn-direction="row"] > [data-anwyn-folded] > .anwyn-resize-inside {
+  min-width: var(--anwyn-resize-kept, 0);
+}
+
+/* A hairline to look at, and more than that to take hold of. */
+.anwyn-resize-edge {
+  --at: 50%;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  background: var(--anwyn-resize-line);
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-resize-edge::before,
+.anwyn-resize-edge::after {
+  content: "";
+  position: absolute;
+}
+.anwyn-resize-edge::after {
+  background: var(--anwyn-resize-colour);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.anwyn-resize-grip {
+  position: absolute;
+  border-radius: 100vmax;
+  background: var(--anwyn-resize-colour);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    translate 420ms cubic-bezier(0.2, 1.3, 0.4, 1),
+    scale 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-resize[data-anwyn-direction="row"] > .anwyn-resize-edge {
+  width: 1px;
+  cursor: col-resize;
+  &::before {
+    inset-block: 0;
+    left: calc((1px - var(--hit)) / 2);
+    width: var(--hit);
+  }
+  &::after {
+    inset: 0 -1px;
+  }
+  &[data-anwyn-side="start"]::before {
+    left: 0;
+  }
+  &[data-anwyn-side="end"]::before {
+    left: calc(1px - var(--hit));
+  }
+  & > .anwyn-resize-grip {
+    top: calc(50% - 1em);
+    left: -2px;
+    width: 5px;
+    height: 2em;
+    translate: var(--anwyn-resize-lean, 0) 0;
+  }
+  &[data-anwyn-side="start"] > .anwyn-resize-grip {
+    left: 5px;
+  }
+  &[data-anwyn-side="end"] > .anwyn-resize-grip {
+    left: -9px;
+  }
+}
+.anwyn-resize[data-anwyn-direction="row"]:dir(rtl) > .anwyn-resize-edge {
+  &[data-anwyn-side="start"]::before {
+    left: calc(1px - var(--hit));
+  }
+  &[data-anwyn-side="end"]::before {
+    left: 0;
+  }
+  &[data-anwyn-side="start"] > .anwyn-resize-grip {
+    left: -9px;
+  }
+  &[data-anwyn-side="end"] > .anwyn-resize-grip {
+    left: 5px;
+  }
+}
+.anwyn-resize[data-anwyn-direction="column"] > .anwyn-resize-edge {
+  height: 1px;
+  cursor: row-resize;
+  &::before {
+    inset-inline: 0;
+    top: calc((1px - var(--hit)) / 2);
+    height: var(--hit);
+  }
+  &::after {
+    inset: -1px 0;
+  }
+  &[data-anwyn-side="start"]::before {
+    top: 0;
+  }
+  &[data-anwyn-side="end"]::before {
+    top: calc(1px - var(--hit));
+  }
+  & > .anwyn-resize-grip {
+    left: calc(50% - 1em);
+    top: -2px;
+    width: 2em;
+    height: 5px;
+    translate: 0 var(--anwyn-resize-lean, 0);
+  }
+  &[data-anwyn-side="start"] > .anwyn-resize-grip {
+    top: 5px;
+  }
+  &[data-anwyn-side="end"] > .anwyn-resize-grip {
+    top: -9px;
+  }
+}
+
+/* Passing over it says nothing yet; resting on it does. */
+@media (hover: hover) {
+  .anwyn-resize-edge:hover::after {
+    opacity: 0.35;
+    transition-delay: 90ms;
+  }
+  .anwyn-resize-edge:hover > .anwyn-resize-grip {
+    opacity: 1;
+    transition-delay: 90ms, 0s, 0s;
+  }
+}
+.anwyn-resize-edge[data-anwyn-crossing]::after {
+  opacity: 0.35;
+}
+.anwyn-resize-edge[data-anwyn-pulled]::after {
+  opacity: 0.6;
+  transition-delay: 0s;
+}
+.anwyn-resize-edge[data-anwyn-pulled] > .anwyn-resize-grip {
+  opacity: 1;
+  transition-duration: 180ms, 60ms, 260ms;
+  transition-delay: 0s;
+}
+/* The way back to a folded pane is always there to see. */
+.anwyn-resize-edge[data-anwyn-side]:not([data-anwyn-pulled], :hover, :focus-visible) > .anwyn-resize-grip {
+  opacity: 0.45;
+}
+.anwyn-resize-edge:focus-visible::after,
+.anwyn-resize-edge:focus-visible > .anwyn-resize-grip {
+  opacity: 1;
+}
+.anwyn-resize > .anwyn-resize-edge[data-anwyn-crossing] {
+  cursor: move;
+}
+/* An iframe would keep the pointer to itself. */
+.anwyn-resize[data-anwyn-pulling] iframe {
+  pointer-events: none;
+}
+.anwyn-resize[data-anwyn-pulling] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (pointer: coarse) {
+  .anwyn-resize {
+    --hit: 44px;
+  }
+  .anwyn-resize-edge > .anwyn-resize-grip {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-resize[data-anwyn-gliding] > .anwyn-resize-pane,
+  .anwyn-resize-edge::after,
+  .anwyn-resize-grip {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-resize-edge {
+    background: CanvasText;
+  }
+  .anwyn-resize-edge::after,
+  .anwyn-resize-grip {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+@media print {
+  .anwyn-resize-grip {
+    display: none;
+  }
+}

@@ -1,3 +1,5 @@
 "use client";
 
-export { Resizable, ResizablePanel } from "./resizable";
+export { Resizable } from "./resizable";
+export { ResizablePanel } from "./panel";
+export type { ResizableLabels, ResizablePanelProps, ResizablePanels, ResizableProps } from "./types";

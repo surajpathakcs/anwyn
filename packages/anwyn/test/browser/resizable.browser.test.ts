@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import type { Browser, Page } from "playwright-core";
+import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { startServer } from "./server";
+
+describe("resizable in a real browser", () => {
+  let browser: Browser;
+  let server: Awaited<ReturnType<typeof startServer>>;
+  before(async () => {
+    server = await startServer();
+    browser = await launch();
+  });
+  after(async () => {
+    await browser.close();
+    await server.close();
+  });
+
+  const open = async (props: Record<string, unknown> = {}, width = 800) => {
+    const page = await browser.newPage();
+    const errors = watchErrors(page);
+    await openHarness(page, server.url);
+    await mount(page, "resizable", props, { width });
+    return { page, errors };
+  };
+  const box = async (page: Page, label: string) => {
+    const found = await page.locator(`[role="group"][aria-label="${label}"]`).boundingBox();
+    assert.ok(found, label);
+    return found;
+  };
+  const edge = (page: Page, name: string) => page.getByRole("separator", { name });
+  const near = (a: number, b: number) => Math.abs(a - b) < 3;
+
+  for (const rtl of [false, true])
+    it(`pulls both edges from where they cross, over an iframe${rtl ? ", right to left" : ""}`, async () => {
+      const { page, errors } = await open({ rtl });
+      const folders = await box(page, "Folders");
+      const letter = await box(page, "Letter");
+      const x = rtl ? folders.x : folders.x + folders.width;
+      const y = letter.y + letter.height;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 60, y + 50, { steps: 5 });
+      await page.mouse.move(x + 100, y - 60, { steps: 5 });
+      await page.mouse.up();
+      const wide = (await box(page, "Folders")).width;
+      assert.ok(near(wide, folders.width + (rtl ? -100 : 100)), `${folders.width} to ${wide}`);
+      assert.ok(near((await box(page, "Letter")).height, letter.height - 60));
+      await page.mouse.move(x, y);
+      assert.ok(near((await box(page, "Folders")).width, wide), "let go");
+      assert.deepEqual(errors(), []);
+      await page.close();
+    });
+
+  it("folds with a clear pull, and opens from its side", async () => {
+    const { page, errors } = await open();
+    const { x, y, width } = await box(page, "Folders");
+    const at = y + 40;
+    await edge(page, "Between Folders").hover({ position: { x: 0, y: 40 } });
+    await page.mouse.down();
+    await page.mouse.move(x + 90, at, { steps: 5 }); // its smallest is 120
+    assert.ok(near((await box(page, "Folders")).width, 120), "holds at its smallest");
+    await page.mouse.move(x + 40, at, { steps: 5 });
+    await page.locator('[aria-label="Folders"][data-anwyn-folded]').waitFor({ state: "attached" });
+    await page.mouse.up();
+    await eventually(async () => (await box(page, "Letters")).width > 795, "all the room is the other's");
+    await page.mouse.move(x + 4, at);
+    await page.mouse.down();
+    await page.mouse.move(x + 200, at, { steps: 5 });
+    await page.mouse.up();
+    await eventually(async () => near((await box(page, "Folders")).width, 198), "open where it was let go");
+    await page.keyboard.press("Enter");
+    await eventually(async () => (await box(page, "Folders")).width < 1, "folded by key");
+    await edge(page, "Between Folders").dblclick({ position: { x: 0, y: 40 } });
+    await eventually(async () => near((await box(page, "Folders")).width, width), "back to the start");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("keeps its proportions and its least sizes as the room changes", async () => {
+    const { page } = await open({ min: "10rem" });
+    const setWidth = (width: number) =>
+      page.evaluate((to) => {
+        const stage = document.getElementById("stage");
+        if (stage) stage.style.width = `${to}px`;
+      }, width);
+    await setWidth(1000);
+    assert.ok(near((await box(page, "Folders")).width, 300));
+    await setWidth(400);
+    assert.ok(near((await box(page, "Folders")).width, 160));
+    await setWidth(280);
+    await eventually(async () => near((await box(page, "Folders")).width, 140), "both squeezed alike");
+    const letters = await box(page, "Letters");
+    const root = await page.locator("#stage").boundingBox();
+    assert.ok(root && letters.x + letters.width <= root.x + root.width + 1);
+    await page.close();
+  });
+});
