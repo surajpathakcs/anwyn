@@ -240,6 +240,10 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
         ]}
       />
       <p className={p}>
+        <C>SlideButton</C> takes <C>status</C> too. The knob waits at the end while it&apos;s <C>busy</C> or <C>done</C>{" "}
+        and goes home otherwise, so a form can send it back when a field is wrong.
+      </p>
+      <p className={p}>
         All other props go to the button or the link, <C>ref</C> included. <C>type</C> is <C>button</C> unless you say
         otherwise, so it never submits a form by accident.
       </p>

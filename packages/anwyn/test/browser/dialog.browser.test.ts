@@ -42,8 +42,13 @@ describe("dialog in a real browser", () => {
               setTimeout(look);
               return;
             }
-            for (const move of moves) move.currentTime = 0;
+            // WebKit is a little ahead of the time it's given, unless it's paused.
+            for (const move of moves) {
+              move.pause();
+              move.currentTime = 0;
+            }
             const box = el.getBoundingClientRect();
+            for (const move of moves) move.play();
             resolve({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
           };
           look();

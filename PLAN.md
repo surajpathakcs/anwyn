@@ -47,7 +47,9 @@ keyboard. So the line is **hand it a promise**, and the flow has to run on a rea
    the same payment under the same key, so it can't be taken twice. Installs like any section.
 3. **A front door you can touch.** That flow, live, in the first screen of the home page.
    Everyday pieces first in the list, showpieces after.
-4. **One hand.** Booking's fields match Input.
+4. **Pieces that work together.** Every control tells the form it's in when it changes, and takes the
+   focus and the error when it's wrong. Found while building Checkout: none of them did. Also,
+   Booking's demo now uses our own Input.
 
 ## What we won't do
 

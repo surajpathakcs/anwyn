@@ -113,6 +113,10 @@ import "anwyn/form.css";
       <p className={p}>
         <C>FormButton</C> takes all a button takes, <C>FormStep</C> all a fieldset takes.
       </p>
+      <p className={p}>
+        To send it with a button of your own, put <C>{"<FormSummary />"}</C> above that button. It&apos;s the line that
+        says what is wrong, which FormButton otherwise brings.
+      </p>
 
       <h2 className={h2}>Styling</h2>
       <VarsTable

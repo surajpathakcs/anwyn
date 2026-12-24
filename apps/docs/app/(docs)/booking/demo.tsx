@@ -1,7 +1,9 @@
 "use client";
 
 import { Booking } from "anwyn/booking";
+import { Input } from "anwyn/input";
 import "anwyn/booking.css";
+import "anwyn/input.css";
 
 // Made from a fixed date, not from today, so that the page is the same on the server, in the browser and every day.
 const slots = [1, 3, 4, 8, 10, 11, 15, 17, 22, 24].flatMap((date, i) => {
@@ -20,9 +22,6 @@ const book = ({ start }: { start: string }): Promise<void> =>
     }, 900);
   });
 
-const field =
-  "mt-1.5 block w-full rounded-xl border border-rule bg-background px-3 py-2.5 text-base text-foreground outline-offset-2";
-
 export function BookingDemo() {
   return (
     <div className="mt-12">
@@ -34,14 +33,8 @@ export function BookingDemo() {
         timeZone="Europe/London"
         onBook={book}
       >
-        <label className="text-sm text-muted">
-          Name
-          <input className={field} name="name" autoComplete="name" required />
-        </label>
-        <label className="text-sm text-muted">
-          E-mail
-          <input className={field} name="email" type="email" autoComplete="email" required />
-        </label>
+        <Input label="Name" name="name" autoComplete="name" required />
+        <Input label="Email" name="email" type="email" autoComplete="email" required />
       </Booking>
     </div>
   );
