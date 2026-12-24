@@ -83,6 +83,7 @@
 .anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail::after {
   content: "";
   flex: 0 0 calc((100% - var(--anwyn-carousel-size)) / 2);
+  align-self: stretch; /* Firefox gives a box without height no room to scroll to */
   margin-inline-end: calc(-1 * var(--anwyn-carousel-gap));
 }
 .anwyn-carousel[data-anwyn-align="center"] > .anwyn-carousel-rail::after {
