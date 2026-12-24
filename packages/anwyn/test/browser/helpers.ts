@@ -89,12 +89,22 @@ export async function framesDuring(page: Page, ms: number): Promise<number> {
   return page.evaluate(() => window.__anwyn.frames());
 }
 
+/** Frames requested by anyone else while three are drawn, however long that takes. */
+function framesAskedInThree(page: Page): Promise<number> {
+  return page.evaluate(async () => {
+    window.__anwyn.resetFrames();
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+    return window.__anwyn.frames() - 3;
+  });
+}
+
 /** Waits until the piece stops requesting frames. Slow machines take longer to settle than any fixed wait. */
 export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
   const end = Date.now() + timeout;
-  // Twice in a row: a busy machine can go 300 ms without a frame in the middle of a movement.
+  // Twice in a row, with a few frames drawn too: a busy machine can go 300 ms without one in the middle of a movement.
   for (let quiet = 0; quiet < 2;) {
-    quiet = (await framesDuring(page, 300)) > 0 ? 0 : quiet + 1;
+    const asked = (await framesDuring(page, 300)) + (await framesAskedInThree(page));
+    quiet = asked > 0 ? 0 : quiet + 1;
     if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
   }
 }

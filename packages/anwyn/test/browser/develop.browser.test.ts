@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { fling, framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors, untilThrown } from "./helpers";
+import {
+  eventually,
+  fling,
+  framesDuring,
+  launch,
+  mount,
+  openHarness,
+  screenshotBytes,
+  untilAsleep,
+  untilThrown,
+  watchErrors,
+} from "./helpers";
 import { startServer } from "./server";
 
 const ROOT = "#stage .anwyn-develop";
@@ -44,12 +55,11 @@ describe("develop in a real browser", () => {
     const early = await screenshotBytes(page, ROOT);
     const first = await page.locator(PHOTO).first().getAttribute("data-anwyn-film");
     assert.ok(first === "developing" || first === "latent", `first photo is ${first}`);
-    await page.waitForTimeout(9200);
+    // Slow frames make it take longer: a frame never counts for more than 50 ms.
+    await eventually(async () => (await state(page)) === "developed", "all of them developed", 120_000);
     const late = await screenshotBytes(page, ROOT);
     assert.ok(Math.abs(late - early) / Math.max(late, early) > 0.05, `${early} vs ${late}`);
-    await page.waitForTimeout(3500);
-    assert.equal(await state(page), "developed");
-    assert.equal(await framesDuring(page, 500), 0);
+    await untilAsleep(page);
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -72,7 +82,7 @@ describe("develop in a real browser", () => {
       from = await centre(page, 0);
       return { page, thrown: await fling(page, from, 200) };
     });
-    await page.waitForTimeout(1500);
+    await untilAsleep(page);
     const to = await centre(page, 0);
     // On from where it was let go. Thrown hard enough it comes back off the edge, so either way counts.
     const slid = Math.hypot(to.x - from.x - 200, to.y - from.y);

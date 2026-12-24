@@ -32,10 +32,9 @@ describe("existing pieces mount cleanly", () => {
       };
       const el = await card();
       const [up] = el.getAnimations();
-      up.pause();
       up.currentTime = 200;
+      up.playbackRate = 0.001; // still on its way, however slowly this machine draws
       const before = getComputedStyle(el).transform;
-      up.play();
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
       while (el.getAnimations()[0] === up) await frame();
       const [down] = el.getAnimations();
