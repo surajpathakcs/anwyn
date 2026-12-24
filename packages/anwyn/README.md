@@ -514,11 +514,31 @@ import "anwyn/event-calendar.css";
 
 Tags in the line of your typing. The caret walks through them, and a pasted list is sorted out for you.
 
+```tsx
+import { TagField } from "anwyn/tag-field";
+import "anwyn/tag-field.css";
+
+<TagField
+  label="Who gets it"
+  name="to"
+  check={(tag) => (tag.includes("@") ? tag.toLowerCase() : { error: `${tag} isn't an address.` })}
+/>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/tag-field)
 
 ### Mention field
 
 Type @ and the list opens where you're typing. A name goes in as one thing, and comes out as one.
+
+```tsx
+import { MentionField } from "anwyn/mention-field";
+import "anwyn/mention-field.css";
+
+const people = [{ id: "hana", name: "Hana Sato", detail: "Room 3" }];
+
+<MentionField label="Note to the kitchen" name="note" triggers={{ "@": people }} />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/mention-field)
 
