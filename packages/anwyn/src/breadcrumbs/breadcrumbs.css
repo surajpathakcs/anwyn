@@ -54,13 +54,18 @@
   display: flex;
   align-items: center;
   /* Until they're measured, and without scripts, the middle gives way first. */
-  flex: 0 1000 auto;
+  flex: 0 1000000 auto;
   min-width: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
 }
-.anwyn-crumbs-list > :is([data-anwyn-crumb="first"], [data-anwyn-crumb="last"]) {
+/* Then the last, as far as it can still be read, and only then the first. */
+.anwyn-crumbs-list > [data-anwyn-crumb="last"] {
+  flex-shrink: 1000;
+  min-width: var(--anwyn-crumbs-least, 4em);
+}
+.anwyn-crumbs-list > [data-anwyn-crumb="first"] {
   flex-shrink: 1;
 }
 .anwyn-crumbs-list > .anwyn-crumbs-more {
@@ -76,6 +81,7 @@
 }
 .anwyn-crumbs-list[data-anwyn-measuring] > li {
   flex: none;
+  min-width: 0;
   width: max-content;
   max-width: none;
 }
@@ -182,7 +188,7 @@
   position: fixed;
   inset: auto;
   box-sizing: border-box;
-  min-width: 11em;
+  min-width: min(11em, calc(100vw - 16px));
   max-width: min(20em, calc(100vw - 16px));
   max-height: calc(100vh - 16px);
   margin: 0;

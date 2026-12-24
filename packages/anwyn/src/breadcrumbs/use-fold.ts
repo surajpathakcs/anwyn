@@ -1,5 +1,5 @@
 // Folds the crumbs that don't fit, before they're drawn, and slides the rest to their new places.
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { prefersReducedMotion } from "../internal/media";
 import { useIsoLayoutEffect } from "../internal/ref";
@@ -18,6 +18,9 @@ const partsOf = (list: HTMLElement): Parts => ({
 
 const folds = (el: Element): boolean => el.hasAttribute("inert");
 
+/** The least of the last crumb, as a share of the room, before the first gives way too. */
+const LEAST = 0.4;
+
 /** How many must fold in the room there is. Tells the root how wide it would like to be, too. */
 function measure(list: HTMLElement): number {
   const { crumbs, more } = partsOf(list);
@@ -32,8 +35,10 @@ function measure(list: HTMLElement): number {
   const full = widths.reduce((sum, width) => sum + width, 0) * (room > 0 ? list.offsetWidth / room : 1);
   list.parentElement?.style.setProperty("--anwyn-crumbs-full", `${Math.ceil(full) + 1}px`);
   const folded = fold(widths, dots, room);
-  // When even the ends don't fit, a first crumb with a picture makes do with that.
-  const ends = widths.length > 1 ? widths[0] + widths[widths.length - 1] + (folded > 0 ? dots : 0) : 0;
+  // When not even that much of the last fits beside it, a first crumb with a picture makes do with that.
+  const least = Math.min(widths.at(-1) ?? 0, room * LEAST);
+  list.style.setProperty("--anwyn-crumbs-least", `${room > 0 ? (least * list.offsetWidth) / room : 0}px`);
+  const ends = widths.length > 1 ? widths[0] + least + (folded > 0 ? dots : 0) : 0;
   list.toggleAttribute("data-anwyn-tight", folded >= widths.length - 2 && ends > room + 0.5);
   return folded;
 }
@@ -96,9 +101,17 @@ function name(list: HTMLElement): void {
   }
 }
 
-/** The number of crumbs in "…". `words` is anything that changes when the crumbs do. */
-export function useFold(ref: RefObject<HTMLElement | null>, words: string): number {
+interface Fold {
+  folded: number;
+  onFocus: (event: FocusEvent<HTMLElement>) => void;
+  onBlur: () => void;
+}
+
+/** The number of crumbs in "…", and what keeps the focus on the line. `words` is anything that changes when the crumbs do. */
+export function useFold(ref: RefObject<HTMLElement | null>, words: string): Fold {
   const [folded, setFolded] = useState(0);
+  const looking = useRef(false);
+  const held = useRef<{ el: HTMLElement; url: string } | null>(null);
   const was = useRef(new Map<Element, number>());
   const moves = useRef<Animation[]>([]);
 
@@ -125,7 +138,9 @@ export function useFold(ref: RefObject<HTMLElement | null>, words: string): numb
       const next = measure(list);
       const held = document.activeElement;
       was.current = places(list);
+      looking.current = true;
       flushSync(() => setFolded(next));
+      looking.current = false;
       name(list);
       // The focus goes along: into the dots with a crumb that folds, and out of them with the first that unfolds.
       const from = held?.closest<HTMLElement>("li");
@@ -147,5 +162,26 @@ export function useFold(ref: RefObject<HTMLElement | null>, words: string): numb
     };
   }, [ref, words]);
 
-  return folded;
+  // The trail changed and took what had the focus with it. After a real change of page, the focus is the router's.
+  useIsoLayoutEffect(() => {
+    const was = held.current;
+    if (looking.current || !was || (was.el.isConnected && !was.el.closest("[inert]"))) return;
+    held.current = null;
+    const active = document.activeElement;
+    if (location.href !== was.url || (active !== was.el && active !== document.body)) return;
+    ref.current
+      ?.querySelector<HTMLElement>('[data-anwyn-crumb="last"] > .anwyn-crumbs-crumb')
+      ?.focus({ preventScroll: true });
+  });
+
+  return {
+    folded,
+    onFocus: (event) => {
+      held.current = { el: event.target, url: location.href };
+    },
+    // React keeps quiet about a blur while it removes what had the focus.
+    onBlur: () => {
+      held.current = null;
+    },
+  };
 }

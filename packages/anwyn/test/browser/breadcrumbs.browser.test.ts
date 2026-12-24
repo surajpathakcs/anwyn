@@ -73,6 +73,28 @@ describe("breadcrumbs in a real browser", () => {
     await page.close();
   });
 
+  it("cuts a long last crumb short before the first", async () => {
+    const { page } = await open(320, { last: "The storm of 1953, and who slept where ".repeat(3) });
+    const cut = (which: string) =>
+      page
+        .locator(`[data-anwyn-crumb="${which}"] .anwyn-crumbs-words`)
+        .evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+    assert.equal(await cut("first"), false);
+    assert.equal(await cut("last"), true);
+    assert.ok(await fits(page));
+    await page.close();
+  });
+
+  it("keeps its menu in a small window with large text", async () => {
+    const { page } = await open(320);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.addStyleTag({ content: ":root { font-size: 200% }" });
+    await page.getByRole("button", { name: /more page/ }).click();
+    const box = await page.getByRole("menu").boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box));
+    await page.close();
+  });
+
   it("opens its menu by mouse and by key, and goes where a row says", async () => {
     const { page, errors } = await open(240);
     const dots = page.getByRole("button", { name: "3 more pages" });

@@ -34,7 +34,8 @@ export function Breadcrumbs({
   const list = useRef<HTMLOListElement>(null);
   // A number, so that a label can't pass for two.
   const words = items.map((item) => `${item.label.length}:${item.label}${item.icon === undefined ? "" : "+"}`).join();
-  const folded = Math.min(useFold(list, words), Math.max(0, items.length - 2));
+  const fold = useFold(list, words);
+  const folded = Math.min(fold.folded, Math.max(0, items.length - 2));
   const said = { ...LABELS, ...labels };
   const between = (
     <span className="anwyn-crumbs-between" aria-hidden="true">
@@ -66,7 +67,12 @@ export function Breadcrumbs({
           {inside(item)}
         </button>
       );
-    return <span {...shared}>{inside(item)}</span>;
+    // The page you're on can be given the focus, when what had it is gone.
+    return (
+      <span {...shared} tabIndex={last ? -1 : undefined}>
+        {inside(item)}
+      </span>
+    );
   };
 
   const json = structured ? listOf(items, base) : null;
@@ -75,7 +81,7 @@ export function Breadcrumbs({
 
   return (
     <nav {...rest} aria-label={label} className={cx("anwyn-crumbs", className)} data-anwyn-theme={theme}>
-      <ol ref={list} role="list" className="anwyn-crumbs-list">
+      <ol ref={list} role="list" className="anwyn-crumbs-list" onFocus={fold.onFocus} onBlur={fold.onBlur}>
         {items.map((item, i) => {
           const last = i === items.length - 1;
           const away = i > 0 && i <= folded;

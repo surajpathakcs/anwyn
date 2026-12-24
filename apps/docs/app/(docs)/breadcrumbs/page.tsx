@@ -20,7 +20,7 @@ export default function Page() {
       <p className={p}>
         It never wraps and never hides where you are. The first crumb and the page you&apos;re on always stay, and of
         the ones between, the nearest to you stay longest. Only when even those two don&apos;t fit are their words cut
-        short, and then pointing at them says them in full.
+        short, the last before the first, and then pointing at them says them in full.
       </p>
       <p className={p}>
         It answers to its own room, not the window&apos;s, so it works in a sidebar or beside a button. What folds
@@ -110,8 +110,9 @@ import "anwyn/breadcrumbs.css";
       <p className={p}>
         It&apos;s a named navigation with a list, and the last crumb is marked as the current page. The dots are a menu
         button: Enter, Space or the down arrow opens it, the arrows, Home, End and typing a name move in it, and Escape
-        closes it and gives the focus back. If the crumb that has the focus folds away, the focus goes to the dots.
-        Under a finger everything is at least 44px tall. Printed, all of it is there.
+        closes it and gives the focus back. If the crumb that has the focus folds away, the focus goes to the dots, and
+        if a press changes the trail in place, to the crumb you came to. Under a finger everything is at least 44px
+        tall. Printed, all of it is there.
       </p>
 
       <h2 className={h2}>Without scripts</h2>

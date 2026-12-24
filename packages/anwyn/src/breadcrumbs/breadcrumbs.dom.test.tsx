@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createRef, StrictMode } from "react";
+import { createRef, StrictMode, useState, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, resetStubs, resize } from "../../test/stubs";
 import { Breadcrumbs, type BreadcrumbsItem } from "./index";
@@ -103,6 +103,47 @@ describe("Breadcrumbs", () => {
     assert.ok(document.activeElement === dots());
     room(500);
     assert.equal(document.activeElement.textContent, "Guests");
+  });
+
+  /** Each crumb takes the trail back to itself, as in a file manager. */
+  const Files = ({ onGo }: { onGo?: () => void }): ReactElement => {
+    const [names, setNames] = useState(["Home", "Guests", "Winter", "January", "Morag"]);
+    const go = (i: number) => () => {
+      onGo?.();
+      setNames(names.slice(0, i + 1));
+    };
+    return (
+      <Breadcrumbs items={names.map((label, i) => ({ label, onSelect: i < names.length - 1 ? go(i) : undefined }))} />
+    );
+  };
+  const focused = (): string | null | undefined => document.activeElement?.textContent;
+
+  it("gives the focus to the page you're on when the trail changes in place", () => {
+    render(<Files />);
+    const winter = screen.getByRole("button", { name: "Winter" });
+    winter.focus();
+    fireEvent.click(winter);
+    assert.equal(focused(), "Winter");
+    assert.equal(document.activeElement?.getAttribute("aria-current"), "page");
+  });
+
+  it("does so from the menu too, whose dots are gone by then", () => {
+    render(<Files />);
+    room(250);
+    fireEvent.click(dots());
+    fireEvent.click(screen.getByRole("menuitem", { name: "Guests" }));
+    assert.equal(focused(), "Guests");
+    assert.equal(document.activeElement?.getAttribute("aria-current"), "page");
+  });
+
+  it("leaves the focus to the router when the address changes", () => {
+    const was = location.href;
+    render(<Files onGo={() => history.pushState(null, "", "/elsewhere")} />);
+    const winter = screen.getByRole("button", { name: "Winter" });
+    winter.focus();
+    fireEvent.click(winter);
+    assert.ok(document.activeElement === document.body);
+    history.replaceState(null, "", was);
   });
 
   it("closes on a press outside, and leaves nothing behind", async () => {
