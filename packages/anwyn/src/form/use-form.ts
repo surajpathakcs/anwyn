@@ -42,6 +42,8 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
   /** Whether the line above the button has something to answer for. */
   const [tried, setTried] = useState(false);
   const [aim, setAim] = useState<{ name: string } | null>(null);
+  /** The answer came while they were busy elsewhere on the page. It's told, but the focus stays with them. */
+  const [isAway, setAway] = useState(false);
   const changed = useRef(new Set<string>());
   const wrong = useRef(new Set<string>());
   const server = useRef<Errors>({});
@@ -63,13 +65,13 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
   };
 
   /** Marks these as wrong, shows them and goes to the first that can be gone to. */
-  const refuse = (el: HTMLFormElement, errors: Errors): void => {
+  const refuse = (el: HTMLFormElement, errors: Errors, stay = false): void => {
     for (const name of Object.keys(errors)) wrong.current.add(name);
     const all = merge(errors, pick(judge(el), wrong.current));
     setTried(true);
     show(el, all);
     const first = inOrder(all, fieldsIn(el).map(nameOf)).find((name) => targetOf(el, name));
-    if (first) setAim({ name: first });
+    if (first && !stay) setAim({ name: first });
   };
 
   /** Goes on if nothing in this step is wrong. */
@@ -85,6 +87,8 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
 
   const send = async (el: HTMLFormElement, submitter: HTMLElement | null): Promise<void> => {
     server.current = {};
+    setAway(false);
+    const from = document.activeElement;
     const data = new FormData(el);
     if (submitter instanceof HTMLButtonElement && submitter.name) data.append(submitter.name, submitter.value);
     const found = merge(browserErrors(el), check?.(data));
@@ -106,10 +110,13 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
       return;
     }
     busy.current = false;
+    const now = document.activeElement;
+    const left = now !== null && now !== from && now !== document.body && !el.contains(now);
+    setAway(left);
     if (Object.keys(answer).length) {
       server.current = answer;
       setStatus("idle");
-      refuse(el, answer);
+      refuse(el, answer, left);
       return;
     }
     if (remember) forget(remember);
@@ -135,8 +142,8 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
     const thanks = el.querySelector<HTMLElement>(":scope > .anwyn-form-sent");
     if (!thanks) return;
     glide(el, "height", height.current, 420);
-    thanks.focus({ preventScroll: true });
-  }, [form, status]);
+    if (!isAway) thanks.focus({ preventScroll: true });
+  }, [form, status, isAway]);
 
   // Its step may have to be shown first, and it can't take the focus until it is.
   useIsoLayoutEffect(() => {
@@ -169,6 +176,7 @@ export function useForm({ form, steps, prefix, onSubmit, check, remember }: Opti
 
   return {
     status,
+    isAway,
     errors: view.errors,
     items: tried ? view.items : clear.items,
     next,

@@ -226,6 +226,27 @@ describe("Form", () => {
     assert.equal(scrolls, 1);
   });
 
+  it("leaves the focus with someone who has gone elsewhere, and still tells them", async () => {
+    for (const answer of [{ name: "Taken" }, undefined]) {
+      let reply: (answer: Record<string, string> | undefined) => void = () => undefined;
+      render(
+        <>
+          <Ask onSubmit={() => new Promise((resolve) => (reply = resolve))} sent={<p>Thanks</p>} />
+          <a href="#other">Other</a>
+        </>,
+      );
+      fill();
+      press("Send");
+      const other = screen.getByRole("link");
+      other.focus();
+      reply(answer);
+      const heard = answer ? /1/ : /sent/i;
+      await waitFor(() => assert.match(document.querySelector("form > [role=status]")?.textContent ?? "", heard));
+      assert.ok(document.activeElement === other);
+      cleanup();
+    }
+  });
+
   it("shows its line once, above a button of your own", () => {
     render(
       <Form onSubmit={() => undefined}>
