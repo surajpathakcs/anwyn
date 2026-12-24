@@ -77,6 +77,38 @@ describe("resizable in a real browser", () => {
     await page.close();
   });
 
+  it("counts every press of a key, however quick", async () => {
+    const { page } = await open();
+    const { width } = await box(page, "Folders");
+    await edge(page, "Between Folders").focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+    await eventually(async () => near((await box(page, "Folders")).width, width + 160), "20% further");
+    await page.close();
+  });
+
+  it("stays under the pointer when the room changes during a pull", async () => {
+    const { page } = await open();
+    const { x, y, width } = await box(page, "Folders");
+    await page.mouse.move(x + width, y + 40);
+    await page.mouse.down();
+    await page.mouse.move(x + 400, y + 40, { steps: 4 });
+    // Narrower from both sides, as a centred page is.
+    await page.evaluate(() => {
+      const stage = document.getElementById("stage");
+      if (stage) stage.style.width = "560px";
+    });
+    const off = async () => {
+      const folders = await box(page, "Folders");
+      return Math.abs(folders.x + folders.width - (x + 400));
+    };
+    await eventually(async () => (await off()) < 3, "under it without a move");
+    await page.mouse.move(x + 430, y + 40);
+    const folders = await box(page, "Folders");
+    assert.ok(near(folders.x + folders.width, x + 430));
+    await page.mouse.up();
+    await page.close();
+  });
+
   it("keeps its proportions and its least sizes as the room changes", async () => {
     const { page } = await open({ min: "10rem" });
     const setWidth = (width: number) =>

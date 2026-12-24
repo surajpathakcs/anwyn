@@ -14,9 +14,15 @@ const FINE = 1;
 
 interface Pull {
   edge: number;
-  x: number;
-  y: number;
+  /** Where the pointer was when it all began, from the root's side (px), and how far that was from the edge. */
+  from: number;
+  off: number;
+  /** Where it is now, in the window. */
+  at: number;
+  finger: boolean;
   start: number[];
+  /** Where a pull that's called off goes back to. */
+  home: number[];
   limits: Limit[];
   total: number;
   way: number;
@@ -35,7 +41,7 @@ interface Edges {
 export function useEdges(
   root: RefObject<HTMLElement | null>,
   row: boolean,
-  { sizes, limits, draw, rest, toggle }: Panes,
+  { sizes, limits, resting, draw, rest, toggle }: Panes,
   open: readonly number[],
   snaps: readonly (readonly number[])[],
 ): Edges {
@@ -62,17 +68,22 @@ export function useEdges(
     edgesOf(el)[was.edge]?.removeAttribute("data-anwyn-pulled");
     lean(was.edge, 0);
     if (keep) rest(was.now);
-    else draw(was.start, true);
+    else draw(was.home, true);
     // A pane that has folded can't keep the focus.
     const held = panesOf(el).findIndex((pane) => pane.contains(document.activeElement));
     if (keep && held >= 0 && was.now[held] === 0) edgesOf(el)[was.edge]?.focus({ preventScroll: true });
   };
 
-  const move = (event: PointerEvent): void => {
+  const sideOf = (el: Element): number => {
+    const { left, top } = el.getBoundingClientRect();
+    return row ? left : top;
+  };
+  const apply = (): void => {
+    const el = root.current;
     const was = pulling.current;
-    if (!was) return;
+    if (!el || !was) return;
     const { edge, start, total, way } = was;
-    const far = (row ? event.clientX - was.x : event.clientY - was.y) * way;
+    const far = (was.at - sideOf(el) - was.from) * way;
     const by = (far / total) * 100;
     const reach = (REACH / total) * 100;
     // The size that matters nearest to the hand, of the pane before the edge or the one after it.
@@ -83,35 +94,60 @@ export function useEdges(
     const folds = next.some((size, i) => (size === 0) !== (was.now[i] === 0));
     was.now = next;
     draw(next, folds);
-    if (folds && "vibrate" in navigator && event.pointerType === "touch") navigator.vibrate(8);
+    if (folds && "vibrate" in navigator && was.finger) navigator.vibrate(8);
     // It leans after the hand where it can't follow, less and less.
     const sum = (all: readonly number[]): number => all.slice(0, edge + 1).reduce((a, b) => a + b, 0);
     const over = far - ((sum(next) - sum(start)) / 100) * total;
     lean(edge, Math.sign(over) * way * Math.min(6, Math.sqrt(Math.abs(over)) * 0.7));
   };
 
+  const move = (event: PointerEvent): void => {
+    if (pulling.current) pulling.current.at = row ? event.clientX : event.clientY;
+    apply();
+  };
+  /** The room changed under a pull: it's measured again as it began, and then pulled to where the pointer is. */
+  const refit = (): void => {
+    const el = root.current;
+    const was = pulling.current;
+    if (!el || !was) return;
+    el.removeAttribute("data-anwyn-gliding");
+    draw(was.start);
+    was.start = measured(el, row, was.start);
+    was.limits = limits();
+    was.total = Math.max(1, totalOf(el, row));
+    was.from = sideOf(edgesOf(el)[was.edge]) - sideOf(el) + was.off;
+    apply();
+  };
+
   const grab = (edge: number, event: PointerEvent): void => {
     const el = root.current;
     if (!el || pulling.current) return;
+    const home = resting();
+    // Caught while it glides, it stops where it is.
     const start = measured(el, row, sizes);
+    el.removeAttribute("data-anwyn-gliding");
+    draw(start);
+    const at = row ? event.clientX : event.clientY;
     pulling.current = {
       edge,
-      x: event.clientX,
-      y: event.clientY,
+      from: at - sideOf(el),
+      off: at - sideOf(edgesOf(el)[edge]),
+      at,
+      finger: event.pointerType === "touch",
       start,
+      home,
       limits: limits(),
       total: Math.max(1, totalOf(el, row)),
       way: wayOf(el),
       now: start,
     };
-    el.removeAttribute("data-anwyn-gliding");
     el.setAttribute("data-anwyn-pulling", "");
     edgesOf(el)[edge].setAttribute("data-anwyn-pulled", "");
     follow(event.pointerId, move, () => end(true));
   };
 
   // An edge that crosses one of these was grabbed, or a pull is called off.
-  const live = useLatest({ grab, end });
+  const live = useLatest({ grab, end, refit });
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -125,8 +161,14 @@ export function useEdges(
       live.current.end(false);
     };
     el.addEventListener(GRAB, onGrab, true);
+    const onRoom = (): void => live.current.refit();
+    const watch = new ResizeObserver(onRoom);
+    watch.observe(el);
     window.addEventListener("keydown", onKey, true);
+    window.addEventListener("resize", onRoom);
     return () => {
+      watch.disconnect();
+      window.removeEventListener("resize", onRoom);
       el.removeEventListener(GRAB, onGrab, true);
       window.removeEventListener("keydown", onKey, true);
     };
@@ -170,17 +212,18 @@ export function useEdges(
         const index = folded ?? (before >= 0 ? before : after);
         if (index < 0) return;
         event.preventDefault();
-        toggle(index);
+        // Held down, it would flap.
+        if (!event.repeat) toggle(index);
         return;
       }
       if (by === undefined) return;
       event.preventDefault();
-      rest(pull(measured(el, row, sizes), limits(), edge, by, false), true);
+      rest(pull(resting(), limits(), edge, by, false), true);
     },
     onDoubleClick: (edge) => {
       const el = root.current;
       if (!el) return;
-      let now = measured(el, row, sizes);
+      let now = resting();
       const bounds = limits();
       // Both sides of it open again, and then the edge goes back to where it began.
       for (const i of [edge, edge + 1]) if (now[i] === 0) now = set(now, bounds, i, Math.max(bounds[i].min, open[i]));

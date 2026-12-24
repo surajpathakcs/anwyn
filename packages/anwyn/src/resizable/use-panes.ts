@@ -36,6 +36,8 @@ export function starting(panes: readonly ResizablePanelProps[]): { open: number[
 export interface Panes {
   sizes: number[];
   limits: () => Limit[];
+  /** The sizes as they are, or while they glide, where they're going. */
+  resting: () => number[];
   /** Puts the panes at these sizes without telling React, for while an edge is pulled. */
   draw: (sizes: readonly number[], glide?: boolean) => void;
   /** They have come to rest at these sizes. */
@@ -98,10 +100,13 @@ export function usePanes(
       // Full or forbidden: they last as long as the page.
     }
   };
-  const toggle = (index: number): void => {
+  const resting = (): number[] => {
     const el = root.current;
-    if (!el) return;
-    const now = measured(el, row, sizes);
+    return !el || el.hasAttribute("data-anwyn-gliding") ? [...sizes] : measured(el, row, sizes);
+  };
+  const toggle = (index: number): void => {
+    if (!root.current) return;
+    const now = resting();
     const folded = now[index] === 0;
     const bounds = limits();
     const least = bounds[index].min;
@@ -152,5 +157,5 @@ export function usePanes(
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  return { sizes, limits, draw, rest, toggle };
+  return { sizes, limits, resting, draw, rest, toggle };
 }
