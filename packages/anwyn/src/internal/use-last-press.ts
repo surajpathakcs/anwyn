@@ -1,4 +1,4 @@
-// Remembers what was last pressed, so a dialog knows which button to grow out of.
+// Remembers what was last pressed, so a dialog knows which button opened it.
 import { useCallback, useEffect, useRef } from "react";
 
 /** A press longer ago than this didn't open the dialog (ms). */

@@ -2,6 +2,7 @@ import { useRef, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useHydrated } from "../internal/hydrated";
 import { useMergedRefs } from "../internal/ref";
+import { useLastPress } from "../internal/use-last-press";
 import { Column, type ColumnProps } from "./column";
 import { Drawer } from "./drawer";
 import { LABELS } from "./labels";
@@ -44,6 +45,7 @@ export function Sidebar({
   const isFolded = useFolded({ folded, defaultFolded, onFoldedChange, remember, keys: !narrow });
   const folders = useFolders(groups);
   const drawer = useDrawer(narrow, open, onOpenChange);
+  const lastPress = useLastPress();
   useReady(root);
   const words = { ...LABELS, ...labels };
   const column: Omit<ColumnProps, "folded"> = {
@@ -81,6 +83,7 @@ export function Sidebar({
           label={label}
           closeLabel={words.close}
           onClose={() => drawer.set(false)}
+          lastPress={lastPress}
           onGone={drawer.gone}
         >
           <Column {...column} folded={false} onPick={() => drawer.set(false)} />

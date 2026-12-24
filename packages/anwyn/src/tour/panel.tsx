@@ -22,9 +22,10 @@ export function Panel({
   ref,
   onCancel,
   onClose,
+  lastPress,
   onGone,
   ...rest
-}: TourProps & { onGone: () => void }): ReactElement {
+}: TourProps & { lastPress: () => HTMLElement | null; onGone: () => void }): ReactElement {
   const dialog = useRef<HTMLDialogElement>(null);
   const light = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export function Panel({
   const leave = (): void => onOpenChange(false, "left");
   const closed = useStage(
     { dialog, light, card, body, title },
-    { open, shown: walk.shown, step: current, cross: walk.cross, move: walk.move, leave, onGone },
+    { open, shown: walk.shown, step: current, cross: walk.cross, move: walk.move, leave, lastPress, onGone },
   );
   const press = walk.shown !== null && current?.press === true && walk.shown.target !== null;
 

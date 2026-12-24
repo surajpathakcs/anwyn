@@ -41,9 +41,8 @@ function Desk({ steps = desk, onEnd }: DeskProps): ReactElement {
 }
 
 const open = (): void => {
-  const button = screen.getByRole("button", { name: "Show me round" });
-  act(() => button.focus());
-  fireEvent.click(button);
+  // Pressed but not focused, as in Safari on a Mac.
+  fireEvent.click(screen.getByRole("button", { name: "Show me round" }));
 };
 const heading = (name: string): Promise<void> =>
   waitFor(

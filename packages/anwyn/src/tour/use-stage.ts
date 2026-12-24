@@ -23,13 +23,14 @@ interface Stage {
   cross: () => void;
   move: (by: 1 | -1) => void;
   leave: () => void;
+  lastPress: () => HTMLElement | null;
   onGone: () => void;
 }
 
 /** Fields that use the arrow keys for themselves. */
 const TYPED = "input, textarea, select, [contenteditable], [role=slider], [role=spinbutton]";
 
-export function useStage(refs: Refs, { open, shown, step, cross, move, leave, onGone }: Stage): () => void {
+export function useStage(refs: Refs, { open, shown, step, cross, move, leave, lastPress, onGone }: Stage): () => void {
   const stage = useRef<{ layer: Layer; light: Light } | null>(null);
   const latest = useLatest({ step, move, leave, onGone });
   const { dialog, light, card, body, title } = refs;
@@ -37,7 +38,8 @@ export function useStage(refs: Refs, { open, shown, step, cross, move, leave, on
   useIsoLayoutEffect(() => {
     const el = dialog.current;
     if (!el || !light.current || !card.current || !body.current) return;
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const opener = lastPress() ?? focused;
     const watch = watchPointed(el);
     const layer = createLayer(el);
     const parts = { dialog: el, light: light.current, card: card.current, body: body.current };
@@ -51,7 +53,7 @@ export function useStage(refs: Refs, { open, shown, step, cross, move, leave, on
       stage.current = null;
       focusBack(opener, watch.pointed());
     };
-  }, [dialog, light, card, body]);
+  }, [dialog, light, card, body, lastPress]);
 
   const at = shown?.at;
   const target = shown?.target ?? null;

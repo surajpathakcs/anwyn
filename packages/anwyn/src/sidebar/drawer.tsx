@@ -12,6 +12,7 @@ interface DrawerProps {
   label: string;
   closeLabel: string;
   onClose: () => void;
+  lastPress: () => HTMLElement | null;
   /** Called when it has finished leaving. */
   onGone: () => void;
   children: ReactNode;
@@ -19,7 +20,16 @@ interface DrawerProps {
 
 const REACH = 'a[href], button:not(:disabled), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-export function Drawer({ open, contained, label, closeLabel, onClose, onGone, children }: DrawerProps): ReactElement {
+export function Drawer({
+  open,
+  contained,
+  label,
+  closeLabel,
+  onClose,
+  lastPress,
+  onGone,
+  children,
+}: DrawerProps): ReactElement {
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const gone = useLatest(onGone);
@@ -28,7 +38,7 @@ export function Drawer({ open, contained, label, closeLabel, onClose, onGone, ch
   useIsoLayoutEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    const opener = document.activeElement as HTMLElement | null;
+    const opener = lastPress() ?? (document.activeElement as HTMLElement | null);
     const pointed = !opener?.matches(":focus-visible");
     const unlock = contained ? undefined : lockScroll();
     if (contained) el.setAttribute("open", "");
@@ -41,7 +51,7 @@ export function Drawer({ open, contained, label, closeLabel, onClose, onGone, ch
       else el.close();
       focusBack(opener?.isConnected ? opener : null, pointed);
     };
-  }, [contained]);
+  }, [contained, lastPress]);
 
   useIsoLayoutEffect(() => {
     const el = dialog.current;
