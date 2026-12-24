@@ -4,6 +4,8 @@ import { pieces } from "../../packages/anwyn/scripts/pieces.mjs";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // To try the dev server on a phone: DEV_HOST=<this computer's address on the Wi-Fi> npm run dev
+  allowedDevOrigins: process.env.DEV_HOST ? [process.env.DEV_HOST] : [],
   turbopack: {
     // Use the library's source rather than its built dist/, so edits to it
     // reload live. Matching paths in tsconfig.json give the same to types.
