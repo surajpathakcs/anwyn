@@ -176,6 +176,17 @@ describe("the animated buttons", () => {
     fireEvent.click(button(), { detail: 0 });
     assert.equal(confirmed, 1);
     assert.equal(button().getAttribute("aria-disabled"), "true");
+    rerender(slide("idle"));
+    // Dragged to the end, but something else began before it was let go.
+    const knob = button();
+    knob.setPointerCapture = () => undefined;
+    Object.defineProperty(ref.current, "clientWidth", { value: 200, configurable: true });
+    fireEvent.pointerDown(knob, { button: 0, clientX: 0 });
+    fireEvent.pointerMove(knob, { clientX: 300 });
+    assert.equal(at(), "1.0000");
+    rerender(slide("busy"));
+    fireEvent.pointerUp(knob);
+    assert.equal(confirmed, 1);
     rerender(slide("failed"));
     assert.equal(at(), "0.0000");
     fireEvent.click(button(), { detail: 0 });

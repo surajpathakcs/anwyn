@@ -36,7 +36,8 @@ export function useSlide(track: RefObject<HTMLElement | null>, blocked: () => bo
     if (!drag.current) return;
     drag.current = null;
     track.current?.removeAttribute("data-anwyn-dragging");
-    const arrived = finish && progress.current >= ENOUGH;
+    // Something else may have begun since the drag did.
+    const arrived = finish && progress.current >= ENOUGH && !blocked();
     place(arrived ? 1 : 0);
     if (arrived) onEnd();
   };
