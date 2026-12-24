@@ -1,0 +1,90 @@
+/* As a field in a form: its label above and what's to be said beneath, sized as our other fields are. */
+@layer base {
+  .anwyn-toggles[data-anwyn-kind="field"] {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-toggle-colour);
+  }
+}
+.anwyn-toggle-title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: 0.625em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.anwyn-toggle-bed {
+  font-size: 0.9375em;
+  box-shadow: inset 0 0 0 1px var(--anwyn-toggle-edge);
+}
+[data-anwyn-fill] > .anwyn-toggle-bed {
+  width: 100%;
+}
+/* With its padding, the height of Input. */
+.anwyn-toggle-bed .anwyn-toggle-cell {
+  min-height: calc(3.7333em - 6px);
+}
+[data-anwyn-size="small"] > .anwyn-toggle-bed {
+  font-size: 0.875em;
+}
+[data-anwyn-size="small"] > .anwyn-toggle-bed .anwyn-toggle-cell {
+  min-height: 2.5em;
+}
+
+.anwyn-toggle-message {
+  display: grid;
+  font-size: 0.875em;
+  /* In line with what a form says beneath, and with Input's. */
+  padding-inline: 1.142857em;
+}
+.anwyn-toggle-message > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.anwyn-toggle-hint {
+  padding-block-start: 0.5em;
+  color: var(--anwyn-toggle-quiet);
+  transition: opacity 200ms ease 80ms;
+}
+.anwyn-toggle-hint[data-anwyn-away] {
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.anwyn-toggle-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-toggle-error);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-toggle-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-toggle-error > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* The space above belongs to the words, so it folds away with them. */
+.anwyn-toggle-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-toggle-message * {
+    transition: none !important;
+  }
+}

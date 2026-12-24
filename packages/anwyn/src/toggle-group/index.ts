@@ -2,4 +2,4 @@
 
 export { ToggleGroup } from "./toggle-group";
 export { Toggle } from "./toggle";
-export type { ToggleGroupOption, ToggleGroupProps, ToggleProps } from "./types";
+export type { ToggleGroupLabels, ToggleGroupOption, ToggleGroupProps, ToggleProps } from "./types";

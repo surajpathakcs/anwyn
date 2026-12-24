@@ -2,9 +2,12 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactElement } fr
 import { FormValue, useFormValue } from "../internal/form-value";
 import { useLatest } from "../internal/ref";
 import { useEdges } from "../internal/use-edges";
+import { defaultLabels } from "./labels";
+import { useReveal } from "./reveal";
 import { Shell } from "./shell";
 import type { ManyProps } from "./types";
-import { flip, stopOf, walk } from "./walk";
+import { usePan } from "./use-pan";
+import { flip, keyOf, stopOf, walk } from "./walk";
 
 const none: readonly string[] = [];
 
@@ -18,6 +21,8 @@ export function Many({
   name,
   required = false,
   disabled = false,
+  error,
+  labels,
   ...rest
 }: ManyProps): ReactElement {
   const list = useRef<HTMLDivElement>(null);
@@ -25,8 +30,13 @@ export function Many({
   const [own, setOwn] = useState(defaultValue);
   const [last, setLast] = useState<string | null>(null);
   const [missed, setMissed] = useState(false);
-  const on = value ?? own;
+  // One whose option is gone isn't on, as with a radio that is gone.
+  const on = (value ?? own).filter((one) => options.some((option) => option.value === one));
   const stop = stopOf(options, last, on);
+  const pan = usePan();
+  // Where it starts. Once someone is at work in it, it's theirs to scroll.
+  const first = last === null ? options.findIndex((option) => on.includes(option.value)) : -1;
+  useReveal(track, first, keyOf(options));
   useEdges(list, options.length);
 
   const put = (next: string[]): void => {
@@ -64,8 +74,9 @@ export function Many({
       track={track}
       role="group"
       field={name}
-      invalid={missed && !on.length}
-      handlers={{ onKeyDown }}
+      required={required}
+      error={error ?? (missed && !on.length ? { ...defaultLabels, ...labels }.required : null)}
+      handlers={{ onKeyDown, ...pan }}
       after={
         name === undefined ? null : (
           <FormValue

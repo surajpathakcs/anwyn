@@ -9,6 +9,8 @@ interface StageProps {
   lines?: number;
   /** How many are kept: the first go as more arrive. */
   keep?: number;
+  /** Shows one inside another instead, and one with a small button at its edge. */
+  nested?: boolean;
   dir?: "ltr" | "rtl";
   style?: CSSProperties;
 }
@@ -20,12 +22,14 @@ export function Stage({
   stickToEnd,
   lines = 40,
   keep = 1000,
+  nested,
   dir,
   style = { height: 200 },
 }: StageProps): ReactElement {
   const [count, setCount] = useState(lines);
   const [size, setSize] = useState(style);
   const first = Math.max(0, count - keep);
+  if (nested) return <Nest />;
   return (
     <StrictMode>
       <div dir={dir} style={{ padding: 40 }}>
@@ -47,6 +51,31 @@ export function Stage({
         </ScrollArea>
         <ScrollArea label="Other" style={{ maxHeight: 100 }}>
           <p style={{ margin: 0 }}>Nothing to scroll.</p>
+        </ScrollArea>
+      </div>
+    </StrictMode>
+  );
+}
+
+function Nest(): ReactElement {
+  const [presses, setPresses] = useState(0);
+  return (
+    <StrictMode>
+      <div id="nest" style={{ padding: 40, width: 300 }}>
+        <ScrollArea label="Outer" style={{ height: 200 }}>
+          <ScrollArea label="Inner" style={{ height: 100 }}>
+            <div style={{ height: 400 }} />
+          </ScrollArea>
+          <div style={{ height: 600 }} />
+        </ScrollArea>
+      </div>
+      <div id="edge" style={{ padding: 40, width: 300 }}>
+        <ScrollArea label="Edge" style={{ height: 200 }}>
+          <div style={{ height: 900, paddingTop: 150, textAlign: "right" }}>
+            <button type="button" style={{ width: 20, height: 20, padding: 0 }} onClick={() => setPresses(presses + 1)}>
+              {presses}
+            </button>
+          </div>
         </ScrollArea>
       </div>
     </StrictMode>

@@ -150,7 +150,7 @@ describe("scroll area in a real browser", () => {
 
   it("goes both ways, and from right to left", async () => {
     const { page } = await open({ axis: "both", dir: "rtl" });
-    assert.equal(await more(page), "bottom left");
+    assert.equal(await more(page), "bottom end");
     const rail = await boxOf(page, '[data-anwyn-rail="x"]');
     const bar = await boxOf(page, '[data-anwyn-rail="x"] > .anwyn-scroll-bar');
     assert.ok(near(bar.x + bar.width, rail.x + rail.width, 1), "the bar starts at the right");
@@ -158,10 +158,77 @@ describe("scroll area in a real browser", () => {
     await page.mouse.down();
     await page.mouse.move(rail.x - 60, bar.y + 7, { steps: 5 });
     await page.mouse.up();
-    await eventually(async () => (await more(page)) === "bottom right", "it's at the left end");
+    await eventually(async () => (await more(page)) === "bottom start", "it's at the left end");
     assert.ok((await at(page)).left < -300);
     const now = await boxOf(page, '[data-anwyn-rail="x"] > .anwyn-scroll-bar');
     assert.ok(near(now.x, rail.x, 1.5), "and so is the bar");
+    await page.close();
+  });
+
+  it("the edges fade on the right side after the direction turns", async () => {
+    const { page } = await open({ axis: "x" });
+    const fades = (side: string): Promise<boolean> =>
+      page
+        .locator(VIEW)
+        .first()
+        .evaluate((el, name) => parseFloat(getComputedStyle(el).getPropertyValue(`--anwyn-scroll-${name}`)) > 30, side);
+    await eventually(async () => (await fades("right")) && !(await fades("left")), "more to the right");
+    await page.evaluate(
+      (view) => document.querySelector(view)?.closest("[dir], div")?.setAttribute("dir", "rtl"),
+      VIEW,
+    );
+    await eventually(async () => (await fades("left")) && !(await fades("right")), "more to the left");
+    await page.close();
+  });
+
+  it("one inside another: the innermost has the bar, and is what's dragged", async () => {
+    const { page } = await open({ nested: true });
+    const inner = page.locator(".anwyn-scroll .anwyn-scroll");
+    const box = await inner.boundingBox();
+    assert.ok(box);
+    const shown = (): Promise<string> =>
+      page.evaluate(() =>
+        [...document.querySelectorAll("#nest .anwyn-scroll-rail")].map((el) => getComputedStyle(el).opacity).join(),
+      );
+    const tops = (): Promise<number[]> =>
+      page.evaluate((view) => [...document.querySelectorAll(`#nest ${view}`)].map((el) => el.scrollTop), VIEW);
+    // The inner's rail comes first in the page. In from the right, over the outer's own strip.
+    const edge = box.x + box.width - 3;
+    await page.mouse.move(edge + 20, box.y + 12);
+    await page.mouse.move(edge, box.y + 12, { steps: 4 });
+    await eventually(async () => (await shown()) === "1,0", "only the inner's bar shows");
+    await page.mouse.down();
+    await page.mouse.move(edge, box.y + 50, { steps: 4 });
+    await page.mouse.up();
+    const [outer, dragged] = await tops();
+    assert.equal(outer, 0);
+    assert.ok(dragged > 50, `${String(dragged)} px down`);
+    // Off the inner, the outer has its own again.
+    await page.mouse.move(edge, box.y + box.height + 20, { steps: 4 });
+    await eventually(async () => (await shown()) === "0,1", "only the outer's bar shows");
+    await page.mouse.down();
+    await page.mouse.up();
+    await eventually(async () => (await tops())[0] > 20, "the outer's rail is pressed");
+    await page.close();
+  });
+
+  it("a small button at the edge can be pressed", async () => {
+    const { page } = await open({ nested: true });
+    const button = await boxOf(page, "#edge button");
+    // On its left side it's beside the strip, though well within the bar's width.
+    await page.mouse.move(button.x - 30, button.y + 10);
+    await page.mouse.click(button.x + button.width - 10, button.y + 10);
+    assert.equal(await page.locator("#edge button").textContent(), "1");
+    await page.close();
+  });
+
+  it("two pixels too many are nothing to scroll, and a very short one has no bar", async () => {
+    const { page } = await open({ lines: 5, style: { height: 98.5 } });
+    assert.equal(await page.getByRole("region").count(), 0);
+    assert.equal(await page.locator('[data-anwyn-rail="y"]').first().isVisible(), false);
+    await mount(page, "scroll-area", { lines: 40, style: { height: 40 } });
+    await eventually(async () => (await page.getByRole("region", { name: "Log" }).count()) === 1, "it scrolls");
+    assert.equal(await page.locator('[data-anwyn-rail="y"]').first().isVisible(), false);
     await page.close();
   });
 
@@ -189,9 +256,11 @@ describe("scroll area in a real browser", () => {
         .evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), name);
     assert.equal(await style("scrollbar-width"), "none");
     await page.emulateMedia({ forcedColors: "active" });
-    // Firefox here can't be made to pretend.
+    // Playwright's Firefox hides every scrollbar, so it's compared with what the page itself has.
+    const usual = await page.evaluate(() => getComputedStyle(document.body).scrollbarWidth);
     if (await page.evaluate(() => matchMedia("(forced-colors: active)").matches)) {
-      assert.equal(await style("scrollbar-width"), "auto");
+      assert.equal(await style("scrollbar-width"), usual);
+      assert.equal(await style("mask-image"), "none");
       assert.equal(await page.locator('[data-anwyn-rail="y"]').first().isVisible(), false);
     }
     await page.emulateMedia({ forcedColors: "none", media: "print" });

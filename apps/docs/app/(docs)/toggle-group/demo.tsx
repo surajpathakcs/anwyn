@@ -77,6 +77,26 @@ export function MonthsDemo() {
   );
 }
 
+const boards = [
+  { value: "breakfast", label: "Breakfast" },
+  { value: "half", label: "Half board" },
+  { value: "full", label: "Full board" },
+];
+
+export function BoardDemo() {
+  return (
+    <div className="mt-6">
+      <ToggleGroup
+        name="board"
+        label="Board"
+        hint="Breakfast is always included."
+        defaultValue="half"
+        options={boards}
+      />
+    </div>
+  );
+}
+
 export function QuietDemo() {
   return (
     <div className="mt-6">

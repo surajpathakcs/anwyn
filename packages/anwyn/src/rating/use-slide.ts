@@ -42,6 +42,8 @@ export function useSlide(): Slide {
   const done = useRef(-1);
   /** When the last slide ended, for the click that comes after it. */
   const ended = useRef(-Infinity);
+  /** The radio last pressed, for the second press of a double click. */
+  const pressed = useRef<EventTarget | null>(null);
   const follow = useFollow();
 
   const handlers: SlideHandlers = {
@@ -102,6 +104,13 @@ export function useSlide(): Slide {
         event.stopPropagation();
         return;
       }
+      // Whoever double-clicks everything means to give, and the second press would take it back.
+      if (event.detail > 1 && event.target === pressed.current) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      pressed.current = event.target;
       done.current = radiosIn(event.currentTarget).indexOf(event.target as HTMLInputElement);
       setOver(null);
     },

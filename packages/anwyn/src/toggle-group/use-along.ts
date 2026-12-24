@@ -1,12 +1,13 @@
 // Slides the mark along beneath a finger or the mouse, and chooses where it's let go.
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { clamp } from "../internal/math";
 import { useFollow } from "../internal/use-follow";
 import { nearest } from "./walk";
 
 /** What moves less than this is a press (px). */
-const SLOP = 4;
+export const SLOP = 4;
 /** The click of a finger comes this long after it's let go, at most (ms). */
-const LATE = 500;
+export const LATE = 500;
 
 export interface AlongHandlers {
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
@@ -39,7 +40,9 @@ export function useAlong(): { over: number | null; handlers: AlongHandlers } {
         ({ clientX }) => {
           if (grip.dropped || (!grip.slid && Math.abs(clientX - from) < SLOP)) return;
           const spans = radios.map((radio) => (radio.matches(":disabled") ? null : radio.getBoundingClientRect()));
-          at = nearest(spans, clientX);
+          // Past the edge it stays on the last one that can be seen.
+          const { left, right } = list.getBoundingClientRect();
+          at = nearest(spans, clamp(clientX, left + 1, right - 1));
           if (at < 0) return;
           grip.slid = true;
           setOver(at);

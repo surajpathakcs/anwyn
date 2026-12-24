@@ -75,6 +75,43 @@ describe("ToggleGroup", () => {
     assert.deepEqual(pressed(), ["Week"]);
   });
 
+  it("many: one whose option is gone is neither sent nor told", () => {
+    const told: string[][] = [];
+    const group = (list: typeof options) => (
+      <form>
+        <ToggleGroup
+          many
+          label="Show"
+          name="show"
+          options={list}
+          defaultValue={["day", "week"]}
+          onValueChange={(next) => told.push(next)}
+        />
+      </form>
+    );
+    const { rerender, container } = render(group(options));
+    rerender(group(options.slice(1)));
+    const form = container.querySelector("form");
+    assert.ok(form);
+    assert.deepEqual(new FormData(form).getAll("show"), ["week"]);
+    fireEvent.click(screen.getByRole("button", { name: "Month" }));
+    assert.deepEqual(told, [["week", "month"]]);
+  });
+
+  it("shows its label with a name, and not without, unless told", () => {
+    const { container } = render(
+      <>
+        <ToggleGroup label="Tool" options={options} />
+        <ToggleGroup label="Field" name="field" options={options} />
+        <ToggleGroup label="Shown" showLabel options={options} />
+        <ToggleGroup label="Hidden" name="hidden" showLabel={false} options={options} />
+      </>,
+    );
+    const seen = [...container.querySelectorAll(".anwyn-toggle-title")].map((el) => el.textContent);
+    assert.deepEqual(seen, ["Field", "Shown"]);
+    for (const name of ["Tool", "Field", "Shown", "Hidden"]) assert.ok(screen.getByRole("radiogroup", { name }));
+  });
+
   it("many: one tab stop, that walks with the arrows", () => {
     render(<ToggleGroup many label="Show" options={options} defaultValue={["week"]} />);
     const stops = (): (string | null)[] =>

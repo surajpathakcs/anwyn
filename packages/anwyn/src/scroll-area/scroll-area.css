@@ -118,14 +118,15 @@
 .anwyn-scroll-viewport[data-anwyn-more~="bottom"] {
   --anwyn-scroll-bottom: var(--anwyn-scroll-fade);
 }
-.anwyn-scroll-viewport[data-anwyn-more~="left"] {
+.anwyn-scroll-viewport:is([data-anwyn-more~="start"]:not(:dir(rtl)), [data-anwyn-more~="end"]:dir(rtl)) {
   --anwyn-scroll-left: var(--anwyn-scroll-fade);
 }
-.anwyn-scroll-viewport[data-anwyn-more~="right"] {
+.anwyn-scroll-viewport:is([data-anwyn-more~="end"]:not(:dir(rtl)), [data-anwyn-more~="start"]:dir(rtl)) {
   --anwyn-scroll-right: var(--anwyn-scroll-fade);
 }
 
-/* The bar */
+/* The bar. What lies beside it can be pressed: only the bar and a slim strip at the edge catch the mouse, and the strip
+   widens once it has. */
 .anwyn-scroll-rail {
   --length: 0px;
   --travel: 0px;
@@ -139,12 +140,21 @@
 .anwyn-scroll-rail[data-anwyn-rail="y"] {
   inset-block: 3px;
   inset-inline-end: 0;
-  width: 14px;
+  width: 6px;
 }
 .anwyn-scroll-rail[data-anwyn-rail="x"] {
   inset-inline: 3px;
   inset-block-end: 0;
+  height: 6px;
+}
+:is(.anwyn-scroll-rail:hover, [data-anwyn-held="y"] > .anwyn-scroll-rail)[data-anwyn-rail="y"] {
+  width: 14px;
+}
+:is(.anwyn-scroll-rail:hover, [data-anwyn-held="x"] > .anwyn-scroll-rail)[data-anwyn-rail="x"] {
   height: 14px;
+}
+[data-anwyn-yields] > .anwyn-scroll-rail {
+  pointer-events: none;
 }
 /* They stay out of each other's corner. */
 [data-anwyn-scrolls="y x"] > .anwyn-scroll-rail[data-anwyn-rail="y"] {
@@ -166,16 +176,18 @@
     background-color 160ms ease;
 }
 [data-anwyn-rail="y"] > .anwyn-scroll-bar {
-  inset-inline: 0;
+  inset-inline-end: 0;
   inset-block-start: 0;
+  width: 14px;
   height: var(--length);
   translate: 0 calc(var(--at-y, 0) * var(--travel));
 }
 [data-anwyn-rail="x"] > .anwyn-scroll-bar {
   --go: var(--travel);
-  inset-block: 0;
+  inset-block-end: 0;
   inset-inline-start: 0;
   width: var(--length);
+  height: 14px;
   translate: calc(var(--at-x, 0) * var(--go)) 0;
 }
 [data-anwyn-rail="x"] > .anwyn-scroll-bar:dir(rtl) {
@@ -206,6 +218,14 @@
   opacity: 1;
   transition-duration: 120ms;
 }
+/* One inside another: only the bar of the innermost under the mouse. */
+.anwyn-scroll:not([data-anwyn-held], [data-anwyn-bars="always"]):has(
+    > .anwyn-scroll-viewport .anwyn-scroll:not([data-anwyn-scrolls=""]):hover
+  )
+  > .anwyn-scroll-rail {
+  opacity: 0;
+}
+.anwyn-scroll-rail[data-anwyn-none],
 .anwyn-scroll:not([data-anwyn-scrolls~="y"]) > [data-anwyn-rail="y"],
 .anwyn-scroll:not([data-anwyn-scrolls~="x"]) > [data-anwyn-rail="x"] {
   visibility: hidden;

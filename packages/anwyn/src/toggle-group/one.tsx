@@ -3,9 +3,11 @@ import { useDomId } from "../internal/dom-id";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { useEdges } from "../internal/use-edges";
 import { Shell } from "./shell";
+import { useReveal } from "./reveal";
 import type { OneProps } from "./types";
 import { useAlong } from "./use-along";
 import { useMark } from "./use-mark";
+import { keyOf } from "./walk";
 
 /** One of a few: real radios, and a mark that slides to the chosen one. */
 export function One({
@@ -26,7 +28,9 @@ export function One({
   const start = value ?? defaultValue;
   const chosen = options.findIndex((option) => option.value === now);
   const { over, handlers } = useAlong();
-  useMark(track, over ?? chosen, chosen, options.length);
+  const key = keyOf(options);
+  useMark(track, over ?? chosen, key);
+  useReveal(track, chosen, key);
   useEdges(list, options.length);
 
   const choose = (next: string): void => {

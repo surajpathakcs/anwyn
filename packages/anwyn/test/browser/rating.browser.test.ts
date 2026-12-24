@@ -76,6 +76,18 @@ describe("rating in a real browser", () => {
     await page.close();
   });
 
+  it("a double click gives, and doesn't take back", async () => {
+    const { page } = await open();
+    await page.mouse.dblclick(...(await middle(page, 4)));
+    assert.equal(await given(page), "4");
+    assert.deepEqual(await read(page, "told"), [4]);
+    await looks(page, 4);
+    // On its own a press still takes it back.
+    await page.mouse.click(...(await middle(page, 4)));
+    assert.equal(await given(page), null);
+    await page.close();
+  });
+
   it("gives where a slide is let go, not where it began", async () => {
     const { page } = await open();
     await page.mouse.move(...(await middle(page, 2)));

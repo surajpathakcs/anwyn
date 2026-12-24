@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
-import { MonthsDemo, QuietDemo, ToggleDemo } from "./demo";
+import { BoardDemo, MonthsDemo, QuietDemo, ToggleDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "toggle-group") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -64,10 +64,25 @@ import "anwyn/toggle-group.css";
 
       <h3 className={h3}>More than there is room for</h3>
       <p className={p}>
-        It scrolls sideways, fades where there is more, and brings the chosen one to the middle. <C>fill</C> takes the
-        whole width, shared equally while there is enough.
+        It scrolls sideways, fades where there is more, and brings the chosen one to the middle. The wheel scrolls it
+        too, and with <C>many</C> so does dragging it. <C>fill</C> takes the whole width, shared equally while there is
+        enough.
       </p>
       <MonthsDemo />
+
+      <h3 className={h3}>In a form</h3>
+      <p className={p}>
+        With a <C>name</C> its label is shown above, as our other fields show theirs, with a <C>hint</C> or an{" "}
+        <C>error</C> beneath. <C>showLabel</C> decides it either way.
+      </p>
+      <Code>{`<ToggleGroup
+  name="board"
+  label="Board"
+  hint="Breakfast is always included."
+  required
+  options={boards}
+/>`}</Code>
+      <BoardDemo />
 
       <h3 className={h3}>One by itself</h3>
       <Code>{`import { Toggle } from "anwyn/toggle-group";
@@ -78,7 +93,26 @@ import "anwyn/toggle-group.css";
       <h2 className={h2}>Props</h2>
       <PropsTable
         rows={[
-          { name: "label", type: "string", children: "The group's name for screen readers. It isn't shown." },
+          {
+            name: "label",
+            type: "string",
+            children:
+              "What is being chosen. It's shown above when there is a name, and else read by screen readers only.",
+          },
+          {
+            name: "showLabel",
+            type: "boolean",
+            default: "with a name",
+            children: "Shows the label above, or doesn't.",
+          },
+          { name: "hint", type: "ReactNode", optional: true, children: "A few words beneath." },
+          {
+            name: "error",
+            type: "string | null",
+            optional: true,
+            children:
+              "What is wrong. It takes the place of the hint, and is only read out where no label or hint is shown.",
+          },
           {
             name: "options",
             type: "{ value, label, name?, disabled? }[]",
@@ -108,6 +142,12 @@ import "anwyn/toggle-group.css";
           { name: "name", type: "string", optional: true, children: "The name a form sends it under." },
           { name: "required", type: "boolean", default: "false", children: "Something must be chosen first." },
           { name: "disabled", type: "boolean", default: "false", children: "None of them can be chosen." },
+          {
+            name: "labels",
+            type: "Partial<ToggleGroupLabels>",
+            optional: true,
+            children: "What many says when a form needs one and none is on, for translating.",
+          },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -138,6 +178,12 @@ import "anwyn/toggle-group.css";
           { name: "--anwyn-toggle-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
           { name: "--anwyn-toggle-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
           { name: "--anwyn-toggle-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
+          {
+            name: "--anwyn-toggle-edge",
+            light: "#262421 at 16%",
+            dark: "#eae7df at 20%",
+            children: "The line around it as a field.",
+          },
           { name: "--anwyn-toggle-error", light: "#a8452f", dark: "#e08a72", children: "The edge when it's wrong." },
           { name: "--anwyn-toggle-radius", light: "0.5625em", dark: "0.5625em", children: "The mark's corners." },
         ]}

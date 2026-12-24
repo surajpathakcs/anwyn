@@ -6,6 +6,9 @@ interface Option {
   disabled?: boolean;
 }
 
+/** The same for the same options in the same order. */
+export const keyOf = (options: readonly Option[]): string => JSON.stringify(options.map((option) => option.value));
+
 /** The index `key` walks to, past the disabled ones and round the ends, or null if it isn't a walking key. */
 export function walk(key: string, at: number, options: readonly Option[], rtl: boolean): number | null {
   const open = options.flatMap((option, i) => (option.disabled ? [] : [i]));

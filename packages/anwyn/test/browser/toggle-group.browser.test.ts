@@ -66,6 +66,20 @@ describe("toggle group in a real browser", () => {
     await page.close();
   });
 
+  it("the mark goes to other options too, where the same place is chosen", async () => {
+    const { page } = await open();
+    await marked(page, 1);
+    await page.getByRole("button", { name: "Other options" }).click();
+    await page.getByRole("radio", { name: "The afternoon" }).waitFor({ state: "attached" });
+    await marked(page, 1);
+    const mark = await page
+      .locator(".anwyn-toggle-mark")
+      .first()
+      .evaluate((el) => getComputedStyle(el).opacity);
+    assert.equal(mark, "1");
+    await page.close();
+  });
+
   it("the mark can be slid, and chooses where it's let go", async () => {
     const { page } = await open();
     await page.mouse.move(...(await middle(page, 1)));
@@ -142,6 +156,7 @@ describe("toggle group in a real browser", () => {
     // The one that's missing is where the focus goes.
     assert.ok(await page.getByRole("button", { name: "Bold" }).evaluate((el) => el === document.activeElement));
     assert.equal(await page.getByRole("group", { name: "Style" }).getAttribute("aria-invalid"), "true");
+    assert.ok(await page.getByText("Please select one of these options.").isVisible(), "it says so");
     await page.keyboard.press("Space");
     await send.click();
     assert.deepEqual(await read(page, "sent"), ["show=Day&style=Bold"]);
@@ -242,6 +257,72 @@ describe("toggle group in a real browser", () => {
     await touch("touchEnd");
     await eventually(async () => (await page.evaluate(() => scrollY)) > before + 50, "the page scrolls");
     assert.deepEqual(await read(page, "told"), ["Month"]);
+    await page.close();
+  });
+
+  it("a mouse gets to every option: by wheel, by drag, and by pressing one that's half seen", async () => {
+    const many = Array.from({ length: 30 }, (_, i) => `Week ${i + 1}`);
+    const { page } = await open({ spans: many, start: "", styles: many, on: ["Week 15"], style: { width: 240 } });
+    for (const i of [0, 1]) {
+      const list = page.locator(".anwyn-toggle-list").nth(i);
+      const left = (): Promise<number> => list.evaluate((el) => el.scrollLeft);
+      const box = await list.boundingBox();
+      assert.ok(box);
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      const most = await list.evaluate((el) => el.scrollWidth - el.clientWidth);
+      if (i === 1) {
+        const cell = await page.getByRole("button", { name: "Week 15" }).boundingBox();
+        assert.ok(cell && cell.x >= box.x && cell.x + cell.width <= box.x + box.width, "the one that's on is in view");
+      }
+
+      const before = await left();
+      const at = await page.evaluate(() => scrollY);
+      await page.mouse.move(x, y);
+      await page.mouse.wheel(0, 200);
+      await eventually(async () => (await left()) === before + 200, "the wheel scrolls it");
+      assert.equal(await page.evaluate(() => scrollY), at);
+      await page.mouse.wheel(0, most);
+      await eventually(async () => Math.abs((await left()) - most) < 2, "it's at the end");
+      await page.mouse.wheel(0, 100);
+      await eventually(async () => (await page.evaluate(() => scrollY)) > at, "then the page goes on");
+      await page.evaluate((to) => window.scrollTo(0, to), at);
+
+      // One that is cut in half by the edge.
+      const half = await list.evaluate((el) => {
+        const cell = el.querySelectorAll<HTMLElement>(".anwyn-toggle-track > .anwyn-toggle-cell")[9];
+        el.scrollTo({ left: cell.offsetLeft + cell.offsetWidth / 2, behavior: "instant" });
+        return cell.offsetLeft;
+      });
+      await page.mouse.click(box.x + 8, y);
+      await eventually(async () => (await left()) < half, "it comes into view");
+    }
+    const list = page.locator(".anwyn-toggle-list").nth(1);
+    const box = await list.boundingBox();
+    assert.ok(box);
+    await list.evaluate((el) => el.scrollTo({ left: 500, behavior: "instant" }));
+    const told = await read(page, "told");
+    await page.mouse.move(box.x + 150, box.y + 15);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 50, box.y + 15, { steps: 5 });
+    await page.mouse.up();
+    assert.equal(await list.evaluate((el) => el.scrollLeft), 600);
+    assert.deepEqual(await read(page, "told"), told, "a drag presses nothing");
+    await page.close();
+  });
+
+  it("in a form the label is seen, with a hint or an error beneath", async () => {
+    const { page } = await open({ hint: "You can change it later." });
+    const one = page.getByRole("radiogroup", { name: "Show" });
+    const label = await page.getByText("Show", { exact: true }).boundingBox();
+    const bed = await one.boundingBox();
+    assert.ok(label && bed && label.y + label.height < bed.y, "the label is above");
+    const described = (): Promise<string | null | undefined> =>
+      one.evaluate((el) => document.getElementById(el.getAttribute("aria-describedby") ?? "")?.textContent);
+    assert.equal(await described(), "You can change it later.");
+    await mount(page, "toggle-group", { hint: "You can change it later.", error: "Not on a Sunday." });
+    assert.equal(await described(), "Not on a Sunday.");
+    assert.equal(await one.getAttribute("aria-invalid"), "true");
+    assert.ok(await page.getByText("Not on a Sunday.").isVisible());
     await page.close();
   });
 

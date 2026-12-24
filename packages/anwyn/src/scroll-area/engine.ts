@@ -1,5 +1,6 @@
 // Watches a native scroller: sizes its bars, says where there is more, and keeps to the end. No React.
 import { holdBar } from "./hold";
+import { makeWay } from "./inner";
 import { barOn, isAtEnd, roomIn, scrolls, staysAtEnd } from "./measure";
 import { goTo, reachOf, type Way } from "./reach";
 
@@ -41,8 +42,8 @@ export function createScroll({ root, viewport, content, axis, stick, onScrolls }
     for (const way of ways) {
       const reach = reachOf(viewport, way);
       if (!scrolls(reach)) continue;
-      const rtl = way === "x" && getComputedStyle(viewport).direction === "rtl";
-      const sides = way === "y" ? ["top", "bottom"] : rtl ? ["right", "left"] : ["left", "right"];
+      // Which side the start is on is for the sheet to say: it hears of a new direction, and this doesn't.
+      const sides = way === "y" ? ["top", "bottom"] : ["start", "end"];
       if (reach.at > 1) more.push(sides[0]);
       if (!isAtEnd(reach)) more.push(sides[1]);
       if (byHand) root.style.setProperty(`--at-${way}`, String(Math.min(1, reach.at / roomIn(reach))));
@@ -60,6 +61,7 @@ export function createScroll({ root, viewport, content, axis, stick, onScrolls }
       const { length, travel } = barOn(way === "y" ? rail.clientHeight : rail.clientWidth, reachOf(viewport, way));
       rail.style.setProperty("--length", `${length}px`);
       rail.style.setProperty("--travel", `${travel}px`);
+      rail.toggleAttribute("data-anwyn-none", !length);
     }
     look();
     if (going.length > 0 !== did) onScrolls((did = going.length > 0));
@@ -93,6 +95,7 @@ export function createScroll({ root, viewport, content, axis, stick, onScrolls }
   watch.observe(viewport);
   watch.observe(content);
   const letGo = bars.map(({ way, rail }) => holdBar({ root, viewport, rail, way }));
+  letGo.push(makeWay(root, viewport));
 
   return () => {
     viewport.removeEventListener("scroll", onScroll);

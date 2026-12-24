@@ -9,6 +9,11 @@ interface StageProps {
   disabled?: boolean;
   spans?: string[];
   start?: string;
+  styles?: string[];
+  on?: string[];
+  /** For both groups. Without, they have a name alone. */
+  hint?: string;
+  error?: string | null;
   /** The app keeps the values to itself, and won't let them change. */
   stubborn?: boolean;
   fill?: boolean;
@@ -17,6 +22,7 @@ interface StageProps {
 }
 
 const days = ["Day", "Week", "Month"];
+const others = ["Morning", "The afternoon", "Evening"];
 const marks = ["Bold", "Italic", "Underline", "Strike"];
 
 /** Both kinds in a form, with what the app and the form were told. */
@@ -26,6 +32,10 @@ export function Stage({
   disabled,
   spans = days,
   start = "Week",
+  styles = marks,
+  on,
+  hint,
+  error,
   stubborn,
   fill,
   dir,
@@ -34,6 +44,7 @@ export function Stage({
   const [told, setTold] = useState<string[]>([]);
   const [heard, setHeard] = useState<string[]>([]);
   const [sent, setSent] = useState<string[]>([]);
+  const [swapped, setSwapped] = useState(false);
   const tell = (value: string | string[]): void => setTold((all) => [...all, String(value)]);
   const text = (data: FormData): string => new URLSearchParams([...data] as string[][]).toString();
   const listen = (event: FormEvent<HTMLFormElement>): void => {
@@ -47,10 +58,12 @@ export function Stage({
         label="Show"
         name="show"
         fill={fill}
+        hint={hint}
+        error={error}
         required={required}
-        options={spans.map((label) => ({ value: label, label }))}
+        options={(swapped ? others : spans).map((label) => ({ value: label, label }))}
         defaultValue={start}
-        value={stubborn ? "Week" : undefined}
+        value={stubborn ? "Week" : swapped ? others[1] : undefined}
         onValueChange={tell}
       />
       <ToggleGroup
@@ -58,12 +71,14 @@ export function Stage({
         label="Style"
         name="style"
         required={required}
-        options={marks.map((label) => ({
+        hint={hint}
+        options={styles.map((label) => ({
           value: label,
           name: label,
-          label: label[0],
+          label: styles === marks ? label[0] : label,
           disabled: label === "Underline",
         }))}
+        defaultValue={on}
         value={stubborn ? ["Bold"] : undefined}
         onValueChange={tell}
       />
@@ -91,6 +106,9 @@ export function Stage({
           </form>
         )}
         <Toggle>Quiet hours</Toggle>
+        <button type="button" onClick={() => setSwapped(true)}>
+          Other options
+        </button>
         <output data-told="">{JSON.stringify(told)}</output>
         <output data-heard="">{JSON.stringify(heard)}</output>
         <output data-sent="">{JSON.stringify(sent)}</output>

@@ -3,7 +3,7 @@ import { clamp } from "../internal/math";
 
 /** The shortest bar that can still be taken hold of (px). */
 const SHORTEST = 28;
-/** Nearer the end than this is at the end: zoomed pages stop a part of a pixel short (px). */
+/** Nearer the end than this is at the end, and no more than this is nothing to scroll: zoomed pages round (px). */
 const NEAR = 2;
 
 /** One direction of a scroller: how much is seen, how much there is, and how far along it is. */
@@ -14,13 +14,13 @@ export interface Reach {
 }
 
 export const roomIn = ({ view, total }: Reach): number => Math.max(0, total - view);
-export const scrolls = (reach: Reach): boolean => reach.view > 0 && roomIn(reach) >= 1;
+export const scrolls = (reach: Reach): boolean => reach.view > 0 && roomIn(reach) > NEAR;
 export const isAtEnd = (reach: Reach): boolean => reach.at >= roomIn(reach) - NEAR;
 
-/** The bar's length on a rail, and how far it can go. */
+/** The bar's length on a rail, and how far it can go. None where it would have hardly any way to go. */
 export function barOn(rail: number, reach: Reach): { length: number; travel: number } {
-  if (rail <= 0 || !scrolls(reach)) return { length: 0, travel: 0 };
-  const length = clamp((rail * reach.view) / reach.total, Math.min(SHORTEST, rail), rail);
+  if (rail < 2 * SHORTEST || !scrolls(reach)) return { length: 0, travel: 0 };
+  const length = clamp((rail * reach.view) / reach.total, SHORTEST, rail);
   return { length, travel: rail - length };
 }
 

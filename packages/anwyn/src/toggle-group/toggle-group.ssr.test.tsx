@@ -10,7 +10,10 @@ it("ToggleGroup on the server is radios, with the chosen one ticked", () => {
     renderToString(<ToggleGroup label="Show" name="show" options={options} defaultValue="Week" />);
   const html = draw();
   assert.match(html, /data-anwyn-theme="auto"/);
-  assert.match(html, /role="radiogroup" aria-label="Show"/);
+  assert.match(
+    html,
+    /<span id="(\S+)" class="anwyn-toggle-title">Show<\/span>.*role="radiogroup" aria-labelledby="\1"/,
+  );
   assert.match(html, /<input[^>]*checked=""[^>]*value="Week"|<input[^>]*value="Week"[^>]*checked=""/);
   assert.equal(draw(), html);
 });

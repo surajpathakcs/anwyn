@@ -133,7 +133,8 @@ button.anwyn-toggle-cell[aria-pressed="true"] + button:has(+ button[aria-pressed
   }
 }
 @media (forced-colors: active) {
-  .anwyn-toggles,
+  .anwyn-toggles[data-anwyn-kind="bed"],
+  .anwyn-toggle-bed,
   .anwyn-toggle {
     border: 1px solid ButtonBorder;
   }

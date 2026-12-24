@@ -38,7 +38,7 @@ export function GuestsDemo() {
     <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-rule bg-rule sm:grid-cols-2">
       <section className="min-w-0 bg-background">
         <h2 className="px-6 pt-6 pb-3 font-medium">Guests</h2>
-        <ScrollArea label="Guests" className="h-72">
+        <ScrollArea label="Guests" className="h-80">
           <ul className="px-6 pb-6">
             {guests.map(([name, room, day]) => (
               <li key={name} className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
@@ -76,7 +76,7 @@ function Log() {
   return (
     <section ref={root} className="min-w-0 bg-background">
       <h2 className="px-6 pt-6 pb-3 font-medium">House log</h2>
-      <ScrollArea label="House log" stickToEnd className="h-72">
+      <ScrollArea label="House log" stickToEnd className="h-80">
         <ol className="grid gap-3 px-6 pb-6 text-[0.9375rem]">
           {Array.from({ length: count }, (_, i) => (
             <li key={i} className="flex gap-4">
