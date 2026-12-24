@@ -77,7 +77,7 @@ export function Column(props: ColumnProps): ReactElement {
           {brandSmall !== undefined ? <div className="anwyn-sidebar-brand-small">{brandSmall}</div> : null}
         </div>
       ) : null}
-      <div ref={scroller} className="anwyn-sidebar-scroll" onScroll={card.close}>
+      <div ref={scroller} className="anwyn-sidebar-scroll" onScroll={card.scrolled}>
         <nav
           ref={nav}
           className="anwyn-sidebar-nav"
