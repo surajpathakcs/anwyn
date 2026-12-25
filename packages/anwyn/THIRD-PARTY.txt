@@ -1,4 +1,7 @@
-Anwyn is under the MIT License, in LICENSE. One part of it comes from others:
+Anwyn is under the MIT License, in LICENSE. Two parts of it come from others:
+
+Globe (src/globe/world.ts, dist/globe.js) holds the outlines of land, lakes, ice, mountain ranges, high plains, deserts and
+forests from Natural Earth, https://www.naturalearthdata.com, simplified and packed. Natural Earth is in the public domain.
 
 Phone field (src/phone-field/countries.ts, dist/phone-field.js) holds calling codes, lengths and spacing of telephone
 numbers condensed from libphonenumber, https://github.com/google/libphonenumber. They were changed: shortened, and written

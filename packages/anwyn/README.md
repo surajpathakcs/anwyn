@@ -708,6 +708,17 @@ Where it's night on the globe, it's night there. The places are also a list of b
 
 Weather for a page: dawn, mist, sunlight through leaves. As slow as the real thing.
 
+```tsx
+import { Backdrop } from "anwyn/backdrop";
+import "anwyn/backdrop.css";
+
+<Backdrop kind="leaves" className="grid min-h-96 place-items-center">
+  <h1>Stay a little longer</h1>
+</Backdrop>;
+```
+
+The kinds are `dawn`, `mist`, `leaves`, `water`, `paper` and `stars`. Behind your text the drawing holds itself to at least 4.5 to 1, whatever colour the text is.
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/backdrop)
 
 ### Data grid

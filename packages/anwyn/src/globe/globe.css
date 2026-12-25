@@ -1,1 +1,338 @@
+/*
+ * Anwyn · Globe. A small world in the light it has right now.
+ * The world is drawn on the canvas, over a still picture of it; routes, places and names lie over that.
+ */
 @import "../internal/theme.css";
+
+:where(.anwyn-globe) {
+  --anwyn-globe-size: 34rem;
+  --anwyn-globe-sea: #5f858d;
+  --anwyn-globe-shelf: #9dbab6;
+  --anwyn-globe-land: #c3c19f;
+  --anwyn-globe-forest: #82966d;
+  --anwyn-globe-sand: #dcc8a0;
+  --anwyn-globe-stone: #a69a89;
+  --anwyn-globe-ice: #f3f3ef;
+  --anwyn-globe-night: #26343f;
+  --anwyn-globe-pin: #fffdf8;
+  --anwyn-globe-dusk: #e8a264;
+  --anwyn-globe-air: #cfe3ea;
+  --anwyn-globe-lamp: #ffd08a;
+  --anwyn-globe-route: #fff4e0;
+  --anwyn-globe-surface: #fbfaf7;
+  --anwyn-globe-ink: #2b2a27;
+  --anwyn-globe-muted: #66635c;
+  --anwyn-globe-line: rgb(43 42 39 / 0.12);
+  --anwyn-globe-accent: #a3602a;
+  --anwyn-globe-ring: currentColor;
+  @variant anwyn-dark {
+    --anwyn-globe-sea: #2f525d;
+    --anwyn-globe-shelf: #5d8583;
+    --anwyn-globe-land: #a9a986;
+    --anwyn-globe-forest: #6c8260;
+    --anwyn-globe-sand: #c6b088;
+    --anwyn-globe-stone: #8f867a;
+    --anwyn-globe-ice: #e4e7e6;
+    --anwyn-globe-night: #1a252d;
+    --anwyn-globe-air: #8fb4c6;
+    --anwyn-globe-surface: #23221f;
+    --anwyn-globe-ink: #f0eee8;
+    --anwyn-globe-muted: #aaa69c;
+    --anwyn-globe-line: rgb(240 238 232 / 0.14);
+    --anwyn-globe-accent: #e8a264;
+  }
+}
+
+@layer base {
+  .anwyn-globe {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+
+.anwyn-globe-stage,
+.anwyn-globe-tags {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.anwyn-globe-stage {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  &[data-anwyn-hit] {
+    cursor: pointer;
+  }
+  &[data-anwyn-held] {
+    cursor: grabbing;
+  }
+}
+.anwyn-globe-tags {
+  pointer-events: none;
+}
+
+.anwyn-globe-ball {
+  position: relative;
+  width: min(100%, var(--anwyn-globe-size));
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--anwyn-globe-ring);
+    outline-offset: -4px;
+  }
+}
+.anwyn-globe-ball > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.anwyn-globe-canvas {
+  opacity: 0;
+}
+/* The canvas comes up over the still, which stays until it's covered: the light arrives, and nothing moves. */
+.anwyn-globe-stage[data-anwyn-state="ready"] {
+  .anwyn-globe-canvas {
+    opacity: 1;
+    transition: opacity 0.7s ease;
+  }
+  .anwyn-globe-still {
+    opacity: 0;
+    transition: opacity 0.3s 0.7s;
+  }
+}
+.anwyn-globe-light {
+  stop-color: #fff;
+}
+.anwyn-globe-shade {
+  stop-color: var(--anwyn-globe-night);
+}
+.anwyn-globe-sea {
+  fill: var(--anwyn-globe-sea);
+}
+.anwyn-globe-land {
+  fill: var(--anwyn-globe-land);
+  stroke: var(--anwyn-globe-shelf);
+  stroke-width: 0.012;
+}
+.anwyn-globe-sand {
+  fill: var(--anwyn-globe-sand);
+}
+.anwyn-globe-ice {
+  fill: var(--anwyn-globe-ice);
+}
+.anwyn-globe-night {
+  fill: var(--anwyn-globe-night);
+  opacity: 0.78;
+}
+
+.anwyn-globe-routes {
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-globe-routes > path {
+  vector-effect: non-scaling-stroke;
+  stroke: var(--anwyn-globe-route);
+  stroke-width: 1.75;
+  &[data-anwyn-line="quiet"] {
+    opacity: 0.35;
+  }
+  /* A dark edge, so that a route reads over ice, sand and a white page alike. */
+  &[data-anwyn-line="case"] {
+    stroke: #33434c;
+    stroke-width: 3.5;
+    opacity: 0.45;
+  }
+  &[data-anwyn-line="ground"] {
+    stroke: #0b1a22;
+    stroke-width: 2.5;
+    opacity: 0.22;
+  }
+}
+
+.anwyn-globe-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.anwyn-globe-pins > i {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--anwyn-globe-pin);
+  box-shadow:
+    0 0 0 1.5px rgb(20 26 28 / 0.55),
+    0 2px 4px rgb(10 16 20 / 0.4);
+  opacity: 0;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  /* A lamp's light on the ground around it. */
+  &::before {
+    inset: -22px;
+    background: radial-gradient(closest-side, var(--anwyn-globe-lamp), transparent);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  &::after {
+    inset: -5px;
+    border: 1.5px solid var(--anwyn-globe-route);
+    transform: scale(0.5);
+    opacity: 0;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.25s ease;
+  }
+  &[data-anwyn-lamp] {
+    background: var(--anwyn-globe-lamp);
+    &::before {
+      opacity: 0.55;
+    }
+  }
+  &[data-anwyn-chosen]::after {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.anwyn-globe-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(15rem, 100%);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--anwyn-globe-surface);
+  color: var(--anwyn-globe-ink);
+  font-size: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--anwyn-globe-line),
+    0 2px 6px rgb(10 16 20 / 0.16);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  &[data-anwyn-shown] {
+    opacity: 1;
+  }
+  &[data-anwyn-chosen] {
+    z-index: 1;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  &:has(> .anwyn-globe-content) {
+    padding: 0.625rem 0.875rem 0.75rem;
+    border-radius: 0.75rem;
+    box-shadow:
+      0 0 0 1px var(--anwyn-globe-line),
+      0 8px 24px rgb(10 16 20 / 0.22);
+  }
+  &[data-anwyn-shown] > .anwyn-globe-content {
+    pointer-events: auto;
+  }
+}
+.anwyn-globe-content {
+  margin-top: 0.125rem;
+  color: var(--anwyn-globe-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.anwyn-globe-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--anwyn-globe-muted);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+    /* The light there now: an open ring by day, a lamp by night. */
+    &::before {
+      content: "";
+      box-sizing: border-box;
+      width: 0.5rem;
+      height: 0.5rem;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+    &[data-anwyn-light="dusk"]::before {
+      border-color: var(--anwyn-globe-accent);
+      background: linear-gradient(transparent 50%, var(--anwyn-globe-accent) 50%);
+      opacity: 1;
+    }
+    &[data-anwyn-light="night"]::before {
+      border-color: var(--anwyn-globe-accent);
+      background: var(--anwyn-globe-accent);
+      opacity: 1;
+    }
+    &[aria-pressed="true"] {
+      background: var(--anwyn-globe-line);
+      color: var(--anwyn-globe-ink);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--anwyn-globe-ring);
+      outline-offset: 2px;
+    }
+    @media (hover: hover) {
+      &:hover {
+        color: var(--anwyn-globe-ink);
+      }
+    }
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+@media (scripting: none) {
+  .anwyn-globe-list button::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-globe *,
+  .anwyn-globe *::before,
+  .anwyn-globe *::after {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-globe-tag {
+    border: 1px solid;
+  }
+  .anwyn-globe-list button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}
