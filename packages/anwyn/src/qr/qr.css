@@ -1,1 +1,51 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-qr) {
+  --anwyn-qr-colour: #1b1a17;
+  --anwyn-qr-ground: #fdfcf9;
+  --anwyn-qr-edge: rgb(38 36 33 / 0.12);
+  --anwyn-qr-size: 12rem;
+
+  /* Still dark on light: scanners read that best. Only the paper is turned down. */
+  @variant anwyn-dark {
+    --anwyn-qr-ground: #e4e1d8;
+    --anwyn-qr-edge: transparent;
+  }
+}
+@layer base {
+  .anwyn-qr {
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--anwyn-qr-size);
+    max-width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 6%;
+    background-color: var(--anwyn-qr-ground);
+    box-shadow: 0 0 0 1px var(--anwyn-qr-edge);
+    vertical-align: top;
+  }
+}
+.anwyn-qr {
+  /* A scanner needs these two as they are, on screen and on paper. */
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+.anwyn-qr > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--anwyn-qr-colour);
+}
+.anwyn-qr image {
+  clip-path: inset(0 round 18%);
+}
+.anwyn-qr > span {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  padding: 1rem;
+  color: var(--anwyn-qr-colour);
+  font-size: 0.875rem;
+  text-align: center;
+}

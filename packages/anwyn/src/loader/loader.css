@@ -1,1 +1,219 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-loader) {
+  --anwyn-loader-size: 32px;
+  --anwyn-loader-colour: currentColor;
+  --anwyn-loader-muted: #67635a;
+  --anwyn-loader-time: 1.4s;
+
+  @variant anwyn-dark {
+    --anwyn-loader-muted: #a7a296;
+  }
+}
+:where(.anwyn-loader[data-anwyn-kind="leaf"]) {
+  --anwyn-loader-colour: #4c7a59;
+  --anwyn-loader-time: 1.8s;
+
+  @variant anwyn-dark {
+    --anwyn-loader-colour: #9accab;
+  }
+}
+@layer base {
+  .anwyn-loader {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    vertical-align: middle;
+    max-width: 100%;
+  }
+}
+/* Only once there's been a wait. Nothing moves when it comes: its room is kept. */
+.anwyn-loader-mark {
+  animation: anwyn-loader-in 320ms ease var(--anwyn-loader-after) both;
+}
+@keyframes anwyn-loader-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.anwyn-loader-says {
+  color: var(--anwyn-loader-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.anwyn-loader:not([data-anwyn-late]) > .anwyn-loader-says {
+  position: absolute;
+}
+.anwyn-loader[data-anwyn-late] > .anwyn-loader-says {
+  min-height: 1.45em;
+}
+.anwyn-loader-words {
+  display: block;
+  animation: anwyn-loader-words 420ms ease both;
+}
+@keyframes anwyn-loader-words {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+}
+
+svg.anwyn-loader-mark {
+  display: block;
+  flex: none;
+  width: var(--anwyn-loader-size);
+  height: var(--anwyn-loader-size);
+  overflow: visible;
+  color: var(--anwyn-loader-colour);
+}
+.anwyn-loader-mark circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.14;
+}
+.anwyn-loader-mark .anwyn-loader-arc {
+  opacity: 1;
+  stroke-dasharray: 24 100;
+  transform-origin: center;
+  animation:
+    anwyn-loader-turn var(--anwyn-loader-time) linear infinite,
+    anwyn-loader-reach calc(var(--anwyn-loader-time) * 1.6) ease-in-out infinite;
+}
+@keyframes anwyn-loader-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes anwyn-loader-reach {
+  50% {
+    stroke-dasharray: 62 100;
+    stroke-dashoffset: -12;
+  }
+}
+.anwyn-loader-mark path {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: left center;
+  opacity: 0.18;
+  scale: 0.82;
+  animation: anwyn-loader-leaf var(--anwyn-loader-time) ease-in-out infinite;
+  animation-delay: calc(var(--anwyn-loader-time) * (var(--i) / 7 - 1));
+}
+@keyframes anwyn-loader-leaf {
+  18% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  70% {
+    opacity: 0.18;
+    scale: 0.82;
+  }
+}
+
+span.anwyn-loader-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--anwyn-loader-size);
+  color: var(--anwyn-loader-colour);
+}
+.anwyn-loader[data-anwyn-kind="dots"] .anwyn-loader-mark {
+  gap: calc(var(--anwyn-loader-size) * 0.16);
+}
+.anwyn-loader[data-anwyn-kind="dots"] .anwyn-loader-mark > span {
+  width: calc(var(--anwyn-loader-size) * 0.24);
+  height: calc(var(--anwyn-loader-size) * 0.24);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  animation: anwyn-loader-dot var(--anwyn-loader-time) ease-in-out infinite;
+  animation-delay: calc(var(--anwyn-loader-time) * (var(--i) * 0.16 - 1));
+}
+@keyframes anwyn-loader-dot {
+  30% {
+    opacity: 1;
+    translate: 0 -55%;
+  }
+  60% {
+    opacity: 0.25;
+    translate: 0 0;
+  }
+}
+.anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark {
+  position: relative;
+  width: calc(var(--anwyn-loader-size) * 6);
+  max-width: 100%;
+  overflow: clip;
+}
+.anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark::before,
+.anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark > span {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark::before {
+  content: "";
+  opacity: 0.14;
+}
+.anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark > span {
+  width: 42%;
+  background: linear-gradient(90deg, transparent, currentColor 35%, currentColor 65%, transparent);
+  animation: anwyn-loader-glide var(--anwyn-loader-time) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.anwyn-loader[data-anwyn-kind="line"]:dir(rtl) .anwyn-loader-mark > span {
+  animation-direction: reverse;
+  inset-inline: auto 0;
+}
+@keyframes anwyn-loader-glide {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 240% 0;
+  }
+}
+
+/* Still, but not frozen: the whole mark fades slowly, so it can be told from a picture. */
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-loader[data-anwyn-kind] .anwyn-loader-mark {
+    animation:
+      anwyn-loader-in 320ms ease var(--anwyn-loader-after) both,
+      anwyn-loader-fade 2.8s ease-in-out infinite;
+  }
+  .anwyn-loader[data-anwyn-kind] .anwyn-loader-mark > :is(circle, span),
+  .anwyn-loader[data-anwyn-kind] .anwyn-loader-mark path,
+  .anwyn-loader-words {
+    animation: none;
+  }
+  .anwyn-loader .anwyn-loader-mark path {
+    opacity: 0.85;
+    scale: 1;
+  }
+  .anwyn-loader[data-anwyn-kind="dots"] .anwyn-loader-mark > span {
+    opacity: 0.85;
+  }
+  .anwyn-loader[data-anwyn-kind="line"] .anwyn-loader-mark > span {
+    translate: 70% 0;
+  }
+}
+@keyframes anwyn-loader-fade {
+  50% {
+    opacity: 0.4;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-loader .anwyn-loader-mark {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}

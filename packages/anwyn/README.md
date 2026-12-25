@@ -518,17 +518,57 @@ import "anwyn/event-calendar.css";
 
 What an assistant is doing, in one calm line that opens into the whole story. It asks before it acts.
 
+```tsx
+import { Trace } from "anwyn/trace";
+import "anwyn/trace.css";
+
+<Trace
+  busy={answering}
+  steps={[
+    { id: "1", title: "Reading the ferry times", state: "done", from, to, output: "Uig, 21:40" },
+    { id: "2", title: "Book the Byre", state: "asking", input: { nights: 2 } },
+  ]}
+  onDecide={(id, allow) => answer(id, allow)} // a promise: rejected, the buttons come back
+/>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/trace)
 
 ### Sources
 
 A small number in the text, and what it stands on, right there.
 
+```tsx
+import { Cite, SourceList, Sources } from "anwyn/sources";
+import "anwyn/sources.css";
+
+<Sources items={[{ id: "calmac", title: "Winter timetable", href: "https://example.com/ferries", text: "Last sailing 21:40." }]}>
+  <p>
+    The last boat is in at 21:40.
+    <Cite id="calmac" />
+  </p>
+  <SourceList />
+</Sources>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/sources)
 
 ### Questions
 
 One question at a time, answered by a press or a number key. Go back without losing any.
+
+```tsx
+import { Questions } from "anwyn/questions";
+import "anwyn/questions.css";
+
+<Questions
+  items={[
+    { id: "room", title: "Which room?", options: [{ value: "byre", label: "The Byre" }, { value: "loft", label: "The Loft" }] },
+    { id: "extras", title: "Anything else?", many: true, other: true, optional: true, options: [{ value: "soup", label: "Soup on arrival" }] },
+  ]}
+  onDone={(answers) => send(answers)} // a promise: rejected, everything stays
+/>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/questions)
 
@@ -577,6 +617,20 @@ A code that can be read, whatever you do to its looks.
 ### Globe
 
 A small world in the light it has right now. Turn it with a finger, and press a place to bring it round.
+
+```tsx
+import { Globe } from "anwyn/globe";
+import "anwyn/globe.css";
+
+const places = [
+  { id: "house", at: [57.28, -6.18], label: "The guest house", content: "Four rooms on Skye" },
+  { id: "oslo", at: [59.91, 10.75], label: "Oslo", content: "44 guests this year" },
+];
+
+<Globe label="Where our guests come from" places={places} routes={[{ from: "oslo", to: "house" }]} turn />;
+```
+
+Where it's night on the globe, it's night there. The places are also a list of buttons under it, and the routes are read out in words.
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/globe)
 
@@ -1462,6 +1516,32 @@ import "anwyn/anatomy.css";
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/anatomy)
+
+### Time picker
+
+A time of day: typed any way (`2.30pm`, `1430`, `noon`), picked from a list, or on a phone turned on two wheels. The value is `"14:30"`, and it works in a form like any field.
+
+```tsx
+import { TimePicker } from "anwyn/time-picker";
+import "anwyn/time-picker.css";
+
+<TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/time-picker)
+
+### Confirm
+
+Ask before something that can't be undone, in one line. Put `<Confirmer />` in the page once. It can wait for your request, says why if it fails, and can ask for a word to be typed first.
+
+```tsx
+import { confirm, Confirmer } from "anwyn/confirm";
+import "anwyn/confirm.css";
+
+if (await confirm({ title: "Delete the loft?", action: "Delete", danger: true })) remove();
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/confirm)
 
 ## Styles
 
