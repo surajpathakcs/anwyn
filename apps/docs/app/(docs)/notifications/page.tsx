@@ -66,7 +66,7 @@ import "anwyn/notifications.css";
             type: "(ids) => unknown",
             optional: true,
             children:
-              "Called after the time for undoing, or as the page is left before then. Rows you keep, or reject, come back.",
+              "Called after the time for undoing, or as the page is left before then: send it with fetch's keepalive, so that it still arrives. Rows you keep, or reject, come back.",
           },
           { name: "onMore", type: "() => Promise", optional: true, children: "Fetches older ones." },
           { name: "more", type: "boolean", default: "false", children: "Whether there are older ones." },
