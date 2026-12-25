@@ -195,27 +195,32 @@ describe("words in a real browser", () => {
         when: "mount",
       });
       await eventually(() => playing(page), "a change");
-      // As it leaves, and as it comes: red all along.
-      for (const wait of [120, 1500]) {
-        await page.waitForTimeout(wait);
-        assert.ok(await playing(page));
+      // Between the words there may be nothing to see, but never an emoji in black.
+      let most = 0;
+      for (let i = 0; i < 6; i++) {
+        await page.waitForTimeout(150);
         const shot = (await page.locator("#line").screenshot()).toString("base64");
-        const red = await page.evaluate(async (data) => {
+        const [red, dark] = await page.evaluate(async (data) => {
           const image = new Image();
           image.src = `data:image/png;base64,${data}`;
           await image.decode();
           const ctx = document.createElement("canvas").getContext("2d");
-          if (!ctx) return 0;
+          if (!ctx) return [0, 0];
           ctx.canvas.width = image.width;
           ctx.canvas.height = image.height;
           ctx.drawImage(image, 0, 0);
           const px = ctx.getImageData(0, 0, image.width, image.height).data;
-          let n = 0;
-          for (let i = 0; i < px.length; i += 4) if (px[i] > 150 && px[i + 1] < 100) n++;
-          return n;
+          const count = [0, 0];
+          for (let i = 0; i < px.length; i += 4) {
+            if (px[i] > 150 && px[i + 1] < 100) count[0]++;
+            if (px[i] < 100) count[1]++;
+          }
+          return count;
         }, shot);
-        assert.ok(red > 300, `${effect} after ${String(wait)}: ${String(red)}`);
+        assert.ok(dark < 30, `${effect}: ${String(dark)} dark`);
+        most = Math.max(most, red);
       }
+      assert.ok(most > 300, `${effect}: ${String(most)} red`);
     }
     await page.close();
   });

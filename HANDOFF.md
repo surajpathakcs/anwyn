@@ -54,6 +54,8 @@ How a batch is built: `specs/BUILD.md` for whoever builds, `specs/REVIEW.md` for
 
 - **Rich text editor:** its author saw Chrome's tab crash twice, and nobody has found out why. Pasting 150,000 lines takes seconds. An app that saves late and also rewrites the text can overwrite newer typing. No images or tables.
 - **Mention field:** in Safari's engine a dragged name doesn't arrive in the other field, so ours puts it in itself (`onInput` in `use-note.ts`). Why it goes missing isn't known.
+- **Words:** the flip board may hold the page for 0.1 to 0.2 s as it first appears, and `ink` for up to 0.3 s before it plays: one shader that the driver builds in one go. A long board drawn on the server may break mid-word until React loads.
+- **Edge** doesn't follow elliptical corners or a rotated element.
 - **Links** notices an outside `el.animate()` within a quarter of a second, not in the same frame.
 - **Backdrop** doesn't promise contrast for see-through text or `:hover` colours.
 - **Data grid:** if it's removed while someone is typing something it can't read, that text is lost.

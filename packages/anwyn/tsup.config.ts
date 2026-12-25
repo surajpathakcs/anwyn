@@ -26,7 +26,7 @@ export default defineConfig({
     options.chunkNames = "_chunks/[name]-[hash]";
   },
   // The Globe's photographs are modules. A source map would carry each of them a second time.
-  onSuccess: async () => {
+  onSuccess: () => {
     for (const file of readdirSync("dist/_chunks")) {
       if (!file.endsWith(".map")) continue;
       const map = JSON.parse(readFileSync(`dist/_chunks/${file}`, "utf8")) as { sources: string[] };
