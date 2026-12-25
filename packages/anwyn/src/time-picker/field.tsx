@@ -16,7 +16,8 @@ interface FieldProps {
   describedBy: string | undefined;
   /** What the form is told is wrong, "" if nothing. */
   fault: string;
-  onType: (text: string) => void;
+  /** Returns what the form is told is wrong with it. */
+  onType: (text: string) => string;
   /** Read what was typed. */
   onCommit: () => void;
   onOpen: () => void;
@@ -48,9 +49,9 @@ export function Field(props: FieldProps): ReactElement {
         aria-invalid={props.invalid || undefined}
         aria-describedby={props.describedBy}
         onChange={(event) => {
-          // Not judged until it's left, so a form doesn't complain of a time half typed.
-          event.currentTarget.setCustomValidity("");
-          props.onType(event.currentTarget.value);
+          // The form is told at once, so that sending it now can't pass. Nothing is shown until it's left.
+          const field = event.currentTarget;
+          field.setCustomValidity(props.onType(field.value));
         }}
         onBlur={onCommit}
         onKeyDown={(event) => {

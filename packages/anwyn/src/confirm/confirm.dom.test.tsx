@@ -6,6 +6,9 @@ import { resetStubs } from "../../test/stubs";
 import { confirm, Confirmer } from "./index";
 import type { ConfirmOptions } from "./types";
 
+/** Past the moment in which a new question takes no yes. */
+let later = 0;
+const ready = (): void => void (later += 600);
 const settle = (): Promise<void> => act(() => new Promise<void>((done) => setTimeout(done, 0)));
 const button = (name: string): HTMLButtonElement => screen.getByRole<HTMLButtonElement>("button", { name });
 const asked = (): HTMLElement | null => screen.queryByRole("alertdialog");
@@ -47,8 +50,15 @@ describe("confirm", () => {
     };
     Element.prototype.getAnimations = () => [];
   });
-  beforeEach(resetStubs);
-  afterEach(cleanup);
+  beforeEach(() => {
+    resetStubs();
+    const now = performance.now.bind(performance);
+    mock.method(performance, "now", () => now() + later);
+  });
+  afterEach(() => {
+    cleanup();
+    mock.restoreAll();
+  });
 
   it("starts on the safe answer when it's dangerous, takes Escape for no, and gives the focus back", async () => {
     render(<Page />);
@@ -67,10 +77,12 @@ describe("confirm", () => {
     const { said } = await ask({ title: "Delete?", type: "loft" });
     const field = screen.getByRole<HTMLInputElement>("textbox");
     assert.ok(document.activeElement === field);
+    ready();
     fireEvent.click(button("Confirm"));
     await settle();
     assert.equal(said(), null);
     fireEvent.change(field, { target: { value: " Loft " } });
+    ready();
     fireEvent.click(button("Confirm"));
     await settle();
     assert.equal(said(), true);
@@ -83,10 +95,12 @@ describe("confirm", () => {
       title: "Delete?",
       onConfirm: () => (++calls === 1 ? Promise.reject(new Error("Someone is staying there")) : Promise.resolve()),
     });
+    ready();
     fireEvent.click(button("Confirm"));
     await settle();
     assert.equal(screen.getByRole("alert").textContent, "Someone is staying there");
     assert.equal(said(), null);
+    ready();
     fireEvent.click(button("Confirm"));
     await settle();
     assert.equal(said(), true);
@@ -97,6 +111,7 @@ describe("confirm", () => {
     render(<Page />);
     const { said } = await ask({ title: "Delete?", onConfirm: () => new Promise(() => undefined) });
     mock.timers.enable({ apis: ["setTimeout"] });
+    ready();
     fireEvent.click(button("Confirm"));
     fireEvent.click(button("Cancel"));
     fireEvent(asked() ?? document.body, new window.Event("cancel", { cancelable: true }));
@@ -113,6 +128,7 @@ describe("confirm", () => {
     const { said, from } = await ask({ title: "First?" });
     act(() => void confirm({ title: "Second?" }));
     assert.equal(screen.getAllByRole("alertdialog").length, 1);
+    ready();
     fireEvent.click(button("Confirm"));
     await settle();
     assert.equal(said(), true);
@@ -123,5 +139,42 @@ describe("confirm", () => {
     from.closest("li")?.remove();
     await settle();
     assert.ok(document.activeElement === list);
+  });
+
+  it("takes no yes in its first moment, and a word typed with other spaces or another spelling of an accent", async () => {
+    render(<Page />);
+    const { said } = await ask({ title: "Delete?", type: "cafe\u0301  loft" });
+    const field = screen.getByRole<HTMLInputElement>("textbox");
+    fireEvent.change(field, { target: { value: " Caf\u00e9\u00a0 Loft " } });
+    fireEvent.click(button("Confirm"));
+    await settle();
+    assert.equal(said(), null);
+    ready();
+    fireEvent.click(button("Confirm"));
+    await settle();
+    assert.equal(said(), true);
+  });
+
+  it("shows one asked from inside onConfirm on top, and goes back to the outer one", async () => {
+    render(<Page />);
+    let inner: boolean | null = null;
+    const { said } = await ask({
+      title: "Outer?",
+      onConfirm: async () => {
+        inner = await confirm({ title: "Inner?" });
+      },
+    });
+    ready();
+    fireEvent.click(button("Confirm"));
+    await settle();
+    const [outer, top] = screen.getAllByRole("alertdialog");
+    assert.ok(top.textContent.includes("Inner?"));
+    ready();
+    fireEvent.click(top.querySelector("[type=submit]") ?? top);
+    await settle();
+    await settle();
+    assert.equal(inner, true);
+    assert.equal(said(), true);
+    assert.equal(outer.isConnected, false);
   });
 });

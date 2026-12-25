@@ -8,3 +8,9 @@ it("keeps the end, and leaves short values and whole characters alone", () => {
   assert.equal(cut("🏠".repeat(20)).join(""), "🏠".repeat(20));
   assert.equal(Array.from(cut("🏠".repeat(20))[1]).length, 8);
 });
+
+it("never parts a family or a flag", () => {
+  const family = "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}";
+  assert.deepEqual(cut(family.repeat(20)), [family.repeat(12), family.repeat(8)]);
+  assert.equal(cut("\u{1F1F3}\u{1F1F5}".repeat(20))[1], "\u{1F1F3}\u{1F1F5}".repeat(8));
+});

@@ -46,6 +46,15 @@ export function Selected({ id, text, words, button, onClose }: SelectedProps): R
     return stop;
   }, [button, text]);
 
+  // Taken away from around the focus, as when the value changes: the button has it.
+  useIsoLayoutEffect(() => {
+    const at = area;
+    const to = button;
+    return () => {
+      if (document.activeElement === at.current) to.current?.focus({ preventScroll: true });
+    };
+  }, [button]);
+
   return (
     <div ref={ref} popover="manual" className="anwyn-copy-selected">
       <label htmlFor={id}>{words}</label>

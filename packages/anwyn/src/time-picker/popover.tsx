@@ -3,6 +3,7 @@ import { followAnchor, viewSize } from "../internal/follow-anchor";
 import { watchOutside } from "../internal/outside";
 import { place } from "../internal/place";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
+import { lockScroll } from "../internal/scroll-lock";
 import { whenStill } from "../internal/still";
 
 interface PopoverProps {
@@ -37,6 +38,7 @@ export function Popover(props: PopoverProps): ReactElement {
     const field = anchor.current;
     if (!el || !field) return;
     if ("showPopover" in el) el.showPopover();
+    const unlock = sheet ? lockScroll() : undefined;
     const leave = (): void => {
       // By the click, the press has put the focus wherever it was going to.
       document.addEventListener("click", rescue.current, { once: true });
@@ -76,6 +78,7 @@ export function Popover(props: PopoverProps): ReactElement {
     return () => {
       unwatch();
       unfollow?.();
+      unlock?.();
       if ("hidePopover" in el) el.hidePopover();
     };
   }, [anchor, opener, close, sheet]);

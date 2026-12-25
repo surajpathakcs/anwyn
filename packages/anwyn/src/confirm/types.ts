@@ -12,7 +12,7 @@ export interface ConfirmOptions {
   cancel?: string;
   /** For what can't be undone. The button says so, and the focus starts on the safe answer. */
   danger?: boolean;
-  /** A word to be typed before yes can be pressed. Capitals don't matter. */
+  /** A word to be typed before yes can be pressed. Capitals and extra spaces don't matter. */
   type?: string;
   /**
    * Run on yes. The question stays, busy, until it's done, and says why if it rejects. `confirm` resolves true once it

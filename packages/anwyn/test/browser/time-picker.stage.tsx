@@ -8,6 +8,7 @@ const sent = (form: HTMLFormElement): string => [...new FormData(form)].map(([, 
 export function Stage({ dir }: { dir?: "rtl" }): ReactNode {
   const [plain, setPlain] = useState("none");
   const [ours, setOurs] = useState("none");
+  const [early, setEarly] = useState("none");
   return (
     <div dir={dir} style={{ display: "grid", gap: 16 }}>
       <form
@@ -33,6 +34,18 @@ export function Stage({ dir }: { dir?: "rtl" }): ReactNode {
         <output data-testid="ours">{ours}</output>
       </Form>
       <TimePicker label="Breakfast" defaultValue="08:30" min="07:00" max="13:30" locale="en-US" />
+      <TimePicker label="Tea" defaultValue="14:32" locale="en-GB" />
+      <form
+        data-testid="early"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setEarly(sent(event.currentTarget));
+        }}
+      >
+        <TimePicker label="Early" name="early" defaultValue="06:00" />
+        <output data-testid="earlier">{early}</output>
+      </form>
+      <div style={{ height: 1200 }} />
       <fieldset disabled>
         <TimePicker label="Closed" name="closed" defaultValue="12:00" />
       </fieldset>

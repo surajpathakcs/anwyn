@@ -130,4 +130,25 @@ describe("time picker", () => {
     await settle();
     assertClean();
   });
+
+  it("judges what is being typed at once, and reads it when the form is sent", () => {
+    render(
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
+        <TimePicker label="Supper" name="supper" defaultValue="18:00" />
+      </form>,
+    );
+    fireEvent.change(input(), { target: { value: "soon" } });
+    assert.equal(input().validationMessage, "That doesn't read as a time");
+    assert.equal(input().getAttribute("aria-invalid"), null);
+    fireEvent.change(input(), { target: { value: "7.30pm" } });
+    assert.equal(input().validity.valid, true);
+    assert.equal(sent(), "18:00");
+    fireEvent.submit(document.querySelector("form") ?? document.body);
+    assert.equal(sent(), "19:30");
+    assert.equal(input().value, "19:30");
+  });
 });

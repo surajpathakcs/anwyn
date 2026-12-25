@@ -354,7 +354,9 @@
   margin-block-start: 0.5em;
 }
 .anwyn-time-periods > button {
-  min-width: 5em;
+  /* Five ems each where there's room for two of them. */
+  flex: 0 1 5em;
+  min-width: 0;
   min-height: 2.75rem;
   border-radius: var(--anwyn-time-radius);
   box-shadow: inset 0 0 0 1px var(--anwyn-time-edge);

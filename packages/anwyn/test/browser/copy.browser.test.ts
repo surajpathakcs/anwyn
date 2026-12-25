@@ -113,4 +113,21 @@ describe("copy in a real browser", () => {
     assert.deepEqual(errors(), []);
     await context.close();
   });
+
+  it("keeps the focus when the value changes under the text laid out to be copied", async () => {
+    const { context, page, errors } = await open(false);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+      document.execCommand = () => false;
+    });
+    const button = piece(page, "room").getByRole("button");
+    await button.click();
+    await page.getByRole("textbox").waitFor();
+    await page.evaluate(() => window.dispatchEvent(new Event("rename")));
+    await page.getByRole("textbox").waitFor({ state: "detached" });
+    await page.waitForTimeout(50);
+    assert.equal(await button.evaluate((el) => el === document.activeElement), true);
+    assert.deepEqual(errors(), []);
+    await context.close();
+  });
 });

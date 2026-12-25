@@ -21,6 +21,11 @@ const LABELS: ConfirmLabels = {
   leave: "Leave",
 };
 
+/** A question takes no yes until it has been up this long (ms): a second click or a held key isn't an answer. */
+const READY = 500;
+
+const plain = (text: string): string => text.normalize("NFC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+
 type PanelProps = ConfirmerProps & { request: Request; lastPress: () => HTMLElement | null };
 
 /** One question, from being asked until it has been answered. */
@@ -35,9 +40,9 @@ export function Panel(props: PanelProps): ReactElement {
   const safe = useRef<HTMLButtonElement>(null);
   const action = useRef<HTMLButtonElement>(null);
   const from = useRef<{ trail: HTMLElement[]; pointed: () => boolean } | null>(null);
+  const shownAt = useRef(0);
   const [typed, setTyped] = useState("");
-  const matches =
-    options.type === undefined || typed.trim().toLocaleLowerCase() === options.type.trim().toLocaleLowerCase();
+  const matches = options.type === undefined || plain(typed) === plain(options.type);
 
   const shut = (): void => {
     const el = dialog.current;
@@ -45,7 +50,7 @@ export function Panel(props: PanelProps): ReactElement {
     el.close();
     if (from.current) giveBack(from.current.trail, from.current.pointed());
   };
-  const answer = useAnswer(options, words.failed, (yes) => {
+  const answer = useAnswer(request.id, options, words.failed, (yes) => {
     const el = dialog.current;
     void (el ? grow(el, from.current?.trail[0] ?? null, "out") : Promise.resolve()).then(() => {
       // Closed first, so the focus is home before the app hears, and whatever it does next starts from there.
@@ -70,6 +75,7 @@ export function Panel(props: PanelProps): ReactElement {
     from.current = { trail: trailOf(asked), pointed: watch.pointed };
     const unlock = lockScroll();
     el.showModal();
+    shownAt.current = performance.now();
     (field.current ?? (options.danger ? safe : action).current)?.focus({ preventScroll: true });
     void grow(el, asked, "in");
     return () => {
@@ -82,6 +88,7 @@ export function Panel(props: PanelProps): ReactElement {
   const submit = (event: SyntheticEvent): void => {
     event.preventDefault();
     event.stopPropagation(); // a form around the Confirmer isn't being sent
+    if (performance.now() - shownAt.current < READY) return;
     if (matches) void answer.yes();
     else refuse(field.current);
   };
@@ -111,7 +118,15 @@ export function Panel(props: PanelProps): ReactElement {
         else answer.no();
       }}
     >
-      <form noValidate onSubmit={submit}>
+      <form
+        noValidate
+        onSubmit={submit}
+        onKeyDown={(event) => {
+          // A key still down from before presses nothing here. Typing a run of spaces is left alone.
+          const presses = event.key === "Enter" || (event.key === " " && event.target instanceof HTMLButtonElement);
+          if (event.repeat && presses) event.preventDefault();
+        }}
+      >
         <h2 id={`${id}-title`}>{options.title}</h2>
         {options.text ? <p id={`${id}-text`}>{options.text}</p> : null}
         {options.type === undefined ? null : (

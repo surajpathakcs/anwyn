@@ -168,7 +168,9 @@ export function TimePicker(props: TimePickerProps): ReactElement {
               clock={clock}
               labels={labels}
               start={time.minutes ?? now}
+              held={time.minutes !== null}
               onPick={pick}
+              onKeep={() => close(true)}
             />
           ) : (
             <List

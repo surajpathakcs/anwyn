@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, type ReactElement } from "react";
-import { readCssColours } from "../internal/colour";
 import { cx } from "../internal/cx";
 import { useMergedRefs } from "../internal/ref";
 import { codeOf } from "./code";
-import { checkColours } from "./contrast";
+import { checkSeen } from "./seen";
 import type { QRProps } from "./types";
 
 /** A code a phone's camera can read, drawn as one path. */
@@ -27,9 +26,7 @@ export function QR({
 
   // The colours may come from a stylesheet, so it's the browser that's asked what they came to.
   useEffect(() => {
-    if (!root.current) return;
-    const seen = readCssColours(root.current, ["--anwyn-qr-colour", "--anwyn-qr-ground"]);
-    if (seen?.[3] === 255 && seen[7] === 255) checkColours(seen.subarray(0, 3), seen.subarray(4, 7));
+    if (root.current) checkSeen(root.current);
   });
 
   const chosen: Record<string, string> = {};

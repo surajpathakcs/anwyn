@@ -1,5 +1,6 @@
 // The time, what has been typed, and what is wrong with either.
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import type { Clock } from "./clock";
 import { minutesOf, parseTime, timeOf, within } from "./time";
 import type { TimeLabels, TimePickerProps } from "./types";
@@ -50,17 +51,20 @@ export function useTime(
   };
 
   const written = given === null ? "" : clock.write(given);
+  /** What typed words come to, and what is wrong with them. */
+  const judge = (typed: string): { next: string; wrong: string } => {
+    if (typed === written) return { next: chosen, wrong: "" };
+    if (!typed.trim()) return { next: "", wrong: "" };
+    const minutes = parseTime(typed, clock.marks, fits);
+    if (minutes === null) return { next: chosen, wrong: labels.invalid };
+    return fits(minutes) ? { next: timeOf(minutes), wrong: "" } : { next: chosen, wrong: outside() };
+  };
   const text = draft ? draft.text : written;
   const commit = (): void => {
     if (!draft) return;
-    if (draft.text === written || !draft.text.trim()) {
-      change(draft.text === written ? chosen : "");
-      return;
-    }
-    const minutes = parseTime(draft.text, clock.marks, fits);
-    const wrong = minutes === null ? labels.invalid : fits(minutes) ? "" : outside();
-    if (minutes !== null && !wrong) {
-      change(timeOf(minutes));
+    const { next, wrong } = judge(draft.text);
+    if (!wrong) {
+      change(next);
       return;
     }
     setDraft({ ...draft, wrong });
@@ -68,13 +72,16 @@ export function useTime(
   };
 
   // A time the app gave is held to the same rules, as a native field holds it.
-  let fault = draft?.wrong ?? "";
-  if (!fault && required && !text.trim()) fault = labels.missing;
-  else if (!fault && !draft && given !== null && !fits(given)) fault = outside();
+  const faultOf = (typed: string, held: boolean): string => {
+    if (required && !typed.trim()) return labels.missing;
+    if (held || typed === written) return given !== null && !fits(given) ? outside() : "";
+    return judge(typed).wrong;
+  };
+  const fault = faultOf(text, !draft);
 
-  const root = useRef({ defaultValue });
+  const root = useRef({ defaultValue, commit });
   useEffect(() => {
-    root.current = { defaultValue };
+    root.current = { defaultValue, commit };
   });
   useEffect(() => {
     const form = field.current?.closest("form");
@@ -87,8 +94,16 @@ export function useTime(
         setProblem("");
       });
     };
+    // Sent by the app while the field is still being typed in. Heard before React's handlers read the form.
+    const submit = (event: Event): void => {
+      if (event.target === form) flushSync(() => root.current.commit());
+    };
     form?.addEventListener("reset", reset);
-    return () => form?.removeEventListener("reset", reset);
+    form?.addEventListener("submit", submit);
+    return () => {
+      form?.removeEventListener("reset", reset);
+      form?.removeEventListener("submit", submit);
+    };
   }, [field]);
 
   return {
@@ -103,8 +118,10 @@ export function useTime(
     change,
     commit,
     setProblem,
-    type: (next: string): void => {
+    /** Takes what is being typed, and says what a form should be told is wrong with it. */
+    type: (next: string): string => {
       setDraft({ text: next, wrong: "" });
+      return faultOf(next, false);
     },
   };
 }

@@ -95,6 +95,68 @@ describe("time picker in a real browser", () => {
     await page.close();
   });
 
+  it("sends what is being typed when the app sends the form, and refuses what can't be read", async () => {
+    const { page, errors } = await open();
+    const send = () => page.getByTestId("early").evaluate((form: HTMLFormElement) => form.requestSubmit());
+    await field(page, "Early").fill("half past six");
+    await send();
+    await page.getByText("That doesn't read as a time").waitFor();
+    assert.equal(await page.getByTestId("earlier").textContent(), "none");
+    await field(page, "Early").fill("7.15");
+    await send();
+    await has(page, "earlier", "07:15");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  const phone = { viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true };
+
+  it("on a phone, waits for the wheel, changes nothing unturned, and holds the page still", async () => {
+    const { page, errors } = await open(phone);
+    const done = page.getByRole("button", { name: "Done" });
+    const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+    await opener(page, "Tea").tap();
+    await done.waitFor();
+    assert.equal(await overflow(), "hidden");
+    await page.waitForTimeout(500);
+    await done.tap();
+    await gone(page);
+    assert.equal(await field(page, "Tea").inputValue(), "14:32");
+    assert.notEqual(await overflow(), "hidden");
+    // A tap on a number, and Done while the drum is still on its way there.
+    await opener(page, "Tea").tap();
+    await done.waitFor();
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      const [hours] = document.querySelectorAll<HTMLElement>(".anwyn-time-wheel");
+      hours.querySelectorAll<HTMLElement>('[role="option"]')[20].click();
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(".anwyn-time-done")?.click());
+    });
+    await gone(page);
+    assert.equal(await field(page, "Tea").inputValue(), "20:30");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("keeps AM and PM on the sheet at 320 px with text twice the size", async () => {
+    const { page, errors } = await open({ ...phone, isMobile: false });
+    await page.addStyleTag({ content: "html { font-size: 200% } body { font-size: 1rem }" });
+    // At this size the page behind is wider than the phone, so no finger is aimed at it.
+    await opener(page, "Breakfast").evaluate((el: HTMLElement) => el.click());
+    await page.getByRole("button", { name: "Done" }).waitFor();
+    await page.waitForTimeout(600);
+    const out = await page.locator(".anwyn-time-sheet").evaluate((sheet) =>
+      [...sheet.querySelectorAll("button, [role=listbox]")]
+        .map((el) => [el.textContent?.slice(0, 8), el.getBoundingClientRect()] as const)
+        .filter(([, box]) => box.left < 0 || box.right > 320)
+        .map(([text]) => text),
+    );
+    assert.deepEqual(out, []);
+    assert.ok(await page.locator(".anwyn-time-sheet").evaluate((el) => el.scrollWidth <= el.clientWidth));
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     it(`turns two wheels on a phone, motion ${reducedMotion}`, async () => {
       const { page, errors } = await open({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });

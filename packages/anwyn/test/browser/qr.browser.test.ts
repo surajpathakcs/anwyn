@@ -86,4 +86,23 @@ describe("qr in a real browser", () => {
     assert.deepEqual(errors(), []);
     await page.close();
   });
+
+  for (const [what, ground, page_, said] of [
+    ["see-through on a dark page", "transparent", "#16150f", /alike|lighter/],
+    ["see-through on white", "transparent", "#ffffff", null],
+    ["mostly see-through on a dark page", "rgb(255 255 255 / 0.2)", "#000000", /alike|lighter/],
+  ] as const) {
+    it(`judges a ground that is ${what} by what is behind it`, async () => {
+      const page = await browser.newPage();
+      const warned: string[] = [];
+      page.on("console", (message) => message.type() === "warning" && warned.push(message.text()));
+      await openHarness(page, server.url);
+      await page.addStyleTag({ content: `body { background: ${page_} }` });
+      await mount(page, "qr", { ground });
+      await page.waitForTimeout(100);
+      if (said) assert.match(warned.join(), said);
+      else assert.deepEqual(warned, []);
+      await page.close();
+    });
+  }
 });

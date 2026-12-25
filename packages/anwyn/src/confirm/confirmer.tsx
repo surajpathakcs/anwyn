@@ -4,16 +4,18 @@ import { Panel } from "./panel";
 import { store } from "./store";
 import type { ConfirmerProps } from "./types";
 
+const NONE: readonly never[] = [];
+
 /** Puts the questions that `confirm` asks. Put one in the page, near the root. */
-export function Confirmer(props: ConfirmerProps): ReactElement | null {
+export function Confirmer(props: ConfirmerProps): ReactElement[] {
   const [asker] = useState(() => ({}));
   const lastPress = useLastPress();
   useEffect(() => store.hold(asker), [asker]);
-  const request = useSyncExternalStore(
+  const requests = useSyncExternalStore(
     store.subscribe,
-    () => store.current(asker),
-    () => undefined,
+    () => store.shown(asker),
+    () => NONE,
   );
-  if (!request) return null;
-  return <Panel key={request.id} {...props} request={request} lastPress={lastPress} />;
+  // All of them stay mounted: the one underneath is still at work.
+  return requests.map((request) => <Panel key={request.id} {...props} request={request} lastPress={lastPress} />);
 }

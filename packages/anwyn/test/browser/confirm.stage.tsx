@@ -48,6 +48,19 @@ export function Stage({ dir }: { dir?: "rtl" }): ReactNode {
         >
           Close the house
         </button>
+        <button
+          type="button"
+          onClick={() =>
+            void confirm({
+              title: "Sell the house?",
+              onConfirm: async () => {
+                if (!(await confirm({ title: "Really sell it?", action: "Really" }))) throw new Error("Kept.");
+              },
+            }).then((yes) => setSaid(yes ? "sold" : "not sold"))
+          }
+        >
+          Sell the house
+        </button>
         <output data-testid="said">{said}</output>
         <Confirmer />
       </div>
