@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, startAtTop, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 /** How far (px) the end of the first link is from the left side of the node it goes to. */
@@ -31,6 +31,7 @@ describe("links in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { reducedMotion });
     await mount(page, "links", props, { width: 460 });
+    await startAtTop(page);
     return { page, errors };
   };
 

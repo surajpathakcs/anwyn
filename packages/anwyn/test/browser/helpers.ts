@@ -60,6 +60,12 @@ export async function openHarness(
   await page.waitForFunction(() => window.__anwyn?.ready === true);
 }
 
+/** The page keeps a tall space above the stage, to scroll past. This takes it away: what's mounted is seen at once. */
+export async function startAtTop(page: Page): Promise<void> {
+  await page.addStyleTag({ content: "#spacer-top { display: none }" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
 /** Mounts a piece (props may use "$photo:N" / "$text:N"). */
 export async function mount(
   page: Page,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, startAtTop, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("frames in a real browser", () => {
@@ -18,6 +18,7 @@ describe("frames in a real browser", () => {
   const open = async (props: Record<string, unknown> = {}, reducedMotion = false, width = 480): Promise<Page> => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { reducedMotion });
+    await startAtTop(page);
     await mount(page, "frames", props, { width });
     return page;
   };
