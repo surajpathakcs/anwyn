@@ -35,7 +35,7 @@ export interface TerminalProps extends Omit<ComponentPropsWithRef<"figure">, "ti
   when?: "view" | "mount";
   /** What stands before a command. Default "$". Never copied or read out. */
   prompt?: string;
-  /** Has a button that copies the commands, and only those. Default true. */
+  /** Has a button that copies the commands, and only those. None without a `run`. Default true. */
   copy?: boolean;
   labels?: Partial<TerminalLabels>;
   /** Paper in the light, slate in the dark. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

@@ -55,6 +55,24 @@ describe("a terminal in a real browser", () => {
     await page.close();
   });
 
+  it("takes a double click for one, and follows no link before it can be seen", async () => {
+    const page = await open({ linked: true });
+    await page.locator(".anwyn-terminal-bar > button").first().dblclick();
+    await page.waitForTimeout(200);
+    assert.equal(await page.getByRole("button", { name: "Skip" }).count(), 0);
+    await page.waitForTimeout(600);
+    await page.getByRole("button", { name: "Play again" }).click();
+    const link = await page.locator(".anwyn-terminal-out > a").boundingBox();
+    assert.ok(link);
+    await page.mouse.click(link.x + 5, link.y + 5);
+    await page.getByRole("button", { name: "Play again" }).waitFor();
+    assert.equal(await page.evaluate(() => location.hash), "");
+    await page.waitForTimeout(600);
+    await page.mouse.click(link.x + 5, link.y + 5);
+    await eventually(() => page.evaluate(() => location.hash === "#house"), "it went there");
+    await page.close();
+  });
+
   it("begins when it's seen, and waits when it isn't", async () => {
     const page = await open({ above: 1500 });
     await page.waitForTimeout(900);

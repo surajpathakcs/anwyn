@@ -61,6 +61,48 @@ describe("frames in a real browser", () => {
     await page.close();
   });
 
+  it("keeps what a key has focused in view while the page is scrolled, and goes on when it leaves", async () => {
+    const page = await open({ scroll: true });
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await page.waitForTimeout(200);
+    const seen = (): Promise<boolean> =>
+      page.evaluate(() => {
+        const link = document.querySelector(".anwyn-frames-inside a")?.getBoundingClientRect();
+        const glass = document.querySelector(".anwyn-frames-screen")?.getBoundingClientRect();
+        return !!link && !!glass && link.top >= glass.top - 1 && link.bottom <= glass.bottom + 1;
+      });
+    assert.ok(!(await seen()));
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Far down");
+    await page.waitForTimeout(300);
+    assert.ok(await seen(), "it's in view");
+    await page.evaluate(() => window.scrollBy(0, 40));
+    await page.waitForTimeout(200);
+    assert.ok(await seen(), "it still is");
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement).blur();
+      window.scrollTo(0, 0);
+    });
+    await eventually(async () => !(await seen()), "it goes with the page again");
+    await page.close();
+  });
+
+  it("moves on in a box of the app's that scrolls", async () => {
+    const page = await open({ scroll: true, box: true });
+    const at = (): Promise<number> =>
+      page.locator(".anwyn-frames-inside").evaluate((el) => el.scrollTop / (el.scrollHeight - el.clientHeight));
+    for (const [to, share] of [
+      [0, 0],
+      [5000, 1],
+      [0, 0],
+    ]) {
+      await page.locator("#box").evaluate((el, top) => el.scrollTo(0, top), to);
+      await eventually(async () => Math.abs((await at()) - share) < 0.01, `it's at ${share}`);
+    }
+    await page.close();
+  });
+
   it("moves on with the page, and leaves that to the visitor with reduced motion", async () => {
     const at = (page: Page): Promise<number> =>
       page

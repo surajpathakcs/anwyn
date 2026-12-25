@@ -10,15 +10,30 @@ export function useScrolls(ref: RefObject<HTMLElement | null>, on: boolean): boo
   useEffect(() => {
     const el = ref.current;
     if (!el || !on) return;
-    const watch = new ResizeObserver(() => setScrolls(el.scrollHeight - el.clientHeight > 1));
-    watch.observe(el);
-    for (const child of el.children) watch.observe(child);
-    return () => watch.disconnect();
+    const sizes = new ResizeObserver(() => setScrolls(el.scrollHeight - el.clientHeight > 1));
+    const watch = (): void => {
+      for (const it of [el, ...el.children]) sizes.observe(it);
+    };
+    watch();
+    // What's in it may come later.
+    const come = new MutationObserver(watch);
+    come.observe(el, { childList: true });
+    return () => {
+      sizes.disconnect();
+      come.disconnect();
+    };
   }, [ref, on]);
   return on && scrolls;
 }
 
-/** Moves `inside` on as the page takes `frame` through the view. */
+/** What is scrolled to see `el`: the nearest thing around it that can be, or the page. */
+function scrollerOf(el: Element): Element {
+  for (let at = el.parentElement; at && at !== document.body; at = at.parentElement)
+    if (at.scrollHeight - at.clientHeight > 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+  return document.scrollingElement ?? document.documentElement;
+}
+
+/** Moves `inside` on as the page, or what `frame` scrolls in, takes it through the view. */
 export function useFollow(
   frame: RefObject<HTMLElement | null>,
   inside: RefObject<HTMLElement | null>,
@@ -31,13 +46,22 @@ export function useFollow(
     return subscribeScrollFrame(
       () => {
         const { top, height } = el.getBoundingClientRect();
-        const page = document.scrollingElement ?? document.documentElement;
-        const view = window.innerHeight;
-        share = shareAt({ top, height, view, scrolled: page.scrollTop, most: page.scrollHeight - view });
+        const around = scrollerOf(el);
+        const isPage = around === document.scrollingElement;
+        const view = isPage ? window.innerHeight : around.clientHeight;
+        const from = isPage ? 0 : around.getBoundingClientRect().top;
+        share = shareAt({
+          top: top - from,
+          height,
+          view,
+          scrolled: around.scrollTop,
+          most: around.scrollHeight - view,
+        });
       },
       () => {
         const it = inside.current;
-        if (!it) return;
+        // Where a key has taken the focus stays in view until it leaves.
+        if (!it || it.querySelector(":focus-visible")) return;
         const to = share * (it.scrollHeight - it.clientHeight);
         if (Math.abs(it.scrollTop - to) > 0.4) it.scrollTop = to;
       },

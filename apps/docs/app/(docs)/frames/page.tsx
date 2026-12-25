@@ -82,7 +82,12 @@ import "anwyn/frames.css";
             optional: true,
             children: <>Instead of children: a picture, a video or a page.</>,
           },
-          { name: "label", type: "string", optional: true, children: <>What the src shows. Needed with it.</> },
+          {
+            name: "label",
+            type: "string",
+            optional: true,
+            children: <>What it shows, for screen readers. Needed with a src.</>,
+          },
           {
             name: "as",
             type: '"picture" | "video" | "page"',
@@ -105,7 +110,12 @@ import "anwyn/frames.css";
             name: "scroll",
             type: "boolean",
             default: "false",
-            children: <>What&apos;s inside moves as your page is scrolled. Not with a video or a page as src.</>,
+            children: (
+              <>
+                What&apos;s inside moves as your page, or what the frame scrolls in, is scrolled. Not with a video or a
+                page as src.
+              </>
+            ),
           },
           {
             name: "status",
@@ -124,7 +134,9 @@ import "anwyn/frames.css";
             name: "labels",
             type: "Partial<FrameLabels>",
             default: "English",
-            children: <>The button over a video: pause, play.</>,
+            children: (
+              <>The button over a video: pause, play. And screen, the name of what scrolls when it has no label.</>
+            ),
           },
           {
             name: "theme",
@@ -148,8 +160,9 @@ import "anwyn/frames.css";
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
         The frame is a picture and says nothing; what&apos;s inside is read as usual. What scrolls can be reached with
-        Tab and scrolled with the arrow keys. A video plays only in view and has a button to pause it. With reduced
-        motion nothing turns, plays or scrolls by itself. If a frame only decorates, put <C>inert</C> on it.
+        Tab and scrolled with the arrow keys, and with <C>scroll</C>, what a key has focused stays in view. A video
+        plays only in view and has a button to pause it. With reduced motion nothing turns, plays or scrolls by itself.
+        If a frame only decorates, put <C>inert</C> on it.
       </p>
     </DocPage>
   );

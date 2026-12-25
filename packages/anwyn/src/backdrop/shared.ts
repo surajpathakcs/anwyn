@@ -82,3 +82,22 @@ export function limitFor(ink: number): [light: number, side: 1 | -1] {
   if (ink < 0.179) return [Math.min(1, RATIO * (ink + 0.05) - 0.05), 1];
   return [Math.max(0, (ink + 0.05) / RATIO - 0.05), -1];
 }
+
+/**
+ * The same for text of several colours. Dark and light text can't have the same ground, wherever it lies: `clash` says
+ * that there are both, and the limit is then for those that cover more.
+ */
+export function limitOf(inks: readonly { light: number; much: number }[]): {
+  limit: [light: number, side: 1 | -1];
+  clash: boolean;
+} {
+  const all = inks.map(({ light, much }) => ({ limit: limitFor(light), much }));
+  const [dark, light] = [1, -1].map((side) => all.filter(({ limit }) => limit[1] === side));
+  const sum = (some: typeof all): number => some.reduce((total, { much }) => total + much, 0);
+  const isDark = sum(dark) >= sum(light);
+  const limits = (isDark ? dark : light).map(({ limit }) => limit[0]);
+  return {
+    limit: isDark ? [Math.max(0, ...limits), 1] : [Math.min(...limits), -1],
+    clash: dark.length > 0 && light.length > 0,
+  };
+}

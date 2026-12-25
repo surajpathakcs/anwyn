@@ -7,9 +7,11 @@ export type { Theme };
 export type FrameColour = "graphite" | "silver" | "sand";
 export type FrameSource = "picture" | "video" | "page";
 
-/** The words on the button over a video. */
+/** The words it says by itself. */
 export interface FrameLabels {
-  /** Default "Pause". */
+  /** What scrolls inside, when it has no `label`. Default "Screen". */
+  screen: string;
+  /** The button over a video. Default "Pause". */
   pause: string;
   /** Default "Play". */
   play: string;
@@ -21,7 +23,7 @@ interface SharedProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   colour?: FrameColour;
   /** Stands at an angle, and turns a little towards the mouse. "left" and "right" say which way it looks. Default false. */
   tilt?: boolean | "left" | "right";
-  /** What's inside moves on as the page is scrolled. Not a page from another site. Default false. */
+  /** What's inside moves on as the page, or what the frame scrolls in, is scrolled. Not a page from another site. Default false. */
   scroll?: boolean;
   labels?: Partial<FrameLabels>;
   /** Follows your site's own switch with "auto". It changes the ground the frame throws its shadow on. Default "auto". */
@@ -33,7 +35,8 @@ interface LiveProps {
   children: ReactNode;
   src?: undefined;
   as?: undefined;
-  label?: undefined;
+  /** What the page is called for screen readers. Default "Screen" when it scrolls, or else none. */
+  label?: string;
 }
 
 interface SourceProps {

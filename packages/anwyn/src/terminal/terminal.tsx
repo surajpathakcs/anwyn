@@ -1,4 +1,4 @@
-import { useMemo, useRef, type MouseEvent, type ReactElement } from "react";
+import { useMemo, useRef, type FocusEvent, type MouseEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useReducedMotion } from "../internal/media";
 import { useMergedRefs } from "../internal/ref";
@@ -44,13 +44,24 @@ export function Terminal({
   const calm = useReducedMotion();
   const { step: now, shows, typed } = placeAt(plan, calm ? Infinity : ms);
   const isOver = now >= steps.length;
-  const [copied, onCopy] = useCopy(steps.flatMap((step) => ("run" in step ? [step.run] : [])).join("\n"));
+  const commands = steps.flatMap((step) => ("run" in step ? [step.run] : [])).join("\n");
+  const [copied, onCopy] = useCopy(commands);
 
   const turnOf = (i: number): Turn => (i < now ? "done" : i === now ? "now" : "yet");
   /** A press anywhere on it, unless it was on something in it, or to select. */
   const onPress = (event: MouseEvent<HTMLElement>): void => {
     if (isOver || (event.target as Element).closest("a, button")) return;
     if (window.getSelection()?.isCollapsed !== false) skip();
+  };
+  /** Focus is never on something that can't be seen yet. */
+  const onFocus = (event: FocusEvent<HTMLElement>): void => {
+    if (!isOver && event.target.closest('[data-anwyn-turn="yet"], [data-anwyn-turn="now"]')) skip();
+  };
+  /** One button does both: the second press of a double click is not for what the first one made of it. */
+  const onButton = (event: MouseEvent<HTMLElement>): void => {
+    if (event.detail > 1) return;
+    if (isOver) again();
+    else skip();
   };
 
   return (
@@ -65,13 +76,13 @@ export function Terminal({
       <div className="anwyn-terminal-bar">
         {title ? <figcaption>{title}</figcaption> : <span />}
         {calm ? null : (
-          <button type="button" aria-label={isOver ? says.again : says.skip} onClick={isOver ? again : skip}>
+          <button type="button" aria-label={isOver ? says.again : says.skip} onClick={onButton}>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d={isOver ? "M12.6 6A5 5 0 1 0 13 8.6M13 3.2v3h-3" : "m4 4 4.5 4L4 12M9 4l4.5 4L9 12"} />
             </svg>
           </button>
         )}
-        {copy ? (
+        {copy && commands ? (
           <button type="button" aria-label={says.copy} data-anwyn-copy={copied} onClick={onCopy}>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               {copied === "copied" ? (
@@ -84,7 +95,7 @@ export function Terminal({
         ) : null}
       </div>
       {/* The button above does the same for the keyboard. */}
-      <div className="anwyn-terminal-page" dir="ltr" onClick={onPress}>
+      <div className="anwyn-terminal-page" dir="ltr" onClick={onPress} onFocus={onFocus}>
         {steps.map((step, i) => (
           <Line
             key={i}

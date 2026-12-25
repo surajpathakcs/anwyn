@@ -122,6 +122,8 @@
 .anwyn-terminal-line[data-anwyn-turn="yet"],
 .anwyn-terminal-line[data-anwyn-turn="now"] > .anwyn-terminal-out {
   opacity: 0;
+  /* A press where a link will be is a press on the page. */
+  pointer-events: none;
 }
 .anwyn-terminal-line[data-anwyn-kind="run"],
 .anwyn-terminal-line[data-anwyn-kind="rest"] {
@@ -213,6 +215,7 @@
   .anwyn-terminal-line,
   .anwyn-terminal-line > .anwyn-terminal-out {
     opacity: 1 !important;
+    pointer-events: auto !important;
     transition: none;
   }
   .anwyn-terminal-typed > code {
@@ -226,6 +229,7 @@
   .anwyn-terminal-line,
   .anwyn-terminal-line > .anwyn-terminal-out {
     opacity: 1 !important;
+    pointer-events: auto !important;
   }
   .anwyn-terminal-typed > code {
     color: inherit !important;

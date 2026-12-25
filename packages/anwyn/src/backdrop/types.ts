@@ -4,7 +4,10 @@ import type { Theme } from "../internal/media";
 export type BackdropKind = "dawn" | "mist" | "leaves" | "water" | "paper" | "stars";
 
 export interface BackdropProps extends HTMLAttributes<HTMLDivElement> {
-  /** Lies over it. The drawing keeps clear of its text: at least 4.5 to 1 behind it, whatever its colour. */
+  /**
+   * Lies over it. Behind text in solid colours that are all dark or all light, the drawing keeps at least 4.5 to 1 to
+   * each of them. If there are both, only to those that cover more. Text on a background of its own isn't counted.
+   */
   children?: ReactNode;
   /** Default "dawn". */
   kind?: BackdropKind;

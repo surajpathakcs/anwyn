@@ -2,6 +2,7 @@
 import { observeInView } from "../internal/in-view";
 import { createLoop } from "../internal/loop";
 import { ports, sidesOf, type Box } from "./geometry";
+import { animates, glance, scaleOf } from "./moving";
 import { createStrand, type Strand } from "./strand";
 import type { LinksShape, NodeLink } from "./types";
 
@@ -37,8 +38,7 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
   /** True if a node isn't where it was. */
   const measure = (): boolean => {
     const from = lines.getBoundingClientRect();
-    // In something that is scaled, a pixel isn't one.
-    const scale = from.width / (root.clientWidth || 1) || 1;
+    const scale = scaleOf(root);
     const next = new Map<string, Box>();
     let moved = nodes.size !== boxes.size;
     for (const [id, el] of nodes) {
@@ -118,9 +118,10 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
       if (moved) hold();
       let moves = false;
       for (const { strand } of order) if (strand.step(dt, calm)) moves = true;
-      draw();
       quiet = moved || moves ? 0 : quiet + 1;
-      return quiet < PATIENCE;
+      if (quiet >= PATIENCE) return animates(root);
+      draw();
+      return true;
     },
   });
   const wake = (): void => {
@@ -128,28 +129,26 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
     loop.wake();
   };
   /** At once: whoever moved something did so in this frame, and it isn't on the screen yet. */
+  const follow = (): boolean => {
+    if (!measure()) return false;
+    hold();
+    if (calm) for (const { strand } of order) strand.step(0, true);
+    draw();
+    return true;
+  };
   const look = (): void => {
-    if (measure()) {
-      hold();
-      if (calm) for (const { strand } of order) strand.step(0, true);
-      draw();
-    }
+    follow();
     wake();
   };
 
   const sizes = new ResizeObserver(look);
   sizes.observe(root);
-  // Anything written to the page in here may move a node: a class, a style, an element more or less.
+  // Anything written to the page in here may move a node: any attribute, or an element more or less.
   const written = new MutationObserver((records) => {
     // What is drawn here is written too.
-    if (records.some(({ target }) => !tags.contains(target))) look();
+    if (records.some(({ target }) => ![lines, knots, tags].some((part) => part.contains(target)))) look();
   });
-  written.observe(root, {
-    subtree: true,
-    childList: true,
-    characterData: true,
-    attributeFilter: ["style", "class", "hidden", "open"],
-  });
+  written.observe(root, { subtree: true, childList: true, characterData: true, attributes: true });
   const listens = ["transitionrun", "transitionstart", "animationstart", "load", "toggle"] as const;
   for (const type of listens) root.addEventListener(type, wake, true);
   document.addEventListener("scroll", look, { capture: true, passive: true });
@@ -158,9 +157,9 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
   let last: { x: number; y: number; at: number } | null = null;
   const brush = (event: PointerEvent): void => {
     if (calm || shape === "step" || event.pointerType !== "mouse") return;
-    const from = lines.getBoundingClientRect();
-    const scale = from.width / (root.clientWidth || 1) || 1;
-    const now = { x: (event.clientX - from.left) / scale, y: (event.clientY - from.top) / scale, at: event.timeStamp };
+    const { left, top } = lines.getBoundingClientRect();
+    const scale = scaleOf(root);
+    const now = { x: (event.clientX - left) / scale, y: (event.clientY - top) / scale, at: event.timeStamp };
     const took = last ? now.at - last.at : 0;
     if (last && took > 0 && took < 100) {
       const limit = (v: number): number => Math.max(-160, Math.min(160, v));
@@ -185,6 +184,9 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
     },
     { rootMargin: "-12% 0px" },
   );
+  const unglance = glance(root, () => {
+    if (!loop.running && (follow() || animates(root))) wake();
+  });
 
   return {
     set(links, next) {
@@ -209,6 +211,7 @@ export function runLinks(parts: Parts, nodes: ReadonlyMap<string, HTMLElement>, 
       sizes.disconnect();
       written.disconnect();
       unsee();
+      unglance();
       for (const type of listens) root.removeEventListener(type, wake, true);
       document.removeEventListener("scroll", look, { capture: true });
       root.removeEventListener("pointermove", brush);

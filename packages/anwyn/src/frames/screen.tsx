@@ -47,6 +47,7 @@ export function Screen({
   const follows = scroll && canScroll && !calm;
   useFollow(frame, inside, follows);
   const scrolls = useScrolls(inside, canScroll && !follows);
+  const name = scrolls ? (label ?? labels?.screen ?? "Screen") : kind === "live" ? label : undefined;
 
   return (
     <div className="anwyn-frames-screen">
@@ -58,8 +59,8 @@ export function Screen({
           data-anwyn-follows={follows || undefined}
           // What scrolls has to be reachable by keyboard.
           tabIndex={scrolls ? 0 : undefined}
-          role={scrolls && label ? "region" : undefined}
-          aria-label={scrolls ? label : undefined}
+          role={name ? "region" : undefined}
+          aria-label={name}
         >
           {src === undefined ? (
             children

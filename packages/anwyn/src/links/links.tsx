@@ -1,6 +1,7 @@
 import { createContext, use, useCallback, useRef, useState, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { warnOnce } from "../internal/dev";
+import { useHydrated } from "../internal/hydrated";
 import { useReducedMotion } from "../internal/media";
 import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
@@ -54,14 +55,16 @@ export function Links({
   const all = keyed(links);
 
   const [nodes] = useState(() => new Map<string, HTMLElement>());
-  const [names, setNames] = useState<Readonly<Record<string, string>>>({});
+  const [names, setNames] = useState<ReadonlyMap<string, string>>(new Map());
   const add = useCallback<Board["add"]>(
     (id, el, name) => {
       if (nodes.has(id)) warnOnce(`links-${id}`, `Two nodes in Links have the id "${id}". Only the last is linked.`);
       nodes.set(id, el);
-      setNames((was) => (was[id] === name ? was : { ...was, [id]: name }));
+      setNames((was) => (was.get(id) === name ? was : new Map(was).set(id, name)));
       return () => {
-        if (nodes.get(id) === el) nodes.delete(id);
+        if (nodes.get(id) !== el) return;
+        nodes.delete(id);
+        setNames((was) => new Map([...was].filter(([other]) => other !== id)));
       };
     },
     [nodes],
@@ -79,10 +82,14 @@ export function Links({
     };
   }, [nodes, calm]);
 
+  // The server can't know which nodes there are: it says all of them.
+  const hydrated = useHydrated();
+  const spoken = hydrated ? all.filter(({ from, to }) => names.has(from) && names.has(to)) : all;
+
   const told = JSON.stringify(all);
   useIsoLayoutEffect(() => {
     engine.current?.set(JSON.parse(told) as typeof all, shape);
-    // The names say when a node comes: they change with it.
+    // The names say when a node comes or goes: they change with it.
   }, [told, shape, names, calm]);
 
   return (
@@ -116,10 +123,10 @@ export function Links({
           </span>
         ))}
       </div>
-      {all.length > 0 ? (
+      {spoken.length > 0 ? (
         <ul style={srOnly} aria-label={says.list}>
-          {all.map(({ key, from, to, flow, label, state }) => {
-            const [a, b] = [from, to].map((id) => names[id] ?? id);
+          {spoken.map(({ key, from, to, flow, label, state }) => {
+            const [a, b] = [from, to].map((id) => names.get(id) ?? id);
             const more = [label, state === "busy" ? says.busy : state === "failed" ? says.failed : ""];
             const said = more.filter(Boolean).join(", ");
             return (

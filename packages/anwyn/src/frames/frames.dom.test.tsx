@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { REDUCED_MOTION } from "../internal/media";
-import { assertClean, resetStubs, setMedia } from "../../test/stubs";
+import { assertClean, resetStubs, resize, setMedia } from "../../test/stubs";
 import { Browser, Phone, Tablet } from "./index";
 
 describe("Frames", () => {
@@ -25,6 +25,27 @@ describe("Frames", () => {
     assert.ok(screen.getByRole("button", { name: "Book" }));
     unmount();
     assertClean();
+  });
+
+  it("give what scrolls a stop for Tab and a name, also when it comes later", async () => {
+    const tall = Object.getOwnPropertyDescriptor(Element.prototype, "scrollHeight");
+    Object.defineProperty(Element.prototype, "scrollHeight", { configurable: true, get: () => 900 });
+    try {
+      const { rerender } = render(<Phone>{null}</Phone>);
+      rerender(
+        <Phone>
+          <p id="late">Late</p>
+        </Phone>,
+      );
+      // For what watches the page to hear of it.
+      await act(() => Promise.resolve());
+      act(() => resize(screen.getByText("Late"), 390, 900));
+      assert.equal(screen.getByRole("region", { name: "Screen" }).tabIndex, 0);
+      rerender(<Phone label="The guest house">x</Phone>);
+      assert.ok(screen.getByRole("region", { name: "The guest house" }));
+    } finally {
+      if (tall) Object.defineProperty(Element.prototype, "scrollHeight", tall);
+    }
   });
 
   it("show the time only over your own page, or when asked", () => {

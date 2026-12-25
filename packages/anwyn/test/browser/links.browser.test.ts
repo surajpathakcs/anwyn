@@ -69,6 +69,64 @@ describe("links in a real browser", () => {
     await page.close();
   });
 
+  it("finds a node again that was moved without a word", async () => {
+    const { page } = await open({ links: [{ from: "a", to: "b" }] });
+    await untilAsleep(page);
+    await page.locator("#ruled").evaluate((el) => {
+      el.animate([{ translate: "0 0" }, { translate: "0 120px" }], { duration: 300, fill: "forwards" });
+    });
+    await page.waitForTimeout(800);
+    assert.ok((await gap(page)) < 1, `it was ${await gap(page)}px off after an el.animate()`);
+    await untilAsleep(page);
+    await page.locator("#ruled").evaluate((el) => {
+      el.setAttribute("data-far", "");
+    });
+    assert.ok((await gap(page)) < 1, `it was ${await gap(page)}px off after an attribute`);
+    await page.close();
+  });
+
+  it("stays awake through the rests of an animation, but not for one that moves no node", async () => {
+    const { page } = await open({ rests: true, links: [{ from: "a", to: "b" }] });
+    await eventually(async () => (await gap(page)) < 1, "it reached the other node");
+    const worst = await page.evaluate(async () => {
+      const line = document.querySelector<SVGPathElement>(".anwyn-links-line");
+      const svg = document.querySelector(".anwyn-links-lines");
+      const node = document.querySelectorAll(".anwyn-links-node")[1];
+      let worst = 0;
+      const start = performance.now();
+      while (line && svg && performance.now() - start < 5500) {
+        await new Promise(requestAnimationFrame);
+        await new Promise((done) => setTimeout(done));
+        const end = line.getPointAtLength(line.getTotalLength());
+        const now = node.getBoundingClientRect();
+        worst = Math.max(worst, Math.abs(svg.getBoundingClientRect().top + end.y - now.top - now.height / 2));
+      }
+      return worst;
+    });
+    // The clock of the animation may go on a little between the frame and the look at it.
+    assert.ok(worst < 12, `it was ${worst}px off`);
+    await page.close();
+    const { page: pale } = await open({ pales: true, links: [{ from: "a", to: "b" }] });
+    await untilAsleep(pale);
+    await pale.close();
+  });
+
+  it("follows a hand as far in something that is scaled", async () => {
+    const went: number[] = [];
+    for (const scale of [1, 0.5, 2]) {
+      const { page } = await open({ scale });
+      const node = page.locator(".anwyn-links-node").first();
+      const home = await node.boundingBox();
+      assert.ok(home);
+      await page.mouse.move(home.x + 20, home.y + 15);
+      await page.mouse.down();
+      await page.mouse.move(home.x + 20, home.y + 115, { steps: 5 });
+      went.push(((await node.boundingBox())?.y ?? 0) - home.y);
+      await page.close();
+    }
+    assert.ok(Math.max(...went) - Math.min(...went) < 1, went.join());
+  });
+
   it("follows a hand at once, and goes home with it", async () => {
     const { page } = await open();
     const node = page.locator(".anwyn-links-node").first();

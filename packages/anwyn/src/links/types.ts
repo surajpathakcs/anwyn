@@ -35,6 +35,7 @@ export interface LinksLabels {
 export interface LinksProps extends ComponentPropsWithRef<"div"> {
   /** Whatever you like, with a `Node` around each thing to be linked, as deep as you want. */
   children?: ReactNode;
+  /** Those to a node that isn't there are neither drawn nor said. */
   links: readonly NodeLink[];
   /** Default "thread". */
   shape?: LinksShape;
@@ -49,6 +50,6 @@ export interface NodeProps extends Omit<ComponentPropsWithRef<"div">, "id"> {
   id: string;
   /** What it's called in the list for screen readers. Default: its id. */
   name?: string;
-  /** Can be pulled about by hand, and goes home when let go. For play: nothing is kept. Default false. */
+  /** Can be pulled about by hand, and goes home when let go. For play, by mouse or finger: nothing is kept, so no key does it. Default false. */
   pull?: boolean;
 }

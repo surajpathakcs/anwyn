@@ -2,6 +2,7 @@
 import { createLoop } from "../internal/loop";
 import { prefersReducedMotion } from "../internal/media";
 import { press } from "../internal/press";
+import { scaleOf } from "./moving";
 import { spring, type Spring } from "./sway";
 
 /** It gets harder the further it goes (px). */
@@ -33,21 +34,25 @@ export function makePullable(el: HTMLElement): () => void {
     callOff();
     let from = { x: 0, y: 0 };
     let room = { left: 0, right: 0 };
+    let scale = 1;
     callOff = press(event, {
       lift(px, py) {
         held = true;
         el.dataset.anwynHeld = "";
-        from = { x: px - x.at, y: py - y.at };
+        // The hand goes by the screen's pixels, the node by those of whatever it's in.
+        scale = scaleOf(el.closest<HTMLElement>(".anwyn-links") ?? el);
+        const [goneX, goneY] = [x.at * scale, y.at * scale];
+        from = { x: px - goneX, y: py - goneY };
         const { left, right } = el.getBoundingClientRect();
         // Never past the edge of the page, which would make it scroll sideways.
-        room = { left: x.at - left + EDGE, right: x.at + document.documentElement.clientWidth - right - EDGE };
+        room = { left: goneX - left + EDGE, right: goneX + document.documentElement.clientWidth - right - EDGE };
       },
       move(px, py) {
         const dx = px - from.x;
         const dy = py - from.y;
         const give = 1 / (1 + Math.hypot(dx, dy) / GIVE);
-        x.at = Math.max(Math.min(0, room.left), Math.min(Math.max(0, room.right), dx * give));
-        y.at = dy * give;
+        x.at = Math.max(Math.min(0, room.left), Math.min(Math.max(0, room.right), dx * give)) / scale;
+        y.at = (dy * give) / scale;
         x.speed = y.speed = 0;
         put();
       },

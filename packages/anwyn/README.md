@@ -794,7 +794,7 @@ import "anwyn/backdrop.css";
 </Backdrop>;
 ```
 
-The kinds are `dawn`, `mist`, `leaves`, `water`, `paper` and `stars`. Behind your text the drawing holds itself to at least 4.5 to 1, whatever colour the text is.
+The kinds are `dawn`, `mist`, `leaves`, `water`, `paper` and `stars`. Behind your text the drawing holds itself to at least 4.5 to 1, as long as all of it is dark or all of it is light.
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/backdrop)
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { branches, branchThings, leafPath } from "./branches";
 import { heightAt, ridges, ridgeThings } from "./ridges";
-import { limitFor, luminance, MOST } from "./shared";
+import { limitFor, limitOf, luminance, MOST } from "./shared";
 
 describe("what a backdrop is made of", () => {
   it("is the same for the same seed, and another picture for another", () => {
@@ -39,5 +39,14 @@ describe("the ground behind text", () => {
       assert.ok(ratio(ink, limit) >= 4.5, `text of ${ink.toFixed(2)}: ${String(ratio(ink, limit))}`);
       assert.equal(side, limit > ink ? 1 : -1);
     }
+  });
+  it("is right for every colour on one side, and for the most when there are both", () => {
+    const black = { light: 0, much: 5 };
+    const grey = { light: 0.1, much: 1 };
+    const white = { light: 1, much: 5.5 };
+    assert.deepEqual(limitOf([black, grey]), { limit: limitFor(0.1), clash: false });
+    assert.deepEqual(limitOf([black, grey, white]), { limit: limitFor(0.1), clash: true });
+    assert.deepEqual(limitOf([black, white]), { limit: limitFor(1), clash: true });
+    assert.deepEqual(limitOf([]), { limit: [0, 1], clash: false });
   });
 });

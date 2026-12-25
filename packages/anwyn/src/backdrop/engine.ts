@@ -1,11 +1,12 @@
 /** The running weather: waits for its kind, and draws it no sharper and no more often than it needs. */
 import { observeCanvasSize } from "../internal/canvas";
 import { readCssColours } from "../internal/colour";
+import { warnOnce } from "../internal/dev";
 import { createLoop } from "../internal/loop";
 import { clamp, mulberry32 } from "../internal/math";
-import { limitFor, luminance } from "./shared";
+import { limitOf, luminance } from "./shared";
 import { joinStage, type Values } from "./stage";
-import { textBox, watchText } from "./text-box";
+import { readText, watchText } from "./text-box";
 import type { BackdropKind, Kind } from "./types";
 
 const KINDS: Record<BackdropKind, () => Promise<{ kind: Kind }>> = {
@@ -50,6 +51,8 @@ export function runBackdrop({ root, canvas, content, kind: name, seed, calm, onS
   let sharp = 1;
   let css = { width: 0, height: 0, dpr: 1 };
   let shown = false;
+  /** The colours or the text may not be what they were. */
+  let stale = true;
 
   const random = mulberry32(seed);
   const values: Values = { uSeed: [random(), random(), random(), random()], uStrength: 1, uCount: 0 };
@@ -60,6 +63,7 @@ export function runBackdrop({ root, canvas, content, kind: name, seed, calm, onS
     if (moves) time += dt * pace;
     owed += dt;
     if (owed < between - 0.004) return true;
+    if (stale) read();
     const { width, height } = canvas;
     const drawn = weather.stage()?.draw(kind, width, height, {
       ...values,
@@ -109,26 +113,43 @@ export function runBackdrop({ root, canvas, content, kind: name, seed, calm, onS
         const { a, b } = kind?.things?.(seed, size.cssWidth) ?? { a: [], b: [] };
         values.uCount = a.length / 4;
         if (a.length) Object.assign(values, { uA: a, uB: b });
-        place();
+        stale = true;
+        wake();
       },
       { maxDpr: (own || 1.75) * sharp, maxPixels: 1_600_000 * sharp * sharp },
     );
   }
-  const place = (): void => {
-    values.uText = textBox(root, content);
-    wake();
-  };
-  const colours = (): void => {
-    // The colour of the text goes the same way as the others, whatever the app has given it.
-    canvas.style.setProperty("--anwyn-backdrop-text", getComputedStyle(content).color);
+  function read(): void {
+    stale = false;
+    const { box, inks } = readText(root, content);
+    values.uText = box;
+    // The colours of the text go the same way as the others, whatever the app has given it.
     const names = [1, 2, 3, 4].map((n) => `--anwyn-backdrop-${String(n)}`);
-    const bytes = readCssColours(canvas, [...names, "--anwyn-backdrop-text"]);
+    [...inks.keys()].forEach((ink, i) => {
+      names.push(`--anwyn-backdrop-text-${String(i)}`);
+      canvas.style.setProperty(names[4 + i], ink);
+    });
+    const bytes = readCssColours(canvas, names);
     if (!bytes) return;
     values.uC = [0, 1, 2, 3].flatMap((i) => [0, 1, 2].map((c) => bytes[i * 4 + c] / 255));
-    values.uLimit = limitFor(luminance(bytes[16], bytes[17], bytes[18]));
-    wake();
+    const { limit, clash } = limitOf(
+      [...inks.values()].map((much, i) => {
+        const at = 16 + i * 4;
+        return { light: luminance(bytes[at], bytes[at + 1], bytes[at + 2]), much };
+      }),
+    );
+    values.uLimit = limit;
+    if (clash)
+      warnOnce(
+        "backdrop-text",
+        "Some text in Backdrop is dark and some is light, and no picture can be behind both. It keeps clear of the most: give the rest a background of its own.",
+      );
+  }
+  const change = (): void => {
+    stale = true;
+    loop.wake();
   };
-  const unwatchText = watchText(content, place);
+  const unwatchText = watchText(root, content, change);
 
   KINDS[name]().then(
     (loaded) => {
@@ -138,7 +159,6 @@ export function runBackdrop({ root, canvas, content, kind: name, seed, calm, onS
         return;
       }
       ({ kind } = loaded);
-      colours();
       watchSize();
     },
     () => {
@@ -156,7 +176,7 @@ export function runBackdrop({ root, canvas, content, kind: name, seed, calm, onS
       values.uStrength = next;
       wake();
     },
-    colours,
+    colours: change,
     dispose() {
       over = true;
       loop.dispose();

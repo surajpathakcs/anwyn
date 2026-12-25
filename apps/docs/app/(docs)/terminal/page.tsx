@@ -76,7 +76,12 @@ import "anwyn/terminal.css";
             default: '"$"',
             children: <>Before each command. Never copied or read out.</>,
           },
-          { name: "copy", type: "boolean", default: "true", children: <>Has a button that copies the commands.</> },
+          {
+            name: "copy",
+            type: "boolean",
+            default: "true",
+            children: <>Has a button that copies the commands, if there are any.</>,
+          },
           {
             name: "labels",
             type: "Partial<TerminalLabels>",
@@ -115,8 +120,8 @@ import "anwyn/terminal.css";
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
         All its text is in the page from the start, for search and for screen readers, which never hear it letter by
-        letter. Skip, play again and copy are buttons. With reduced motion, or without scripts, it&apos;s simply all
-        there.
+        letter. Tab to a link in what isn&apos;t printed yet, and the rest is shown at once. Skip, play again and copy
+        are buttons. With reduced motion, or without scripts, it&apos;s simply all there.
       </p>
     </DocPage>
   );

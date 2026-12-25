@@ -50,6 +50,24 @@ describe("Links", () => {
     assert.equal(screen.queryByRole("list"), null);
   });
 
+  it("says only what is linked, also when a node goes and comes back", () => {
+    const links = [
+      { from: "a", to: "b" },
+      { from: "a", to: "never" },
+      { from: "constructor", to: "b" },
+    ];
+    const { rerender } = render(<Links links={links}>{two}</Links>, { wrapper: StrictMode });
+    assert.deepEqual(said(), ["Alder to b"]);
+    rerender(
+      <Links links={links}>
+        <Node id="a" name="Alder" />
+      </Links>,
+    );
+    assert.equal(screen.queryByRole("list"), null);
+    rerender(<Links links={links}>{two}</Links>);
+    assert.deepEqual(said(), ["Alder to b"]);
+  });
+
   it("passes props and refs to the roots, and leaves nothing running", () => {
     let root: HTMLElement | null = null;
     let node: HTMLElement | null = null;

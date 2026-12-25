@@ -80,6 +80,64 @@ describe("backdrop in a real browser", () => {
       await page.close();
     });
 
+  it("keeps it for whatever colour the text has in there, and when that changes", async () => {
+    const { page, errors } = await open({ kind: "dawn" }, { reducedMotion: true });
+    const white = { color: "#fff" };
+    const root = page.locator(".anwyn-backdrop");
+    const holds = (what: string): Promise<void> => eventually(async () => (await worst(page)) >= 4.5, what);
+    for (const kind of ["dawn", "leaves"]) {
+      await mount(page, "backdrop", { kind, seed: 3, height: 240, heading: white, words: white }, { width: 380 });
+      await drawn(page);
+      await holds(`${kind}: only the text inside is white`);
+      await mount(page, "backdrop", { kind, seed: 3, height: 240, words: { color: "#444" } }, { width: 380 });
+      await drawn(page);
+      await holds(`${kind}: two dark colours`);
+      await root.evaluate((el) => (el.style.color = "#fff"));
+      await page.locator(".anwyn-backdrop p").evaluate((el) => (el.style.color = ""));
+      await holds(`${kind}: another style`);
+      await root.evaluate((el) => {
+        el.style.color = "";
+        el.style.transition = "color 200ms";
+        el.getBoundingClientRect();
+        el.style.color = "#5a0000";
+      });
+      await page.waitForTimeout(500);
+      await holds(`${kind}: one that fades into another`);
+    }
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("serves the most when there's dark and light text, and leaves out what has a ground of its own", async () => {
+    const { page } = await open({ kind: "dawn" }, { reducedMotion: true });
+    const warned: string[] = [];
+    page.on("console", (m) => {
+      if (m.type() === "warning") warned.push(m.text());
+    });
+    const middle = (): Promise<number> =>
+      page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>(".anwyn-backdrop canvas");
+        const at = [canvas?.width ?? 0, canvas?.height ?? 0].map((n) => Math.floor(n / 2));
+        return canvas?.getContext("2d")?.getImageData(at[0], at[1], 1, 1).data[1] ?? 0;
+      });
+    const button = { color: "#fff", background: "#222" };
+    await mount(page, "backdrop", { kind: "dawn", height: 240, words: button }, { width: 380 });
+    await drawn(page);
+    assert.ok((await middle()) > 128);
+    assert.deepEqual(warned, []);
+    const small = { fontSize: 11 };
+    await mount(
+      page,
+      "backdrop",
+      { kind: "dawn", height: 240, heading: { color: "#fff" }, words: small },
+      { width: 380 },
+    );
+    await drawn(page);
+    assert.ok((await middle()) < 128);
+    assert.match(warned.join(), /dark and some is light/);
+    await page.close();
+  });
+
   it("draws twelve with one context, rests out of view, and is one still picture with reduced motion", async () => {
     const { page, errors } = await open({ kind: "dawn" });
     await page.evaluate(() => {

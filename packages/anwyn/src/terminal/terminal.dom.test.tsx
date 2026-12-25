@@ -40,6 +40,28 @@ describe("Terminal", () => {
     assert.deepEqual(turns(), all);
   });
 
+  it("takes a double click on its button for one press", () => {
+    render(<Terminal steps={steps} />);
+    const button = screen.getByRole("button", { name: "Skip" });
+    fireEvent.click(button, { detail: 1 });
+    fireEvent.click(button, { detail: 2 });
+    assert.deepEqual(turns(), all);
+    fireEvent.click(button, { detail: 1 });
+    fireEvent.click(button, { detail: 2 });
+    assert.equal(turns()[0], "now");
+  });
+
+  it("shows the rest when focus comes to something that isn't there to see yet", () => {
+    render(<Terminal steps={[{ run: "one" }, { out: <a href="#x">the house</a> }]} />);
+    act(() => screen.getByRole("link").focus());
+    assert.deepEqual(turns(), ["done", "done", "now"]);
+  });
+
+  it("has nothing to copy without a command", () => {
+    render(<Terminal steps={[{ out: "said" }]} />);
+    assert.equal(screen.queryByRole("button", { name: "Copy" }), null);
+  });
+
   it("copies the commands only, and says if it can't", async () => {
     const copied = clipboard();
     const press = (): Promise<void> =>

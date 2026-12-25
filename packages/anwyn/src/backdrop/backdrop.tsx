@@ -56,8 +56,8 @@ export function Backdrop(props: BackdropProps): ReactElement {
   }, [kind, seed, calm]);
   useEffect(() => weather.current?.pace(pace), [pace, kind, seed, calm]);
   useEffect(() => weather.current?.strength(much), [much, kind, seed, calm]);
-  const own = colours?.slice(0, 4).join("|");
-  useEffect(() => weather.current?.colours(), [scheme, own, className]);
+  // A class or a style it hears of by itself.
+  useEffect(() => weather.current?.colours(), [scheme]);
 
   const vars: Record<string, string | number> = { "--anwyn-backdrop-strength": much };
   colours?.slice(0, 4).forEach((colour, i) => (vars[`--anwyn-backdrop-${String(i + 1)}`] = colour));

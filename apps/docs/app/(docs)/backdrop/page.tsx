@@ -137,10 +137,12 @@ import "anwyn/backdrop.css";
 
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
-        The drawing knows where your text is and what colour it has. Behind it, it keeps its light and dark on one side
-        of 4.5 to 1, fading back to itself further out. That&apos;s measured, pixel by pixel, for each kind in both
-        themes and with colours chosen to work against it. The still picture before the drawing isn&apos;t held to it:
-        with <C>colours</C> of your own, check that your text reads on the first two.
+        The drawing knows where your text is and what colours it has, and hears when a class or a style changes them.
+        Behind it, it keeps at least 4.5 to 1 to each solid colour, fading back to itself further out. No ground can do
+        that for dark and light text at once: then it goes by what covers more, and says so while you develop. Text on a
+        background of its own, like a button&apos;s, isn&apos;t counted. The 4.5 to 1 is measured, pixel by pixel, for
+        each kind in both themes and with colours chosen to work against it. The still picture before the drawing
+        isn&apos;t held to it: with <C>colours</C> of your own, check that your text reads on the first two.
       </p>
       <p className={p}>
         It&apos;s decoration, so screen readers aren&apos;t told of it. It moves for as long as it&apos;s seen: give

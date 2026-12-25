@@ -27,9 +27,11 @@ export default function Page() {
         look at each other and ties the threads there, evenly spaced.
       </p>
       <p className={p}>
-        When something moves, by your code, a drag, an animation, scrolling or another width of the window, its threads
-        are drawn in the same frame. Brush past one with the mouse and it swings a little. Drops of light run along
-        those that carry something, and one that fails comes apart and hangs.
+        When something moves, by your code, a drag, a CSS animation, scrolling or another width of the window, its
+        threads are drawn in the same frame. Two things a browser tells nobody of: an <C>el.animate()</C> that begins,
+        and a rule that moves things because of something outside <C>Links</C>. Those it finds within a quarter of a
+        second, and then keeps up. Brush past one with the mouse and it swings a little. Drops of light run along those
+        that carry something, and one that fails comes apart and hangs.
       </p>
 
       <h2 className={h2}>Install</h2>
@@ -127,8 +129,9 @@ import "anwyn/links.css";
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
         The lines are a picture, so they&apos;re also said in words: a list of what goes to what, with its label and
-        state. Pulling is only for play and never needed. With reduced motion the threads are there at once, hang still,
-        and the drops of light lie along them. When nothing moves, or it&apos;s out of view, it does no work.
+        state. Pulling is only for play: the card goes home by itself and nothing is kept, so it has no key and no stop
+        for Tab, and nothing is lost without it. With reduced motion the threads are there at once, hang still, and the
+        drops of light lie along them. When nothing moves, or it&apos;s out of view, it does no work.
       </p>
     </DocPage>
   );
