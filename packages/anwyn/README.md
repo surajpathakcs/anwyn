@@ -514,6 +514,36 @@ import "anwyn/event-calendar.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/event-calendar)
 
+### Words
+
+A word that changes as print, weather or a hand would change it.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/words)
+
+### Edge
+
+Light that runs along an edge as it would on metal or glass, and means something.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/edge)
+
+### Links
+
+Threads between things on the page. They sway when you move what they hold.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/links)
+
+### Frames
+
+Your page in a real phone, tablet or browser, sharp at any size and alive in it.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/frames)
+
+### Terminal
+
+A command that types itself, there to be copied.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/terminal)
+
 ### Trace
 
 What an assistant is doing, in one calm line that opens into the whole story. It asks before it acts.

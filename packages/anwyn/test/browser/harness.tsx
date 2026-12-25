@@ -57,6 +57,11 @@ import { Stage as BreadcrumbsStage } from "./breadcrumbs.stage";
 import { Stage as PaginationStage } from "./pagination.stage";
 import { Stage as ResizableStage } from "./resizable.stage";
 import { Stage as EventCalendarStage } from "./event-calendar.stage";
+import { Stage as WordsStage } from "./words.stage";
+import { Stage as EdgeStage } from "./edge.stage";
+import { Stage as LinksStage } from "./links.stage";
+import { Stage as FramesStage } from "./frames.stage";
+import { Stage as TerminalStage } from "./terminal.stage";
 import { Stage as TraceStage } from "./trace.stage";
 import { Stage as SourcesStage } from "./sources.stage";
 import { Stage as QuestionsStage } from "./questions.stage";
@@ -245,6 +250,11 @@ const pieces = {
   pagination: PaginationStage,
   resizable: ResizableStage,
   "event-calendar": EventCalendarStage,
+  words: WordsStage,
+  edge: EdgeStage,
+  links: LinksStage,
+  frames: FramesStage,
+  terminal: TerminalStage,
   trace: TraceStage,
   sources: SourcesStage,
   questions: QuestionsStage,

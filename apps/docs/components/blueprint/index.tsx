@@ -62,6 +62,11 @@ import { BreadcrumbsBlueprint } from "./breadcrumbs";
 import { PaginationBlueprint } from "./pagination";
 import { ResizableBlueprint } from "./resizable";
 import { EventCalendarBlueprint } from "./event-calendar";
+import { WordsBlueprint } from "./words";
+import { EdgeBlueprint } from "./edge";
+import { LinksBlueprint } from "./links";
+import { FramesBlueprint } from "./frames";
+import { TerminalBlueprint } from "./terminal";
 import { TraceBlueprint } from "./trace";
 import { SourcesBlueprint } from "./sources";
 import { QuestionsBlueprint } from "./questions";
@@ -175,6 +180,11 @@ export const drawings: Record<Slug, () => ReactElement> = {
   pagination: PaginationBlueprint,
   resizable: ResizableBlueprint,
   "event-calendar": EventCalendarBlueprint,
+  words: WordsBlueprint,
+  edge: EdgeBlueprint,
+  links: LinksBlueprint,
+  frames: FramesBlueprint,
+  terminal: TerminalBlueprint,
   trace: TraceBlueprint,
   sources: SourcesBlueprint,
   questions: QuestionsBlueprint,

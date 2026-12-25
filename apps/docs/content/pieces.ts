@@ -74,6 +74,11 @@ export type Slug =
   | "pagination"
   | "resizable"
   | "event-calendar"
+  | "words"
+  | "edge"
+  | "links"
+  | "frames"
+  | "terminal"
   | "trace"
   | "sources"
   | "questions"
@@ -145,6 +150,31 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "event-calendar",
     name: "Event calendar",
     blurb: "A week, a day or a month of events you can pick up, stretch, and draw on empty space.",
+  },
+  {
+    slug: "words",
+    name: "Words",
+    blurb: "A word that changes as print, weather or a hand would change it.",
+  },
+  {
+    slug: "edge",
+    name: "Edge",
+    blurb: "Light that runs along an edge as it would on metal or glass, and means something.",
+  },
+  {
+    slug: "links",
+    name: "Links",
+    blurb: "Threads between things on the page. They sway when you move what they hold.",
+  },
+  {
+    slug: "frames",
+    name: "Frames",
+    blurb: "Your page in a real phone, tablet or browser, sharp at any size and alive in it.",
+  },
+  {
+    slug: "terminal",
+    name: "Terminal",
+    blurb: "A command that types itself, there to be copied.",
   },
   {
     slug: "trace",
@@ -612,6 +642,11 @@ const everyday: readonly Slug[] = [
   "avatar",
   "pagination",
   "breadcrumbs",
+  "words",
+  "edge",
+  "links",
+  "frames",
+  "terminal",
   "trace",
   "sources",
   "questions",

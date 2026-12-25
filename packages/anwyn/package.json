@@ -424,6 +424,31 @@
       "import": "./dist/event-calendar.js"
     },
     "./event-calendar.css": "./dist/event-calendar.css",
+    "./words": {
+      "types": "./dist/words.d.ts",
+      "import": "./dist/words.js"
+    },
+    "./words.css": "./dist/words.css",
+    "./edge": {
+      "types": "./dist/edge.d.ts",
+      "import": "./dist/edge.js"
+    },
+    "./edge.css": "./dist/edge.css",
+    "./links": {
+      "types": "./dist/links.d.ts",
+      "import": "./dist/links.js"
+    },
+    "./links.css": "./dist/links.css",
+    "./frames": {
+      "types": "./dist/frames.d.ts",
+      "import": "./dist/frames.js"
+    },
+    "./frames.css": "./dist/frames.css",
+    "./terminal": {
+      "types": "./dist/terminal.d.ts",
+      "import": "./dist/terminal.js"
+    },
+    "./terminal.css": "./dist/terminal.css",
     "./trace": {
       "types": "./dist/trace.d.ts",
       "import": "./dist/trace.js"
