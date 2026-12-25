@@ -117,7 +117,7 @@ describe("time picker in a real browser", () => {
       await page.getByRole("option", { name: "9", exact: true }).tap();
       await eventually(async () => (await middle("Hour")) === "9", "nine in the middle");
       await page.getByRole("button", { name: "pm" }).tap();
-      assert.equal(await middle("Hour"), "1");
+      await eventually(async () => (await middle("Hour")) === "1", "the first hour after noon that can be had");
       const done = page.getByRole("button", { name: "Done" });
       assert.ok(((await done.boundingBox())?.height ?? 0) >= 44);
       await done.tap();

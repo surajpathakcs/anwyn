@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { engine, eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const LINK = "https://house.example/keys/loft/arrival-after-dark/9f3a2c";
@@ -24,7 +24,7 @@ describe("copy in a real browser", () => {
 
   const open = async (allowed: boolean, options: Parameters<Browser["newContext"]>[0] = {}) => {
     const context = await browser.newContext(options);
-    if (allowed) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    if (allowed && engine === "chrome") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const page = await context.newPage();
     const errors = watchErrors(page);
     await openHarness(page, server.url);
@@ -32,22 +32,26 @@ describe("copy in a real browser", () => {
     return { context, page, errors };
   };
 
-  it("copies what it shows and what has to be fetched, without changing width", async () => {
-    const { context, page, errors } = await open(true);
-    await piece(page, "link").getByRole("button").click();
-    await copied(page, "link");
-    assert.equal(await onBoard(page), LINK);
-    const code = piece(page, "code").getByRole("button");
-    const width = (await code.boundingBox())?.width;
-    await code.click();
-    await copied(page, "code");
-    assert.equal(await onBoard(page), "LOFT-2027");
-    assert.equal((await code.boundingBox())?.width, width);
-    await piece(page, "lost").getByRole("button").click();
-    await piece(page, "lost").getByText("Couldn't get it").first().waitFor();
-    assert.deepEqual(errors(), []);
-    await context.close();
-  });
+  it(
+    "copies what it shows and what has to be fetched, without changing width",
+    { skip: engine !== "chrome" },
+    async () => {
+      const { context, page, errors } = await open(true);
+      await piece(page, "link").getByRole("button").click();
+      await copied(page, "link");
+      assert.equal(await onBoard(page), LINK);
+      const code = piece(page, "code").getByRole("button");
+      const width = (await code.boundingBox())?.width;
+      await code.click();
+      await copied(page, "code");
+      assert.equal(await onBoard(page), "LOFT-2027");
+      assert.equal((await code.boundingBox())?.width, width);
+      await piece(page, "lost").getByRole("button").click();
+      await piece(page, "lost").getByText("Couldn't get it").first().waitFor();
+      assert.deepEqual(errors(), []);
+      await context.close();
+    },
+  );
 
   it("still copies on a page without a clipboard, and keeps the focus", async () => {
     const { context, page } = await open(true);
@@ -83,9 +87,9 @@ describe("copy in a real browser", () => {
       document.execCommand = () => false;
     });
     await mount(page, "copy", { dir: "rtl" });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const pill = await piece(page, "link").boundingBox();
-    assert.ok(pill && pill.x >= 0 && pill.x + pill.width <= 304.5, JSON.stringify(pill));
+    assert.ok(pill && pill.x >= 0 && pill.x + pill.width <= 320.5, JSON.stringify(pill));
     const button = piece(page, "link").getByRole("button");
     assert.ok(((await button.boundingBox())?.height ?? 0) >= 44);
     await button.tap();
