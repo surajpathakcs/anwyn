@@ -108,12 +108,12 @@ export function TraceDemo() {
     });
 
   return (
-    <div className="mx-auto w-full max-w-md">
-      <Chat label="Planning a stay" messages={messages} style={{ height: "31em" }} />
+    <div className="mt-12 rounded-3xl border border-rule p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
+      <Chat label="Planning a stay" messages={messages} style={{ height: "27em" }} />
       <button
         type="button"
         onClick={again}
-        className="mt-3 min-h-11 cursor-pointer text-sm text-muted underline-offset-4 hover:underline"
+        className="mt-3 block min-h-11 w-full cursor-pointer text-start text-sm text-muted underline-offset-4 hover:underline"
       >
         Play it again
       </button>

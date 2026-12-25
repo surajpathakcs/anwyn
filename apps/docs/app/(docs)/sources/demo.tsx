@@ -54,15 +54,15 @@ export function SourcesDemo() {
   }, [isGoing]);
 
   return (
-    <div className="mx-auto w-full max-w-md">
-      <Sources items={items} className="min-h-[30rem] leading-relaxed">
+    <div className="mt-12 rounded-3xl border border-rule p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
+      <Sources items={items} className="min-h-[24rem] leading-relaxed">
         <p>{read(answer.slice(0, length))}</p>
         <SourceList />
       </Sources>
       <button
         type="button"
         onClick={() => setLength(0)}
-        className="mt-3 min-h-11 cursor-pointer text-sm text-muted underline-offset-4 hover:underline"
+        className="mt-3 block min-h-11 w-full cursor-pointer text-start text-sm text-muted underline-offset-4 hover:underline"
       >
         Write it again
       </button>
