@@ -516,7 +516,16 @@ import "anwyn/event-calendar.css";
 
 ### Words
 
-A word that changes as print, weather or a hand would change it.
+A word that changes as print, weather or a hand would change it. On a station board, in ink, as sand, typed, marked, or on the wheels of a lock.
+
+```tsx
+import { Words } from "anwyn/words";
+import "anwyn/words.css";
+
+<h1>
+  A room for <Words>{["writers", "walkers", "two", "the dog"]}</Words>
+</h1>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/words)
 
@@ -528,19 +537,48 @@ Light that runs along an edge as it would on metal or glass, and means something
 
 ### Links
 
-Threads between things on the page. They sway when you move what they hold.
+Threads between things on the page. They follow what they're tied to in the same frame, and sway when it moves. Light runs along them, and one that fails comes apart.
+
+```tsx
+import { Links, Node } from "anwyn/links";
+import "anwyn/links.css";
+
+<Links links={[{ from: "site", to: "house", flow: true }]}>
+  <Node id="site">The website</Node>
+  <Node id="house" pull>
+    The guest house
+  </Node>
+</Links>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/links)
 
 ### Frames
 
-Your page in a real phone, tablet or browser, sharp at any size and alive in it.
+Your page in a real phone, tablet or browser, sharp at any size and alive in it. Metal and glass are drawn in CSS, so there's nothing to fetch, and at an angle it's a solid thing.
+
+```tsx
+import { Browser, Phone } from "anwyn/frames";
+import "anwyn/frames.css";
+
+<Phone tilt="left" colour="sand" scroll>
+  <HomePage />
+</Phone>;
+<Browser address="theguesthouse.example" src="/home.png" label="The home page" />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/frames)
 
 ### Terminal
 
-A command that types itself, there to be copied.
+A command that types itself on paper or slate, there to be copied. All its text is in the page from the start, at its full height.
+
+```tsx
+import { Terminal } from "anwyn/terminal";
+import "anwyn/terminal.css";
+
+<Terminal steps={[{ run: "npm create guest-house" }, { ask: "How many rooms?", answer: "4" }, { out: "Open." }]} />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/terminal)
 

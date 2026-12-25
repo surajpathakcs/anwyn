@@ -1,1 +1,182 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-links) {
+  /* Undyed linen, and the light that runs along it. */
+  --anwyn-links-thread: #9b8c71;
+  --anwyn-links-twist: #c9bb9f;
+  --anwyn-links-light: #c4841d;
+  --anwyn-links-failed: #a9563e;
+  --anwyn-links-width: 2.5px;
+  --anwyn-links-tag: #fffefb;
+  --anwyn-links-tag-colour: #5c574e;
+  --anwyn-links-tag-line: rgb(38 36 33 / 0.12);
+  --anwyn-links-shade: rgb(60 48 30 / 0.07);
+
+  @variant anwyn-dark {
+    --anwyn-links-thread: #6f6656;
+    --anwyn-links-twist: #a89c85;
+    --anwyn-links-light: #f3cd85;
+    --anwyn-links-failed: #cf8168;
+    --anwyn-links-tag: #2a2926;
+    --anwyn-links-tag-colour: #c9c4b8;
+    --anwyn-links-tag-line: rgb(234 231 223 / 0.14);
+    --anwyn-links-shade: rgb(0 0 0 / 0.3);
+  }
+}
+@layer base {
+  .anwyn-links {
+    position: relative;
+  }
+  .anwyn-links-node {
+    position: relative;
+    z-index: 1;
+  }
+}
+.anwyn-links {
+  isolation: isolate;
+}
+
+.anwyn-links-lines,
+.anwyn-links-knots,
+.anwyn-links-tags {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.anwyn-links-lines {
+  z-index: 0;
+}
+.anwyn-links-knots {
+  z-index: 2;
+}
+.anwyn-links-tags {
+  z-index: 3;
+}
+.anwyn-links-lines path,
+.anwyn-links-knots path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 400ms ease;
+}
+
+/* The thread: its shade on what lies behind, the yarn, and each turn of it in the light. */
+.anwyn-links-shade {
+  stroke: var(--anwyn-links-shade);
+  stroke-width: calc(var(--anwyn-links-width) * 2.2);
+  translate: 0 5px;
+}
+.anwyn-links-line {
+  stroke: var(--anwyn-links-thread);
+  stroke-width: var(--anwyn-links-width);
+}
+.anwyn-links-lines .anwyn-links-twist {
+  stroke: var(--anwyn-links-twist);
+  stroke-width: calc(var(--anwyn-links-width) * 0.58);
+  stroke-dasharray: 3.1 1;
+  stroke-linecap: butt;
+}
+[data-anwyn-state="failed"] > .anwyn-links-line {
+  stroke: var(--anwyn-links-failed);
+}
+[data-anwyn-state="failed"] > .anwyn-links-twist {
+  stroke: color-mix(in srgb, var(--anwyn-links-failed) 45%, var(--anwyn-links-twist));
+}
+/* A drawn line and not a thread: thinner, and flat. */
+.anwyn-links-lines:not([data-anwyn-shape="thread"]) {
+  .anwyn-links-line {
+    stroke-width: calc(var(--anwyn-links-width) * 0.7);
+  }
+  :is(.anwyn-links-twist, .anwyn-links-shade) {
+    display: none;
+  }
+}
+
+/* A drop of light, and the thread it has just lit. */
+.anwyn-links-tail,
+.anwyn-links-drop,
+.anwyn-links-halo,
+.anwyn-links-head {
+  stroke: var(--anwyn-links-light);
+}
+.anwyn-links-tail {
+  stroke-width: var(--anwyn-links-width);
+  opacity: 0.35;
+}
+.anwyn-links-drop {
+  stroke-width: var(--anwyn-links-width);
+  opacity: 0.6;
+}
+.anwyn-links-halo {
+  stroke-width: calc(var(--anwyn-links-width) * 5.5);
+  opacity: 0.16;
+}
+.anwyn-links-head {
+  stroke-width: calc(var(--anwyn-links-width) * 1.6);
+}
+
+/* The knot it's tied with: round, and lit from above. */
+.anwyn-links-knots path {
+  stroke: var(--anwyn-links-thread);
+  stroke-width: calc(var(--anwyn-links-width) * 2.9);
+}
+.anwyn-links-knots path:last-child {
+  stroke: var(--anwyn-links-twist);
+  stroke-width: calc(var(--anwyn-links-width) * 1.5);
+  translate: 0 -0.7px;
+}
+.anwyn-links-knots > [data-anwyn-state="failed"] > path:first-child {
+  stroke: var(--anwyn-links-failed);
+}
+
+.anwyn-links-tags > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.2em 0.7em;
+  border: 1px solid var(--anwyn-links-tag-line);
+  border-radius: 1em;
+  background: var(--anwyn-links-tag);
+  color: var(--anwyn-links-tag-colour);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    color 400ms ease;
+}
+.anwyn-links-tags > span[data-anwyn-shown] {
+  opacity: 1;
+}
+.anwyn-links-tags > span:empty {
+  display: none;
+}
+.anwyn-links-tags > span[data-anwyn-state="failed"] {
+  color: var(--anwyn-links-failed);
+}
+
+.anwyn-links-node[data-anwyn-pull] {
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.anwyn-links-node[data-anwyn-held] {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-links-lines path,
+  .anwyn-links-knots path,
+  .anwyn-links-tags > span {
+    transition: none;
+  }
+}

@@ -1,1 +1,245 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-terminal) {
+  --anwyn-terminal-ground: #f8f4ea;
+  --anwyn-terminal-colour: #2b2822;
+  --anwyn-terminal-quiet: #6b6557;
+  --anwyn-terminal-accent: #5a6d31;
+  --anwyn-terminal-line: rgb(74 60 32 / 0.16);
+  --anwyn-terminal-shade: rgb(74 60 32 / 0.16);
+  --anwyn-terminal-light: rgb(255 255 255 / 0.9);
+  --anwyn-terminal-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --anwyn-terminal-radius: 0.75rem;
+
+  @variant anwyn-dark {
+    --anwyn-terminal-ground: #2b3032;
+    --anwyn-terminal-colour: #ecebe4;
+    --anwyn-terminal-quiet: #a9b0ae;
+    --anwyn-terminal-accent: #bccb95;
+    --anwyn-terminal-line: rgb(226 236 236 / 0.11);
+    --anwyn-terminal-shade: rgb(0 0 0 / 0.5);
+    --anwyn-terminal-light: rgb(255 255 255 / 0.1);
+  }
+}
+@layer base {
+  .anwyn-terminal {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    border-radius: var(--anwyn-terminal-radius);
+    background-color: var(--anwyn-terminal-ground);
+    color: var(--anwyn-terminal-colour);
+    font: 0.875rem / 1.75 var(--anwyn-terminal-font);
+  }
+}
+.anwyn-terminal {
+  --inset: 1.375rem;
+  box-sizing: border-box;
+  /* The fibres of paper, or the grain of slate: too faint to see, and missed when it's gone. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 1px 0 var(--anwyn-terminal-light),
+    0 0 0 1px var(--anwyn-terminal-line),
+    0 1px 2px var(--anwyn-terminal-shade),
+    0 18px 36px -20px var(--anwyn-terminal-shade);
+}
+
+.anwyn-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-height: 2.75rem;
+  padding-inline: var(--inset) 0.5rem;
+}
+.anwyn-terminal-bar > :first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--anwyn-terminal-quiet);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-terminal-bar > button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--anwyn-terminal-quiet);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+.anwyn-terminal-bar > button:hover {
+  background: var(--anwyn-terminal-line);
+  color: var(--anwyn-terminal-colour);
+}
+.anwyn-terminal-bar > button:focus-visible {
+  outline: 2px solid var(--anwyn-terminal-accent);
+  outline-offset: 1px;
+}
+.anwyn-terminal-bar > button[data-anwyn-copy="copied"] {
+  color: var(--anwyn-terminal-accent);
+}
+@media (pointer: coarse) {
+  .anwyn-terminal-bar > button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+.anwyn-terminal-bar svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anwyn-terminal-page {
+  padding: 0.25rem var(--inset) 1.25rem;
+  text-align: left;
+}
+.anwyn-terminal:not([data-anwyn-over]) > .anwyn-terminal-page {
+  cursor: pointer;
+}
+.anwyn-terminal-line {
+  position: relative;
+  transition: opacity 180ms ease;
+}
+/* Unseen, but there: for its height, for search, and for screen readers. */
+.anwyn-terminal-line[data-anwyn-turn="yet"],
+.anwyn-terminal-line[data-anwyn-turn="now"] > .anwyn-terminal-out {
+  opacity: 0;
+}
+.anwyn-terminal-line[data-anwyn-kind="run"],
+.anwyn-terminal-line[data-anwyn-kind="rest"] {
+  display: flex;
+  gap: 1ch;
+}
+/* A little air before the next command, as between paragraphs. */
+.anwyn-terminal-line[data-anwyn-kind="out"] + :is([data-anwyn-kind="run"], [data-anwyn-kind="rest"]) {
+  margin-top: 0.75em;
+}
+.anwyn-terminal-prompt {
+  flex: none;
+  color: var(--anwyn-terminal-accent);
+  user-select: none;
+}
+.anwyn-terminal-typed {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.anwyn-terminal-typed > code,
+.anwyn-terminal-hand > :is(b, i) {
+  font: inherit;
+  font-weight: 500;
+}
+.anwyn-terminal-typed[data-anwyn-turn="now"] > code,
+.anwyn-terminal-hand > i {
+  color: transparent;
+}
+.anwyn-terminal-hand > i:first-child {
+  font-weight: inherit;
+}
+.anwyn-terminal-hand {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+.anwyn-terminal-line[data-anwyn-kind="rest"] > .anwyn-terminal-hand {
+  position: static;
+}
+.anwyn-terminal-out,
+.anwyn-terminal-question {
+  color: var(--anwyn-terminal-quiet);
+}
+.anwyn-terminal-out {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.anwyn-terminal-out :is(b, strong) {
+  color: var(--anwyn-terminal-colour);
+  font-weight: 500;
+}
+.anwyn-terminal-out mark {
+  background: none;
+  color: var(--anwyn-terminal-accent);
+}
+
+/* Out of the text's way, so that it never parts a word. */
+.anwyn-terminal-cursor {
+  position: absolute;
+  width: 0.56em;
+  height: 1.2em;
+  margin-top: 0.27em;
+  border-radius: 1.5px;
+  background: var(--anwyn-terminal-accent);
+  opacity: 0.8;
+  animation: anwyn-terminal-wait 1.3s ease-in-out 9;
+}
+/* Solid while the keys go. */
+[data-anwyn-typing] > .anwyn-terminal-cursor {
+  animation: none;
+}
+@keyframes anwyn-terminal-wait {
+  0%,
+  45%,
+  100% {
+    opacity: 0.8;
+  }
+  60%,
+  85% {
+    opacity: 0.12;
+  }
+}
+
+/* All of it, at once: with reduced motion also before React is there, and without scripts for good. */
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-terminal-line,
+  .anwyn-terminal-line > .anwyn-terminal-out {
+    opacity: 1 !important;
+    transition: none;
+  }
+  .anwyn-terminal-typed > code {
+    color: inherit !important;
+  }
+  .anwyn-terminal-cursor {
+    animation: none;
+  }
+}
+@media (scripting: none) {
+  .anwyn-terminal-line,
+  .anwyn-terminal-line > .anwyn-terminal-out {
+    opacity: 1 !important;
+  }
+  .anwyn-terminal-typed > code {
+    color: inherit !important;
+  }
+  .anwyn-terminal-cursor,
+  .anwyn-terminal-bar > button {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-terminal {
+    border: 1px solid;
+  }
+  .anwyn-terminal-cursor {
+    background: CanvasText;
+  }
+}
