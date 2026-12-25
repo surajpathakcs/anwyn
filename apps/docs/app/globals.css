@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* `dark:` follows the theme switch, and the system only until someone has pressed it. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Light and dark follow the system, unless a page sets data-theme on <html>, as the theme switch's does. */
 :root {
   color-scheme: light dark;
@@ -8,6 +20,8 @@
   --muted: light-dark(#6b6a66, #9a9893);
   --rule: light-dark(#e7e5e0, #262624);
   --code: light-dark(#f1efeb, #1a1a18);
+  /* Moss: where you are, and nothing else. */
+  --accent: light-dark(#5d7050, #9db08e);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -22,6 +36,7 @@
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-code: var(--code);
+  --color-accent: var(--accent);
   /* The names shadcn themes use, for the sections. */
   --color-muted-foreground: var(--muted);
   --color-border: var(--rule);
@@ -42,4 +57,63 @@ body {
 .anwyn-rl {
   --anwyn-rl-bg: var(--background);
   --anwyn-rl-font: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Two pictures of the same thing, of which the page's theme shows one. A hidden lazy picture is never fetched. */
+.dark-only {
+  display: none;
+}
+:root[data-theme="dark"] .dark-only {
+  display: block;
+}
+:root[data-theme="dark"] .light-only {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dark-only {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .light-only {
+    display: none;
+  }
+}
+
+.site-drawer::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-drawer {
+    transition:
+      translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+    translate: -100% 0;
+  }
+  .site-drawer[open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    .site-drawer[open] {
+      translate: -100% 0;
+    }
+  }
+}
+
+/* What takes the stage after another thing left it. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* The site on the home page: its buttons take the colour of its look. */
+.composed :is(.anwyn-button, .anwyn-form-button) {
+  --anwyn-button-colour: var(--site-button);
+  --anwyn-form-colour: var(--site-button);
 }

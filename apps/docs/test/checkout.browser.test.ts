@@ -1,4 +1,4 @@
-// The checkout on the home page, by hand and by keyboard, against the built site. Run `npm run build` first.
+// The checkout on a page of its own, by hand and by keyboard, against the built site. Run `npm run build` first.
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { createRequire } from "node:module";
@@ -8,6 +8,7 @@ import { launch, watchErrors } from "../../../packages/anwyn/test/browser/helper
 
 const PORT = 3470;
 const site = `http://localhost:${PORT}`;
+const checkout = `${site}/frames/sections/checkout`;
 
 describe("the checkout", () => {
   let server: ChildProcess;
@@ -42,7 +43,7 @@ describe("the checkout", () => {
   it("is refused, cut off, and then paid once, with the order held in between", async () => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
-    await page.goto(site);
+    await page.goto(checkout);
     await slide(page);
     await page.locator(".anwyn-form-note", { hasText: "refused" }).waitFor();
     assert.equal(await focused(page), "Pay with");
@@ -62,7 +63,7 @@ describe("the checkout", () => {
 
   it("lets go of a held order once it's cancelled, with nothing typed lost", async () => {
     const page = await browser.newPage();
-    await page.goto(site);
+    await page.goto(checkout);
     await page.getByRole("button", { name: "Change" }).click();
     await page.getByLabel("Name").fill("Bea Corrin");
     await page.getByRole("combobox", { name: "Pay with" }).press("a");
@@ -89,7 +90,7 @@ describe("the checkout", () => {
   it("never pays once it was asked to cancel", async () => {
     const context = await browser.newContext();
     const page = await context.newPage();
-    await page.goto(site);
+    await page.goto(checkout);
     await page.getByRole("combobox", { name: "Pay with" }).press("v");
     await context.setOffline(true);
     await knob(page).press("Enter");
@@ -112,7 +113,7 @@ describe("the checkout", () => {
 
   it("keeps a card typed by hand while another is tried", async () => {
     const page = await browser.newPage();
-    await page.goto(site);
+    await page.goto(checkout);
     await choose(page, "Another card");
     await page.getByLabel("Card number").fill("1234");
     await page.getByLabel("Expires").fill("8/2099");
@@ -131,7 +132,7 @@ describe("the checkout", () => {
 
   it("can be paid without a mouse", async () => {
     const page = await browser.newPage();
-    await page.goto(site);
+    await page.goto(checkout);
     await page.getByRole("combobox", { name: "Pay with" }).press("v");
     await knob(page).press("Enter");
     await paid(page);

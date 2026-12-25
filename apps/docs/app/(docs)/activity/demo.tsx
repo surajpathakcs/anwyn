@@ -22,7 +22,7 @@ export function ActivityDemo() {
   const [chosen, setChosen] = useState<ActivityDay | null>(null);
   return (
     // A little wider than the words, so that the whole year is seen at once.
-    <div className="mt-12 lg:mx-[calc((100%-52rem)/2)]">
+    <div className="mt-12 lg:-mx-6">
       <Activity
         label="Walks from the back door, 2026"
         days={days}

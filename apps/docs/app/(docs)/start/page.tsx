@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { C, Code, DocPage, h2, p } from "@/components/doc";
+
+export const metadata: Metadata = {
+  title: "Get started",
+  description: "Install Anwyn, put the first component on a page, and make it look like yours.",
+};
+
+const link = "underline decoration-rule underline-offset-4 transition-colors hover:decoration-current";
+
+export default function StartPage() {
+  return (
+    <DocPage>
+      <h1 className="text-4xl font-medium tracking-tight">Get started</h1>
+      <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
+        One package, one import for each component. There is no provider to wrap your app in and nothing to set up.
+      </p>
+
+      <h2 className={h2}>Install</h2>
+      <Code>npm i anwyn</Code>
+      <p className={p}>It needs React 19 or later, and brings no other package with it.</p>
+
+      <h2 className={h2}>Use one</h2>
+      <p className={p}>Import a component and its stylesheet. Only what you import reaches your visitors.</p>
+      <Code>{`import { Button } from "anwyn/button";
+import "anwyn/button.css";
+
+export function Save() {
+  return <Button onClick={() => saveBooking()}>Save</Button>;
+}`}</Code>
+      <p className={p}>
+        If <C>saveBooking</C> returns a promise, the button shows the wait, then a tick, or a mark if it failed. Using
+        many? Import every stylesheet at once with <C>{`import "anwyn/styles.css"`}</C>.
+      </p>
+
+      <h2 className={h2}>Make it yours</h2>
+      <p className={p}>Tailwind classes work on the outside of every component, and so does your own CSS.</p>
+      <Code>{`<Button className="rounded-full bg-red-600 px-8 text-white">Delete</Button>`}</Code>
+      <p className={p}>
+        The parts inside, such as the rows of a list, take their colours and sizes from CSS variables. Each
+        component&apos;s page lists its own under Styling.
+      </p>
+      <Code lang="css">{`.my-form {
+  --anwyn-combobox-radius: 4px;
+}`}</Code>
+      <p className={p}>
+        If you don&apos;t use Tailwind, put your page&apos;s reset in a layer. Otherwise it also resets the
+        components&apos; padding.
+      </p>
+      <Code lang="css">{`@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}`}</Code>
+
+      <h2 className={h2}>Dark mode</h2>
+      <p className={p}>
+        Components follow your site&apos;s own switch: a <C>dark</C> or <C>light</C> class, or <C>data-theme</C>. With
+        neither, they follow the visitor&apos;s system. To fix one, give it <C>{`theme="dark"`}</C>.
+      </p>
+
+      <h2 className={h2}>Own the code instead</h2>
+      <p className={p}>
+        You can copy a component&apos;s source into your project and change anything. It won&apos;t get our fixes after
+        that, so prefer the package unless you need to change how it works.
+      </p>
+      <Code>npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json</Code>
+
+      <h2 className={h2}>Where next</h2>
+      <p className={p}>
+        Look through{" "}
+        <Link href="/components" className={link}>
+          all the components
+        </Link>
+        , take a whole{" "}
+        <Link href="/sections" className={link}>
+          section of a page
+        </Link>
+        , or read{" "}
+        <Link href="/quality" className={link}>
+          how it&apos;s all checked
+        </Link>
+        .
+      </p>
+    </DocPage>
+  );
+}

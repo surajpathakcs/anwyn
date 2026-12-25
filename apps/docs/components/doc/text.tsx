@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Code as Block, type CodeLang } from "anwyn/code";
 import "anwyn/code.css";
 
-export const h2 = "mt-20 text-2xl font-medium tracking-tight";
+export const h2 = "mt-20 scroll-mt-24 text-2xl font-medium tracking-tight";
 export const h3 = "mt-10 text-lg font-medium tracking-tight";
 export const p = "mt-4 leading-7 text-foreground/85";
 

@@ -27,7 +27,7 @@ const Story = ({ children }: { children: ReactNode }) => (
 /** A page for a lodge that doesn't exist, with other pieces living in its cards. */
 export function BentoDemo() {
   return (
-    <div className="mt-12 lg:-mx-24">
+    <div className="mt-12">
       <Bento>
         <BentoCard
           size="large"

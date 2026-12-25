@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: piece.name, description: piece.blurb 
 export default function Page() {
   return (
     <DocPage>
-      <DocHeader name="Switch, checkbox, cards">
+      <DocHeader name="Switch and Checkbox">
         Three ways to choose, over the browser&apos;s own inputs. Drag a switch half way and change your mind.
       </DocHeader>
 

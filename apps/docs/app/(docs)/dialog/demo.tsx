@@ -65,7 +65,7 @@ export function DialogDemo() {
   const close = () => setOpen(null);
 
   return (
-    <div className="relative mt-12 grid h-[30rem] content-end overflow-hidden rounded-3xl p-6 sm:p-9 lg:-mx-24">
+    <div className="relative mt-12 grid h-[30rem] content-end overflow-hidden rounded-3xl p-6 sm:p-9">
       <Image
         src="/samples/p1018.jpg"
         alt="A green ridge above a wide, empty valley"

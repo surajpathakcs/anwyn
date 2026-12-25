@@ -1,102 +1,101 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Drawing } from "@/components/blueprint";
-import { SectionGallery } from "@/components/sections/gallery";
-import { shelves } from "@/content/pieces";
-import { sections } from "@/content/sections";
+import { Newsreader } from "next/font/google";
+import { Composer } from "@/components/home/composer";
+import { Pieces } from "@/components/home/pieces";
+import { facts, kB } from "@/content/facts";
+import { pieces } from "@/content/pieces";
 import { templates } from "@/content/templates";
-import { CheckoutCard } from "@/sections/checkout";
 
-const heading = "mt-20 text-sm font-medium uppercase tracking-widest text-muted";
+// Only for the looks with a serif, so it waits until one is chosen.
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", preload: false });
 
+const h2 = "text-3xl font-medium tracking-[-0.03em] sm:text-4xl";
+const link = "underline decoration-rule underline-offset-4 transition-colors hover:decoration-current";
+const card = "group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4";
+
+const checks = [
+  { fact: "No dependencies", about: "It needs React 19 or later, and brings no other package with it." },
+  { fact: `${kB(facts.middle)} or less`, about: "The size of half the components. Only what you import is sent." },
+  {
+    fact: `${facts.allTests.toLocaleString("en-GB")} tests`,
+    about: "Written for the components, and counted from the code.",
+  },
+];
+
+/** What the library is for, by doing it. How to use it is on Get started. */
 export default function Home() {
-  const [everyday, ...others] = shelves;
   return (
-    <main className="flex-1 pb-32">
-      <div className="mx-auto w-full max-w-[52rem] px-6">
-        <h1 className="max-w-2xl text-4xl font-medium tracking-[-0.03em] text-balance">
-          Everyday UI that holds up when things go wrong
+    <main className="mx-auto w-full max-w-[88rem] flex-1 px-6 pb-32">
+      <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pt-14 pb-12 sm:pb-12 xl:pb-6">
+        <h1 className="text-[3.25rem] leading-none font-medium tracking-[-0.05em] text-balance sm:text-8xl">
+          Put a site together
         </h1>
-        <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
-          React components that see your promise through the wait, the failure and the second try. Go on, pay for this:
-          the first card gets refused.
+        <p className="max-w-sm text-lg leading-7 text-pretty text-muted">
+          React components, and whole sections made from them. Choose the parts, change the look, take the code.
         </p>
-        <div className="mt-6">
-          <CheckoutCard />
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <pre className="rounded-lg bg-code px-4 py-3 font-mono text-sm">npm i anwyn</pre>
-          <Link
-            href="/sections/checkout"
-            className="text-sm text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-foreground"
-          >
-            Take this checkout
+      </div>
+
+      <div className={newsreader.variable}>
+        <Composer />
+      </div>
+
+      <section aria-labelledby="pieces" className="mt-32 sm:mt-48">
+        <h2 id="pieces" className={h2}>
+          Or take one small piece
+        </h2>
+        <p className="mt-3 mb-10 max-w-xl leading-7 text-muted">
+          The sections are made of these. Each of the {pieces.length} works alone, with{" "}
+          <code className="whitespace-nowrap">npm i anwyn</code>.{" "}
+          <Link href="/start" className={`text-foreground ${link}`}>
+            Get started
           </Link>
-        </div>
+        </p>
+        <Pieces />
+      </section>
 
-        <Shelf {...everyday} />
-
-        <h2 className={heading}>Whole pages</h2>
-        <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-3">
+      <section aria-labelledby="pages" className="mt-32 sm:mt-48">
+        <h2 id="pages" className={h2}>
+          Or start from a finished one
+        </h2>
+        <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-3">
           {templates.map(({ slug, name, blurb }) => (
             <li key={slug}>
-              <Link
-                href={`/templates/${slug}`}
-                className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
+              <Link href={`/templates/${slug}`} className={card}>
                 <Image
                   src={`/templates/${slug}.jpg`}
                   alt=""
                   width={1440}
                   height={1080}
-                  sizes="(min-width: 640px) 256px, 100vw"
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="rounded-xl border border-rule transition-colors group-hover:border-foreground/25"
                 />
-                <span className="mt-3 block font-medium">{name}</span>
-                <span className="mt-1 block text-sm leading-6 text-muted">{blurb}</span>
+                <span className="mt-5 block text-xl font-medium tracking-tight">{name}</span>
+                <span className="mt-1 block leading-7 text-muted">{blurb}</span>
               </Link>
             </li>
           ))}
         </ul>
+      </section>
 
-        <div className="flex items-baseline justify-between">
-          <h2 className={heading}>Sections</h2>
-          <Link href="/sections" className="text-sm text-muted transition-colors hover:text-foreground">
-            All {sections.length}
+      <section aria-labelledby="checks" className="mt-32 sm:mt-48">
+        <h2 id="checks" className={h2}>
+          Check it before you trust it
+        </h2>
+        <dl className="mt-10 grid gap-x-8 gap-y-8 border-t border-rule pt-8 md:grid-cols-3">
+          {checks.map(({ fact, about }) => (
+            <div key={fact}>
+              <dt className="text-xl font-medium tracking-tight">{fact}</dt>
+              <dd className="mt-1 max-w-xs leading-7 text-muted">{about}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-10">
+          <Link href="/quality" className={link}>
+            How it&apos;s checked, and what hasn&apos;t been tried yet
           </Link>
-        </div>
-        <SectionGallery sections={sections.filter(({ slug }) => slug !== "checkout").slice(0, 3)} />
-
-        {others.map((shelf) => (
-          <Shelf key={shelf.name} {...shelf} />
-        ))}
-      </div>
+        </p>
+      </section>
     </main>
-  );
-}
-
-function Shelf({ name, pieces }: (typeof shelves)[number]) {
-  return (
-    <>
-      <h2 className={heading}>{name}</h2>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-        {pieces.map(({ slug, name, blurb }) => (
-          <li key={slug}>
-            <Link
-              href={"/" + slug}
-              className="blueprint-card group block rounded-xl border border-rule p-3 transition-colors hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              <div className="blueprint-frame">
-                <Drawing slug={slug} />
-              </div>
-              <div className="mt-3 px-1">
-                <span className="font-medium">{name}</span>
-                <p className="mt-1 text-sm leading-6 text-muted">{blurb}</p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }
