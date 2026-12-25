@@ -1,25 +1,17 @@
 // Mouse and finger: selecting, stretching a selection by its handles, filling from its corner, and pulling columns.
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
-import { createNudge } from "../internal/edge-scroll";
-import { createLoop, type Loop } from "../internal/loop";
-import { clamp } from "../internal/math";
 import { useFollow } from "../internal/use-follow";
-import { between, cellAt, edgeFrom, holds, rectOf, stretch, wholeColumns, type Rect } from "./range";
+import { between, cellAt, holds, rectOf, stretch, wholeColumns } from "./range";
+import { useDrag } from "./use-drag";
 import type { Editor } from "./use-editor";
+import { useFill } from "./use-fill";
 import type { Grid } from "./use-grid";
 import type { Keys } from "./use-keys";
 import type { Verbs } from "./use-verbs";
 import type { View } from "./use-view";
 import type { Widths } from "./use-widths";
-import { isEmpty } from "./values";
 
-/** Past an edge it scrolls, faster the further out (px/s). A finger can't go past the edge of a phone, so it starts inside. */
-const SPEED = 1400;
-const INSIDE = { mouse: 4, touch: 44 };
-
-const speedAt = (at: number, start: number, end: number, zone: number): number =>
-  (clamp((at - (end - zone)) / 90) - clamp((start + zone - at) / 90)) * SPEED;
 const closest = (target: EventTarget, selector: string): HTMLElement | null =>
   (target as Element).closest<HTMLElement>(selector);
 /** Something of the app's own in a cell, which does what it does. */
@@ -37,68 +29,12 @@ interface Parts {
 }
 
 export function usePointer<Row>(grid: Grid<Row>, { verbs, editor, keys, view, widths }: Parts) {
-  const { now, scroller, select, current } = grid;
+  const { now, select, current } = grid;
   const follow = useFollow();
-  const loop = useRef<Loop | null>(null);
+  const drag = useDrag(grid, view);
+  const fill = useFill(grid, verbs, drag);
   const last = useRef("mouse");
   const [touch, setTouch] = useState(false);
-  const [filling, setFilling] = useState<Rect | null>(null);
-  useEffect(() => () => loop.current?.dispose(), []);
-
-  /** The cell at a point, or the nearest that's in view. */
-  const spotAt = (x: number, y: number): { row: number; col: number } => {
-    const el = scroller.current;
-    const body = el?.querySelector("[data-body]")?.getBoundingClientRect();
-    if (!el || !body) return { row: 0, col: 0 };
-    const frame = el.getBoundingClientRect();
-    const head = el.querySelector("[data-head]")?.getBoundingClientRect().bottom ?? frame.top;
-    const within = clamp(y, head + 1, frame.top + el.clientHeight - 1);
-    const row = clamp(Math.floor((within - body.top) / view.rowHeight()), 0, now.current.rows.length - 1);
-    let [col, least] = [0, Infinity];
-    el.querySelectorAll("[data-head]").forEach((cell, i) => {
-      const { left, right } = cell.getBoundingClientRect();
-      const away = Math.max(left - x, x - right, 0);
-      // The pinned ones lie over the others, and come first.
-      if (away < least) [col, least] = [i, away];
-    });
-    return { row, col };
-  };
-
-  /** Follows the pointer from cell to cell, scrolling past the edges. */
-  const drag = (event: PointerEvent, over: (row: number, col: number) => void, end: (kept: boolean) => void): void => {
-    const el = scroller.current;
-    if (!el) return;
-    const zone = event.pointerType === "mouse" ? INSIDE.mouse : INSIDE.touch;
-    const nudge = createNudge();
-    let [x, y] = [event.clientX, event.clientY];
-    const act = (): void => {
-      const { row, col } = spotAt(x, y);
-      over(row, col);
-    };
-    const scroll = (dt: number): boolean => {
-      const frame = el.getBoundingClientRect();
-      const [across, down] = [speedAt(x, frame.left, frame.right, zone), speedAt(y, frame.top, frame.bottom, zone)];
-      const moved = nudge(el, "x", across * dt);
-      const went = nudge(el, "y", down * dt) || moved;
-      if (went) act();
-      return went;
-    };
-    loop.current?.dispose();
-    const own = createLoop({ target: el, step: scroll });
-    loop.current = own;
-    follow(
-      event.pointerId,
-      (next) => {
-        [x, y] = [next.clientX, next.clientY];
-        act();
-        own.wake();
-      },
-      (_, cancelled) => {
-        own.dispose();
-        end(!cancelled);
-      },
-    );
-  };
 
   const pull = (event: PointerEvent, col: number): void => {
     const from = widths.sizeOf(col);
@@ -113,30 +49,6 @@ export function usePointer<Row>(grid: Grid<Row>, { verbs, editor, keys, view, wi
       },
       (_, cancelled) => {
         if (to !== null) widths.drag(col, cancelled ? from : to, true);
-      },
-    );
-  };
-
-  const fillFrom = (event: PointerEvent): void => {
-    const from = rectOf(current());
-    let to: Rect | null = null;
-    drag(
-      event,
-      (row, col) => {
-        const down = Math.max(from.top - row, row - from.bottom, 0);
-        const across = Math.max(from.left - col, col - from.right, 0);
-        // Columns are wider than rows are tall, so one of them is as far as three.
-        to =
-          down === 0 && across === 0
-            ? null
-            : down >= across * 3
-              ? { ...from, top: Math.min(from.top, row), bottom: Math.max(from.bottom, row) }
-              : { ...from, left: Math.min(from.left, col), right: Math.max(from.right, col) };
-        setFilling(to);
-      },
-      (kept) => {
-        setFilling(null);
-        if (kept && to) verbs.fill(from, to);
       },
     );
   };
@@ -170,16 +82,17 @@ export function usePointer<Row>(grid: Grid<Row>, { verbs, editor, keys, view, wi
       // The handle goes with its cell, which may be drawn anew: the grid stays.
       if ("setPointerCapture" in event.currentTarget) event.currentTarget.setPointerCapture(event.pointerId);
       if (handle === "fill") {
-        fillFrom(event);
+        fill.byDrag(event);
         return;
       }
       const { top, left, bottom, right } = rectOf(current());
       const range = handle === "start" ? between(bottom, right, top, left) : between(top, left, bottom, right);
-      drag(
-        event,
-        (row, col) => select(stretch(range, row, col), false),
-        () => undefined,
-      );
+      let begun = false;
+      drag(event, (row, col) => {
+        // From the first move on it's the selection itself, which goes with its rows.
+        select(stretch(begun ? current() : range, row, col), false);
+        begun = true;
+      });
       return;
     }
     if (pointerType !== "mouse") return;
@@ -196,11 +109,7 @@ export function usePointer<Row>(grid: Grid<Row>, { verbs, editor, keys, view, wi
     if (head) choose(null, Number(head.dataset.head), event.shiftKey);
     if (!cell || (now.current.editing && closest(target, "[data-focus]"))) return;
     if (!choose(row, col, event.shiftKey) || isTheirs(target)) return;
-    drag(
-      event,
-      (toRow, toCol) => select(stretch(current(), toRow, toCol), false),
-      () => undefined,
-    );
+    drag(event, (toRow, toCol) => select(stretch(current(), toRow, toCol), false));
   };
 
   /** The focus goes where we say, and no text is selected by a drag. */
@@ -246,18 +155,12 @@ export function usePointer<Row>(grid: Grid<Row>, { verbs, editor, keys, view, wi
       return;
     }
     if (closest(target, "[data-handle='fill']")) {
-      const rect = rectOf(current());
-      const { rows, columns } = now.current;
-      // As far down as the column beside it goes.
-      const beside = rect.left > 0 ? rect.left - 1 : rect.right + 1;
-      const filled = (row: number): boolean => !isEmpty(grid.valueAt(row, beside));
-      if (beside >= columns.length || rect.bottom + 1 >= rows.length || !filled(rect.bottom + 1)) return;
-      verbs.fill(rect, { ...rect, bottom: edgeFrom(rect.bottom + 1, 1, rows.length, filled) });
+      fill.toEnd();
       return;
     }
     if (last.current !== "mouse" || isTheirs(target) || closest(target, "[data-box]")) return;
     if (closest(target, "[data-col]") && !now.current.editing) editor.start();
   };
 
-  return { onPointerDown, onMouseDown, onClick, onDoubleClick, edit, touch, filling };
+  return { onPointerDown, onMouseDown, onClick, onDoubleClick, edit, touch, filling: fill.filling };
 }

@@ -1,18 +1,22 @@
-import { useMemo, useRef, type ClipboardEvent, type FocusEvent, type ReactElement } from "react";
+import { useMemo, useRef, type FocusEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useLatest, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
+import { clipboardOf } from "./clipboard";
 import { tracksOf } from "./columns";
-import { Choices, Note, Tools } from "./notes";
-import { cellAt, holds } from "./range";
+import { Head } from "./head";
+import { Choices, Note, Refused, Tools } from "./notes";
+import { cellAt, edgesIn } from "./range";
 import { GridRow, type Look } from "./row";
 import type { DataGridProps } from "./types";
 import { editorOf, optionsFor } from "./use-editor";
 import { useGrid } from "./use-grid";
 import { useKeys } from "./use-keys";
+import { useLeaving } from "./use-leaving";
 import { usePointer } from "./use-pointer";
 import { verbsOf } from "./use-verbs";
+import { useRefused } from "./use-refused";
 import { useView } from "./use-view";
 import { useWidths } from "./use-widths";
 
@@ -45,6 +49,7 @@ export function DataGrid<Row>({
   const keys = useKeys(grid, verbs, editor, widths, view.page);
   const pointer = usePointer(grid, { verbs, editor, keys, view, widths });
   const { touch } = pointer;
+  useLeaving(editing?.touched === true, editor.finish, saves);
 
   const typed = useLatest((text: string, broke: boolean): void => {
     keys.engage(true);
@@ -72,48 +77,17 @@ export function DataGrid<Row>({
     editor.finish();
   };
 
-  const ours = (event: ClipboardEvent): boolean =>
-    rows.length > 0 && editing === null && (event.target as Element).closest("[data-focus]") !== null;
-  const onCopy = (event: ClipboardEvent): void => {
-    if (!ours(event)) return;
-    event.preventDefault();
-    const { text, html } = verbs.copy();
-    event.clipboardData.setData("text/plain", text);
-    event.clipboardData.setData("text/html", html);
-  };
-  const onPaste = (event: ClipboardEvent): void => {
-    if (!ours(event)) return;
-    event.preventDefault();
-    verbs.paste(event.clipboardData.getData("text/plain"));
-  };
-
-  /** The clipboard without a key: the browser may ask first, or say no. */
-  const reach = (act: () => Promise<void>): void => {
-    const no = (): void => grid.setSaid({ text: say.clipboard, loud: true });
-    if ("clipboard" in navigator) act().catch(no);
-    else no();
-  };
-
+  const clipboard = clipboardOf(grid, verbs);
   const key = places.keys[at.row] ?? "";
   const column = columns.at(at.col);
   const cell = `${key} ${column?.id}`;
-  const mark = range && column ? marks.get(key)?.[column.id] : undefined;
+  const mark = range && column && !places.doubled.has(key) ? marks.get(key)?.[column.id] : undefined;
   const own = editing && range ? editing : null;
   const reason = own ? own.reason : mark?.refused?.reason;
   const act = own ? undefined : mark?.refused?.act;
   const options = optionsFor(columns, own);
 
-  const refused = useMemo(() => {
-    const found: { row: number; col: number }[] = [];
-    for (const [name, row] of marks) {
-      const index = places.index.get(name);
-      if (index === undefined) continue;
-      columns.forEach((one, col) => row[one.id]?.refused && found.push({ row: index, col }));
-    }
-    return found.sort((a, b) => a.row - b.row || a.col - b.col);
-  }, [marks, places, columns]);
-  /** The next after the cell with the keys, and round again. */
-  const next = refused.find(({ row, col }) => row > at.row || (row === at.row && col > at.col)) ?? refused.at(0);
+  const { refused, next } = useRefused(grid);
   const elsewhere = refused.length > (mark?.refused ? 1 : 0);
   const backTo = (): void => {
     grid.keep(true);
@@ -122,11 +96,6 @@ export function DataGrid<Row>({
 
   const dash = pointer.filling ?? grid.dash;
   const drawn = view.rows([at.row, range?.row.head ?? 0]);
-  const lineOf = (index: number, box: typeof rect): [number, number, boolean, boolean] =>
-    box && holds(box, index, box.left)
-      ? [box.left, box.right, index === box.top, index === box.bottom]
-      : [-1, -2, false, false];
-
   return (
     <div {...rest} ref={setRoot} className={cx("anwyn-grid", className)} data-anwyn-theme={theme}>
       <div
@@ -144,39 +113,13 @@ export function DataGrid<Row>({
         onKeyDown={keys.onKeyDown}
         onFocus={onFocus}
         onBlur={onBlur}
-        onCopy={onCopy}
-        onCut={(event) => {
-          if (!ours(event)) return;
-          onCopy(event);
-          verbs.clear();
-        }}
-        onPaste={onPaste}
+        {...clipboard.on}
         onPointerDown={pointer.onPointerDown}
         onMouseDown={pointer.onMouseDown}
         onClick={pointer.onClick}
         onDoubleClick={pointer.onDoubleClick}
       >
-        <div role="rowgroup" className="anwyn-grid-head">
-          <div role="row" aria-rowindex={1} className="anwyn-grid-line">
-            {columns.map(({ id: name, header, align, pinned }, i) => (
-              <div
-                key={name}
-                role="columnheader"
-                aria-colindex={i + 1}
-                className="anwyn-grid-title"
-                data-head={i}
-                data-end={align === "end" ? "" : undefined}
-                data-pinned={pinned ? i : undefined}
-                data-on={rect && i >= rect.left && i <= rect.right ? "" : undefined}
-                title={header}
-                style={pinned ? { insetInlineStart: `var(--pin-${i})` } : undefined}
-              >
-                <span className="anwyn-grid-text">{header}</span>
-                <span className="anwyn-grid-grip" data-grip={i} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <Head columns={columns} rect={rect} />
         {rows.length === 0 ? (
           <div role="row" className="anwyn-grid-empty">
             <div role="gridcell" aria-colspan={Math.max(1, columns.length)}>
@@ -192,14 +135,15 @@ export function DataGrid<Row>({
           >
             {drawn.map((index) => {
               const name = places.keys[index];
-              const [from, to, first, last] = lineOf(index, rect);
-              const [dashFrom, dashTo, dashFirst, dashLast] = lineOf(index, dash);
+              const [from, to, first, last] = edgesIn(index, rect);
+              const [dashFrom, dashTo, dashFirst, dashLast] = edgesIn(index, dash);
               return (
                 <GridRow
                   key={places.index.get(name) === index ? name : `${name} ${index}`}
                   {...{ name, index, look, from, to, first, last, dashFrom, dashTo, dashFirst, dashLast }}
                   row={rows[index]}
-                  marks={marks.get(name)}
+                  doubled={places.doubled.has(name)}
+                  marks={places.doubled.has(name) ? undefined : marks.get(name)}
                   at={index === at.row ? at.col : -1}
                   editing={own?.key === name ? own : null}
                 />
@@ -214,27 +158,18 @@ export function DataGrid<Row>({
           <span>{said.text}</span>
         </div>
       ) : elsewhere && next && !own ? (
-        <div className="anwyn-grid-said" data-refused="">
-          <span>{say.refused(refused.length)}</span>
-          <button
-            type="button"
-            onClick={() => {
-              backTo();
-              grid.select(cellAt(next.row, next.col));
-            }}
-          >
-            {say.show}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              backTo();
-              saves.forget(refused.map(({ row, col }) => verbs.nameOf(row, col)));
-            }}
-          >
-            {say.dismiss}
-          </button>
-        </div>
+        <Refused
+          say={say}
+          count={refused.length}
+          onShow={() => {
+            backTo();
+            grid.select(cellAt(next.row, next.col));
+          }}
+          onDismiss={() => {
+            backTo();
+            saves.forget(refused.map(({ row, col }) => verbs.nameOf(row, col)));
+          }}
+        />
       ) : null}
       {reason ? (
         <Note
@@ -265,8 +200,8 @@ export function DataGrid<Row>({
           say={say}
           acts={{
             edit: pointer.edit,
-            copy: () => reach(() => navigator.clipboard.writeText(verbs.copy().text)),
-            paste: () => reach(async () => verbs.paste(await navigator.clipboard.readText())),
+            copy: clipboard.copy,
+            paste: clipboard.paste,
             clear: verbs.clear,
             undo: () => verbs.travel("undo"),
             redo: () => verbs.travel("redo"),

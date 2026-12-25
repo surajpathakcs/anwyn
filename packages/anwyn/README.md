@@ -768,7 +768,10 @@ import "anwyn/data-grid.css";
   ]}
   rows={rooms}
   keyOf={(room) => room.id}
-  onChange={(changes) => save(changes)} // a promise: rejected, the cells go back and say why
+  onChange={async (changes) => {
+    await save(changes); // rejected, the cells go back and say why
+    setRooms((now) => withChanges(now, changes)); // your rows are what's shown once it's saved
+  }}
 />;
 ```
 
@@ -806,6 +809,14 @@ const found = bookings.filter((booking) => matches(booking, filters));
 ### Notification centre
 
 New things wait for you. What you're reading never moves, and what's dealt with leaves by a flick.
+
+```tsx
+import { Bell, Notifications } from "anwyn/notifications";
+import "anwyn/notifications.css";
+
+<Notifications items={notices} filter onRead={markRead} onRemove={remove} />;
+<Bell count={unread} />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/notifications)
 

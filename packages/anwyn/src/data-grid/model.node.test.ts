@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { wordsOf } from "../internal/day-words";
 import { LABELS } from "./labels";
-import { between, carryLine, cellAt, edgeFrom, everything, rectOf, stretch, through } from "./range";
+import { between, carryLine, cellAt, edgeFrom, everything, rectOf, runOf, stretch, through } from "./range";
 import { choicesFor, readerOf, type Kind } from "./read";
 import { goOn } from "./series";
 import { fromTsv, laid, toHtml, toTsv } from "./tsv";
@@ -49,13 +49,22 @@ describe("a selection", () => {
   });
 });
 
+describe("a block held by name", () => {
+  it("is found where it stands now, and nowhere once it's broken up", () => {
+    assert.deepEqual(runOf(["b", "c"], places("xabcd")), [2, 3]);
+    for (const now of ["abxc", "ab", "cb"]) assert.equal(runOf(["b", "c"], places(now)), null, now);
+  });
+});
+
 describe("text on the clipboard", () => {
   it("reads what spreadsheets write", () => {
     assert.deepEqual(fromTsv("a\tb\r\nc\td\r\n"), [["a", "b"], ["c", "d"]]); // prettier-ignore
     assert.deepEqual(fromTsv('"two\nlines"\t"say ""hi"""\t5" pipe\t"half" done'), [
       ["two\nlines", 'say "hi"', '5" pipe', '"half" done'],
     ]);
-    assert.deepEqual(fromTsv(""), [[""]]);
+    // Excel, with an empty cell last, and one empty cell alone.
+    assert.deepEqual(fromTsv("1\r\n\r\n"), [["1"], [""]]);
+    assert.deepEqual([fromTsv("\r\n"), fromTsv("")], [[[""]], [[""]]]);
     assert.deepEqual(fromTsv('"never closed\tb'), [['"never closed', "b"]]);
   });
 
@@ -64,7 +73,10 @@ describe("text on the clipboard", () => {
       ["a\tb", 'q"q', ""],
       ["x\ny", " ", '"'],
     ];
-    assert.deepEqual(fromTsv(toTsv(cells)), cells);
+    // What's empty at the very end counts too.
+    for (const block of [cells, [["1"], [""]], [[""]], [[""], [""]], [["", ""]], [["1"]]])
+      assert.deepEqual(fromTsv(toTsv(block)), block);
+    assert.equal(toTsv([["1"], ["2"]]), "1\n2");
     assert.match(
       toHtml([["<b>", "0123"]], [false, true]),
       /<td>&lt;b&gt;<\/td><td style='mso-number-format:"\\@"'>0123/,
@@ -109,6 +121,21 @@ describe("reading what's typed", () => {
     assert.equal(read("12.5%", "number"), 0.125);
     assert.equal(read("1.5E+03", "number"), 1500);
     assert.equal(read("  ", "number"), null);
+    assert.deepEqual(["1 234 567.5", "-\u00a35", "\u00a3 -5", "(\u00a35)", "\u00a31,000", "+5", "5 %"].map((text) => read(text, "number")), [1234567.5, -5, -5, -5, 1000, 5, 0.05]); // prettier-ignore
+    assert.equal(read("1 234,5", "number", "fr-FR"), 1234.5);
+    for (const text of [
+      "10 20",
+      "10\n200",
+      "10\t200",
+      "1\u00a32",
+      "1%2",
+      "1 2345",
+      "1.5 000",
+      "-(5)",
+      "(5",
+      "\u00a35\u00a3",
+    ])
+      assert.equal(typeof read(text, "number"), "object", text);
     for (const text of ["abc", "1,23", "1.2.3", "12 rooms", "--1"])
       assert.deepEqual(read(text, "number"), { reason: `\u201c${text}\u201d isn't a number` });
   });
@@ -117,6 +144,9 @@ describe("reading what's typed", () => {
     for (const text of ["24/12/2026", "24.12.26", "24 dec", "Dec 24th, 2026", "2026-12-24", "2026-12-24 00:00:00"])
       assert.equal(read(text, "date"), "2026-12-24", text);
     assert.equal(read("12/24/2026", "date", "en-US"), "2026-12-24");
+    for (const text of ["26/12/24", "2026/12/24", "12/24"]) assert.equal(read(text, "date", "ja"), "2026-12-24", text);
+    assert.equal(read("05/04/03", "date", "ja"), "2005-04-03");
+    assert.equal(read("05/04/03", "date"), "2003-04-05");
     for (const text of ["31/02/2026", "soon", "12", "1/2/3/4"]) assert.equal(typeof read(text, "date"), "object", text);
   });
 
@@ -124,6 +154,8 @@ describe("reading what's typed", () => {
     assert.equal(read("loft", "choice"), "l");
     assert.deepEqual(read("Barn", "choice"), { reason: "\u201cBarn\u201d isn't one of the choices" });
     assert.deepEqual([read("TRUE", "check"), read("", "check"), read("no", "check")], [true, false, false]);
+    const paid = ["Paid in full", "Paid"].map((label) => ({ value: label, label }));
+    assert.deepEqual(choicesFor(paid, "paid").map(({ label }) => label), ["Paid", "Paid in full"]); // prettier-ignore
     const options = ["Old barn", "Barn"].map((label) => ({ value: label, label }));
     assert.equal(choicesFor(options, "bar")[0].label, "Barn");
   });

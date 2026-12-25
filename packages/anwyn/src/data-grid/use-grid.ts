@@ -5,9 +5,11 @@ import { warnOnce } from "../internal/dev";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { canEdit, columnsOf, valueIn } from "./columns";
 import { LABELS } from "./labels";
+import { guardLeaving } from "./leaving";
 import { carryLine, cellAt, rectOf, type Range, type Rect } from "./range";
 import { readerOf } from "./read";
-import { createSaves, type Marks } from "./saves";
+import type { Marks } from "./board";
+import { createSaves } from "./saves";
 import type { DataGridProps } from "./types";
 
 /** A cell being typed in, kept by its names, so its row may move. */
@@ -31,6 +33,8 @@ export interface Editing {
 interface Places {
   keys: readonly string[];
   index: ReadonlyMap<string, number>;
+  /** Keys that more than one row has. Nobody can say which of them is meant, so they can't be changed. */
+  doubled: ReadonlySet<string>;
 }
 
 const alike = (a: readonly string[], b: readonly string[]): boolean =>
@@ -40,8 +44,9 @@ const indexOf = (keys: readonly string[]): ReadonlyMap<string, number> => new Ma
 function placesOf<Row>(rows: readonly Row[], keyOf: (row: Row) => string): Places {
   const keys = rows.map(keyOf);
   const index = indexOf(keys);
-  if (index.size < keys.length) warnOnce("data-grid-keys", "DataGrid: two rows have the same key. Each needs its own.");
-  return { keys, index };
+  if (index.size === keys.length) return { keys, index, doubled: new Set() };
+  warnOnce("data-grid-keys", "DataGrid: two rows have the same key, so they can't be edited. Each needs its own.");
+  return { keys, index, doubled: new Set(keys.filter((key, i) => index.get(key) !== i)) };
 }
 
 type Asked<Row> = Pick<DataGridProps<Row>, "columns" | "rows" | "keyOf" | "onChange" | "locale" | "labels">;
@@ -63,6 +68,7 @@ export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivEleme
   const [dash, setDash] = useState<Rect | null>(null);
   const [marks, setMarks] = useState<Marks>(() => new Map());
   const [saves] = useState(createSaves);
+  const [leaving] = useState(() => guardLeaving(() => saves.flush()));
 
   // Rows that come and go under a selection. With none at all it waits: they're often back in a moment.
   const [seen, setSeen] = useState({ keys: places.keys, ids });
@@ -93,7 +99,7 @@ export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivEleme
   useIsoLayoutEffect(() => {
     const cell = (key: string, id: string) => {
       const { places, columns, rows } = now.current;
-      const row = places.index.get(key);
+      const row = places.doubled.has(key) ? undefined : places.index.get(key);
       const column = columns.find((one) => one.id === id);
       return row === undefined || !column ? null : { row: rows[row], column };
     };
@@ -102,7 +108,6 @@ export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivEleme
         const at = cell(key, id);
         return at ? valueIn(at.column, at.row) : undefined;
       },
-      row: (key) => now.current.rows[now.current.places.index.get(key) ?? -1],
       open: (key, id) => {
         const at = cell(key, id);
         return at !== null && now.current.onChange !== undefined && canEdit(at.column, at.row);
@@ -111,14 +116,20 @@ export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivEleme
       why: (error) =>
         now.current.say.notSaved(error instanceof Error ? error.message : typeof error === "string" ? error : ""),
       changed: setMarks,
-      refused: (_, reason) => setSaid({ text: reason, loud: false }),
+      // With its row away there's no mark to be seen yet.
+      refused: (_, reason, away) => setSaid({ text: reason, loud: away }),
+      unsaved: leaving,
     });
-  }, [saves, now]);
-  useEffect(() => () => saves.flush(), [saves]);
+  }, [saves, now, leaving]);
+  useEffect(() => {
+    saves.leave(false);
+    return () => saves.leave(true);
+  }, [saves]);
 
   useIsoLayoutEffect(() => {
     // Rows were drawn before this ran, and have asked by now.
     saves.ours.clear();
+    saves.land();
     const el = scroller.current;
     if (!el) return;
     if (inside.current) {
@@ -161,12 +172,14 @@ export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivEleme
     current: (): Range => now.current.range ?? cellAt(0, 0),
     /** May this cell be changed? */
     open: (row: number, col: number): boolean => {
-      const { rows, columns, onChange } = now.current;
-      return onChange !== undefined && row in rows && col in columns && canEdit(columns[col], rows[row]);
+      const { rows, columns, places, onChange } = now.current;
+      if (!onChange || !(row in rows && col in columns) || places.doubled.has(places.keys[row])) return false;
+      return canEdit(columns[col], rows[row]);
     },
     valueAt: (row: number, col: number) => {
-      const { places, columns } = now.current;
-      return saves.shown(places.keys[row], columns[col].id) ?? null;
+      const { rows, places, columns } = now.current;
+      const [key, held] = [places.keys[row], valueIn(columns[col], rows[row])];
+      return places.doubled.has(key) ? held : saves.over(key, columns[col].id, held);
     },
   };
 }

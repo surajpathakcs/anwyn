@@ -101,6 +101,37 @@ describe("data grid in a real browser", () => {
     await page.context().close();
   });
 
+  it("fills from the same row when another comes on top meanwhile", async () => {
+    const { page } = await open();
+    await cell(page, 2, 1).click();
+    const handle = await page.locator('[data-handle="fill"]').boundingBox();
+    assert.ok(handle);
+    await page.mouse.move(handle.x + 4, handle.y + 4);
+    await page.mouse.down();
+    const to = await middle(page, 4, 1);
+    await page.mouse.move(to.x, to.y, { steps: 3 });
+    await page.getByRole("button", { name: "A row on top" }).dispatchEvent("click");
+    await eventually(async () => (await shows(page, 0, 0)) === "New 20", "a row came on top");
+    await page.mouse.up();
+    // What was marked is what's filled, though it has moved down.
+    assert.equal(await acts(page), "Room 3.m0=30 Room 4.m0=30");
+    await page.context().close();
+  });
+
+  it("asks before the page is left while a save is on its way", async () => {
+    const { page } = await open({ refuse: true });
+    const asked: string[] = [];
+    page.on("dialog", (dialog) => {
+      asked.push(dialog.type());
+      void dialog.accept();
+    });
+    await cell(page, 0, 1).click();
+    await page.keyboard.type("5");
+    await page.goto("about:blank");
+    assert.deepEqual(asked, ["beforeunload"]);
+    await page.context().close();
+  });
+
   it("draws only what's in view of 50,000 rows, and keeps the keys when their row is far away", async () => {
     const { page, errors } = await open({ rows: 50_000 });
     await cell(page, 2, 1).click();

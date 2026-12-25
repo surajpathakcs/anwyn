@@ -25,6 +25,9 @@ export const LABELS: DataGridLabels = {
     `${[rows > 0 ? of(rows, "row") : "", columns > 0 ? of(columns, "column") : ""].filter(Boolean).join(" and ")} didn't fit`,
   undone: "Undone",
   redone: "Redone",
+  unreachable: "Nothing done: a cell this changed isn't here now, or is locked",
+  newer: (count) =>
+    `${of(count, "cell")} ${count === 1 ? "has changed since, and was" : "have changed since, and were"} left`,
   gone: (text) => (text ? `That row was taken away. You had typed ${quoted(text)}` : "That row was taken away"),
   width: (column, pixels) => `${column}, ${pixels} wide`,
   clipboard: "The browser didn't allow it",

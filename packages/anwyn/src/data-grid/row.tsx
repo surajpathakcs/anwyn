@@ -1,10 +1,12 @@
 import { memo, useRef, type ReactElement } from "react";
 import { prefersReducedMotion } from "../internal/media";
 import { useIsoLayoutEffect } from "../internal/ref";
+import { isSaving, shownIn } from "./cell";
 import { canEdit, valueIn, type Column } from "./columns";
 import { Field } from "./field";
 import type { Reader } from "./read";
-import type { RowMarks, Saves } from "./saves";
+import type { RowMarks } from "./board";
+import type { Saves } from "./saves";
 import type { DataGridLabels, GridValue } from "./types";
 import type { Editing } from "./use-grid";
 import { same } from "./values";
@@ -26,6 +28,8 @@ interface RowProps<Row> {
   /** Its key, by which its own changes are known. */
   name: string;
   index: number;
+  /** Another row has the same key, so nothing in it can be changed. */
+  doubled: boolean;
   look: Look<Row>;
   marks: RowMarks | undefined;
   /** The columns selected here, -1 for none, and whether this is the first or last such row. */
@@ -54,16 +58,13 @@ const Tick = ({ on, open }: { on: boolean; open: boolean }): ReactElement => (
   </span>
 );
 
-function Line<Row>({ row, name, index, look, marks, ...props }: RowProps<Row>): ReactElement {
+function Line<Row>({ row, name, index, doubled, look, marks, ...props }: RowProps<Row>): ReactElement {
   const { id, columns, reader, say, saves, editable, touch, onType } = look;
   const { from, to, first, last, at, dashFrom, dashTo, dashFirst, dashLast, editing } = props;
   const line = useRef<HTMLDivElement>(null);
   const before = useRef<readonly GridValue[] | null>(null);
 
-  const values = columns.map((column): GridValue => {
-    const over = marks?.[column.id]?.over;
-    return over && !(over.saved && over.seen !== row) ? over.to : valueIn(column, row);
-  });
+  const values = columns.map((column): GridValue => shownIn(marks?.[column.id], valueIn(column, row)));
 
   // News from outside glows for a moment. What was changed here is no news.
   useIsoLayoutEffect(() => {
@@ -93,7 +94,8 @@ function Line<Row>({ row, name, index, look, marks, ...props }: RowProps<Row>): 
       {columns.map((column, i) => {
         const value = values[i];
         const mark = marks?.[column.id];
-        const locked = !editable || !canEdit(column, row);
+        const locked = !editable || doubled || !canEdit(column, row);
+        const saving = isSaving(mark);
         const has = i === at;
         const own = has && editing?.column === column.id ? editing : null;
         const selected = i >= from && i <= to;
@@ -107,7 +109,7 @@ function Line<Row>({ row, name, index, look, marks, ...props }: RowProps<Row>): 
             aria-colindex={i + 1}
             aria-selected={selected}
             aria-readonly={locked && editable ? true : undefined}
-            aria-busy={mark?.saving}
+            aria-busy={saving || undefined}
             className="anwyn-grid-cell"
             data-col={i}
             data-at={has ? "" : undefined}
@@ -159,7 +161,7 @@ function Line<Row>({ row, name, index, look, marks, ...props }: RowProps<Row>): 
                 ) : null}
               </>
             )}
-            {mark?.saving ? (
+            {saving ? (
               <span className="anwyn-grid-saving" role="img" aria-label={say.saving} />
             ) : mark?.refused ? (
               <span className="anwyn-grid-flag" aria-hidden="true" />

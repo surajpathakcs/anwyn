@@ -2,10 +2,13 @@
 
 const NEEDS_QUOTES = /["\t\n\r]/;
 
-export const toTsv = (rows: readonly (readonly string[])[]): string =>
-  rows
-    .map((row) => row.map((cell) => (NEEDS_QUOTES.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell)).join("\t"))
-    .join("\n");
+export function toTsv(rows: readonly (readonly string[])[]): string {
+  const lines = rows.map((row) =>
+    row.map((cell) => (NEEDS_QUOTES.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell)).join("\t"),
+  );
+  // A line break at the end only ends the last row, so a last row with nothing in it needs one of its own.
+  return lines.join("\n") + (lines.at(-1) === "" ? "\n" : "");
+}
 
 /** Rows of cells. A quote counts only when it opens a cell and another closes it, so 5" stays five inches. */
 export function fromTsv(text: string): string[][] {

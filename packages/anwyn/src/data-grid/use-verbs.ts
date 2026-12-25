@@ -3,7 +3,8 @@ import { localToday } from "../internal/day-context";
 import { refuse } from "../internal/refuse";
 import { between, cellAt, heightOf, rectOf, widthOf, type Rect } from "./range";
 import { nothing } from "./read";
-import type { Aim, Refusal } from "./saves";
+import type { Aim } from "./acts";
+import type { Refusal } from "./cell";
 import { goOn } from "./series";
 import { fromTsv, laid, toHtml, toTsv } from "./tsv";
 import type { GridValue } from "./types";
@@ -153,10 +154,21 @@ export function verbsOf<Row>(grid: Grid<Row>) {
   };
 
   const travel = (way: "undo" | "redo"): void => {
-    const cells = saves[way]();
-    if (!cells) return;
+    const trip = saves[way]();
+    if (!trip) return;
     const { places, columns, say } = now.current;
-    const at = cells.map((cell) => ({
+    const { done, left, stopped } = trip;
+    if (stopped) {
+      nod(say.unreachable);
+      return;
+    }
+    setDash(null);
+    const news = left > 0 && say.newer(left);
+    if (done.length === 0) {
+      tell([news], true);
+      return;
+    }
+    const at = done.map((cell) => ({
       row: places.index.get(cell.key) ?? 0,
       col: columns.findIndex((column) => column.id === cell.column),
     }));
@@ -167,7 +179,7 @@ export function verbsOf<Row>(grid: Grid<Row>) {
     const all = between(edge(rows, least), edge(cols, least), edge(rows, most), edge(cols, most));
     const rect = rectOf(all);
     select(heightOf(rect) * widthOf(rect) === at.length ? all : cellAt(at[0].row, at[0].col));
-    setSaid({ text: way === "undo" ? say.undone : say.redone, loud: false });
+    tell([way === "undo" ? say.undone : say.redone, news], left > 0);
   };
 
   /** Ticks or unticks every box that's selected, by the one with the keys. */

@@ -66,6 +66,28 @@ export function Choices({ id, cell, scroller, label, options, pick, onPick }: Ch
   );
 }
 
+interface RefusedProps {
+  say: DataGridLabels;
+  count: number;
+  onShow: () => void;
+  onDismiss: () => void;
+}
+
+/** That some cells were refused, wherever they are. */
+export function Refused({ say, count, onShow, onDismiss }: RefusedProps): ReactElement {
+  return (
+    <div className="anwyn-grid-said" data-refused="">
+      <span>{say.refused(count)}</span>
+      <button type="button" onClick={onShow}>
+        {say.show}
+      </button>
+      <button type="button" onClick={onDismiss}>
+        {say.dismiss}
+      </button>
+    </div>
+  );
+}
+
 interface ToolsProps {
   say: DataGridLabels;
   acts: Record<"edit" | "copy" | "paste" | "clear" | "undo" | "redo", () => void>;

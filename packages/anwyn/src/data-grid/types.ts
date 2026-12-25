@@ -78,6 +78,10 @@ export interface DataGridLabels {
   lost: (rows: number, columns: number) => string;
   undone: string;
   redone: string;
+  /** Why nothing was undone or redone. Default "Nothing done: a cell this changed isn't here now, or is locked". */
+  unreachable: string;
+  /** Cells an undo left alone, since something else has been put in them. Default "2 cells have changed since, and were left". */
+  newer: (cells: number) => string;
   /** The row being typed in was taken away. */
   gone: (text: string) => string;
   /** Said as a column is made wider or narrower. */
@@ -109,7 +113,8 @@ export interface DataGridProps<Row> extends Omit<ComponentPropsWithRef<"div">, "
   keyOf: (row: Row) => string;
   /**
    * Called with every change of one act: a paste is one act, and so is an undo. Put them in `rows`. Return a promise
-   * and the cells show that they're saving; if it's rejected they go back and say why. Without it nothing can be edited.
+   * and the cells show that they're saving; if it's rejected they go back and say why. Once it settles your `rows` are
+   * shown as they are, so put the changes in them before that. Without it nothing can be edited.
    */
   onChange?: (changes: readonly GridChange[]) => unknown;
   /** Called with the widths of the columns that were changed, in the same pixels as `width`. */

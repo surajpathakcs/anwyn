@@ -90,12 +90,12 @@ export function editorOf<Row>(grid: Grid<Row>, verbs: Verbs) {
     // Its rows are away for a moment: it waits for them.
     if (row === undefined || col < 0) return true;
     const picked = choice ?? editing.pick;
-    if (
-      !all &&
-      choice === undefined &&
-      editing.start !== null &&
-      (!editing.touched || (columns[col].kind !== "choice" && editing.text === editing.start))
-    ) {
+    // What it opened with is only no change if the cell still holds it.
+    const still = (): boolean =>
+      columns[col].kind !== "choice" &&
+      editing.text === editing.start &&
+      reader.write(valueAt(row, col), columns[col]) === editing.start;
+    if (!all && choice === undefined && editing.start !== null && (!editing.touched || still())) {
       cancel();
       return true;
     }

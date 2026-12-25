@@ -319,6 +319,120 @@ describe("DataGrid", () => {
     assert.deepEqual([acts.length, shows(0, 1)], [0, "7"]);
   });
 
+  it("puts in what the cell opened with, if the cell holds something else by now", () => {
+    const acts: (readonly GridChange[])[] = [];
+    render(<House acts={acts} />);
+    press(0, 1);
+    key("F2");
+    setRooms((now) => now.map((room) => ({ ...room, may: 7 })));
+    type("10");
+    type("100");
+    key("Enter");
+    assert.deepEqual(plain(acts), ["loft.may 7>100"]);
+  });
+
+  it("copies and pastes an empty cell", () => {
+    const acts: (readonly GridChange[])[] = [];
+    render(<House acts={acts} />);
+    setRooms((now) => now.map((room) => (room.id === "garden" ? { ...room, may: null } : room)));
+    press(1, 1);
+    let text = "";
+    const setData = (kind: string, given: string): void => {
+      if (kind === "text/plain") text = given;
+    };
+    fireEvent.copy(focused(), { clipboardData: { setData } });
+    press(0, 1);
+    paste(text);
+    assert.deepEqual(plain(acts), ["loft.may 100>null"]);
+  });
+
+  it("says why it can't undo, and leaves what someone else has changed", () => {
+    const acts: (readonly GridChange[])[] = [];
+    render(<House acts={acts} />);
+    press(0, 1);
+    type("1");
+    key("Enter");
+    type("2");
+    key("Enter");
+    setRooms((now) => now.filter((room) => room.id !== "garden"));
+    key("z", { ctrlKey: true });
+    assert.deepEqual([acts.length, heard()], [2, "Nothing done: a cell this changed isn't here now, or is locked"]);
+    setRooms(() => [{ ...start[0], may: 99 }, { ...start[1], may: 2 }, start[2]]);
+    key("z", { ctrlKey: true });
+    assert.deepEqual([plain(acts)[2], heard()], ["garden.may 2>80", "Undone"]);
+    key("z", { ctrlKey: true });
+    assert.deepEqual([acts.length, shows(0, 1), heard()], [3, "99", "1 cell has changed since, and was left"]);
+  });
+
+  it("marks a refusal once its row is back, with what was typed", async () => {
+    const answers: Answer[] = [];
+    render(<House answers={answers} />);
+    press(0, 1);
+    type("90");
+    key("Enter");
+    setRooms((now) => now.slice(1));
+    await answers[0].no("No connection");
+    assert.equal(document.querySelector(".anwyn-grid-said")?.textContent, "Not saved. No connection");
+    setRooms(() => start);
+    assert.ok(cell(0, 1).hasAttribute("data-refused"));
+    press(0, 1);
+    key("F2");
+    assert.equal(focused().value, "90");
+  });
+
+  it("copies what's shown in rows with the same key, and doesn't change them", () => {
+    const acts: (readonly GridChange[])[] = [];
+    const twice = [start[0], start[1], { ...start[2], id: "loft" }];
+    const warn = console.warn;
+    console.warn = () => undefined;
+    render(<House acts={acts} rows={twice} />);
+    console.warn = warn;
+    press(0, 1);
+    let text = "";
+    const setData = (kind: string, given: string): void => {
+      if (kind === "text/plain") text = given;
+    };
+    fireEvent.copy(focused(), { clipboardData: { setData } });
+    assert.equal(text, "100");
+    paste("5");
+    key("Delete");
+    assert.deepEqual([acts.length, focused().readOnly, heard()], [0, true, "This can't be changed"]);
+    press(1, 1);
+    paste("5");
+    assert.deepEqual(plain(acts), ["garden.may 80>5"]);
+  });
+
+  it("asks before the page is left only while something isn't saved, and sends it as the page goes", async () => {
+    const acts: (readonly GridChange[])[] = [];
+    const answers: Answer[] = [];
+    const { unmount } = render(<House acts={acts} answers={answers} />);
+    const asks = (): boolean => !window.dispatchEvent(new window.Event("beforeunload", { cancelable: true }));
+    assert.equal(asks(), false);
+    press(0, 1);
+    type("90");
+    assert.equal(asks(), true);
+    key("Enter");
+    assert.equal(asks(), true);
+    await answers[0].ok();
+    assert.equal(asks(), false);
+    press(0, 1);
+    type("91");
+    key("Enter");
+    press(0, 1);
+    type("92");
+    act(() => void window.dispatchEvent(new window.Event("pagehide")));
+    assert.deepEqual(plain(acts).slice(1), ["loft.may 90>91", "loft.may 91>92"]);
+    await answers[1].ok();
+    await answers[2].ok();
+    assert.equal(asks(), false);
+    press(1, 1);
+    type("70");
+    unmount(); // what was being typed is put in
+    assert.deepEqual([plain(acts)[3], asks()], ["garden.may 80>70", true]);
+    await answers[3].ok();
+    assert.equal(asks(), false);
+  });
+
   it("keeps the focus when its row goes, when all go, and when they come back", () => {
     render(<House />);
     press(1, 1);

@@ -26,6 +26,34 @@ const YES = ["true", "yes", "y", "1", "x", "on", "\u2713", "\u2714", "\u2611"];
 const NO = ["false", "no", "n", "0", "off", "\u2610", "-"];
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const BLANK = /[\s\u061c\u200e\u200f]/g;
+/** What's written about a number, at either end of it. */
+const BEFORE = /^(?:([+-])|(\p{Sc})|([%\u066a])|(\())\s*/u;
+const AFTER = /\s*(?:(\p{Sc})|([%\u066a])|(\)))$/u;
+/** Spaces stand between thousands, and nowhere else. */
+const SPACED = /^\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+$/;
+
+/** Takes the signs off both ends of a number. Null if one comes twice, or a bracket stands alone. */
+function bareOf(text: string): { rest: string; minus: boolean; percent: boolean } | null {
+  let rest = text;
+  let [sign, money, percent, opened, closed] = ["", 0, 0, 0, 0];
+  for (let found = BEFORE.exec(rest); found; found = BEFORE.exec(rest)) {
+    if (found[1] && sign) return null;
+    sign ||= found[1];
+    if (found[2]) money++;
+    if (found[3]) percent++;
+    if (found[4]) opened++;
+    rest = rest.slice(found[0].length);
+  }
+  for (let found = AFTER.exec(rest); found; found = AFTER.exec(rest)) {
+    if (found[1]) money++;
+    if (found[2]) percent++;
+    if (found[3]) closed++;
+    rest = rest.slice(0, found.index);
+  }
+  if (money > 1 || percent > 1 || opened > 1 || opened !== closed || (opened > 0 && sign)) return null;
+  // Brackets are how accountants write what's owed.
+  return { rest, minus: sign === "-" || opened > 0, percent: percent > 0 };
+}
 
 /** Reads a number as this locale writes it. Null for none that can be read. */
 function numberReader(locale: string): (text: string) => number | null {
@@ -33,32 +61,27 @@ function numberReader(locale: string): (text: string) => number | null {
   const mark = (type: Intl.NumberFormatPartTypes, or: string): string =>
     (marks.find((part) => part.type === type)?.value ?? or).replace(BLANK, "");
   const [group, decimal, minus] = [mark("group", ""), mark("decimal", "."), mark("minusSign", "-")];
-  const bare = new Intl.NumberFormat(locale, { useGrouping: false });
-  const digits = Array.from({ length: 10 }, (_, n) => bare.format(n));
+  const plainly = new Intl.NumberFormat(locale, { useGrouping: false });
+  const digits = Array.from({ length: 10 }, (_, n) => plainly.format(n));
   // A lone mark is a thousand only with three digits after it: 1,234 but not 1,23.
-  const grouped = group ? new RegExp(`^[+-]?\\d{1,3}(${escape(group)}\\d{2,3})*${escape(group)}\\d{3}$`) : null;
+  const grouped = group ? new RegExp(`^\\d{1,3}(${escape(group)}\\d{2,3})*${escape(group)}\\d{3}$`) : null;
 
   return (text) => {
-    let rest = text;
-    if (digits[1] !== "1") digits.forEach((digit, n) => (rest = rest.replaceAll(digit, String(n))));
-    const percent = /[%\u066a]/.test(rest);
-    rest = rest
-      .replace(/\p{Sc}|[%\u066a]/gu, "")
-      .replace(BLANK, "")
-      .replaceAll(minus || "-", "-")
-      .replace(/\u2212/g, "-")
-      // How accountants write what's owed.
-      .replace(/^\((.*)\)$/, "-$1");
-    if (group === "\u2019") rest = rest.replaceAll("'", group);
-    const [whole, fraction, ...more] = rest.split(decimal);
+    let latin = text.replace(/[\u061c\u200e\u200f]/g, "").trim();
+    if (digits[1] !== "1") digits.forEach((digit, n) => (latin = latin.replaceAll(digit, String(n))));
+    const bare = bareOf(latin.replaceAll(minus || "-", "-").replace(/\u2212/g, "-"));
+    if (!bare) return null;
+    const rest = group === "\u2019" ? bare.rest.replaceAll("'", group) : bare.rest;
+    const [given, fraction, ...more] = rest.split(decimal);
     if (more.length > 0) return null;
+    const whole = SPACED.test(given) ? given.replace(BLANK, "") : given;
     if (group && whole.includes(group) && !grouped?.test(whole)) return null;
     // A computer's own way, 1.5E+07, as a spreadsheet writes what doesn't fit its column.
     const number = (group ? whole.replaceAll(group, "") : whole) + (rest.includes(decimal) ? `.${fraction}` : "");
-    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(number)) return null;
-    const found = Number(number);
+    if (!/^(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(number)) return null;
+    const found = Number(number) * (bare.minus ? -1 : 1);
     if (!isFinite(found)) return null;
-    return percent ? Number((found / 100).toPrecision(15)) : found;
+    return bare.percent ? Number((found / 100).toPrecision(15)) : found;
   };
 }
 
@@ -83,6 +106,9 @@ export function readDay(text: string, { order, monthNames, fillers }: Words, tod
   let [date, year]: (string | undefined)[] = numbers;
   if (month === 0) {
     if (numbers[0].length === 4) [year, month, date] = [numbers[0], Number(numbers[1]), numbers.at(2)];
+    // "26/12/24" where the year comes first.
+    else if (order === "ymd" && numbers.length === 3 && numbers[2].length < 3)
+      [year, month, date] = [numbers[0], Number(numbers[1]), numbers[2]];
     else {
       const first = order === "dmy" ? 1 : 0;
       [date, month, year] = [numbers[1 - first], Number(numbers[first]), numbers.at(2)];
@@ -145,10 +171,13 @@ export function readerOf(locale: string, words: Words, say: DataGridLabels): Rea
 /** What Delete leaves in a cell. */
 export const nothing = (kind: GridKind): GridValue => (kind === "text" ? "" : kind === "check" ? false : null);
 
-/** The choices for what's typed: those that start with it, then those that hold it. All of them for nothing. */
+/** The choices for what's typed: the one it names, those that start with it, then those that hold it. All for nothing. */
 export function choicesFor(options: readonly GridOption[], typed: string): readonly GridOption[] {
   const low = plain(typed.trim());
   if (isEmpty(low)) return options;
-  const starts = options.filter((option) => plain(option.label).startsWith(low));
-  return [...starts, ...options.filter((option) => !starts.includes(option) && plain(option.label).includes(low))];
+  const ranks = options.map(({ label }) => {
+    const name = plain(label);
+    return name === low ? 0 : name.startsWith(low) ? 1 : name.includes(low) ? 2 : 3;
+  });
+  return [0, 1, 2].flatMap((rank) => options.filter((_, i) => ranks[i] === rank));
 }

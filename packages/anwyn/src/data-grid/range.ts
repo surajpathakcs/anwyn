@@ -59,6 +59,12 @@ export const isMany = (rect: Rect): boolean => rect.top !== rect.bottom || rect.
 export const holds = (rect: Rect, row: number, col: number): boolean =>
   row >= rect.top && row <= rect.bottom && col >= rect.left && col <= rect.right;
 
+/** What a row draws of a block: from which column to which, and whether it's the first or last row of it. */
+export const edgesIn = (row: number, box: Rect | null): [number, number, boolean, boolean] =>
+  box && row >= box.top && row <= box.bottom
+    ? [box.left, box.right, row === box.top, row === box.bottom]
+    : [-1, -2, false, false];
+
 /** The next cell within the selection, line by line and round again: across for Tab, down for Enter. */
 export function through(range: Range, across: boolean, back: boolean): Range {
   const rect = rectOf(range);
@@ -87,6 +93,13 @@ export function edgeFrom(at: number, step: 1 | -1, count: number, filled: (i: nu
   }
   while (i !== last && !filled(i)) i += step;
   return i;
+}
+
+/** Where these stand now, first and last. Null if one is gone, or others have come between them. */
+export function runOf(names: readonly string[], index: ReadonlyMap<string, number>): [number, number] | null {
+  const first = names.length > 0 ? index.get(names[0]) : undefined;
+  if (first === undefined || names.some((name, i) => index.get(name) !== first + i)) return null;
+  return [first, first + names.length - 1];
 }
 
 /**

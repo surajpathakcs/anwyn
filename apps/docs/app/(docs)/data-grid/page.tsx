@@ -69,19 +69,30 @@ const columns = [
 
       <h2 className={h2}>Saving</h2>
       <p className={p}>
-        Return a promise from <C>onChange</C>. Until it settles the new values are shown and marked. If it&apos;s
-        rejected they go back, with your error&apos;s message as the reason. Return nothing, and your rows are taken as
-        they are.
+        Your rows are the truth. The grid shows something else only while an edit is on its way, or waits to be sent.
+        Return a promise from <C>onChange</C>, and put the changes in your rows before it settles: from then on
+        they&apos;re shown as they are. If you fetch them again after a save, wait for that too, or the old value is
+        seen for a moment. Rejected, a cell goes back to what your row holds, with your error&apos;s message as the
+        reason, and what was typed is kept. If its row is filtered out, the mark is there when it&apos;s back.
       </p>
       <p className={p}>
         A cell has one save under way at a time. Change it again meanwhile and that waits its turn, so an old answer
         can&apos;t undo a newer one. An act is saved or refused whole: to take part of a paste, resolve, and leave the
-        others out of your rows. After 15 seconds without an answer the next is sent anyway, and whatever still waits is
-        sent when the grid is taken off the page.
+        others out of your rows. After 15 seconds without an answer the next is sent anyway, and the late answer no
+        longer counts here.
+      </p>
+      <p className={p}>
+        Take the grid off the page, and what&apos;s being typed is put in, and what waits is still sent, each in its
+        turn. So <C>onChange</C> may be called after that. If the page itself is left while something isn&apos;t saved,
+        the browser asks first. Should they leave all the same, what waits is sent at once, but a browser drops an
+        ordinary request as a page closes: send with <C>{"fetch(url, { keepalive: true })"}</C>. A link in your app that
+        doesn&apos;t load a new page isn&apos;t held back. Your saves go on.
       </p>
       <p className={p}>
         Undo calls <C>onChange</C> with the reverse. Undo something that&apos;s still being saved and the reverse is
-        sent once it has been, or not at all if it was refused.
+        sent once it has been, or not at all if it was refused. A cell that someone has changed since is left alone, and
+        it says so. If a row isn&apos;t there, or is locked, nothing is undone until it&apos;s back, so that an older
+        act is never undone in its place.
       </p>
 
       <h2 className={h2}>Kinds of column</h2>
@@ -89,7 +100,7 @@ const columns = [
         head={["kind", "Your value", "What can be typed or pasted"]}
         rows={[
           [<C key="k">text</C>, "string", "Anything. Alt with Enter starts a new line."],
-          [<C key="k">number</C>, "number or null", "As the locale writes them: 1,234.50, £80, (12), 12.5%"],
+          [<C key="k">number</C>, "number or null", "As the locale writes them: 1,234.50, 1 234, £80, (12), 12.5%"],
           [<C key="k">date</C>, '"2026-12-24" or null', "24/12/2026, 24 Dec, Dec 24th 2026, 2026-12-24"],
           [<C key="k">choice</C>, "an option's value, or null", "An option's label. A list opens as you type."],
           [<C key="k">check</C>, "boolean", "Yes, no, true, false, 1, 0. Space ticks it."],
@@ -114,7 +125,11 @@ const columns = [
           { name: "label", type: "string", children: "Its name for screen readers." },
           { name: "columns", type: "GridColumn[]", children: "What's in a row. See below." },
           { name: "rows", type: "Row[]", children: "Your rows, in the order you want them." },
-          { name: "keyOf", type: "(row) => string", children: "A key for each row that stays the same." },
+          {
+            name: "keyOf",
+            type: "(row) => string",
+            children: "A key for each row that stays the same. Rows that share one can't be edited.",
+          },
           {
             name: "onChange",
             type: "(changes: { key, column, from, to }[]) => unknown",
