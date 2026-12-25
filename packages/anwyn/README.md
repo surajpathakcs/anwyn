@@ -531,7 +531,16 @@ import "anwyn/words.css";
 
 ### Edge
 
-Light that runs along an edge as it would on metal or glass, and means something.
+Light that runs along an edge as it would on metal or glass, and means something. For the card that's being worked on, or the field an assistant is filling in.
+
+```tsx
+import { Edge } from "anwyn/edge";
+import "anwyn/edge.css";
+
+<Edge when="busy">
+  <article aria-busy={working}>...</article>
+</Edge>;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/edge)
 

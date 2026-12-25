@@ -1,1 +1,92 @@
+/*
+ * Anwyn · Edge. Light along the edge of whatever is inside.
+ * ::after is the lit edge, cut out by a mask; ::before is the light it throws on what's near.
+ */
 @import "../internal/theme.css";
+
+:where(.anwyn-edge) {
+  /* Low sun on brass. */
+  --anwyn-edge-light: #c8781a;
+  /* On a light page a spark can't be lighter than the page: it's more of its colour instead. */
+  --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #ff9500 75%);
+  --anwyn-edge-glow: 0.6;
+  @variant anwyn-dark {
+    --anwyn-edge-light: #f0b063;
+    --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #fff 82%);
+    --anwyn-edge-glow: 0.62;
+  }
+}
+:where(.anwyn-edge[data-anwyn-kind="ember"]) {
+  --anwyn-edge-light: #d1431a;
+  --anwyn-edge-hot: #ff7a1a;
+  @variant anwyn-dark {
+    --anwyn-edge-light: #e2511f;
+    --anwyn-edge-hot: #ffd08a;
+  }
+}
+:where(.anwyn-edge[data-anwyn-kind="tide"]) {
+  --anwyn-edge-light: #2f8f93;
+  --anwyn-edge-hot: #0fb3b0;
+  @variant anwyn-dark {
+    --anwyn-edge-light: #58b3b0;
+    --anwyn-edge-hot: #dcfbf2;
+  }
+}
+
+@layer base {
+  .anwyn-edge {
+    position: relative;
+  }
+}
+.anwyn-edge {
+  isolation: isolate;
+}
+.anwyn-edge::before,
+.anwyn-edge::after {
+  content: "";
+  position: absolute;
+  left: var(--anwyn-edge-x, 0);
+  top: var(--anwyn-edge-y, 0);
+  box-sizing: border-box;
+  width: var(--anwyn-edge-w, 0);
+  height: var(--anwyn-edge-h, 0);
+  border-radius: var(--anwyn-edge-round, 0);
+  opacity: var(--anwyn-edge-level, 0);
+  pointer-events: none;
+}
+.anwyn-edge::after {
+  padding: var(--anwyn-edge-width);
+  background: var(--anwyn-edge-ring, none);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* On the page beside it, and faintly on the element too. It ends softly before the margin of a phone's page does. */
+.anwyn-edge::before {
+  z-index: 1;
+  margin: -24px;
+  width: calc(var(--anwyn-edge-w, 0px) + 48px);
+  height: calc(var(--anwyn-edge-h, 0px) + 48px);
+  border-radius: 0;
+  opacity: calc(var(--anwyn-edge-level, 0) * var(--anwyn-edge-glow));
+  background: var(--anwyn-edge-spill, none);
+  mask:
+    linear-gradient(90deg, transparent, #000 18px calc(100% - 18px), transparent) intersect,
+    linear-gradient(transparent, #000 18px calc(100% - 18px), transparent);
+}
+.anwyn-edge::after {
+  z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .anwyn-edge::before,
+  .anwyn-edge::after {
+    display: none;
+  }
+}
+@media print {
+  .anwyn-edge::before,
+  .anwyn-edge::after {
+    display: none;
+  }
+}

@@ -1,1 +1,307 @@
+/*
+ * Anwyn · Words. A word that changes as print, weather or a hand would change it.
+ * At rest there is only the word. While it changes, a layer lies over it, and the word itself is only felt, not seen.
+ */
 @import "../internal/theme.css";
+
+:where(.anwyn-words) {
+  /* The station board. */
+  --anwyn-words-flap: #2c2a27;
+  --anwyn-words-letter: #f4efe4;
+  --anwyn-words-board: #171614;
+  /* The marker: a rust red pen, and a yellow one that goes over the words. */
+  --anwyn-words-pen: #b9502f;
+  --anwyn-words-highlighter: #ffdf6e;
+  --anwyn-words-sand: #c2a068;
+  --anwyn-words-caret: #b9502f;
+  @variant anwyn-dark {
+    --anwyn-words-flap: #34312d;
+    --anwyn-words-board: #050505;
+    --anwyn-words-pen: #e07f58;
+    --anwyn-words-highlighter: #8a6f1f;
+    --anwyn-words-sand: #d8b981;
+    --anwyn-words-caret: #e07f58;
+  }
+}
+
+/* The full stop after it stays with it: an inline box alone would let the line break there. */
+.anwyn-words::before,
+.anwyn-words::after {
+  content: "\2060";
+}
+.anwyn-words-said {
+  user-select: none;
+}
+.anwyn-words-box {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  isolation: isolate;
+  text-indent: 0;
+}
+.anwyn-words-box[data-anwyn-playing] {
+  white-space: nowrap;
+}
+.anwyn-words-box[data-anwyn-playing=""] > .anwyn-words-now {
+  opacity: 0;
+}
+.anwyn-words-layer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.anwyn-words-copy,
+.anwyn-words-typed {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: normal;
+}
+.anwyn-words-typed {
+  white-space: pre;
+}
+.anwyn-words-probe {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.anwyn-words-base {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+.anwyn-words-defs {
+  position: absolute;
+}
+.anwyn-words-canvas {
+  position: absolute;
+  max-width: none;
+}
+
+/* ── The station board ── */
+.anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box {
+  margin-inline: 0.09em;
+  white-space: nowrap;
+  letter-spacing: 0;
+  border-radius: 0.1em;
+  /* The case the flaps hang in: a dark well with a lip that catches the light at its lower edge. */
+  background: var(--anwyn-words-board);
+  box-shadow:
+    0 0 0 0.07em var(--anwyn-words-board),
+    0 0.085em 0 0.06em color-mix(in oklab, var(--anwyn-words-board), #fff 26%),
+    0 0.14em 0.22em 0.02em rgb(0 0 0 / 0.28);
+}
+.anwyn-words-cell {
+  position: relative;
+  display: inline-block;
+  min-width: 0.78em;
+  padding-inline: 0.03em;
+  margin-inline: 0.018em;
+  line-height: 1.24;
+  text-align: center;
+  color: var(--anwyn-words-letter);
+  --anwyn-words-round: 0.075em;
+  border-radius: var(--anwyn-words-round);
+  /* Two plain washes over one colour: anything richer costs the first change a stutter, while the shaders are built. */
+  background:
+    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02)) top / 100% 50% no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.02)) bottom / 100% 50% no-repeat,
+    var(--anwyn-words-flap);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+/* The gap between the two flaps, and the pins of the hinge at its ends. */
+.anwyn-words-cell::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.011em);
+  height: max(1px, 0.022em);
+  background:
+    linear-gradient(90deg, #6d675d 0.055em, transparent 0 calc(100% - 0.055em), #6d675d 0) center / 100% 100%,
+    var(--anwyn-words-board);
+  z-index: 3;
+}
+.anwyn-words-strut {
+  visibility: hidden;
+}
+.anwyn-words-half {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+  overflow: clip;
+}
+.anwyn-words-half > .anwyn-words-glyph {
+  position: absolute;
+  inset-inline: 0;
+  /* Of the cell, not of the half, whose edge has a thickness. */
+  height: 1.24em;
+  /* Its corners are its own: a clip with round corners is dear. */
+  border-radius: var(--anwyn-words-round);
+}
+.anwyn-words-top,
+.anwyn-words-face {
+  top: 0;
+  transform-origin: 50% 100%;
+}
+.anwyn-words-bottom,
+.anwyn-words-back {
+  bottom: 0;
+  transform-origin: 50% 0;
+}
+.anwyn-words-top > .anwyn-words-glyph,
+.anwyn-words-face > .anwyn-words-glyph {
+  top: 0;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02)) top / 100% 50% no-repeat,
+    var(--anwyn-words-flap);
+}
+.anwyn-words-bottom > .anwyn-words-glyph,
+.anwyn-words-back > .anwyn-words-glyph {
+  bottom: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.02)) bottom / 100% 50% no-repeat,
+    var(--anwyn-words-flap);
+}
+.anwyn-words-face,
+.anwyn-words-back {
+  z-index: 2;
+  will-change: transform;
+}
+/* The flap's thickness, seen at its free edge. */
+.anwyn-words-face,
+.anwyn-words-back {
+  border-block: 0 solid rgb(255 255 255 / 0.35);
+}
+.anwyn-words-face {
+  border-block-start-width: 0.018em;
+}
+.anwyn-words-back {
+  border-block-end-width: 0.018em;
+}
+.anwyn-words-face > .anwyn-words-glyph {
+  margin-top: -0.018em;
+}
+.anwyn-words-back > .anwyn-words-glyph {
+  margin-bottom: -0.018em;
+}
+.anwyn-words-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--anwyn-words-light, #000);
+}
+
+/* ── Typing ── */
+.anwyn-words-chosen {
+  position: absolute;
+  inset-block: 0.04em;
+  border-radius: 0.05em;
+  background: color-mix(in srgb, var(--anwyn-words-caret) 26%, transparent);
+}
+.anwyn-words-caret,
+.anwyn-words[data-anwyn-effect="type"] .anwyn-words-box::after {
+  position: absolute;
+  inset-block: 0.2em 0.14em;
+  width: max(2px, 0.045em);
+  border-radius: 1em;
+  background: var(--anwyn-words-caret);
+}
+.anwyn-words-caret {
+  inset-inline-start: 0;
+}
+.anwyn-words[data-anwyn-effect="type"] .anwyn-words-box::after {
+  content: "";
+  inset-inline-start: 100%;
+  animation: anwyn-words-blink 1.1s infinite;
+}
+.anwyn-words[data-anwyn-effect="type"] .anwyn-words-box[data-anwyn-playing]::after {
+  content: none;
+}
+/* Nothing more to type: it blinks a while, and goes. */
+.anwyn-words[data-anwyn-resting] .anwyn-words-box::after {
+  animation-iteration-count: 3;
+  animation-fill-mode: forwards;
+}
+@keyframes anwyn-words-blink {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── The marker ── */
+.anwyn-words-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+}
+/* Behind the letters: over the ground of the page, under its text. */
+.anwyn-words[data-anwyn-effect="mark"] .anwyn-words-layer {
+  z-index: -1;
+}
+.anwyn-words-ink {
+  fill: var(--anwyn-words-pen);
+  fill-opacity: 0.86;
+  mix-blend-mode: multiply;
+  @variant anwyn-dark {
+    mix-blend-mode: normal;
+  }
+}
+.anwyn-words-mark[data-anwyn-mark="over"] .anwyn-words-ink {
+  fill: var(--anwyn-words-highlighter);
+}
+
+/* ── The wheels ── */
+.anwyn-words-wheel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2em;
+  --anwyn-words-dim: calc(1 - var(--anwyn-words-soft, 0));
+  mask-image: linear-gradient(
+    rgb(0 0 0 / var(--anwyn-words-dim)) 4%,
+    #000 34%,
+    #000 72%,
+    rgb(0 0 0 / var(--anwyn-words-dim)) 98%
+  );
+}
+.anwyn-words-wheel > .anwyn-words-glyph {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-words[data-anwyn-effect="type"] .anwyn-words-box::after {
+    content: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-words-cell {
+    color: CanvasText;
+    border: 1px solid;
+  }
+  .anwyn-words-chosen,
+  .anwyn-words-caret,
+  .anwyn-words[data-anwyn-effect="type"] .anwyn-words-box::after {
+    background: Highlight;
+  }
+}
+@media print {
+  .anwyn-words-cell {
+    print-color-adjust: exact;
+  }
+}
