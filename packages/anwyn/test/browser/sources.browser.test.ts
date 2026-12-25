@@ -79,6 +79,7 @@ describe("sources in a real browser", () => {
   it("keeps lines evenly apart, and its panel in a narrow window, right to left too", async () => {
     const { page } = await open({ width: 260, dir: "rtl", down: 330 }, true);
     await page.setViewportSize({ width: 320, height: 480 });
+    await page.addStyleTag({ content: "#stage { max-width: 100% }" });
     const height = await page.locator("[data-text]").evaluate((el: HTMLElement) => el.offsetHeight);
     assert.equal(height % 24, 0);
     // No number stands alone at the start of a line.
