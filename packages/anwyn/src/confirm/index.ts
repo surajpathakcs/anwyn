@@ -1,3 +1,5 @@
 "use client";
 
-export { Confirmer, confirm } from "./confirm";
+export { Confirmer } from "./confirmer";
+export { confirm } from "./confirm";
+export type { ConfirmLabels, ConfirmerProps, ConfirmOptions } from "./types";

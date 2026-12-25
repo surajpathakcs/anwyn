@@ -1,0 +1,76 @@
+import { useRef, type ReactElement, type RefObject } from "react";
+import { flushSync } from "react-dom";
+import { useIsoLayoutEffect } from "../internal/ref";
+
+interface FieldProps {
+  id: string;
+  input: RefObject<HTMLInputElement | null>;
+  /** The form field it stands for. */
+  name: string | undefined;
+  label: string;
+  /** What the field reads. */
+  text: string;
+  required: boolean;
+  disabled: boolean;
+  invalid: boolean;
+  describedBy: string | undefined;
+  /** What the form is told is wrong, "" if nothing. */
+  fault: string;
+  onType: (text: string) => void;
+  /** Read what was typed. */
+  onCommit: () => void;
+  onOpen: () => void;
+  onInvalid: (message: string) => void;
+}
+
+/** The one typed time. The browser's own validation sees what is wrong with it. */
+export function Field(props: FieldProps): ReactElement {
+  const { input, fault, onCommit, onOpen } = props;
+  const message = useRef(fault);
+  useIsoLayoutEffect(() => {
+    message.current = fault;
+    input.current?.setCustomValidity(fault);
+  });
+
+  return (
+    <>
+      <input
+        ref={input}
+        id={props.id}
+        type="text"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder=" "
+        value={props.text}
+        data-anwyn-field={props.name}
+        required={props.required}
+        disabled={props.disabled}
+        aria-invalid={props.invalid || undefined}
+        aria-describedby={props.describedBy}
+        onChange={(event) => {
+          // Not judged until it's left, so a form doesn't complain of a time half typed.
+          event.currentTarget.setCustomValidity("");
+          props.onType(event.currentTarget.value);
+        }}
+        onBlur={onCommit}
+        onKeyDown={(event) => {
+          // Before the form it may send reads it.
+          if (event.key === "Enter") flushSync(onCommit);
+          else if (event.key === "ArrowDown") {
+            event.preventDefault();
+            flushSync(onCommit);
+            onOpen();
+          }
+        }}
+        onInvalid={(event) => {
+          event.preventDefault(); // the message goes under the field, in our own words
+          props.onInvalid(event.currentTarget.validationMessage);
+          // The browser tells every wrong field; only the first one takes the focus.
+          const first = event.currentTarget.form?.querySelector(":is(input, select, textarea):invalid");
+          if (first === event.currentTarget) event.currentTarget.focus();
+        }}
+      />
+      <label htmlFor={props.id}>{props.label}</label>
+    </>
+  );
+}

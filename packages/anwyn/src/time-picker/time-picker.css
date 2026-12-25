@@ -1,1 +1,413 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-time) {
+  --anwyn-time-colour: #262421;
+  --anwyn-time-quiet: #6a665e;
+  --anwyn-time-bed: rgb(38 36 33 / 0.065);
+  --anwyn-time-edge: rgb(38 36 33 / 0.16);
+  --anwyn-time-paper: #fdfcfa;
+  --anwyn-time-error: #a8452f;
+  --anwyn-time-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-time-colour: #eae7df;
+    --anwyn-time-quiet: #a19d94;
+    --anwyn-time-bed: rgb(234 231 223 / 0.09);
+    --anwyn-time-edge: rgb(234 231 223 / 0.2);
+    --anwyn-time-paper: #2a2926;
+    --anwyn-time-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-time {
+    width: 16em;
+    min-width: 0;
+    max-width: 100%;
+    /* Any smaller, and iPhones zoom in on the field. */
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--anwyn-time-colour);
+  }
+}
+.anwyn-time:focus-visible {
+  outline: 2px solid var(--anwyn-time-colour);
+  outline-offset: 2px;
+}
+
+/* The field */
+.anwyn-time-field {
+  position: relative;
+  height: 3.5em;
+  border-radius: var(--anwyn-time-radius);
+  background: var(--anwyn-time-bed);
+  box-shadow: inset 0 0 0 1px var(--anwyn-time-edge);
+  transition: box-shadow 200ms ease;
+}
+.anwyn-time-field:has(> input:focus) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-colour);
+}
+.anwyn-time-field:is([data-anwyn-invalid], :has(> input[aria-invalid="true"])) {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-error);
+}
+.anwyn-time-field:is([data-anwyn-disabled], :has(> input:disabled)) {
+  opacity: 0.5;
+}
+.anwyn-time-field > input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding-block: 1.5em 0.6em;
+  padding-inline: 1em 3.5em;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-time-field > input:disabled {
+  cursor: not-allowed;
+}
+.anwyn-time-field > label {
+  position: absolute;
+  inset-block-start: 1.05em;
+  inset-inline-start: 1em;
+  max-width: calc(100% - 4.5em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--anwyn-time-quiet);
+  pointer-events: none;
+  transform: translateY(-0.55em) scale(0.75);
+  transform-origin: 0 0;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-time-field > label:dir(rtl) {
+  transform-origin: 100% 0;
+}
+.anwyn-time-field > input:placeholder-shown:not(:focus) + label {
+  transform: none;
+}
+
+.anwyn-time-open,
+.anwyn-time-list > button,
+.anwyn-time-periods > button,
+.anwyn-time-done,
+.anwyn-time-close {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-time-open {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.375em;
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  margin-block: auto;
+  border-radius: calc(var(--anwyn-time-radius) - 0.375em);
+  color: var(--anwyn-time-quiet);
+}
+.anwyn-time-open:hover {
+  background: var(--anwyn-time-bed);
+  color: var(--anwyn-time-colour);
+}
+.anwyn-time-open:disabled {
+  background: none;
+  cursor: default;
+}
+.anwyn-time-open > svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-time :is(button, .anwyn-time-wheel):focus-visible {
+  outline: 2px solid var(--anwyn-time-colour);
+  outline-offset: -2px;
+}
+
+/* Beneath */
+.anwyn-time-message {
+  display: grid;
+  padding-inline: 1.142857em;
+  font-size: 0.875em;
+}
+.anwyn-time-message > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.anwyn-time-hint {
+  padding-block-start: 0.5em;
+  color: var(--anwyn-time-quiet);
+}
+.anwyn-time-hint[data-anwyn-away] {
+  opacity: 0;
+}
+.anwyn-time-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--anwyn-time-error);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 120ms ease,
+    visibility 0s 200ms;
+}
+.anwyn-time-error[data-anwyn-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms,
+    visibility 0s;
+}
+.anwyn-time-error > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.anwyn-time-error > div::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+
+/* The paper it opens on */
+.anwyn-time-pop {
+  position: fixed;
+  inset: var(--anwyn-time-y, 0) auto auto var(--anwyn-time-x, 0);
+  box-sizing: border-box;
+  width: 11em;
+  margin: 0;
+  padding: 0.375em;
+  border: 0;
+  overflow: hidden;
+  outline: none;
+  border-radius: calc(var(--anwyn-time-radius) + 0.25em);
+  background: var(--anwyn-time-paper);
+  color: var(--anwyn-time-colour);
+  font-size: 1em;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px var(--anwyn-time-bed),
+    0 0.125em 0.375em rgb(0 0 0 / 0.06),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.25);
+  transition:
+    opacity 180ms ease,
+    translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.5em;
+  }
+}
+.anwyn-time-pop[data-anwyn-above] {
+  @starting-style {
+    translate: 0 0.5em;
+  }
+}
+.anwyn-time-pop[data-anwyn-leaving] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 120ms;
+}
+.anwyn-time-list {
+  position: relative;
+  max-height: min(16em, var(--anwyn-time-room, 16em) - 0.75em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-time-list > button {
+  display: block;
+  width: 100%;
+  min-height: 2.5em;
+  border-radius: calc(var(--anwyn-time-radius) - 0.25em);
+}
+.anwyn-time-list > button:hover {
+  background: var(--anwyn-time-bed);
+}
+.anwyn-time-list > button[aria-selected="true"],
+.anwyn-time-periods > button[aria-pressed="true"],
+.anwyn-time-done {
+  background: var(--anwyn-time-colour);
+  color: var(--anwyn-time-paper);
+}
+.anwyn-time-list > button:focus-visible {
+  outline-color: var(--anwyn-time-quiet);
+}
+
+/* The sheet, and its wheels */
+.anwyn-time-pop[data-anwyn-sheet] {
+  --row: 2.75rem;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.3);
+  box-shadow: none;
+  translate: none;
+  transition: opacity 240ms ease;
+
+  @starting-style {
+    opacity: 0;
+    translate: none;
+  }
+}
+.anwyn-time-pop[data-anwyn-sheet]:popover-open {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+/* It takes no more presses, but those on it mustn't fall through to the page as it goes. */
+.anwyn-time-pop[data-anwyn-sheet][data-anwyn-leaving] {
+  pointer-events: auto;
+  translate: none;
+  transition-duration: 240ms;
+}
+.anwyn-time-sheet {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 0.75em 1em max(0.75em, env(safe-area-inset-bottom));
+  border-radius: 1.5em 1.5em 0 0;
+  background: var(--anwyn-time-paper);
+  transition: translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    translate: 0 100%;
+  }
+}
+[data-anwyn-leaving] > .anwyn-time-sheet {
+  translate: 0 100%;
+  transition-duration: 240ms;
+}
+.anwyn-time-wheels {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+/* The band the chosen time stands in. */
+.anwyn-time-wheels::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - var(--row) / 2);
+  height: var(--row);
+  border-radius: var(--anwyn-time-radius);
+  background: var(--anwyn-time-bed);
+}
+.anwyn-time-wheel {
+  position: relative;
+  width: 4em;
+  height: calc(var(--row) * 5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 35% 65%, transparent);
+  outline: none;
+}
+.anwyn-time-wheel::before,
+.anwyn-time-wheel::after {
+  content: "";
+  display: block;
+  height: calc(var(--row) * 2);
+}
+.anwyn-time-wheel > [role="option"] {
+  display: grid;
+  place-items: center;
+  height: var(--row);
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+.anwyn-time-periods {
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+  margin-block-start: 0.5em;
+}
+.anwyn-time-periods > button {
+  min-width: 5em;
+  min-height: 2.75rem;
+  border-radius: var(--anwyn-time-radius);
+  box-shadow: inset 0 0 0 1px var(--anwyn-time-edge);
+}
+.anwyn-time-periods > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.anwyn-time-done,
+.anwyn-time-close {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-block-start: 0.75em;
+  border-radius: var(--anwyn-time-radius);
+  font-weight: 500;
+}
+.anwyn-time-close {
+  margin-block-start: 0.375em;
+  background: var(--anwyn-time-bed);
+}
+
+@media (pointer: coarse) {
+  .anwyn-time-field {
+    min-height: 44px;
+  }
+  .anwyn-time-open {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .anwyn-time-list > button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-time *,
+  .anwyn-time-pop,
+  .anwyn-time-sheet {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-time-field,
+  .anwyn-time-pop:not([data-anwyn-sheet]),
+  .anwyn-time-sheet,
+  .anwyn-time-wheels::before {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-time-list > button[aria-selected="true"],
+  .anwyn-time-periods > button[aria-pressed="true"],
+  .anwyn-time-done {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

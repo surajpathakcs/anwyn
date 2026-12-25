@@ -1,1 +1,229 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-copy) {
+  --anwyn-copy-colour: #262421;
+  --anwyn-copy-quiet: #6a665e;
+  --anwyn-copy-bed: rgb(38 36 33 / 0.065);
+  --anwyn-copy-paper: #fdfcfa;
+  --anwyn-copy-success: #3f6b4f;
+  --anwyn-copy-error: #a8452f;
+  --anwyn-copy-radius: 0.875em;
+
+  @variant anwyn-dark {
+    --anwyn-copy-colour: #eae7df;
+    --anwyn-copy-quiet: #a19d94;
+    --anwyn-copy-bed: rgb(234 231 223 / 0.09);
+    --anwyn-copy-paper: #2a2926;
+    --anwyn-copy-success: #8fbf9c;
+    --anwyn-copy-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--anwyn-copy-colour);
+    line-height: 1.4;
+  }
+  .anwyn-copy[data-anwyn-shows] {
+    gap: 0.5em;
+    flex-wrap: nowrap;
+    padding: 0.25em;
+    padding-inline-start: 1em;
+    border-radius: var(--anwyn-copy-radius);
+    background: var(--anwyn-copy-bed);
+  }
+}
+.anwyn-copy-value {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-copy-value > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.anwyn-copy-value > span + span {
+  flex: none;
+}
+.anwyn-copy-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: 2.75em;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0 0.75em;
+  border: 0;
+  border-radius: calc(var(--anwyn-copy-radius) - 0.25em);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-copy-button:hover {
+  background: var(--anwyn-copy-bed);
+}
+.anwyn-copy-button:active {
+  scale: 0.95;
+}
+.anwyn-copy-button:focus-visible {
+  outline: 2px solid var(--anwyn-copy-colour);
+  outline-offset: -2px;
+}
+.anwyn-copy-button > svg {
+  width: 1.25em;
+  height: 1.25em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-copy-button > svg > rect {
+  transition:
+    translate 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease 80ms;
+}
+/* The front sheet is paper: the one behind doesn't show through it. */
+.anwyn-copy-front {
+  fill: var(--anwyn-copy-paper);
+}
+.anwyn-copy-button[aria-busy="true"] > svg > rect {
+  animation: anwyn-copy-wait 900ms ease-in-out infinite alternate;
+}
+@keyframes anwyn-copy-wait {
+  to {
+    opacity: 0.3;
+  }
+}
+.anwyn-copy-tick {
+  stroke: var(--anwyn-copy-success);
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    stroke-dashoffset 0s 120ms;
+}
+/* The sheets slide together, and the tick is drawn where they were. */
+[data-anwyn-state="done"] .anwyn-copy-back {
+  translate: -2px 2px;
+  opacity: 0;
+}
+[data-anwyn-state="done"] .anwyn-copy-front {
+  translate: 2px -2px;
+  opacity: 0;
+}
+[data-anwyn-state="done"] .anwyn-copy-tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 60ms ease 140ms,
+    stroke-dashoffset 320ms cubic-bezier(0.5, 0, 0.2, 1) 140ms;
+}
+.anwyn-copy-words {
+  display: grid;
+  justify-items: start;
+}
+.anwyn-copy-words > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms ease,
+    translate 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-copy-words > span[aria-hidden] {
+  visibility: hidden;
+  opacity: 0;
+}
+.anwyn-copy-words > span:first-child[aria-hidden] {
+  translate: 0 -0.5em;
+}
+.anwyn-copy-words > span:last-child[aria-hidden] {
+  translate: 0 0.5em;
+}
+.anwyn-copy-missing {
+  padding-inline: 0.75em;
+  color: var(--anwyn-copy-error);
+  font-size: 0.875em;
+}
+.anwyn-copy-selected {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(18em, 100vw - 1rem);
+  margin: 0;
+  padding: 0.75em;
+  border: 0;
+  border-radius: var(--anwyn-copy-radius);
+  background: var(--anwyn-copy-paper);
+  color: var(--anwyn-copy-colour);
+  text-align: start;
+  box-shadow:
+    0 0 0 1px var(--anwyn-copy-bed),
+    0 1em 2.5em -0.5em rgb(0 0 0 / 0.25);
+}
+.anwyn-copy-selected > label {
+  display: block;
+  margin-block-end: 0.5em;
+  font-size: 0.875em;
+}
+.anwyn-copy-selected > textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.5em 0.625em;
+  border: 0;
+  border-radius: 0.5em;
+  background: var(--anwyn-copy-bed);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+  word-break: break-all;
+}
+.anwyn-copy-selected > textarea:focus {
+  outline: 2px solid var(--anwyn-copy-colour);
+}
+
+@media (pointer: coarse) {
+  .anwyn-copy-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-copy * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-copy[data-anwyn-shows],
+  .anwyn-copy-selected {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-copy-tick {
+    stroke: CanvasText;
+  }
+  .anwyn-copy-front {
+    fill: Canvas;
+  }
+}

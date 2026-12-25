@@ -592,19 +592,40 @@ import "anwyn/questions.css";
 
 ### Time picker
 
-Type it any way you like, or turn it with a finger.
+A time of day: typed any way (`2.30pm`, `1430`, `noon`), picked from a list, or on a phone turned on two wheels. The value is `"14:30"`, and it works in a form like any field.
+
+```tsx
+import { TimePicker } from "anwyn/time-picker";
+import "anwyn/time-picker.css";
+
+<TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/time-picker)
 
 ### Confirm
 
-Ask before something that can't be undone, in one line of code.
+Ask before something that can't be undone, in one line. Put `<Confirmer />` in the page once. It can wait for your request, says why if it fails, and can ask for a word to be typed first.
+
+```tsx
+import { confirm, Confirmer } from "anwyn/confirm";
+import "anwyn/confirm.css";
+
+if (await confirm({ title: "Delete the loft?", action: "Delete", danger: true })) remove();
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/confirm)
 
 ### Copy button
 
-You see that it was copied, and what.
+A button that copies, and shows that it has: two sheets become a tick, without changing width. The value can be fetched on press. When the browser won't copy, the text is laid out already selected.
+
+```tsx
+import { Copy } from "anwyn/copy";
+import "anwyn/copy.css";
+
+<Copy value="https://house.example/loft" shows />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/copy)
 
@@ -1565,32 +1586,6 @@ import "anwyn/anatomy.css";
 ```
 
 [Props and options →](https://anwyn.surajpathak.com/anatomy)
-
-### Time picker
-
-A time of day: typed any way (`2.30pm`, `1430`, `noon`), picked from a list, or on a phone turned on two wheels. The value is `"14:30"`, and it works in a form like any field.
-
-```tsx
-import { TimePicker } from "anwyn/time-picker";
-import "anwyn/time-picker.css";
-
-<TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />;
-```
-
-[Props, styling and accessibility →](https://anwyn.surajpathak.com/time-picker)
-
-### Confirm
-
-Ask before something that can't be undone, in one line. Put `<Confirmer />` in the page once. It can wait for your request, says why if it fails, and can ask for a word to be typed first.
-
-```tsx
-import { confirm, Confirmer } from "anwyn/confirm";
-import "anwyn/confirm.css";
-
-if (await confirm({ title: "Delete the loft?", action: "Delete", danger: true })) remove();
-```
-
-[Props, styling and accessibility →](https://anwyn.surajpathak.com/confirm)
 
 ## Styles
 
