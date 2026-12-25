@@ -1,0 +1,25 @@
+import type { EditorLabels } from "./types";
+
+export const words: EditorLabels = {
+  tools: (label) => `${label}, tools`,
+  bold: "Bold",
+  italic: "Italic",
+  underline: "Underline",
+  strike: "Strikethrough",
+  code: "Code",
+  heading: "Heading",
+  subheading: "Small heading",
+  bullets: "Bulleted list",
+  numbers: "Numbered list",
+  quote: "Quote",
+  codeblock: "Code block",
+  undo: "Undo",
+  redo: "Redo",
+  link: "Link",
+  address: "Address",
+  save: "Save",
+  edit: "Edit",
+  unlink: "Remove link",
+  wrong: "That isn't an address.",
+  full: "There was no room for all of it.",
+};

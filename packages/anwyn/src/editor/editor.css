@@ -1,1 +1,115 @@
 @import "../internal/theme.css";
+@import "./writing.css";
+@import "./tools.css";
+@import "./link.css";
+@import "./message.css";
+
+/* How far the outline has been drawn. Registered, so it can move. */
+@property --anwyn-editor-reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+:where(.anwyn-editor) {
+  --anwyn-editor-colour: #262421;
+  --anwyn-editor-quiet: #6a665e;
+  --anwyn-editor-bed: rgb(38 36 33 / 0.04);
+  --anwyn-editor-fill: rgb(38 36 33 / 0.1);
+  --anwyn-editor-edge: rgb(38 36 33 / 0.16);
+  --anwyn-editor-paper: #fbfaf6;
+  --anwyn-editor-accent: #4a6b52;
+  --anwyn-editor-error: #a8452f;
+  --anwyn-editor-radius: 0.875em;
+  /* The least and the most height of the text. More than that scrolls. */
+  --anwyn-editor-min: 9em;
+  --anwyn-editor-max: none;
+  /* Where the tools stop as the page scrolls: beneath a header of yours, say. */
+  --anwyn-editor-top: 0px;
+
+  @variant anwyn-dark {
+    --anwyn-editor-colour: #eae7df;
+    --anwyn-editor-quiet: #a19d94;
+    --anwyn-editor-bed: rgb(234 231 223 / 0.05);
+    --anwyn-editor-fill: rgb(234 231 223 / 0.15);
+    --anwyn-editor-edge: rgb(234 231 223 / 0.2);
+    --anwyn-editor-paper: #262421;
+    --anwyn-editor-accent: #a3c2a8;
+    --anwyn-editor-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-editor {
+    min-width: 0;
+    /* Any smaller, and iPhones zoom in on the field. */
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--anwyn-editor-colour);
+  }
+}
+
+.anwyn-editor-box {
+  position: relative;
+  border-radius: var(--anwyn-editor-radius);
+  background: linear-gradient(var(--anwyn-editor-bed) 0 0) var(--anwyn-editor-paper);
+  box-shadow: inset 0 0 0 1px var(--anwyn-editor-edge);
+}
+.anwyn-editor-box[data-anwyn-disabled] {
+  opacity: 0.5;
+}
+.anwyn-editor-label {
+  padding: 0.8em 1.333em 0.2em;
+  font-size: 0.75em;
+  line-height: 1.4;
+  color: var(--anwyn-editor-quiet);
+  cursor: default;
+}
+
+/* The outline, once the text or one of its tools has the focus */
+.anwyn-editor-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--anwyn-editor-radius);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-editor-colour);
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle farthest-corner at 50% 50%,
+    #000 calc(var(--anwyn-editor-reach) - 20%),
+    transparent var(--anwyn-editor-reach)
+  );
+  transition:
+    opacity 140ms ease,
+    --anwyn-editor-reach 0s 140ms;
+}
+.anwyn-editor-box:has(> .anwyn-editor-text:focus) > .anwyn-editor-ring {
+  --anwyn-editor-reach: 121%;
+  opacity: 1;
+  transition:
+    opacity 60ms ease,
+    --anwyn-editor-reach 480ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-editor-box[data-anwyn-invalid] {
+  --anwyn-editor-edge: var(--anwyn-editor-error);
+}
+.anwyn-editor-box[data-anwyn-invalid] > .anwyn-editor-ring {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-editor-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-editor * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-editor-box {
+    outline: 1px solid FieldText;
+    outline-offset: -1px;
+  }
+  .anwyn-editor-ring {
+    box-sizing: border-box;
+    border: 3px solid Highlight;
+    mask-image: none;
+  }
+}

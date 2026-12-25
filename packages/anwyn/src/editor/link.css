@@ -1,0 +1,119 @@
+/* The link under the caret, or the field for its address */
+.anwyn-editor-link[popover] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 16px));
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  overflow: visible;
+  background: var(--anwyn-editor-paper);
+  color: var(--anwyn-editor-colour);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  box-shadow:
+    0 0 0 1px var(--anwyn-editor-edge),
+    0 0.5rem 1.5rem -0.5rem rgb(20 18 14 / 0.3);
+  opacity: 1;
+  transition: opacity 120ms ease;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-editor-link:popover-open {
+  display: flex;
+}
+.anwyn-editor-link > a {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 14rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--anwyn-editor-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.anwyn-editor-link > input {
+  box-sizing: border-box;
+  flex: 1 1 13rem;
+  min-width: 0;
+  height: 2.125rem;
+  margin: 0;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 0.5rem;
+  appearance: none;
+  background: none;
+  color: inherit;
+  /* Any smaller, and iPhones zoom in on the field. */
+  font: inherit;
+  font-size: 1rem;
+}
+.anwyn-editor-link > input::placeholder {
+  color: var(--anwyn-editor-quiet);
+  opacity: 1;
+}
+.anwyn-editor-link > button {
+  flex: none;
+  height: 2.125rem;
+  margin: 0;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-editor-link > :is(a, button, input) {
+  outline: none;
+}
+.anwyn-editor-link > :is(a, button, input):focus-visible {
+  box-shadow: 0 0 0 2px var(--anwyn-editor-colour);
+}
+.anwyn-editor-link > input[aria-invalid] {
+  box-shadow: 0 0 0 2px var(--anwyn-editor-error);
+}
+.anwyn-editor-link > p {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0.125rem 0.6rem 0.25rem;
+  color: var(--anwyn-editor-error);
+}
+.anwyn-editor-link > p:empty {
+  display: none;
+}
+@media (hover: hover) {
+  .anwyn-editor-link > button:hover {
+    background: var(--anwyn-editor-fill);
+  }
+}
+@media (pointer: coarse) {
+  .anwyn-editor-link > :is(a, button, input) {
+    height: 2.75rem;
+  }
+  .anwyn-editor-link > a {
+    box-sizing: border-box;
+    padding-block: 0.75rem;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-editor-link[popover] {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-editor-link > :is(a, button, input):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,155 @@
+.anwyn-editor-tools {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--anwyn-editor-colour);
+}
+.anwyn-editor-group {
+  display: flex;
+  gap: 1px;
+}
+/* Its seat goes along with the page, and the tools with it, as long as there's text beneath them. */
+.anwyn-editor-seat[data-anwyn-stand="top"] {
+  position: sticky;
+  inset-block-start: var(--anwyn-editor-top);
+  z-index: 1;
+}
+.anwyn-editor-tools[data-anwyn-stand="row"] {
+  margin: 1px;
+  padding: 0.25rem 0.625rem 0.375rem;
+  /* The bed of the field over its paper, so that the text is hidden as it passes. */
+  background: linear-gradient(var(--anwyn-editor-bed) 0 0) var(--anwyn-editor-paper);
+  box-shadow: 0 1px 0 var(--anwyn-editor-edge);
+}
+
+.anwyn-editor-tools button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease;
+}
+.anwyn-editor-tools svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.anwyn-editor-tools [aria-pressed="true"] {
+  background: var(--anwyn-editor-fill);
+  color: var(--anwyn-editor-accent);
+}
+.anwyn-editor-tools button:is(:disabled, [aria-disabled="true"]) {
+  color: color-mix(in srgb, var(--anwyn-editor-quiet) 55%, transparent);
+  cursor: default;
+}
+.anwyn-editor-tools button:focus-visible {
+  box-shadow: 0 0 0 2px var(--anwyn-editor-colour);
+}
+@media (hover: hover) {
+  .anwyn-editor-tools button:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]):hover {
+    background: var(--anwyn-editor-bed);
+  }
+}
+/* From right to left, what goes back points the other way. */
+.anwyn-editor-tools:dir(rtl) .anwyn-editor-group:last-child svg {
+  scale: -1 1;
+}
+
+/* In the top layer: over a selection, or above the keyboard */
+.anwyn-editor-tools[popover] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  background: var(--anwyn-editor-paper);
+}
+.anwyn-editor-tools[popover]:not(:popover-open) {
+  display: none;
+}
+.anwyn-editor-tools[data-anwyn-stand="bubble"] {
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--anwyn-editor-edge),
+    0 0.5rem 1.5rem -0.5rem rgb(20 18 14 / 0.3);
+  opacity: 1;
+  transition: opacity 120ms ease;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+/* One row, that a finger pushes along */
+.anwyn-editor-tools[data-anwyn-stand="dock"] {
+  flex-wrap: nowrap;
+  max-width: none;
+  padding: 0.125rem 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  box-shadow: 0 -1px 0 var(--anwyn-editor-edge);
+}
+.anwyn-editor-tools[data-anwyn-stand="dock"][data-anwyn-more]::after {
+  content: "";
+  position: sticky;
+  inset-inline-end: -0.5rem;
+  flex: none;
+  width: 2.5rem;
+  margin-inline: -3.25rem -0.5rem;
+  background: linear-gradient(to left, var(--anwyn-editor-paper) 20%, transparent);
+  pointer-events: none;
+}
+.anwyn-editor-tools[data-anwyn-stand="dock"][data-anwyn-more]:dir(rtl)::after {
+  background: linear-gradient(to right, var(--anwyn-editor-paper) 20%, transparent);
+}
+@media (pointer: coarse) {
+  /* On a phone they come with the keyboard, and stand above it. */
+  .anwyn-editor-tools[data-anwyn-stand="row"] {
+    display: none;
+  }
+  .anwyn-editor-tools {
+    row-gap: 0;
+  }
+  .anwyn-editor-tools button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-editor-tools {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-editor-tools [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .anwyn-editor-tools button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+  }
+  .anwyn-editor-tools button:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
