@@ -55,7 +55,10 @@ function rangeOf(layer: HTMLElement, start: number, end: number): Range | null {
   return range;
 }
 
-/** Another font, or a space at the end of a line, has a box to itself. This makes one of all that touch. */
+/**
+ * Another font, or a space at the end of a line, has a box to itself. This makes one of all that touch, or nearly do:
+ * Safari leaves out what `word-spacing` adds.
+ */
 function linesOf(boxes: Iterable<Box> = []): Box[] {
   const lines: Box[] = [];
   for (const { left, top, width, height } of boxes) {
@@ -63,8 +66,8 @@ function linesOf(boxes: Iterable<Box> = []): Box[] {
     const isBeside =
       last !== undefined &&
       Math.abs(top + height / 2 - last.top - last.height / 2) < last.height / 2 &&
-      left <= last.left + last.width + 1 &&
-      last.left <= left + width + 1;
+      left <= last.left + last.width + height / 2 &&
+      last.left <= left + width + height / 2;
     if (!isBeside) {
       lines.push({ left, top, width, height });
       continue;

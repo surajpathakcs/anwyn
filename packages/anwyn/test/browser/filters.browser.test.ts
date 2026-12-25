@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Locator, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { engine, eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 type Given = [field: string, is: string, value: unknown];
@@ -136,6 +136,8 @@ describe("filters in a real browser", () => {
     const second = await open({ value: filters(ROOM, GUEST) });
     await button(second.page, "Clear").dblclick();
     await valueIs(second.page);
+    // Safari gives a button that's pressed with the mouse no focus.
+    if (engine === "webkit") await button(second.page, "Undo").focus();
     await focusIs(second.page, "Undo");
     await second.page.keyboard.press("Enter");
     await valueIs(second.page, ROOM, GUEST);

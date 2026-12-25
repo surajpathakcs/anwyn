@@ -95,12 +95,20 @@ export class Keeper extends Component<KeeperProps> {
       el.scrollTop = 0;
       return;
     }
-    el.scrollTop = wanted;
+    this.scroll(wanted);
     // Twice, because a list that may still grow takes some of the room for itself.
     for (let i = 0; i < 3 && wanted - el.scrollTop > 0.5; i++) {
       this.set("tail", this.room.tail + wanted - el.scrollTop);
-      el.scrollTop = wanted;
+      this.scroll(wanted);
     }
+  }
+
+  /** Safari scrolls by whole pixels, and cuts off the rest instead of rounding it. */
+  private scroll(to: number): void {
+    const el = this.props.scroller.current;
+    if (!el) return;
+    el.scrollTop = to;
+    if (Math.abs(el.scrollTop - to) > 0.5) el.scrollTop = Math.round(to);
   }
 
   private set(which: "lead" | "tail", size: number): void {

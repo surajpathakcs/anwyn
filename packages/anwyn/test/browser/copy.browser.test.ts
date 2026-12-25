@@ -87,7 +87,8 @@ describe("copy in a real browser", () => {
       document.execCommand = () => false;
     });
     await mount(page, "copy", { dir: "rtl" });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    // Safari counts the unseen words for screen readers, a pixel wide, at the right of what runs right to left.
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const pill = await piece(page, "link").boundingBox();
     assert.ok(pill && pill.x >= 0 && pill.x + pill.width <= 320.5, JSON.stringify(pill));
     const button = piece(page, "link").getByRole("button");

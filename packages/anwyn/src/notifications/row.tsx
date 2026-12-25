@@ -44,9 +44,15 @@ export function Row({ entry, id, index, size, current, unread, removed, spread, 
     if (own && own !== link.current) return;
     // A press that has selected words was for the words.
     if (!own && String(window.getSelection() ?? "") !== "") return;
-    // The link is pressed instead, with the same keys held: a new tab stays a new tab. It comes back here to be read.
-    if (!own && link.current) link.current.dispatchEvent(new window.MouseEvent("click", event.nativeEvent));
-    else if (unread) props.onRead();
+    // Safari leaves out the keys held when it's code that presses a link, and would open it here.
+    const apart = event.metaKey || event.ctrlKey || event.shiftKey;
+    if (!own && link.current && apart) window.open(link.current.href, "_blank", "noopener");
+    // The link is pressed instead. It comes back here to be read.
+    else if (!own && link.current) {
+      link.current.click();
+      return;
+    }
+    if (unread) props.onRead();
   };
 
   return (

@@ -69,7 +69,7 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
   const asked = useRef<{ text: string; caret: number } | null>(null);
   /** The name being written now. */
   const adding = useRef<Placed | null>(null);
-  const coming = useRef<{ names: readonly Placed[]; text: string } | null>(null);
+  const coming = useRef<{ names: readonly Placed[]; text: string; isLate?: boolean } | null>(null);
   const [unfit, setUnfit] = useState<string | null>(null);
   const now = useLatest({ note, defaultValue, triggers, onValueChange });
 
@@ -96,7 +96,10 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
     }
     let next = old ?? apply(was, edit);
     if (adding.current) next = mention(next, adding.current);
-    if (coming.current && (inputType === "insertFromPaste" || inputType === "insertFromDrop")) {
+    if (
+      coming.current &&
+      (coming.current.isLate || inputType === "insertFromPaste" || inputType === "insertFromDrop")
+    ) {
       const { names, text } = coming.current;
       // What was dropped is left selected, and what was pasted has the caret after it.
       const from = el.selectionEnd - text.length;
@@ -110,7 +113,8 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
     }
     setUnfit(null);
     if (!old) past.add(was, next);
-    asked.current = { text: next.text, caret: el.selectionStart };
+    // Dragged away from here: the browser is about to put it down, and the selection says where.
+    asked.current = inputType === "deleteByDrag" ? null : { text: next.text, caret: el.selectionStart };
     ask([write(next, triggers)]);
     set(next);
     return next;
@@ -148,13 +152,26 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
       event.preventDefault();
       el.setSelectionRange(name.start, name.end);
     };
+    // Safari takes what's dragged from the other field, says that it's here, and it isn't. React doesn't hear of that.
+    const onInput = (event: Event): void => {
+      const lost = coming.current;
+      if (!lost || (event as InputEvent).inputType !== "insertFromDrop" || el.value !== now.current.note.text) return;
+      lost.isLate = true;
+      const [start, end] = stood.current;
+      setTimeout(() => {
+        typeOver(el, start, end, lost.text);
+        el.setSelectionRange(start, start + lost.text.length);
+      });
+    };
     const onReset = (event: Event): void => {
       if (event.target === el.form && !event.defaultPrevented) reset.current();
     };
     el.addEventListener("beforeinput", onBefore);
+    el.addEventListener("input", onInput);
     document.addEventListener("reset", onReset);
     return () => {
       el.removeEventListener("beforeinput", onBefore);
+      el.removeEventListener("input", onInput);
       document.removeEventListener("reset", onReset);
     };
   }, [area, now, reset]);
@@ -165,7 +182,7 @@ export function useNote({ area, value: given, defaultValue = "", onValueChange, 
     take,
     unfit,
     expect: (names, text) => {
-      coming.current = names.length > 0 ? { names, text } : null;
+      coming.current = text ? { names, text } : null;
     },
     put: (start, end, { trigger, id, name }) => {
       const el = area.current;

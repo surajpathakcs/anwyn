@@ -111,22 +111,29 @@ describe("Notifications", () => {
     assert.equal(screen.getByRole("status").textContent, "2 new");
   });
 
-  it("presses the link for a press on the words, with the same keys, and reads once", () => {
+  it("opens the link for a press on the words, beside the page with a key held, and reads once", () => {
     const asked: string[][] = [];
-    const keys: boolean[] = [];
+    let pressed = 0;
+    const opened: unknown[] = [];
+    const open = window.open.bind(window);
+    window.open = (...args) => (opened.push(...args.slice(0, 2).map(String)), null);
     render(
       <Notifications
-        items={[note("a", { text: "words", href: "#a" })]}
+        items={[note("a", { text: "words", href: "#a" }), note("b", { text: "others", href: "#b" })]}
         onRead={(ids) => void asked.push(ids)}
         onClick={(event) => {
           event.preventDefault();
-          if ((event.target as Element).matches("a")) keys.push(event.ctrlKey);
+          if ((event.target as Element).matches("a")) pressed++;
         }}
       />,
     );
-    act(() => void fireEvent.click(screen.getByText("words"), { ctrlKey: true }));
-    assert.deepEqual(keys, [true]);
-    assert.deepEqual(asked, [["a"]]);
+    act(() => void fireEvent.click(screen.getByText("words"), { metaKey: true }));
+    window.open = open;
+    assert.deepEqual([pressed, opened.length, opened[1]], [0, 2, "_blank"]);
+    assert.match(String(opened[0]), /#a$/);
+    act(() => void fireEvent.click(screen.getByText("others")));
+    assert.equal(pressed, 1);
+    assert.deepEqual(asked, [["a"], ["b"]]);
   });
 
   it("reads by the dot and all at once, and takes it back when refused", async () => {

@@ -1,5 +1,6 @@
 import { useRef, type ReactElement, type RefObject } from "react";
 import { followAnchor, viewSize } from "../internal/follow-anchor";
+import { watchOutside } from "../internal/outside";
 import { place } from "../internal/place";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 
@@ -45,6 +46,17 @@ export function Selected({ id, text, words, button, onClose }: SelectedProps): R
     area.current?.select();
     return stop;
   }, [button, text]);
+
+  // A finger on the bare page takes no focus away on an iPhone.
+  useIsoLayoutEffect(
+    () =>
+      watchOutside({
+        inside: () => [ref.current, button.current],
+        onLeave: () => area.current?.blur(),
+        onEscape: () => undefined,
+      }),
+    [button],
+  );
 
   // Taken away from around the focus, as when the value changes: the button has it.
   useIsoLayoutEffect(() => {
