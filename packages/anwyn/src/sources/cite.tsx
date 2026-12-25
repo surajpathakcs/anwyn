@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
+import { useRef, useState, type FocusEvent, type KeyboardEvent, type ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
@@ -25,7 +25,10 @@ export function Cite({ id, ids = id === undefined ? [] : [id], ref, className, .
   const button = useRef<HTMLButtonElement>(null);
   const shell = useRef<HTMLSpanElement>(null);
   const setButton = useMergedRefs(ref, button);
-  const [at, setAt] = useState(0);
+  /** The source shown, by id: numbers that stream in before it move it along. */
+  const [picked, setPicked] = useState<string>();
+  /** The focus is in here. React doesn't hear the blur of what it takes out itself. */
+  const held = useRef(false);
   const panel = usePanel(button, shell, store);
 
   useOrder(store);
@@ -44,9 +47,32 @@ export function Cite({ id, ids = id === undefined ? [] : [id], ref, className, .
   }, [store, key]);
 
   const isLit = useLit(store, "list", [...known.keys()]);
-  if (!around || numbered.length === 0)
+  const isGone = !around || numbered.length === 0;
+  const shown = Math.max(
+    0,
+    numbered.findIndex((source) => source.id === picked),
+  );
+  if (panel.isHere && !isGone && picked !== numbered[shown].id) setPicked(numbered[shown].id);
+
+  // The source was taken away: the focus stays where the number was, and comes back with it.
+  useIsoLayoutEffect(() => {
+    if (isGone && panel.isOpen) panel.close();
+    if (isGone && held.current && document.activeElement === document.body)
+      mark.current?.focus({ preventScroll: true });
+    else if (!isGone && document.activeElement === mark.current) button.current?.focus({ preventScroll: true });
+  });
+  const hold = {
+    onFocus: () => {
+      held.current = true;
+    },
+    onBlur: (event: FocusEvent) => {
+      if (document.activeElement !== event.target) held.current = false;
+    },
+  };
+
+  if (isGone)
     return (
-      <span className="anwyn-sources-mark">
+      <span ref={mark} className="anwyn-sources-mark" tabIndex={-1} {...hold}>
         <span className="anwyn-sources-missing" aria-hidden="true" />
         <span style={srOnly}>({around?.labels.missing ?? "Source not found"})</span>
       </span>
@@ -54,10 +80,9 @@ export function Cite({ id, ids = id === undefined ? [] : [id], ref, className, .
 
   const { labels } = around;
   const count = numbered.length;
-  const shown = Math.min(at, count - 1);
   const numbers = sayNumbers(numbered.map((source) => order.indexOf(source.id) + 1));
   const titles = numbered.map((source) => source.title);
-  const turn = (by: number): void => setAt(Math.min(count - 1, Math.max(0, shown + by)));
+  const turn = (by: number): void => setPicked(numbered[Math.min(count - 1, Math.max(0, shown + by))].id);
   const point = (on: boolean): void => store?.light("text", on ? [...known.keys()] : []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
@@ -82,8 +107,14 @@ export function Cite({ id, ids = id === undefined ? [] : [id], ref, className, .
         point(false);
         panel.out();
       }}
-      onFocus={() => point(true)}
-      onBlur={() => point(false)}
+      onFocus={() => {
+        hold.onFocus();
+        point(true);
+      }}
+      onBlur={(event) => {
+        hold.onBlur(event);
+        point(false);
+      }}
       onKeyDown={onKeyDown}
     >
       {/* Holds the number to the word before it: only a space that never breaks does, before a button. */}

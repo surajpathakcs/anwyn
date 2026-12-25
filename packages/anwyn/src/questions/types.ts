@@ -49,6 +49,10 @@ export interface QuestionsLabels {
   sent?: string;
   /** When `onDone` rejects. */
   lost?: string;
+  /** When `onDone` has said nothing for some seconds. */
+  slow?: string;
+  /** In place of `send` then. */
+  again?: string;
 }
 
 /** Each question's id, with the values chosen. Own words come last, as they were written. */

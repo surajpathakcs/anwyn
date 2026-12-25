@@ -38,6 +38,8 @@ export interface TraceLabels {
   refused?: string;
   /** When the answer didn't get through. */
   lost?: string;
+  /** When `onDecide` has said nothing for some seconds. The buttons work again. */
+  slow?: string;
   /** Read out after a step's title. */
   states?: Partial<Record<TraceState, string>>;
 }
@@ -57,7 +59,10 @@ export interface TraceProps extends Omit<ComponentPropsWithRef<"div">, "children
   defaultOpen?: boolean;
   /** Called when it's opened or closed, also by a step that asks. */
   onOpenChange?: (open: boolean) => void;
-  /** The reader's answer to a step that asks. If it returns a promise that rejects, the buttons come back. */
+  /**
+   * The reader's answer to a step that asks. If it returns a promise that rejects, the buttons come back.
+   * Without it there are no buttons. A step whose title or input changes is asked about again.
+   */
   onDecide?: ((id: string, allow: boolean) => void) | ((id: string, allow: boolean) => Promise<unknown>);
   /** The name of the whole for screen readers. Default "Steps". */
   label?: string;

@@ -1,11 +1,16 @@
 // Where the reader is, what they've answered, and sending it.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useIsoLayoutEffect } from "../internal/ref";
 import { allAnswers, isMissing, type Book } from "./answers";
 import type { Question, QuestionsProps } from "./types";
 
 /** After the last question. */
 const END = -1;
-export type Stage = "open" | "sending" | "sent" | "lost";
+/** A new view takes no press on the way on for this long: it may be the second of two (ms). */
+const HOLD = 400;
+/** After this long without an answer, they may try again or go back (ms). */
+const SLOW = 8000;
+export type Stage = "open" | "sending" | "slow" | "sent" | "lost";
 
 export interface QuestionsState {
   /** The question shown, or undefined at the end. */
@@ -22,6 +27,8 @@ export interface QuestionsState {
   /** Only one question, so there's nothing to sum up. */
   isOnly: boolean;
   canGoBack: boolean;
+  /** Just appeared, so a press now was meant for what stood there before. */
+  isNew: () => boolean;
   change: (next: (book: Book) => Book) => void;
   next: () => void;
   back: () => void;
@@ -49,10 +56,33 @@ export function useQuestions(
   const isOnly = items.length === 1;
   const isBusy = stage === "sending" || stage === "sent";
 
+  const view = item ? `question ${item.id}` : "end";
+
+  const seen = useRef(view);
+  const since = useRef(-Infinity);
+  useIsoLayoutEffect(() => {
+    if (seen.current === view) return;
+    seen.current = view;
+    since.current = performance.now();
+  }, [view]);
+  const isNew = (): boolean => performance.now() - since.current < HOLD;
+
+  /** Goes up when what's on its way is given up, or has arrived. */
+  const batch = useRef(0);
+  const tries = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  /** They went on to something else, so a late answer is about what they've left. */
+  const giveUp = (): void => {
+    batch.current += 1;
+    clearTimeout(timer.current);
+    if (stage === "lost" || stage === "slow") setStage("open");
+  };
+
   const go = (to: number, on: boolean): void => {
     before();
     setStuck(false);
-    if (stage === "lost") setStage("open");
+    giveUp();
     setWay(on ? "on" : "back");
     setAt(to === END ? { index: END } : { index: to, id: items[to].id });
   };
@@ -65,13 +95,24 @@ export function useQuestions(
       setStuck(true);
       return;
     }
+    const mine = batch.current;
+    const nth = ++tries.current;
     setStage("sending");
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStage("slow"), SLOW);
     try {
       await onDone(allAnswers(book, items));
     } catch {
+      // Only the latest try can say it was lost.
+      if (mine !== batch.current || nth !== tries.current) return;
+      clearTimeout(timer.current);
       setStage("lost");
       return;
     }
+    // Any try of the same answers may say they arrived, once.
+    if (mine !== batch.current) return;
+    batch.current += 1;
+    clearTimeout(timer.current);
     before();
     setAt({ index: END });
     setStage("sent");
@@ -80,20 +121,22 @@ export function useQuestions(
   return {
     item,
     index,
-    view: item ? `question ${item.id}` : "end",
+    view,
     way,
     book,
     stage,
     isStuck,
     isOnly,
     canGoBack: !isBusy && (item === undefined || index > 0),
+    isNew,
     change(next) {
       if (isBusy) return;
       setStuck(false);
+      giveUp();
       setBook(next);
     },
     next() {
-      if (isBusy) return;
+      if (isBusy || isNew()) return;
       if (item && isMissing(book, item)) setStuck(true);
       else if (item === undefined || isOnly) void send();
       else if (visiting.current || index === items.length - 1) {

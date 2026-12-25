@@ -48,7 +48,9 @@ import "anwyn/trace.css";
       <p className={p}>
         A step that is <C>asking</C> opens the story and shows two buttons. It never takes the focus, so nobody allows
         anything by typing. If <C>onDecide</C> returns a promise, it says <C>Allowed</C> once that has settled. If it
-        rejects, the buttons come back and it says so.
+        rejects, the buttons come back and it says so. If it says nothing for some seconds, the buttons work again.
+        Without
+        <C>onDecide</C> there are no buttons, and a step whose title or input changes is asked about anew.
       </p>
 
       <h2 className={h2}>Props</h2>

@@ -93,4 +93,17 @@ describe("sources in a real browser", () => {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true);
     await page.close();
   });
+
+  it("keeps the focus when its sources are taken away", async () => {
+    const { page, errors } = await open();
+    await chip(page, 0).focus();
+    await page.evaluate(() => window.dispatchEvent(new Event("drop-sources")));
+    await eventually(
+      () => page.evaluate(() => document.activeElement?.className === "anwyn-sources-mark"),
+      "the focus is where the number was",
+    );
+    await none(page);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
 });

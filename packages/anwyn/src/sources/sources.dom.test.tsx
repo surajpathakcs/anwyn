@@ -102,4 +102,34 @@ describe("Sources", () => {
     const view = render(<Cite id="a" />);
     assert.match(view.container.textContent, /Source not found/);
   });
+
+  it("goes on showing the source being read when an earlier number streams in", async () => {
+    const text = (early: boolean) => (
+      <Sources items={items}>
+        <p>
+          {early && <Cite id="c" />}
+          <Cite key="both" ids={["a", "c"]} />
+        </p>
+      </Sources>
+    );
+    const view = render(text(false));
+    await flush();
+    fireEvent.click(view.getByRole("button"), { detail: 1 });
+    assert.equal(view.container.querySelector(".anwyn-sources-panel")?.getAttribute("aria-label"), "Rooms");
+    view.rerender(text(true)); // "c" is now first
+    await flush();
+    assert.equal(view.container.querySelector(".anwyn-sources-panel")?.getAttribute("aria-label"), "Rooms");
+  });
+
+  it("keeps the focus where the number was when its source is taken away", async () => {
+    const view = render(<Text cites={["a"]} />);
+    await flush();
+    act(() => view.getByRole("button").focus());
+    view.rerender(<Text cites={["a"]} of={[]} />);
+    await flush();
+    assert.equal(document.activeElement, view.container.querySelector(".anwyn-sources-mark"));
+    view.rerender(<Text cites={["a"]} />);
+    await flush();
+    assert.equal(document.activeElement, view.getByRole("button", { name: /Rooms/ }));
+  });
 });

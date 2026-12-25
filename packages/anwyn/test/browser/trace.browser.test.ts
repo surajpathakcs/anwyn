@@ -81,4 +81,27 @@ describe("trace in a real browser", () => {
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
     await page.close();
   });
+
+  it("takes no press that was on its way when the question changed, and asks again when unheard", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const errors = watchErrors(page);
+    await page.clock.install();
+    await openHarness(page, server.url);
+    await mount(page, "trace", { silent: true, width: 320 });
+    await goOn(page);
+    await goOn(page);
+    const allow = page.getByRole("button", { name: "Allow" });
+    await allow.waitFor();
+    await page.getByRole("button", { name: "Change it" }).click();
+    await allow.click();
+    assert.equal(await allow.getAttribute("aria-disabled"), null);
+    await page.waitForTimeout(450);
+    await allow.click();
+    assert.equal(await allow.getAttribute("aria-disabled"), "true");
+    await page.clock.fastForward(8100);
+    await page.getByText("Still sending").waitFor();
+    assert.equal(await allow.getAttribute("aria-disabled"), null);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
 });

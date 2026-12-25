@@ -1,6 +1,7 @@
-import { useRef, useState, type ReactElement, type ReactNode } from "react";
+import { useRef, useState, type FocusEvent, type ReactElement, type ReactNode } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
+import { useIsoLayoutEffect } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { ALL, NONE, isGoing, keyOf, lineKey, sayTime, saySteps, stepTime, wholeTime } from "./line";
 import { Chevron, Mark, Step } from "./step";
@@ -24,6 +25,7 @@ const words = {
   allowed: "Allowed",
   refused: "Not allowed",
   lost: "Your answer didn’t get through. Try again.",
+  slow: "Still sending. You can try again.",
 };
 
 /** What an assistant did, while it does it: one calm line that opens into the whole story. */
@@ -38,6 +40,9 @@ export function Trace({
   labels: theirs,
   theme = "auto",
   className,
+  onFocus,
+  onBlur,
+  tabIndex,
   ...rest
 }: TraceProps): ReactElement {
   const labels: TraceWords = { ...words, ...theirs, states: { ...states, ...theirs?.states } };
@@ -45,6 +50,8 @@ export function Trace({
   const line = useRef<HTMLButtonElement>(null);
   const story = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLSpanElement>(null);
+  /** The root, while the focus is inside. React doesn't hear the blur of what it takes out itself. */
+  const inside = useRef<HTMLElement | null>(null);
   const { isOpen, change } = useStory({ steps, open, defaultOpen, onOpenChange }, story, line);
   // Steps that were there from the start do not arrive.
   const [first] = useState(() => new Set(steps.map((step) => step.id)));
@@ -75,8 +82,34 @@ export function Trace({
     stepOf.get(key)?.title ?? (key === NONE ? labels.starting : labels.steps(steps.length, failed));
 
   const isBare = steps.length === 0 && !busy;
+
+  // Everything that could hold the focus may be taken away at once: it stays here, not on the page.
+  useIsoLayoutEffect(() => {
+    const box = inside.current;
+    const at = document.activeElement;
+    // The root holds it only while there's no line.
+    const isParked = at === box && line.current !== null && tabIndex === undefined;
+    if (box && (at === document.body || isParked)) (line.current ?? box).focus({ preventScroll: true });
+  });
+
   return (
-    <div role="group" aria-label={label} {...rest} className={cx("anwyn-trace", className)} data-anwyn-theme={theme}>
+    <div
+      role="group"
+      aria-label={label}
+      {...rest}
+      className={cx("anwyn-trace", className)}
+      data-anwyn-theme={theme}
+      tabIndex={tabIndex ?? (isBare ? -1 : undefined)}
+      onFocus={(event: FocusEvent<HTMLDivElement>) => {
+        inside.current = event.currentTarget;
+        onFocus?.(event);
+      }}
+      onBlur={(event: FocusEvent<HTMLDivElement>) => {
+        // Still the active one when it's only the window that lost the focus.
+        if (document.activeElement !== event.target) inside.current = null;
+        onBlur?.(event);
+      }}
+    >
       {isBare ? null : (
         <button
           ref={line}

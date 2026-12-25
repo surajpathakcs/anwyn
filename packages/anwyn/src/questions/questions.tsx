@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type ReactElement } from "react";
+import { useRef, type FocusEvent, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
@@ -26,6 +26,8 @@ const words: Required<QuestionsLabels> = {
   sending: "Sending",
   sent: "Sent",
   lost: "They didn’t get through. Try again.",
+  slow: "Still sending. You can wait, try again or go back.",
+  again: "Try again",
 };
 
 /** Questions one at a time, answered by a press or a number key. */
@@ -38,6 +40,9 @@ export function Questions({
   className,
   ref,
   onKeyDown,
+  onFocus,
+  onBlur,
+  tabIndex,
   ...rest
 }: QuestionsProps): ReactElement {
   const labels = { ...words, ...theirs };
@@ -49,6 +54,8 @@ export function Questions({
   const heading = useRef<HTMLParagraphElement>(null);
   /** Whether the focus comes along to the next view. */
   const follows = useRef(false);
+  /** The root, while the focus is inside. React doesn't hear the blur of what it takes out itself. */
+  const inside = useRef<HTMLElement | null>(null);
 
   const glide = useGlide(card);
   const state = useQuestions(items, onDone, () => {
@@ -57,14 +64,26 @@ export function Questions({
   });
   const { item, index, view, book, stage, isStuck } = state;
 
+  const here = (): HTMLElement | null => {
+    const inputs = [...(field.current?.querySelectorAll<HTMLInputElement>("input:not([data-anwyn-words])") ?? [])];
+    return inputs.find((input) => input.checked) ?? inputs.at(0) ?? field.current ?? heading.current;
+  };
+
   useIsoLayoutEffect(() => {
     glide.play();
     if (!follows.current) return;
     follows.current = false;
-    const inputs = [...(field.current?.querySelectorAll<HTMLInputElement>("input:not([data-anwyn-words])") ?? [])];
-    const to = inputs.find((input) => input.checked) ?? inputs.at(0) ?? field.current ?? heading.current;
-    to?.focus({ preventScroll: true });
+    here()?.focus({ preventScroll: true });
   }, [view, stage, glide]);
+
+  // The app took away what had the focus: it goes to what's shown now, not to the page.
+  useIsoLayoutEffect(() => {
+    const box = inside.current;
+    const at = document.activeElement;
+    // The root holds it only while there's nothing in it.
+    const isParked = at === box && items.length > 0 && tabIndex === undefined;
+    if (box && (at === document.body || isParked)) (here() ?? box).focus({ preventScroll: true });
+  });
 
   const isBusy = stage === "sending" || stage === "sent";
   const isEnd = item === undefined;
@@ -99,11 +118,11 @@ export function Questions({
 
   const isWriting = item !== undefined && (item.options.length === 0 || givenOf(book, item.id).own);
   const why = isStuck ? (isWriting ? labels.write : labels.choose) : null;
-  const note = stage === "lost" ? labels.lost : why;
+  const note = stage === "lost" ? labels.lost : stage === "slow" ? labels.slow : why;
   useNudge(field, why);
   const isLast = isEnd || state.isOnly;
-  const go =
-    stage === "sending" ? labels.sending : isLast ? labels.send : isEmpty && item.optional ? labels.pass : labels.next;
+  const onward = isLast ? labels.send : isEmpty && item.optional ? labels.pass : labels.next;
+  const go = stage === "sending" ? labels.sending : stage === "slow" ? labels.again : onward;
 
   return (
     <div
@@ -112,6 +131,16 @@ export function Questions({
       ref={setRoot}
       className={cx("anwyn-questions", className)}
       data-anwyn-theme={theme}
+      tabIndex={tabIndex ?? (items.length === 0 ? -1 : undefined)}
+      onFocus={(event: FocusEvent<HTMLDivElement>) => {
+        inside.current = event.currentTarget;
+        onFocus?.(event);
+      }}
+      onBlur={(event: FocusEvent<HTMLDivElement>) => {
+        // Still the active one when it's only the window that lost the focus.
+        if (document.activeElement !== event.target) inside.current = null;
+        onBlur?.(event);
+      }}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (!event.defaultPrevented) onKey(event);
@@ -137,7 +166,7 @@ export function Questions({
                 type="button"
                 className="anwyn-questions-skip"
                 aria-disabled={isBusy}
-                onClick={() => !isBusy && onSkip()}
+                onClick={() => !isBusy && !state.isNew() && onSkip()}
               >
                 {labels.skip}
               </button>

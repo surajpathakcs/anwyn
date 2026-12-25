@@ -13,7 +13,9 @@ describe("trace on the server", () => {
     assert.match(html, /aria-expanded="false"/);
   });
   it("starts open with a question, and shows no time it can't know", () => {
-    const html = renderToString(<Trace steps={[{ id: "a", title: "Book it", state: "asking", from: new Date(0) }]} />);
+    const html = renderToString(
+      <Trace steps={[{ id: "a", title: "Book it", state: "asking", from: new Date(0) }]} onDecide={() => undefined} />,
+    );
     assert.match(html, /aria-expanded="true"/);
     assert.match(html, />Allow</);
     assert.doesNotMatch(html, /anwyn-trace-time/);

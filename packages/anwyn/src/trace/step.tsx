@@ -1,4 +1,5 @@
-import { memo, useMemo, type CSSProperties, type ReactElement, type ReactNode, type RefObject } from "react";
+import { memo, useEffect, useMemo, type CSSProperties, type ReactElement, type ReactNode, type RefObject } from "react";
+import { warnOnce } from "../internal/dev";
 import { srOnly } from "../internal/sr-only";
 import { Ask } from "./ask";
 import { brief, rowsOf } from "./data";
@@ -57,6 +58,10 @@ const isThere = (node: ReactNode): boolean => node !== undefined && node !== nul
 
 export function Step({ step, time, titleId, fresh, labels, onDecide, line }: StepProps): ReactElement {
   const { id, title, state, text, input, output } = step;
+  const isUnheard = state === "asking" && !onDecide;
+  useEffect(() => {
+    if (isUnheard) warnOnce("trace-decide", "Trace: a step asks, but there is no onDecide, so it has no buttons.");
+  }, [isUnheard]);
   return (
     <li className="anwyn-trace-step" data-state={state} data-anwyn-fresh={fresh ? "" : undefined}>
       <Mark state={state} />
@@ -70,7 +75,7 @@ export function Step({ step, time, titleId, fresh, labels, onDecide, line }: Ste
       {isThere(text) && <div className="anwyn-trace-text">{text}</div>}
       {input !== undefined && input !== null && <Input input={input} />}
       {isThere(output) && <div className="anwyn-trace-output">{output}</div>}
-      {state === "asking" && <Ask id={id} titleId={titleId} labels={labels} onDecide={onDecide} line={line} />}
+      {state === "asking" && onDecide && <Ask {...{ id, titleId, input, labels, onDecide, line }} />}
     </li>
   );
 }
