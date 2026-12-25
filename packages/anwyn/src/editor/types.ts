@@ -45,6 +45,8 @@ export interface EditorLabels {
   unlink: string;
   /** Beneath the address, when it can't be one. Default "That isn't an address.". */
   wrong: string;
+  /** Beneath the text, when a form is sent without it and it's `required`. Default "Please write something.". */
+  required: string;
   /** Beneath the text, when `maxLength` had no room for all of a paste. Default "There was no room for all of it.". */
   full: string;
 }

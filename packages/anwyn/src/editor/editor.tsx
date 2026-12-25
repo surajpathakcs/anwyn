@@ -3,15 +3,16 @@ import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { FieldMessage } from "../internal/field-message";
-import { FormValue } from "../internal/form-value";
 import { useMediaQuery } from "../internal/media";
 import { useMergedRefs } from "../internal/ref";
 import { useNudge } from "../internal/use-nudge";
+import { Field } from "./field";
 import { linkAt } from "./form";
 import { words } from "./labels";
 import { LinkPanel, type Linking } from "./link-panel";
 import { isCaret, isSame, sizeOf, spanOf } from "./model";
 import { Toolbar, type Stand } from "./toolbar";
+import { traceSpan } from "./trace";
 import type { EditorProps } from "./types";
 import { useEditor, useFieldset } from "./use-editor";
 
@@ -69,18 +70,22 @@ export function Editor({
     setLinking({
       ...(found ?? { ...span, link: inside && !isSame(span.from, span.to) ? inside.link : null }),
       isEditing: true,
+      doc,
     });
   };
-  const { core, look, held, first } = useEditor({
+  const { core, look, held, isMissing, setMissing, first } = useEditor({
     ...{ text, bar, value, defaultValue, onValueChange, allow, maxLength, isLocked },
     onLink: openLink,
   });
   const { doc, sel } = look;
+  // It belongs to the words that were selected, wherever they've gone.
+  if (linking && linking.doc !== doc)
+    setLinking({ ...linking, ...traceSpan(linking, linking.doc, doc, sel.focus), doc });
 
   const under = isCaret(sel) && !isLocked ? linkAt(doc, sel.focus) : null;
   const key = under && `${under.from.block},${under.from.at},${under.link}`;
   if (sent !== null && sent !== key) setSent(null);
-  const shown = linking ?? (under && focus !== null && sent !== key ? { ...under, isEditing: false } : null);
+  const shown = linking ?? (under && focus !== null && sent !== key ? { ...under, isEditing: false, doc } : null);
   if (linking && isLocked) setLinking(null);
 
   const isTouch = useMediaQuery("(pointer: coarse)");
@@ -88,7 +93,9 @@ export function Editor({
   const isBubbleOpen = !isTouch && focus !== null && !isCaret(sel) && !isPressing && !linking && !isLocked;
   const isOpen = stand === "dock" ? focus === "text" : stand === "row" || isBubbleOpen;
 
-  const wrong = look.isFull ? labels.full : error;
+  const missing = required && look.html === "" ? labels.required : "";
+  const fault = [error, isMissing ? missing : null].find(Boolean);
+  const wrong = look.isFull ? labels.full : fault;
   useNudge(box, wrong);
   const isEmpty = doc.length === 1 && doc[0].kind === "p" && sizeOf(doc[0]) === 0;
 
@@ -136,7 +143,7 @@ export function Editor({
           aria-multiline="true"
           aria-labelledby={`${id}-label`}
           aria-describedby={cx(describedBy, wrong ? `${id}-error` : hint ? `${id}-hint` : null) || undefined}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={fault ? true : undefined}
           aria-required={required || undefined}
           aria-disabled={isOff || undefined}
           aria-readonly={readOnly || undefined}
@@ -182,15 +189,11 @@ export function Editor({
         <span className="anwyn-editor-ring" aria-hidden="true" />
       </div>
       {name ? (
-        <FormValue
-          {...held}
-          name={name}
-          required={required}
-          disabled={disabled}
-          onInvalid={(event) => {
-            event.preventDefault(); // the browser would point its message at something nobody can see
-            const first = event.currentTarget.form?.querySelector("input:invalid, select:invalid, textarea:invalid");
-            if (first === event.currentTarget) core.focus();
+        <Field
+          {...{ held, name, required, disabled, missing }}
+          onMissing={(isFirst) => {
+            setMissing(true);
+            if (isFirst) core.focus();
           }}
         />
       ) : null}

@@ -9,11 +9,17 @@ const IGNORED = /[\u0000-\u0020\u007f-\u00a0\u00ad\u200b-\u200f\u2028-\u202f\u20
 /** The address as it may be kept, or null. Those within a site ("/rooms", "#top") are fine. */
 export function safeAddress(given: string): string | null {
   const bare = given.replace(IGNORED, "");
+  // A space within it was meant, but not a line that was broken there.
+  const full = given
+    .replace(/[\t\n\r]/g, "")
+    .trim()
+    .replace(/\s/g, "%20")
+    .replace(IGNORED, "");
   if (bare === "") return null;
-  if (SAFE.test(bare)) return SAFE.test(given.trim()) ? given.trim().replace(/\s/g, "%20") : bare;
+  if (SAFE.test(bare)) return SAFE.test(full) ? full : bare;
   if (SCHEME.test(bare)) return null;
   // Nothing that could be read as a scheme once something else has decoded it.
-  return /^[^/?#]*[:&\\]/.test(bare) ? null : bare;
+  return /^[^/?#]*[:&\\]/.test(bare) ? null : full;
 }
 
 /** What someone typed as an address: "anwyn.com" and "ana@example.com" will do. Null if it can't be one. */

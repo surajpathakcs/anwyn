@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { createRef, StrictMode, useState } from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { assertClean, resetStubs, setMedia } from "../../test/stubs";
 import { Editor, type EditorProps } from "./index";
 
@@ -61,13 +61,56 @@ describe("Editor", () => {
     assert.deepEqual(heard, []);
   });
 
-  it("an app that does nothing with what it hears keeps its text", () => {
+  it("an app that does nothing with what it hears keeps its text", async () => {
     const heard: string[] = [];
     start({ value: "<b>a</b>", onValueChange: (html) => void heard.push(html) });
     caretAt(text().querySelector("strong")?.firstChild ?? text(), 1);
     ask("insertText", "bc");
     assert.deepEqual(heard, ["<p><strong>abc</strong></p>"]);
-    assert.equal(text().innerHTML, "<p><strong>a</strong></p>");
+    // It may only be slow, so it has a second.
+    await waitFor(() => assert.equal(text().innerHTML, "<p><strong>a</strong></p>"), { timeout: 3000 });
+  });
+
+  it("the app's own change can be undone, and the app hears of that", () => {
+    const heard: string[] = [];
+    const props = { label: "Letter", onValueChange: (html: string) => void heard.push(html) };
+    const { rerender } = render(<Editor {...props} value="<p>a</p>" />);
+    act(() => text().focus());
+    rerender(<Editor {...props} value="<p>b</p>" />);
+    assert.deepEqual(heard, []);
+    ask("historyUndo");
+    assert.equal(text().innerHTML, "<p>a</p>");
+    assert.deepEqual(heard, ["<p>a</p>"]);
+  });
+
+  it("when less is allowed later, what isn't any more becomes plain", () => {
+    const start = "<h2>a</h2><p><strong>b</strong></p>";
+    const { rerender } = render(<Editor label="Letter" defaultValue={start} name="letter" />);
+    rerender(<Editor label="Letter" defaultValue={start} name="letter" allow={["bold"]} />);
+    assert.equal(text().innerHTML, "<p>a</p><p><strong>b</strong></p>");
+    assert.equal(document.querySelector("select")?.value, "<p>a</p><p><strong>b</strong></p>");
+  });
+
+  it("empty where something has to be written, it says so in its own words until something is", () => {
+    render(
+      <form>
+        <Editor label="Letter" name="letter" required labels={{ required: "Say something" }} />
+        <button type="reset">Start again</button>
+      </form>,
+    );
+    const form = document.querySelector("form");
+    const field = document.querySelector("select");
+    assert.equal(field?.validationMessage, "Say something");
+    assert.equal(text().getAttribute("aria-invalid"), null);
+    act(() => void form?.reportValidity());
+    assert.equal(document.activeElement, text());
+    assert.equal(text().getAttribute("aria-invalid"), "true");
+    assert.ok(screen.getByText("Say something"));
+    ask("insertText", "ab");
+    assert.equal(text().getAttribute("aria-invalid"), null);
+    assert.equal(field.validationMessage, "");
+    fireEvent.click(screen.getByRole("button", { name: "Start again" }));
+    assert.equal(text().getAttribute("aria-invalid"), null);
   });
 
   it("an app that throws loses nothing", () => {

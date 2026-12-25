@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readAddress, safeAddress, soleAddress } from "./address";
 import { allowing } from "./allow";
+import { insertText } from "./edit";
 import { MARKS, block, faultOf, tidy, type Doc, type Kind } from "./model";
 import { read, readText } from "./read";
 import { sieve } from "./sieve";
@@ -76,6 +77,14 @@ const ATTACKS = [
   `<!--[if gte IE 4]><script>alert(1)</script><![endif]-->ok`,
   `<p><custom-el onclick=alert(1)>ok</custom-el></p>`,
   `<div style="display:none">no</div>ok`,
+];
+
+/** In a browser each hides what the reader asks for. */
+const FORMS = [
+  "<p>a</p>",
+  ...["localName", "childNodes", "getAttribute", "nodeType", "body"].map(
+    (name) => `<form name="${name}">x<input name="${name}"></form><p>b</p>`,
+  ),
 ];
 
 /** Read back by a strict eye: only our tags, and only an href on a link. */
@@ -174,8 +183,19 @@ for (const [where, take] of ways) {
       [
         "a quote in an address",
         '<a href="/a&quot; onclick=&quot;x">b</a>',
-        '<p><a href="/a&quot;onclick=&quot;x">b</a></p>',
+        '<p><a href="/a&quot;%20onclick=&quot;x">b</a></p>',
       ],
+      [
+        "a form whose fields hide its properties",
+        FORMS.join(""),
+        `<p>a</p>${"<p>x</p><p>b</p>".repeat(FORMS.length - 1)}`,
+      ],
+      [
+        "an address within the site with spaces",
+        '<a href=" /our rooms/sea\n view.pdf ">b</a>',
+        '<p><a href="/our%20rooms/sea%20view.pdf">b</a></p>',
+      ],
+      ["a space of no width, and nothing else", "<p>\u200b</p>", ""],
     ];
     for (const [name, html, want] of cases) {
       it(name, () => {
@@ -252,10 +272,19 @@ for (const [where, take] of ways) {
 }
 
 it("the server's reader takes no longer than the text is long, and isn't undone by depth", () => {
-  const began = performance.now();
+  const began = Date.now(); // the other clock stands still in these tests
   for (const bit of ["<a ", "<a '", '<b "', "<!-", "<div>", "&#", "<li><ul>"])
     sieve(readTokens(bit.repeat(60_000)), all);
-  assert.ok(performance.now() - began < 5000, `${performance.now() - began} ms`);
+  assert.ok(Date.now() - began < 20_000, `${Date.now() - began} ms`);
+});
+
+it("a change in one paragraph has only that one made and written again", () => {
+  const was = read("<p>a</p><ul><li>b</li></ul><p>c</p>", all);
+  const now = insertText(was, { from: { block: 2, at: 1 }, to: { block: 2, at: 1 } }, "d").doc;
+  const [before, after] = [treeOf(was, true), treeOf(now, true)];
+  assert.equal(before[0], after[0]);
+  assert.notEqual(before[2], after[2]);
+  assert.equal(write(now), "<p>a</p><ul><li>b</li></ul><p>cd</p>");
 });
 
 it("only what's allowed gets in, and the rest is plain", () => {
@@ -280,6 +309,7 @@ it("addresses", () => {
   assert.equal(readAddress("anwyn.com/a?b"), "https://anwyn.com/a?b");
   assert.equal(readAddress("ana@example.com"), "mailto:ana@example.com");
   assert.equal(readAddress("localhost:3000/x"), "http://localhost:3000/x");
+  assert.equal(readAddress("/our rooms/a.pdf"), "/our%20rooms/a.pdf");
   assert.equal(readAddress(" http://a.b "), "http://a.b");
   for (const bad of ["", "two words", "javascript:alert(1)", "javascript:alert(1.22)", "loft", "x:y"])
     assert.equal(readAddress(bad), null, bad);

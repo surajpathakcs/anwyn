@@ -1,5 +1,16 @@
 // What there is room for, when a text may only be so long. Pure.
-import { lengthOf, sizeOf, sliceRuns, textOf, tidy, type Block, type Doc } from "./model";
+import {
+  isCaret,
+  lengthOf,
+  sizeOf,
+  sliceRuns,
+  textOf,
+  tidy,
+  type Block,
+  type Doc,
+  type Span,
+  type State,
+} from "./model";
 
 /** As much of a text as there's room for, and never half a letter. */
 export function cutTo(text: string, room: number): string {
@@ -8,7 +19,14 @@ export function cutTo(text: string, room: number): string {
   return /[\uD800-\uDBFF]$/.test(part) ? part.slice(0, -1) : part;
 }
 
-/** The same for blocks. */
+/** What was written before the caret that there was no room for, if any. */
+export function overOf({ doc, sel }: State, most: number): Span | null {
+  const over = lengthOf(doc) - most;
+  const { block, at } = sel.focus;
+  return over > 0 && isCaret(sel) ? { from: { block, at: Math.max(0, at - over) }, to: sel.focus } : null;
+}
+
+/** As much of these blocks as there is room for. */
 export function fit(blocks: Doc, room: number): Doc {
   if (lengthOf(blocks) <= room) return blocks;
   const out: Block[] = [];

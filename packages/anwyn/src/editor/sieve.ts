@@ -3,7 +3,7 @@
 import { safeAddress } from "./address";
 import type { Allowed } from "./allow";
 import { linesOf, type Piece } from "./lines";
-import { DEEPEST, block, orderMarks, tidy, type Block, type Doc, type Kind, type Mark } from "./model";
+import { DEEPEST, block, clean, orderMarks, tidy, type Block, type Doc, type Kind, type Mark } from "./model";
 import type { Raw } from "./tokens";
 import { formOfWord, isGone, isRow, keepsSpaces, marksOfStyle } from "./word";
 
@@ -31,8 +31,6 @@ const MARKS: Record<string, Mark | undefined> = {
   samp: "code",
   tt: "code",
 };
-// eslint-disable-next-line no-control-regex -- it is these that have to go
-const UNSEEN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u200b\u2060\ufeff]/g;
 
 interface Around {
   marks: readonly Mark[];
@@ -82,18 +80,18 @@ export function sieve(root: Raw, allow: Allowed, asIs = false): Doc {
   };
 
   const text = (own: string, around: Around): void => {
-    const clean = own.replace(UNSEEN, "").replace(/\r\n?/g, "\n");
-    if (clean === "") return;
+    const letters = clean(own);
+    if (letters === "") return;
     const { marks, link, isPre } = around;
     if (isPre) {
       open ??= { ...around, pieces: [], isLoose: true };
-      add({ text: clean, marks, link, isFirm: true });
+      add({ text: letters, marks, link, isFirm: true });
       return;
     }
-    const isGap = !/[^\t\n ]/.test(clean);
+    const isGap = !/[^\t\n ]/.test(letters);
     if (isGap && (!open || open.hasGap)) return;
     open ??= { ...around, pieces: [], isLoose: true };
-    add({ text: clean.replace(/[\t\n ]+/g, " "), marks, link });
+    add({ text: letters.replace(/[\t\n ]+/g, " "), marks, link });
   };
 
   const walk = (raw: Raw, was: Around): void => {

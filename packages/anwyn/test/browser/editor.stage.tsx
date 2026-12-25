@@ -1,4 +1,4 @@
-import { StrictMode, useState, type FormEvent, type ReactNode } from "react";
+import { StrictMode, startTransition, useState, type FormEvent, type ReactNode } from "react";
 import { Dialog } from "../../dist/dialog.js";
 import { Editor, type EditorProps } from "../../dist/editor.js";
 
@@ -8,8 +8,10 @@ interface StageProps extends Pick<
 > {
   dir?: "rtl";
   start?: string;
-  /** The app holds the text. "plain" does no more, "strict" never takes an x, and "loud" makes every a an A. */
-  app?: "plain" | "strict" | "loud";
+  /** The app holds the text. "plain" does no more, "strict" never takes an x, "loud" makes every a an A, and "good" every bad good. */
+  app?: "plain" | "strict" | "loud" | "good";
+  /** It takes it so much later (ms), or as something that isn't urgent. */
+  late?: number | "transition";
   dialog?: boolean;
   disabled?: boolean;
   /** Much above and beneath it. */
@@ -17,7 +19,7 @@ interface StageProps extends Pick<
 }
 
 /** A letter to guests, and beneath it what the app and the form were told. */
-export function Stage({ dir, start = "", app, dialog, disabled, long, ...rest }: StageProps): ReactNode {
+export function Stage({ dir, start = "", app, late, dialog, disabled, long, ...rest }: StageProps): ReactNode {
   const [value, setValue] = useState(start);
   const [heard, setHeard] = useState("");
   const [sent, setSent] = useState("");
@@ -29,7 +31,11 @@ export function Stage({ dir, start = "", app, dialog, disabled, long, ...rest }:
   const take = (html: string): void => {
     setHeard(html);
     if (app === "strict" && html.includes("x")) return;
-    setValue(app === "loud" ? html.replace(/a(?![^<]*>)/g, "A") : html);
+    const next =
+      app === "loud" ? html.replace(/a(?![^<]*>)/g, "A") : app === "good" ? html.replace(/bad/g, "good") : html;
+    if (late === "transition") startTransition(() => setValue(next));
+    else if (late === undefined) setValue(next);
+    else setTimeout(() => setValue(next), late);
   };
   const form = (
     <form onSubmit={send}>
@@ -45,6 +51,9 @@ export function Stage({ dir, start = "", app, dialog, disabled, long, ...rest }:
       </fieldset>
       <button>Send</button>
       <button type="reset">Start again</button>
+      <button type="button" onClick={() => setValue((now) => `<p>Intro</p>${now}`)}>
+        Put above
+      </button>
     </form>
   );
   return (

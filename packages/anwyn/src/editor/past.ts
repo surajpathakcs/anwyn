@@ -4,6 +4,12 @@ import type { State } from "./model";
 /** Typing and erasing go on as one step. Anything else is a step of its own. */
 export type Act = "type" | "erase" | "other";
 
+/** Never changed in place, so they can be kept. */
+export interface Steps {
+  before: readonly State[];
+  ahead: readonly State[];
+}
+
 export interface Past {
   /** Something was done to `was`. True if that began a new step. */
   add: (was: State, act: Act, now: number, isWord?: boolean) => boolean;
@@ -11,8 +17,9 @@ export interface Past {
   back: (now: State) => State | null;
   on: (now: State) => State | null;
   can: () => { back: boolean; on: boolean };
-  /** The last step never was: the app wouldn't have it. */
-  drop: () => void;
+  /** All of it as it is, and back to that. */
+  save: () => Steps;
+  load: (steps: Steps) => void;
   /** The next thing is a step of its own. */
   rest: () => void;
   clear: () => void;
@@ -24,18 +31,10 @@ const PAUSE = 1000;
 const LONG = 3000;
 
 export function pastOf(): Past {
-  let [before, ahead]: State[][] = [[], []];
+  let steps: Steps = { before: [], ahead: [] };
   let going: { act: Act; at: number; since: number } | null = null;
-  const step = (from: State[], to: State[], now: State): State | null => {
-    going = null;
-    const found = from.pop();
-    if (!found) return null;
-    to.push(now);
-    return found;
-  };
   return {
     add: (was, act, now, isWord = false) => {
-      ahead = [];
       const goesOn =
         going !== null &&
         act !== "other" &&
@@ -44,25 +43,37 @@ export function pastOf(): Past {
         !(isWord && now - going.since > LONG);
       if (goesOn && going) {
         going.at = now;
+        steps = { ...steps, ahead: [] };
         return false;
       }
-      before.push(was);
-      if (before.length > MOST) before.shift();
+      steps = { before: [...steps.before, was].slice(-MOST), ahead: [] };
       going = { act, at: now, since: now };
       return true;
     },
-    back: (now) => step(before, ahead, now),
-    on: (now) => step(ahead, before, now),
-    drop: () => {
-      before.pop();
+    back: (now) => {
+      going = null;
+      const found = steps.before.at(-1) ?? null;
+      if (found) steps = { before: steps.before.slice(0, -1), ahead: [...steps.ahead, now] };
+      return found;
+    },
+    on: (now) => {
+      going = null;
+      const found = steps.ahead.at(-1) ?? null;
+      if (found) steps = { before: [...steps.before, now], ahead: steps.ahead.slice(0, -1) };
+      return found;
+    },
+    save: () => steps,
+    load: (was) => {
+      steps = was;
       going = null;
     },
-    can: () => ({ back: before.length > 0, on: ahead.length > 0 }),
+    can: () => ({ back: steps.before.length > 0, on: steps.ahead.length > 0 }),
     rest: () => {
       going = null;
     },
     clear: () => {
-      [before, ahead, going] = [[], [], null];
+      steps = { before: [], ahead: [] };
+      going = null;
     },
   };
 }

@@ -52,6 +52,11 @@ import "anwyn/editor.css";
       </p>
       <Code>{`<Editor label="Letter to our guests" value={letter} onValueChange={setLetter} />`}</Code>
       <p className={p}>
+        You may set it a little later, or change it: what was typed meanwhile stays, and the caret stays with its words.
+        A change of your own can be undone like any other. If you don&apos;t take a change, the text goes back to what
+        you hold, within a second.
+      </p>
+      <p className={p}>
         For a short note, allow less. What isn&apos;t allowed has no tool and no key, and becomes plain text when
         it&apos;s pasted.
       </p>
@@ -115,7 +120,8 @@ import "anwyn/editor.css";
             children: (
               <>
                 The names of the tools, such as <C>bold</C> and <C>bullets</C>, and the words around a link:{" "}
-                <C>address</C>, <C>save</C>, <C>edit</C>, <C>unlink</C>, <C>wrong</C>.
+                <C>address</C>, <C>save</C>, <C>edit</C>, <C>unlink</C>, <C>wrong</C>. <C>required</C> is said when a
+                form is sent without it, and <C>full</C> when there was no room for all of a paste.
               </>
             ),
           },

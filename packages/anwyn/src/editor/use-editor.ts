@@ -21,6 +21,9 @@ interface Editing {
   core: Core;
   look: Look;
   held: Held;
+  /** A form was to be sent, and it's required and empty. */
+  isMissing: boolean;
+  setMissing: (isMissing: boolean) => void;
   /** What the server draws. It's never changed: React would write it over the text. */
   first: { __html: string };
 }
@@ -43,6 +46,8 @@ export function useEditor({
   const [core] = useState(() => coreOf(value ?? defaultValue, { allow: allowed, most, isLocked }));
   const [first] = useState(() => ({ __html: htmlOf(treeOf(core.look().doc, true)) }));
   const look = useSyncExternalStore(core.subscribe, core.look, core.look);
+  const [isMissing, setMissing] = useState(false);
+  if (isMissing && look.html !== "") setMissing(false);
   const { ask, held } = useFormValue([look.html], ([html]) => core.start(html));
 
   const now = useLatest({ defaultValue, onLink });
@@ -81,13 +86,15 @@ export function useEditor({
   useEffect(() => {
     const onReset = (event: Event): void => {
       const form = held.ref.current ? held.ref.current.form : text.current?.closest("form");
-      if (form && event.target === form && !event.defaultPrevented) core.start(now.current.defaultValue);
+      if (!form || event.target !== form || event.defaultPrevented) return;
+      core.start(now.current.defaultValue);
+      setMissing(false);
     };
     document.addEventListener("reset", onReset);
     return () => document.removeEventListener("reset", onReset);
   }, [core, held.ref, text, now]);
 
-  return { core, look, held, first };
+  return { core, look, held, isMissing, setMissing, first };
 }
 
 /** Whether a <fieldset> around it is disabled. The browser only tells its own fields of that. */

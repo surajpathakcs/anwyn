@@ -5,6 +5,7 @@ import {
   PLAIN,
   bareRuns,
   block,
+  clean,
   isBefore,
   isList,
   isSame,
@@ -12,6 +13,7 @@ import {
   sliceRuns,
   textOf,
   tidy,
+  trimEnd,
   type Block,
   type Doc,
   type Point,
@@ -25,7 +27,7 @@ export interface Edit {
   caret: Point;
 }
 
-const swap = (doc: Doc, from: number, count: number, ...blocks: readonly Block[]): Doc =>
+const swap = (doc: Doc, from: number, count: number, blocks: readonly Block[]): Doc =>
   tidy([...doc.slice(0, from), ...blocks, ...doc.slice(from + count)]);
 const cut = (one: Block, from: number, to?: number): Block => ({ ...one, runs: sliceRuns(one.runs, from, to) });
 /** An empty line that has nothing to lose by going. */
@@ -37,7 +39,7 @@ export function styleAt(doc: Doc, { block: index, at }: Point): Style {
   const after = sliceRuns(runs, at, at + 1).at(0);
   const line = textOf(doc[index]).slice(0, at);
   // A new line goes on as the one before, if there's nothing on it yet.
-  const letter = after && after.text !== "\n" ? at : line.replace(/\n+$/, "").length;
+  const letter = after && after.text !== "\n" ? at : trimEnd(line, "\n").length;
   const before = sliceRuns(runs, letter - 1, letter).at(0);
   if (at === 0 || (line.endsWith("\n") && letter === at)) return after ? { marks: after.marks, link: null } : PLAIN;
   if (!before) return PLAIN;
@@ -52,7 +54,7 @@ export function remove(doc: Doc, { from, to }: Span): Edit {
     return { doc: EMPTY, caret: { block: 0, at: 0 } };
   }
   const whole = { ...first, runs: [...sliceRuns(first.runs, 0, from.at), ...sliceRuns(last.runs, to.at)] };
-  return { doc: swap(doc, from.block, to.block - from.block + 1, whole), caret: from };
+  return { doc: swap(doc, from.block, to.block - from.block + 1, [whole]), caret: from };
 }
 
 /** Text without a style looks like what it takes the place of, or else like what's before it. */
@@ -64,10 +66,10 @@ export function insertText(doc: Doc, span: Span, text: string, style?: Style): E
   const one = rest[caret.block];
   const runs = [
     ...sliceRuns(one.runs, 0, caret.at),
-    { text: text.replace(/\r\n?/g, "\n"), marks, link },
+    { text: clean(text), marks, link },
     ...sliceRuns(one.runs, caret.at),
   ];
-  const next = swap(rest, caret.block, 1, { ...one, runs });
+  const next = swap(rest, caret.block, 1, [{ ...one, runs }]);
   return { doc: next, caret: { block: caret.block, at: caret.at + sizeOf(next[caret.block]) - sizeOf(one) } };
 }
 
@@ -83,26 +85,26 @@ export function split(doc: Doc, span: Span): Edit {
     // The second Enter at its end leaves it.
     if (at < text.length || !(text === "" || text.endsWith("\n")))
       return insertText(rest, { from: caret, to: caret }, "\n");
-    if (text === "") return { doc: swap(rest, index, 1, block()), caret };
-    return { doc: swap(rest, index, 1, cut(one, 0, at - 1), block()), caret: next };
+    if (text === "") return { doc: swap(rest, index, 1, [block()]), caret };
+    return { doc: swap(rest, index, 1, [cut(one, 0, at - 1), block()]), caret: next };
   }
   if (sizeOf(one) === 0 && one.kind !== "p") {
     if (isList(one.kind) && one.depth > 0)
-      return { doc: swap(rest, index, 1, { ...one, depth: one.depth - 1 }), caret };
-    if (isList(one.kind) || one.kind === "quote") return { doc: swap(rest, index, 1, block()), caret };
+      return { doc: swap(rest, index, 1, [{ ...one, depth: one.depth - 1 }]), caret };
+    if (isList(one.kind) || one.kind === "quote") return { doc: swap(rest, index, 1, [block()]), caret };
   }
   const isHeading = one.kind === "h2" || one.kind === "h3";
-  if (isHeading && at === 0 && sizeOf(one) > 0) return { doc: swap(rest, index, 1, block(), one), caret: next };
-  if (isHeading && at === sizeOf(one)) return { doc: swap(rest, index, 1, head, block()), caret: next };
-  return { doc: swap(rest, index, 1, head, tail), caret: next };
+  if (isHeading && at === 0 && sizeOf(one) > 0) return { doc: swap(rest, index, 1, [block(), one]), caret: next };
+  if (isHeading && at === sizeOf(one)) return { doc: swap(rest, index, 1, [head, block()]), caret: next };
+  return { doc: swap(rest, index, 1, [head, tail]), caret: next };
 }
 
 /** Makes a block and the next one: the first keeps its form, unless it's an empty line. */
 function join(doc: Doc, index: number): Edit {
   const [one, next] = [doc[index], doc[index + 1]];
-  if (isIdle(one)) return { doc: swap(doc, index, 2, next), caret: { block: index, at: 0 } };
+  if (isIdle(one)) return { doc: swap(doc, index, 2, [next]), caret: { block: index, at: 0 } };
   const runs = [...one.runs, ...(one.kind === "code" ? bareRuns(next.runs) : next.runs)];
-  return { doc: swap(doc, index, 2, { ...one, runs }), caret: { block: index, at: sizeOf(one) } };
+  return { doc: swap(doc, index, 2, [{ ...one, runs }]), caret: { block: index, at: sizeOf(one) } };
 }
 
 /** Backspace at the start of a block: first an item, a quote or code becomes plain text, then it joins what's before. */
@@ -110,7 +112,7 @@ export function backAtStart(doc: Doc, index: number): Edit {
   const one = doc[index];
   const isFormed = isList(one.kind) || one.kind === "quote" || one.kind === "code";
   if (isFormed || (index === 0 && one.kind !== "p")) {
-    return { doc: swap(doc, index, 1, block("p", one.runs)), caret: { block: index, at: 0 } };
+    return { doc: swap(doc, index, 1, [block("p", one.runs)]), caret: { block: index, at: 0 } };
   }
   return index === 0 ? { doc, caret: { block: 0, at: 0 } } : join(doc, index - 1);
 }
@@ -127,7 +129,7 @@ export function slice(doc: Doc, { from, to }: Span): Doc {
     return tidy([isWhole ? { ...one, depth: 0 } : block("p", sliceRuns(one.runs, from.at, to.at))]);
   }
   const blocks = doc.slice(from.block, to.block + 1);
-  const least = Math.min(...blocks.map(({ kind, depth }) => (isList(kind) ? depth : Infinity)));
+  const least = blocks.reduce((min, { kind, depth }) => (isList(kind) ? Math.min(min, depth) : min), Infinity);
   return tidy(
     blocks.map((one, i) => ({
       ...one,
@@ -160,7 +162,7 @@ export function insertBlocks(doc: Doc, span: Span, blocks: Doc): Edit {
   const last = shaped[shaped.length - 1];
   const end = { block: index + shaped.length - 1, at: sizeOf(last) };
   shaped[shaped.length - 1] = { ...last, runs: [...last.runs, ...(last.kind === "code" ? bareRuns(tail) : tail)] };
-  return { doc: swap(rest, index, 1, ...shaped), caret: end };
+  return { doc: swap(rest, index, 1, shaped), caret: end };
 }
 
 /** What was changed between two texts, by whoever wrote in the page. The caret tells which of two like letters it was. */

@@ -80,14 +80,32 @@ export const orderMarks = (marks: readonly Mark[]): Mark[] => MARKS.filter((mark
 export const sameStyle = (a: Style, b: Style): boolean =>
   a.link === b.link && a.marks.length === b.marks.length && a.marks.every((mark, i) => mark === b.marks[i]);
 
+/** What goes in as text: no control characters, nothing that takes no room, and one kind of line break. */
+export const clean = (text: string): string =>
+  // eslint-disable-next-line no-control-regex -- it is these that have to go
+  text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u200b\u2060\ufeff]/g, "");
+
+/** `text` without any `letter` at its end. A regular expression would begin again at each one in the midst of it. */
+export function trimEnd(text: string, letter: string): string {
+  let end = text.length;
+  while (end > 0 && text[end - 1] === letter) end--;
+  return text.slice(0, end);
+}
+
 /** Line breaks look like nothing, so they have only what the letters on both their sides have. */
 function plainBreaks(runs: readonly Run[]): readonly Run[] {
   if (!runs.some(({ text }) => text.includes("\n"))) return runs;
   const parts = runs.flatMap((run) => run.text.split(/(\n+)/).flatMap((text) => (text ? [{ ...run, text }] : [])));
+  /** The style of the letters that come next, for each part. */
+  const nexts: Style[] = [];
+  for (let i = parts.length - 1, next: Style = PLAIN; i >= 0; i--) {
+    if (!parts[i].text.startsWith("\n")) next = parts[i];
+    nexts[i] = next;
+  }
+  let before: Style = PLAIN;
   return parts.map((part, i) => {
-    if (!part.text.startsWith("\n")) return part;
-    const before = parts.slice(0, i).findLast(({ text }) => !text.startsWith("\n")) ?? PLAIN;
-    const next = parts.slice(i).find(({ text }) => !text.startsWith("\n")) ?? PLAIN;
+    if (!part.text.startsWith("\n")) return (before = part);
+    const next = nexts[i];
     const marks = before.marks.filter((mark) => next.marks.includes(mark));
     return { text: part.text, marks, link: before.link === next.link ? before.link : null };
   });

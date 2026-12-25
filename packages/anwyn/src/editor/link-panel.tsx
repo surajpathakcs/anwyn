@@ -4,7 +4,7 @@ import { readAddress } from "./address";
 import type { Core } from "./core";
 import { insertText } from "./edit";
 import { marksOf, setLink } from "./form";
-import { caret, isSame, within, type Span } from "./model";
+import { caret, isSame, within, type Doc, type Span } from "./model";
 import { rangeOf } from "./page";
 import type { EditorLabels } from "./types";
 import { useBeside } from "./use-beside";
@@ -13,6 +13,8 @@ import { useBeside } from "./use-beside";
 export interface Linking extends Span {
   link: string | null;
   isEditing: boolean;
+  /** The text it's a place in. */
+  doc: Doc;
 }
 
 interface LinkPanelProps {
@@ -56,12 +58,15 @@ export function LinkPanel({ core, linking, labels, text, onEdit, onClose }: Link
     if (!isEditing) return;
     field.current?.focus({ preventScroll: true });
     field.current?.select();
+  }, [isEditing]);
+  useEffect(() => {
+    if (!isEditing) return;
     const range = rangeNow();
     if (!range || range.collapsed || typeof Highlight === "undefined") return;
     CSS.highlights.set("anwyn-editor", new Highlight(range));
     return () => void CSS.highlights.delete("anwyn-editor");
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the field comes
-  }, [isEditing]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- when the field comes, and when the words move
+  }, [isEditing, from, to]);
 
   const put = (address: string | null, typed = ""): void => {
     const { doc, sel, style } = core.look();

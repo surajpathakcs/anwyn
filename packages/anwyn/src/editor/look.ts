@@ -8,6 +8,10 @@ export interface Look extends State {
   /** Something didn't fit in the last time. */
   isFull: boolean;
 }
+/** What a change makes of it. */
+export interface Next extends Partial<State> {
+  isFull?: boolean;
+}
 export interface Rules {
   allow: Allowed;
   most: number;

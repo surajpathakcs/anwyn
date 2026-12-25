@@ -150,7 +150,7 @@ describe("rich text editor in a real browser", () => {
   });
 
   it("links: Control K, an address pasted over words, edit and remove", { skip: engine === "firefox" }, async () => {
-    const { page, text, keys, says, paste, focused, done } = await open();
+    const { page, text, keys, says, paste, selected, focused, done } = await open();
     const panel = page.getByRole("dialog", { name: "Link" });
     await text.click();
     await keys.type("See the menu");
@@ -194,6 +194,15 @@ describe("rich text editor in a real browser", () => {
     await panel.getByRole("button", { name: "Remove link" }).click();
     await says("<p>See the menu today</p>");
     assert.equal(await focused(), "anwyn-editor-text");
+    // The words keep their place while something is written before them.
+    await keys.press("Control+Shift+ArrowLeft");
+    assert.equal(await selected(), "today");
+    await keys.press("Control+k");
+    await keys.type("a.co");
+    await text.locator("p").click({ position: { x: 1, y: 8 } });
+    await keys.type("Do ");
+    await panel.getByRole("button", { name: "Save" }).click();
+    await says('<p>Do See the menu <a href="https://a.co">today</a></p>');
     await done();
   });
 
@@ -264,6 +273,15 @@ describe("rich text editor in a real browser", () => {
     await page.waitForTimeout(50);
     await keys.type("new");
     await says("<p>new</p><h2>next</h2>");
+    // And only until the next key: the selection can go on into the next one.
+    await text.locator("p").click({ clickCount: 3, position: { x: 10, y: 10 } });
+    await keys.press("End");
+    for (let i = 0; i < 4; i++) {
+      await keys.press("Shift+ArrowRight");
+      await page.waitForTimeout(30);
+    }
+    assert.equal(await page.evaluate(() => getSelection()?.focusNode?.textContent), "next");
+    assert.equal(await page.evaluate(() => getSelection()?.anchorNode?.textContent), "new");
     await done();
   });
 
@@ -286,11 +304,53 @@ describe("rich text editor in a real browser", () => {
     await loud.done();
   });
 
+  it("an app that takes it later loses no letter and moves none", async () => {
+    for (const late of [0, 20, 150, "transition"]) {
+      const { text, keys, says, done } = await open({ app: "plain", late, start: "<p>Hi</p>" });
+      await text.click();
+      await keys.press("End");
+      await keys.type(" abcdef", { delay: 40 });
+      assert.equal(await text.innerText(), "Hi abcdef", String(late));
+      await says("<p>Hi abcdef</p>");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      assert.equal(await text.innerText(), "Hi abcdef", String(late));
+      for (let i = 0; i < 4; i++) await keys.press("Control+z");
+      await says("<p>Hi</p>");
+      await done();
+    }
+  });
+
+  it("when the app changes the text, the caret stays with its words and undo works", async () => {
+    const above = await open({ app: "plain", start: "<p>Hello world</p>" });
+    // As from elsewhere: it doesn't take the focus.
+    const put = (): Promise<void> => above.page.getByText("Put above").evaluate((el: HTMLElement) => el.click());
+    await above.text.click();
+    await above.keys.press("Home");
+    for (let i = 0; i < 5; i++) await above.keys.press("ArrowRight");
+    await above.keys.type("X");
+    await put();
+    await above.keys.type("Y");
+    await above.says("<p>Intro</p><p>HelloXY world</p>");
+    await above.keys.press("Control+z");
+    await above.says("<p>Intro</p><p>HelloX world</p>");
+    await above.keys.press("Control+z");
+    await above.says("<p>HelloX world</p>");
+    await above.done();
+    const good = await open({ app: "good", start: "<p>Hi</p>" });
+    await good.text.click();
+    await good.keys.press("End");
+    await good.keys.type(" bad day", { delay: 20 });
+    await eventually(async () => (await good.text.innerText()) === "Hi good day", "it's good");
+    await good.done();
+  });
+
   it("a form gets the HTML, can't be sent without it, and gives back the first", async () => {
     const { page, text, keys, focused, done } = await open({ required: true, start: "" });
     await page.getByRole("button", { name: "Send" }).click();
     assert.equal(await focused(), "anwyn-editor-text");
     assert.equal(await page.locator("#sent").innerText(), "");
+    await page.getByText("Please write something.").waitFor();
+    assert.equal(await text.getAttribute("aria-invalid"), "true");
     await text.click();
     await keys.type("Hi");
     await page.getByRole("button", { name: "Send" }).click();
@@ -372,6 +432,32 @@ describe("rich text editor in a real browser", () => {
       await done();
     },
   );
+
+  it("what the app does while a word is composed waits for its end", { skip: engine !== "chrome" }, async () => {
+    for (const [name, want] of [
+      ["Put above", "Intro\n\nab"],
+      ["Start again", "ab"],
+    ]) {
+      for (const end of ["日本", ""]) {
+        const { page, text, keys, done } = await open({
+          app: name === "Put above" ? "plain" : undefined,
+          start: "<p>ab</p>",
+        });
+        const cdp = await page.context().newCDPSession(page);
+        const compose = (word: string) =>
+          cdp.send("Input.imeSetComposition", { text: word, selectionStart: word.length, selectionEnd: word.length });
+        await text.click();
+        await keys.press("End");
+        await compose("に");
+        await page.getByText(name).evaluate((el: HTMLElement) => el.click());
+        assert.equal(await text.innerText(), "abに");
+        await (end ? cdp.send("Input.insertText", { text: end }) : compose(""));
+        const whole = name === "Put above" ? "Intro\n\nabに" : want;
+        await eventually(async () => (await text.innerText()) === whole, `${name} ${end}`, 2000);
+        await done();
+      }
+    }
+  });
 
   it("what else writes in the page is taken in or put right", async () => {
     const { page, text, keys, says, done } = await open({ start: "<p>teh <strong>cat</strong></p>" });

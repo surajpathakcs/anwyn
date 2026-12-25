@@ -17,10 +17,9 @@ export const isMac = (): boolean => /mac|iphone|ipad/i.test(navigator.platform);
 
 /** One letter as people see it, before or after a place: an emoji of seven parts is one. */
 function besides(text: string, at: number, isBack: boolean): number {
-  const parts = [
-    ...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(isBack ? text.slice(0, at) : text.slice(at)),
-  ];
-  const size = (isBack ? parts.at(-1) : parts.at(0))?.segment.length ?? 0;
+  const part = isBack ? text.slice(0, at) : text.slice(at);
+  const letters = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(part);
+  const size = letters.containing(isBack ? at - 1 : 0)?.segment.length ?? 0;
   return isBack ? at - size : at + size;
 }
 
@@ -57,8 +56,8 @@ function erase(core: Core, root: Element, event: InputEvent): void {
   const meant = targetOf(root, event);
   const span = meant && spanOf(meant);
   const isFound = span && !isSame(span.from, span.to) && span.from.block === block && span.to.block === block;
-  const other: Point = { block, at: besides(textOf(doc[block]), at, isBack) };
-  const { from, to } = isFound ? span : spanOf({ anchor: sel.focus, focus: other });
+  const other = (): Point => ({ block, at: besides(textOf(doc[block]), at, isBack) });
+  const { from, to } = isFound ? span : spanOf({ anchor: sel.focus, focus: other() });
   put(remove(doc, { from, to }), "erase");
 }
 
@@ -113,6 +112,8 @@ export function listen(root: HTMLElement, core: Core, { onLink, onTools }: Asks)
     }
   };
   const onKey = (event: KeyboardEvent): void => {
+    onSelection(); // the browser may not have told of the last press yet
+    presses = 0;
     // eslint-disable-next-line @typescript-eslint/no-deprecated -- Safari says no more than this of the key that ends a word
     if (event.defaultPrevented || event.isComposing || core.isComposing() || event.keyCode === 229) return;
     if (core.rules().isLocked) return;

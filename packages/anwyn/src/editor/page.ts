@@ -1,80 +1,7 @@
-// The text in the page: drawing it, and saying which place in it is which in the model. No React.
-import type { Doc, Point, Selection } from "./model";
-import { treeOf, type Twig } from "./tree";
-
-const BLOCKS = "p, h2, h3, li, pre";
-
-function make(twig: Twig): Node {
-  if (typeof twig === "string") return document.createTextNode(twig);
-  const el = document.createElement(twig.tag);
-  if (twig.href !== undefined) el.setAttribute("href", twig.href);
-  el.append(...twig.kids.map(make));
-  return el;
-}
-
-const isKin = (node: Node, twig: Twig): boolean =>
-  typeof twig === "string" ? node.nodeType === 3 : node instanceof Element && node.localName === twig.tag;
-
-function isDrawn(node: Node, twig: Twig): boolean {
-  if (typeof twig === "string") return node.nodeType === 3 && node.nodeValue === twig;
-  if (!(node instanceof Element) || node.localName !== twig.tag) return false;
-  if (node.getAttribute("href") !== (twig.href ?? null)) return false;
-  const { childNodes } = node;
-  return childNodes.length === twig.kids.length && twig.kids.every((kid, i) => isDrawn(childNodes[i], kid));
-}
-
-function write(node: Text, text: string): void {
-  const { data } = node;
-  let from = 0;
-  const most = Math.min(data.length, text.length);
-  while (from < most && data[from] === text[from]) from++;
-  let end = 0;
-  while (end < most - from && data[data.length - 1 - end] === text[text.length - 1 - end]) end++;
-  node.replaceData(from, data.length - end - from, text.slice(from, text.length - end));
-}
-
-/** Makes what's there into what should be, and leaves alone all that's right already: the caret and the speller hold on. */
-function patch(parent: Element, twigs: readonly Twig[]): void {
-  const kids = [...parent.childNodes];
-  const most = Math.min(kids.length, twigs.length);
-  let from = 0;
-  while (from < most && isDrawn(kids[from], twigs[from])) from++;
-  let end = 0;
-  while (end < most - from && isDrawn(kids[kids.length - 1 - end], twigs[twigs.length - 1 - end])) end++;
-  const old = kids.slice(from, kids.length - end);
-  const wanted = twigs.slice(from, twigs.length - end);
-  const next = kids.at(kids.length - end) ?? null;
-  wanted.forEach((twig, i) => {
-    const node = old.at(i);
-    if (!node) parent.insertBefore(make(twig), end > 0 ? next : null);
-    else if (!isKin(node, twig)) parent.replaceChild(make(twig), node);
-    else if (typeof twig === "string") {
-      if (node.nodeValue !== twig) write(node as Text, twig);
-    } else {
-      const el = node as Element;
-      if (twig.href === undefined) el.removeAttribute("href");
-      else if (el.getAttribute("href") !== twig.href) el.setAttribute("href", twig.href);
-      patch(el, twig.kids);
-    }
-  });
-  for (const node of old.slice(wanted.length)) node.remove();
-}
-
-/** The page is compared, not remembered, so whatever else has been at it is put right too. */
-export const draw = (root: Element, doc: Doc): void => patch(root, treeOf(doc, true));
-
-type Leaf = Text | HTMLBRElement;
-
-/** The letters and line breaks of one block, without those of the lists in it. */
-function leavesOf(el: Node, out: Leaf[] = []): Leaf[] {
-  for (const node of el.childNodes) {
-    if (node.nodeType === 3) {
-      if ((node as Text).data !== "") out.push(node as Text);
-    } else if (node instanceof HTMLBRElement) out.push(node);
-    else if (!(node instanceof Element && /^[uo]l$/.test(node.localName))) leavesOf(node, out);
-  }
-  return out;
-}
+// Which place in the page is which in the text, and what's written there. No React.
+import { BLOCKS, known, type Leaf } from "./known";
+import { textOf, type Doc, type Point, type Selection } from "./model";
+import { twigOf } from "./tree";
 
 /** The last break only holds the line open. */
 const isHolder = (leaf: Leaf, leaves: readonly Leaf[]): boolean => leaf.nodeType !== 3 && leaf === leaves.at(-1);
@@ -82,17 +9,21 @@ const lettersOf = (leaf: Leaf, leaves: readonly Leaf[]): string =>
   leaf.nodeType === 3 ? (leaf as Text).data : isHolder(leaf, leaves) ? "" : "\n";
 const textIn = (leaves: readonly Leaf[]): string => leaves.map((leaf) => lettersOf(leaf, leaves)).join("");
 
-const blocksIn = (root: Element): Element[] => [...root.querySelectorAll(BLOCKS)];
-
-/** What's written in each block. Null if the page has text in places where there should be none. */
-export function linesIn(root: Element): string[] | null {
-  const lines = blocksIn(root).map((el) => textIn(leavesOf(el)));
-  const seen = lines.reduce((sum, line) => sum + line.replaceAll("\n", "").length, 0);
-  return seen === root.textContent.replaceAll("\n", "").length ? lines : null;
+/** What's written in each block, or null for one that is as it was drawn. Only null if text is where there should be none. */
+export function linesIn(root: Element, doc: Doc): (string | null)[] | null {
+  const page = known(root);
+  const lines = page.blocks.map((el, i) =>
+    i < doc.length && page.drawn.get(el) === twigOf(doc[i], true) ? null : textIn(page.leavesOf(el)),
+  );
+  if (page.isSound) return lines;
+  const sizeOf = (text: string): number => text.replaceAll("\n", "").length;
+  const seen = lines.reduce((sum, line, i) => sum + sizeOf(line ?? textOf(doc[i])), 0);
+  page.isSound = seen === sizeOf(root.textContent);
+  return page.isSound ? lines : null;
 }
 
 export function pointOf(root: Element, node: Node, offset: number): Point {
-  const blocks = blocksIn(root);
+  const { blocks, leavesOf } = known(root);
   const next = node.nodeType === 3 ? null : (node.childNodes[offset] as Node | undefined);
   const isPast = (other: Node): boolean => {
     if (next) return (next.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_PRECEDING) !== 0;
@@ -107,13 +38,17 @@ export function pointOf(root: Element, node: Node, offset: number): Point {
     const last = blocks.findLastIndex(isPast);
     return last === -1 ? { block: 0, at: 0 } : { block: last, at: textIn(leavesOf(blocks[last])).length };
   }
-  let at = 0;
   const leaves = leavesOf(blocks[index]);
-  for (const leaf of leaves) {
-    if (leaf === node) return { block: index, at: at + offset };
-    if (!isPast(leaf)) break;
-    at += lettersOf(leaf, leaves).length;
+  const found = leaves.indexOf(node as Leaf);
+  // Halving what's left each time: to ask which of two is first takes longer the more there are.
+  let [first, end] = found === -1 ? [0, leaves.length] : [found, found];
+  while (first < end) {
+    const middle = (first + end) >> 1;
+    if (isPast(leaves[middle])) first = middle + 1;
+    else end = middle;
   }
+  let at = found === -1 ? 0 : offset;
+  for (const leaf of leaves.slice(0, first)) at += lettersOf(leaf, leaves).length;
   return { block: index, at };
 }
 
@@ -123,7 +58,8 @@ const beside = (node: Node): { node: Node; offset: number } => {
 };
 
 export function spotOf(root: Element, { block: index, at }: Point): { node: Node; offset: number } {
-  const el = blocksIn(root).at(index) ?? root;
+  const { blocks, leavesOf } = known(root);
+  const el = blocks.at(index) ?? root;
   const leaves = leavesOf(el);
   let left = at;
   for (const leaf of leaves) {

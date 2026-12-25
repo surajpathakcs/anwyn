@@ -1,5 +1,5 @@
 // The spaces and line breaks of one block, as a browser would show them. Pure.
-import { sliceRuns, textOf, tidyRuns, type Run } from "./model";
+import { sliceRuns, textOf, tidyRuns, trimEnd, type Run } from "./model";
 
 export interface Piece extends Run {
   /** A <br>, rather than text. */
@@ -8,9 +8,9 @@ export interface Piece extends Run {
   isFirm?: boolean;
 }
 
-const trimEnd = (runs: Run[]): void => {
+const trimRuns = (runs: Run[]): void => {
   for (let last = runs.at(-1); last; last = runs.at(-1)) {
-    const text = last.text.replace(/ +$/, "");
+    const text = trimEnd(last.text, " ");
     if (text === last.text) return;
     if (text !== "") runs[runs.length - 1] = { ...last, text };
     else runs.pop();
@@ -39,7 +39,7 @@ export function linesOf(
   for (const { text: own, marks, link, isBreak, isFirm } of pieces) {
     let text = own;
     const last = out.at(-1)?.text.at(-1);
-    if (isBreak && !asIs && !isCode) trimEnd(out);
+    if (isBreak && !asIs && !isCode) trimRuns(out);
     if (!isBreak && !isFirm && (last === undefined || last === " " || last === "\n")) text = text.replace(/^ /, "");
     if (text) out.push(isBreak ? { text, marks: [], link: null } : { text, marks, link });
   }
@@ -48,7 +48,7 @@ export function linesOf(
   if (asIs || isCode) return [tidyRuns(runs)];
   if (!isLoose) {
     const kept = loosenRuns(runs);
-    trimEnd(kept);
+    trimRuns(kept);
     return [isEmpty(kept) ? [] : tidyRuns(kept)];
   }
 
@@ -63,7 +63,7 @@ export function linesOf(
   parts.push(sliceRuns(runs, from));
   return parts.map((part) => {
     const kept = loosenRuns(part);
-    trimEnd(kept);
+    trimRuns(kept);
     return tidyRuns(kept);
   });
 }

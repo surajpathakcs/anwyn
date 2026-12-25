@@ -21,5 +21,6 @@ export const words: EditorLabels = {
   edit: "Edit",
   unlink: "Remove link",
   wrong: "That isn't an address.",
+  required: "Please write something.",
   full: "There was no room for all of it.",
 };

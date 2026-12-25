@@ -7,6 +7,7 @@ import {
   sliceRuns,
   textOf,
   tidyRuns,
+  trimEnd,
   type Block,
   type Doc,
   type Kind,
@@ -15,11 +16,16 @@ import {
 } from "./model";
 import { loosen } from "./lines";
 
+export interface El {
+  tag: string;
+  href?: string;
+  kids: readonly Twig[];
+}
 /** An element, or text. */
-export type Twig = { tag: string; href?: string; kids: readonly Twig[] } | string;
+export type Twig = El | string;
 
 const TAGS: Record<Mark, string> = { bold: "strong", italic: "em", underline: "u", strike: "s", code: "code" };
-const NAMES: Record<Kind, string> = { p: "p", h2: "h2", h3: "h3", quote: "p", code: "code", ul: "li", ol: "li" };
+const NAMES: Record<Kind, string> = { p: "p", h2: "h2", h3: "h3", quote: "p", code: "pre", ul: "li", ol: "li" };
 const BREAK: Twig = { tag: "br", kids: [] };
 
 /** Text with its line breaks as elements. */
@@ -37,7 +43,7 @@ function wrap(runs: readonly Run[], depth: number): Twig[] {
     let end = i + 1;
     while (end < runs.length && keyOf(runs[end]) === key) end++;
     const kids = wrap(runs.slice(i, end), depth + 1);
-    if (key === null) out.push(...kids);
+    if (key === null) for (const kid of kids) out.push(kid);
     else out.push(depth === 0 ? { tag: "a", href: key, kids } : { tag: key, kids });
     i = end;
   }
@@ -48,7 +54,9 @@ function wrap(runs: readonly Run[], depth: number): Twig[] {
 function firm(one: Block): readonly Run[] {
   const text = textOf(one).trimEnd();
   const kept = loosen(text.replaceAll("\t", " "))
-    .replace(/[^\S\n]+(?=\n)/g, (gap) => "\u0000".repeat(gap.length))
+    .split("\n")
+    .map((line) => line.trimEnd().padEnd(line.length, "\u0000"))
+    .join("\n")
     .replace(/(^|\n)[ \t]|[ \t](?=[ \t])/g, (gap) => gap.replace(/[ \t]/, "\u00a0"));
   let at = 0;
   const runs = sliceRuns(one.runs, 0, text.length).flatMap((run) => {
@@ -58,20 +66,9 @@ function firm(one: Block): readonly Run[] {
   return tidyRuns(runs);
 }
 
-/** What was made of a block before, for the page and to keep: only a block that has changed is made again. */
-const made = [new WeakMap<Block, Twig[]>(), new WeakMap<Block, Twig[]>()];
-
-function insideOf(one: Block, isPage: boolean): Twig[] {
-  const kept = made[Number(isPage)];
-  const twigs = kept.get(one) ?? makeInside(one, isPage);
-  kept.set(one, twigs);
-  // A list may still be put in it.
-  return isList(one.kind) ? [...twigs] : twigs;
-}
-
 function makeInside(one: Block, isPage: boolean): Twig[] {
   if (one.kind === "code") {
-    const text = isPage ? textOf(one) : textOf(one).replace(/\n+$/, "");
+    const text = isPage ? textOf(one) : trimEnd(textOf(one), "\n");
     const kids: Twig[] = text === "" ? [] : [text];
     return isPage && (text === "" || text.endsWith("\n")) ? [...kids, BREAK] : kids;
   }
@@ -81,33 +78,53 @@ function makeInside(one: Block, isPage: boolean): Twig[] {
   return needsBreak ? [...kids, BREAK] : kids;
 }
 
+/** What was made of a block before, to keep and for the page: only one that has changed is made again. */
+const made = [new WeakMap<Block, El>(), new WeakMap<Block, El>()];
+
+/** A block as an element, without the lists in it. */
+export function twigOf(one: Block, isPage: boolean): El {
+  const kept = made[Number(isPage)];
+  const found = kept.get(one);
+  if (found) return found;
+  const inside = makeInside(one, isPage);
+  // An empty heading would be one to those who go from heading to heading.
+  const isBare = !isPage && (one.kind === "h2" || one.kind === "h3") && textOf(one).trim() === "";
+  const twig = {
+    tag: isBare ? "p" : NAMES[one.kind],
+    kids: one.kind === "code" ? [{ tag: "code", kids: inside }] : inside,
+  };
+  kept.set(one, twig);
+  return twig;
+}
+
 /** `isPage`: with what an editable page needs besides. */
-export function treeOf(doc: Doc, isPage = false): Twig[] {
-  const out: Twig[] = [];
+export function treeOf(doc: Doc, isPage = false): El[] {
+  const out: El[] = [];
   /** The lists that are open now, the outermost first. */
-  const open: { kind: Kind; items: Twig[]; last: Twig[] }[] = [];
-  let quotes: Twig[] | null = null;
+  const open: { kind: Kind; items: El[] }[] = [];
+  let quotes: El[] | null = null;
   for (const one of doc) {
-    const inside = insideOf(one, isPage);
+    const twig = twigOf(one, isPage);
     if (!isList(one.kind)) open.length = 0;
     if (one.kind !== "quote") quotes = null;
     if (isList(one.kind)) {
       open.length = Math.min(open.length, one.depth + 1);
       if (open[one.depth]?.kind !== one.kind) {
         open.length = one.depth;
-        const items: Twig[] = [];
-        (open.at(-1)?.last ?? out).push({ tag: one.kind, kids: items });
-        open.push({ kind: one.kind, items, last: [] });
+        const items: El[] = [];
+        const list = { tag: one.kind, kids: items };
+        const around = open.at(-1)?.items;
+        // The item itself is kept, so one with a list in it is another.
+        const last = around?.pop();
+        if (around && last) around.push({ ...last, kids: [...last.kids, list] });
+        else out.push(list);
+        open.push({ kind: one.kind, items });
       }
-      const list = open[one.depth];
-      list.last = inside;
-      list.items.push({ tag: "li", kids: inside });
+      open[one.depth].items.push(twig);
     } else if (one.kind === "quote") {
       if (!quotes) out.push({ tag: "blockquote", kids: (quotes = []) });
-      quotes.push({ tag: "p", kids: inside });
-    } else if (one.kind === "code") out.push({ tag: "pre", kids: [{ tag: "code", kids: inside }] });
-    // An empty heading would be one to those who go from heading to heading.
-    else out.push({ tag: isPage || textOf(one).trim() !== "" ? NAMES[one.kind] : "p", kids: inside });
+      quotes.push(twig);
+    } else out.push(twig);
   }
   return out;
 }
@@ -115,15 +132,17 @@ export function treeOf(doc: Doc, isPage = false): Twig[] {
 const escape = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\u00a0", "&nbsp;");
 
+const written = new WeakMap<El, string>();
+function elementOf(twig: El): string {
+  const { tag, href, kids } = twig;
+  if (tag === "br") return "<br>";
+  const address = href === undefined ? "" : ` href="${escape(href).replaceAll('"', "&quot;")}"`;
+  const html = written.get(twig) ?? `<${tag}${address}>${htmlOf(kids)}</${tag}>`;
+  written.set(twig, html);
+  return html;
+}
 export const htmlOf = (twigs: readonly Twig[]): string =>
-  twigs
-    .map((twig) => {
-      if (typeof twig === "string") return escape(twig);
-      const { tag, href, kids } = twig;
-      const address = href === undefined ? "" : ` href="${escape(href).replaceAll('"', "&quot;")}"`;
-      return tag === "br" ? "<br>" : `<${tag}${address}>${htmlOf(kids)}</${tag}>`;
-    })
-    .join("");
+  twigs.map((twig) => (typeof twig === "string" ? escape(twig) : elementOf(twig))).join("");
 
 /** The HTML to keep. Nothing at all if there's nothing to read, and no empty lines at the end. */
 export function write(doc: Doc): string {
