@@ -1,4 +1,4 @@
-import { sections, type SectionSlug } from "./sections";
+import { connectors, emailSettings, sections, type SectionSlug } from "./sections";
 
 export interface Site {
   slug: string;
@@ -77,18 +77,32 @@ const block = (selector: string, { background, foreground, muted, rule }: Palett
   --border: ${rule};
 }`;
 
+/** The section as it's written on a page, with its function if it takes one. */
+function tagOf(part: SectionSlug): string {
+  const connect = sections.find(({ slug }) => slug === part)?.connect;
+  const connector = connectors.find(({ slug }) => slug === connect?.connector);
+  return `<${componentOf(part)}${connect && connector ? ` ${connect.prop}={${connector.function}}` : ""} />`;
+}
+
 /** What to put in a project to have this very site. */
 export function codeOf(parts: readonly SectionSlug[], look: Look): { name: string; code: string }[] {
+  const used = connectors.filter((connector) => parts.includes(connector.for));
   const command = [
     "npx shadcn@latest add",
-    ...parts.map((part) => `  https://anwyn.surajpathak.com/r/section-${part}.json`),
+    ...[...parts.map((part) => `section-${part}`), ...used.map(({ slug }) => `connect-${slug}`)].map(
+      (item) => `  https://anwyn.surajpathak.com/r/${item}.json`,
+    ),
   ];
-  const page = `${parts.map((part) => `import { ${componentOf(part)} } from "@/components/sections/${part}";`).join("\n")}
+  const imports = [
+    ...parts.map((part) => `import { ${componentOf(part)} } from "@/components/sections/${part}";`),
+    ...used.map((connector) => `import { ${connector.function} } from "@/connectors/${connector.slug}";`),
+  ];
+  const page = `${imports.join("\n")}
 
 export default function Page() {
   return (
     <main>
-${parts.map((part) => `      <${componentOf(part)} />`).join("\n")}
+${parts.map((part) => `      ${tagOf(part)}`).join("\n")}
     </main>
   );
 }`;
@@ -107,11 +121,10 @@ ${
   --anwyn-button-colour: ${look.dark.button};
   --anwyn-form-colour: ${look.dark.button};
 }`;
-  const env = [...new Set(sections.filter(({ slug }) => parts.includes(slug)).flatMap((section) => section.env ?? []))];
   return [
     { name: "Terminal", code: command.join(" \\\n") },
     { name: "page.tsx", code: page },
     { name: "globals.css", code: theme },
-    ...(env.length > 0 ? [{ name: ".env.local", code: env.map((name) => `${name}=`).join("\n") }] : []),
+    ...(used.length > 0 ? [{ name: ".env.local", code: emailSettings.map((name) => `${name}=`).join("\n") }] : []),
   ];
 }

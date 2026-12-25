@@ -9,11 +9,10 @@ import "anwyn/date-picker.css";
 import "anwyn/form.css";
 import "anwyn/input.css";
 import "anwyn/select.css";
-import { booking, house, locale, money, rooms } from "./stay";
-import { requestStay } from "./stay-request";
+import type { Send } from "./answer";
+import { booking, house, locale, money, rooms as ours } from "./stay";
 
 const price = new Intl.NumberFormat(locale, money);
-const options = rooms.map((room) => ({ value: room.id, label: room.name, detail: price.format(room.price) }));
 
 // Today is only known in the visitor's browser, so the server renders without it.
 const never = () => () => {};
@@ -22,22 +21,69 @@ const today = () => new Date().toLocaleDateString("en-CA");
 const written = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "UTC" });
 
-/** A room, the nights and who's asking. `requestStay` sends it to you. */
-export function StayBooking() {
+export interface StayRoom {
+  id: string;
+  name: string;
+  /** For a night. */
+  price: number;
+  /** Nights that can't be had any more, as "2027-05-13". */
+  taken?: readonly string[];
+}
+
+export interface StayRequest {
+  /** The room's id. */
+  room: string;
+  /** The day they arrive, as "2027-05-13". */
+  from: string;
+  /** The day they leave. */
+  to: string;
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface StayBookingProps {
+  /** Your rooms, from a database say. Default: the ones in stay.ts. */
+  rooms?: readonly StayRoom[];
+  onRequest: Send<StayRequest>;
+}
+
+/** A room, the nights and who's asking. `onRequest` takes it from there. */
+export function StayBooking({ rooms = ours, onRequest }: StayBookingProps) {
   const [roomId, setRoomId] = useState(rooms[0].id);
   const [stay, setStay] = useState<DateRange>({ from: "", to: "" });
-  const [connected, setConnected] = useState(true);
+  const [why, setWhy] = useState<string>();
   const min = useSyncExternalStore(never, today, () => undefined);
 
   const room = rooms.find(({ id }) => id === roomId) ?? rooms[0];
   const chosen = stay.from !== "" && stay.to !== "";
   const nights = chosen ? (Date.parse(stay.to) - Date.parse(stay.from)) / 86_400_000 : 0;
 
+  // The new room may be taken on the nights that were chosen for the last one.
+  function choose(id: string): void {
+    setRoomId(id);
+    const taken = rooms.find((each) => each.id === id)?.taken ?? [];
+    if (taken.some((night) => night >= stay.from && night < stay.to)) setStay({ from: "", to: "" });
+  }
+
   async function send(data: FormData): Promise<Errors | void> {
-    const answer = await requestStay(data);
-    if (answer.state === "wrong") return answer.errors;
-    setConnected(answer.state === "sent");
-    if (answer.state === "unconnected") throw new Error("Not connected yet");
+    setWhy(undefined);
+    const read = (name: string) => String(data.get(name) ?? "");
+    const answer = await onRequest({
+      room: roomId,
+      ...stay,
+      name: read("name"),
+      email: read("email"),
+      message: read("message"),
+    });
+    if (answer?.errors) {
+      const { from, to, ...others } = answer.errors;
+      return { ...others, "stay.from": from ?? to };
+    }
+    if (answer?.message) {
+      setWhy(answer.message);
+      throw new Error(answer.message);
+    }
   }
 
   return (
@@ -52,9 +98,7 @@ export function StayBooking() {
         <Form
           onSubmit={send}
           labels={{
-            failed: connected
-              ? `That didn't go through. Please try again, or write to ${house.email}.`
-              : `This form isn't connected yet, so nothing was sent. Please write to ${house.email}.`,
+            failed: `${why ?? "That didn\'t go through. Please try again."} You can also write to ${house.email}.`,
           }}
           sent={
             <div>
@@ -72,9 +116,13 @@ export function StayBooking() {
               <Select
                 label="Room"
                 name="room"
-                options={options}
+                options={rooms.map(({ id, name, price: night }) => ({
+                  value: id,
+                  label: name,
+                  detail: price.format(night),
+                }))}
                 value={roomId}
-                onValueChange={setRoomId}
+                onValueChange={choose}
                 className="w-full"
               />
               <DateRangePicker
@@ -87,6 +135,7 @@ export function StayBooking() {
                 onValueChange={setStay}
                 min={min}
                 minNights={booking.minNights}
+                isUnavailable={(day) => room.taken?.includes(day) ?? false}
                 required
                 error={errors["stay.from"]}
               />
@@ -95,7 +144,6 @@ export function StayBooking() {
                 <Input label="Email" name="email" type="email" autoComplete="email" required error={errors.email} />
               </div>
               <Input label="Anything we should know?" name="message" maxLength={2000} />
-              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
               <p
                 aria-live="polite"
                 className="flex min-h-16 items-end justify-between gap-4 border-b border-border pb-4"

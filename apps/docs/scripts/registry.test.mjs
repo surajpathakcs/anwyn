@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { follow, makeItem, makeSection, packageOf, propsOf, readmeSection } from "./registry.mjs";
+import { follow, makeConnector, makeItem, makeSection, packageOf, propsOf, readmeSection } from "./registry.mjs";
 
 const src = {
   "a/index.ts": '"use client";\nexport { A } from "./a";\nexport type { P } from "./types";',
@@ -71,7 +71,17 @@ test("a section brings the files beside it", () => {
   );
 });
 
-test("a section leaves its settings to be filled in", () => {
-  const item = makeSection({ slug: "a", title: "A", description: "", env: ["KEY"], source: () => "" });
+test("a connector brings its section and its helper, and leaves its settings to be filled in", () => {
+  const files = {
+    "send.ts": '"use server";\nimport type { A } from "@/sections/answer";\nimport { mail } from "./mail";',
+    "mail.ts": "export const mail = 1;",
+  };
+  const item = makeConnector({ slug: "send", title: "", section: "pay", env: ["KEY"], source: (name) => files[name] });
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/section-pay.json"]);
   assert.deepEqual(item.envVars, { KEY: "" });
+  assert.deepEqual(
+    item.files.map(({ target }) => target),
+    ["connectors/send.ts", "connectors/mail.ts"],
+  );
+  assert.match(item.files[0].content, /"@\/components\/sections\/answer"/);
 });

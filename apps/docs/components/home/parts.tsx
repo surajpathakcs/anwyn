@@ -1,6 +1,12 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import { sendMessage } from "@/connectors/contact-message";
+import { requestStay } from "@/connectors/stay-request";
 import type { SectionSlug } from "@/content/sections";
+
+// These two take a function. Ours has no key here, so it says that nothing was sent.
+const Contact = dynamic(() => import("@/sections/contact").then((file) => file.Contact));
+const StayBooking = dynamic(() => import("@/sections/stay-booking").then((file) => file.StayBooking));
 
 /** The sections, each fetched only once it's on the page. */
 export const parts: Record<SectionSlug, ComponentType> = {
@@ -14,12 +20,12 @@ export const parts: Record<SectionSlug, ComponentType> = {
   pricing: dynamic(() => import("@/sections/pricing").then((file) => file.Pricing)),
   quotes: dynamic(() => import("@/sections/quotes").then((file) => file.Quotes)),
   questions: dynamic(() => import("@/sections/questions").then((file) => file.Questions)),
-  contact: dynamic(() => import("@/sections/contact").then((file) => file.Contact)),
+  contact: () => <Contact onSend={sendMessage} />,
   "sign-in": dynamic(() => import("@/sections/sign-in").then((file) => file.SignIn)),
   footer: dynamic(() => import("@/sections/footer").then((file) => file.Footer)),
   "stay-hero": dynamic(() => import("@/sections/stay-hero").then((file) => file.StayHero)),
   "stay-rooms": dynamic(() => import("@/sections/stay-rooms").then((file) => file.StayRooms)),
   "stay-notes": dynamic(() => import("@/sections/stay-notes").then((file) => file.StayNotes)),
-  "stay-booking": dynamic(() => import("@/sections/stay-booking").then((file) => file.StayBooking)),
+  "stay-booking": () => <StayBooking onRequest={requestStay} />,
   "stay-questions": dynamic(() => import("@/sections/stay-questions").then((file) => file.StayQuestions)),
 };

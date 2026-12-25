@@ -1,21 +1,18 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
+import { sendMessage } from "./contact-message";
 import { requestStay } from "./stay-request";
 
 const day = (from: number): string => new Date(Date.now() + from * 86_400_000).toISOString().slice(0, 10);
 const good = {
   room: "shore",
-  "stay.from": day(30),
-  "stay.to": day(33),
+  from: day(30),
+  to: day(33),
   name: "Bea Corrin",
   email: "bea@example.com",
   message: "We come by the late ferry.",
 };
-const ask = (change: Record<string, string> = {}) => {
-  const form = new FormData();
-  for (const [name, value] of Object.entries({ ...good, ...change })) form.set(name, value);
-  return requestStay(form);
-};
+const ask = (change: Record<string, unknown> = {}) => requestStay({ ...good, ...change } as typeof good);
 
 interface Sent {
   url: string;
@@ -29,7 +26,7 @@ beforeEach(() => {
   sent = [];
   status = 200;
   process.env.RESEND_API_KEY = "re_test";
-  process.env.STAY_EMAIL_TO = "owner@example.com";
+  process.env.EMAIL_TO = "owner@example.com";
   mock.method(globalThis, "fetch", (url: string, init: { headers: Record<string, string>; body: string }) => {
     sent.push({ url, headers: init.headers, body: JSON.parse(init.body) as Record<string, unknown> });
     return Promise.resolve(new Response("{}", { status }));
@@ -39,7 +36,7 @@ beforeEach(() => {
 afterEach(() => mock.restoreAll());
 
 test("a good request is emailed to the owner, to be answered to the guest", async () => {
-  assert.deepEqual(await ask(), { state: "sent" });
+  assert.equal(await ask(), undefined);
   const [{ url, body }] = sent;
   assert.equal(url, "https://api.resend.com/emails");
   assert.deepEqual(body.to, ["owner@example.com"]);
@@ -57,27 +54,27 @@ test("the same request twice has the same key, and another has its own", async (
 });
 
 test("what's wrong is said by field, and nothing is sent", async () => {
-  const wrong: [Record<string, string>, string][] = [
+  const wrong: [Record<string, unknown>, string][] = [
     [{ room: "palace" }, "room"],
-    [{ "stay.to": day(31) }, "stay.from"],
-    [{ "stay.to": day(29) }, "stay.from"],
-    [{ "stay.from": day(-9) }, "stay.from"],
-    [{ "stay.from": "2027-02-31" }, "stay.from"],
-    [{ "stay.from": "" }, "stay.from"],
+    [{ to: day(31) }, "from"],
+    [{ to: day(29) }, "from"],
+    [{ from: day(-9) }, "from"],
+    [{ from: "2027-02-31" }, "from"],
+    [{ from: "" }, "from"],
     [{ name: "  " }, "name"],
     [{ email: "bea" }, "email"],
+    [{ email: { $ne: "" } }, "email"],
   ];
   for (const [change, field] of wrong) {
     const answer = await ask(change);
-    assert.equal(answer.state, "wrong", JSON.stringify(change));
-    if (answer.state === "wrong") assert.deepEqual(Object.keys(answer.errors), [field]);
+    assert.deepEqual(Object.keys(answer?.errors ?? {}), [field], JSON.stringify(change));
   }
   assert.equal(sent.length, 0);
 });
 
 test("without a key it says so, rather than pretend", async () => {
   delete process.env.RESEND_API_KEY;
-  assert.deepEqual(await ask(), { state: "unconnected" });
+  assert.match((await ask())?.message ?? "", /nothing was sent/);
   assert.equal(sent.length, 0);
 });
 
@@ -86,7 +83,11 @@ test("a refusal from the email service is a failure", async () => {
   await assert.rejects(ask(), /403/);
 });
 
-test("a robot is thanked and ignored", async () => {
-  assert.deepEqual(await ask({ website: "http://spam" }), { state: "sent" });
-  assert.equal(sent.length, 0);
+test("a message is emailed too, once it's whole", async () => {
+  const message = { need: "Prints", name: "Bea", email: "bea@example.com", message: "Two of the ridge, please." };
+  assert.deepEqual(Object.keys((await sendMessage({ ...message, message: " " }))?.errors ?? {}), ["message"]);
+  assert.equal(await sendMessage(message), undefined);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].body.subject, "Bea: Prints");
+  assert.equal(sent[0].body.reply_to, "bea@example.com");
 });

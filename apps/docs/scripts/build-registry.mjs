@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { follow, makeItem, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
+import { follow, makeItem, makeConnector, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
 
 const docs = fileURLToPath(new URL("../", import.meta.url));
 const lib = fileURLToPath(new URL("../../../packages/anwyn/", import.meta.url));
@@ -18,7 +18,7 @@ const contentOf = (name) => {
   return import(`data:text/javascript,${encodeURIComponent(js)}`);
 };
 const { pieces } = await contentOf("pieces");
-const { sections } = await contentOf("sections");
+const { connectors, emailSettings, sections } = await contentOf("sections");
 
 const slugs = Object.keys(JSON.parse(read(`${lib}package.json`)).exports)
   .filter((key) => !key.endsWith(".css") && key !== "./package.json")
@@ -59,15 +59,25 @@ const out = `${docs}public/r/`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const json = (name, value) => writeFileSync(`${out}${name}.json`, `${JSON.stringify(value, null, 2)}\n`);
-const blocks = sections.map(({ slug, name, blurb, env }) =>
-  makeSection({ slug, env, title: name, description: blurb, source: (name) => read(`${docs}sections/${name}`) }),
+const blocks = sections.map(({ slug, name, blurb }) =>
+  makeSection({ slug, title: name, description: blurb, source: (name) => read(`${docs}sections/${name}`) }),
 );
-for (const item of [...built.map(({ item }) => item), ...blocks]) json(item.name, item);
+const connects = connectors.map((connector) =>
+  makeConnector({
+    slug: connector.slug,
+    title: connector.name,
+    section: connector.for,
+    env: emailSettings,
+    source: (name) => read(`${docs}connectors/${name}`),
+  }),
+);
+const items = [...built.map(({ item }) => item), ...blocks, ...connects];
+for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "anwyn",
   homepage: SITE,
-  items: [...built.map(({ item }) => item), ...blocks].map((item) => ({
+  items: items.map((item) => ({
     name: item.name,
     type: item.type,
     title: item.title,

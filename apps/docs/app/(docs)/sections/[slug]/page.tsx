@@ -4,9 +4,11 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Code, h2, p } from "@/components/doc";
+import { Code as CodeFiles } from "anwyn/code";
+import { C, Code, h2, p } from "@/components/doc";
 import { SectionPreview } from "@/components/sections/preview";
-import { sections } from "@/content/sections";
+import { waysOf } from "@/content/connect";
+import { emailSettings, sections } from "@/content/sections";
 
 export const generateStaticParams = () => sections.map(({ slug }) => ({ slug }));
 
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/sections/[slug]">
 export default async function SectionPage({ params }: PageProps<"/sections/[slug]">) {
   const section = find((await params).slug);
   if (!section) notFound();
-  const { slug, name, blurb, env } = section;
+  const { slug, name, blurb, connect } = section;
   // What the command gives, so that the code here is the code you get.
   const item = JSON.parse(readFileSync(join(process.cwd(), "public/r", `section-${slug}.json`), "utf8")) as {
     files: { path: string; content: string }[];
@@ -40,19 +42,23 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
           It arrives as a file or two, along with any pieces it uses. Change the words at the top of it, and the
           photographs for your own. It needs Tailwind, and takes its colours from your shadcn theme.
         </p>
-        {env ? (
+        {connect ? (
           <>
             <h2 className={h2}>Connect it</h2>
             <p className={p}>
-              It brings a function that runs on your server, checks what was sent and emails it to you with Resend. Fill
-              in these settings, on your computer and wherever you host the site. Until then it tells people that
-              nothing was sent.
+              Give <C>{connect.prop}</C> a function and it&apos;s yours: call your own API, or send yourself an email.{" "}
+              <Link
+                href="/connect"
+                className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-current"
+              >
+                How it works with any backend
+              </Link>
             </p>
-            <Code lang="bash">{env.map((setting) => `${setting}=`).join("\n")}</Code>
-            <p className={p}>
-              To keep requests in a database instead, change the last function in the server file. It needs Next.js, or
-              another framework with server functions.
-            </p>
+            <CodeFiles className="my-6" files={waysOf(section)} />
+            <p className={p}>The email comes from a connector of its own, for Next.js:</p>
+            <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/connect-${connect.connector}.json`}</Code>
+            <p className={p}>It needs these settings, on your computer and wherever you host the site.</p>
+            <Code lang="bash">{emailSettings.map((setting) => `${setting}=`).join("\n")}</Code>
           </>
         ) : null}
         <h2 className={h2}>The code</h2>

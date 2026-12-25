@@ -74,7 +74,7 @@ export function makeItem({ name, title, description, files, dependencies, styles
  * The registry item of a section: its file and any beside it that it imports, in the project's components/sections,
  * and the pieces it uses, which come from their own items. Its photographs stay on the docs site until they're changed.
  */
-export function makeSection({ slug, title, description, env = [], source }) {
+export function makeSection({ slug, title, description, source }) {
   const pieces = new Set();
   const file = (name) => {
     const content = source(name)
@@ -96,8 +96,30 @@ export function makeSection({ slug, title, description, env = [], source }) {
     description,
     registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
     files: [main, ...beside],
-    // Empty lines in the project's .env.local, to fill in.
-    ...(env.length > 0 ? { envVars: Object.fromEntries(env.map((name) => [name, ""])) } : {}),
+  };
+}
+
+/**
+ * The registry item of a connector: a server function for a section, and the files beside it that it imports. It brings
+ * the section, whose types it uses. `env` are left as empty lines in the project's .env.local, to fill in.
+ */
+export function makeConnector({ slug, title, section, env, source }) {
+  const file = (name) => {
+    const path = `connectors/${name}.ts`;
+    const content = source(`${name}.ts`).replaceAll('"@/sections/', '"@/components/sections/');
+    return { path, content, type: "registry:lib", target: path };
+  };
+  const main = file(slug);
+  const beside = [...main.content.matchAll(/from "\.\/([\w-]+)"/g)].map(([, name]) => file(name));
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `connect-${slug}`,
+    type: "registry:block",
+    title,
+    description: "",
+    registryDependencies: [`${SITE}/r/section-${section}.json`],
+    files: [main, ...beside],
+    envVars: Object.fromEntries(env.map((name) => [name, ""])),
   };
 }
 

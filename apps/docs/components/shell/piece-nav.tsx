@@ -11,6 +11,7 @@ const current = "bg-accent/10 font-medium text-foreground";
 
 const guides = [
   { href: "/start", name: "Get started" },
+  { href: "/connect", name: "Connect it" },
   { href: "/quality", name: "How it's checked" },
   { href: "/components", name: "All components" },
 ];

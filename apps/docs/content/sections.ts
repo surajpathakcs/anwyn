@@ -31,13 +31,26 @@ export const families: readonly { slug: Family; name: string; blurb: string }[] 
   { slug: "product", name: "A product", blurb: "For something people sign up to and pay for." },
 ];
 
+export type ConnectorSlug = "stay-request" | "contact-message";
+
+/**
+ * Ready answers to "where does it go?", in `connectors/<slug>.ts`. A section never needs one: it takes any function.
+ * All of these send an email.
+ */
+export const connectors: readonly { slug: ConnectorSlug; name: string; function: string; for: SectionSlug }[] = [
+  { slug: "stay-request", name: "Stays to your inbox", function: "requestStay", for: "stay-booking" },
+  { slug: "contact-message", name: "Messages to your inbox", function: "sendMessage", for: "contact" },
+];
+/** The settings they need. */
+export const emailSettings = ["RESEND_API_KEY", "EMAIL_TO", "EMAIL_FROM"] as const;
+
 export interface Section {
   slug: SectionSlug;
   name: string;
   blurb: string;
   family: Family;
-  /** What it needs from you to work for real: the names of settings kept on the server. */
-  env?: readonly string[];
+  /** The prop that takes your function, and the connector of ours that can fill it. */
+  connect?: { prop: string; connector: ConnectorSlug };
 }
 
 /**
@@ -95,6 +108,7 @@ export const sections: readonly Section[] = [
     name: "Contact",
     family: "person",
     blurb: "An email address and a short form that shows its work.",
+    connect: { prop: "onSend", connector: "contact-message" },
   },
   { slug: "sign-in", name: "Sign in", family: "product", blurb: "A form on one side, a photograph on the other." },
   { slug: "footer", name: "Footer", family: "product", blurb: "Links, a letter to join, and your name off the edge." },
@@ -105,8 +119,8 @@ export const sections: readonly Section[] = [
     slug: "stay-booking",
     family: "stay",
     name: "Request a stay",
-    blurb: "A room, the nights and who's asking, checked on your server and sent to your inbox.",
-    env: ["RESEND_API_KEY", "STAY_EMAIL_TO", "STAY_EMAIL_FROM"],
+    blurb: "A room, the nights and who's asking, sent wherever you like.",
+    connect: { prop: "onRequest", connector: "stay-request" },
   },
   {
     slug: "stay-questions",

@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import type { SectionSlug } from "@/content/sections";
+import { sendMessage } from "@/connectors/contact-message";
+import { requestStay } from "@/connectors/stay-request";
 import { Checkout } from "./checkout";
 import { Contact } from "./contact";
 import { Experience } from "./experience";
@@ -30,12 +32,12 @@ export const sectionComponents: Record<SectionSlug, ComponentType> = {
   pricing: Pricing,
   quotes: Quotes,
   questions: Questions,
-  contact: Contact,
+  contact: () => <Contact onSend={sendMessage} />,
   "sign-in": SignIn,
   footer: Footer,
   "stay-hero": StayHero,
   "stay-rooms": StayRooms,
   "stay-notes": StayNotes,
-  "stay-booking": StayBooking,
+  "stay-booking": () => <StayBooking onRequest={requestStay} />,
   "stay-questions": StayQuestions,
 };
