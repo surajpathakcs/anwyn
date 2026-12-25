@@ -530,6 +530,23 @@ Writes clean text you can keep. What's pasted from Word or a web page comes out 
 
 A filter reads as a sentence: Room is Loft or Garden. Press any word of it to change it.
 
+```tsx
+import { Filters, matches } from "anwyn/filters";
+import "anwyn/filters.css";
+
+<Filters
+  search
+  fields={[
+    { id: "room", label: "Room", kind: "choice", options: rooms },
+    { id: "arrives", label: "Arrives", kind: "date" },
+    { id: "price", label: "Price", kind: "number", unit: "£" },
+  ]}
+  value={filters}
+  onValueChange={setFilters}
+/>;
+const found = bookings.filter((booking) => matches(booking, filters));
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/filters)
 
 ### Notification centre

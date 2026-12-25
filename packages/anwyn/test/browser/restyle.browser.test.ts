@@ -49,6 +49,7 @@ const roots: Record<string, string[]> = {
   "anwyn-dock": ["padding"],
   "anwyn-dust": [],
   "anwyn-embed": [],
+  "anwyn-filters": [],
   "anwyn-hc": [],
   "anwyn-letter": [],
   "anwyn-liquid": [],

@@ -1,1 +1,639 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-filters, .anwyn-filters-shell) {
+  --anwyn-filters-colour: #262421;
+  --anwyn-filters-quiet: #6a665e;
+  --anwyn-filters-bed: rgb(38 36 33 / 0.065);
+  --anwyn-filters-hover: rgb(38 36 33 / 0.08);
+  --anwyn-filters-edge: rgb(38 36 33 / 0.16);
+  --anwyn-filters-paper: #fdfcfa;
+  --anwyn-filters-ink: #fbfaf6;
+  --anwyn-filters-radius: 0.75em;
+  --anwyn-filters-ring: var(--anwyn-filters-colour);
+
+  @variant anwyn-dark {
+    --anwyn-filters-colour: #eae7df;
+    --anwyn-filters-quiet: #a19d94;
+    --anwyn-filters-bed: rgb(234 231 223 / 0.09);
+    --anwyn-filters-hover: rgb(234 231 223 / 0.1);
+    --anwyn-filters-edge: rgb(234 231 223 / 0.2);
+    --anwyn-filters-paper: #2a2926;
+    --anwyn-filters-ink: #1b1a17;
+  }
+}
+@layer base {
+  .anwyn-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5em;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--anwyn-filters-colour);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-align: start;
+  }
+}
+
+/* What every small button in here has in common, at no weight, so that each can go its own way */
+:where(.anwyn-filters) :where(button, input) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(.anwyn-filters) :where(button) {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-filters :is(button, input) {
+  outline: none;
+}
+.anwyn-filters button:focus-visible:not([data-anwyn-pointed]) {
+  outline: 2px solid var(--anwyn-filters-ring);
+  outline-offset: 1px;
+}
+.anwyn-filters-sign {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-filters-icon {
+  flex: none;
+  display: grid;
+  width: 1.125em;
+  height: 1.125em;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-icon > :is(svg, img) {
+  width: 100%;
+  height: 100%;
+}
+
+/* The search box */
+.anwyn-filters-search {
+  --height: 2.4em;
+  position: relative;
+  flex: 0 1 15em;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 9em;
+  height: var(--height);
+  border-radius: var(--anwyn-filters-radius);
+  box-shadow: inset 0 0 0 1px var(--anwyn-filters-edge);
+  transition: box-shadow 160ms ease;
+}
+.anwyn-filters-search:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-colour);
+}
+.anwyn-filters-search > .anwyn-filters-sign {
+  position: absolute;
+  inset-inline-start: 0.75em;
+  color: var(--anwyn-filters-quiet);
+  pointer-events: none;
+}
+.anwyn-filters-search > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 2.2em 2.4em;
+  border-radius: inherit;
+}
+.anwyn-filters input::placeholder {
+  color: var(--anwyn-filters-quiet);
+  opacity: 1;
+}
+.anwyn-filters-search > button {
+  position: absolute;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--height);
+  height: 100%;
+  border-radius: inherit;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-search > button:hover {
+  color: var(--anwyn-filters-colour);
+}
+
+/* The row */
+.anwyn-filters-row {
+  --height: 2.4em;
+  position: relative;
+  flex: 1 1 12em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+}
+.anwyn-filters-chip {
+  flex: none;
+  display: flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--height);
+  padding: 0.2em;
+  border-radius: var(--anwyn-filters-radius);
+  background: var(--anwyn-filters-bed);
+  transition: box-shadow 160ms ease;
+}
+.anwyn-filters-chip[data-anwyn-marked] {
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-colour);
+}
+.anwyn-filters-chip[data-anwyn-draft] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--anwyn-filters-edge);
+}
+.anwyn-filters-word,
+.anwyn-filters-remove {
+  height: 100%;
+  border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
+  transition: background-color 120ms ease;
+}
+.anwyn-filters-word {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 1.6em;
+  padding-inline: 0.36em;
+}
+.anwyn-filters-word[data-anwyn-part="field"] {
+  padding-inline-start: 0.55em;
+}
+.anwyn-filters-word[data-anwyn-part="verb"] {
+  flex-shrink: 0;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-word[data-anwyn-part="value"] {
+  font-weight: 500;
+}
+.anwyn-filters-text {
+  overflow: hidden;
+  max-width: 18em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-filters-remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-chip[data-anwyn-draft] > .anwyn-filters-remove {
+  display: none;
+}
+.anwyn-filters-remove > svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+button.anwyn-filters-word[aria-expanded="true"] {
+  background: var(--anwyn-filters-hover);
+}
+@media (hover: hover) {
+  :is(button.anwyn-filters-word, .anwyn-filters-remove):hover {
+    background: var(--anwyn-filters-hover);
+    color: var(--anwyn-filters-colour);
+  }
+}
+.anwyn-filters-add,
+.anwyn-filters-clear {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  height: var(--height);
+  padding-inline: 0.8em;
+  border-radius: var(--anwyn-filters-radius);
+  white-space: nowrap;
+}
+.anwyn-filters-add {
+  padding-inline-start: 0.65em;
+  background: var(--anwyn-filters-paper);
+  box-shadow: inset 0 0 0 1px var(--anwyn-filters-edge);
+  transition: box-shadow 160ms ease;
+}
+.anwyn-filters-add:is(:hover, [aria-expanded="true"]) {
+  box-shadow: inset 0 0 0 1px var(--anwyn-filters-quiet);
+}
+.anwyn-filters-clear {
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-clear:hover {
+  color: var(--anwyn-filters-colour);
+}
+/* Those that have just gone, fading where they stood. Out of the flow, so there's no gap for it. */
+.anwyn-filters-past {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .anwyn-filters-row,
+  .anwyn-filters-search {
+    --height: max(44px, 2.4em);
+  }
+  /* Any smaller, and iPhones zoom in on it. */
+  .anwyn-filters-search {
+    font-size: max(1em, 16px);
+  }
+  .anwyn-filters-word {
+    min-width: 2.4em;
+    justify-content: center;
+    padding-inline: 0.5em;
+  }
+  .anwyn-filters-remove {
+    width: 2.5em;
+  }
+}
+
+/* On a phone the row goes sideways, and what adds to it stays in reach at its end. */
+@media (max-width: 40rem) {
+  .anwyn-filters-search {
+    flex: 1 0 100%;
+  }
+  .anwyn-filters-row {
+    flex: 1 0 calc(100% + 4px);
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    /* Room for the focus ring, which the scrolling would cut off. */
+    margin-block: -4px;
+    margin-inline-start: -4px;
+    padding-block: 4px;
+    padding-inline-start: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .anwyn-filters-chip {
+    max-width: none;
+  }
+  /* Clear of the button at the end. Not by a padding of the row, which would scroll that button away under a finger. */
+  .anwyn-filters-chip > button {
+    scroll-margin-inline: 4px 4em;
+  }
+  .anwyn-filters-text {
+    max-width: min(12em, 60vw);
+  }
+  .anwyn-filters-add {
+    position: sticky;
+    z-index: 1;
+    inset-inline-end: 0;
+  }
+  .anwyn-filters-add:focus-visible:not([data-anwyn-pointed]) {
+    outline-offset: -2px;
+  }
+  .anwyn-filters-add[data-anwyn-few] {
+    justify-content: center;
+    width: var(--height);
+    padding: 0;
+  }
+  .anwyn-filters-add[data-anwyn-few] > span {
+    display: none;
+  }
+}
+@media (max-width: 40rem) and (pointer: coarse) {
+  .anwyn-filters-row {
+    scrollbar-width: none;
+  }
+}
+
+/* The list, in the top layer */
+.anwyn-filters-shell {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: 19em;
+  max-width: calc(100vw - 16px);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--anwyn-filters-colour);
+  opacity: 0;
+  translate: 0 -0.25em;
+  pointer-events: none;
+  /* Leaving is quicker than coming. */
+  transition:
+    opacity 110ms ease,
+    translate 110ms ease;
+}
+.anwyn-filters-shell[data-anwyn-side="top"] {
+  translate: 0 0.25em;
+}
+.anwyn-filters-shell[data-anwyn-state="open"] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition:
+    opacity 140ms ease,
+    translate 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.375em;
+  }
+}
+.anwyn-filters-paper {
+  --pad: 0.3125em;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: min(26em, var(--anwyn-list-room, 26em));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: calc(var(--anwyn-filters-radius) + 0.125em);
+  outline: none;
+  background: var(--anwyn-filters-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-filters-bed),
+    0 0.125em 0.375em rgb(20 18 14 / 0.06),
+    0 1em 2.5em -0.5em rgb(20 18 14 / 0.25);
+}
+.anwyn-filters-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.5em;
+  padding: 0.3125em 0.875em 0;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-head > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.anwyn-filters-head b {
+  color: var(--anwyn-filters-colour);
+  font-weight: 500;
+}
+.anwyn-filters-back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  margin-inline: -0.5em 0.125em;
+  border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
+}
+.anwyn-filters-back:hover {
+  color: var(--anwyn-filters-colour);
+}
+.anwyn-filters-shell:dir(rtl) :is([data-anwyn-sign="back"], [data-anwyn-sign="on"]) {
+  scale: -1 1;
+}
+.anwyn-filters-line {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  padding-inline: 0.875em;
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-line > input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75em;
+  color: var(--anwyn-filters-colour);
+}
+.anwyn-filters-list {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 3.2em;
+  box-sizing: border-box;
+  padding: var(--pad);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--anwyn-filters-bed);
+}
+.anwyn-filters-list[data-anwyn-bare] {
+  display: none;
+}
+.anwyn-filters-list > [role="listbox"] {
+  transition: opacity 160ms ease;
+}
+.anwyn-filters-list > [aria-busy="true"] {
+  opacity: 0.55;
+}
+.anwyn-filters-mark {
+  position: absolute;
+  inset: 0 var(--pad) auto;
+  box-sizing: border-box;
+  height: var(--anwyn-mark-height);
+  translate: 0 var(--anwyn-mark-top);
+  border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
+  background: var(--anwyn-filters-bed);
+  pointer-events: none;
+  transition: translate 140ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-filters-list[data-mark-jumps] > .anwyn-filters-mark {
+  transition: none;
+}
+.anwyn-filters-option {
+  position: relative; /* its words over the mark */
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  box-sizing: border-box;
+  min-height: 2.4em;
+  padding: 0.4em calc(0.875em - var(--pad));
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-filters-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.anwyn-filters-name > b {
+  font-weight: 600;
+}
+.anwyn-filters-count {
+  color: var(--anwyn-filters-quiet);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-filters-option > .anwyn-filters-sign {
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-option > [data-anwyn-sign="tick"] {
+  color: var(--anwyn-filters-colour);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.anwyn-filters-option[aria-selected="true"] > [data-anwyn-sign="tick"] {
+  opacity: 1;
+}
+.anwyn-filters-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75em;
+  min-height: 3.2em;
+  margin: 0;
+  padding-inline: 0.875em;
+  border-top: 1px solid var(--anwyn-filters-bed);
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-note > button {
+  min-height: 2.4em;
+  color: var(--anwyn-filters-colour);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Days */
+.anwyn-filters-days {
+  padding: 0.25em 0.625em 0.625em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-filters-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  text-align: center;
+}
+.anwyn-filters-month > button {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
+  color: var(--anwyn-filters-quiet);
+}
+.anwyn-filters-month > button:hover {
+  color: var(--anwyn-filters-colour);
+}
+.anwyn-filters-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-block: 1px;
+}
+.anwyn-filters-weekday {
+  overflow: hidden;
+  padding-block: 0.3em;
+  color: var(--anwyn-filters-quiet);
+  font-size: 0.75em;
+  text-align: center;
+}
+.anwyn-filters-day {
+  display: block;
+  width: 100%;
+  height: 2.25em;
+  border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
+}
+.anwyn-filters-day:hover {
+  background: var(--anwyn-filters-bed);
+}
+.anwyn-filters-day[aria-current] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.anwyn-filters-week > [data-anwyn-within] {
+  background: var(--anwyn-filters-bed);
+}
+.anwyn-filters-day[data-anwyn-end] {
+  background: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-ink);
+}
+
+/* The sheet from below. Over where it was put as a list. */
+.anwyn-filters-shell[data-anwyn-sheet] {
+  inset: 0 !important;
+  width: auto;
+  max-width: none;
+  font-size: max(1em, 1rem);
+  translate: none;
+}
+.anwyn-filters-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 18 14 / 0.35);
+}
+.anwyn-filters-shell[data-anwyn-sheet] > .anwyn-filters-paper {
+  position: absolute;
+  inset: auto 0 var(--anwyn-filters-covered, 0px);
+  max-height: min(32em, calc(100% - var(--anwyn-filters-covered, 0px) - 2em));
+  padding-block-end: max(0.5em, env(safe-area-inset-bottom));
+  border-radius: 1.25em 1.25em 0 0;
+  translate: 0 100%;
+  transition: translate 160ms ease-in;
+}
+.anwyn-filters-shell[data-anwyn-sheet][data-anwyn-state="open"] > .anwyn-filters-paper {
+  translate: 0 0;
+  transition: translate 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    translate: 0 100%;
+  }
+}
+.anwyn-filters-shell[data-anwyn-sheet] :is(.anwyn-filters-head, .anwyn-filters-option, .anwyn-filters-note) {
+  min-height: 3em;
+}
+.anwyn-filters-shell[data-anwyn-sheet] .anwyn-filters-head {
+  padding-inline: 1.125em 0.5em;
+}
+.anwyn-filters-shell[data-anwyn-sheet] .anwyn-filters-head > p {
+  font-size: 1em;
+}
+.anwyn-filters-shell[data-anwyn-sheet] :is(.anwyn-filters-back, .anwyn-filters-day, .anwyn-filters-month > button) {
+  height: 2.75em;
+}
+.anwyn-filters-shell[data-anwyn-sheet] :is(.anwyn-filters-back, .anwyn-filters-month > button) {
+  width: 2.75em;
+}
+.anwyn-filters-done {
+  flex: none;
+  min-width: 2.75em;
+  min-height: 2.75em;
+  padding-inline: 0.625em;
+  color: var(--anwyn-filters-colour);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-filters *,
+  .anwyn-filters-shell[data-anwyn-state="open"],
+  .anwyn-filters-shell[data-anwyn-sheet][data-anwyn-state="open"] > .anwyn-filters-paper {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-filters :is(.anwyn-filters-chip, .anwyn-filters-add, .anwyn-filters-search, .anwyn-filters-paper) {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-filters-mark {
+    border: 1px solid Highlight;
+  }
+  .anwyn-filters-chip[data-anwyn-marked],
+  .anwyn-filters-day[data-anwyn-end] {
+    outline: 2px solid Highlight;
+  }
+}
