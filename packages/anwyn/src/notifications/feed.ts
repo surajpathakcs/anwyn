@@ -16,15 +16,21 @@ export interface Placing {
 
 export const NOTHING: Placing = { placed: new Map(), waiting: new Set() };
 
+/** What's older than all that's known is history, not news. With nothing known, everything is news. */
+export function oldestOf(known: ReadonlyMap<string, number>): number {
+  let oldest = known.size > 0 ? Infinity : -Infinity;
+  for (const time of known.values()) oldest = Math.min(oldest, time);
+  return oldest;
+}
+
 /**
  * Takes in the items as they are now. While `holding`, newcomers wait, and so does one that has come again with a
- * later time, which keeps its old place. Ones older than all that's shown are history, and go straight in.
+ * later time, which keeps its old place. History goes straight in.
  */
 export function place(before: Placing, items: readonly Notice[], holding: boolean): Placing {
   const placed = new Map<string, number>();
   const waiting = new Set<string>();
-  let oldest = Infinity;
-  for (const time of before.placed.values()) oldest = Math.min(oldest, time);
+  const oldest = oldestOf(before.placed);
   const wait = holding || before.waiting.size > 0;
   for (const { id, at } of items) {
     const time = timeOf(at);
@@ -34,7 +40,7 @@ export function place(before: Placing, items: readonly Notice[], holding: boolea
         waiting.add(id);
         placed.set(id, old);
       } else placed.set(id, time);
-    } else if (wait && before.placed.size > 0 && time >= oldest) waiting.add(id);
+    } else if (wait && time >= oldest) waiting.add(id);
     else placed.set(id, time);
   }
   // With nothing left to read, there's nothing to keep still.

@@ -92,7 +92,6 @@ export function useDealt(
       },
     );
   };
-  const sendRef = useLatest(send);
 
   const drop = (key: string): Pending | undefined => {
     clearTimeout(timers.current.get(key));
@@ -123,20 +122,16 @@ export function useDealt(
   };
   const undo = (key: string): void => void drop(key);
 
-  // Taken away before the time was up: it was still asked for.
+  // Taken away, or the page left, before the time was up: it was still asked for.
   useEffect(() => {
     const clocks = timers.current;
-    const asked = latest;
-    const tell = sendRef;
+    const now = (): void => [...clocks.keys()].forEach((key) => commitRef.current(key));
+    window.addEventListener("pagehide", now);
     return () => {
-      for (const [key, clock] of clocks) {
-        clearTimeout(clock);
-        const one = asked.current.pending.get(key);
-        if (one) tell.current(one.ids);
-      }
-      clocks.clear();
+      window.removeEventListener("pagehide", now);
+      now();
     };
-  }, [latest, sendRef]);
+  }, [commitRef]);
 
   return { isRead, isGone, pending, markRead, remove, undo, hold };
 }

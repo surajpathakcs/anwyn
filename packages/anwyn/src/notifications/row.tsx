@@ -44,8 +44,9 @@ export function Row({ entry, id, index, size, current, unread, removed, spread, 
     if (own && own !== link.current) return;
     // A press that has selected words was for the words.
     if (!own && String(window.getSelection() ?? "") !== "") return;
-    if (unread) props.onRead();
-    if (!own) link.current?.click();
+    // The link is pressed instead, with the same keys held: a new tab stays a new tab. It comes back here to be read.
+    if (!own && link.current) link.current.dispatchEvent(new window.MouseEvent("click", event.nativeEvent));
+    else if (unread) props.onRead();
   };
 
   return (

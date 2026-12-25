@@ -64,7 +64,8 @@ export function Notifications({
     open,
     alone,
   );
-  const waiting = here.filter((n) => news.waiting.has(n.id)).length;
+  // Counted only if letting them in would show them.
+  const waiting = here.filter((n) => news.waiting.has(n.id) && (!only || only.has(n.id) || !dealt.isRead(n))).length;
   const unread = here.filter((n) => !dealt.isRead(n));
   const shown = unread.filter((n) => news.placed.has(n.id) && !news.waiting.has(n.id));
 
@@ -79,12 +80,10 @@ export function Notifications({
   };
   const read = (entry: Entry): void => {
     setTrouble("");
-    focus.keep(entry.notice.id);
     dealt.markRead(readIds(entry));
   };
   const remove = (entry: Entry): void => {
     setTrouble("");
-    focus.toUndo(entry.notice.id);
     dealt.remove(entry.notice.id, idsOf(entry));
   };
   const restart = (): void => {
@@ -94,10 +93,8 @@ export function Notifications({
     setScrolled(false);
   };
   const letIn = (): void => {
-    const newest = [...here].sort((a, b) => +new Date(b.at) - +new Date(a.at)).at(0);
     restart();
     news.letIn();
-    if (newest) focus.go(newest.id);
   };
   const choose = (unreadOnly: boolean): void => {
     if (unreadOnly === (only !== null)) return;
@@ -143,7 +140,9 @@ export function Notifications({
       }}
       onBlur={(event) => {
         rest.onBlur?.(event);
-        if (event.currentTarget.contains(event.relatedTarget)) return;
+        const { currentTarget, relatedTarget: to, target } = event;
+        // Gone nowhere, with the focus where it was: only the window was left.
+        if (to ? currentTarget.contains(to) : document.activeElement === target) return;
         setFocused(false);
         focus.onBlur(event);
         leave(latest.current.pointed);
@@ -192,10 +191,7 @@ export function Notifications({
             isUnread={(entry) => readIds(entry).length > 0}
             onRead={read}
             onRemove={remove}
-            onUndo={(key) => {
-              focus.keep(key);
-              dealt.undo(key);
-            }}
+            onUndo={dealt.undo}
             onHold={dealt.hold}
             onSpread={(group) => {
               const next = new Set(open);
@@ -204,7 +200,7 @@ export function Notifications({
             }}
           />
           {list.length === 0 ? <div className="anwyn-notifications-empty">{empty}</div> : null}
-          {more && onMore ? <Older onMore={onMore} labels={words} /> : null}
+          {more && onMore ? <Older onMore={() => (focus.older(), onMore())} labels={words} /> : null}
         </Keeper>
         <div className="anwyn-notifications-trouble" role="alert">
           {trouble}

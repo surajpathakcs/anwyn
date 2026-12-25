@@ -89,6 +89,46 @@ describe("Notifications", () => {
     assert.deepEqual(asked, [["a"]]);
   });
 
+  it("asks when the page is left before the time is up, and only once", async () => {
+    const asked: string[][] = [];
+    render(<Notifications items={two} onRemove={(ids) => void asked.push(ids)} />);
+    press("Remove");
+    act(() => void window.dispatchEvent(new window.Event("pagehide")));
+    assert.deepEqual(asked, [["a"]]);
+    await pass(6000);
+    assert.equal(asked.length, 1);
+  });
+
+  it("says nothing of older ones, and does of the first to come", async () => {
+    const view = render(<Notifications items={two} />);
+    view.rerender(<Notifications items={[...two, note("old", { at: new Date(0) })]} />);
+    await pass(1);
+    assert.equal(screen.getByRole("status").textContent, "");
+    cleanup();
+    const other = render(<Notifications items={[]} />);
+    other.rerender(<Notifications items={two} />);
+    await pass(1);
+    assert.equal(screen.getByRole("status").textContent, "2 new");
+  });
+
+  it("presses the link for a press on the words, with the same keys, and reads once", () => {
+    const asked: string[][] = [];
+    const keys: boolean[] = [];
+    render(
+      <Notifications
+        items={[note("a", { text: "words", href: "#a" })]}
+        onRead={(ids) => void asked.push(ids)}
+        onClick={(event) => {
+          event.preventDefault();
+          if ((event.target as Element).matches("a")) keys.push(event.ctrlKey);
+        }}
+      />,
+    );
+    act(() => void fireEvent.click(screen.getByText("words"), { ctrlKey: true }));
+    assert.deepEqual(keys, [true]);
+    assert.deepEqual(asked, [["a"]]);
+  });
+
   it("reads by the dot and all at once, and takes it back when refused", async () => {
     let refuse = true;
     const asked: string[][] = [];
@@ -141,18 +181,6 @@ describe("Notifications", () => {
     press("Remove");
     await pass(5000);
     assert.deepEqual(asked, [["a", "b"]]);
-  });
-
-  it("holds new ones while the list has the focus, and says how many", async () => {
-    const view = render(<Notifications items={two} />);
-    act(() => document.querySelector("article")?.focus());
-    view.rerender(<Notifications items={[note("c", { at: new Date() }), ...two]} />);
-    assert.deepEqual(rows(), ["a", "b"]);
-    await pass(1);
-    assert.equal(screen.getByRole("status").textContent, "1 new");
-    press(/1 new/);
-    assert.deepEqual(rows(), ["c", "a", "b"]);
-    assert.equal(document.activeElement?.getAttribute("data-id"), "c");
   });
 
   it("keeps a read one among the unread until asked again", () => {

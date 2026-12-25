@@ -65,7 +65,8 @@ import "anwyn/notifications.css";
             name: "onRemove",
             type: "(ids) => unknown",
             optional: true,
-            children: "Called after the time for undoing. Rows you keep, or reject, come back.",
+            children:
+              "Called after the time for undoing, or as the page is left before then. Rows you keep, or reject, come back.",
           },
           { name: "onMore", type: "() => Promise", optional: true, children: "Fetches older ones." },
           { name: "more", type: "boolean", default: "false", children: "Whether there are older ones." },

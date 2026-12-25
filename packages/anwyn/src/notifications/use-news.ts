@@ -1,6 +1,6 @@
 // Which notices are shown and where, which wait, and saying how many have come.
 import { useEffect, useRef, useState } from "react";
-import { NOTHING, place, type Placing } from "./feed";
+import { NOTHING, oldestOf, place, timeOf, type Placing } from "./feed";
 import type { Notice } from "./types";
 
 /** New ones are said at most this often, in ms. */
@@ -19,7 +19,7 @@ export function useNews(items: readonly Notice[], holding: boolean) {
 /** "2 new" for those that have come since it was last said. */
 export function useArrivals(items: readonly Notice[], words: (count: number) => string): string {
   const [said, setSaid] = useState("");
-  const known = useRef<Set<string>>(null);
+  const known = useRef<Map<string, number>>(null);
   const fresh = useRef(0);
   const last = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -27,13 +27,14 @@ export function useArrivals(items: readonly Notice[], words: (count: number) => 
   useEffect(() => {
     word.current = words;
     if (!known.current) {
-      known.current = new Set(items.map(({ id }) => id));
+      known.current = new Map(items.map(({ id, at }) => [id, timeOf(at)]));
       return;
     }
-    for (const { id, read } of items)
+    const oldest = oldestOf(known.current);
+    for (const { id, read, at } of items)
       if (!known.current.has(id)) {
-        known.current.add(id);
-        if (!read) fresh.current++;
+        known.current.set(id, timeOf(at));
+        if (!read && timeOf(at) >= oldest) fresh.current++;
       }
     if (fresh.current === 0 || timer.current !== undefined) return;
     const say = (): void => {

@@ -10,7 +10,17 @@ declare global {
       refuse: "" | "reject" | "hang";
       removed: string[];
     };
+    /** Gives the row that grows by itself this many lines. */
+    __grow: (lines: number) => void;
   }
+}
+
+function Growing(): ReactNode {
+  const [lines, setLines] = useState(1);
+  useEffect(() => {
+    window.__grow = setLines;
+  }, []);
+  return Array.from({ length: lines }, (_, i) => <div key={i}>Line {i}</div>);
 }
 
 const start = (count: number): Notice[] =>
@@ -22,7 +32,16 @@ const start = (count: number): Notice[] =>
     href: "#opened",
   }));
 
-export function Stage({ count = 30, dir }: { count?: number; dir?: "rtl" }): ReactNode {
+interface StageProps {
+  count?: number;
+  dir?: "rtl";
+  /** Which row grows by itself. */
+  growing?: string;
+  /** How many older ones there are, given all at once. */
+  older?: number;
+}
+
+export function Stage({ count = 30, dir, growing, older = 0 }: StageProps): ReactNode {
   const [items, setItems] = useState(() => start(count));
   const unread = items.filter((item) => item.read !== true).length;
   useEffect(() => {
@@ -42,7 +61,12 @@ export function Stage({ count = 30, dir }: { count?: number; dir?: "rtl" }): Rea
     <div dir={dir} style={{ maxWidth: 420, height: 700 }}>
       <Bell count={unread} />
       <Notifications
-        items={items}
+        items={items.map((one) => (one.id === growing ? { ...one, text: <Growing /> } : one))}
+        more={items.length < count + older}
+        onMore={async () => {
+          await new Promise((done) => setTimeout(done, 50));
+          setItems(start(count + older));
+        }}
         filter
         onRead={(ids) => setItems((all) => all.map((one) => (ids.includes(one.id) ? { ...one, read: true } : one)))}
         onRemove={(ids) => {

@@ -26,8 +26,8 @@ export interface NotificationsProps extends Omit<ComponentPropsWithRef<"div">, "
   /** Called when rows are opened or marked read. A promise that rejects makes them unread again. */
   onRead?: (ids: string[]) => unknown;
   /**
-   * Called once the few seconds for undoing have passed, or when the list is taken away before then. Take them out
-   * of `items`. If the promise rejects, or they are still there 400 ms after it, they come back.
+   * Called once the few seconds for undoing have passed, or when the list is taken away or the page left before then
+   * (send it with `keepalive`). Take them out of `items`. If the promise rejects, or they are still there 400 ms after it, they come back.
    */
   onRemove?: (ids: string[]) => unknown;
   /** Fetches older ones. */

@@ -20,6 +20,35 @@ export class Keeper extends Component<KeeperProps> {
   private lead = createRef<HTMLDivElement>();
   private tail = createRef<HTMLDivElement>();
   private room = { lead: 0, tail: 0 };
+  /** Where each row was last seen, from the top of the scroller. */
+  private tops = new Map<string, number>();
+  private grown: ResizeObserver | undefined;
+
+  override componentDidMount(): void {
+    const el = this.props.scroller.current;
+    const feed = el?.querySelector('[role="feed"]');
+    if (!el || !feed) return;
+    // A row may grow by itself, without the list being drawn again.
+    this.grown = new ResizeObserver(() => {
+      this.hold(this.spot((row) => this.tops.get(row.dataset.id ?? "") ?? NaN));
+      this.look();
+    });
+    this.grown.observe(feed);
+    this.look();
+  }
+
+  override componentWillUnmount(): void {
+    this.grown?.disconnect();
+  }
+
+  private top(row: HTMLElement): number {
+    return row.getBoundingClientRect().top - (this.props.scroller.current?.getBoundingClientRect().top ?? 0);
+  }
+
+  private look(): void {
+    const rows = this.props.scroller.current?.querySelectorAll<HTMLElement>("[data-id]") ?? [];
+    this.tops = new Map([...rows].map((row) => [row.dataset.id ?? "", this.top(row)]));
+  }
 
   private row(id: string): HTMLElement | undefined {
     const rows = this.props.scroller.current?.querySelectorAll<HTMLElement>("[data-id]") ?? [];
@@ -27,31 +56,39 @@ export class Keeper extends Component<KeeperProps> {
   }
 
   override getSnapshotBeforeUpdate(): Spot {
+    return this.props.loose() ? null : this.spot((row) => this.top(row));
+  }
+
+  override componentDidUpdate(_: KeeperProps, __: unknown, spot: Spot): void {
+    this.hold(spot);
+    this.look();
+  }
+
+  /** The row being read, and where it was. */
+  private spot(topOf: (row: HTMLElement) => number): Spot {
     const el = this.props.scroller.current;
-    if (!el || this.props.loose()) return null;
+    if (!el) return null;
     const attended = this.props.attended();
     if (!attended && el.scrollTop <= 1 && this.room.lead === 0) return null;
-    const top = el.getBoundingClientRect().top;
-    const spot = (row: HTMLElement): Spot => ({ id: row.dataset.id ?? "", top: row.getBoundingClientRect().top - top });
     for (const id of this.props.on()) {
       const row = id === null ? undefined : this.row(id);
-      if (row) return spot(row);
+      if (row) return { id: row.dataset.id ?? "", top: topOf(row) };
     }
     for (const row of el.querySelectorAll<HTMLElement>("[data-id]")) {
-      const rect = row.getBoundingClientRect();
-      if (rect.height > 0 && rect.top >= top - 1) return spot(row);
+      const top = topOf(row);
+      if (top >= -1) return { id: row.dataset.id ?? "", top };
     }
     return null;
   }
 
-  override componentDidUpdate(_: KeeperProps, __: unknown, spot: Spot): void {
+  private hold(spot: Spot): void {
     const el = this.props.scroller.current;
     if (!el || !spot) return;
     const row = this.row(spot.id);
     // The one being read has gone itself: what's below may close up.
     if (!row) return;
-    const moved = row.getBoundingClientRect().top - el.getBoundingClientRect().top - spot.top;
-    if (Math.abs(moved) < 0.5) return;
+    const moved = this.top(row) - spot.top;
+    if (!(Math.abs(moved) >= 0.5)) return;
     const wanted = el.scrollTop + moved;
     if (wanted < 0) {
       this.set("lead", this.room.lead - wanted);
@@ -78,6 +115,7 @@ export class Keeper extends Component<KeeperProps> {
     if (!el) return;
     this.set("lead", 0);
     if (el.scrollTop <= 1) this.set("tail", 0);
+    this.look();
   }
 
   private scrolled = (): void => {
@@ -91,6 +129,7 @@ export class Keeper extends Component<KeeperProps> {
     }
     const below = el.scrollHeight - el.clientHeight - el.scrollTop;
     if (this.room.tail > 0 && below > 0.5) this.set("tail", this.room.tail - below);
+    this.look();
     this.props.onScrolled(el.scrollTop > 1);
   };
 

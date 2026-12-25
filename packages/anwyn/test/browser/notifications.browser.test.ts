@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, startAtTop, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const row = (page: Page, id: string) => page.locator(`[data-id="${id}"]`);
@@ -123,6 +123,82 @@ describe("notification centre in a real browser", () => {
       .waitFor({ state: "detached" })
       .catch(() => {});
     assert.equal(await focused(page), "n3");
+    await page.close();
+  });
+
+  for (const [down, id] of [
+    [0, "n3"],
+    [150, "n5"],
+  ] as const)
+    it(`keeps the row being read still when one above grows by itself, scrolled ${down}`, async () => {
+      const page = await start({ growing: "n1" });
+      await startAtTop(page);
+      await scroller(page).evaluate((el, y) => (el.scrollTop = y), down);
+      await row(page, id).hover();
+      const was = await top(page, id);
+      for (const lines of [5, 2, 7]) {
+        await page.evaluate((n) => window.__grow(n), lines);
+        await still(page, id, was, `to ${lines} lines`);
+      }
+      await page.close();
+    });
+
+  it("holds while the window is away, and not once the list is left", async () => {
+    const page = await start();
+    await startAtTop(page);
+    await row(page, "n0").focus();
+    const was = await top(page, "n0");
+    await page.evaluate(() => document.activeElement?.dispatchEvent(new FocusEvent("focusout", { bubbles: true })));
+    await add(page, "fresh");
+    await still(page, "n0", was, "one arrives");
+    await page.evaluate(() => window.__notify.drop("fresh"));
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    assert.equal(await focused(page), "BODY");
+    await add(page, "later");
+    await row(page, "later").waitFor({ timeout: 5000 });
+    await page.close();
+  });
+
+  it("gives the focus of a button that goes to the row that's next", async () => {
+    const page = await start({ older: 6 });
+    await startAtTop(page);
+    await row(page, "n0").focus();
+    await add(page, "fresh");
+    await page.getByRole("button", { name: "1 new" }).focus();
+    await page.evaluate(() => window.__notify.drop("fresh"));
+    await eventually(async () => (await focused(page)) === "n0", "from the pill to the first row");
+    await page.getByRole("button", { name: "Show older" }).focus();
+    await page.keyboard.press("Enter");
+    await eventually(async () => (await focused(page)) === "n30", "to the first older one");
+    const [box, view] = [await row(page, "n30").boundingBox(), await scroller(page).boundingBox()];
+    assert.ok(box && view && box.y >= view.y && box.y + box.height <= view.y + view.height + 1, "it can be seen");
+    await page.close();
+  });
+
+  it("asks for what was removed when the page is left", async () => {
+    const page = await start();
+    await page.evaluate(() => {
+      window.__notify.removed.push = (...ids) => (sessionStorage.setItem("removed", ids.join()), 0);
+    });
+    await row(page, "n1").focus();
+    await page.keyboard.press("Delete");
+    await page.reload();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("removed")), "n1");
+    await page.close();
+  });
+
+  it("opens a new tab when a row is pressed with the key for it", async () => {
+    const page = await start();
+    await startAtTop(page);
+    const words = row(page, "n1").getByText("Room 4");
+    const [tab] = await Promise.all([
+      page.context().waitForEvent("page"),
+      words.click({ modifiers: ["ControlOrMeta"] }),
+    ]);
+    await tab.waitForURL(/#opened$/);
+    assert.equal(new URL(page.url()).hash, "");
+    await words.click();
+    assert.equal(new URL(page.url()).hash, "#opened");
     await page.close();
   });
 
