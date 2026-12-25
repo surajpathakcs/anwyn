@@ -112,7 +112,8 @@ describe("backdrop in a real browser", () => {
     const { page } = await open({ kind: "dawn" }, { reducedMotion: true });
     const warned: string[] = [];
     page.on("console", (m) => {
-      if (m.type() === "warning") warned.push(m.text());
+      // Firefox has one of its own, for the context we give back when a Backdrop goes.
+      if (m.type() === "warning" && !m.text().includes("context was lost")) warned.push(m.text());
     });
     const middle = (): Promise<number> =>
       page.evaluate(() => {
