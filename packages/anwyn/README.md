@@ -542,7 +542,11 @@ A small number in the text, and what it stands on, right there.
 import { Cite, SourceList, Sources } from "anwyn/sources";
 import "anwyn/sources.css";
 
-<Sources items={[{ id: "calmac", title: "Winter timetable", href: "https://example.com/ferries", text: "Last sailing 21:40." }]}>
+<Sources
+  items={[
+    { id: "calmac", title: "Winter timetable", href: "https://example.com/ferries", text: "Last sailing 21:40." },
+  ]}
+>
   <p>
     The last boat is in at 21:40.
     <Cite id="calmac" />
@@ -563,8 +567,22 @@ import "anwyn/questions.css";
 
 <Questions
   items={[
-    { id: "room", title: "Which room?", options: [{ value: "byre", label: "The Byre" }, { value: "loft", label: "The Loft" }] },
-    { id: "extras", title: "Anything else?", many: true, other: true, optional: true, options: [{ value: "soup", label: "Soup on arrival" }] },
+    {
+      id: "room",
+      title: "Which room?",
+      options: [
+        { value: "byre", label: "The Byre" },
+        { value: "loft", label: "The Loft" },
+      ],
+    },
+    {
+      id: "extras",
+      title: "Anything else?",
+      many: true,
+      other: true,
+      optional: true,
+      options: [{ value: "soup", label: "Soup on arrival" }],
+    },
   ]}
   onDone={(answers) => send(answers)} // a promise: rejected, everything stays
 />;

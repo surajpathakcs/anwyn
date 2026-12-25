@@ -1,1 +1,359 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-sources) {
+  --anwyn-sources-colour: #262421;
+  --anwyn-sources-quiet: #6a665e;
+  --anwyn-sources-bed: rgb(38 36 33 / 0.065);
+  --anwyn-sources-lit: #587050;
+  --anwyn-sources-lit-ink: #fbfaf6;
+  --anwyn-sources-paper: #fdfcfa;
+  --anwyn-sources-edge: rgb(38 36 33 / 0.09);
+  --anwyn-sources-width: 21rem;
+
+  @variant anwyn-dark {
+    --anwyn-sources-colour: #eae7df;
+    --anwyn-sources-quiet: #a19d94;
+    --anwyn-sources-bed: rgb(234 231 223 / 0.11);
+    --anwyn-sources-lit: #9fb993;
+    --anwyn-sources-lit-ink: #1b1a17;
+    --anwyn-sources-paper: #2a2926;
+    --anwyn-sources-edge: rgb(234 231 223 / 0.13);
+  }
+}
+@layer base {
+  .anwyn-sources {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .anwyn-sources-list {
+    margin-block: 1em 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+
+/* The number. Neither it nor its panel is copied with the text. */
+.anwyn-sources-mark {
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.anwyn-sources-tie {
+  font-size: 0.6em;
+  line-height: 0;
+}
+.anwyn-sources-cite {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 1.6em;
+  height: 1.6em;
+  margin: 0;
+  padding: 0 0.45em;
+  border: 0;
+  border-radius: 99em;
+  background: var(--anwyn-sources-bed);
+  color: var(--anwyn-sources-quiet);
+  font: inherit;
+  font-size: 0.6875em;
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-align: center;
+  text-indent: 0;
+  white-space: nowrap;
+  /* Raised, and still inside the line, so lines stay evenly apart. */
+  vertical-align: 0.22em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.anwyn-sources-cite[data-anwyn-lit] {
+  background: var(--anwyn-sources-lit);
+  color: var(--anwyn-sources-lit-ink);
+}
+@media (hover: hover) {
+  .anwyn-sources-cite:hover {
+    background: var(--anwyn-sources-lit);
+    color: var(--anwyn-sources-lit-ink);
+  }
+}
+.anwyn-sources :is(a, button):focus-visible {
+  outline: 2px solid var(--anwyn-sources-colour);
+  outline-offset: 2px;
+}
+.anwyn-sources-missing {
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-inline: 0.25em 0.1em;
+  border-radius: 50%;
+  background: var(--anwyn-sources-quiet);
+  vertical-align: 0.4em;
+  opacity: 0.6;
+}
+
+/* The panel, in the top layer. It takes the font from the text, and nothing else. */
+.anwyn-sources-panel {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: var(--anwyn-sources-width);
+  max-width: var(--anwyn-sources-view, calc(100vw - 16px));
+  height: auto;
+  max-height: var(--anwyn-sources-room, calc(100vh - 16px));
+  margin: 0;
+  padding: 1em;
+  overflow: auto;
+  border: 0;
+  border-radius: 1em;
+  background: var(--anwyn-sources-paper);
+  color: var(--anwyn-sources-colour);
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  white-space: normal;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+  box-shadow:
+    0 0 0 1px var(--anwyn-sources-edge),
+    0 0.25em 0.75em rgb(20 18 14 / 0.08),
+    0 1.25em 2.5em -0.75em rgb(20 18 14 / 0.24);
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+  /* Leaving is quicker than coming. Either can turn back halfway. */
+  transition:
+    opacity 130ms ease,
+    scale 130ms ease;
+}
+.anwyn-sources-panel[data-anwyn-state="open"] {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition:
+    opacity 140ms ease,
+    scale 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+.anwyn-sources-turn {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-block: -0.375em 0.375em;
+  margin-inline-end: -0.375em;
+  color: var(--anwyn-sources-quiet);
+  font-size: 0.8667em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-sources-turn > span {
+  margin-inline-end: auto;
+}
+.anwyn-sources-turn > button {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--anwyn-sources-colour);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+@media (hover: hover) {
+  .anwyn-sources-turn > button:not([aria-disabled="true"]):hover {
+    background: var(--anwyn-sources-bed);
+  }
+}
+.anwyn-sources-turn > button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+.anwyn-sources-turn > button > svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-sources-turn > button > svg:dir(rtl) {
+  scale: -1 1;
+}
+.anwyn-sources-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.anwyn-sources-card {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: 0.625em;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 160ms ease,
+    visibility 160ms;
+}
+.anwyn-sources-card[data-anwyn-shown] {
+  opacity: 1;
+  visibility: visible;
+}
+.anwyn-sources-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75em;
+}
+.anwyn-sources-names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.anwyn-sources-site {
+  color: var(--anwyn-sources-quiet);
+  font-size: 0.8667em;
+}
+.anwyn-sources-card .anwyn-sources-title {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.anwyn-sources-card a.anwyn-sources-title {
+  border-radius: 0.2em;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.2em;
+}
+.anwyn-sources-card a.anwyn-sources-title:hover {
+  text-decoration-color: currentColor;
+}
+.anwyn-sources-picture {
+  flex: none;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.5em;
+  background: var(--anwyn-sources-bed);
+  object-fit: cover;
+}
+.anwyn-sources-quote {
+  color: var(--anwyn-sources-quiet);
+  text-wrap: pretty;
+}
+
+/* The list */
+.anwyn-sources-list {
+  padding: 0;
+  color: var(--anwyn-sources-colour);
+  list-style: none;
+}
+.anwyn-sources-list > li {
+  margin: 0;
+  transition: opacity 260ms ease;
+}
+.anwyn-sources-list > li[data-anwyn-fresh] {
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-sources-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  /* The numbers stand in line with the text. */
+  margin-inline: -0.5em;
+  padding: 0.375em 0.5em;
+  border-radius: 0.75em;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+[data-anwyn-lit] > .anwyn-sources-row {
+  background: var(--anwyn-sources-bed);
+}
+.anwyn-sources-number {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 1.6em;
+  padding: 0 0.45em;
+  border-radius: 99em;
+  background: var(--anwyn-sources-bed);
+  color: var(--anwyn-sources-quiet);
+  font-size: 0.75em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  text-align: center;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+[data-anwyn-lit] > .anwyn-sources-row > .anwyn-sources-number {
+  background: var(--anwyn-sources-lit);
+  color: var(--anwyn-sources-lit-ink);
+}
+
+@media (pointer: coarse) {
+  .anwyn-sources-cite::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: 2.75rem;
+    translate: -50% -50%;
+  }
+  .anwyn-sources-turn > button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-sources :is(.anwyn-sources-panel, .anwyn-sources-card, .anwyn-sources-list > li),
+  .anwyn-sources .anwyn-sources-panel[data-anwyn-state="open"] {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-sources-panel,
+  .anwyn-sources-cite,
+  .anwyn-sources-number {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-sources-cite[data-anwyn-lit],
+  [data-anwyn-lit] > .anwyn-sources-row > .anwyn-sources-number {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .anwyn-sources-missing {
+    background: CanvasText;
+  }
+}

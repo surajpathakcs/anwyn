@@ -1,3 +1,6 @@
 "use client";
 
-export { Sources, Cite, SourceList } from "./sources";
+export { Sources } from "./sources";
+export { Cite } from "./cite";
+export { SourceList } from "./list";
+export type { CiteProps, Source, SourceLabels, SourceListProps, SourcesProps } from "./types";

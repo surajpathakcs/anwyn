@@ -1,1 +1,405 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-trace) {
+  --anwyn-trace-colour: #262421;
+  --anwyn-trace-quiet: #6a665e;
+  --anwyn-trace-ink: #fbfaf6;
+  --anwyn-trace-bed: rgb(38 36 33 / 0.065);
+  --anwyn-trace-edge: rgb(38 36 33 / 0.16);
+  --anwyn-trace-accent: #587050;
+  --anwyn-trace-error: #a8452f;
+
+  @variant anwyn-dark {
+    --anwyn-trace-colour: #eae7df;
+    --anwyn-trace-quiet: #a19d94;
+    --anwyn-trace-ink: #1b1a17;
+    --anwyn-trace-bed: rgb(234 231 223 / 0.09);
+    --anwyn-trace-edge: rgb(234 231 223 / 0.2);
+    --anwyn-trace-accent: #9fb993;
+    --anwyn-trace-error: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-trace {
+    /* One width of its own, so the words in it never push it wider. */
+    width: 36em;
+    max-width: 100%;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--anwyn-trace-colour);
+  }
+}
+.anwyn-trace {
+  position: relative;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* The line. Its height never changes. */
+.anwyn-trace-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.25em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5em;
+  background: none;
+  color: var(--anwyn-trace-quiet);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-trace-line[aria-expanded="true"] {
+  color: var(--anwyn-trace-colour);
+}
+@media (hover: hover) {
+  .anwyn-trace-line:hover {
+    color: var(--anwyn-trace-colour);
+  }
+}
+.anwyn-trace :is(button, summary):focus-visible {
+  outline: 2px solid var(--anwyn-trace-colour);
+  outline-offset: 2px;
+}
+.anwyn-trace-roll {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: clip;
+}
+.anwyn-trace-now {
+  display: flex;
+  grid-area: 1 / 1;
+  gap: 0.5em;
+  align-items: center;
+  min-width: 0;
+  transition:
+    opacity 260ms ease,
+    translate 340ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-trace-now > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-trace-now + .anwyn-trace-now {
+  @starting-style {
+    opacity: 0;
+    translate: 0 55%;
+  }
+}
+.anwyn-trace-now[data-anwyn-leaving] {
+  opacity: 0;
+  translate: 0 -55%;
+}
+/* "4 steps, 12 s" */
+.anwyn-trace-now[data-anwyn-end] {
+  gap: 0;
+}
+.anwyn-trace-now[data-anwyn-end] > .anwyn-trace-time {
+  color: inherit;
+  font-size: inherit;
+}
+.anwyn-trace-now[data-anwyn-end] > .anwyn-trace-time::before {
+  content: ",\a0";
+}
+.anwyn-trace-time {
+  flex: none;
+  color: var(--anwyn-trace-quiet);
+  font-size: 0.8667em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A dot, and the tick or cross drawn in its place. */
+.anwyn-trace-mark,
+.anwyn-trace-chevron {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-trace-mark {
+  color: var(--anwyn-trace-quiet);
+}
+.anwyn-trace-mark > * {
+  transform-origin: center;
+  transition:
+    opacity 180ms ease,
+    scale 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    fill 200ms ease,
+    stroke-dashoffset 320ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.anwyn-trace-mark > path {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.anwyn-trace-mark[data-state="done"] > path:nth-of-type(1),
+.anwyn-trace-mark[data-state="failed"] > path:nth-of-type(2) {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.anwyn-trace-mark:is([data-state="done"], [data-state="failed"]) > circle {
+  opacity: 0;
+  scale: 0.3;
+}
+.anwyn-trace-mark:is([data-state="running"], [data-state="asking"]) > circle {
+  fill: currentColor;
+}
+.anwyn-trace-mark[data-state="running"] {
+  color: var(--anwyn-trace-colour);
+}
+.anwyn-trace-mark[data-state="running"] > circle {
+  animation: anwyn-trace-breathe 1800ms ease-in-out infinite;
+}
+.anwyn-trace-mark[data-state="asking"] {
+  color: var(--anwyn-trace-accent);
+}
+.anwyn-trace-mark[data-state="asking"] > circle {
+  scale: 1.3;
+}
+.anwyn-trace-mark[data-state="failed"] {
+  color: var(--anwyn-trace-error);
+}
+@keyframes anwyn-trace-breathe {
+  50% {
+    opacity: 0.35;
+    scale: 0.75;
+  }
+}
+.anwyn-trace-chevron {
+  width: 1.0667em;
+  height: 1.0667em;
+  color: var(--anwyn-trace-quiet);
+  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+[aria-expanded="true"] > .anwyn-trace-chevron {
+  rotate: 180deg;
+}
+
+/* The story. Closing is the quicker of the two. */
+.anwyn-trace-story {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 160ms ease,
+    visibility 240ms;
+}
+.anwyn-trace-story[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-duration: 340ms, 260ms, 0ms;
+}
+.anwyn-trace-story > ol {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  /* Room for a focus ring at the edges. */
+  overflow-clip-margin: 4px;
+  list-style: none;
+}
+.anwyn-trace-step {
+  position: relative;
+  margin: 0;
+  padding: 0.375em 0;
+  padding-inline-start: 1.75em;
+  transition: opacity 260ms ease;
+}
+.anwyn-trace-step[data-anwyn-fresh] {
+  @starting-style {
+    opacity: 0;
+  }
+}
+.anwyn-trace-step:first-child {
+  margin-block-start: 0.25em;
+}
+.anwyn-trace-step:last-child {
+  margin-block-end: 0.5em;
+}
+.anwyn-trace-step > .anwyn-trace-mark {
+  position: absolute;
+  inset-block-start: 0.5em;
+  inset-inline-start: 0;
+}
+/* The thread from one mark to the next. */
+.anwyn-trace-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 2em -0.25em;
+  inset-inline-start: calc(0.625em - 0.5px);
+  width: 1px;
+  background: var(--anwyn-trace-edge);
+}
+.anwyn-trace-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+.anwyn-trace-title {
+  min-width: 0;
+}
+[data-state="waiting"] > .anwyn-trace-head {
+  color: var(--anwyn-trace-quiet);
+}
+.anwyn-trace-text,
+.anwyn-trace-output {
+  margin-block-start: 0.125em;
+  white-space: pre-wrap;
+}
+.anwyn-trace-text,
+.anwyn-trace-given {
+  color: var(--anwyn-trace-quiet);
+}
+.anwyn-trace-given {
+  margin: 0.125em 0 0;
+}
+[data-state="failed"] > .anwyn-trace-output {
+  color: var(--anwyn-trace-error);
+}
+
+/* What it was given, folded. */
+.anwyn-trace-input {
+  margin-block-start: 0.125em;
+  color: var(--anwyn-trace-quiet);
+  font-size: 0.9333em;
+}
+.anwyn-trace-input > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 1.75em;
+  border-radius: 0.375em;
+  list-style: none;
+  cursor: pointer;
+}
+.anwyn-trace-input > summary::-webkit-details-marker {
+  display: none;
+}
+.anwyn-trace-input > summary:hover {
+  color: var(--anwyn-trace-colour);
+}
+.anwyn-trace-input > summary > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-trace-input > summary > .anwyn-trace-chevron {
+  margin-inline-start: -0.2em;
+  rotate: -90deg;
+}
+.anwyn-trace-input > summary > .anwyn-trace-chevron:dir(rtl) {
+  rotate: 90deg;
+}
+.anwyn-trace-input[open] > summary > .anwyn-trace-chevron {
+  rotate: 0deg;
+}
+.anwyn-trace-input > dl {
+  margin: 0.25em 0;
+  padding: 0.625em 0.875em;
+  border-radius: 0.75em;
+  background: var(--anwyn-trace-bed);
+}
+.anwyn-trace-input > dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 1em;
+  padding-inline-start: calc(var(--anwyn-trace-depth) * 1em);
+}
+.anwyn-trace-input dd {
+  margin: 0;
+  color: var(--anwyn-trace-colour);
+  white-space: pre-wrap;
+}
+
+/* The question. */
+.anwyn-trace-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.25em;
+  margin-block: 0.5em 0.25em;
+}
+.anwyn-trace-ask > button {
+  min-height: 2.25em;
+  padding: 0.25em 1em;
+  border: 0;
+  border-radius: 99em;
+  background: var(--anwyn-trace-bed);
+  color: var(--anwyn-trace-colour);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 180ms ease;
+}
+.anwyn-trace-ask > button[data-anwyn-main] {
+  background: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-ink);
+}
+.anwyn-trace-ask > button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+.anwyn-trace-ask > button[data-anwyn-chosen] {
+  opacity: 0.7;
+}
+.anwyn-trace-answer {
+  color: var(--anwyn-trace-quiet);
+}
+.anwyn-trace-lost {
+  color: var(--anwyn-trace-error);
+}
+.anwyn-trace-lost:empty {
+  display: contents;
+}
+
+@media (pointer: coarse) {
+  .anwyn-trace-line {
+    height: 2.75rem;
+  }
+  .anwyn-trace-ask > button,
+  .anwyn-trace-input > summary {
+    min-height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-trace *,
+  .anwyn-trace-mark > circle {
+    transition: none;
+    animation: none;
+  }
+  .anwyn-trace-now[data-anwyn-leaving] {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-trace-ask > button {
+    border: 1px solid ButtonBorder;
+  }
+  .anwyn-trace-step:not(:last-child)::after {
+    background: CanvasText;
+  }
+}
