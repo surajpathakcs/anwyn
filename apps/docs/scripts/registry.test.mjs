@@ -70,3 +70,8 @@ test("a section brings the files beside it", () => {
     ["components/sections/pay.tsx", "components/sections/pay-rules.ts"],
   );
 });
+
+test("a section leaves its settings to be filled in", () => {
+  const item = makeSection({ slug: "a", title: "A", description: "", env: ["KEY"], source: () => "" });
+  assert.deepEqual(item.envVars, { KEY: "" });
+});

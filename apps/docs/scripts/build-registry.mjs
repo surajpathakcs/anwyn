@@ -59,8 +59,8 @@ const out = `${docs}public/r/`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const json = (name, value) => writeFileSync(`${out}${name}.json`, `${JSON.stringify(value, null, 2)}\n`);
-const blocks = sections.map(({ slug, name, blurb }) =>
-  makeSection({ slug, title: name, description: blurb, source: (name) => read(`${docs}sections/${name}`) }),
+const blocks = sections.map(({ slug, name, blurb, env }) =>
+  makeSection({ slug, env, title: name, description: blurb, source: (name) => read(`${docs}sections/${name}`) }),
 );
 for (const item of [...built.map(({ item }) => item), ...blocks]) json(item.name, item);
 json("registry", {

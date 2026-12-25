@@ -74,7 +74,7 @@ export function makeItem({ name, title, description, files, dependencies, styles
  * The registry item of a section: its file and any beside it that it imports, in the project's components/sections,
  * and the pieces it uses, which come from their own items. Its photographs stay on the docs site until they're changed.
  */
-export function makeSection({ slug, title, description, source }) {
+export function makeSection({ slug, title, description, env = [], source }) {
   const pieces = new Set();
   const file = (name) => {
     const content = source(name)
@@ -96,6 +96,8 @@ export function makeSection({ slug, title, description, source }) {
     description,
     registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
     files: [main, ...beside],
+    // Empty lines in the project's .env.local, to fill in.
+    ...(env.length > 0 ? { envVars: Object.fromEntries(env.map((name) => [name, ""])) } : {}),
   };
 }
 

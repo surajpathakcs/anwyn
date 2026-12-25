@@ -13,6 +13,11 @@ import { ProjectList } from "./project-list";
 import { Questions } from "./questions";
 import { Quotes } from "./quotes";
 import { SignIn } from "./sign-in";
+import { StayHero } from "./stay-hero";
+import { StayRooms } from "./stay-rooms";
+import { StayNotes } from "./stay-notes";
+import { StayBooking } from "./stay-booking";
+import { StayQuestions } from "./stay-questions";
 
 export const sectionComponents: Record<SectionSlug, ComponentType> = {
   checkout: Checkout,
@@ -28,4 +33,9 @@ export const sectionComponents: Record<SectionSlug, ComponentType> = {
   contact: Contact,
   "sign-in": SignIn,
   footer: Footer,
+  "stay-hero": StayHero,
+  "stay-rooms": StayRooms,
+  "stay-notes": StayNotes,
+  "stay-booking": StayBooking,
+  "stay-questions": StayQuestions,
 };

@@ -11,12 +11,33 @@ export type SectionSlug =
   | "questions"
   | "contact"
   | "sign-in"
-  | "footer";
+  | "footer"
+  | "stay-hero"
+  | "stay-rooms"
+  | "stay-notes"
+  | "stay-booking"
+  | "stay-questions";
+
+/** Sections whose words and pictures belong together. */
+export type Family = "person" | "product" | "stay";
+
+export const families: readonly { slug: Family; name: string; blurb: string }[] = [
+  {
+    slug: "stay",
+    name: "A place to stay",
+    blurb: "A guest house, from the front door to a booking in your inbox. All its words are in one file.",
+  },
+  { slug: "person", name: "A person", blurb: "For someone whose work is the thing to see." },
+  { slug: "product", name: "A product", blurb: "For something people sign up to and pay for." },
+];
 
 export interface Section {
   slug: SectionSlug;
   name: string;
   blurb: string;
+  family: Family;
+  /** What it needs from you to work for real: the names of settings kept on the server. */
+  env?: readonly string[];
 }
 
 /**
@@ -27,18 +48,70 @@ export const sections: readonly Section[] = [
   {
     slug: "checkout",
     name: "Checkout",
+    family: "product",
     blurb: "Slide to pay. One card is refused, one loses its connection halfway, and nobody is charged twice.",
   },
-  { slug: "hero-name", name: "Hero, your name", blurb: "Your name as wide as the page, over one photograph." },
-  { slug: "hero-product", name: "Hero, your product", blurb: "What it does in one line, with the product under it." },
-  { slug: "project-list", name: "Project list", blurb: "Big names. A picture of each follows the mouse." },
-  { slug: "project-grid", name: "Project grid", blurb: "Tall pictures in two columns, one hanging lower." },
-  { slug: "experience", name: "Experience", blurb: "Where you've worked, newest first." },
-  { slug: "features-scroll", name: "Features", blurb: "Words that stay still while the pictures scroll past." },
-  { slug: "pricing", name: "Pricing", blurb: "Three plans, with prices that roll from months to years." },
-  { slug: "quotes", name: "Quotes", blurb: "One customer at a time, set large." },
-  { slug: "questions", name: "Questions", blurb: "The common ones, and a person to ask the rest." },
-  { slug: "contact", name: "Contact", blurb: "An email address and a short form that shows its work." },
-  { slug: "sign-in", name: "Sign in", blurb: "A form on one side, a photograph on the other." },
-  { slug: "footer", name: "Footer", blurb: "Links, a letter to join, and your name off the edge." },
+  {
+    slug: "hero-name",
+    name: "Hero, your name",
+    family: "person",
+    blurb: "Your name as wide as the page, over one photograph.",
+  },
+  {
+    slug: "hero-product",
+    name: "Hero, your product",
+    family: "product",
+    blurb: "What it does in one line, with the product under it.",
+  },
+  {
+    slug: "project-list",
+    name: "Project list",
+    family: "person",
+    blurb: "Big names. A picture of each follows the mouse.",
+  },
+  {
+    slug: "project-grid",
+    name: "Project grid",
+    family: "person",
+    blurb: "Tall pictures in two columns, one hanging lower.",
+  },
+  { slug: "experience", name: "Experience", family: "person", blurb: "Where you've worked, newest first." },
+  {
+    slug: "features-scroll",
+    name: "Features",
+    family: "product",
+    blurb: "Words that stay still while the pictures scroll past.",
+  },
+  {
+    slug: "pricing",
+    name: "Pricing",
+    family: "product",
+    blurb: "Three plans, with prices that roll from months to years.",
+  },
+  { slug: "quotes", name: "Quotes", family: "product", blurb: "One customer at a time, set large." },
+  { slug: "questions", name: "Questions", family: "product", blurb: "The common ones, and a person to ask the rest." },
+  {
+    slug: "contact",
+    name: "Contact",
+    family: "person",
+    blurb: "An email address and a short form that shows its work.",
+  },
+  { slug: "sign-in", name: "Sign in", family: "product", blurb: "A form on one side, a photograph on the other." },
+  { slug: "footer", name: "Footer", family: "product", blurb: "Links, a letter to join, and your name off the edge." },
+  { slug: "stay-hero", family: "stay", name: "Welcome", blurb: "The place itself, as large as the window." },
+  { slug: "stay-rooms", family: "stay", name: "Rooms", blurb: "Each room as a large card, gathering into a stack." },
+  { slug: "stay-notes", family: "stay", name: "Guest book", blurb: "What guests wrote, going slowly past." },
+  {
+    slug: "stay-booking",
+    family: "stay",
+    name: "Request a stay",
+    blurb: "A room, the nights and who's asking, checked on your server and sent to your inbox.",
+    env: ["RESEND_API_KEY", "STAY_EMAIL_TO", "STAY_EMAIL_FROM"],
+  },
+  {
+    slug: "stay-questions",
+    family: "stay",
+    name: "Before you come",
+    blurb: "What people ask first, and an address for the rest.",
+  },
 ];

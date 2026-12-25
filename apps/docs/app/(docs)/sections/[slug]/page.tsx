@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/sections/[slug]">
 export default async function SectionPage({ params }: PageProps<"/sections/[slug]">) {
   const section = find((await params).slug);
   if (!section) notFound();
-  const { slug, name, blurb } = section;
+  const { slug, name, blurb, env } = section;
   // What the command gives, so that the code here is the code you get.
   const item = JSON.parse(readFileSync(join(process.cwd(), "public/r", `section-${slug}.json`), "utf8")) as {
     files: { path: string; content: string }[];
@@ -40,6 +40,21 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
           It arrives as a file or two, along with any pieces it uses. Change the words at the top of it, and the
           photographs for your own. It needs Tailwind, and takes its colours from your shadcn theme.
         </p>
+        {env ? (
+          <>
+            <h2 className={h2}>Connect it</h2>
+            <p className={p}>
+              It brings a function that runs on your server, checks what was sent and emails it to you with Resend. Fill
+              in these settings, on your computer and wherever you host the site. Until then it tells people that
+              nothing was sent.
+            </p>
+            <Code lang="bash">{env.map((setting) => `${setting}=`).join("\n")}</Code>
+            <p className={p}>
+              To keep requests in a database instead, change the last function in the server file. It needs Next.js, or
+              another framework with server functions.
+            </p>
+          </>
+        ) : null}
         <h2 className={h2}>The code</h2>
         {item.files.map(({ path, content }) => (
           <Fragment key={path}>
