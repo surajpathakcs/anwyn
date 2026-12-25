@@ -1,24 +1,14 @@
 /*
  * Anwyn · Globe. A small world in the light it has right now.
- * The world is drawn on the canvas, over a still picture of it; routes, places and names lie over that.
+ * The world is drawn on a canvas, over a small soft picture of it; routes, places and names lie over that.
  */
 @import "../internal/theme.css";
 
 :where(.anwyn-globe) {
   --anwyn-globe-size: 34rem;
-  --anwyn-globe-sea: #5f858d;
-  --anwyn-globe-shelf: #9dbab6;
-  --anwyn-globe-land: #c3c19f;
-  --anwyn-globe-forest: #82966d;
-  --anwyn-globe-sand: #dcc8a0;
-  --anwyn-globe-stone: #a69a89;
-  --anwyn-globe-ice: #f3f3ef;
-  --anwyn-globe-night: #26343f;
   --anwyn-globe-pin: #fffdf8;
-  --anwyn-globe-dusk: #e8a264;
-  --anwyn-globe-air: #cfe3ea;
-  --anwyn-globe-lamp: #ffd08a;
-  --anwyn-globe-route: #fff4e0;
+  --anwyn-globe-lamp: #ffdfae;
+  --anwyn-globe-route: #fffaf0;
   --anwyn-globe-surface: #fbfaf7;
   --anwyn-globe-ink: #2b2a27;
   --anwyn-globe-muted: #66635c;
@@ -26,15 +16,6 @@
   --anwyn-globe-accent: #a3602a;
   --anwyn-globe-ring: currentColor;
   @variant anwyn-dark {
-    --anwyn-globe-sea: #2f525d;
-    --anwyn-globe-shelf: #5d8583;
-    --anwyn-globe-land: #a9a986;
-    --anwyn-globe-forest: #6c8260;
-    --anwyn-globe-sand: #c6b088;
-    --anwyn-globe-stone: #8f867a;
-    --anwyn-globe-ice: #e4e7e6;
-    --anwyn-globe-night: #1a252d;
-    --anwyn-globe-air: #8fb4c6;
     --anwyn-globe-surface: #23221f;
     --anwyn-globe-ink: #f0eee8;
     --anwyn-globe-muted: #aaa69c;
@@ -93,10 +74,22 @@
   width: 100%;
   height: 100%;
 }
-.anwyn-globe-canvas {
+/* What's painted with corners is cut to the world's own size: 1 in 1.12. */
+.anwyn-globe-still,
+.anwyn-globe-plain {
+  max-width: none;
+  clip-path: circle(44.643%);
+  pointer-events: none;
+}
+.anwyn-globe-still {
+  object-fit: fill;
+  filter: blur(0.375rem);
+}
+.anwyn-globe-canvas,
+.anwyn-globe-plain {
   opacity: 0;
 }
-/* The canvas comes up over the still, which stays until it's covered: the light arrives, and nothing moves. */
+/* The world comes up over the picture, which stays until it's covered: the light arrives, and nothing moves. */
 .anwyn-globe-stage[data-anwyn-state="ready"] {
   .anwyn-globe-canvas {
     opacity: 1;
@@ -107,29 +100,8 @@
     transition: opacity 0.3s 0.7s;
   }
 }
-.anwyn-globe-light {
-  stop-color: #fff;
-}
-.anwyn-globe-shade {
-  stop-color: var(--anwyn-globe-night);
-}
-.anwyn-globe-sea {
-  fill: var(--anwyn-globe-sea);
-}
-.anwyn-globe-land {
-  fill: var(--anwyn-globe-land);
-  stroke: var(--anwyn-globe-shelf);
-  stroke-width: 0.012;
-}
-.anwyn-globe-sand {
-  fill: var(--anwyn-globe-sand);
-}
-.anwyn-globe-ice {
-  fill: var(--anwyn-globe-ice);
-}
-.anwyn-globe-night {
-  fill: var(--anwyn-globe-night);
-  opacity: 0.78;
+.anwyn-globe-stage[data-anwyn-state="still"][data-anwyn-plain] .anwyn-globe-plain {
+  opacity: 1;
 }
 
 .anwyn-globe-routes {
@@ -141,20 +113,21 @@
 .anwyn-globe-routes > path {
   vector-effect: non-scaling-stroke;
   stroke: var(--anwyn-globe-route);
-  stroke-width: 1.75;
+  stroke-width: 1;
+  opacity: 0.8;
   &[data-anwyn-line="quiet"] {
-    opacity: 0.35;
+    opacity: 0.3;
   }
   /* A dark edge, so that a route reads over ice, sand and a white page alike. */
   &[data-anwyn-line="case"] {
-    stroke: #33434c;
-    stroke-width: 3.5;
-    opacity: 0.45;
+    stroke: #1c2830;
+    stroke-width: 1.75;
+    opacity: 0.42;
   }
   &[data-anwyn-line="ground"] {
-    stroke: #0b1a22;
-    stroke-width: 2.5;
-    opacity: 0.22;
+    stroke: #05090c;
+    stroke-width: 1.5;
+    opacity: 0.16;
   }
 }
 
@@ -165,44 +138,29 @@
 }
 .anwyn-globe-pins > i {
   position: absolute;
-  top: -4px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--anwyn-globe-pin);
-  box-shadow:
-    0 0 0 1.5px rgb(20 26 28 / 0.55),
-    0 2px 4px rgb(10 16 20 / 0.4);
+  box-shadow: 0 0 0 1px rgb(12 18 22 / 0.5);
   opacity: 0;
-  &::before,
   &::after {
     content: "";
     position: absolute;
-    border-radius: 50%;
-  }
-  /* A lamp's light on the ground around it. */
-  &::before {
-    inset: -22px;
-    background: radial-gradient(closest-side, var(--anwyn-globe-lamp), transparent);
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-  }
-  &::after {
     inset: -5px;
-    border: 1.5px solid var(--anwyn-globe-route);
+    border: 1px solid var(--anwyn-globe-route);
+    border-radius: 50%;
     transform: scale(0.5);
     opacity: 0;
     transition:
       transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       opacity 0.25s ease;
   }
+  /* By night, one more light among those of its city. */
   &[data-anwyn-lamp] {
     background: var(--anwyn-globe-lamp);
-    &::before {
-      opacity: 0.55;
-    }
   }
   &[data-anwyn-chosen]::after {
     transform: none;

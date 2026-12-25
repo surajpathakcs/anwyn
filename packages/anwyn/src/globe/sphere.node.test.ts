@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { arc, axes, dot, face, lightAt, linePath, middle, project, sunAt, toVec, wrap } from "./sphere";
-import { nightPath, ringPath, toVecs, unpack } from "./shape";
-import { DESERTS, FORESTS, ICE, LAKES, LAND, PLATEAUS, RANGES } from "./world";
 
 const near = (a: number, b: number, by: number, what: string): void =>
   assert.ok(Math.abs(wrap(a - b)) <= by, `${what}: ${String(a)}, not ${String(b)}`);
@@ -73,80 +71,5 @@ describe("the ball", () => {
     assert.equal(linePath(air, front, 1).split("M").length, 2);
     assert.ok(linePath(air, front, 0.5).length < linePath(air, front, 1).length);
     assert.equal(linePath(arc(toVec(0, -10), toVec(0, 10)).air, axes({ lat: 0, lng: 180 }), 1), "");
-  });
-});
-
-describe("the shape of the world", () => {
-  it("unpacks to rings within the world", () => {
-    for (const [packed, by] of [
-      [LAND, 10],
-      [LAKES, 10],
-      [RANGES, 2],
-      [PLATEAUS, 2],
-      [DESERTS, 2],
-      [FORESTS, 2],
-      [ICE, 4],
-    ] as const) {
-      const rings = unpack(packed, by);
-      assert.ok(rings.length > 0 && rings.every((ring) => ring.length > 2));
-      assert.ok(rings.flat().every(([x, y]) => Math.abs(x) <= 180.5 && Math.abs(y) <= 90));
-    }
-  });
-  it("has land and sea where they are", () => {
-    const land = unpack(LAND, 10);
-    const on = (lat: number, lng: number): boolean => {
-      let inside = false;
-      for (const ring of land)
-        ring.forEach(([x, y], i) => {
-          const [px, py] = ring[(i || ring.length) - 1];
-          if (y > lat !== py > lat && lng < ((px - x) * (lat - y)) / (py - y) + x) inside = !inside;
-        });
-      return inside;
-    };
-    for (const [lat, lng] of [
-      [27.7, 85.3],
-      [57.3, -5],
-      [-1.3, 36.8],
-      [-25, 134],
-      [40, -100],
-      [36, 138.5],
-    ])
-      assert.ok(on(lat, lng), `land at ${String(lat)}, ${String(lng)}`);
-    for (const [lat, lng] of [
-      [0, -30],
-      [45, -40],
-      [35, 18],
-      [0, 160],
-      [-40, 80],
-    ])
-      assert.ok(!on(lat, lng), `sea at ${String(lat)}, ${String(lng)}`);
-  });
-  it("draws only what's on this side", () => {
-    const square = toVecs([
-      [
-        [-10, -10],
-        [10, -10],
-        [10, 10],
-        [-10, 10],
-      ],
-    ]);
-    assert.match(ringPath(square, axes({ lat: 0, lng: 0 }), 0.01), /^M.*Z$/);
-    assert.equal(ringPath(square, axes({ lat: 0, lng: 180 }), 0.01), "");
-  });
-  it("has no dark side with the sun behind you, and only that with it behind the world", () => {
-    assert.equal(nightPath(toVec(0, 0), axes({ lat: 0, lng: 0 })), "");
-    assert.match(nightPath(toVec(0, 180), axes({ lat: 0, lng: 0 })), /^M-1 0A1 1/);
-    // How much of what's seen is dark: half with the sun at the side, more with it further round.
-    const dark = (lng: number): number => {
-      const at =
-        nightPath(toVec(20, lng), axes({ lat: 0, lng: 0 }))
-          .match(/-?[\d.]+/g)
-          ?.map(Number) ?? [];
-      let area = 0;
-      for (let i = 0; i < at.length; i += 2)
-        area += at[i] * at[(i + 3) % at.length] - at[(i + 2) % at.length] * at[i + 1];
-      return Math.abs(area) / 2 / Math.PI;
-    };
-    assert.ok(Math.abs(dark(90) - 0.5) < 0.02 && dark(30) < 0.15 && dark(-150) > 0.85, [90, 30, -150].map(dark).join());
   });
 });

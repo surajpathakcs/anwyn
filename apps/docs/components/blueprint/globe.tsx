@@ -47,6 +47,9 @@ export function GlobeBlueprint(): ReactElement {
       <Label at={[214, 122]} small>
         z &lt; 0: behind
       </Label>
+      <Label at={[214, 140]} small>
+        day, clouds, lights, height
+      </Label>
     </Sheet>
   );
 }

@@ -229,7 +229,8 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
   {
     slug: "globe",
     name: "Globe",
-    blurb: "A small world in the light it has right now. Turn it with a finger, and press a place to bring it round.",
+    blurb:
+      "The world as it looks from space, in the light it has right now. Turn it with a finger, and press a place to bring it round.",
   },
   {
     slug: "backdrop",

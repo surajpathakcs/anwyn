@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "tsup";
 import pkg from "./package.json" with { type: "json" };
 import { pieces } from "./scripts/pieces.mjs";
@@ -23,5 +24,14 @@ export default defineConfig({
   banner: { js: notice },
   esbuildOptions(options) {
     options.chunkNames = "_chunks/[name]-[hash]";
+  },
+  // The Globe's photographs are modules. A source map would carry each of them a second time.
+  onSuccess: async () => {
+    for (const file of readdirSync("dist/_chunks")) {
+      if (!file.endsWith(".map")) continue;
+      const map = JSON.parse(readFileSync(`dist/_chunks/${file}`, "utf8")) as { sources: string[] };
+      if (map.sources.length === 0 || !map.sources.every((source) => source.includes("globe/photo/"))) continue;
+      writeFileSync(`dist/_chunks/${file}`, JSON.stringify({ ...map, sourcesContent: map.sources.map(() => null) }));
+    }
   },
 });

@@ -23,8 +23,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Globe">
-        A small world in the light it has right now. Where it&apos;s night on the globe, it&apos;s night there. Turn it
-        with a finger, and press a place to bring it round.
+        The world as it looks from space, in the light it has right now. Where it&apos;s night on the globe, it&apos;s
+        night there. Turn it with a finger, and press a place to bring it round.
       </DocHeader>
 
       <GlobeDemo />
@@ -41,8 +41,10 @@ export default function Page() {
         it&apos;s moving at the time.
       </p>
       <p className={p}>
-        The light is worked out from the clock, and moves on every minute. A place where the sun has set lights a lamp,
-        on the world and in the list. The mountains, deserts, forests and ice are where they are on Earth.
+        The light is worked out from the clock, and moves on every minute. The world is made of satellite photographs:
+        land, sea and ice by day, and the lights of its cities by night. Clouds lie over it and cast faint shadows, low
+        sun brings the mountains out, and the sea shines where the sun stands over it. They&apos;re the clouds of one
+        day, not today&apos;s weather.
       </p>
       <p className={p}>
         Names never lie on each other. When there isn&apos;t room for all, the ones nearest to you stay, and the others
@@ -155,19 +157,9 @@ const places = [
             light: "34rem",
             children: "The widest it gets. It fills less if there's less.",
           },
-          { name: "--anwyn-globe-sea", light: "#5f858d", dark: "#2f525d", children: "Deep water." },
-          { name: "--anwyn-globe-shelf", light: "#9dbab6", dark: "#5d8583", children: "Water near the coasts." },
-          { name: "--anwyn-globe-land", light: "#c3c19f", dark: "#a9a986", children: "Land." },
-          { name: "--anwyn-globe-forest", light: "#82966d", dark: "#6c8260", children: "The great rainforests." },
-          { name: "--anwyn-globe-sand", light: "#dcc8a0", dark: "#c6b088", children: "Deserts." },
-          { name: "--anwyn-globe-stone", light: "#a69a89", dark: "#8f867a", children: "Mountains and the far north." },
-          { name: "--anwyn-globe-ice", light: "#f3f3ef", dark: "#e4e7e6", children: "Ice, and the highest peaks." },
-          { name: "--anwyn-globe-night", light: "#26343f", dark: "#1a252d", children: "The dark side." },
-          { name: "--anwyn-globe-dusk", light: "#e8a264", children: "Low light, where the sun rises and sets." },
-          { name: "--anwyn-globe-air", light: "#cfe3ea", dark: "#8fb4c6", children: "The air at its edge." },
           { name: "--anwyn-globe-pin", light: "#fffdf8", children: "A place by day." },
-          { name: "--anwyn-globe-lamp", light: "#ffd08a", children: "A place by night." },
-          { name: "--anwyn-globe-route", light: "#fff4e0", children: "Routes, and the ring round the chosen place." },
+          { name: "--anwyn-globe-lamp", light: "#ffdfae", children: "A place by night." },
+          { name: "--anwyn-globe-route", light: "#fffaf0", children: "Routes, and the ring round the chosen place." },
           { name: "--anwyn-globe-surface", light: "#fbfaf7", dark: "#23221f", children: "Behind the names." },
           { name: "--anwyn-globe-ink", light: "#2b2a27", dark: "#f0eee8", children: "The names." },
           { name: "--anwyn-globe-muted", light: "#66635c", dark: "#aaa69c", children: "The list, and content." },
@@ -182,7 +174,7 @@ const places = [
         ]}
       />
       <p className={p}>
-        The world&apos;s own colours are read when it starts and when the colour scheme changes. Names have a solid
+        The world itself has the colours of its photographs, the same on a light page and a dark one. Names have a solid
         ground of their own, so they read the same over ice and over night.
       </p>
 
@@ -217,21 +209,35 @@ const places = [
 
       <h2 className={h2}>Notes</h2>
       <p className={p}>
-        The server sends a still picture of the same view, in even light if the time is <C>&quot;now&quot;</C>: it
-        can&apos;t know when the page will be read. The light comes up over it. Without WebGL the still picture stays,
-        with the night on it, and turns too.
+        The server sends a small soft picture of the same view, in even light if the time is <C>&quot;now&quot;</C>: it
+        can&apos;t know when the page will be read. The world comes up over it, and sharpens once its photographs are
+        there. Without WebGL it&apos;s painted from the same photographs, less finely, and turns too.
       </p>
       <p className={p}>
-        It rests when nothing moves, out of view and in a hidden tab. The shape of the world is part of the code, about
-        9 kB compressed, so there&apos;s nothing to fetch. Coasts are drawn for a whole world seen at once: small
-        islands aren&apos;t there, and it doesn&apos;t zoom.
+        The photographs are part of the package, so there&apos;s nothing to host or set up. They&apos;re about 360 kB,
+        in files of their own that are only fetched when a globe comes near the view. If they can&apos;t be fetched, the
+        soft one stays. They&apos;re AVIF, which browsers have read since early 2023.
       </p>
       <p className={p}>
-        The outlines come from{" "}
-        <a className="underline underline-offset-2" href="https://www.naturalearthdata.com">
-          Natural Earth
+        It rests when nothing moves, out of view and in a hidden tab. The clouds drift only while it&apos;s moving. The
+        photographs are for a whole world seen at once: it doesn&apos;t zoom.
+      </p>
+      <p className={p}>
+        Imagery: NASA Earth Observatory,{" "}
+        <a
+          className="underline underline-offset-2"
+          href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"
+        >
+          Blue Marble
+        </a>{" "}
+        and{" "}
+        <a
+          className="underline underline-offset-2"
+          href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+        >
+          Black Marble
         </a>
-        , which is in the public domain. The shapes of single peaks are made up; where the ranges run is not.
+        , changed for this use. NASA doesn&apos;t endorse Anwyn. If you publish the globe, credit NASA as the source.
       </p>
     </DocPage>
   );

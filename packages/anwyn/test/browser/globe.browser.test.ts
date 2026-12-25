@@ -14,6 +14,13 @@ const drawn = (page: Page): Promise<void> =>
     20_000,
   );
 
+const sharp = (page: Page): Promise<void> =>
+  eventually(
+    async () => (await page.locator(".anwyn-globe-stage[data-anwyn-sharp]").count()) > 0,
+    "the photographs are up",
+    20_000,
+  );
+
 describe("globe in a real browser", () => {
   let browser: Browser;
   let server: Awaited<ReturnType<typeof startServer>>;
@@ -37,9 +44,10 @@ describe("globe in a real browser", () => {
     return { page, errors };
   };
 
-  it("draws the world, and rests once its routes are there", async () => {
+  it("draws the world, brings the photographs up, and rests once its routes are there", async () => {
     const { page, errors } = await open();
     await drawn(page);
+    await sharp(page);
     await untilAsleep(page, 25_000);
     assert.ok(((await page.locator('path[data-anwyn-line="air"]').getAttribute("d")) ?? "").length > 200);
     assert.deepEqual(errors(), []);
@@ -111,6 +119,49 @@ describe("globe in a real browser", () => {
     await page.getByRole("link", { name: "Four rooms" }).focus();
     await untilAsleep(page, 25_000);
     assert.equal(await facing(page), home);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("fetches no photographs until it's near, and paints the world itself without WebGL", async () => {
+    const page = await browser.newPage({ viewport: { width: 420, height: 640 } });
+    const errors = watchErrors(page);
+    await page.addInitScript(() => {
+      const w = window as unknown as { read: number };
+      w.read = 0;
+      const decode = window.createImageBitmap.bind(window);
+      window.createImageBitmap = ((...args: Parameters<typeof decode>) => {
+        w.read++;
+        return decode(...args);
+      }) as typeof window.createImageBitmap;
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+        return kind === "webgl2" ? null : (get as (...a: unknown[]) => unknown).call(this, kind, ...rest);
+      } as typeof get;
+      addEventListener("DOMContentLoaded", () => {
+        document.body.style.paddingTop = "3000px";
+      });
+    });
+    await openHarness(page, server.url);
+    await mount(
+      page,
+      "globe",
+      { at: NOON, routes: [], defaultSelected: "nairobi" },
+      { width: 300, scrollIntoView: false },
+    );
+    const read = (): Promise<number> => page.evaluate(() => (window as unknown as { read: number }).read);
+    await page.waitForTimeout(300);
+    assert.equal(await read(), 0);
+    await page.locator(".anwyn-globe").scrollIntoViewIfNeeded();
+    await sharp(page);
+    assert.equal(await read(), 4);
+    const colour = await page.locator(".anwyn-globe-plain").evaluate((el) => {
+      const { width, height } = el as HTMLCanvasElement;
+      const ctx = (el as HTMLCanvasElement).getContext("2d");
+      return [...(ctx?.getImageData(width / 2, height / 2, 1, 1).data ?? [])];
+    });
+    assert.ok(Math.max(...colour.slice(0, 3)) > 40, `Nairobi at noon: ${colour.join()}`);
+    assert.equal(await page.locator('.anwyn-globe-stage[data-anwyn-state="still"]').count(), 1);
     assert.deepEqual(errors(), []);
     await page.close();
   });

@@ -4,22 +4,17 @@ import { createLoop } from "../internal/loop";
 import { followHand } from "./hand";
 import { createMotion } from "./motion";
 import { createOverlay, type Overlay } from "./overlay";
-import { createPainter } from "./painter";
+import { createPainter, type Canvases } from "./painter";
 import { axes, sunAt, toVec, type Facing, type Vec } from "./sphere";
 
-export interface Parts {
-  stage: HTMLElement;
+export interface Parts extends Canvases {
   ball: HTMLElement;
-  canvas: HTMLCanvasElement;
-  still: SVGSVGElement;
   routes: SVGSVGElement;
   pins: HTMLElement;
   tags: HTMLElement;
 }
 export interface Setup extends Parts {
   start: Facing;
-  /** Reduced motion: it goes straight to where it's going. */
-  calm: boolean;
   sun: "now" | number | false;
   turn: boolean;
   onPress: (place: number) => void;
@@ -30,7 +25,6 @@ export interface Setup extends Parts {
 }
 export interface World {
   places: Overlay["places"];
-  colours(): void;
   to(facing: Facing): void;
   by(lat: number, lng: number): void;
   light(sun: Setup["sun"]): void;
@@ -88,6 +82,8 @@ export function runGlobe(o: Setup): World {
     if (seen) tick();
     else clearTimeout(clock);
   });
+  // A little before it's seen, so that there's less to wait for.
+  const unseeSoon = observeInView(stage, (soon) => soon && painter.load(), { rootMargin: "600px" });
   const unsee = observeInView(
     stage,
     (seen) => {
@@ -122,9 +118,6 @@ export function runGlobe(o: Setup): World {
       overlay.places(...args);
       wake();
     },
-    colours() {
-      painter.colours();
-    },
     to(facing) {
       turning = false;
       motion.to(facing, calm);
@@ -148,6 +141,7 @@ export function runGlobe(o: Setup): World {
       clearTimeout(clock);
       document.removeEventListener("visibilitychange", tick);
       unseeNear();
+      unseeSoon();
       unsee();
       letGo();
       overlay.dispose();

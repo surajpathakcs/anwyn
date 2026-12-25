@@ -15,7 +15,7 @@ const noon = new Date(Date.UTC(2026, 5, 21, 12));
 const seen = (root: HTMLElement): void => {
   const part = (name: string): Element => root.querySelector(name) ?? root;
   act(() => {
-    resize(part("canvas"), 400, 400);
+    resize(part(".anwyn-globe-canvas"), 400, 400);
     resize(part(".anwyn-globe-tags"), 400, 400);
     intersect(part(".anwyn-globe-stage"), true);
     frames.run(3);
@@ -100,6 +100,7 @@ describe("Globe", () => {
     seen(root);
     act(() => frames.run(400));
     assert.equal(root.querySelector<HTMLElement>(".anwyn-globe-stage")?.dataset.anwynState, "still");
+    assert.match(root.querySelector("img")?.src ?? "", /^data:image/);
     assert.equal(frames.pending(), 0);
   });
 

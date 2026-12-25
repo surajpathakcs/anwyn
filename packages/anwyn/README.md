@@ -754,7 +754,7 @@ import "anwyn/qr.css";
 
 ### Globe
 
-A small world in the light it has right now. Turn it with a finger, and press a place to bring it round.
+The world as it looks from space, in the light it has right now. Turn it with a finger, and press a place to bring it round.
 
 ```tsx
 import { Globe } from "anwyn/globe";
@@ -768,7 +768,7 @@ const places = [
 <Globe label="Where our guests come from" places={places} routes={[{ from: "oslo", to: "house" }]} turn />;
 ```
 
-Where it's night on the globe, it's night there. The places are also a list of buttons under it, and the routes are read out in words.
+Where it's night on the globe, it's night there. It's made of NASA's satellite photographs (credit in `THIRD-PARTY.txt`): about 360 kB, in the package, fetched when a globe comes near the view. The places are also a list of buttons under it, and the routes are read out in words.
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/globe)
 
@@ -818,6 +818,13 @@ import "anwyn/data-grid.css";
 ### Rich text editor
 
 Writes clean text you can keep. What's pasted from Word or a web page comes out as the few things you allow.
+
+```tsx
+import { Editor } from "anwyn/editor";
+import "anwyn/editor.css";
+
+<Editor label="Letter to our guests" name="letter" placeholder="Dear guest" onValueChange={setLetter} />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/editor)
 

@@ -1,7 +1,20 @@
 Anwyn is under the MIT License, in LICENSE. Two parts of it come from others:
 
-Globe (src/globe/world.ts, dist/globe.js) holds the outlines of land, lakes, ice, mountain ranges, high plains, deserts and
-forests from Natural Earth, https://www.naturalearthdata.com, simplified and packed. Natural Earth is in the public domain.
+Globe (src/globe/photo/, dist/globe.js and the files it loads) holds imagery of the Earth from NASA's Earth Observatory:
+  - day and small: Blue Marble Next Generation with topography and bathymetry, August 2004. Reto Stockli, NASA Earth
+    Observatory. https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+  - the sea ice in day, clouds, and the clouds in small: The Blue Marble, 2002. NASA Goddard Space Flight Center, image by
+    Reto Stockli. https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+  - lights: Black Marble, 2016. NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel
+    Roman, NASA Goddard Space Flight Center. https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+  - height: topography for Blue Marble Next Generation. Jesse Allen, NASA's Earth Observatory, using data from the General
+    Bathymetric Chart of the Oceans (GEBCO) produced by the British Oceanographic Data Centre.
+    https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/
+They were changed: made smaller, their colours and contrast altered, the sea floor softened, texture added to the sea ice,
+and clouds over Antarctica and the lights of the far north and south taken away. NASA's content is generally not subject to
+copyright in the United States and may be used with NASA acknowledged as the source:
+https://www.nasa.gov/nasa-brand-center/images-and-media/. NASA does not endorse Anwyn or anything made with it. Keep this
+credit, and don't use the imagery in a way that suggests that it does.
 
 Phone field (src/phone-field/countries.ts, dist/phone-field.js) holds calling codes, lengths and spacing of telephone
 numbers condensed from libphonenumber, https://github.com/google/libphonenumber. They were changed: shortened, and written

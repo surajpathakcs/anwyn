@@ -21,18 +21,17 @@ describe("Globe on the server", () => {
       'aria-pressed="true"',
     ])
       assert.ok(html.includes(part), part);
-    assert.match(html, /class="anwyn-globe-land" d="M/);
+    assert.match(html, /<img[^>]* src="data:image\/bmp;base64,/);
     // It doesn't know what time it is where it's read.
-    assert.match(html, /anwyn-globe-night"[^>]* d=""/);
     assert.ok(!html.includes("data-anwyn-light"));
     assert.ok(html.length < 24_000, `${String(html.length)} characters`);
   });
   it("sends the night with a moment it's told", () => {
     const html = renderToString(<Globe label="x" sun={new Date(0)} />);
-    assert.match(html, /anwyn-globe-night"[^>]* d="M/);
+    assert.notEqual(html, renderToString(<Globe label="x" sun={false} />));
     assert.equal(html, renderToString(<Globe label="x" sun={new Date(0)} />));
   });
   it("stands a date that isn't one", () => {
-    assert.ok(renderToString(<Globe label="x" sun={new Date(Number.NaN)} />).includes("anwyn-globe-land"));
+    assert.ok(renderToString(<Globe label="x" sun={new Date(Number.NaN)} />).includes("data:image/bmp"));
   });
 });
