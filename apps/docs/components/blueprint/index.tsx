@@ -62,6 +62,18 @@ import { BreadcrumbsBlueprint } from "./breadcrumbs";
 import { PaginationBlueprint } from "./pagination";
 import { ResizableBlueprint } from "./resizable";
 import { EventCalendarBlueprint } from "./event-calendar";
+import { TraceBlueprint } from "./trace";
+import { SourcesBlueprint } from "./sources";
+import { QuestionsBlueprint } from "./questions";
+import { TimePickerBlueprint } from "./time-picker";
+import { ConfirmBlueprint } from "./confirm";
+import { CopyBlueprint } from "./copy";
+import { EmptyBlueprint } from "./empty";
+import { LoaderBlueprint } from "./loader";
+import { StatBlueprint } from "./stat";
+import { QrBlueprint } from "./qr";
+import { GlobeBlueprint } from "./globe";
+import { BackdropBlueprint } from "./backdrop";
 import { DataGridBlueprint } from "./data-grid";
 import { EditorBlueprint } from "./editor";
 import { FiltersBlueprint } from "./filters";
@@ -163,6 +175,18 @@ export const drawings: Record<Slug, () => ReactElement> = {
   pagination: PaginationBlueprint,
   resizable: ResizableBlueprint,
   "event-calendar": EventCalendarBlueprint,
+  trace: TraceBlueprint,
+  sources: SourcesBlueprint,
+  questions: QuestionsBlueprint,
+  "time-picker": TimePickerBlueprint,
+  confirm: ConfirmBlueprint,
+  copy: CopyBlueprint,
+  empty: EmptyBlueprint,
+  loader: LoaderBlueprint,
+  stat: StatBlueprint,
+  qr: QrBlueprint,
+  globe: GlobeBlueprint,
+  backdrop: BackdropBlueprint,
   "data-grid": DataGridBlueprint,
   editor: EditorBlueprint,
   filters: FiltersBlueprint,

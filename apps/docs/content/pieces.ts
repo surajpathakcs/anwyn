@@ -74,6 +74,18 @@ export type Slug =
   | "pagination"
   | "resizable"
   | "event-calendar"
+  | "trace"
+  | "sources"
+  | "questions"
+  | "time-picker"
+  | "confirm"
+  | "copy"
+  | "empty"
+  | "loader"
+  | "stat"
+  | "qr"
+  | "globe"
+  | "backdrop"
   | "data-grid"
   | "editor"
   | "filters"
@@ -133,6 +145,66 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "event-calendar",
     name: "Event calendar",
     blurb: "A week, a day or a month of events you can pick up, stretch, and draw on empty space.",
+  },
+  {
+    slug: "trace",
+    name: "Trace",
+    blurb: "What an assistant is doing, in one calm line that opens into the whole story. It asks before it acts.",
+  },
+  {
+    slug: "sources",
+    name: "Sources",
+    blurb: "A small number in the text, and what it stands on, right there.",
+  },
+  {
+    slug: "questions",
+    name: "Questions",
+    blurb: "One question at a time, answered by a press or a number key. Go back without losing any.",
+  },
+  {
+    slug: "time-picker",
+    name: "Time picker",
+    blurb: "Type it any way you like, or turn it with a finger.",
+  },
+  {
+    slug: "confirm",
+    name: "Confirm",
+    blurb: "Ask before something that can't be undone, in one line of code.",
+  },
+  {
+    slug: "copy",
+    name: "Copy button",
+    blurb: "You see that it was copied, and what.",
+  },
+  {
+    slug: "empty",
+    name: "Empty state",
+    blurb: "An empty place that shows what will be there.",
+  },
+  {
+    slug: "loader",
+    name: "Loader",
+    blurb: "Waiting that knows how long it has been, and says so.",
+  },
+  {
+    slug: "stat",
+    name: "Stat",
+    blurb: "A figure with its story: what it was, which way it went, and whether that's good.",
+  },
+  {
+    slug: "qr",
+    name: "QR code",
+    blurb: "A code that can be read, whatever you do to its looks.",
+  },
+  {
+    slug: "globe",
+    name: "Globe",
+    blurb: "A small world in the light it has right now. Turn it with a finger, and press a place to bring it round.",
+  },
+  {
+    slug: "backdrop",
+    name: "Backdrop",
+    blurb: "Weather for a page: dawn, mist, sunlight through leaves. As slow as the real thing.",
   },
   {
     slug: "data-grid",
@@ -540,6 +612,18 @@ const everyday: readonly Slug[] = [
   "avatar",
   "pagination",
   "breadcrumbs",
+  "trace",
+  "sources",
+  "questions",
+  "time-picker",
+  "confirm",
+  "copy",
+  "empty",
+  "loader",
+  "stat",
+  "qr",
+  "globe",
+  "backdrop",
   "data-grid",
   "editor",
   "filters",

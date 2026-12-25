@@ -424,6 +424,66 @@
       "import": "./dist/event-calendar.js"
     },
     "./event-calendar.css": "./dist/event-calendar.css",
+    "./trace": {
+      "types": "./dist/trace.d.ts",
+      "import": "./dist/trace.js"
+    },
+    "./trace.css": "./dist/trace.css",
+    "./sources": {
+      "types": "./dist/sources.d.ts",
+      "import": "./dist/sources.js"
+    },
+    "./sources.css": "./dist/sources.css",
+    "./questions": {
+      "types": "./dist/questions.d.ts",
+      "import": "./dist/questions.js"
+    },
+    "./questions.css": "./dist/questions.css",
+    "./time-picker": {
+      "types": "./dist/time-picker.d.ts",
+      "import": "./dist/time-picker.js"
+    },
+    "./time-picker.css": "./dist/time-picker.css",
+    "./confirm": {
+      "types": "./dist/confirm.d.ts",
+      "import": "./dist/confirm.js"
+    },
+    "./confirm.css": "./dist/confirm.css",
+    "./copy": {
+      "types": "./dist/copy.d.ts",
+      "import": "./dist/copy.js"
+    },
+    "./copy.css": "./dist/copy.css",
+    "./empty": {
+      "types": "./dist/empty.d.ts",
+      "import": "./dist/empty.js"
+    },
+    "./empty.css": "./dist/empty.css",
+    "./loader": {
+      "types": "./dist/loader.d.ts",
+      "import": "./dist/loader.js"
+    },
+    "./loader.css": "./dist/loader.css",
+    "./stat": {
+      "types": "./dist/stat.d.ts",
+      "import": "./dist/stat.js"
+    },
+    "./stat.css": "./dist/stat.css",
+    "./qr": {
+      "types": "./dist/qr.d.ts",
+      "import": "./dist/qr.js"
+    },
+    "./qr.css": "./dist/qr.css",
+    "./globe": {
+      "types": "./dist/globe.d.ts",
+      "import": "./dist/globe.js"
+    },
+    "./globe.css": "./dist/globe.css",
+    "./backdrop": {
+      "types": "./dist/backdrop.d.ts",
+      "import": "./dist/backdrop.js"
+    },
+    "./backdrop.css": "./dist/backdrop.css",
     "./data-grid": {
       "types": "./dist/data-grid.d.ts",
       "import": "./dist/data-grid.js"

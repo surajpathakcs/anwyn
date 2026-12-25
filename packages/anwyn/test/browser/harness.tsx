@@ -57,6 +57,18 @@ import { Stage as BreadcrumbsStage } from "./breadcrumbs.stage";
 import { Stage as PaginationStage } from "./pagination.stage";
 import { Stage as ResizableStage } from "./resizable.stage";
 import { Stage as EventCalendarStage } from "./event-calendar.stage";
+import { Stage as TraceStage } from "./trace.stage";
+import { Stage as SourcesStage } from "./sources.stage";
+import { Stage as QuestionsStage } from "./questions.stage";
+import { Stage as TimePickerStage } from "./time-picker.stage";
+import { Stage as ConfirmStage } from "./confirm.stage";
+import { Stage as CopyStage } from "./copy.stage";
+import { Stage as EmptyStage } from "./empty.stage";
+import { Stage as LoaderStage } from "./loader.stage";
+import { Stage as StatStage } from "./stat.stage";
+import { Stage as QrStage } from "./qr.stage";
+import { Stage as GlobeStage } from "./globe.stage";
+import { Stage as BackdropStage } from "./backdrop.stage";
 import { Stage as DataGridStage } from "./data-grid.stage";
 import { Stage as EditorStage } from "./editor.stage";
 import { Stage as FiltersStage } from "./filters.stage";
@@ -233,6 +245,18 @@ const pieces = {
   pagination: PaginationStage,
   resizable: ResizableStage,
   "event-calendar": EventCalendarStage,
+  trace: TraceStage,
+  sources: SourcesStage,
+  questions: QuestionsStage,
+  "time-picker": TimePickerStage,
+  confirm: ConfirmStage,
+  copy: CopyStage,
+  empty: EmptyStage,
+  loader: LoaderStage,
+  stat: StatStage,
+  qr: QrStage,
+  globe: GlobeStage,
+  backdrop: BackdropStage,
   "data-grid": DataGridStage,
   editor: EditorStage,
   filters: FiltersStage,

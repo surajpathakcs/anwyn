@@ -514,6 +514,78 @@ import "anwyn/event-calendar.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/event-calendar)
 
+### Trace
+
+What an assistant is doing, in one calm line that opens into the whole story. It asks before it acts.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/trace)
+
+### Sources
+
+A small number in the text, and what it stands on, right there.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/sources)
+
+### Questions
+
+One question at a time, answered by a press or a number key. Go back without losing any.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/questions)
+
+### Time picker
+
+Type it any way you like, or turn it with a finger.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/time-picker)
+
+### Confirm
+
+Ask before something that can't be undone, in one line of code.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/confirm)
+
+### Copy button
+
+You see that it was copied, and what.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/copy)
+
+### Empty state
+
+An empty place that shows what will be there.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/empty)
+
+### Loader
+
+Waiting that knows how long it has been, and says so.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/loader)
+
+### Stat
+
+A figure with its story: what it was, which way it went, and whether that's good.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/stat)
+
+### QR code
+
+A code that can be read, whatever you do to its looks.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/qr)
+
+### Globe
+
+A small world in the light it has right now. Turn it with a finger, and press a place to bring it round.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/globe)
+
+### Backdrop
+
+Weather for a page: dawn, mist, sunlight through leaves. As slow as the real thing.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/backdrop)
+
 ### Data grid
 
 A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.
