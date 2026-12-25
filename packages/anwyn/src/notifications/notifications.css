@@ -1,1 +1,176 @@
 @import "../internal/theme.css";
+@import "./bell.css";
+@import "./row.css";
+
+:where(.anwyn-notifications, .anwyn-bell) {
+  --anwyn-notifications-colour: #262421;
+  --anwyn-notifications-muted: #66625a;
+  --anwyn-notifications-paper: #fdfcfa;
+  --anwyn-notifications-rule: #2624211c;
+  --anwyn-notifications-accent: #3f6b4f;
+  --anwyn-notifications-accent-ink: #fbfaf6;
+  --anwyn-notifications-danger: #a8452f;
+  --anwyn-notifications-height: 30em;
+
+  @variant anwyn-dark {
+    --anwyn-notifications-colour: #eae7df;
+    --anwyn-notifications-muted: #a19d94;
+    --anwyn-notifications-paper: #2a2926;
+    --anwyn-notifications-rule: #eae7df1f;
+    --anwyn-notifications-accent: #8fbf9c;
+    --anwyn-notifications-accent-ink: #1b1a17;
+    --anwyn-notifications-danger: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-notifications {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--anwyn-notifications-height);
+    background: var(--anwyn-notifications-paper);
+    color: var(--anwyn-notifications-colour);
+    line-height: 1.45;
+    text-align: start;
+  }
+  .anwyn-bell {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75em;
+    height: 2.75em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--anwyn-notifications-colour);
+    cursor: pointer;
+  }
+}
+
+.anwyn-notifications :is(button, a) {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-notifications button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.anwyn-notifications button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.45;
+}
+.anwyn-notifications :focus-visible,
+.anwyn-bell:focus-visible {
+  outline: 2px solid var(--anwyn-notifications-accent);
+  outline-offset: -2px;
+}
+.anwyn-notifications [data-anwyn-pointed],
+.anwyn-notifications [role="feed"]:focus {
+  outline: none;
+}
+
+.anwyn-notifications-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 1em;
+  padding: 0.25em 1em;
+  border-bottom: 1px solid var(--anwyn-notifications-rule);
+}
+.anwyn-notifications-filter {
+  display: flex;
+  gap: 0.25em;
+}
+.anwyn-notifications .anwyn-notifications-filter button {
+  min-height: 2.25em;
+  padding-inline: 0.75em;
+  border-radius: 2em;
+}
+.anwyn-notifications .anwyn-notifications-filter button[aria-pressed="true"] {
+  background: var(--anwyn-notifications-rule);
+}
+.anwyn-notifications .anwyn-notifications-all {
+  min-height: 2.25em;
+  margin-inline-start: auto;
+  color: var(--anwyn-notifications-accent);
+}
+.anwyn-notifications-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.anwyn-notifications-scroll {
+  min-height: 0;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+.anwyn-notifications .anwyn-notifications-new {
+  position: absolute;
+  z-index: 3;
+  top: 0.5em;
+  left: 50%;
+  translate: -50% 0;
+  min-height: 2.25em;
+  padding-inline: 1.1em;
+  border-radius: 2em;
+  background: var(--anwyn-notifications-accent);
+  color: var(--anwyn-notifications-accent-ink);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px #0003;
+  animation: anwyn-notifications-drop 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes anwyn-notifications-drop {
+  from {
+    translate: -50% -150%;
+    opacity: 0;
+  }
+}
+@keyframes anwyn-notifications-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .anwyn-notifications
+    :is(.anwyn-notifications-head button, .anwyn-notifications-new, .anwyn-notifications-foot > button) {
+    min-height: 44px;
+  }
+  /* A bigger place to press, without making the row any taller. */
+  .anwyn-notifications-dot,
+  .anwyn-notifications-remove {
+    position: relative;
+  }
+  .anwyn-notifications-dot::after,
+  .anwyn-notifications-remove::after {
+    content: "";
+    position: absolute;
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-notifications-front,
+  .anwyn-notifications-row[data-removed] > .anwyn-notifications-front {
+    transition: none;
+  }
+  .anwyn-notifications-new,
+  .anwyn-notifications-gone {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-notifications-dot::before {
+    background: CanvasText;
+  }
+  .anwyn-notifications-new {
+    border: 1px solid CanvasText;
+  }
+}

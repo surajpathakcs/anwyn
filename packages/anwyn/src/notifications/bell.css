@@ -1,0 +1,70 @@
+.anwyn-bell svg {
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 12%;
+}
+.anwyn-bell svg[data-nod] {
+  animation: anwyn-bell-nod 700ms ease-in-out;
+}
+.anwyn-bell-count {
+  position: absolute;
+  top: 0.25em;
+  inset-inline-end: 0.125em;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding-inline: 0.35em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: var(--anwyn-notifications-accent);
+  color: var(--anwyn-notifications-accent-ink);
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.anwyn-bell-count > [data-way="up"] {
+  animation: anwyn-bell-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anwyn-bell-count > [data-way="down"] {
+  animation: anwyn-bell-down 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes anwyn-bell-nod {
+  20% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -10deg;
+  }
+  70% {
+    rotate: 5deg;
+  }
+}
+@keyframes anwyn-bell-up {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes anwyn-bell-down {
+  from {
+    translate: 0 -100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-bell svg[data-nod],
+  .anwyn-bell-count > [data-way] {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-bell-count {
+    border: 1px solid CanvasText;
+  }
+}
