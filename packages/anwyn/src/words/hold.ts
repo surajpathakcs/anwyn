@@ -1,11 +1,17 @@
-// Keeps the text round the word on its lines: how wide the box has to stay for each word, so that none jumps.
+// Keeps the text round the word on its lines: how much room the box has to keep for each word, so that none jumps.
+import { make } from "./scene";
 
-/** Where the lines of everything near the word fall. */
+export interface Room {
+  width: number;
+  height: number;
+}
+
+/** Where the lines of everything near the word fall, and how high it all is. */
 function linesOf(block: Element, box: Element): string {
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
-  const found: string[] = [];
-  const top = block.getBoundingClientRect().top;
+  const { top, height } = block.getBoundingClientRect();
+  const found = [String(Math.round(height))];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (box.contains(node) || !node.nodeValue?.trim()) continue;
     range.selectNodeContents(node);
@@ -16,40 +22,47 @@ function linesOf(block: Element, box: Element): string {
   return found.join(" ");
 }
 
-function blockOf(el: Element): Element {
-  let at = el.parentElement;
+/** The paragraph the word is in. */
+export function blockOf(box: Element): Element {
+  let at = box.parentElement;
   while (at?.parentElement && getComputedStyle(at).display.startsWith("inline")) at = at.parentElement;
-  return at ?? el;
+  return at ?? box;
+}
+
+export function keep(box: HTMLElement, room?: Room): void {
+  box.style.minWidth = room ? `min(100%, ${String(room.width)}px)` : "";
+  box.style.minHeight = room ? `${String(room.height)}px` : "";
 }
 
 /**
- * The widths the box may not go below, by word. Most need none; where a short word would let the next line's text
- * climb up, the box stays as wide as the longest.
+ * The room that has to be kept, by word. Most need none; where a short word would let the next line's text climb up,
+ * the box stays as big as for the longest.
  */
-export function hold(root: HTMLElement, box: HTMLElement, words: readonly string[]): Map<string, number> {
-  const held = new Map<string, number>();
+export function hold(box: HTMLElement, now: HTMLElement, words: readonly string[]): Map<string, Room> {
+  const held = new Map<string, Room>();
   if (words.length < 2) return held;
-  const probe = document.createElement("span");
-  probe.className = "anwyn-words-probe";
-  box.append(probe);
-  const widths = words.map((word) => {
+  const block = blockOf(box);
+  // Not laid out at all: nothing to keep.
+  if (!block.getBoundingClientRect().width) return held;
+  // Each word stands there for a moment, unseen: only the page itself knows where its lines then fall.
+  now.style.display = "none";
+  keep(box);
+  const probe = make(box, "anwyn-words-stand");
+  const room = { width: 0, height: 0 };
+  const lines = words.map((word) => {
     probe.textContent = word;
-    return probe.getBoundingClientRect().width;
+    const { width, height } = box.getBoundingClientRect();
+    room.width = Math.max(room.width, width);
+    room.height = Math.max(room.height, height);
+    return linesOf(block, box);
+  });
+  keep(box, room);
+  const most = linesOf(block, box);
+  words.forEach((word, i) => {
+    if (lines[i] !== most) held.set(word, room);
   });
   probe.remove();
-  const block = blockOf(root);
-  const { width, minWidth } = box.style;
-  box.style.minWidth = "0";
-  const at = (w: number): string => {
-    box.style.width = `${String(w)}px`;
-    return linesOf(block, box);
-  };
-  const widest = Math.max(...widths);
-  const lines = at(widest);
-  words.forEach((word, i) => {
-    if (widths[i] < widest && at(widths[i]) !== lines) held.set(word, widest);
-  });
-  box.style.width = width;
-  box.style.minWidth = minWidth;
+  now.style.display = "";
+  keep(box);
   return held;
 }

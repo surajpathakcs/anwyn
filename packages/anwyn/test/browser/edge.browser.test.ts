@@ -74,6 +74,78 @@ describe("edge in a real browser", () => {
     await page.close();
   });
 
+  it("goes when its element does, and follows new corners", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "edge", {});
+    await eventually(async () => (await level(page)) > 0.9, "lit");
+    const card = page.locator("#card");
+    await card.evaluate((el) => (el.style.borderRadius = "0px"));
+    await eventually(
+      () => page.locator(".anwyn-edge").evaluate((el) => getComputedStyle(el, "::after").borderRadius === "0px"),
+      "the new corners",
+    );
+    await card.evaluate((el) => (el.style.display = "none"));
+    await eventually(async () => (await level(page)) === 0, "gone");
+    await card.evaluate((el) => (el.style.display = ""));
+    await eventually(async () => (await level(page)) > 0.9, "lit again");
+    await card.evaluate((el) => el.remove());
+    await eventually(async () => (await level(page)) === 0, "gone for good");
+    await page.close();
+  });
+
+  it("doesn't make a phone's page scroll, in either direction of writing", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    await openHarness(page, server.url);
+    await mount(page, "edge", { w: "100%", pad: 0 });
+    await eventually(async () => (await level(page)) > 0.9, "lit");
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((to) => (document.documentElement.dir = to), dir);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, dir);
+    }
+    await page.close();
+  });
+
+  it("has no light for work of a moment, and none that jumps when work begins again", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "edge", { when: "busy" });
+    const { short, jump, closing } = await page.evaluate(async () => {
+      const el = document.querySelector<HTMLElement>(".anwyn-edge");
+      const work = (on: boolean): void => el?.firstElementChild?.setAttribute("aria-busy", String(on));
+      const level = (): number => Number(el?.style.getPropertyValue("--anwyn-edge-level"));
+      // How bright the whole edge is, evenly: most when the light has closed round it.
+      const even = (): number => {
+        const ring = el?.style.getPropertyValue("--anwyn-edge-ring") ?? "";
+        return Number(/linear-gradient\(color-mix\(in srgb,.*?\) ([\d.]+)%,transparent/.exec(ring)?.[1]);
+      };
+      const until = async (done: () => boolean): Promise<void> => {
+        for (const end = performance.now() + 15_000; !done() && performance.now() < end;)
+          await new Promise(requestAnimationFrame);
+      };
+      let short = 0;
+      work(true);
+      setTimeout(work, 60, false);
+      const over = performance.now() + 700;
+      await until(() => {
+        short = Math.max(short, level());
+        return performance.now() > over;
+      });
+      work(true);
+      await until(() => level() === 1);
+      work(false);
+      await until(() => even() > 45);
+      const closing = even();
+      work(true);
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      return { short, closing, jump: Math.abs(closing - even()) };
+    });
+    assert.equal(short, 0);
+    assert.ok(closing > 45, "it was closing");
+    assert.ok(jump < 25, String(jump));
+    await page.close();
+  });
+
   it("follows the mouse, then the focus, and sleeps in between", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);

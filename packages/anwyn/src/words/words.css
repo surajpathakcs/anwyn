@@ -38,9 +38,14 @@
   max-width: 100%;
   isolation: isolate;
   text-indent: 0;
+  overflow-wrap: break-word;
 }
 .anwyn-words-box[data-anwyn-playing] {
   white-space: nowrap;
+}
+.anwyn-words-box[data-anwyn-playing] > .anwyn-words-now {
+  display: inline-block;
+  white-space: normal;
 }
 .anwyn-words-box[data-anwyn-playing=""] > .anwyn-words-now {
   opacity: 0;
@@ -53,6 +58,10 @@
   pointer-events: none;
   user-select: none;
 }
+/* It has to be drawn, but nobody has to see it. */
+.anwyn-words-faint {
+  opacity: 0.01;
+}
 .anwyn-words-copy,
 .anwyn-words-typed {
   position: absolute;
@@ -63,10 +72,47 @@
 .anwyn-words-typed {
   white-space: pre;
 }
+/* Only for measuring: a word in its place, a row of flaps, and a line as long as there is room for. */
+.anwyn-words-stand {
+  visibility: hidden;
+}
 .anwyn-words-probe {
   position: absolute;
   visibility: hidden;
   white-space: nowrap;
+  --anwyn-words-cell: initial;
+}
+.anwyn-words-line {
+  display: inline-block;
+  width: 1000em;
+  max-width: 100%;
+  height: 0;
+}
+/* Unseen until the keyboard comes to it. It lies over the word's beginning, where there is always room. */
+.anwyn-words-pause {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -10px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: Canvas;
+  background: CanvasText;
+  clip-path: inset(50%);
+}
+.anwyn-words-pause:focus-visible {
+  clip-path: none;
+  outline: 2px solid CanvasText;
+  outline-offset: 2px;
+}
+.anwyn-words-pause > svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 .anwyn-words-base {
   display: inline-block;
@@ -82,35 +128,70 @@
 }
 
 /* ── The station board ── */
+/*
+ * Its light and its shadow are small pictures, stretched, and not gradients and a blurred shadow: for those a graphics
+ * card first has to build its programs, and the whole page stood still for half a second when the first board came.
+ */
 .anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box {
   margin-inline: 0.09em;
-  white-space: nowrap;
   letter-spacing: 0;
-  border-radius: 0.1em;
-  /* The case the flaps hang in: a dark well with a lip that catches the light at its lower edge. */
+}
+/* The case the flaps hang in: a dark well with a lip that catches the light at its lower edge, and a soft shadow. */
+.anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box::before,
+.anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 0.17em;
+}
+.anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box::after {
+  inset: -0.07em;
   background: var(--anwyn-words-board);
-  box-shadow:
-    0 0 0 0.07em var(--anwyn-words-board),
-    0 0.085em 0 0.06em color-mix(in oklab, var(--anwyn-words-board), #fff 26%),
-    0 0.14em 0.22em 0.02em rgb(0 0 0 / 0.28);
+}
+.anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box::before {
+  inset: -0.305em -0.39em -0.475em;
+  border: 0.33em solid transparent;
+  border-radius: 0.49em;
+  background: color-mix(in oklab, var(--anwyn-words-board), #fff 26%) padding-box;
+  /* Black at 28%, blurred by 0.22em, in px of 0.04em. */
+  border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAQAAAD97QrkAAABdklEQVR42s3VXWviUBCA4WetGiUaEeIHRSSCUFEvxCqCimi12///jxZj9WLVdhcDu+eFQyDMy0xyzgz/7/pxl78Izt3kW9E5+MmT/E2Ob3L3NefwvIKiQOmKQFEhFeVuS06CgkBZqKIqEqmlHJ+qKkJlgcKn5EYOR0FJKFIXa2hqXWhqiNVFQqVUcpXHMYe8QKgm1tbRlehdSHR1tMVqQoH8dR6nHMoisWeJvoGh0YWhgb7Es1ik/JnHVRlFobq2xIuxiamZmXm6T02MvUi01YWKv5dyLqMi1tE39mphaWWdsrK08GqsryNWuS7lpCipaugamFhY29japWxtrC1MDHQ1VJXuKSJNiaGppY03e4eUvTcbS1NDiaboK0VLz8jMytbeu58p7/a2VmZGelpfKWoXxdrOIQ3/SPeDnfVFUfteMb8oPlLOivmfKx7IIoNvkcEfefhcPHg6H74jGdzUjPrFw10rg96ZSQfPYI5kMs0ymqn/Zv0CAzFC8CX5xEwAAAAASUVORK5CYII=")
+    16 fill / 0.64em;
 }
 .anwyn-words-cell {
   position: relative;
   display: inline-block;
-  min-width: 0.78em;
+  min-width: var(--anwyn-words-cell, 0.78em);
+  box-sizing: border-box;
   padding-inline: 0.03em;
   margin-inline: 0.018em;
   line-height: 1.24;
   text-align: center;
   color: var(--anwyn-words-letter);
-  --anwyn-words-round: 0.075em;
-  border-radius: var(--anwyn-words-round);
-  /* Two plain washes over one colour: anything richer costs the first change a stutter, while the shaders are built. */
+}
+/* As wide as the longest word of the board, where a flap carries a whole one. */
+.anwyn-words-cell[data-anwyn-longest]::before {
+  content: attr(data-anwyn-longest);
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+/* White from 12% to 2% on the upper flap, black from 20% to 2% on the lower. */
+.anwyn-words-cell,
+.anwyn-words-half > .anwyn-words-glyph {
+  border-radius: 0.075em;
   background:
-    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02)) top / 100% 50% no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.02)) bottom / 100% 50% no-repeat,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAQAAABxGNXLAAAAaUlEQVR42h3C1w4BUQAFwHnRV93VSwhCCML//9uR3MnIQfblTraykXW5kqUsZF42UstMpuVExjKSYVnJQPrSK7vSkba0+PHlw5sXTx7cuXHlwpkTRw7s2bJhxZIFDTVTJowYUtGnR4f2HyzaJZy13JdAAAAAAElFTkSuQmCC")
+      0 0 / 100% 100%,
     var(--anwyn-words-flap);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+/* And a line of light along its top. */
+.anwyn-words-cell {
+  background:
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP4Lw8AAiABH+dvaZUAAAAASUVORK5CYII=")
+      0 0 / 100% 1px no-repeat,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAQAAABxGNXLAAAAaUlEQVR42h3C1w4BUQAFwHnRV93VSwhCCML//9uR3MnIQfblTraykXW5kqUsZF42UstMpuVExjKSYVnJQPrSK7vSkba0+PHlw5sXTx7cuXHlwpkTRw7s2bJhxZIFDTVTJowYUtGnR4f2HyzaJZy13JdAAAAAAElFTkSuQmCC")
+      0 0 / 100% 100%,
+    var(--anwyn-words-flap);
 }
 /* The gap between the two flaps, and the pins of the hinge at its ends. */
 .anwyn-words-cell::after {
@@ -119,9 +200,8 @@
   inset-inline: 0;
   top: calc(50% - 0.011em);
   height: max(1px, 0.022em);
-  background:
-    linear-gradient(90deg, #6d675d 0.055em, transparent 0 calc(100% - 0.055em), #6d675d 0) center / 100% 100%,
-    var(--anwyn-words-board);
+  border-inline: 0.055em solid #6d675d;
+  background: var(--anwyn-words-board);
   z-index: 3;
 }
 .anwyn-words-strut {
@@ -137,10 +217,8 @@
 .anwyn-words-half > .anwyn-words-glyph {
   position: absolute;
   inset-inline: 0;
-  /* Of the cell, not of the half, whose edge has a thickness. */
+  /* Of the cell, not of the half, whose edge has a thickness. Its corners are its own: a round clip is dear. */
   height: 1.24em;
-  /* Its corners are its own: a clip with round corners is dear. */
-  border-radius: var(--anwyn-words-round);
 }
 .anwyn-words-top,
 .anwyn-words-face {
@@ -155,16 +233,10 @@
 .anwyn-words-top > .anwyn-words-glyph,
 .anwyn-words-face > .anwyn-words-glyph {
   top: 0;
-  background:
-    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02)) top / 100% 50% no-repeat,
-    var(--anwyn-words-flap);
 }
 .anwyn-words-bottom > .anwyn-words-glyph,
 .anwyn-words-back > .anwyn-words-glyph {
   bottom: 0;
-  background:
-    linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.02)) bottom / 100% 50% no-repeat,
-    var(--anwyn-words-flap);
 }
 .anwyn-words-face,
 .anwyn-words-back {
@@ -246,6 +318,10 @@
   overflow: visible;
   z-index: -1;
 }
+/* Room for the pen on its way round, so that it doesn't run into the word before. */
+.anwyn-words[data-anwyn-mark="around"] .anwyn-words-box {
+  margin-inline: 0.16em;
+}
 /* Behind the letters: over the ground of the page, under its text. */
 .anwyn-words[data-anwyn-effect="mark"] .anwyn-words-layer {
   z-index: -1;
@@ -268,20 +344,15 @@
   top: 0;
   left: 0;
   width: 2em;
-  --anwyn-words-dim: calc(1 - var(--anwyn-words-soft, 0));
-  mask-image: linear-gradient(
-    rgb(0 0 0 / var(--anwyn-words-dim)) 4%,
-    #000 34%,
-    #000 72%,
-    rgb(0 0 0 / var(--anwyn-words-dim)) 98%
-  );
+  /* Clear from 34% to 72%, fading to 4% and 98%. A picture: see the board. At rest the fades lie outside the wheel. */
+  mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAQAAABxGNXLAAAAZklEQVR42q3OIQ6CAABA0bdRbTQihezGBeQCcgA2M8lII1kNHoB5AS/g6BYqyUak0N3YwBk4gX+//8/GjoiElIwjBSUVF27cefDkRc/AxMzyJz+MvOlof62GKzVnTuQc2BMTEnyvVxzLKhNo/zYUAAAAAElFTkSuQmCC")
+    center / 100% calc(320% - 220% * var(--anwyn-words-soft, 0)) no-repeat;
 }
 .anwyn-words-wheel > .anwyn-words-glyph {
   position: absolute;
   top: 0;
   left: 50%;
   white-space: pre;
-  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -293,6 +364,26 @@
   .anwyn-words-cell {
     color: CanvasText;
     border: 1px solid;
+  }
+  .anwyn-words-cell,
+  .anwyn-words-half > .anwyn-words-glyph {
+    background-image: none;
+  }
+  .anwyn-words[data-anwyn-effect="flip"] .anwyn-words-box::before {
+    display: none;
+  }
+  .anwyn-words-pause {
+    border: 1px solid;
+  }
+  /* Else the browser puts a plate behind the letters, and cuts the mark away. */
+  .anwyn-words[data-anwyn-effect="mark"] .anwyn-words-box {
+    forced-color-adjust: preserve-parent-color;
+  }
+  .anwyn-words-ink {
+    fill: Highlight !important;
+  }
+  .anwyn-words-mark[data-anwyn-mark="over"] .anwyn-words-ink {
+    fill-opacity: 0.4;
   }
   .anwyn-words-chosen,
   .anwyn-words-caret,

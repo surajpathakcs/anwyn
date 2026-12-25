@@ -1,12 +1,16 @@
 // Which word is there, and when the next one comes.
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { observeInView, useInView } from "../internal/in-view";
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useInView } from "../internal/in-view";
 import { useReducedMotion } from "../internal/media";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { load, play, shoot } from "./engine";
-import { hold } from "./hold";
+import type { Board } from "./board";
+import { keep, type Room } from "./hold";
 import type { Effect, Shot } from "./scene";
-import { selecting, usePointer } from "./use-pointer";
+import { useAhead } from "./use-ahead";
+import { useMark } from "./use-mark";
+import { CONTROL, selecting, usePointer } from "./use-pointer";
+import { useRoom } from "./use-room";
 import type { WordsEffect, WordsMark } from "./types";
 
 export interface Places {
@@ -20,31 +24,38 @@ export interface Settings {
   effect: WordsEffect;
   every: number;
   when: "view" | "mount" | "hover";
-  loop: boolean;
+  /** How many times through the words. */
+  most: number;
   mark: WordsMark;
-  cells: number;
+  boardFor: (columns?: number) => Board;
 }
 interface Shown {
   word: string;
-  /** Its place among the words. */
+  /** How many words since the first: it goes on counting when they begin again. */
   at: number;
   turn: number;
 }
 
-export function useWords(places: Places, settings: Settings): { word: string; resting: boolean } {
+const never = (): (() => void) => () => undefined;
+/** The word at a place that goes on counting. */
+const nth = (list: readonly string[], at: number): string => list.at(at % list.length) ?? "";
+
+export function useWords(places: Places, settings: Settings) {
   const { root, box, now, layer } = places;
-  const { words, effect, every, when, loop, mark } = settings;
+  const { words, effect, every, when, most, mark } = settings;
   const still = useReducedMotion();
   const near = useInView(root);
   const [shown, setShown] = useState<Shown>({ word: words[0] ?? "", at: 0, turn: 0 });
   // Goes up when a change is over, or when the time wasn't right: then the wait begins again.
   const [round, setRound] = useState(0);
   const [held, setHeld] = useState(false);
+  const [paused, setPaused] = useState(false);
   const index = useRef(0);
   const busy = useRef(false);
-  const coming = useRef<{ from: Shot; effect: Effect; hold: number } | null>(null);
+  const coming = useRef<{ from: Shot; effect: Effect; room?: Room } | null>(null);
   const stop = useRef(() => {});
-  const latest = useLatest({ settings, still, shown, near });
+  const { fit, rooms, measure } = useRoom(places, settings, { word: shown.word, round, still, busy });
+  const latest = useLatest({ settings, still, shown, near, fit });
   const key = words.join("\u0000");
 
   // Always the newest one, so that a timer started long ago still knows the words of today.
@@ -69,12 +80,10 @@ export function useWords(places: Places, settings: Settings): { word: string; re
           return;
         }
         const old = latest.current.shown.word;
-        const held = s.effect === "flip" ? null : hold(root.current, box.current, s.words);
-        // The old word first takes the room it needs, so that the lines don't change on the way to the new one.
-        const room = held?.get(old);
-        if (room) box.current.style.minWidth = `${String(room)}px`;
+        // What's round it may be other text by now.
+        measure.current();
         const from = shoot(box.current, now.current, old);
-        coming.current = { from, effect: loaded, hold: held?.get(word) ?? 0 };
+        coming.current = { from, effect: loaded, room: rooms.current.get(word) };
         setShown(({ turn }) => ({ word, at: index.current, turn: turn + 1 }));
       },
       // An effect that can't be fetched: the word still changes.
@@ -95,9 +104,9 @@ export function useWords(places: Places, settings: Settings): { word: string; re
       effect: next.effect,
       from: next.from,
       text: shown.word,
-      cells: latest.current.settings.cells,
+      board: latest.current.settings.boardFor(latest.current.fit?.columns),
       mark: latest.current.settings.mark,
-      hold: next.hold,
+      room: next.room,
       turn: shown.turn,
       still: false,
       onDone: () => {
@@ -116,7 +125,7 @@ export function useWords(places: Places, settings: Settings): { word: string; re
       busy.current = false;
       coming.current = null;
       over?.replaceChildren();
-      if (wide) wide.style.minWidth = "";
+      if (wide) keep(wide);
     };
   }, [effect, mark, still, layer, box]);
 
@@ -125,58 +134,19 @@ export function useWords(places: Places, settings: Settings): { word: string; re
     if (busy.current || still) return;
     const list = latest.current.settings.words;
     const at = list.indexOf(shown.word);
-    if (at >= 0) index.current = list[index.current] === shown.word ? index.current : at;
+    if (at >= 0) index.current = nth(list, index.current) === shown.word ? index.current : at;
     else {
       index.current = Math.max(0, Math.min(index.current, list.length - 1));
-      const next = list[index.current] ?? "";
+      const next = nth(list, index.current);
       if (next !== shown.word) go.current(next);
     }
   }, [key, shown, round, still, go, latest]);
 
-  // A marker marks the first word too.
-  useEffect(() => {
-    if (effect !== "mark" || when === "hover" || still) return;
-    if (when === "view" && !near) return;
-    if (layer.current && !layer.current.firstChild) go.current(latest.current.shown.word);
-  }, [effect, mark, when, near, still, layer, go, latest]);
-  useEffect(() => {
-    if (effect !== "mark" || !still) return;
-    let over = false;
-    void load("mark").then(
-      (loaded) => {
-        const at = { root: root.current, box: box.current, now: now.current, layer: layer.current };
-        if (over || !at.root || !at.box || !at.now || !at.layer) return;
-        const text = at.now.textContent;
-        at.layer.replaceChildren();
-        const from = shoot(at.box, at.now, text);
-        const { cells } = latest.current.settings;
-        play({
-          ...at,
-          box: at.box,
-          root: at.root,
-          now: at.now,
-          layer: at.layer,
-          effect: loaded,
-          from,
-          text,
-          cells,
-          mark,
-          hold: 0,
-          turn: 0,
-          still: true,
-          onDone: () => {},
-        });
-      },
-      () => undefined,
-    );
-    return () => {
-      over = true;
-    };
-  }, [effect, mark, still, key, root, box, now, layer, latest]);
+  useMark(places, settings, { word: shown.word, near, still, go });
 
-  const last = !loop && shown.at >= words.length - 1;
+  const last = words.length < 2 || shown.at >= most * words.length - 1;
   useEffect(() => {
-    if (still || when === "hover" || words.length < 2 || last || held || busy.current) return;
+    if (still || when === "hover" || last || held || paused || busy.current) return;
     if (when === "view" && !near) return;
     const timer = setTimeout(() => {
       // Somebody is copying it: not under their hands.
@@ -185,34 +155,41 @@ export function useWords(places: Places, settings: Settings): { word: string; re
         return;
       }
       const list = latest.current.settings.words;
-      index.current = (index.current + 1) % list.length;
-      go.current(list[index.current]);
+      go.current(nth(list, ++index.current));
     }, every * 1000);
     return () => clearTimeout(timer);
-  }, [still, when, words.length, key, held, near, last, every, round, go, latest, root]);
+  }, [still, when, key, held, paused, near, last, every, round, go, latest, root]);
 
   const step = useLatest((): void => {
-    if (busy.current || (words.length > 1 && !loop && index.current >= words.length - 1)) return;
-    index.current = (index.current + 1) % Math.max(1, words.length);
-    go.current(words[index.current] ?? "");
+    if (busy.current || (words.length > 1 && most === 1 && index.current >= words.length - 1)) return;
+    go.current(nth(words, ++index.current));
   });
-  usePointer(root, when === "hover" ? "step" : "hold", still, setHeld, step);
+  const toggle = (): void => {
+    if (paused || !last) setPaused(!paused);
+    else {
+      // All of it is over: once more through the words.
+      index.current -= words.length;
+      setShown((was) => ({ ...was, at: index.current }));
+    }
+  };
+  // At the end a tap is only a tap.
+  const tap = useLatest(() => {
+    if (!last) toggle();
+  });
+  usePointer(root, when === "hover" ? "step" : "hold", still, setHeld, tap, step);
+  // In a link or a button there can't be another button: there the focus itself holds the word.
+  const alone = useSyncExternalStore(
+    never,
+    () => root.current !== null && !root.current.closest(CONTROL),
+    () => false,
+  );
 
-  // Fetched a little before it's needed, so the first change isn't late.
-  useEffect(() => {
-    const el = root.current;
-    if (!el || still) return;
-    return observeInView(
-      el,
-      (inView) => {
-        if (inView) load(effect).catch(() => undefined);
-      },
-      { rootMargin: "200px" },
-    );
-  }, [effect, still, root]);
+  useAhead(places, settings, { near, still, busy, columns: fit?.columns });
 
   return {
     word: still ? (words.includes(shown.word) ? shown.word : (words[0] ?? "")) : shown.word,
-    resting: last && when !== "hover",
+    fit,
+    resting: (last || paused) && when !== "hover",
+    toggle: alone && !still && when !== "hover" && words.length > 1 ? toggle : null,
   };
 }

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { StrictMode, createRef } from "react";
+import { StrictMode, createRef, type ReactElement } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { assertClean, resetStubs, setMedia } from "../../test/stubs";
 import { Edge } from "./index";
 
 const lit = (el: HTMLElement): boolean => el.style.getPropertyValue("--anwyn-edge-ring") !== "";
-const soon = (): Promise<void> => act(() => new Promise<void>((done) => setTimeout(done, 5)));
+const soon = (ms = 5): Promise<void> => act(() => new Promise<void>((done) => setTimeout(done, ms)));
 const real = ["offsetWidth", "offsetHeight"].map(
   (name) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const,
 );
@@ -50,8 +50,23 @@ describe("Edge", () => {
     assert.equal(lit(el), false);
     rerender(card(true));
     await soon();
+    assert.equal(lit(el), false, "work of a moment has no light");
+    await soon(200);
     assert.ok(lit(el));
     rerender(card(false));
+    await soon();
+    assert.equal(lit(el), false);
+  });
+
+  it("goes with its element", async () => {
+    const { container, rerender } = render(
+      <Edge>
+        <p>Card</p>
+      </Edge>,
+    );
+    const el = container.firstElementChild as HTMLElement;
+    assert.ok(lit(el));
+    rerender(<Edge>{null as unknown as ReactElement}</Edge>);
     await soon();
     assert.equal(lit(el), false);
   });

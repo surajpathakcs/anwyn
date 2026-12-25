@@ -1,7 +1,8 @@
 // The word is a layer of sand. A wind takes it from its first letter on; what it carries comes down as the next word.
 import { clamp, smoothstep } from "../../internal/math";
-import type { Effect, Part, Shot } from "../scene";
+import type { Effect, Shot } from "../scene";
 import { copyOf } from "../scene";
+import { cased, colourOf, runs } from "./printed";
 
 const LENGTH = 2.5;
 /** When the wind has reached the end of the word, and when the first grains land. */
@@ -11,33 +12,15 @@ const MOST = 20_000;
 
 interface Grains {
   count: number;
+  /** Px of the screen on a side. */
+  size: number;
   x: Float32Array;
   y: Float32Array;
   a: Float32Array;
+  /** The colour it has in the word: an emoji has many. */
+  c: Uint8Array;
   /** Four numbers of its own for each grain, from 0 to 1. */
   own: Float32Array;
-}
-
-/** Runs of letters on one line, so that they keep their kerning when drawn. */
-function runs(parts: readonly Part[]): { text: string; x: number; y: number }[] {
-  const out: { text: string; x: number; y: number }[] = [];
-  let open = false;
-  for (const { text, x, y } of parts) {
-    const last = out.at(-1);
-    if (!text.trim()) open = false;
-    else if (open && last && Math.abs(last.y - y) < 2) {
-      last.text += text;
-      last.x = Math.min(last.x, x);
-    } else {
-      out.push({ text, x, y });
-      open = true;
-    }
-  }
-  return out;
-}
-
-function cased(text: string, transform: string): string {
-  return transform === "uppercase" ? text.toUpperCase() : transform === "lowercase" ? text.toLowerCase() : text;
 }
 
 export const effect: Effect = (scene) => {
@@ -72,7 +55,6 @@ export const effect: Effect = (scene) => {
   if (!ctx) return { length: 0.6, draw: (t) => swap((t / 0.6) * LENGTH) };
 
   const style = getComputedStyle(layer);
-  let size = 1;
   const read = (shot: Shot): Grains => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr, 0, 0, dpr, left * dpr, above * dpr);
@@ -80,47 +62,65 @@ export const effect: Effect = (scene) => {
     if ("letterSpacing" in ctx) ctx.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
     ctx.direction = rtl ? "rtl" : "ltr";
     ctx.textAlign = "left";
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = `rgb(${ink.join()})`;
     const top = shot.parts[0]?.y ?? 0;
     for (const { text, x, y } of runs(shot.parts)) {
       ctx.fillText(cased(text, style.textTransform), x, scene.base + y - top);
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const found: number[] = [];
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 24) found.push(i);
-    size = Math.max(size, Math.ceil(Math.sqrt(found.length / MOST)));
-    const kept = found.filter((i) => {
-      const p = (i - 3) / 4;
-      return size === 1 || ((p % canvas.width) % size === 0 && Math.floor(p / canvas.width) % size === 0);
-    });
+    // Only where the letters are: their overhang, and no more of the sky than that.
+    const first = Math.max(0, Math.floor((above - em * 0.3) * dpr));
+    const { data } = ctx.getImageData(0, first, canvas.width, canvas.height - first);
+    let inked = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 24) inked++;
+    const size = Math.max(1, Math.ceil(Math.sqrt(inked / MOST)));
+    const kept: number[] = [];
+    for (let y = 0; y * canvas.width * 4 < data.length; y += size) {
+      for (let x = 0; x < canvas.width; x += size) {
+        const i = (y * canvas.width + x) * 4;
+        if (data[i + 3] > 24) kept.push(i);
+      }
+    }
+    const count = kept.length;
     const grains: Grains = {
-      count: kept.length,
-      x: new Float32Array(kept.length),
-      y: new Float32Array(kept.length),
-      a: new Float32Array(kept.length),
-      own: Float32Array.from({ length: kept.length * 4 }, random),
+      count,
+      size,
+      x: new Float32Array(count),
+      y: new Float32Array(count),
+      a: new Float32Array(count),
+      c: new Uint8Array(count * 3),
+      own: new Float32Array(count * 4),
     };
+    for (let i = 0; i < count * 4; i++) grains.own[i] = random();
     kept.forEach((i, k) => {
-      const p = (i - 3) / 4;
-      grains.x[k] = p % canvas.width;
-      grains.y[k] = Math.floor(p / canvas.width);
-      grains.a[k] = data[i] / 255;
+      grains.x[k] = (i / 4) % canvas.width;
+      grains.y[k] = first + Math.floor(i / 4 / canvas.width);
+      grains.a[k] = data[i + 3] / 255;
+      for (let h = 0; h < 3; h++) grains.c[k * 3 + h] = data[i + h];
     });
     return grains;
   };
-  const leaving = read(from);
-  const landing = read(to);
-  const image = ctx.createImageData(canvas.width, canvas.height);
-  const out = image.data;
   const ink = colourOf(ctx, style.color);
   const sand = colourOf(ctx, style.getPropertyValue("--anwyn-words-sand").trim() || "#c2a068");
+  const leaving = read(from);
+  // The next word is read a frame or two later: both at once would take longer than a frame.
+  let landing: Grains | null = null;
+  const image = ctx.createImageData(canvas.width, canvas.height);
+  const out = image.data;
   const E = em * dpr;
   const way = rtl ? -1 : 1;
   const start = left * dpr;
 
-  /** One grain at x, y: `loose` turns it from the word's colour to its own, `own` says how light a grain it is. */
-  const put = (x: number, y: number, alpha: number, loose: number, own: number): void => {
+  /** Grain `k` at x, y: `loose` turns it from the word's colour to its own, `own` says how light a grain it is. */
+  const put = (
+    { c, size }: Grains,
+    k: number,
+    x: number,
+    y: number,
+    alpha: number,
+    loose: number,
+    own: number,
+  ): void => {
     if (alpha <= 0.01) return;
     const px = Math.round(x);
     const py = Math.round(y);
@@ -131,7 +131,7 @@ export const effect: Effect = (scene) => {
         const at = ((py + j) * canvas.width + px + i) * 4;
         const a = alpha * 255;
         if (a <= out[at + 3]) continue;
-        for (let c = 0; c < 3; c++) out[at + c] = ink[c] + (sand[c] * light - ink[c]) * loose;
+        for (let h = 0; h < 3; h++) out[at + h] = c[k * 3 + h] + (sand[h] * light - c[k * 3 + h]) * loose;
         out[at + 3] = a;
       }
     }
@@ -150,7 +150,7 @@ export const effect: Effect = (scene) => {
         Math.sin(x[i] * (7 / E) + y[i] * (3 / E)) * 0.05 + Math.sin(y[i] * (11 / E) - x[i] * (2 / E)) * 0.035;
       const since = t - (along(x[i], from.width) * SWEEP + gust + p * p * 0.24 + 0.06);
       if (since <= 0) {
-        put(x[i], y[i], a[i], 0, q);
+        put(leaving, i, x[i], y[i], a[i], 0, q);
         continue;
       }
       const life = 0.45 + q * 0.6;
@@ -161,11 +161,11 @@ export const effect: Effect = (scene) => {
       const hop =
         s > 0.72 ? -E * (0.35 + q * 0.75) * u ** 1.2 : -E * 0.42 * r * Math.sin(Math.min(1, u * 1.25) * Math.PI);
       const curl = Math.sin(x[i] * (4 / E) + since * 9 + y[i] * (5 / E)) * E * 0.09 * u;
-      put(x[i] + way * far, y[i] + hop + curl, a[i] * (1 - u) ** 0.55, Math.min(1, u * 5), q);
+      put(leaving, i, x[i] + way * far, y[i] + hop + curl, a[i] * (1 - u) ** 0.55, Math.min(1, u * 5), q);
     }
   };
-  const settle = (t: number): void => {
-    const { count, x, y, a, own } = landing;
+  const settle = (grains: Grains, t: number): void => {
+    const { count, x, y, a, own } = grains;
     const top = above * dpr;
     const tall = to.height * dpr;
     for (let i = 0; i < count; i++) {
@@ -177,11 +177,13 @@ export const effect: Effect = (scene) => {
       const u = (t - at + fall) / fall;
       if (u <= 0) continue;
       if (u >= 1) {
-        put(x[i], y[i], a[i], 1 - smoothstep(0, 0.4 + q * 0.25, t - at), q);
+        put(grains, i, x[i], y[i], a[i], 1 - smoothstep(0, 0.4 + q * 0.25, t - at), q);
         continue;
       }
       const rest = 1 - u;
       put(
+        grains,
+        i,
         x[i] - way * E * (0.35 + r * 1.5) * rest ** 1.25,
         y[i] - E * (0.3 + s * 0.9) * rest ** 1.6 + Math.sin(rest * 6 + r * 9) * E * 0.03 * rest,
         a[i] * smoothstep(0, 0.35, u),
@@ -201,18 +203,8 @@ export const effect: Effect = (scene) => {
       canvas.style.opacity = t < 0.02 ? "0" : String(1 - smoothstep(0.6, 1, last));
       out.fill(0);
       blow(t);
-      settle(t);
+      if (t > 0.03) settle((landing ??= read(to)), t);
       ctx.putImageData(image, 0, 0);
     },
   };
 };
-
-function colourOf(ctx: CanvasRenderingContext2D, colour: string): [number, number, number] {
-  ctx.clearRect(0, 0, 1, 1);
-  ctx.fillStyle = "#000";
-  ctx.fillStyle = colour;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  ctx.clearRect(0, 0, 1, 1);
-  return [r, g, b];
-}

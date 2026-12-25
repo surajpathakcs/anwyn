@@ -65,11 +65,16 @@
 .anwyn-edge::before {
   z-index: 1;
   margin: -24px;
-  width: calc(var(--anwyn-edge-w, 0px) + 48px);
+  /* Less at a side where there is no room for it: the page would scroll. */
+  margin-left: calc(var(--anwyn-edge-left, 0px) - 24px);
+  width: calc(var(--anwyn-edge-w, 0px) + 48px - var(--anwyn-edge-left, 0px) - var(--anwyn-edge-right, 0px));
   height: calc(var(--anwyn-edge-h, 0px) + 48px);
   border-radius: 0;
   opacity: calc(var(--anwyn-edge-level, 0) * var(--anwyn-edge-glow));
   background: var(--anwyn-edge-spill, none);
+  background-position: calc(-1 * var(--anwyn-edge-left, 0px)) 0;
+  background-size: calc(var(--anwyn-edge-w, 0px) + 48px) 100%;
+  background-repeat: no-repeat;
   mask:
     linear-gradient(90deg, transparent, #000 18px calc(100% - 18px), transparent) intersect,
     linear-gradient(transparent, #000 18px calc(100% - 18px), transparent);

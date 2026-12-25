@@ -7,8 +7,9 @@ export function Stage({
   h = 180,
   round = "18px",
   dark = false,
+  pad = 30,
   ...rest
-}: Partial<EdgeProps> & { w?: number; h?: number; round?: string; dark?: boolean }): ReactNode {
+}: Partial<EdgeProps> & { w?: number | string; h?: number; round?: string; dark?: boolean; pad?: number }): ReactNode {
   const [busy, setBusy] = useState(false);
   const card: CSSProperties = {
     width: w,
@@ -20,7 +21,7 @@ export function Stage({
     border: `1px solid ${dark ? "#30302d" : "#e2dfd8"}`,
   };
   return (
-    <div style={{ padding: 30 }}>
+    <div style={{ padding: pad }}>
       <Edge {...rest}>
         <div id="card" aria-busy={busy} style={card}>
           <button onClick={() => setBusy(!busy)}>Work</button>

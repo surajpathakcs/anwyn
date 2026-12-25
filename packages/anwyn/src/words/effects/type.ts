@@ -1,6 +1,6 @@
 // Someone at a keyboard: selects the word, thinks for a breath, types over it. Now and then a finger slips.
 import { clamp, damp, easeInOutSine } from "../../internal/math";
-import { copyOf, make, type Effect } from "../scene";
+import { copyOf, make, type Effect, type Shot } from "../scene";
 import { typingOf } from "../typing";
 
 export const effect: Effect = (scene) => {
@@ -15,10 +15,22 @@ export const effect: Effect = (scene) => {
   let end = 0;
   let width = from.width;
   // Where the caret stands before each letter of the old word, from its start.
-  const stops = [...from.parts.map(({ x, w }) => (rtl ? to.width - x - w : x)), from.width];
+  const lines = ({ parts }: Shot): boolean => parts.length > 1 && parts[parts.length - 1].y > parts[0].y + 2;
+  // More than one line is selected at once.
+  const stops = [...(lines(from) ? [0] : from.parts.map(({ x, w }) => (rtl ? to.width - x - w : x))), from.width];
+  const wraps = lines(to);
+  if (wraps) typed.style.cssText = `white-space: pre-wrap; width: ${String(to.width + 0.05)}px`;
 
   const putCaret = (x: number): void => {
     caret.style.transform = `translateX(${String(rtl ? -x : x)}px)`;
+  };
+  const toLastLine = (): void => {
+    const line = [...text.getClientRects()].at(-1);
+    if (!line) return;
+    const { left, right, top } = layer.getBoundingClientRect();
+    caret.style.top = `${String(line.top - top)}px`;
+    caret.style.height = `${String(line.height)}px`;
+    putCaret(rtl ? right - line.left : line.right - left);
   };
   return {
     length,
@@ -44,6 +56,7 @@ export const effect: Effect = (scene) => {
       end = key === keys.length - 1 ? to.width : text.getBoundingClientRect().width;
       caret.style.opacity = "1";
       putCaret(end);
+      if (wraps) toLastLine();
     },
     width(t, dt) {
       if (now < 0) return from.width;

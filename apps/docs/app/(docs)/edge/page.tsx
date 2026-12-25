@@ -19,7 +19,7 @@ export default function Page() {
       <h2 className={h2}>A field being filled in</h2>
       <p className={p}>
         With <C>when=&quot;busy&quot;</C> it reads <C>aria-busy</C> from your element. When the work ends the light
-        closes round the edge once, and goes.
+        closes round the edge once, and goes. Work that&apos;s over in a moment has no light at all.
       </p>
       <EdgeField />
 
@@ -98,7 +98,7 @@ import "anwyn/edge.css";
       <p className={p}>
         <C>--anwyn-edge-light</C> is the light, <C>--anwyn-edge-hot</C> its brightest point, and{" "}
         <C>--anwyn-edge-glow</C>, from 0 to 1, how much of it falls on what&apos;s near. The glow reaches 24 px past
-        your element. Edge is a block: round a button, give it <C>w-fit</C>.
+        your element, and less where the page ends. Edge is a block: round a button, give it <C>w-fit</C>.
       </p>
 
       <h2 className={h2}>Accessibility</h2>

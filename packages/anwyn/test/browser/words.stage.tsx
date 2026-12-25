@@ -10,6 +10,7 @@ export function Stage({
   next,
   font = "500 {}px/1.3 Georgia, serif",
   align,
+  link,
   ...rest
 }: Partial<WordsProps> & {
   before?: string;
@@ -19,13 +20,15 @@ export function Stage({
   next?: string;
   font?: string;
   align?: "center";
+  link?: boolean;
 }): ReactNode {
   const [other, setOther] = useState(false);
+  const word = <Words {...rest}>{other && next ? next : words}</Words>;
   return (
     <div style={{ font: font.replace("{}", String(size)), textAlign: align }}>
       <p id="line" style={{ margin: 0 }}>
         {before}
-        <Words {...rest}>{other && next ? next : words}</Words>
+        {link ? <a href="#x">{word}</a> : word}
         {after}
       </p>
       <p id="after" style={{ font: "16px/1.5 system-ui" }}>

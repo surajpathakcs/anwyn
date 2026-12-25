@@ -1,5 +1,6 @@
 // Ink on soft paper. It lands in the thick of each letter, runs out along the fibres, stands wet, and dries to its edge.
 import { clamp, lerp, smoothstep } from "../../internal/math";
+import { isPicture } from "../letters";
 import { copyOf, svg, type Effect, type Scene } from "../scene";
 
 let count = 0;
@@ -9,7 +10,7 @@ interface Wet {
 }
 
 /** A filter that decides how far the ink has come: a blurred letter, uneven as paper is, cut off at an edge. */
-function paper(scene: Scene, host: SVGElement, el: HTMLElement): Wet {
+function paper(scene: Scene, host: SVGElement, el: HTMLElement, picture: boolean): Wet {
   const { em, random } = scene;
   const id = `anwyn-words-ink-${String(++count)}`;
   const filter = svg(host, "filter", {
@@ -65,7 +66,12 @@ function paper(scene: Scene, host: SVGElement, el: HTMLElement): Wet {
     slope: 1,
     intercept: 0,
   });
-  svg(filter, "feFlood", { "flood-color": "currentColor", result: "ink" });
+  if (picture) {
+    // An emoji is wet in its own colours: they run a little way out, and it lies on them as it is.
+    svg(filter, "feGaussianBlur", { in: "SourceGraphic", stdDeviation: 0.07 * em });
+    svg(svg(filter, "feComponentTransfer", { result: "run" }), "feFuncA", { type: "linear", slope: 40 });
+    svg(filter, "feComposite", { in: "SourceGraphic", in2: "run", operator: "over", result: "ink" });
+  } else svg(filter, "feFlood", { "flood-color": "currentColor", result: "ink" });
   svg(filter, "feComposite", { in: "ink", in2: "edge", operator: "in", result: "word" });
   // The water goes further than the colour does.
   svg(filter, "feGaussianBlur", { in: "bent", stdDeviation: 0.07 * em, result: "water" });
@@ -100,8 +106,8 @@ export const effect: Effect = (scene) => {
   const defs = svg(scene.layer, "svg", { width: 0, height: 0, "aria-hidden": "true", class: "anwyn-words-defs" });
   const old = copyOf(scene, "from");
   const word = copyOf(scene, "to");
-  const leaving = paper(scene, defs, old);
-  const coming = paper(scene, defs, word);
+  const leaving = paper(scene, defs, old, isPicture(scene.from.text));
+  const coming = paper(scene, defs, word, isPicture(scene.to.text));
   let dry = false;
   return {
     length: LENGTH,

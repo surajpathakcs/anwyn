@@ -57,7 +57,7 @@ describe("the light", () => {
       assert.ok((run.at(-1)?.s ?? 0) - run[0].s <= edge.length + 1e-6, "once round at most");
       assert.ok(run.every(({ alpha, heat }) => alpha >= 0 && alpha <= 1 && heat >= 0 && heat <= 1));
     }
-    assert.ok(!/NaN|Infinity|\de-/.test(ring(edge, light) + spill(edge, light, 320, 180, 24)));
+    assert.ok(!/NaN|Infinity|\de-/.test(ring(edge, light) + spill(edge, light, 320, 180)));
   };
   it("is sound at any moment, on any box", () => {
     for (const edge of boxes) {

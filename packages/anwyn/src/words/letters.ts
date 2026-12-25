@@ -9,6 +9,10 @@ export const isJoined = (text: string): boolean => JOINED.test(text);
 export const graphemes = (text: string): string[] =>
   Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), (s) => s.segment);
 
+/** Pictures with colours of their own. */
+export const isPicture = (text: string): boolean =>
+  /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(text);
+
 /** Letters, and the spaces between words. In a joined script, whole words. */
 export const partsOf = (text: string): string[] =>
   isJoined(text) ? text.split(/(\s+)/u).filter(Boolean) : graphemes(text);
@@ -28,6 +32,8 @@ export function drumFor(like: string): string {
  */
 export function wayRound(from: string, to: string, most: number): string[] {
   if (from === to && most > 0) most = Math.max(2, most);
+  // On no drum at all: there is nothing in between.
+  if (from !== to && from.trim() && !drumFor(from).includes(from)) return [from, to];
   const drum = drumFor(to.trim() ? to : from);
   // The blank is just before the first letter.
   const end = to.trim() ? drum.indexOf(to) : drum.length;

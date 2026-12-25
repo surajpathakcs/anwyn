@@ -19,7 +19,7 @@ export default function Page() {
       <h2 className={h2}>Six ways to change</h2>
       <p className={p}>
         The board above is <C>flip</C>: every letter hangs on a hinge, falls by its own weight, and rattles as it lands.
-        These are the others. Rest the mouse on a word to hold it.
+        These are the others. Rest the mouse on a word to hold it, or tap it; another tap lets it go.
       </p>
       <WordsLines />
 
@@ -66,9 +66,10 @@ import "anwyn/words.css";
           },
           {
             name: "loop",
-            type: "boolean",
+            type: "boolean | number",
             default: "false",
-            children: "Begin again after the last word. Without it, the last word stays.",
+            children:
+              "Begin again after the last word. True goes through them three times and stays at the last; a number, that many times; Infinity never stops by itself.",
           },
           {
             name: "mark",
@@ -82,6 +83,12 @@ import "anwyn/words.css";
             type: "string",
             optional: true,
             children: "What a screen reader says instead: “writers, walkers, two or the dog”.",
+          },
+          {
+            name: "labels",
+            type: "{ pause, play }",
+            optional: true,
+            children: "What the button to pause them is called.",
           },
           {
             name: "theme",
@@ -98,7 +105,9 @@ import "anwyn/words.css";
       <p className={p}>
         The line grows and shrinks softly with the word. Where a shorter word would let the next line climb up, the room
         for the longest one is kept, so nothing jumps. A board is always as long as its longest word and shows blanks
-        after the others, as they do in stations. A phrase longer than its whole line wraps, so keep them short.
+        after the others, as they do in stations. A phrase longer than its line wraps, and a board goes on in a second
+        row; one word longer than the line has smaller letters. Keep them short all the same. In Arabic and other joined
+        scripts a flap carries a whole word.
       </p>
 
       <h2 className={h2}>Styling</h2>
@@ -111,9 +120,10 @@ import "anwyn/words.css";
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
         A screen reader hears all the words once, with commas, and never a letter. On the page it is text: select it and
-        it holds still while you copy. The mouse resting on it holds it too. If it loops for longer than five seconds, a
-        visitor without a mouse has no way to stop it, so prefer to let it end. In a status that must be heard, put a
-        live region of your own.
+        it holds still while you copy. Everyone can stop it: the mouse resting on it holds it, a tap holds it until the
+        next, and the Tab key finds a button to pause it, unseen until then. In a link or a button there is room for
+        neither: there the focus holds it, and a finger can&apos;t, so don&apos;t give it <C>Infinity</C>. In a status
+        that must be heard, put a live region of your own.
       </p>
 
       <h2 className={h2}>Reduced motion</h2>

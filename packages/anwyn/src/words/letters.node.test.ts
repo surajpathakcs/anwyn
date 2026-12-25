@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { mulberry32 } from "../internal/math";
+import { boardOf, flapsOn, rowsOf } from "./board";
 import { fall } from "./effects/flip";
 import { spin } from "./effects/scramble";
 import { middle, outline, strokesOf } from "./effects/stroke";
-import { partsOf, wayRound } from "./letters";
+import { isPicture, partsOf, wayRound } from "./letters";
 import { neighbour, typingOf } from "./typing";
 
 describe("the letters of a word", () => {
@@ -25,12 +26,42 @@ describe("the letters of a word", () => {
     );
     // What isn't on the drum is simply next.
     assert.deepEqual(wayRound("a", "é", 5), ["a", "é"]);
+    // And from what is on none, there is nothing to go past.
+    assert.deepEqual(wayRound("ש", " ", 5), ["ש", " "]);
     for (const [a, b] of ["zc", "aa", " q", "é!"]) {
       const way = wayRound(a, b, 5);
       assert.equal(way[0], a);
       assert.equal(way.at(-1), b);
       assert.ok(way.length <= 7);
     }
+  });
+});
+
+describe("a board", () => {
+  it("is as long as its longest word, in one row if there's room", () => {
+    assert.deepEqual(rowsOf("the  dog"), [["t", "h", "e", " ", "d", "o", "g"]]);
+    const board = boardOf(["two", "the dog"]);
+    assert.deepEqual([board.columns, board.rows], [7, 1]);
+    assert.equal(flapsOn(board, "two").join(""), "two    ");
+    assert.deepEqual(flapsOn(boardOf(["", " "]), ""), []);
+  });
+  it("takes words that don't fit to the next row, whole", () => {
+    const board = boardOf(["travelling writers", "the dog"], 11);
+    assert.deepEqual([board.columns, board.rows], [10, 2]);
+    assert.equal(flapsOn(board, "travelling writers").join(""), "travellingwriters   ");
+    assert.equal(flapsOn(board, "the dog").join(""), "the dog".padEnd(20));
+    // One word longer than the row is not cut.
+    assert.equal(boardOf(["travelling"], 4).columns, 10);
+  });
+  it("has one flap for each word of a joined script, all as wide as the longest", () => {
+    const board = boardOf(["مرحبا", "صباح الخير"]);
+    assert.deepEqual(flapsOn(board, "صباح الخير"), ["صباح", "الخير"]);
+    assert.deepEqual(flapsOn(board, "مرحبا"), ["مرحبا", " "]);
+    assert.equal(board.longest, "مرحبا");
+  });
+  it("knows a picture from a letter", () => {
+    assert.ok(isPicture("🐕 dog") && isPicture("🇳🇴"));
+    assert.equal(isPicture("dog 7"), false);
   });
 });
 

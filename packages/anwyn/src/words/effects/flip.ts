@@ -1,6 +1,7 @@
 // A station board. Each letter is printed on two half flaps hung on one hinge; the upper one falls by its own weight.
 import { clamp } from "../../internal/math";
-import { partsOf, wayRound } from "../letters";
+import { cellIn, flapsOn } from "../board";
+import { wayRound } from "../letters";
 import { make, type Effect } from "../scene";
 
 /** Seconds one flap takes on the way, and the last one, with the rattle at the end. */
@@ -46,16 +47,15 @@ const shade = (el: HTMLElement, dark: number): void => {
   last.style.setProperty("--anwyn-words-light", dark < 0 ? "#fff" : "#000");
 };
 
-export const effect: Effect = ({ layer, cells: count, from, to, random }) => {
-  const olds = partsOf(from.text);
-  const news = partsOf(to.text);
+export const effect: Effect = ({ layer, board, from, to, random }) => {
+  const olds = flapsOn(board, from.text);
   let start = 0;
-  const cells = Array.from({ length: Math.max(count, news.length) }, (_, i): Cell => {
-    const cell = make(layer, "anwyn-words-cell");
-    make(cell, "anwyn-words-strut", news[i]?.trim() ? news[i] : "\u00a0");
+  const cells = flapsOn(board, to.text).map((next, i): Cell => {
+    if (i && i % board.columns === 0) layer.append(document.createElement("br"));
+    const cell = cellIn(layer, board);
+    make(cell, "anwyn-words-strut", next.trim() ? next : "\u00a0");
     const [top, bottom, back, face] = ["top", "bottom", "back", "face"].map((kind) => half(cell, kind));
-    const one = olds[i] ?? " ";
-    const next = news[i] ?? " ";
+    const one = olds[i];
     const blank = !one.trim() && !next.trim();
     // Each drum hangs a little differently, so they never move as one.
     const way = blank ? [" "] : wayRound(one, next, 2 + Math.floor(random() * 4));

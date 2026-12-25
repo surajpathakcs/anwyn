@@ -1,4 +1,5 @@
 // What an effect is given, and what it gives back.
+import type { Board } from "./board";
 import type { WordsMark } from "./types";
 
 /** A letter where it really stands, kerning and all. In px from the box's left and top. */
@@ -18,8 +19,8 @@ export interface Shot {
 export interface Scene {
   /** An empty layer exactly over the new word. The effect fills it. */
   layer: HTMLElement;
-  /** Cells of the longest word, for a board that keeps its size. */
-  cells: number;
+  /** The board the flaps are on, with effect="flip". */
+  board: Board;
   from: Shot;
   to: Shot;
   em: number;

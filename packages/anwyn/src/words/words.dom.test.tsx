@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { StrictMode, createRef } from "react";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, intersect, resetStubs, setMedia } from "../../test/stubs";
 import { Words } from "./index";
 
@@ -54,6 +54,63 @@ describe("Words", () => {
     assert.equal(shown(root(again.container)), "b");
     await wait(210);
     assert.equal(shown(root(again.container)), "a");
+  });
+
+  it("ends after three times round, or as many as it's told", async () => {
+    const { container } = render(
+      <Words loop={2} when="mount" effect="ink" every={0.2}>
+        {["a", "b"]}
+      </Words>,
+    );
+    const el = root(container);
+    // One step in each: React only answers when a wait is over.
+    for (let i = 0; i < 3; i++) await wait(260);
+    assert.equal(shown(el), "b");
+    assert.ok("anwynResting" in el.dataset);
+    await wait(260);
+    assert.equal(shown(el), "b");
+    // The button is still there, and shows them once more.
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    await wait(290);
+    assert.equal(shown(el), "a");
+    await wait(290);
+    assert.equal(shown(el), "b");
+    assert.ok("anwynResting" in el.dataset);
+  });
+
+  it("is paused by its button, and by a tap but not by a click of the mouse", async () => {
+    const { container } = render(
+      <Words loop when="mount" effect="ink" every={0.2} labels={{ pause: "Stopp", play: "Weiter" }}>
+        {["a", "b"]}
+      </Words>,
+    );
+    const el = root(container);
+    fireEvent.click(screen.getByRole("button", { name: "Stopp" }));
+    await wait(260);
+    assert.equal(shown(el), "a");
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await wait(290);
+    assert.equal(shown(el), "b");
+    const tap = (pointerType: string): void => {
+      fireEvent.pointerDown(el, { pointerType });
+      fireEvent.click(el);
+    };
+    tap("touch");
+    await wait(260);
+    assert.equal(shown(el), "b");
+    tap("touch");
+    tap("mouse");
+    await wait(290);
+    assert.equal(shown(el), "a");
+  });
+
+  it("puts no button in a link or a button", () => {
+    render(
+      <button>
+        <Words loop>{["a", "b"]}</Words>
+      </button>,
+    );
+    assert.equal(screen.getAllByRole("button").length, 1);
   });
 
   it("changes to another word from the app, and to another list", async () => {
