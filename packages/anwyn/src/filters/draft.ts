@@ -1,4 +1,5 @@
 // The filter being written in the list: what's known of it so far, and what each choice makes of it. Pure.
+import { typeNumber } from "./number";
 import type { Filter, FilterField, FilterValue, FilterVerb } from "./types";
 import { asksVerb, freshId, listOf, verbsOf } from "./verbs";
 
@@ -41,13 +42,16 @@ export function start(filters: readonly Filter[], text = ""): Draft {
 }
 
 /** What stands in the line when a value is asked for that was given before. */
-export function textOf(field: FilterField, value: FilterValue | undefined, end = 0): string {
+export function textOf(field: FilterField, value: FilterValue | undefined, locale: string, end = 0): string {
   if (field.kind !== "text" && field.kind !== "number") return "";
   const all = listOf(value);
-  return all.length > 0 ? String(all[Math.min(end, all.length - 1)]) : "";
+  if (all.length === 0) return "";
+  const one = all[Math.min(end, all.length - 1)];
+  return typeof one === "number" ? typeNumber(one, locale) : one;
 }
 
-export function reopen(filters: readonly Filter[], filter: Filter, part: Part, field: FilterField | undefined): Draft {
+/** `text` stands in the line at once. */
+export function reopen(filters: readonly Filter[], filter: Filter, part: Part, text: string): Draft {
   return {
     id: filter.id,
     isNew: false,
@@ -57,7 +61,7 @@ export function reopen(filters: readonly Filter[], filter: Filter, part: Part, f
     is: filter.is,
     step: part,
     low: null,
-    text: field && part === "value" ? textOf(field, filter.value) : "",
+    text,
     turn: 0,
   };
 }

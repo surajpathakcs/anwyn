@@ -48,6 +48,13 @@ export function Panel(props: PanelProps): ReactElement | null {
     return () => clearTimeout(timer);
   }, [isOpen, isTyped, status, text, results, say]);
 
+  const { leave } = builder;
+  const isGone = phase === "closed" && !isOpen;
+  const left = useLatest(leave);
+  useEffect(() => {
+    if (isGone) left.current();
+  }, [isGone, left]);
+
   if (phase === "closed" || !draft) return null;
 
   const isDate = kind === "date";
@@ -87,7 +94,7 @@ export function Panel(props: PanelProps): ReactElement | null {
       >
         {soFar || isSheet ? (
           <div className="anwyn-filters-head">
-            {draft.isNew && draft.step !== "field" ? (
+            {builder.canGoBack ? (
               <button type="button" className="anwyn-filters-back" aria-label={labels.back} onClick={builder.back}>
                 <Sign is="back" />
               </button>

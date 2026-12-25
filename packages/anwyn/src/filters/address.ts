@@ -1,9 +1,11 @@
 // The filters in an address, and back: ?room=is.loft.garden&price=least.80&q=morag. Pure.
 import { isDay } from "../internal/days";
 import type { Filter, FilterField, FilterVerb } from "./types";
-import { SEARCH, freshId, keyOf, listOf, verbsOf } from "./verbs";
+import { SEARCH, contentOf, listOf, verbsOf } from "./verbs";
 
 const QUERY = "q";
+/** Nobody reads a row of more, and an address can be made by anyone. */
+const MOST = 100;
 
 const guard = (part: string): string => part.replace(/_/g, "__").replace(/\./g, "_.");
 
@@ -35,7 +37,7 @@ function read(field: FilterField, is: FilterVerb, parts: string[]): Filter["valu
   if (field.kind === "choice") {
     const { options } = field;
     const known = (value: string): boolean =>
-      typeof options === "function" ? value !== "" : options.some((option) => option.value === value);
+      typeof options === "function" || options.some((option) => option.value === value);
     const values = [...new Set(parts)].filter(known);
     return values.length > 0 ? values : undefined;
   }
@@ -52,22 +54,27 @@ function read(field: FilterField, is: FilterVerb, parts: string[]): Filter["valu
 
 /**
  * Reads filters from an address. Whatever isn't a filter of these fields is left out: other entries, verbs that don't
- * go with the field, options there aren't, days that never were. It never throws.
+ * go with the field, options there aren't, days that never were, and all after the first hundred. It never throws.
  */
 export function fromSearchParams(params: Pick<URLSearchParams, "forEach">, fields: readonly FilterField[]): Filter[] {
   const found: Filter[] = [];
   const seen = new Set<string>();
+  const counts = new Map<string, number>();
+  const known = new Map([...fields].reverse().map((field) => [field.id, field] as const));
   const add = (field: string, is: FilterVerb, value: Filter["value"]): void => {
-    const key = keyOf([{ id: "", field, is, value }]);
+    const key = contentOf([{ id: "", field, is, value }]);
     if (seen.has(key)) return;
     seen.add(key);
-    found.push({ id: field === SEARCH ? "search" : freshId(field, found), field, is, value });
+    const count = (counts.get(field) ?? 0) + 1;
+    counts.set(field, count);
+    found.push({ id: field === SEARCH ? "search" : `${field}-${count}`, field, is, value });
   };
   params.forEach((text, name) => {
-    const field = fields.find(({ id }) => id === name);
+    if (found.length >= MOST) return;
+    const field = known.get(name);
     if (!field) {
       const words = text.trim();
-      if (name === QUERY && words && !found.some((one) => one.field === SEARCH)) add(SEARCH, "has", words);
+      if (name === QUERY && words && !counts.has(SEARCH)) add(SEARCH, "has", words);
       return;
     }
     const [verb, ...parts] = cut(text);

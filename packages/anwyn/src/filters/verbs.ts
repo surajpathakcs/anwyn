@@ -24,16 +24,15 @@ export function listOf(value: Filter["value"] | undefined): readonly (string | n
   return Array.isArray(value) ? (value as readonly (string | number)[]) : [value as string | number];
 }
 
-export const sameFilters = (a: readonly Filter[], b: readonly Filter[]): boolean => keyOf(a) === keyOf(b);
-
 /** The same for the same filters, however they came to be. */
 export const keyOf = (filters: readonly Filter[]): string =>
   JSON.stringify(filters.map(({ id, field, is, value }) => [id, field, is, value]));
 
+/** The same whatever their ids are: an app that keeps them in the address gives them new ones. */
+export const contentOf = (filters: readonly Filter[]): string => keyOf(filters.map((one) => ({ ...one, id: "" })));
+
 /** An id for a new filter that none of these has. */
 export function freshId(field: string, taken: readonly Filter[]): string {
-  for (let n = 1; ; n++) {
-    const id = `${field}-${n}`;
-    if (!taken.some((one) => one.id === id)) return id;
-  }
+  const ids = new Set(taken.map(({ id }) => id));
+  for (let n = 1; ; n++) if (!ids.has(`${field}-${n}`)) return `${field}-${n}`;
 }

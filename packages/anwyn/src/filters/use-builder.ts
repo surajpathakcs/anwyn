@@ -2,25 +2,14 @@
 import { useState } from "react";
 import { find } from "../internal/find";
 import { ends, reopen, reworded, start, textOf, toggled, withField, type Draft, type Part } from "./draft";
+import { offerRow, type Row } from "./offer-row";
 import { readNumber } from "./number";
 import { offersFor } from "./offers";
 import { write, writeOne, type Tongue } from "./sentence";
 import type { Filter, FilterField, FilterOption, FilterValue, FilterVerb } from "./types";
 import type { Store } from "./use-filters";
 import { useOptions } from "./use-options";
-import { keyOf, listOf, verbsOf } from "./verbs";
-
-export interface Row {
-  id: string;
-  label: string;
-  field?: FilterField;
-  count?: number;
-  /** Undefined where nothing can be chosen, only gone on with. */
-  isChosen?: boolean;
-  /** More steps follow. */
-  goesOn?: boolean;
-  act: () => void;
-}
+import { asksVerb, contentOf, freshId, listOf, verbsOf } from "./verbs";
 
 interface Options {
   fields: readonly FilterField[];
@@ -29,11 +18,12 @@ interface Options {
   learn: (field: string, options: readonly FilterOption[]) => void;
 }
 
-const contentOf = (filter: Filter): string => keyOf([{ ...filter, id: "" }]);
-
 export function useBuilder({ fields, store, tongue, learn }: Options) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [isAsked, setAsked] = useState(false);
+  /** The one whose list has left, and needs no rows. By name, or word of it that comes late would empty the next. */
+  const [past, setPast] = useState<Draft | null>(null);
+  const isGone = past === draft;
   const [pointed, setPointed] = useState<string | null>(null);
   /** What was last put in for the draft, to know it by if the app gives it another id. */
   const [put, setPut] = useState<string | null>(null);
@@ -46,7 +36,7 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
   const mineIn = (all: readonly Filter[]): Filter | undefined =>
     draft?.id
       ? (all.find(({ id }) => id === draft.id) ??
-        (put === null ? undefined : all.find((one) => contentOf(one) === put)))
+        (put === null ? undefined : all.find((one) => contentOf([one]) === put)))
       : undefined;
   const mine = mineIn(filters);
 
@@ -66,8 +56,8 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
     if (!draft || !field) return;
     const there = mineIn(base());
     const filter: Filter = { id: there?.id ?? draft.id, field: field.id, is, value };
-    setPut(contentOf(filter));
-    if (listOf(value).length === 0 && value !== null) store.remove(filter.id);
+    setPut(contentOf([filter]));
+    if (listOf(value).length === 0 && value !== null) store.remove(filter);
     else store.put(filter, draft.index);
   };
   const finish = (is: FilterVerb, value: FilterValue): void => {
@@ -82,7 +72,7 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
     else if (draft.low !== null) finish("between", ends(draft.low, value));
     else {
       const old = mine?.field === field.id && mine.is === "between" ? mine.value : undefined;
-      go({ ...draft, low: value, text: textOf(field, old, 1), turn: draft.turn + 1 });
+      go({ ...draft, low: value, text: textOf(field, old, tongue.locale, 1), turn: draft.turn + 1 });
     }
   };
 
@@ -95,37 +85,21 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
       act: () => go(withField(now, one, base())),
     });
     if (!now.isNew) return find(fields, now.text, ({ label }) => label).map(rowOf);
-    return offersFor(fields, now.text).map((offer): Row => {
-      const { field: one } = offer;
-      if (offer.kind === "field") return rowOf(one);
-      if (offer.kind === "look")
-        return {
-          id: `look ${one.id}`,
-          label: labels.lookIn(now.text.trim(), one.label),
-          field: one,
-          goesOn: true,
-          act: () => go(withField(now, one, base(), now.text.trim())),
-        };
-      const { is, value } = offer;
-      const isChoice = one.kind === "choice";
-      const whole = { field: one.id, is, value: isChoice ? [String(value)] : value };
-      const isOf = (other: Filter): boolean => other.field === one.id && other.is === "is";
-      return {
-        id: `whole ${one.id} ${value}`,
-        label: write(whole, one, tongue).whole,
-        field: one,
-        isChosen: isChoice && filters.some((other) => isOf(other) && listOf(other.value).includes(value)),
-        act: () => {
-          const all = base();
-          const there = isChoice ? all.find(isOf) : undefined;
-          const next = there ? toggled(there.value, String(value)) : whole.value;
-          const { id, index } = withField(now, one, all);
-          if (there && listOf(next).length === 0) store.remove(there.id);
-          else store.put({ ...whole, id, value: next }, index);
-          close();
-        },
-      };
-    });
+    return offersFor(fields, now.text, tongue).map((offer) =>
+      offer.kind === "field"
+        ? rowOf(offer.field)
+        : offerRow(offer, {
+            store,
+            tongue,
+            close,
+            onLook: (one, is, text) => {
+              const next = withField(now, one, base(), text);
+              // Another verb than the one there is makes another filter.
+              const own = { is, id: freshId(one.id, base()), index: base().length };
+              go(next.is === is ? next : { ...next, ...own });
+            },
+          }),
+    );
   };
 
   const verbRows = (now: Draft, of: FilterField): Row[] =>
@@ -143,7 +117,7 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
             is,
             step: "value",
             low: null,
-            text: mine?.field === of.id ? textOf(of, mine.value) : "",
+            text: mine?.field === of.id ? textOf(of, mine.value, tongue.locale) : "",
             turn: now.turn + 1,
           });
       },
@@ -151,7 +125,7 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
 
   const typedRows = (now: Draft, of: FilterField): Row[] => {
     const words = now.text.trim();
-    const value = of.kind === "number" ? readNumber(words) : words || null;
+    const value = of.kind === "number" ? readNumber(words, tongue.locale, of.unit) : words || null;
     if (value === null || !now.is) return [];
     const isLow = now.is === "between" && now.low === null;
     const all: FilterValue = isLow ? value : now.low === null ? value : ends(now.low, value);
@@ -161,7 +135,7 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
 
   // Also while it leaves, so it isn't seen to empty.
   const isChoosing = draft?.step === "value" && field?.kind === "choice";
-  const found = useOptions(isChoosing ? field : undefined, isChoosing ? draft.text : "", isOpen, learn);
+  const found = useOptions(isChoosing ? field : undefined, isChoosing ? draft.text : "", isOpen, !isGone, learn);
   const chosen = mine && mine.field === field?.id ? listOf(mine.value) : [];
 
   const rowsOf = (now: Draft): Row[] => {
@@ -183,10 +157,15 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
       },
     }));
   };
-  const rows = draft ? rowsOf(draft) : [];
+  const rows = draft && !isGone ? rowsOf(draft) : [];
   const at = rows.findIndex(({ id }) => id === pointed);
   const current = draft?.step === "verb" ? rows.findIndex(({ isChosen }) => isChosen) : -1;
   const active = at >= 0 ? at : current >= 0 ? current : rows.length > 0 ? 0 : -1;
+
+  const canGoBack =
+    draft?.isNew === true &&
+    draft.step !== "field" &&
+    (fields.length > 1 || (draft.step === "value" && field !== undefined && asksVerb(field.kind)));
 
   /** The filter as far as it's written. */
   const drafted =
@@ -211,19 +190,21 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
     status: isChoosing ? found.status : ("ready" as const),
     retry: found.retry,
     chosen,
-    openNew: (text?: string): void => open(start(base(), text)),
+    /** With one field there's nothing to choose first, unless what's typed may be more than its name. */
+    openNew: (text = ""): void => {
+      if (fields.length === 0) return;
+      const now = start(base(), text);
+      const isPlain = fields.length === 1 && (text === "" || !asksVerb(fields[0].kind));
+      open(isPlain ? { ...withField(now, fields[0], base(), text), turn: 0 } : now);
+    },
+    /** Its last trace has left the page. */
+    leave: (): void => setPast(draft),
+    canGoBack,
     openAt: (id: string, part: Part): void => {
-      const all = base();
-      const filter = all.find((one) => one.id === id);
-      if (filter)
-        open(
-          reopen(
-            all,
-            filter,
-            part,
-            fields.find((one) => one.id === filter.field),
-          ),
-        );
+      const filter = store.find(id);
+      const of = fields.find((one) => one.id === filter?.field);
+      const text = filter && of && part === "value" ? textOf(of, filter.value, tongue.locale) : "";
+      if (filter) open(reopen(base(), filter, part, text));
     },
     close,
     give,
@@ -235,8 +216,9 @@ export function useBuilder({ fields, store, tongue, learn }: Options) {
     },
     /** One step back. False if there's none. */
     back: (): boolean => {
-      if (!draft?.isNew || draft.step === "field") return false;
+      if (!draft || !canGoBack) return false;
       if (draft.low !== null) go({ ...draft, low: null, text: "", turn: draft.turn + 1 });
+      else if (fields.length === 1) go({ ...withField(start(base()), fields[0], base()), turn: draft.turn + 1 });
       else go({ ...start(base()), turn: draft.turn + 1 });
       return true;
     },

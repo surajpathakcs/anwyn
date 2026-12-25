@@ -13,14 +13,18 @@ const own = (row: unknown, field: string): unknown =>
 
 function wordsOf(value: unknown): string {
   if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "number" || typeof value === "bigint" || typeof value === "boolean") return String(value);
   return Array.isArray(value) ? value.map(wordsOf).join(" ") : "";
 }
 
 const numberOf = (value: unknown): number =>
-  typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
+  typeof value === "number"
+    ? value
+    : typeof value === "bigint" || (typeof value === "string" && value.trim())
+      ? Number(value)
+      : NaN;
 
-/** The day it falls on, where the visitor is. "" if it isn't one. */
+/** The day it falls on where this runs: for a visitor's browser, their own. "" if it isn't one. */
 function dayOf(value: unknown): string {
   if (typeof value === "string" && isDay(value)) return value;
   if (!(value instanceof Date) && typeof value !== "string" && typeof value !== "number") return "";
@@ -55,9 +59,13 @@ function passes(found: unknown, { is, value }: Filter): boolean {
       return day !== "" && day < String(first);
     case "after":
       return day !== "" && day > String(first);
-    case "between":
-      if (typeof first === "number") return number >= first && number <= Number(last);
-      return day !== "" && day >= first && day <= String(last);
+    case "between": {
+      // Whichever way round they were given.
+      if (typeof first === "number")
+        return number >= Math.min(first, Number(last)) && number <= Math.max(first, Number(last));
+      const [low, high] = [first, String(last)].sort();
+      return day !== "" && day >= low && day <= high;
+    }
     default: {
       const same =
         typeof first === "number" ? number === first : isDay(first) ? day === first : text === plain(first.trim());
@@ -69,7 +77,8 @@ function passes(found: unknown, { is, value }: Filter): boolean {
 /**
  * Whether a row passes them all. `valueOf` says what a row has for a field, if that isn't under the field's own name.
  * For the search box it's asked for the field "", and may give all the text there is to search: without that it's
- * everything in the row that's text or a number.
+ * everything in the row that's text or a number. A Date or a timestamp counts as the day it falls on where this runs, so
+ * a server and a visitor may differ; a day such as "2026-12-23" is that day everywhere.
  */
 export function matches<Row>(
   row: Row,

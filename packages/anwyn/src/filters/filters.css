@@ -230,7 +230,11 @@ button.anwyn-filters-word[aria-expanded="true"] {
   box-shadow: inset 0 0 0 1px var(--anwyn-filters-edge);
   transition: box-shadow 160ms ease;
 }
-.anwyn-filters-add:is(:hover, [aria-expanded="true"]) {
+.anwyn-filters-add[aria-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.anwyn-filters-add:is(:hover, [aria-expanded="true"]):not([aria-disabled]) {
   box-shadow: inset 0 0 0 1px var(--anwyn-filters-quiet);
 }
 .anwyn-filters-clear {
@@ -464,6 +468,25 @@ button.anwyn-filters-word[aria-expanded="true"] {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+/* So many that only those in view are drawn, which takes rows of one height. */
+.anwyn-filters-list > [data-anwyn-many] {
+  --row: 2.4em;
+  height: calc(var(--count) * var(--row));
+}
+.anwyn-filters-shell[data-anwyn-sheet] [data-anwyn-many] {
+  --row: 3em;
+}
+.anwyn-filters-list > [data-anwyn-many] > .anwyn-filters-option {
+  position: absolute;
+  inset-inline: var(--pad);
+  top: calc(var(--pad) + var(--at) * var(--row));
+  height: var(--row);
+}
+[data-anwyn-many] > .anwyn-filters-option > .anwyn-filters-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .anwyn-filters-name {
   flex: 1;

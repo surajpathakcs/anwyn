@@ -33,7 +33,9 @@ export default function Page() {
       <p className={p}>
         One list does it all: the field, then how it&apos;s meant, then the value, without closing in between. The
         sentence is written in the row as you go. Typing at the start also finds the value itself, so &ldquo;loft&rdquo;
-        offers &ldquo;Room is Loft&rdquo;.
+        offers &ldquo;Room is Loft&rdquo;. Or type the sentence: &ldquo;price at most 200&rdquo;, &ldquo;room is not
+        loft&rdquo;, &ldquo;80k&rdquo;, &ldquo;8 jan&rdquo;. It goes by your labels and the locale, and a day without a
+        year is the nearest one.
       </p>
       <p className={p}>
         A second room is added to the first, since no booking is in two. Removing one closes the gap. Clear takes them
@@ -63,15 +65,17 @@ const [filters, setFilters] = useState<Filter[]>([]);
 {bookings.filter((booking) => matches(booking, filters)).map(...)}`}</Code>
       <p className={p}>
         <C>matches</C> looks in a row under the field&apos;s id. Give it a third argument,{" "}
-        <C>(row, field) =&gt; value</C>, when your rows are made otherwise.
+        <C>(row, field) =&gt; value</C>, when your rows are made otherwise. A Date or a timestamp counts as the day it
+        falls on where the code runs: in a browser that&apos;s the visitor&apos;s own day, on a server the
+        server&apos;s. A day such as <C>2026-12-23</C> is that day everywhere.
       </p>
 
       <h3 className={h3}>In the address</h3>
       <p className={p}>
         <C>toSearchParams</C> writes filters as <C>room=is.loft.garden&amp;price=least.80</C>, and{" "}
         <C>fromSearchParams</C> reads them back. Whatever doesn&apos;t fit your fields is left out, so an address that
-        was mistyped or made up does no harm. The search box is <C>q</C>, so don&apos;t call a field that. Both are for
-        code that runs in the browser or in a client component.
+        was mistyped or made up does no harm, and so is all after the first hundred. The search box is <C>q</C>, so
+        don&apos;t call a field that. Both are for code that runs in the browser or in a client component.
       </p>
       <Code>{`const [filters, setFilters] = useState(() => fromSearchParams(searchParams, fields));
 
@@ -83,7 +87,8 @@ const change = (next: Filter[]) => {
       <h3 className={h3}>Options from a server</h3>
       <p className={p}>
         Give <C>options</C> a function. It&apos;s asked as you type, and told by its signal when an answer is no longer
-        wanted. Late answers are dropped. A failure, or twelve seconds of silence, says so and offers another go.
+        wanted. Late answers are dropped. What has no value and label is left out. A failure, or twelve seconds of
+        silence, says so and offers another go.
       </p>
       <Code>{`{
   id: "guest",
@@ -206,6 +211,14 @@ const change = (next: Filter[]) => {
       <p className={p}>
         A filter from the address knows only the value of an option. When the options come from a server, it asks once
         for those of an empty search to learn the name. If it isn&apos;t among them, the value itself is shown.
+      </p>
+      <p className={p}>
+        You may refuse a change by not passing it back. If your app has always answered at once, that&apos;s known for a
+        refusal straight away. Otherwise it may only be late, so for a second the next change still counts on it.
+      </p>
+      <p className={p}>
+        A list of more than a hundred options draws only those in view, each on one line. Long names are cut short
+        there.
       </p>
     </DocPage>
   );

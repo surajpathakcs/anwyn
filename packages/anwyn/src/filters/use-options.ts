@@ -1,7 +1,7 @@
 // A choice's options, when they have to be asked for: slowly, out of order, in vain or for ever.
 import { useEffect, useRef, useState } from "react";
-import { find } from "../internal/find";
 import { useLatest } from "../internal/ref";
+import { lookUp, usable } from "./lookup";
 import type { Filter, FilterField, FilterOption } from "./types";
 import { listOf } from "./verbs";
 
@@ -22,7 +22,7 @@ function askFor(search: Search, query: string, stop: AbortController): Promise<r
     stop.signal.addEventListener("abort", () => clearTimeout(timer));
     new Promise<readonly FilterOption[]>((answer) => answer(search(query, stop.signal)))
       .then((options) => {
-        if (Array.isArray(options)) resolve(options);
+        if (Array.isArray(options)) resolve(usable(options));
         else reject(new Error("no list"));
       }, reject)
       .finally(() => clearTimeout(timer));
@@ -42,13 +42,17 @@ interface Reply {
   isFailed: boolean;
 }
 
-const labelOf = ({ label }: FilterOption): string => label;
+const NONE: readonly FilterOption[] = [];
 
-/** `field` is the choice being made, if one is. Nothing is asked unless `isOpen`. `onFound` hears of every answer. */
+/**
+ * `field` is the choice being made, if one is. Nothing is asked unless `isOpen`, and nothing found unless `isShown`.
+ * `onFound` hears of every answer.
+ */
 export function useOptions(
   field: FilterField | undefined,
   query: string,
   isOpen: boolean,
+  isShown: boolean,
   onFound: (field: string, options: readonly FilterOption[]) => void,
 ): Found {
   const source = field?.kind === "choice" ? field.options : undefined;
@@ -92,11 +96,11 @@ export function useOptions(
     setReply(null);
     setTries((count) => count + 1);
   };
-  if (!isAsked) return { status: "ready", options: source ? find(source, text, labelOf) : [], retry };
+  if (!isAsked) return { status: "ready", options: source && isShown ? lookUp(source, text) : NONE, retry };
   if (reply?.field === id && reply.query === text)
     return { status: reply.isFailed ? "failed" : "ready", options: reply.isFailed ? [] : reply.options, retry };
   // Meanwhile, whatever of the last answer still fits.
-  return { status: "loading", options: find(reply?.options ?? [], text, labelOf), retry };
+  return { status: "loading", options: isShown ? lookUp(reply?.options ?? NONE, text) : NONE, retry };
 }
 
 type Names = ReadonlyMap<string, string>;

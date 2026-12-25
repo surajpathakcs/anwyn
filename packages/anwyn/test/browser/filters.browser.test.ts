@@ -223,6 +223,69 @@ describe("filters in a real browser", () => {
     await page.close();
   });
 
+  it("takes a typed sentence, and draws only what's in view of two thousand rooms", async () => {
+    const { page, errors } = await open({ isLong: true });
+    await button(page, "Add filter").focus();
+    await page.keyboard.type("price at most 80k");
+    await page.getByRole("option", { name: "Price is at most £80,000" }).waitFor();
+    await page.keyboard.press("Enter");
+    await valueIs(page, ["price", "most", 80000]);
+    await page.keyboard.type("room");
+    await page.keyboard.press("Enter");
+    const rows = list(page).getByRole("option");
+    await eventually(async () => (await rows.count()) > 20, "the rooms are there");
+    // Every row in view is drawn, wherever it's scrolled to and however it got there.
+    const isWhole = (): Promise<boolean> =>
+      page.evaluate(() => {
+        const el = document.querySelector(".anwyn-filters-list");
+        if (!el) return false;
+        const box = el.getBoundingClientRect();
+        const at = (y: number): boolean =>
+          document.elementFromPoint(box.left + box.width / 2, y)?.closest('[role="option"]') !== null;
+        return at(box.top + 14) && at(box.top + box.height / 2) && at(box.bottom - 14);
+      });
+    for (const share of [0.5, 1, 0.2, 0]) {
+      await list(page)
+        .locator(".anwyn-filters-list")
+        .evaluate((el, by) => (el.scrollTop = el.scrollHeight * by), share);
+      await eventually(isWhole, `the rows are drawn at ${share}`);
+    }
+    await page.keyboard.press("ArrowUp");
+    await eventually(isWhole, "the rows are drawn at the end");
+    await page.keyboard.press("Enter");
+    await valueIs(page, ["price", "most", 80000], ["room", "is", ["r1999"]]);
+    await page.keyboard.type("number 1200");
+    await eventually(async () => (await rows.count()) === 1, "one room is found");
+    assert.ok(await isWhole());
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("brings a new filter into view on a phone, from either side", async () => {
+    for (const dir of ["ltr", "rtl"]) {
+      const { page } = await open(
+        { dir, value: filters(ROOM, GUEST, ["arrives", "is", "2027-01-08"]) },
+        { width: 360, touch: true },
+      );
+      await button(page, "Add filter").tap();
+      await page.getByRole("option", { name: "Paid" }).tap();
+      await page.getByRole("option", { name: "is yes" }).tap();
+      await isOver(page);
+      const isClear = (): Promise<boolean> =>
+        page.evaluate(() => {
+          const chip = [...document.querySelectorAll(".anwyn-filters-row > .anwyn-filters-chip")].at(-1);
+          const [own, add] = [chip, document.querySelector(".anwyn-filters-add")].map((el) =>
+            el?.getBoundingClientRect(),
+          );
+          if (!own || !add) return false;
+          const isApart = own.right <= add.left + 1 || own.left >= add.right - 1;
+          return isApart && own.left >= 0 && own.right <= window.innerWidth;
+        });
+      await eventually(isClear, `the new filter is in view, ${dir}`);
+      await page.close();
+    }
+  });
+
   it("goes sideways on a phone, with a sheet from below", async () => {
     const { page, errors } = await open(
       { value: filters(ROOM, GUEST, ["price", "least", 80]) },

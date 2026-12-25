@@ -39,7 +39,8 @@ export function watchOutside({ inside, onLeave, onEscape }: Outside): () => void
     if (event.target !== document && !isIn(event.target)) onLeave();
   };
   const onKey = (event: KeyboardEvent): void => {
-    if (event.key === "Escape" && !event.defaultPrevented) onEscape(event);
+    // While a word is being composed, Escape only drops that word.
+    if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing) onEscape(event);
   };
   // A press in an iframe is never heard here, but the focus goes into it.
   const onBlur = (): void => {

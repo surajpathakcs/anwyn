@@ -14,10 +14,11 @@ import { write, type Sentence, type Tongue } from "./sentence";
 import { Sign } from "./sign";
 import type { Filter, FilterField, FiltersProps } from "./types";
 import { useBuilder } from "./use-builder";
+import { changes } from "./steps";
 import { useFilters } from "./use-filters";
 import { useNames } from "./use-options";
 import { ENDS, useRow } from "./use-row";
-import { SEARCH, keyOf } from "./verbs";
+import { SEARCH } from "./verbs";
 
 const NOTHING: readonly Filter[] = [];
 
@@ -53,8 +54,7 @@ export function Filters({
     onValueChange,
     tell: (before, now) => {
       const isHere = ({ field }: Filter): boolean => field !== SEARCH;
-      const gone = before.filter((one) => isHere(one) && !now.some(({ id }) => id === one.id));
-      const news = now.filter((one) => isHere(one) && !before.some((old) => keyOf([old]) === keyOf([one])));
+      const { gone, news } = changes(before.filter(isHere), now.filter(isHere));
       if (gone.length > 1) return labels.cleared(gone.length);
       if (gone.length === 1) return labels.removed(sentenceOf(gone[0]).whole);
       return news.map((one) => sentenceOf(one).whole).join(", ");
@@ -177,6 +177,8 @@ export function Filters({
           aria-label={labels.add}
           aria-haspopup="dialog"
           aria-expanded={isAdding}
+          // Not by disabled, which would drop the focus.
+          aria-disabled={fields.length === 0 || undefined}
           onClick={() => {
             if (isAdding) builder.close();
             else builder.openNew();

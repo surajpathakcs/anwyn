@@ -16,9 +16,12 @@ interface StageProps {
   dir?: "ltr" | "rtl";
   isInDialog?: boolean;
   search?: boolean;
+  /** Two thousand rooms. */
+  isLong?: boolean;
 }
 
 const rooms = ["Loft", "Garden", "Harbour", "Bothy"].map((label) => ({ value: label.toLowerCase(), label }));
+const many = Array.from({ length: 2000 }, (_, i) => ({ value: `r${i}`, label: `Room number ${i}` }));
 const fields: FilterField[] = [
   { id: "room", label: "Room", kind: "choice", options: rooms },
   { id: "guest", label: "Guest", kind: "text" },
@@ -46,8 +49,17 @@ const rows = [
   { guest: "Jonas", room: "harbour", price: 140, arrives: "2027-01-20", paid: false },
 ];
 
+const long = fields.map((field) => (field.id === "room" ? { ...field, options: many } : field)) as FilterField[];
+
 /** Filters over two bookings, in an app of the kind asked for. */
-export function Stage({ value = [], app = "takes", dir, isInDialog = false, search }: StageProps): ReactNode {
+export function Stage({
+  value = [],
+  app = "takes",
+  dir,
+  isInDialog = false,
+  search,
+  isLong = false,
+}: StageProps): ReactNode {
   const [filters, setFilters] = useState(value);
   const [open, setOpen] = useState(false);
   const change = (next: Filter[]): void => {
@@ -55,7 +67,9 @@ export function Stage({ value = [], app = "takes", dir, isInDialog = false, sear
     if (app === "slow") setTimeout(() => setFilters(next), 300);
     if (app === "renames") setFilters(next.map((one, i) => ({ ...one, id: `server-${i}` })));
   };
-  const all = <Filters search={search} fields={fields} value={filters} onValueChange={change} locale="en-GB" />;
+  const all = (
+    <Filters search={search} fields={isLong ? long : fields} value={filters} onValueChange={change} locale="en-GB" />
+  );
   return (
     <StrictMode>
       <div dir={dir} style={{ padding: 16 }}>
