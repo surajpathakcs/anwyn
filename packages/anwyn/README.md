@@ -518,6 +518,23 @@ import "anwyn/event-calendar.css";
 
 A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.
 
+```tsx
+import { DataGrid } from "anwyn/data-grid";
+import "anwyn/data-grid.css";
+
+<DataGrid
+  label="Rates"
+  columns={[
+    { id: "name", header: "Room" },
+    { id: "may", header: "May", kind: "number" },
+    { id: "open", header: "To let", kind: "check" },
+  ]}
+  rows={rooms}
+  keyOf={(room) => room.id}
+  onChange={(changes) => save(changes)} // a promise: rejected, the cells go back and say why
+/>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/data-grid)
 
 ### Rich text editor

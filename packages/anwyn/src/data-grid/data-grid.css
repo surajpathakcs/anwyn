@@ -1,1 +1,592 @@
 @import "../internal/theme.css";
+
+:where(.anwyn-grid) {
+  --anwyn-grid-row: 2.5em;
+  --anwyn-grid-height: min(34em, 72svh);
+  --anwyn-grid-paper: #fdfcfa;
+  --anwyn-grid-ink: #262421;
+  --anwyn-grid-quiet: #6a665e;
+  --anwyn-grid-head: #f5f3ee;
+  --anwyn-grid-line: rgb(38 36 33 / 0.1);
+  --anwyn-grid-shade: rgb(40 32 20 / 0.22);
+  --anwyn-grid-mark: #3f6b4f;
+  --anwyn-grid-tint: rgb(63 107 79 / 0.1);
+  --anwyn-grid-news: rgb(214 170 74 / 0.32);
+  --anwyn-grid-bad: #a8452f;
+
+  @media (pointer: coarse) {
+    --anwyn-grid-row: max(2.75em, 44px);
+  }
+
+  @variant anwyn-dark {
+    --anwyn-grid-paper: #1f1e1c;
+    --anwyn-grid-ink: #eae7df;
+    --anwyn-grid-quiet: #a19d94;
+    --anwyn-grid-head: #282623;
+    --anwyn-grid-line: rgb(234 231 223 / 0.11);
+    --anwyn-grid-shade: rgb(0 0 0 / 0.6);
+    --anwyn-grid-mark: #8fbf9c;
+    --anwyn-grid-tint: rgb(143 191 156 / 0.13);
+    --anwyn-grid-news: rgb(224 184 100 / 0.26);
+    --anwyn-grid-bad: #e08a72;
+  }
+}
+
+@layer base {
+  .anwyn-grid {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: var(--anwyn-grid-height);
+    overflow: clip;
+    border-radius: 0.875em;
+    background: var(--anwyn-grid-paper);
+    box-shadow: 0 0 0 1px var(--anwyn-grid-line);
+    color: var(--anwyn-grid-ink);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+.anwyn-grid {
+  box-sizing: border-box;
+  container: anwyn-grid / inline-size;
+}
+.anwyn-grid :where(div, span, button, input, textarea) {
+  box-sizing: border-box;
+}
+/* So that what stays put covers what goes beneath, whatever ground the root is given. */
+:is(.anwyn-grid-scroll, .anwyn-grid-body, .anwyn-grid-row, .anwyn-grid-cell[data-pinned]) {
+  background: inherit;
+}
+
+.anwyn-grid-scroll {
+  /* A pinned column never takes so much that the others can't be reached. */
+  --most: calc(60cqi / var(--pins));
+  /* And no column is wider than what's left, or part of it could never be seen. */
+  --room: calc(100cqi - var(--pinned));
+  --mark: color-mix(in srgb, var(--anwyn-grid-mark) 45%, var(--anwyn-grid-paper));
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding: var(--anwyn-grid-row) 0 0;
+  scroll-padding-inline-start: var(--pinned);
+  scrollbar-width: thin;
+  outline: none;
+}
+.anwyn-grid-scroll:focus-within {
+  --mark: var(--anwyn-grid-mark);
+}
+.anwyn-grid-scroll:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--anwyn-grid-ink);
+}
+
+/* The header */
+.anwyn-grid-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: max(100%, var(--wide));
+  background: var(--anwyn-grid-head);
+  box-shadow: 0 1px 0 var(--anwyn-grid-line);
+}
+.anwyn-grid-line,
+.anwyn-grid-row {
+  display: grid;
+  grid-template-columns: var(--tracks) minmax(0, 1fr);
+}
+.anwyn-grid-title {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: var(--anwyn-grid-row);
+  padding: 0 0.75em;
+  color: var(--anwyn-grid-quiet);
+  font-weight: 500;
+  user-select: none;
+  cursor: default;
+}
+.anwyn-grid-title[data-pinned] {
+  position: sticky;
+  z-index: 2;
+  background: var(--anwyn-grid-head);
+  box-shadow: inset 0 -1px 0 var(--anwyn-grid-line);
+}
+.anwyn-grid-title[data-on] {
+  color: var(--anwyn-grid-ink);
+  box-shadow: inset 0 -2px 0 var(--mark);
+}
+:is(.anwyn-grid-title, .anwyn-grid-cell)[data-end] {
+  justify-content: flex-end;
+  text-align: end;
+}
+.anwyn-grid-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-grid-grip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.anwyn-grid-grip::after {
+  content: "";
+  position: absolute;
+  inset-block: 28%;
+  inset-inline-end: 0;
+  width: 1px;
+  background: var(--anwyn-grid-line);
+}
+@media (pointer: coarse) {
+  .anwyn-grid-grip {
+    width: 24px;
+  }
+}
+@media (hover: hover) {
+  .anwyn-grid-grip:hover::after {
+    inset-block: 0;
+    width: 2px;
+    background: var(--anwyn-grid-mark);
+  }
+}
+
+/* The rows. Lines are drawn on the body too, so a scroll faster than the page shows an empty sheet. */
+.anwyn-grid-body {
+  position: relative;
+  width: max(100%, var(--wide));
+}
+.anwyn-grid-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--anwyn-grid-line) 1px, transparent 1px) 0 0 / 100% var(--anwyn-grid-row);
+}
+.anwyn-grid-row {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--anwyn-grid-row);
+  border-bottom: 1px solid var(--anwyn-grid-line);
+}
+.anwyn-grid-cell {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0.75em;
+  border-inline-end: 1px solid var(--anwyn-grid-line);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: cell;
+}
+.anwyn-grid-cell[data-pinned] {
+  position: sticky;
+  z-index: 2;
+}
+.anwyn-grid-cell[data-pinned="0"] {
+  font-weight: 500;
+}
+.anwyn-grid-cell[data-locked] {
+  color: var(--anwyn-grid-quiet);
+}
+.anwyn-grid-cell[data-kind="check"] {
+  justify-content: center;
+}
+.anwyn-grid-cell[data-sel]:not([data-at]) {
+  background-image: linear-gradient(var(--anwyn-grid-tint), var(--anwyn-grid-tint));
+}
+/* Each cell draws its part of the edge, so pinned columns cut it where they should. */
+.anwyn-grid-cell[data-sel]::after,
+.anwyn-grid-cell[data-dash]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border: 0 solid var(--mark);
+  pointer-events: none;
+}
+.anwyn-grid-cell[data-sel]::after {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+.anwyn-grid-cell[data-dash]::before {
+  border-color: var(--anwyn-grid-mark);
+  border-style: dashed;
+}
+.anwyn-grid-cell[data-sel~="t"]::after {
+  border-block-start-width: 2px;
+}
+.anwyn-grid-cell[data-sel~="b"]::after {
+  border-block-end-width: 2px;
+}
+.anwyn-grid-cell[data-sel~="s"]::after {
+  border-inline-start-width: 2px;
+}
+.anwyn-grid-cell[data-sel~="e"]::after {
+  border-inline-end-width: 2px;
+}
+.anwyn-grid-cell[data-dash~="t"]::before {
+  border-block-start-width: 1.5px;
+}
+.anwyn-grid-cell[data-dash~="b"]::before {
+  border-block-end-width: 1.5px;
+}
+.anwyn-grid-cell[data-dash~="s"]::before {
+  border-inline-start-width: 1.5px;
+}
+.anwyn-grid-cell[data-dash~="e"]::before {
+  border-inline-end-width: 1.5px;
+}
+/* The corner reaches over the cells after it. */
+.anwyn-grid-cell:not([data-pinned]):has(> [data-handle]) {
+  z-index: 1;
+}
+.anwyn-grid-cell[data-pinned]:has(> [data-handle]) {
+  z-index: 3;
+}
+
+/* The field */
+.anwyn-grid-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 0.75em;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  resize: none;
+  opacity: 0;
+  cursor: cell;
+  user-select: text;
+  -webkit-user-select: text;
+}
+span.anwyn-grid-field {
+  pointer-events: none;
+}
+.anwyn-grid-cell[data-editing] {
+  z-index: 4;
+}
+.anwyn-grid-cell[data-editing]::after {
+  content: none;
+}
+.anwyn-grid-cell[data-editing] > .anwyn-grid-field {
+  inset: -1px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: auto;
+  min-width: calc(100% + 1px);
+  max-width: min(26em, 80cqi);
+  height: auto;
+  min-height: calc(100% + 1px);
+  max-height: 12em;
+  field-sizing: content;
+  /* One line sits where the cell's own words were. */
+  padding-block: calc((var(--anwyn-grid-row) - 1.4em) / 2);
+  border-radius: 1px;
+  background: var(--anwyn-grid-paper);
+  box-shadow:
+    inset 0 0 0 2px var(--anwyn-grid-mark),
+    0 0.5em 1.5em -0.5em var(--anwyn-grid-shade);
+  opacity: 1;
+  cursor: text;
+}
+.anwyn-grid-cell[data-end][data-editing] > .anwyn-grid-field {
+  inset-inline-start: auto;
+}
+.anwyn-grid-cell[data-editing] > .anwyn-grid-field[aria-invalid] {
+  box-shadow:
+    inset 0 0 0 2px var(--anwyn-grid-bad),
+    0 0.5em 1.5em -0.5em var(--anwyn-grid-shade);
+}
+@media (pointer: coarse) {
+  /* Any smaller, and an iPhone zooms in on it. */
+  .anwyn-grid-field {
+    font-size: max(16px, 1em);
+  }
+}
+
+.anwyn-grid-box {
+  display: grid;
+  width: 1.2em;
+  height: 1.2em;
+  border: 1.5px solid var(--anwyn-grid-quiet);
+  border-radius: 0.3em;
+}
+.anwyn-grid-box[data-box] {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+.anwyn-grid-box[data-box]::before {
+  content: "";
+  position: absolute;
+  inset: -0.5em;
+}
+.anwyn-grid-box[data-on] {
+  border-color: var(--anwyn-grid-mark);
+  background: var(--anwyn-grid-mark);
+}
+.anwyn-grid-box > svg {
+  fill: none;
+  stroke: var(--anwyn-grid-paper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.anwyn-grid-box[data-on] > svg {
+  opacity: 1;
+}
+
+/* What is on its way, and what came back */
+.anwyn-grid-saving,
+.anwyn-grid-flag {
+  position: absolute;
+  inset-block-start: 0.3em;
+  inset-inline-end: 0.3em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.anwyn-grid-saving {
+  background: var(--anwyn-grid-mark);
+  /* A quick answer never shows it. */
+  animation: anwyn-grid-saving 1.6s ease-in-out 200ms infinite both;
+}
+@keyframes anwyn-grid-saving {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.anwyn-grid-flag {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 0;
+  height: 0;
+  border: 0.35em solid var(--anwyn-grid-bad);
+  border-block-end-color: transparent;
+  border-inline-start-color: transparent;
+  border-radius: 0;
+}
+.anwyn-grid-cell[data-refused] {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--anwyn-grid-bad) 9%, transparent),
+    color-mix(in srgb, var(--anwyn-grid-bad) 9%, transparent)
+  );
+}
+
+/* The corner that fills, and a finger's two handles */
+.anwyn-grid-fill,
+.anwyn-grid-handle {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.anwyn-grid-fill {
+  inset-block-end: -4px;
+  inset-inline-end: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--mark);
+  box-shadow: 0 0 0 1.5px var(--anwyn-grid-paper);
+  cursor: crosshair;
+}
+.anwyn-grid-row:last-child .anwyn-grid-fill {
+  inset-block-end: 0;
+}
+.anwyn-grid-fill::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.anwyn-grid-handle {
+  width: 44px;
+  height: 44px;
+}
+.anwyn-grid-handle::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 2px solid var(--anwyn-grid-paper);
+  border-radius: 50%;
+  background: var(--anwyn-grid-mark);
+}
+.anwyn-grid-handle[data-handle="start"] {
+  inset-block-start: -22px;
+  inset-inline-start: -22px;
+}
+.anwyn-grid-handle[data-handle="end"] {
+  inset-block-end: -22px;
+  inset-inline-end: -22px;
+}
+
+.anwyn-grid-empty {
+  display: grid;
+  place-items: center;
+  min-height: 9em;
+  padding: 1em;
+  color: var(--anwyn-grid-quiet);
+  text-align: center;
+}
+
+/* Beside a cell */
+.anwyn-grid-note,
+.anwyn-grid-list {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  max-width: min(28em, calc(100vw - 16px));
+  margin: 0;
+  border: 0;
+  border-radius: 0.625em;
+  background: var(--anwyn-grid-paper);
+  box-shadow:
+    0 0 0 1px var(--anwyn-grid-line),
+    0 0.75em 2em -0.5em var(--anwyn-grid-shade);
+  color: var(--anwyn-grid-ink);
+}
+.anwyn-grid-note:popover-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 0.875em;
+  padding: 0.5em 0.5em 0.5em 0.75em;
+}
+.anwyn-grid-note {
+  padding-inline-end: 0.75em;
+  color: var(--anwyn-grid-bad);
+  overflow-wrap: anywhere;
+}
+.anwyn-grid-list {
+  min-width: 10em;
+  max-height: 17em;
+  padding: 0.25em;
+  overflow: auto;
+}
+.anwyn-grid-list > div {
+  display: flex;
+  align-items: center;
+  min-height: 2.25em;
+  padding: 0 0.625em;
+  border-radius: 0.4375em;
+  cursor: pointer;
+}
+.anwyn-grid-list > [aria-selected="true"] {
+  background: var(--anwyn-grid-tint);
+}
+@media (hover: hover) {
+  .anwyn-grid-list > :not([aria-selected="true"]):hover {
+    background: var(--anwyn-grid-head);
+  }
+}
+
+/* What there is to say about more than one cell */
+.anwyn-grid-said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.5em;
+  min-height: 2.5em;
+  padding: 0.375em 0.75em;
+  border-top: 1px solid var(--anwyn-grid-line);
+  color: var(--anwyn-grid-quiet);
+  overflow-wrap: anywhere;
+}
+.anwyn-grid-said[data-refused] > span {
+  color: var(--anwyn-grid-bad);
+}
+:is(.anwyn-grid-said, .anwyn-grid-note, .anwyn-grid-tools) > button {
+  min-height: 2em;
+  margin: 0;
+  padding: 0 0.625em;
+  border: 0;
+  border-radius: 0.5em;
+  background: var(--anwyn-grid-head);
+  color: var(--anwyn-grid-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:is(.anwyn-grid-said, .anwyn-grid-note) > button:focus-visible {
+  outline: 2px solid var(--anwyn-grid-ink);
+  outline-offset: 1px;
+}
+.anwyn-grid-tools {
+  display: none;
+}
+@media (pointer: coarse) {
+  .anwyn-grid-tools {
+    display: flex;
+    flex: none;
+    gap: 0.25em;
+    padding: 0.25em;
+    overflow-x: auto;
+    border-top: 1px solid var(--anwyn-grid-line);
+    scrollbar-width: none;
+  }
+  .anwyn-grid-tools > button {
+    flex: 1 0 auto;
+    background: none;
+  }
+  :is(.anwyn-grid-said, .anwyn-grid-note, .anwyn-grid-tools) > button,
+  .anwyn-grid-list > div {
+    min-height: 44px;
+  }
+}
+
+/* On a phone only the first column stays, and narrower. */
+@container anwyn-grid (max-width: 30rem) {
+  .anwyn-grid-scroll {
+    --most: 38cqi;
+    --room: calc(100cqi - var(--pinned-one));
+    scroll-padding-inline-start: var(--pinned-one);
+  }
+  :is(.anwyn-grid-cell, .anwyn-grid-title)[data-pinned]:not([data-pinned="0"]) {
+    position: relative;
+    z-index: auto;
+    inset-inline-start: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-grid-saving {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-grid-cell[data-sel]:not([data-at]) {
+    outline: 1px solid Highlight;
+    outline-offset: -3px;
+  }
+  .anwyn-grid-saving,
+  .anwyn-grid-fill,
+  .anwyn-grid-handle::before,
+  .anwyn-grid-box[data-on] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
