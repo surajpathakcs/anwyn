@@ -76,7 +76,7 @@
 }
 /* What's painted with corners is cut to the world's own size: 1 in 1.12. */
 .anwyn-globe-still,
-.anwyn-globe-plain {
+.anwyn-globe-stage[data-anwyn-plain] .anwyn-globe-canvas {
   max-width: none;
   clip-path: circle(44.643%);
   pointer-events: none;
@@ -85,8 +85,7 @@
   object-fit: fill;
   filter: blur(0.375rem);
 }
-.anwyn-globe-canvas,
-.anwyn-globe-plain {
+.anwyn-globe-canvas {
   opacity: 0;
 }
 /* The world comes up over the picture, which stays until it's covered: the light arrives, and nothing moves. */
@@ -100,7 +99,7 @@
     transition: opacity 0.3s 0.7s;
   }
 }
-.anwyn-globe-stage[data-anwyn-state="still"][data-anwyn-plain] .anwyn-globe-plain {
+.anwyn-globe-stage[data-anwyn-plain] .anwyn-globe-canvas {
   opacity: 1;
 }
 

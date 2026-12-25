@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
+import { warnOnce } from "../internal/dev";
 import { useReducedMotion } from "../internal/media";
 import { useLatest } from "../internal/ref";
 import { runGlobe, type World } from "./engine";
@@ -9,6 +10,7 @@ import { axes, face, lightAt, middle, pairs, sunAt, toVec, type Facing } from ".
 import { PlaceList, Routes } from "./place-list";
 import { stillPicture } from "./still";
 import type { GlobeLight, GlobePlace, GlobeProps } from "./types";
+import { useKeptFocus } from "./use-kept-focus";
 import { KEYS, WORDS } from "./words";
 
 const NONE: readonly never[] = [];
@@ -37,11 +39,13 @@ export function Globe(props: GlobeProps): ReactElement {
   const chosenId = selected === undefined ? own : selected;
   const chosen = places.findIndex(({ id }) => id === chosenId);
   const lines = useMemo(() => pairs(places, routes), [places, routes]);
-  const moment = sun instanceof Date ? sun.getTime() : sun;
+  const dated = sun instanceof Date ? sun.getTime() : sun;
+  const undated = Number.isNaN(dated);
+  const moment = undated ? "now" : dated;
   // The way it faces to begin with, and the light it's sent with: a server can't know what time it is when it's seen.
   const [begin] = useState(() => {
     const facing = places[chosen] ? face(...places[chosen].at) : middle(places.map(({ at }) => at));
-    const light = typeof moment === "number" && Number.isFinite(moment) ? sunAt(moment) : null;
+    const light = typeof moment === "number" ? sunAt(moment) : null;
     return { facing, still: stillPicture(axes(facing), light && toVec(light.lat, light.lng)) };
   });
   const [facing, setFacing] = useState(begin.facing);
@@ -53,6 +57,7 @@ export function Globe(props: GlobeProps): ReactElement {
   const world = useRef<World | null>(null);
   const facingRef = useRef<Facing>(begin.facing);
   const calm = useReducedMotion();
+  const kept = useKeptFocus(stageRef, listRef, tagsRef);
 
   const choose = (next: string | null): void => {
     if (next === chosenId) return;
@@ -66,17 +71,11 @@ export function Globe(props: GlobeProps): ReactElement {
     const tags = tagsRef.current;
     if (!stage || !tags) return;
     const [ball, pins] = stage.children as unknown as [HTMLElement, HTMLElement];
-    const [, canvas, plain, routeLines] = ball.children as unknown as [
-      Element,
-      HTMLCanvasElement,
-      HTMLCanvasElement,
-      SVGSVGElement,
-    ];
+    const [, canvas, routeLines] = ball.children as unknown as [Element, HTMLCanvasElement, SVGSVGElement];
     const run = runGlobe({
       stage,
       ball,
       canvas,
-      plain,
       routes: routeLines,
       pins,
       tags,
@@ -92,9 +91,9 @@ export function Globe(props: GlobeProps): ReactElement {
         const next = at ? now.current.places.map((p) => lightAt(toVec(...p.at), at)) : [];
         setLights((had) => (same(had, next) ? had : next));
       },
-      onFacing({ lat, lng }) {
-        facingRef.current = { lat, lng };
-        setFacing({ lat, lng });
+      onFacing(next) {
+        facingRef.current = next;
+        setFacing(next);
       },
     });
     world.current = run;
@@ -115,6 +114,9 @@ export function Globe(props: GlobeProps): ReactElement {
   }, [at, lines, chosen, calm, now]);
   useEffect(() => world.current?.light(moment), [moment, at]);
   useEffect(() => world.current?.turn(turn), [turn]);
+  useEffect(() => {
+    if (undated) warnOnce("globe-sun", "Globe: `sun` is an invalid date. The world has the light it has now.");
+  }, [undated]);
 
   const goal = places[chosen] as GlobePlace | undefined;
   const [lat, lng] = goal?.at ?? [];
@@ -129,8 +131,6 @@ export function Globe(props: GlobeProps): ReactElement {
     onKeyDown?.(event);
     if (event.defaultPrevented || event.key !== "Escape" || chosen < 0) return;
     event.preventDefault();
-    // What has the focus may go with the choice.
-    if (tagsRef.current?.contains(document.activeElement)) listRef.current?.querySelectorAll("button")[chosen]?.focus();
     choose(null);
   };
   const turnBy = (event: KeyboardEvent): void => {
@@ -156,7 +156,12 @@ export function Globe(props: GlobeProps): ReactElement {
       onKeyDown={keyDown}
       onFocus={(event) => {
         rest.onFocus?.(event);
+        kept.onFocus(event);
         reached(event);
+      }}
+      onBlur={(event) => {
+        rest.onBlur?.(event);
+        kept.onBlur(event);
       }}
     >
       <div ref={stageRef} className="anwyn-globe-stage">
@@ -174,7 +179,6 @@ export function Globe(props: GlobeProps): ReactElement {
           {/* Another machine's mathematics may differ in the last place. */}
           <img className="anwyn-globe-still" src={begin.still} alt="" draggable={false} suppressHydrationWarning />
           <canvas className="anwyn-globe-canvas" aria-hidden="true" />
-          <canvas className="anwyn-globe-plain" aria-hidden="true" />
           <svg className="anwyn-globe-routes" viewBox="-1.12 -1.12 2.24 2.24" aria-hidden="true" focusable="false">
             <path data-anwyn-line="ground" />
             <path data-anwyn-line="case" />

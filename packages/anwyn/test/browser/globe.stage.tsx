@@ -12,8 +12,26 @@ const places = [
 ] as const;
 const routes = places.slice(1).map(({ id }) => ({ from: id, to: "skye" }));
 
-/** The sun is a moment in ms here, as props come through JSON. */
-export function Stage({ at, ...rest }: Partial<Omit<GlobeProps, "sun">> & { at?: number | false }): ReactElement {
+/** The sun is a moment in ms here, as props come through JSON. `which` is another world when it changes. */
+export function Stage({
+  at,
+  many = 1,
+  which = 0,
+  ...rest
+}: Partial<Omit<GlobeProps, "sun">> & { at?: number | false; many?: number; which?: number }): ReactElement {
   const sun = at === undefined ? "now" : at === false ? false : new Date(at);
-  return <Globe label="Where our guests come from" places={places} routes={routes} sun={sun} {...rest} />;
+  return (
+    <>
+      {Array.from({ length: many }, (_, i) => (
+        <Globe
+          key={`${String(which)}-${String(i)}`}
+          label="Where our guests come from"
+          places={places}
+          routes={routes}
+          sun={sun}
+          {...rest}
+        />
+      ))}
+    </>
+  );
 }

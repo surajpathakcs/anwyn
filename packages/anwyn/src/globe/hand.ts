@@ -1,7 +1,8 @@
 import { DEG } from "../internal/math";
 
-/** Px a hand may shake and still have pressed. */
+/** Px a hand may shake and still have pressed, and what it takes to tell which way a finger is going. */
 const SLOP = 4;
+const FINGER = 10;
 /** A hand still for this long (ms) before it lets go had stopped: it's no push. */
 const PAUSE = 80;
 
@@ -17,8 +18,8 @@ export interface Hand {
 }
 
 /**
- * Turns presses and drags over the world into degrees. The page keeps a finger's way up and down: the browser takes
- * those over (`touch-action: pan-y`) and says so with a cancel.
+ * Turns presses and drags over the world into degrees. The page keeps a finger's way up and down (`touch-action:
+ * pan-y`), and the browser only says so with a cancel once it has begun: a finger that starts that way is let go here.
  */
 export function followHand({ stage, ball }: { stage: HTMLElement; ball: HTMLElement }, hand: Hand): () => void {
   let id = -1;
@@ -58,7 +59,13 @@ export function followHand({ stage, ball }: { stage: HTMLElement; ball: HTMLElem
       return;
     }
     if (!dragging) {
-      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < SLOP) return;
+      const [dx, dy] = [e.clientX - start.x, e.clientY - start.y];
+      const mouse = e.pointerType === "mouse";
+      if (Math.hypot(dx, dy) < (mouse ? SLOP : FINGER)) return;
+      if (!mouse && Math.abs(dy) >= Math.abs(dx)) {
+        id = -1;
+        return;
+      }
       dragging = true;
       stage.setPointerCapture(id);
       stage.setAttribute("data-anwyn-held", "");

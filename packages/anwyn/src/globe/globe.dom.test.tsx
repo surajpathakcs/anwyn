@@ -51,7 +51,7 @@ describe("Globe", () => {
     screen.getByRole("link").focus();
     fireEvent.keyDown(screen.getByRole("link"), { key: "Escape" });
     assert.deepEqual(said, ["b", null, "a", null]);
-    assert.equal(document.activeElement, button(/Skye/), "the focus doesn't fall to the page");
+    assert.ok(document.activeElement === button(/Skye/), "the focus doesn't fall to the page");
   });
 
   it("shows only what the app says when it keeps the choice", () => {
@@ -68,6 +68,79 @@ describe("Globe", () => {
     fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
     act(() => frames.run(400));
     assert.equal(facing(), before + 15);
+  });
+
+  it("says where an arrow key or a name turns it at once, and never past 180", () => {
+    const { container } = render(<Globe label="x" places={places} defaultSelected="b" />);
+    seen(container.firstElementChild as HTMLElement);
+    const before = facing();
+    const said: number[] = [];
+    for (let i = 0; i < 24; i++) {
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
+      said.push(facing());
+    }
+    assert.equal(said[0], before + 15);
+    assert.ok(Math.min(...said) >= -180 && Math.max(...said) <= 180, said.join());
+    assert.equal(facing(), before, "once round");
+    fireEvent.click(button(/Skye/));
+    assert.equal(facing(), -6);
+    act(() => frames.run(400));
+    assert.equal(facing(), -6);
+  });
+
+  it("leaves a finger's way up and down to the page, and follows one that goes sideways", () => {
+    const { container } = render(<Globe label="x" places={places} />);
+    seen(container.firstElementChild as HTMLElement);
+    const ball = screen.getByRole("slider");
+    const stage = container.querySelector(".anwyn-globe-stage") ?? ball;
+    act(() => resize(ball, 400, 400));
+    const before = facing();
+    const swipe = (dx: number, dy: number): boolean => {
+      const at = (i: number) => ({
+        clientX: 200 + dx * i,
+        clientY: 200 + dy * i,
+        pointerId: 1,
+        pointerType: "touch",
+        isPrimary: true,
+        buttons: 1,
+      });
+      fireEvent(stage, new PointerEvent("pointerdown", { bubbles: true, ...at(0) }));
+      let held = false;
+      for (let i = 1; i <= 6; i++) {
+        fireEvent(stage, new PointerEvent("pointermove", { bubbles: true, ...at(i) }));
+        held ||= stage.hasAttribute("data-anwyn-held");
+        act(() => frames.run(2));
+      }
+      fireEvent(stage, new PointerEvent("pointercancel", { bubbles: true, ...at(6) }));
+      act(() => frames.run(400));
+      return held;
+    };
+    assert.equal(swipe(3, -12), false);
+    assert.equal(facing(), before);
+    assert.equal(swipe(-12, 3), true);
+    assert.notEqual(facing(), before);
+  });
+
+  it("keeps the focus when the place that has it goes", () => {
+    const { rerender } = render(<Globe label="x" places={places} defaultSelected="b" />);
+    button(/Kathmandu/).focus();
+    rerender(<Globe label="x" places={places.slice(0, 1)} />);
+    assert.ok(document.activeElement === button(/Skye/));
+    rerender(<Globe label="x" />);
+    assert.ok(document.activeElement === screen.getByRole("slider"));
+    // Not when it was somewhere else.
+    rerender(<Globe label="x" places={places} />);
+    button(/Skye/).focus();
+    button(/Skye/).blur();
+    rerender(<Globe label="x" places={places.slice(1)} />);
+    assert.ok(document.activeElement === document.body);
+  });
+
+  it("takes a date that isn't one for now, and says so", (t) => {
+    const warn = t.mock.method(console, "warn", () => undefined);
+    render(<Globe label="x" places={places} sun={new Date(NaN)} />);
+    assert.ok(button(/Skye.*(by day|at dusk|by night)/));
+    assert.match(String(warn.mock.calls[0]?.arguments[0]), /invalid date/);
   });
 
   it("says the light at each place in words, in the app's own if it has them", () => {

@@ -21,6 +21,26 @@ const sharp = (page: Page): Promise<void> =>
     20_000,
   );
 
+/** Keeps the page's WebGL contexts in `window.contexts`. With `none`, there are none to be had. */
+const keepContexts = (page: Page, none = false): Promise<unknown> =>
+  page.addInitScript((none) => {
+    const kept = new Set<WebGL2RenderingContext>();
+    (window as unknown as Kept).contexts = kept;
+    const { prototype } = HTMLCanvasElement;
+    const get = prototype.getContext as (...args: unknown[]) => unknown;
+    prototype.getContext = function (this: unknown, ...args: unknown[]) {
+      const webgl = args[0] === "webgl2";
+      const got = webgl && none ? null : Reflect.apply(get, this, args);
+      if (webgl && got) kept.add(got as WebGL2RenderingContext);
+      return got;
+    } as never;
+  }, none);
+interface Kept {
+  contexts: Set<WebGL2RenderingContext>;
+}
+const contexts = (page: Page): Promise<number> =>
+  page.evaluate(() => [...(window as unknown as Kept).contexts].filter((gl) => !gl.isContextLost()).length);
+
 describe("globe in a real browser", () => {
   let browser: Browser;
   let server: Awaited<ReturnType<typeof startServer>>;
@@ -39,6 +59,7 @@ describe("globe in a real browser", () => {
     // Software draws every pixel here, so there are few.
     const page = await browser.newPage({ viewport: { width: 420, height: 640 }, hasTouch: options.hasTouch });
     const errors = watchErrors(page);
+    await keepContexts(page);
     await openHarness(page, server.url, options);
     await mount(page, "globe", { at: NOON, ...props }, { width: options.width ?? 300 });
     return { page, errors };
@@ -97,11 +118,13 @@ describe("globe in a real browser", () => {
       await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       await untilAsleep(page, 25_000);
     };
+    const text = (): Promise<string | null> => page.getByRole("slider").getAttribute("aria-valuetext");
     const before = await facing(page);
+    const words = await text();
     const top = await page.evaluate(() => scrollY);
     await swipe(0, -100);
     assert.ok((await page.evaluate(() => scrollY)) > top + 40, "the page scrolls");
-    assert.equal(await facing(page), before);
+    assert.equal(await text(), words, "the world doesn't tip");
     await swipe(-90, 0);
     assert.notEqual(await facing(page), before);
     await page.close();
@@ -126,6 +149,7 @@ describe("globe in a real browser", () => {
   it("fetches no photographs until it's near, and paints the world itself without WebGL", async () => {
     const page = await browser.newPage({ viewport: { width: 420, height: 640 } });
     const errors = watchErrors(page);
+    await keepContexts(page, true);
     await page.addInitScript(() => {
       const w = window as unknown as { read: number };
       w.read = 0;
@@ -134,10 +158,6 @@ describe("globe in a real browser", () => {
         w.read++;
         return decode(...args);
       }) as typeof window.createImageBitmap;
-      const get = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
-        return kind === "webgl2" ? null : (get as (...a: unknown[]) => unknown).call(this, kind, ...rest);
-      } as typeof get;
       addEventListener("DOMContentLoaded", () => {
         document.body.style.paddingTop = "3000px";
       });
@@ -155,13 +175,72 @@ describe("globe in a real browser", () => {
     await page.locator(".anwyn-globe").scrollIntoViewIfNeeded();
     await sharp(page);
     assert.equal(await read(), 4);
-    const colour = await page.locator(".anwyn-globe-plain").evaluate((el) => {
-      const { width, height } = el as HTMLCanvasElement;
-      const ctx = (el as HTMLCanvasElement).getContext("2d");
-      return [...(ctx?.getImageData(width / 2, height / 2, 1, 1).data ?? [])];
+    const colour = await page.locator(".anwyn-globe-canvas").evaluate((el) => {
+      const ctx = new OffscreenCanvas(9, 9).getContext("2d");
+      ctx?.drawImage(el as HTMLCanvasElement, 0, 0, 9, 9);
+      return [...(ctx?.getImageData(4, 4, 1, 1).data ?? [])];
     });
     assert.ok(Math.max(...colour.slice(0, 3)) > 40, `Nairobi at noon: ${colour.join()}`);
     assert.equal(await page.locator('.anwyn-globe-stage[data-anwyn-state="still"]').count(), 1);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("turns without WebGL at a pace the page can stand, and is as fine as ever once it rests", async () => {
+    const page = await browser.newPage({ viewport: { width: 420, height: 640 } });
+    const errors = watchErrors(page);
+    await keepContexts(page, true);
+    // How large each painting was, and how long it kept the page.
+    await page.addInitScript(() => {
+      const w = window as unknown as { painted: { across: number; at: number }[] };
+      w.painted = [];
+      const { prototype } = CanvasRenderingContext2D;
+      const put = prototype.putImageData as (...args: unknown[]) => void;
+      prototype.putImageData = function (this: unknown, ...args: unknown[]) {
+        w.painted.push({ across: (args[0] as ImageData).width, at: performance.now() });
+        Reflect.apply(put, this, args);
+      };
+    });
+    const painted = (): Promise<{ across: number; at: number }[]> =>
+      page.evaluate(() => (window as unknown as { painted: { across: number; at: number }[] }).painted);
+    await openHarness(page, server.url);
+    await mount(page, "globe", { at: NOON, routes: [], turn: true }, { width: 300 });
+    await sharp(page);
+    await eventually(async () => (await painted()).length > 40, "it turns", 20_000);
+    const gaps = (await painted())
+      .slice(-20)
+      .map(({ at }, i, all) => (i ? at - all[i - 1].at : 0))
+      .sort((a, b) => a - b);
+    assert.ok(gaps[10] < 34, `${gaps[10].toFixed(0)} ms from one to the next`);
+    await page.getByRole("slider").focus();
+    await untilAsleep(page, 25_000);
+    assert.equal((await painted()).at(-1)?.across, 320);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("draws many with one context, and gives it back when the last one goes", async () => {
+    const { page, errors } = await open({ routes: [] });
+    // One of the app's own, which the browser would take away first.
+    await page.evaluate(() => document.createElement("canvas").getContext("webgl2"));
+    await drawn(page);
+    assert.equal(await contexts(page), 2);
+    for (let i = 1; i <= 20; i++) {
+      await mount(page, "globe", { at: NOON, routes: [], which: i }, { width: 200 });
+      assert.ok((await contexts(page)) <= 2);
+    }
+    await mount(page, "globe", { at: NOON, routes: [], many: 3 }, { width: 120 });
+    for (let i = 0; i < 3; i++) {
+      const one = page.locator(".anwyn-globe-stage").nth(i);
+      await one.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await eventually(async () => (await one.getAttribute("data-anwyn-state")) === "ready", "it's drawn", 20_000);
+    }
+    assert.equal(await contexts(page), 2);
+    await page.evaluate(() => window.__anwyn.unmount());
+    await eventually(async () => (await contexts(page)) === 1, "only the app's own is left");
+    await mount(page, "globe", { at: NOON, routes: [] }, { width: 200 });
+    await sharp(page);
+    assert.equal(await contexts(page), 2);
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -175,7 +254,8 @@ describe("globe in a real browser", () => {
     assert.equal(await framesDuring(page, 600), 0);
     await page.locator(".anwyn-globe").evaluate((el) => el.scrollIntoView({ block: "center" }));
     await page.evaluate(() => {
-      const lose = document.querySelector("canvas")?.getContext("webgl2")?.getExtension("WEBGL_lose_context");
+      const [gl] = (window as unknown as Kept).contexts;
+      const lose = gl.getExtension("WEBGL_lose_context");
       lose?.loseContext();
       setTimeout(() => lose?.restoreContext(), 700);
     });

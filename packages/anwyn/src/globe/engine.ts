@@ -5,7 +5,7 @@ import { followHand } from "./hand";
 import { createMotion } from "./motion";
 import { createOverlay, type Overlay } from "./overlay";
 import { createPainter, type Canvases } from "./painter";
-import { axes, sunAt, toVec, type Facing, type Vec } from "./sphere";
+import { axes, sunAt, toVec, wrap, type Facing, type Vec } from "./sphere";
 
 export interface Parts extends Canvases {
   ball: HTMLElement;
@@ -20,7 +20,7 @@ export interface Setup extends Parts {
   onPress: (place: number) => void;
   /** The sun has moved. Null when it lights nothing in particular. */
   onSun: (sun: Vec | null) => void;
-  /** It has come to rest. */
+  /** Where it's going as soon as that's known, or where it has come to rest. Between 180 west and 180 east. */
   onFacing: (facing: Facing) => void;
 }
 export interface World {
@@ -44,6 +44,7 @@ export function runGlobe(o: Setup): World {
   let clock = 0;
 
   const wake = (): void => loop.wake();
+  const say = ({ lat, lng }: Facing): void => o.onFacing({ lat, lng: wrap(lng) });
   const overlay = createOverlay(o.tags, o.pins, o.routes, wake);
 
   const painter = createPainter(o, wake);
@@ -56,7 +57,7 @@ export function runGlobe(o: Setup): World {
     const view = axes(motion);
     const waits = painter.draw(view, sun, moves || moving, dt);
     overlay.draw({ view, sun, radius });
-    if (moving && !moves) o.onFacing(motion);
+    if (moving && !moves) say(motion);
     moving = moves;
     return moves || drew || waits;
   };
@@ -121,6 +122,7 @@ export function runGlobe(o: Setup): World {
     to(facing) {
       turning = false;
       motion.to(facing, calm);
+      say(motion.goal);
       moving = true;
       wake();
     },
@@ -133,6 +135,8 @@ export function runGlobe(o: Setup): World {
       tick();
     },
     turn(on) {
+      // Whoever stopped it may want to know where: it hasn't said while it turned.
+      if (turning && !on) say(motion);
       turning = on && !calm;
       if (turning) wake();
     },

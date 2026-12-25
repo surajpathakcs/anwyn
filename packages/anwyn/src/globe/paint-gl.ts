@@ -20,7 +20,6 @@ export interface GlobeGL {
   photo(name: Name, picture: ImageBitmap): void;
   /** Sizes in device pixels. */
   draw(width: number, height: number, radius: number, look: Look): void;
-  dispose(): void;
 }
 
 /**
@@ -28,7 +27,13 @@ export interface GlobeGL {
  * what this returns once a frame, until it's no longer undefined. Null if there's no way.
  */
 export function prepareGlobeGL(canvas: HTMLCanvasElement): (() => GlobeGL | null | undefined) | null {
-  const gl = canvas.getContext("webgl2", { antialias: false, depth: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    depth: false,
+    powerPreference: "low-power",
+    // It's copied from at once, but Safari can clear it before that.
+    preserveDrawingBuffer: true,
+  });
   if (!gl || gl.isContextLost()) return null;
   const beside = gl.getExtension("KHR_parallel_shader_compile");
   const made = gl.createProgram();
@@ -54,8 +59,7 @@ export function prepareGlobeGL(canvas: HTMLCanvasElement): (() => GlobeGL | null
 }
 
 function start(gl: WebGL2RenderingContext, program: WebGLProgram): GlobeGL {
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -73,10 +77,9 @@ function start(gl: WebGL2RenderingContext, program: WebGLProgram): GlobeGL {
   // What looks along the ground near the edge of the world would blur without this.
   const slant = gl.getExtension("EXT_texture_filter_anisotropic");
   const most = slant ? Math.min(4, gl.getParameter(slant.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number) : 1;
-  const textures = NAMES.map((name, unit) => {
-    const made = gl.createTexture();
+  NAMES.forEach((name, unit) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, made);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     // A black pixel until there's more.
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(1));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -84,7 +87,6 @@ function start(gl: WebGL2RenderingContext, program: WebGLProgram): GlobeGL {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     if (slant) gl.texParameterf(gl.TEXTURE_2D, slant.TEXTURE_MAX_ANISOTROPY_EXT, most);
     gl.uniform1i(gl.getUniformLocation(program, `u${name[0].toUpperCase()}${name.slice(1)}`), unit);
-    return made;
   });
   const pick = (name: Name): void => gl.activeTexture(gl.TEXTURE0 + NAMES.indexOf(name));
 
@@ -122,12 +124,6 @@ function start(gl: WebGL2RenderingContext, program: WebGLProgram): GlobeGL {
       gl.uniformMatrix3fv(at.uAxes, false, [...right, ...up, ...out]);
       gl.uniform3fv(at.uSun, sun ?? evenSun(view));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-    dispose() {
-      if (gl.isContextLost()) return;
-      for (const tex of textures) gl.deleteTexture(tex);
-      gl.deleteProgram(program);
-      gl.deleteBuffer(buffer);
     },
   };
 }

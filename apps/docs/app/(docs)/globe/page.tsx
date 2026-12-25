@@ -118,7 +118,7 @@ const places = [
             name: "sun",
             type: '"now" | Date | false',
             default: '"now"',
-            children: "Which moment's light it has, or false for even light.",
+            children: "Which moment's light it has, or false for even light. An invalid date counts as now.",
           },
           {
             name: "turn",
@@ -211,7 +211,8 @@ const places = [
       <p className={p}>
         The server sends a small soft picture of the same view, in even light if the time is <C>&quot;now&quot;</C>: it
         can&apos;t know when the page will be read. The world comes up over it, and sharpens once its photographs are
-        there. Without WebGL it&apos;s painted from the same photographs, less finely, and turns too.
+        there. Without WebGL it&apos;s painted from the same photographs, less finely, and turns too: softer while it
+        moves, so that the page stays quick.
       </p>
       <p className={p}>
         The photographs are part of the package, so there&apos;s nothing to host or set up. They&apos;re about 360 kB,
@@ -219,8 +220,9 @@ const places = [
         soft one stays. They&apos;re AVIF, which browsers have read since early 2023.
       </p>
       <p className={p}>
-        It rests when nothing moves, out of view and in a hidden tab. The clouds drift only while it&apos;s moving. The
-        photographs are for a whole world seen at once: it doesn&apos;t zoom.
+        However many globes a page has, they share one WebGL context and one set of photographs, given back when the
+        last one goes. A globe rests when nothing moves, out of view and in a hidden tab. The clouds drift only while
+        it&apos;s moving. The photographs are for a whole world seen at once: it doesn&apos;t zoom.
       </p>
       <p className={p}>
         Imagery: NASA Earth Observatory,{" "}

@@ -1,14 +1,18 @@
-/** Who paints the world: WebGL when there is one, and a plain canvas when there isn't. */
+/** Puts one world on its canvas: a copy of what WebGL drew, or one painted pixel by pixel where there's no WebGL. */
 import { observeCanvasSize } from "../internal/canvas";
-import { easeInOutCubic } from "../internal/math";
-import { prepareGlobeGL, type GlobeGL } from "./paint-gl";
-import { flatten, loadPhotos, PHOTOS, smallMap, type GroundMap, type Photos } from "./photo";
+import { clamp, easeInOutCubic } from "../internal/math";
+import { smallMap } from "./photo";
 import { paintPlain } from "./plain";
 import type { Axes, Vec } from "./sphere";
+import { joinStage } from "./stage";
 import { ACROSS } from "./still";
 
-/** Pixels across, without WebGL: as many as can be painted one by one while it turns. */
+/** Pixels across without WebGL, once it rests. While it moves, as many as can be painted in the ms there are. */
 const PLAIN = 320;
+const LEAST = 64;
+const BUDGET = 9;
+/** Seconds it has to rest before it's painted finely: a hand on it only pauses. */
+const REST = 0.15;
 /** Seconds the sharp photographs take to come up. */
 const SHARPEN = 0.9;
 /** Seconds for the clouds to go round the world, while it's being drawn. */
@@ -27,48 +31,23 @@ export interface Painter {
 export interface Canvases {
   stage: HTMLElement;
   canvas: HTMLCanvasElement;
-  /** The one that's painted without WebGL: a canvas that had it can't be used for anything else. */
-  plain: HTMLCanvasElement;
   calm: boolean;
 }
 
-export function createPainter({ stage, canvas, plain, calm }: Canvases, wake: () => void): Painter {
-  /** Undefined until it's first wanted, null when there's none to be had. */
-  let getting: (() => GlobeGL | null | undefined) | null | undefined;
-  let gl: GlobeGL | null = null;
+export function createPainter({ stage, canvas, calm }: Canvases, wake: () => void): Painter {
+  const shared = joinStage(wake);
+  const paper = canvas.getContext("2d");
   let size = { width: 0, height: 0, css: 0 };
   let fit = 1;
   let slow = 0;
-
-  let photos: Photos | null = null;
-  let loading: "no" | "now" | "done" = "no";
-  let taken = 0;
   let sharp = 0;
   let drift = 0;
-  let gone = false;
 
-  let map: GroundMap | null = null;
-  let ctx: CanvasRenderingContext2D | null | undefined;
-  let plainFor = "";
-
-  const letPhotosGo = (): void => {
-    if (photos) for (const name of PHOTOS) photos[name].close();
-    photos = null;
-  };
-  const load = (): void => {
-    if (loading !== "no") return;
-    loading = "now";
-    loadPhotos().then(
-      (got) => {
-        photos = got;
-        loading = "done";
-        if (gone) letPhotosGo();
-        else wake();
-      },
-      // The small one stays. It's asked for again when the world next comes near the view.
-      () => (loading = "no"),
-    );
-  };
+  /** What's painted plainly now and how large, how large it can be while it moves, and for how long it has rested. */
+  let plain = "";
+  let across = 0;
+  let small = 128;
+  let rested = Infinity;
 
   let unwatch = (): void => undefined;
   const watch = (): void => {
@@ -77,6 +56,7 @@ export function createPainter({ stage, canvas, plain, calm }: Canvases, wake: ()
       canvas,
       ({ width, height, cssWidth }) => {
         size = { width, height, css: cssWidth };
+        across = 0;
         wake();
       },
       { maxDpr: 2 * fit, maxPixels: 2_600_000 * fit * fit },
@@ -84,77 +64,51 @@ export function createPainter({ stage, canvas, plain, calm }: Canvases, wake: ()
   };
   watch();
 
-  const lost = (event: Event): void => {
-    event.preventDefault();
-    gl = null;
-    getting = null;
-    sharp = taken = 0;
-    // They've been let go once they were on the graphics card.
-    if (loading === "done" && !photos && !map) {
-      loading = "no";
-      load();
-    }
-    wake();
+  const setSize = (width: number, height: number): void => {
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
   };
-  const restored = (): void => {
-    getting = undefined;
-    if (loading === "done" && !photos) {
-      loading = "no";
-      load();
-    }
-    wake();
-  };
-  canvas.addEventListener("webglcontextlost", lost);
-  canvas.addEventListener("webglcontextrestored", restored);
-
-  /** One photograph a frame, so that none of them is late; then they come up. True until they're there. */
-  const sharpen = (world: GlobeGL, dt: number): boolean => {
-    if (photos) {
-      const name = PHOTOS[taken++];
-      world.photo(name, photos[name]);
-      if (taken === PHOTOS.length) letPhotosGo();
-      return true;
-    }
-    if (taken < PHOTOS.length || sharp === 1) return false;
-    sharp = calm ? 1 : Math.min(1, sharp + dt / SHARPEN);
-    return sharp < 1;
-  };
-  const drawPlain = (view: Axes, sun: Vec | null): void => {
-    if (photos) {
-      map = flatten(photos);
-      letPhotosGo();
-      plainFor = "";
-    }
+  /** True until it's painted finely. */
+  const drawPlain = (view: Axes, sun: Vec | null, moved: boolean, dt: number): boolean => {
+    if (!paper) return false;
+    const map = shared.map() ?? smallMap();
+    rested = moved ? 0 : rested + dt;
+    const wanted = moved || (across < PLAIN && rested < REST) ? small : PLAIN;
     // Points moved by less than can be seen aren't worth painting again.
-    const key = `${view[2].map((n) => n.toFixed(4)).join()}|${sun?.map((n) => n.toFixed(4)).join() ?? ""}`;
-    if (key === plainFor) return;
-    plainFor = key;
-    plain.width = plain.height = PLAIN;
-    ctx ??= plain.getContext("2d");
-    if (!ctx) return;
-    const picture = ctx.createImageData(PLAIN, PLAIN);
-    paintPlain(picture.data, PLAIN, (PLAIN / 2) * ACROSS, view, sun, map ?? smallMap());
-    ctx.putImageData(picture, 0, 0);
+    const look = `${view[2].map((n) => n.toFixed(4)).join()}|${sun?.map((n) => n.toFixed(4)).join() ?? ""}|${String(map.width)}`;
+    if (look !== plain || wanted > across) {
+      const from = performance.now();
+      plain = look;
+      across = wanted;
+      setSize(across, across);
+      const picture = paper.createImageData(across, across);
+      paintPlain(picture.data, across, (across / 2) * ACROSS, view, sun, map, 3);
+      paper.putImageData(picture, 0, 0);
+      const took = performance.now() - from;
+      // Only when it's well off, so that it isn't another size in each frame.
+      if (across === small && (took > BUDGET * 1.4 || took < BUDGET * 0.6))
+        small = Math.round(clamp(small * Math.sqrt(BUDGET / Math.max(took, 0.5)), LEAST, PLAIN));
+    }
     stage.dataset.anwynPlain = "";
+    return across < PLAIN;
   };
 
   return {
-    load,
+    load: shared.load,
     draw(view, sun, moved, dt) {
-      if (!gl && getting === undefined) getting = prepareGlobeGL(canvas);
-      if (!gl && getting) {
-        const got = getting();
-        if (got !== undefined) {
-          gl = got;
-          getting = null;
-        }
-      }
-      let more = false;
-      if (gl) {
-        more = sharpen(gl, dt);
+      const { width, height } = size;
+      const radius = (width / 2) * ACROSS;
+      const there = shared.photos === "there";
+      sharp = !there ? 0 : calm ? 1 : Math.min(1, sharp + dt / SHARPEN);
+      const drawn = shared.draw(width, height, radius, { view, sun, sharp: easeInOutCubic(sharp), drift });
+      let more = drawn === "wait";
+      if (drawn && drawn !== "wait") {
+        setSize(width, height);
+        paper?.clearRect(0, 0, width, height);
+        paper?.drawImage(drawn, 0, drawn.height - height, width, height, 0, 0, width, height);
+        delete stage.dataset.anwynPlain;
+        more = shared.photos === "coming" || (shared.photos === "there" && sharp < 1);
         if (moved) drift = (drift + dt / ROUND) % 1;
-        const radius = (size.width / 2) * ACROSS;
-        gl.draw(size.width, size.height, radius, { view, sun, sharp: easeInOutCubic(sharp), drift });
         // Twenty slow frames together, and it's drawn a little less finely from then on.
         slow = moved && !more && dt > 0.03 ? slow + 1 : 0;
         if (slow > 20 && fit > 0.55) {
@@ -162,20 +116,15 @@ export function createPainter({ stage, canvas, plain, calm }: Canvases, wake: ()
           fit *= 0.75;
           watch();
         }
-      } else if (!getting) drawPlain(view, sun);
-      stage.dataset.anwynState = gl ? "ready" : getting ? "loading" : "still";
-      stage.toggleAttribute("data-anwyn-sharp", gl ? sharp === 1 : map !== null);
-      return more || (!gl && Boolean(getting));
+      } else if (!drawn) more = drawPlain(view, sun, moved, dt);
+      stage.dataset.anwynState = drawn === "wait" ? "loading" : drawn ? "ready" : "still";
+      stage.toggleAttribute("data-anwyn-sharp", drawn ? sharp === 1 : shared.map() !== null);
+      return more;
     },
     radius: () => (size.css / 2) * ACROSS,
     dispose() {
-      gone = true;
       unwatch();
-      letPhotosGo();
-      canvas.removeEventListener("webglcontextlost", lost);
-      canvas.removeEventListener("webglcontextrestored", restored);
-      gl?.dispose();
-      gl = null;
+      shared.leave();
       delete stage.dataset.anwynState;
       delete stage.dataset.anwynPlain;
       delete stage.dataset.anwynSharp;
