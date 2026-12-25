@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { engine, eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const NOON = Date.UTC(2026, 5, 21, 12);
@@ -72,7 +72,7 @@ describe("globe in a real browser", () => {
     await page.close();
   });
 
-  it("lets a finger scroll the page, and turns for one that goes sideways", async () => {
+  it("lets a finger scroll the page, and turns for one that goes sideways", { skip: engine !== "chrome" }, async () => {
     const { page } = await open({ routes: [], defaultSelected: "skye" }, { hasTouch: true });
     await drawn(page);
     const cdp = await page.context().newCDPSession(page);
