@@ -22,6 +22,22 @@ interface PopoverProps {
 const REACHABLE = 'button:not([tabindex="-1"])';
 
 /** The calendar's paper: under the field, or a sheet from the bottom of a narrow screen. */
+/** Where it's a sheet from below, over a dimmed page. The same as in date-picker.css. */
+const SHEET = "(width < 30em)";
+
+/** The click that this press ends in, if any, does nothing. */
+function swallowClick(): void {
+  const over = new AbortController();
+  const stop = (event: MouseEvent): void => {
+    event.preventDefault();
+    event.stopPropagation();
+    over.abort();
+  };
+  document.addEventListener("click", stop, { capture: true, signal: over.signal });
+  document.addEventListener("pointerdown", () => over.abort(), { capture: true, signal: over.signal });
+  setTimeout(() => over.abort(), 700);
+}
+
 export function Popover(props: PopoverProps): ReactElement {
   const { id, label, closeLabel, anchor, opener, leaving, onClose, onGone, children } = props;
   const ref = useRef<HTMLDivElement>(null);
@@ -52,7 +68,10 @@ export function Popover(props: PopoverProps): ReactElement {
       // A press on the backdrop is reported as one on the popover itself.
       const box = el.getBoundingClientRect();
       const beside = target === el && (x < box.left || x > box.right || y < box.top || y > box.bottom);
-      if (beside || !el.contains(target)) close.current(false);
+      if (!beside && el.contains(target)) return;
+      // Browsers let a press through a popover's backdrop, so what's beneath the dimmed page would be pressed too.
+      if (matchMedia(SHEET).matches) swallowClick();
+      close.current(false);
     };
     document.addEventListener("pointerdown", outside, true);
     window.addEventListener("scroll", lay, true);

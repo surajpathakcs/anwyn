@@ -42,6 +42,26 @@ describe("date picker in a real browser", () => {
     await page.close();
   });
 
+  it("a tap beside the sheet on a phone closes it, and presses nothing beneath", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
+    await openHarness(page, server.url);
+    await mount(page, "date-picker", {}, { width: 360 });
+    const presses = await page.evaluateHandle(() => {
+      const seen: string[] = [];
+      document.body.addEventListener("click", (event) => seen.push((event.target as Element).tagName));
+      return seen;
+    });
+    await opener(page, "Stay").tap();
+    await page.getByRole("dialog").waitFor();
+    const before = await presses.evaluate((seen) => seen.length);
+    await page.touchscreen.tap(200, 20);
+    await gone(page);
+    assert.equal(await presses.evaluate((seen) => seen.length), before);
+    await opener(page, "Stay").tap();
+    await page.getByRole("dialog").waitFor();
+    await page.close();
+  });
+
   it("works by keys alone and returns the focus", async () => {
     const page = await browser.newPage();
     await openHarness(page, server.url);
