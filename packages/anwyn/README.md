@@ -594,11 +594,25 @@ You see that it was copied, and what.
 
 An empty place that shows what will be there.
 
+```tsx
+import { Empty } from "anwyn/empty";
+import "anwyn/empty.css";
+
+<Empty picture="photos" title="No photographs yet" text="The garden in June is a good start." />;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/empty)
 
 ### Loader
 
 Waiting that knows how long it has been, and says so.
+
+```tsx
+import { Loader } from "anwyn/loader";
+import "anwyn/loader.css";
+
+<Loader label="Finding rooms" late={[{ after: 5000, text: "Still looking…" }]} />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/loader)
 
@@ -606,11 +620,28 @@ Waiting that knows how long it has been, and says so.
 
 A figure with its story: what it was, which way it went, and whether that's good.
 
+```tsx
+import { Stat, StatGroup } from "anwyn/stat";
+import "anwyn/stat.css";
+
+<StatGroup>
+  <Stat label="Taken in April" value={8960} was={7640} format={{ style: "currency", currency: "EUR" }} />
+  <Stat label="Cancellations" value={3} was={5} better="down" />
+</StatGroup>;
+```
+
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/stat)
 
 ### QR code
 
 A code that can be read, whatever you do to its looks.
+
+```tsx
+import { QR } from "anwyn/qr";
+import "anwyn/qr.css";
+
+<QR value="https://example.com/rooms/heather" shape="round" label="The Heather room, online" />;
+```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/qr)
 
