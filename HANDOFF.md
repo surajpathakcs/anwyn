@@ -2,7 +2,7 @@
 
 Written 2026-12-24, brought up to date 2026-12-25, for the engineer taking over. `specs/CONVENTIONS.md` is the code standard and is enforced in review; this covers what it and the code don't say.
 
-**State:** 103 pieces, no users. Work is on the branch `best-in-class`, which has never been pushed: this computer has the only copy. npm has only a placeholder, `anwyn@0.0.1`. The package says 0.1.0 and has never been released. The docs aren't hosted, so every `anwyn.surajpathak.com` link in the README is dead. The owner has paused hosting and release. Don't push, host or release without asking.
+**State:** 103 pieces, no users. Work is on the branch `best-in-class`, pushed to the private GitHub repo as a backup on 2026-12-25. npm has only a placeholder, `anwyn@0.0.1`. The package says 0.1.0 and has never been released. The docs aren't hosted, so every `anwyn.surajpathak.com` link in the README is dead. The owner has paused hosting and release. Don't make the repo public, host or release without asking.
 
 ## Before a release
 
@@ -95,7 +95,7 @@ node --test apps/docs/scripts/*.test.mjs   # registry tests
 - The full browser run takes over ten minutes. Three parallel lanes work; run Compare and Develop alone, because load makes them fail.
 - Film and view-transition tests need `launch({ frameLimit: true })`, or they stall.
 - At 2x, headless Chrome draws other sites' frames at half size. That is the test, not the piece.
-- Work goes to `best-in-class`. Once the owner agrees to push it, run CI there (`gh workflow run ci.yml --ref best-in-class`) and move `main` only when it is green. GitHub's slower Linux machine has found real bugs that never showed here.
+- Work goes to `best-in-class`. Run CI there (`gh workflow run ci.yml --ref best-in-class`) and move `main` only when it is green. GitHub's slower Linux machine has found real bugs that never showed here.
 - A `v*` tag stages a release on npm, and the owner approves it there. This path has never been used, and I have no record of trusted publishing being set up on npm.
 
 ## What I'd do differently

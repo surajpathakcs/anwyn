@@ -64,7 +64,7 @@ in `HANDOFF.md`, under known bugs and weak spots.
 
 ## For the owner to decide
 
-- **When to push, host and release.** Nothing after `wave-5` has left this computer.
+- **When to host and release.** `best-in-class` is backed up on the private GitHub repo, and nothing is public.
 
 **Decided, 24 December 2026:** Tailwind classes win on the outside of a piece, and the inside stays out of the layer.
 Moving everything into a layer was the first idea. Measured, a page's own `* { margin: 0; padding: 0 }` would then have
