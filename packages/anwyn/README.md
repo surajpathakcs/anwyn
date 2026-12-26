@@ -837,6 +837,32 @@ import "anwyn/editor.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/editor)
 
+### Data table
+
+Search, filters, order, pages and columns that can be put away, in one component. It stays quick with a hundred thousand rows, and on a phone each row is a card.
+
+```tsx
+import { DataTable } from "anwyn/data-table";
+import "anwyn/data-table.css";
+
+<DataTable
+  caption="Bookings"
+  rows={bookings}
+  keyOf={(booking) => booking.id}
+  columns={[
+    { id: "guest", header: "Guest" },
+    { id: "room", header: "Room", filter: "choice" },
+    { id: "total", header: "Total", filter: "number", align: "end" },
+  ]}
+  search
+  pageSize={25}
+/>;
+```
+
+With the rows on your server, give it `load` in place of `rows`.
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/data-table)
+
 ### Filters
 
 A filter reads as a sentence: Room is Loft or Garden. Press any word of it to change it.

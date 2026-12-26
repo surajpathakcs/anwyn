@@ -21,6 +21,7 @@ export type Slug =
   | "date-picker"
   | "menu"
   | "table"
+  | "data-table"
   | "chart"
   | "upload"
   | "chat"
@@ -410,6 +411,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "table",
     name: "Table",
     blurb: "Rows that glide to their places when you sort them, and become cards on a phone.",
+  },
+  {
+    slug: "data-table",
+    name: "Data table",
+    blurb: "Search, filter, order and page through any number of rows, here or on your server.",
   },
   {
     slug: "chart",

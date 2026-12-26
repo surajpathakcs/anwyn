@@ -1,0 +1,679 @@
+@import "../internal/theme.css";
+
+:where(.anwyn-data-table) {
+  --anwyn-data-table-colour: #262421;
+  --anwyn-data-table-quiet: #6a665e;
+  --anwyn-data-table-paper: #fbfaf6;
+  --anwyn-data-table-raised: #fdfcfa;
+  --anwyn-data-table-edge: rgb(38 36 33 / 0.16);
+  --anwyn-data-table-bed: rgb(38 36 33 / 0.065);
+  --anwyn-data-table-danger: #a8452f;
+  --anwyn-data-table-row: 3em;
+  --anwyn-data-table-height: 32em;
+  --anwyn-data-table-radius: 0.6em;
+
+  @variant anwyn-dark {
+    --anwyn-data-table-colour: #eae7df;
+    --anwyn-data-table-quiet: #a19d94;
+    --anwyn-data-table-paper: #1b1a17;
+    --anwyn-data-table-raised: #2a2926;
+    --anwyn-data-table-edge: rgb(234 231 223 / 0.2);
+    --anwyn-data-table-bed: rgb(234 231 223 / 0.09);
+    --anwyn-data-table-danger: #e08a72;
+  }
+}
+@layer base {
+  .anwyn-data-table {
+    min-width: 0;
+    width: 100%;
+    color: var(--anwyn-data-table-colour);
+    font-size: 0.9375rem;
+  }
+}
+.anwyn-data-table {
+  scroll-margin-top: 1rem;
+}
+/*
+ * What measures itself says it needs no width, and a page that asks, such as a centred column in a flex body, would give
+ * it none. Two words with a wide space between them ask for it: they'd like 60rem, and can do with next to nothing.
+ */
+.anwyn-data-table::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-data-table-in {
+  container: anwyn-data-table / inline-size;
+}
+.anwyn-data-table :is(button, input, select) {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.anwyn-data-table :is(button, select, input[type="checkbox"]) {
+  cursor: pointer;
+}
+.anwyn-data-table :is(button, input, select, .anwyn-data-table-edge, .anwyn-data-table-scroll):focus-visible {
+  outline: 2px solid var(--anwyn-data-table-colour);
+  outline-offset: -2px;
+}
+.anwyn-data-table input[type="checkbox"] {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: var(--anwyn-data-table-colour);
+}
+.anwyn-data-table input::placeholder {
+  color: var(--anwyn-data-table-quiet);
+  opacity: 1;
+}
+.anwyn-data-table-sign {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-data-table-sign:is([data-sign="back"], [data-sign="on"]):dir(rtl) {
+  scale: -1 1;
+}
+
+/* The tools */
+.anwyn-data-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  padding-bottom: 0.85em;
+}
+.anwyn-data-table-tools > button,
+.anwyn-data-table-more > button,
+.anwyn-data-table-chip,
+.anwyn-data-table-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-height: 2.5em;
+  padding: 0 0.85em;
+  border-radius: var(--anwyn-data-table-radius);
+  box-shadow: inset 0 0 0 1px var(--anwyn-data-table-edge);
+}
+.anwyn-data-table-tools > button[aria-expanded="true"],
+.anwyn-data-table-more > button[aria-expanded="true"] {
+  background: var(--anwyn-data-table-bed);
+}
+.anwyn-data-table-more {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-inline-start: auto;
+}
+.anwyn-data-table-search {
+  position: relative;
+  flex: 0 1 17em;
+  min-width: 10em;
+  padding: 0;
+}
+.anwyn-data-table-search > svg {
+  position: absolute;
+  inset-inline-start: 0.8em;
+  color: var(--anwyn-data-table-quiet);
+  pointer-events: none;
+}
+.anwyn-data-table-search > input {
+  width: 100%;
+  min-width: 0;
+  height: 2.5em;
+  padding-inline: 2.3em 0.75em;
+  border-radius: inherit;
+}
+.anwyn-data-table-chip {
+  gap: 0;
+  max-width: 100%;
+  padding: 0;
+  background: var(--anwyn-data-table-bed);
+  box-shadow: none;
+}
+.anwyn-data-table-chip > button {
+  min-width: 0;
+  min-height: 2.5em;
+  border-radius: inherit;
+}
+.anwyn-data-table-chip > button:first-child {
+  overflow: hidden;
+  padding-inline: 0.85em 0.25em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-data-table-chip > button:first-child > span {
+  color: var(--anwyn-data-table-quiet);
+}
+.anwyn-data-table-chip > button:last-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  color: var(--anwyn-data-table-quiet);
+}
+.anwyn-data-table-order {
+  display: none;
+}
+
+/* What opens beside a button */
+.anwyn-data-table-panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 14em;
+  max-width: min(22em, calc(100vw - 16px));
+  max-height: min(24em, var(--anwyn-list-room, 24em));
+  margin: 0;
+  padding: 0.4em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: calc(var(--anwyn-data-table-radius) + 0.4em);
+  background: var(--anwyn-data-table-raised);
+  color: var(--anwyn-data-table-colour);
+  box-shadow:
+    0 0 0 1px var(--anwyn-data-table-bed),
+    0 1em 2.5em -0.5em rgb(20 18 14 / 0.25);
+  outline: none;
+}
+.anwyn-data-table-panel:not([data-open]) {
+  visibility: hidden;
+}
+.anwyn-data-table-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-data-table-panel li > :is(button, label) {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5em;
+  padding: 0 0.7em;
+  border-radius: var(--anwyn-data-table-radius);
+  text-align: start;
+  cursor: pointer;
+}
+.anwyn-data-table-panel li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.anwyn-data-table-panel li :is(small, svg) {
+  color: var(--anwyn-data-table-quiet);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-data-table-panel > p {
+  margin: 0;
+  padding: 0.5em 0.7em;
+  color: var(--anwyn-data-table-quiet);
+}
+.anwyn-data-table-panel :is(input[type="search"], .anwyn-data-table-field > input) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5em;
+  padding: 0 0.7em;
+  border-radius: var(--anwyn-data-table-radius);
+  box-shadow: inset 0 0 0 1px var(--anwyn-data-table-edge);
+  color-scheme: inherit;
+}
+.anwyn-data-table-panel > input[type="search"] {
+  margin-bottom: 0.4em;
+}
+.anwyn-data-table-field {
+  display: grid;
+  gap: 0.35em;
+  padding: 0 0.6em 0.6em;
+}
+.anwyn-data-table-field > span {
+  color: var(--anwyn-data-table-quiet);
+  font-size: 0.875em;
+}
+.anwyn-data-table-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.anwyn-data-table-ends > label + label {
+  padding-inline-start: 0;
+}
+
+/* What can be done with the chosen rows */
+.anwyn-data-table-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+}
+.anwyn-data-table-bar[data-open] {
+  min-height: 2.75em;
+  padding-bottom: 0.85em;
+}
+.anwyn-data-table-bar > [role="status"] {
+  color: var(--anwyn-data-table-quiet);
+}
+
+/* The table */
+.anwyn-data-table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 2px;
+}
+.anwyn-data-table[data-anwyn-long] .anwyn-data-table-scroll {
+  max-height: min(var(--anwyn-data-table-height), 85vh);
+  overflow: auto;
+  /* Ours keeps the place. */
+  overflow-anchor: none;
+}
+.anwyn-data-table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-data-table :is(th, td) {
+  box-sizing: border-box;
+  height: var(--anwyn-data-table-row);
+  padding: 0 0.875em;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-data-table td {
+  box-shadow: inset 0 -1px 0 var(--anwyn-data-table-bed);
+}
+/* Every row is as tall as the others, whatever is put in it: the scroll counts on that. */
+.anwyn-data-table td > div {
+  max-height: var(--anwyn-data-table-row);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anwyn-data-table [data-align="end"] {
+  text-align: end;
+}
+.anwyn-data-table [data-align="center"] {
+  text-align: center;
+}
+.anwyn-data-table th {
+  position: relative;
+  box-shadow: inset 0 -1px 0 var(--anwyn-data-table-edge);
+  color: var(--anwyn-data-table-quiet);
+  font-size: 1em;
+  font-weight: 500;
+}
+.anwyn-data-table[data-anwyn-long] th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--anwyn-data-table-paper);
+}
+.anwyn-data-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  max-width: 100%;
+  min-height: 2.75em;
+  padding: 0;
+  border-radius: 0.3em;
+}
+.anwyn-data-table th[data-align="end"] > button {
+  flex-direction: row-reverse;
+}
+.anwyn-data-table th > button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anwyn-data-table th > button:hover,
+.anwyn-data-table th[aria-sort] > button {
+  color: var(--anwyn-data-table-colour);
+}
+.anwyn-data-table th > button > svg {
+  width: 0.85em;
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    rotate 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-data-table th > button:is(:hover, :focus-visible) > svg {
+  opacity: 0.45;
+}
+.anwyn-data-table th > button[data-direction] > svg {
+  opacity: 1;
+}
+.anwyn-data-table button[data-direction="desc"] > svg {
+  rotate: 180deg;
+}
+.anwyn-data-table tr[data-picked] > td {
+  background-image: linear-gradient(var(--anwyn-data-table-bed), var(--anwyn-data-table-bed));
+}
+.anwyn-data-table tr[data-pressable] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .anwyn-data-table tr[data-pressable]:hover > td {
+    background-image: linear-gradient(var(--anwyn-data-table-bed), var(--anwyn-data-table-bed));
+  }
+  .anwyn-data-table-panel li > :is(button, label):hover,
+  .anwyn-data-table-tools > button:hover,
+  .anwyn-data-table-more > button:hover,
+  .anwyn-data-table-pages > button:not([aria-disabled]):hover {
+    background: var(--anwyn-data-table-bed);
+  }
+}
+.anwyn-data-table-press {
+  max-width: 100%;
+  min-height: 2.75em;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.3em;
+  text-align: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The first column stays put. */
+.anwyn-data-table :is(th, :where(tr[data-key]) > td):first-child,
+.anwyn-data-table[data-anwyn-selectable] :is(th, :where(tr[data-key]) > td):nth-child(2) {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+.anwyn-data-table[data-anwyn-selectable] :is(th, :where(tr[data-key]) > td):nth-child(2) {
+  inset-inline-start: 48px;
+}
+.anwyn-data-table[data-anwyn-long] th:first-child,
+.anwyn-data-table[data-anwyn-long][data-anwyn-selectable] th:nth-child(2) {
+  z-index: 3;
+}
+/* Solid only while something passes beneath. */
+.anwyn-data-table [data-anwyn-under] :is(th, :where(tr[data-key]) > td):first-child,
+.anwyn-data-table[data-anwyn-selectable] [data-anwyn-under] :is(th, :where(tr[data-key]) > td):nth-child(2) {
+  background-color: var(--anwyn-data-table-paper);
+}
+.anwyn-data-table .anwyn-data-table-check {
+  width: 48px;
+  padding: 0;
+  text-overflow: clip;
+}
+.anwyn-data-table-check > label {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 2.75em;
+  cursor: pointer;
+}
+
+.anwyn-data-table-edge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 0.75em;
+  cursor: col-resize;
+  touch-action: none;
+}
+.anwyn-data-table-edge::after {
+  content: "";
+  position: absolute;
+  inset-block: 25%;
+  inset-inline-end: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--anwyn-data-table-quiet);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.anwyn-data-table-edge:is(:hover, :active, :focus-visible)::after {
+  opacity: 0.6;
+}
+
+.anwyn-data-table tbody {
+  transition: opacity 200ms ease 120ms;
+}
+/* Rows that are about to be others. Places that are only being filled don't dim the rest. */
+.anwyn-data-table table[aria-busy="true"] tbody:not(:has(.anwyn-data-table-blank)) {
+  opacity: 0.55;
+}
+.anwyn-data-table-blank span {
+  display: block;
+  width: 60%;
+  height: 0.7em;
+  border-radius: 100vmax;
+  background: var(--anwyn-data-table-bed);
+}
+.anwyn-data-table .anwyn-data-table-gap > td {
+  padding: 0;
+  box-shadow: none;
+}
+.anwyn-data-table .anwyn-data-table-empty > td {
+  height: 12em;
+  box-shadow: none;
+  color: var(--anwyn-data-table-quiet);
+  text-align: center;
+  white-space: normal;
+}
+.anwyn-data-table-empty p {
+  margin: 0;
+}
+.anwyn-data-table :is(.anwyn-data-table-empty, .anwyn-data-table-failed) button {
+  min-height: 2.75em;
+  padding: 0 0.5em;
+  color: var(--anwyn-data-table-colour);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Beneath */
+.anwyn-data-table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 1.5em;
+  min-height: 3em;
+  padding: 0.35em 0.875em 0;
+  color: var(--anwyn-data-table-quiet);
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-data-table-failed {
+  color: var(--anwyn-data-table-danger);
+}
+.anwyn-data-table-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-inline-start: auto;
+}
+.anwyn-data-table-pages > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.anwyn-data-table-pages input {
+  box-sizing: content-box;
+  height: 2.2em;
+  padding: 0 0.3em;
+  border-radius: var(--anwyn-data-table-radius);
+  box-shadow: inset 0 0 0 1px var(--anwyn-data-table-edge);
+  color: var(--anwyn-data-table-colour);
+  text-align: center;
+}
+.anwyn-data-table-pages > button {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: var(--anwyn-data-table-radius);
+  color: var(--anwyn-data-table-colour);
+}
+.anwyn-data-table-pages > button[aria-disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .anwyn-data-table :is(input:not([type="checkbox"]), select) {
+    /* Below 16px, iOS zooms the page in. */
+    font-size: max(16px, 1em);
+  }
+  .anwyn-data-table-tools > button,
+  .anwyn-data-table-more > button,
+  .anwyn-data-table-search,
+  .anwyn-data-table-chip > button,
+  .anwyn-data-table-panel li > :is(button, label),
+  .anwyn-data-table-pages > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .anwyn-data-table-edge {
+    width: 1.5em;
+  }
+}
+
+/* Narrow: each row is a card, its first value the name and the others under their labels. */
+@container anwyn-data-table (max-width: 34em) {
+  .anwyn-data-table-search {
+    flex: 1 1 100%;
+  }
+  .anwyn-data-table-order {
+    display: flex;
+    align-items: center;
+  }
+  .anwyn-data-table-order > select {
+    max-width: 9em;
+    min-height: 2.75em;
+    padding: 0 0.3em;
+    border-radius: var(--anwyn-data-table-radius);
+    text-overflow: ellipsis;
+  }
+  .anwyn-data-table-order option {
+    background: var(--anwyn-data-table-raised);
+    color: var(--anwyn-data-table-colour);
+  }
+  .anwyn-data-table-order > button {
+    display: grid;
+    place-items: center;
+    width: 2.75em;
+    height: 2.75em;
+  }
+  .anwyn-data-table table {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .anwyn-data-table tbody {
+    display: block;
+  }
+  .anwyn-data-table thead {
+    display: none;
+  }
+  .anwyn-data-table tbody > tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5em, 1fr));
+    gap: 0.5em 1em;
+    padding: 0.85em 0;
+    box-shadow: inset 0 -1px 0 var(--anwyn-data-table-bed);
+  }
+  .anwyn-data-table[data-anwyn-selectable] tbody > tr:is([data-key], .anwyn-data-table-blank) {
+    padding-inline-start: 48px;
+  }
+  .anwyn-data-table tbody > tr[data-picked] {
+    background: var(--anwyn-data-table-bed);
+  }
+  .anwyn-data-table tbody > tr > td {
+    position: static !important;
+    display: block;
+    height: 2.75em;
+    min-width: 0;
+    padding: 0;
+    background: none !important;
+    box-shadow: none;
+    text-align: start !important;
+  }
+  .anwyn-data-table tbody > tr > td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--anwyn-data-table-quiet);
+    font-size: 0.8125em;
+  }
+  .anwyn-data-table tbody > tr > td:nth-child(1 of :not(.anwyn-data-table-check)) {
+    grid-column: 1 / -1;
+    height: 1.6em;
+    font-weight: 600;
+  }
+  .anwyn-data-table
+    tbody
+    > tr
+    > td:is(.anwyn-data-table-check, :nth-child(1 of :not(.anwyn-data-table-check)))::before {
+    content: none;
+  }
+  .anwyn-data-table tbody > tr > td.anwyn-data-table-check {
+    position: absolute !important;
+    inset: 0.2em auto auto 0;
+    width: 44px;
+  }
+  .anwyn-data-table tbody > tr > td.anwyn-data-table-check:dir(rtl) {
+    inset: 0.2em 0 auto auto;
+  }
+  .anwyn-data-table-press {
+    min-height: 0;
+  }
+  .anwyn-data-table .anwyn-data-table-press::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .anwyn-data-table tbody > tr.anwyn-data-table-gap {
+    display: block;
+    padding: 0;
+    box-shadow: none;
+  }
+  .anwyn-data-table tbody > tr.anwyn-data-table-empty {
+    display: block;
+    box-shadow: none;
+  }
+  .anwyn-data-table .anwyn-data-table-empty > td {
+    display: grid;
+    place-content: center;
+    height: 12em !important;
+    text-align: center;
+  }
+  .anwyn-data-table-foot {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-data-table * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-data-table tr[data-picked] > td {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .anwyn-data-table-edge::after {
+    background: CanvasText;
+  }
+}

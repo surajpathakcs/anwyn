@@ -519,6 +519,11 @@
       "import": "./dist/editor.js"
     },
     "./editor.css": "./dist/editor.css",
+    "./data-table": {
+      "types": "./dist/data-table.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./data-table.css": "./dist/data-table.css",
     "./filters": {
       "types": "./dist/filters.d.ts",
       "import": "./dist/filters.js"

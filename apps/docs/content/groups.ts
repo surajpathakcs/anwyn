@@ -84,6 +84,7 @@ export const groups: readonly Group[] = [
     blurb: "Tables, charts, calendars and boards for real records.",
     face: "table",
     pieces: [
+      "data-table",
       "table",
       "data-grid",
       "filters",

@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 838,
-    "server": 158,
-    "page": 741,
-    "browser": 476
+    "logic": 845,
+    "server": 160,
+    "page": 751,
+    "browser": 483
   },
   "pieces": {
     "accordion": {
@@ -116,6 +116,10 @@
       "size": 26484,
       "tests": 62
     },
+    "data-table": {
+      "size": 15262,
+      "tests": 26
+    },
     "date-picker": {
       "size": 14714,
       "tests": 27
@@ -161,7 +165,7 @@
       "tests": 21
     },
     "filters": {
-      "size": 23676,
+      "size": 23684,
       "tests": 39
     },
     "form": {
@@ -225,7 +229,7 @@
       "tests": 38
     },
     "mention-field": {
-      "size": 13531,
+      "size": 13522,
       "tests": 41
     },
     "menu": {
@@ -365,7 +369,7 @@
       "tests": 6
     },
     "tag-field": {
-      "size": 14225,
+      "size": 14223,
       "tests": 37
     },
     "terminal": {
