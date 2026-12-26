@@ -12,64 +12,66 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-cal) {
-  --anwyn-cal-hour: 4em;
-  --anwyn-cal-height: min(42em, 78svh);
-  --anwyn-cal-day: 5.5em;
-  --anwyn-cal-paper: #fdfcfa;
-  --anwyn-cal-ink: #262421;
-  --anwyn-cal-quiet: #6a665e;
-  --anwyn-cal-bed: rgb(38 36 33 / 0.065);
-  --anwyn-cal-line: rgb(38 36 33 / 0.1);
-  --anwyn-cal-shade: rgb(40 32 20 / 0.28);
-  --anwyn-cal-now: #a8452f;
+@layer base {
+  :where(.anwyn-cal) {
+    --anwyn-cal-hour: 4em;
+    --anwyn-cal-height: min(42em, 78svh);
+    --anwyn-cal-day: 5.5em;
+    --anwyn-cal-paper: #fdfcfa;
+    --anwyn-cal-ink: #262421;
+    --anwyn-cal-quiet: #6a665e;
+    --anwyn-cal-bed: rgb(38 36 33 / 0.065);
+    --anwyn-cal-line: rgb(38 36 33 / 0.1);
+    --anwyn-cal-shade: rgb(40 32 20 / 0.28);
+    --anwyn-cal-now: #a8452f;
 
-  --anwyn-cal-neutral: #eceae4;
-  --anwyn-cal-neutral-ink: #35322d;
-  --anwyn-cal-neutral-line: #8a857b;
-  --anwyn-cal-moss: #dfe8dd;
-  --anwyn-cal-moss-ink: #2b4534;
-  --anwyn-cal-moss-line: #5d8468;
-  --anwyn-cal-rust: #f4e2db;
-  --anwyn-cal-rust-ink: #6f2f20;
-  --anwyn-cal-rust-line: #b8614a;
-  --anwyn-cal-slate: #dfe7ec;
-  --anwyn-cal-slate-ink: #2b4352;
-  --anwyn-cal-slate-line: #5f8195;
-  --anwyn-cal-straw: #f3ead0;
-  --anwyn-cal-straw-ink: #5a4615;
-  --anwyn-cal-straw-line: #b3923a;
-  --anwyn-cal-heather: #eae2ed;
-  --anwyn-cal-heather-ink: #503a5c;
-  --anwyn-cal-heather-line: #8d7099;
+    --anwyn-cal-neutral: #eceae4;
+    --anwyn-cal-neutral-ink: #35322d;
+    --anwyn-cal-neutral-line: #8a857b;
+    --anwyn-cal-moss: #dfe8dd;
+    --anwyn-cal-moss-ink: #2b4534;
+    --anwyn-cal-moss-line: #5d8468;
+    --anwyn-cal-rust: #f4e2db;
+    --anwyn-cal-rust-ink: #6f2f20;
+    --anwyn-cal-rust-line: #b8614a;
+    --anwyn-cal-slate: #dfe7ec;
+    --anwyn-cal-slate-ink: #2b4352;
+    --anwyn-cal-slate-line: #5f8195;
+    --anwyn-cal-straw: #f3ead0;
+    --anwyn-cal-straw-ink: #5a4615;
+    --anwyn-cal-straw-line: #b3923a;
+    --anwyn-cal-heather: #eae2ed;
+    --anwyn-cal-heather-ink: #503a5c;
+    --anwyn-cal-heather-line: #8d7099;
 
-  @variant anwyn-dark {
-    --anwyn-cal-paper: #1f1e1c;
-    --anwyn-cal-ink: #eae7df;
-    --anwyn-cal-quiet: #a19d94;
-    --anwyn-cal-bed: rgb(234 231 223 / 0.09);
-    --anwyn-cal-line: rgb(234 231 223 / 0.11);
-    --anwyn-cal-shade: rgb(0 0 0 / 0.7);
-    --anwyn-cal-now: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-cal-paper: #1f1e1c;
+      --anwyn-cal-ink: #eae7df;
+      --anwyn-cal-quiet: #a19d94;
+      --anwyn-cal-bed: rgb(234 231 223 / 0.09);
+      --anwyn-cal-line: rgb(234 231 223 / 0.11);
+      --anwyn-cal-shade: rgb(0 0 0 / 0.7);
+      --anwyn-cal-now: #e08a72;
 
-    --anwyn-cal-neutral: #3a3834;
-    --anwyn-cal-neutral-ink: #e6e2d9;
-    --anwyn-cal-neutral-line: #8f8a80;
-    --anwyn-cal-moss: #2a3a2f;
-    --anwyn-cal-moss-ink: #c5dcc9;
-    --anwyn-cal-moss-line: #6f9a7b;
-    --anwyn-cal-rust: #46291f;
-    --anwyn-cal-rust-ink: #f0c4b5;
-    --anwyn-cal-rust-line: #c4705a;
-    --anwyn-cal-slate: #26363f;
-    --anwyn-cal-slate-ink: #c0d5e1;
-    --anwyn-cal-slate-line: #6d93a9;
-    --anwyn-cal-straw: #3e3519;
-    --anwyn-cal-straw-ink: #e8d59b;
-    --anwyn-cal-straw-line: #b3964a;
-    --anwyn-cal-heather: #3a2e41;
-    --anwyn-cal-heather-ink: #dccbe4;
-    --anwyn-cal-heather-line: #9b7fa8;
+      --anwyn-cal-neutral: #3a3834;
+      --anwyn-cal-neutral-ink: #e6e2d9;
+      --anwyn-cal-neutral-line: #8f8a80;
+      --anwyn-cal-moss: #2a3a2f;
+      --anwyn-cal-moss-ink: #c5dcc9;
+      --anwyn-cal-moss-line: #6f9a7b;
+      --anwyn-cal-rust: #46291f;
+      --anwyn-cal-rust-ink: #f0c4b5;
+      --anwyn-cal-rust-line: #c4705a;
+      --anwyn-cal-slate: #26363f;
+      --anwyn-cal-slate-ink: #c0d5e1;
+      --anwyn-cal-slate-line: #6d93a9;
+      --anwyn-cal-straw: #3e3519;
+      --anwyn-cal-straw-ink: #e8d59b;
+      --anwyn-cal-straw-line: #b3964a;
+      --anwyn-cal-heather: #3a2e41;
+      --anwyn-cal-heather-ink: #dccbe4;
+      --anwyn-cal-heather-line: #9b7fa8;
+    }
   }
 }
 

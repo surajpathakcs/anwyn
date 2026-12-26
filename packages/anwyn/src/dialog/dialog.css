@@ -7,22 +7,24 @@
   initial-value: 1;
 }
 
-:where(.anwyn-dialog) {
-  --anwyn-dialog-width: 27rem;
-  --anwyn-dialog-radius: 1.75rem;
-  --anwyn-dialog-pad: 1.75rem;
-  --anwyn-dialog-paper: #fdfcfa;
-  --anwyn-dialog-ink: #1f1e1b;
-  --anwyn-dialog-quiet: #67635b;
-  --anwyn-dialog-edge: rgb(31 30 27 / 0.08);
-  --anwyn-dialog-shade: rgb(24 22 18 / 0.42);
+@layer base {
+  :where(.anwyn-dialog) {
+    --anwyn-dialog-width: 27rem;
+    --anwyn-dialog-radius: 1.75rem;
+    --anwyn-dialog-pad: 1.75rem;
+    --anwyn-dialog-paper: #fdfcfa;
+    --anwyn-dialog-ink: #1f1e1b;
+    --anwyn-dialog-quiet: #67635b;
+    --anwyn-dialog-edge: rgb(31 30 27 / 0.08);
+    --anwyn-dialog-shade: rgb(24 22 18 / 0.42);
 
-  @variant anwyn-dark {
-    --anwyn-dialog-paper: #1d1d1b;
-    --anwyn-dialog-ink: #ecebe8;
-    --anwyn-dialog-quiet: #a19e96;
-    --anwyn-dialog-edge: rgb(255 255 255 / 0.09);
-    --anwyn-dialog-shade: rgb(0 0 0 / 0.6);
+    @variant anwyn-dark {
+      --anwyn-dialog-paper: #1d1d1b;
+      --anwyn-dialog-ink: #ecebe8;
+      --anwyn-dialog-quiet: #a19e96;
+      --anwyn-dialog-edge: rgb(255 255 255 / 0.09);
+      --anwyn-dialog-shade: rgb(0 0 0 / 0.6);
+    }
   }
 }
 

@@ -10,17 +10,19 @@
   initial-value: -20%;
 }
 
-/* It shows day or night whatever the visitor's system says, so it has no theme of its own. */
-:where(.anwyn-theme) {
-  --anwyn-theme-day: #d9e2e4;
-  --anwyn-theme-night: #232b3d;
-  --anwyn-theme-sun: #e9a13b;
-  --anwyn-theme-moon: #f1ecdd;
-  --anwyn-theme-ring: currentColor;
-}
-/* The night that crosses the page belongs to the document, not to the switch. */
-:where(:root) {
-  --anwyn-night-time: 760ms;
+@layer base {
+  /* It shows day or night whatever the visitor's system says, so it has no theme of its own. */
+  :where(.anwyn-theme) {
+    --anwyn-theme-day: #d9e2e4;
+    --anwyn-theme-night: #232b3d;
+    --anwyn-theme-sun: #e9a13b;
+    --anwyn-theme-moon: #f1ecdd;
+    --anwyn-theme-ring: currentColor;
+  }
+  /* The night that crosses the page belongs to the document, not to the switch. */
+  :where(:root) {
+    --anwyn-night-time: 760ms;
+  }
 }
 
 @layer base {

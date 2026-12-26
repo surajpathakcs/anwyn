@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-carousel) {
-  --anwyn-carousel-colour: #262421;
-  --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
-  --anwyn-carousel-size: min(78%, 28rem);
-  --anwyn-carousel-gap: 1rem;
-  --anwyn-carousel-fade: 1.5rem;
-  --dir: 1;
+@layer base {
+  :where(.anwyn-carousel) {
+    --anwyn-carousel-colour: #262421;
+    --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
+    --anwyn-carousel-size: min(78%, 28rem);
+    --anwyn-carousel-gap: 1rem;
+    --anwyn-carousel-fade: 1.5rem;
+    --dir: 1;
 
-  @variant anwyn-dark {
-    --anwyn-carousel-colour: #eae7df;
-    --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-carousel-colour: #eae7df;
+      --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
+    }
   }
-}
-:where(.anwyn-carousel:dir(rtl)) {
-  --dir: -1;
+  :where(.anwyn-carousel:dir(rtl)) {
+    --dir: -1;
+  }
 }
 @layer base {
   .anwyn-carousel {

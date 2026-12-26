@@ -1,60 +1,62 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-badge) {
-  --anwyn-badge-colour: #57534a;
-  --anwyn-badge-ink: #fbfaf6;
-  --anwyn-badge-bed: rgb(38 36 33 / 0.075);
-  --anwyn-badge-line: rgb(38 36 33 / 0.24);
+@layer base {
+  :where(.anwyn-badge) {
+    --anwyn-badge-colour: #57534a;
+    --anwyn-badge-ink: #fbfaf6;
+    --anwyn-badge-bed: rgb(38 36 33 / 0.075);
+    --anwyn-badge-line: rgb(38 36 33 / 0.24);
 
-  @variant anwyn-dark {
-    --anwyn-badge-colour: #cfcabe;
-    --anwyn-badge-ink: #1b1a17;
-    --anwyn-badge-bed: rgb(234 231 223 / 0.11);
-    --anwyn-badge-line: rgb(234 231 223 / 0.28);
+    @variant anwyn-dark {
+      --anwyn-badge-colour: #cfcabe;
+      --anwyn-badge-ink: #1b1a17;
+      --anwyn-badge-bed: rgb(234 231 223 / 0.11);
+      --anwyn-badge-line: rgb(234 231 223 / 0.28);
+    }
   }
-}
-:where(.anwyn-badge[data-anwyn-tone="good"]) {
-  --anwyn-badge-colour: #2f5a3f;
-  --anwyn-badge-bed: rgb(63 107 79 / 0.14);
-  --anwyn-badge-line: rgb(63 107 79 / 0.4);
+  :where(.anwyn-badge[data-anwyn-tone="good"]) {
+    --anwyn-badge-colour: #2f5a3f;
+    --anwyn-badge-bed: rgb(63 107 79 / 0.14);
+    --anwyn-badge-line: rgb(63 107 79 / 0.4);
 
-  @variant anwyn-dark {
-    --anwyn-badge-colour: #9accab;
-    --anwyn-badge-bed: rgb(143 191 156 / 0.15);
-    --anwyn-badge-line: rgb(143 191 156 / 0.4);
+    @variant anwyn-dark {
+      --anwyn-badge-colour: #9accab;
+      --anwyn-badge-bed: rgb(143 191 156 / 0.15);
+      --anwyn-badge-line: rgb(143 191 156 / 0.4);
+    }
   }
-}
-:where(.anwyn-badge[data-anwyn-tone="warn"]) {
-  --anwyn-badge-colour: #6f4e0c;
-  --anwyn-badge-bed: rgb(196 144 44 / 0.2);
-  --anwyn-badge-line: rgb(150 108 28 / 0.45);
+  :where(.anwyn-badge[data-anwyn-tone="warn"]) {
+    --anwyn-badge-colour: #6f4e0c;
+    --anwyn-badge-bed: rgb(196 144 44 / 0.2);
+    --anwyn-badge-line: rgb(150 108 28 / 0.45);
 
-  @variant anwyn-dark {
-    --anwyn-badge-colour: #e4c07a;
-    --anwyn-badge-bed: rgb(220 174 92 / 0.15);
-    --anwyn-badge-line: rgb(220 174 92 / 0.4);
+    @variant anwyn-dark {
+      --anwyn-badge-colour: #e4c07a;
+      --anwyn-badge-bed: rgb(220 174 92 / 0.15);
+      --anwyn-badge-line: rgb(220 174 92 / 0.4);
+    }
   }
-}
-:where(.anwyn-badge[data-anwyn-tone="bad"]) {
-  --anwyn-badge-colour: #943a25;
-  --anwyn-badge-bed: rgb(168 69 47 / 0.12);
-  --anwyn-badge-line: rgb(168 69 47 / 0.4);
+  :where(.anwyn-badge[data-anwyn-tone="bad"]) {
+    --anwyn-badge-colour: #943a25;
+    --anwyn-badge-bed: rgb(168 69 47 / 0.12);
+    --anwyn-badge-line: rgb(168 69 47 / 0.4);
 
-  @variant anwyn-dark {
-    --anwyn-badge-colour: #efa48f;
-    --anwyn-badge-bed: rgb(224 138 114 / 0.16);
-    --anwyn-badge-line: rgb(224 138 114 / 0.42);
+    @variant anwyn-dark {
+      --anwyn-badge-colour: #efa48f;
+      --anwyn-badge-bed: rgb(224 138 114 / 0.16);
+      --anwyn-badge-line: rgb(224 138 114 / 0.42);
+    }
   }
-}
-:where(.anwyn-badge[data-anwyn-tone="info"]) {
-  --anwyn-badge-colour: #35526b;
-  --anwyn-badge-bed: rgb(70 106 138 / 0.14);
-  --anwyn-badge-line: rgb(70 106 138 / 0.4);
+  :where(.anwyn-badge[data-anwyn-tone="info"]) {
+    --anwyn-badge-colour: #35526b;
+    --anwyn-badge-bed: rgb(70 106 138 / 0.14);
+    --anwyn-badge-line: rgb(70 106 138 / 0.4);
 
-  @variant anwyn-dark {
-    --anwyn-badge-colour: #a9c6de;
-    --anwyn-badge-bed: rgb(148 184 214 / 0.15);
-    --anwyn-badge-line: rgb(148 184 214 / 0.4);
+    @variant anwyn-dark {
+      --anwyn-badge-colour: #a9c6de;
+      --anwyn-badge-bed: rgb(148 184 214 / 0.15);
+      --anwyn-badge-line: rgb(148 184 214 / 0.4);
+    }
   }
 }
 

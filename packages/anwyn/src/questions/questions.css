@@ -1,22 +1,24 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-questions) {
-  --anwyn-questions-colour: #262421;
-  --anwyn-questions-quiet: #6a665e;
-  --anwyn-questions-ink: #fbfaf6;
-  --anwyn-questions-bed: rgb(38 36 33 / 0.065);
-  --anwyn-questions-edge: rgb(38 36 33 / 0.16);
-  --anwyn-questions-accent: #587050;
-  --anwyn-questions-error: #a8452f;
+@layer base {
+  :where(.anwyn-questions) {
+    --anwyn-questions-colour: #262421;
+    --anwyn-questions-quiet: #6a665e;
+    --anwyn-questions-ink: #fbfaf6;
+    --anwyn-questions-bed: rgb(38 36 33 / 0.065);
+    --anwyn-questions-edge: rgb(38 36 33 / 0.16);
+    --anwyn-questions-accent: #587050;
+    --anwyn-questions-error: #a8452f;
 
-  @variant anwyn-dark {
-    --anwyn-questions-colour: #eae7df;
-    --anwyn-questions-quiet: #a19d94;
-    --anwyn-questions-ink: #1b1a17;
-    --anwyn-questions-bed: rgb(234 231 223 / 0.09);
-    --anwyn-questions-edge: rgb(234 231 223 / 0.2);
-    --anwyn-questions-accent: #9fb993;
-    --anwyn-questions-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-questions-colour: #eae7df;
+      --anwyn-questions-quiet: #a19d94;
+      --anwyn-questions-ink: #1b1a17;
+      --anwyn-questions-bed: rgb(234 231 223 / 0.09);
+      --anwyn-questions-edge: rgb(234 231 223 / 0.2);
+      --anwyn-questions-accent: #9fb993;
+      --anwyn-questions-error: #e08a72;
+    }
   }
 }
 @layer base {

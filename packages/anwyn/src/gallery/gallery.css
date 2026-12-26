@@ -12,17 +12,19 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-gallery) {
-  --anwyn-gallery-colour: #262421;
-  --anwyn-gallery-ink: #fbfaf6;
-  --anwyn-gallery-quiet: #6a665e;
-  --anwyn-gallery-bed: rgb(38 36 33 / 0.065);
+@layer base {
+  :where(.anwyn-gallery) {
+    --anwyn-gallery-colour: #262421;
+    --anwyn-gallery-ink: #fbfaf6;
+    --anwyn-gallery-quiet: #6a665e;
+    --anwyn-gallery-bed: rgb(38 36 33 / 0.065);
 
-  @variant anwyn-dark {
-    --anwyn-gallery-colour: #eae7df;
-    --anwyn-gallery-ink: #1b1a17;
-    --anwyn-gallery-quiet: #a19d94;
-    --anwyn-gallery-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-gallery-colour: #eae7df;
+      --anwyn-gallery-ink: #1b1a17;
+      --anwyn-gallery-quiet: #a19d94;
+      --anwyn-gallery-bed: rgb(234 231 223 / 0.09);
+    }
   }
 }
 @layer base {

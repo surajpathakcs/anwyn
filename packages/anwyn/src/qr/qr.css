@@ -1,15 +1,17 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-qr) {
-  --anwyn-qr-colour: #1b1a17;
-  --anwyn-qr-ground: #fdfcf9;
-  --anwyn-qr-edge: rgb(38 36 33 / 0.12);
-  --anwyn-qr-size: 12rem;
+@layer base {
+  :where(.anwyn-qr) {
+    --anwyn-qr-colour: #1b1a17;
+    --anwyn-qr-ground: #fdfcf9;
+    --anwyn-qr-edge: rgb(38 36 33 / 0.12);
+    --anwyn-qr-size: 12rem;
 
-  /* Still dark on light: scanners read that best. Only the paper is turned down. */
-  @variant anwyn-dark {
-    --anwyn-qr-ground: #e4e1d8;
-    --anwyn-qr-edge: transparent;
+    /* Still dark on light: scanners read that best. Only the paper is turned down. */
+    @variant anwyn-dark {
+      --anwyn-qr-ground: #e4e1d8;
+      --anwyn-qr-edge: transparent;
+    }
   }
 }
 @layer base {

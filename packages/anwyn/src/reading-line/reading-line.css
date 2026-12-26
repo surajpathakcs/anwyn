@@ -1,4 +1,5 @@
-/*
+@layer base {
+  /*
  * Anwyn · Reading line.
  *
  * The line is 1px at x = 3.5px; every mark on it, and the pixel that rides it, is centred there.
@@ -6,26 +7,27 @@
  * Override any --anwyn-rl-* variable on .anwyn-rl to restyle it.
  */
 
-:where(.anwyn-rl, .anwyn-rl-bar) {
-  --anwyn-rl-c1: #3b32e8;
-  --anwyn-rl-c2: #c63fc8;
-  --anwyn-rl-c3: #ff7a3d;
-  --anwyn-rl-hi: #ffae5c;
-}
+  :where(.anwyn-rl, .anwyn-rl-bar) {
+    --anwyn-rl-c1: #3b32e8;
+    --anwyn-rl-c2: #c63fc8;
+    --anwyn-rl-c3: #ff7a3d;
+    --anwyn-rl-hi: #ffae5c;
+  }
 
-:where(.anwyn-rl) {
-  /* The column the article sits in: the rail sits just left of it. */
-  --anwyn-rl-column: 52rem;
-  --anwyn-rl-top: 8rem;
-  --anwyn-rl-line: color-mix(in srgb, currentColor 10%, transparent);
-  --anwyn-rl-unread: color-mix(in srgb, currentColor 38%, transparent);
-  --anwyn-rl-read: color-mix(in srgb, currentColor 55%, transparent);
-  --anwyn-rl-open: color-mix(in srgb, currentColor 75%, transparent);
-  --anwyn-rl-active: currentColor;
-  --anwyn-rl-muted: color-mix(in srgb, currentColor 50%, transparent);
-  /* The inside of an unread mark: set it to the page's background. */
-  --anwyn-rl-bg: Canvas;
-  --anwyn-rl-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  :where(.anwyn-rl) {
+    /* The column the article sits in: the rail sits just left of it. */
+    --anwyn-rl-column: 52rem;
+    --anwyn-rl-top: 8rem;
+    --anwyn-rl-line: color-mix(in srgb, currentColor 10%, transparent);
+    --anwyn-rl-unread: color-mix(in srgb, currentColor 38%, transparent);
+    --anwyn-rl-read: color-mix(in srgb, currentColor 55%, transparent);
+    --anwyn-rl-open: color-mix(in srgb, currentColor 75%, transparent);
+    --anwyn-rl-active: currentColor;
+    --anwyn-rl-muted: color-mix(in srgb, currentColor 50%, transparent);
+    /* The inside of an unread mark: set it to the page's background. */
+    --anwyn-rl-bg: Canvas;
+    --anwyn-rl-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
 }
 
 .anwyn-rl {

@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-swipe) {
-  --anwyn-swipe-colour: #262421;
-  --anwyn-swipe-paper: #fdfcfa;
-  --anwyn-swipe-neutral: #6a665e;
-  --anwyn-swipe-good: #3f6b4f;
-  --anwyn-swipe-danger: #a8452f;
-  --anwyn-swipe-ink: #fbfaf6;
-  --anwyn-swipe-action: 4.75em;
+@layer base {
+  :where(.anwyn-swipe) {
+    --anwyn-swipe-colour: #262421;
+    --anwyn-swipe-paper: #fdfcfa;
+    --anwyn-swipe-neutral: #6a665e;
+    --anwyn-swipe-good: #3f6b4f;
+    --anwyn-swipe-danger: #a8452f;
+    --anwyn-swipe-ink: #fbfaf6;
+    --anwyn-swipe-action: 4.75em;
 
-  @variant anwyn-dark {
-    --anwyn-swipe-colour: #eae7df;
-    --anwyn-swipe-paper: #2a2926;
-    --anwyn-swipe-neutral: #a19d94;
-    --anwyn-swipe-good: #8fbf9c;
-    --anwyn-swipe-danger: #e08a72;
-    --anwyn-swipe-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-swipe-colour: #eae7df;
+      --anwyn-swipe-paper: #2a2926;
+      --anwyn-swipe-neutral: #a19d94;
+      --anwyn-swipe-good: #8fbf9c;
+      --anwyn-swipe-danger: #e08a72;
+      --anwyn-swipe-ink: #1b1a17;
+    }
   }
 }
 @layer base {

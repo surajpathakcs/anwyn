@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-time) {
-  --anwyn-time-colour: #262421;
-  --anwyn-time-quiet: #6a665e;
-  --anwyn-time-bed: rgb(38 36 33 / 0.065);
-  --anwyn-time-edge: rgb(38 36 33 / 0.16);
-  --anwyn-time-paper: #fdfcfa;
-  --anwyn-time-error: #a8452f;
-  --anwyn-time-radius: 0.875em;
+@layer base {
+  :where(.anwyn-time) {
+    --anwyn-time-colour: #262421;
+    --anwyn-time-quiet: #6a665e;
+    --anwyn-time-bed: rgb(38 36 33 / 0.065);
+    --anwyn-time-edge: rgb(38 36 33 / 0.16);
+    --anwyn-time-paper: #fdfcfa;
+    --anwyn-time-error: #a8452f;
+    --anwyn-time-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-time-colour: #eae7df;
-    --anwyn-time-quiet: #a19d94;
-    --anwyn-time-bed: rgb(234 231 223 / 0.09);
-    --anwyn-time-edge: rgb(234 231 223 / 0.2);
-    --anwyn-time-paper: #2a2926;
-    --anwyn-time-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-time-colour: #eae7df;
+      --anwyn-time-quiet: #a19d94;
+      --anwyn-time-bed: rgb(234 231 223 / 0.09);
+      --anwyn-time-edge: rgb(234 231 223 / 0.2);
+      --anwyn-time-paper: #2a2926;
+      --anwyn-time-error: #e08a72;
+    }
   }
 }
 @layer base {

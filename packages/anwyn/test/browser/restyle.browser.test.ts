@@ -122,3 +122,29 @@ describe("a className on a piece", () => {
     });
   }
 });
+
+describe("a class sets a piece's own variables", () => {
+  it("in light and in dark", async () => {
+    const browser = await launch();
+    const refused: string[] = [];
+    for (const colorScheme of ["light", "dark"] as const) {
+      const page = await browser.newPage({ colorScheme });
+      for (const file of readdirSync(dist).filter((name) => name.endsWith(".css"))) {
+        const css = readFileSync(join(dist, file), "utf8");
+        // The first defaults of each stylesheet: whose they are, and what they are called.
+        const found = /:where\(\.([\w-]+)[^{]*\)\{(--anwyn-[\w-]+):/.exec(css);
+        if (!found) continue;
+        const [, name, variable] = found;
+        await page.setContent(
+          `<style>${css}</style><style>@layer theme, base, components, utilities; @layer utilities { .set { ${variable}: 13px } }</style>` +
+            `<div id="it" class="${name} set" data-anwyn-theme="auto"></div>`,
+        );
+        const value = await page.locator("#it").evaluate((el, v) => getComputedStyle(el).getPropertyValue(v), variable);
+        if (value.trim() !== "13px") refused.push(`${colorScheme} ${file} ${variable}: ${value}`);
+      }
+      await page.close();
+    }
+    await browser.close();
+    assert.deepEqual(refused, []);
+  });
+});

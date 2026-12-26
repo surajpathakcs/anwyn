@@ -11,31 +11,33 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-editor) {
-  --anwyn-editor-colour: #262421;
-  --anwyn-editor-quiet: #6a665e;
-  --anwyn-editor-bed: rgb(38 36 33 / 0.04);
-  --anwyn-editor-fill: rgb(38 36 33 / 0.1);
-  --anwyn-editor-edge: rgb(38 36 33 / 0.16);
-  --anwyn-editor-paper: #fbfaf6;
-  --anwyn-editor-accent: #4a6b52;
-  --anwyn-editor-error: #a8452f;
-  --anwyn-editor-radius: 0.875em;
-  /* The least and the most height of the text. More than that scrolls. */
-  --anwyn-editor-min: 9em;
-  --anwyn-editor-max: none;
-  /* Where the tools stop as the page scrolls: beneath a header of yours, say. */
-  --anwyn-editor-top: 0px;
+@layer base {
+  :where(.anwyn-editor) {
+    --anwyn-editor-colour: #262421;
+    --anwyn-editor-quiet: #6a665e;
+    --anwyn-editor-bed: rgb(38 36 33 / 0.04);
+    --anwyn-editor-fill: rgb(38 36 33 / 0.1);
+    --anwyn-editor-edge: rgb(38 36 33 / 0.16);
+    --anwyn-editor-paper: #fbfaf6;
+    --anwyn-editor-accent: #4a6b52;
+    --anwyn-editor-error: #a8452f;
+    --anwyn-editor-radius: 0.875em;
+    /* The least and the most height of the text. More than that scrolls. */
+    --anwyn-editor-min: 9em;
+    --anwyn-editor-max: none;
+    /* Where the tools stop as the page scrolls: beneath a header of yours, say. */
+    --anwyn-editor-top: 0px;
 
-  @variant anwyn-dark {
-    --anwyn-editor-colour: #eae7df;
-    --anwyn-editor-quiet: #a19d94;
-    --anwyn-editor-bed: rgb(234 231 223 / 0.05);
-    --anwyn-editor-fill: rgb(234 231 223 / 0.15);
-    --anwyn-editor-edge: rgb(234 231 223 / 0.2);
-    --anwyn-editor-paper: #262421;
-    --anwyn-editor-accent: #a3c2a8;
-    --anwyn-editor-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-editor-colour: #eae7df;
+      --anwyn-editor-quiet: #a19d94;
+      --anwyn-editor-bed: rgb(234 231 223 / 0.05);
+      --anwyn-editor-fill: rgb(234 231 223 / 0.15);
+      --anwyn-editor-edge: rgb(234 231 223 / 0.2);
+      --anwyn-editor-paper: #262421;
+      --anwyn-editor-accent: #a3c2a8;
+      --anwyn-editor-error: #e08a72;
+    }
   }
 }
 @layer base {

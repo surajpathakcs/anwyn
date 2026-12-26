@@ -1,12 +1,14 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-marquee) {
-  --anwyn-marquee-colour: #262421;
-  --anwyn-marquee-ink: #fbfaf6;
+@layer base {
+  :where(.anwyn-marquee) {
+    --anwyn-marquee-colour: #262421;
+    --anwyn-marquee-ink: #fbfaf6;
 
-  @variant anwyn-dark {
-    --anwyn-marquee-colour: #eae7df;
-    --anwyn-marquee-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-marquee-colour: #eae7df;
+      --anwyn-marquee-ink: #1b1a17;
+    }
   }
 }
 @layer base {

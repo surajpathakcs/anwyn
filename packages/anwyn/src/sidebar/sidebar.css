@@ -1,26 +1,28 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sidebar) {
-  --anwyn-sidebar-width: 16em;
-  --anwyn-sidebar-height: 100dvh;
-  --anwyn-sidebar-colour: #262421;
-  --anwyn-sidebar-quiet: #6a665e;
-  --anwyn-sidebar-ground: #f6f4ee;
-  --anwyn-sidebar-card: #fefdfa;
-  --anwyn-sidebar-bed: rgb(38 36 33 / 0.085);
-  --anwyn-sidebar-hover: rgb(38 36 33 / 0.045);
-  --anwyn-sidebar-line: rgb(38 36 33 / 0.13);
-  --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
+@layer base {
+  :where(.anwyn-sidebar) {
+    --anwyn-sidebar-width: 16em;
+    --anwyn-sidebar-height: 100dvh;
+    --anwyn-sidebar-colour: #262421;
+    --anwyn-sidebar-quiet: #6a665e;
+    --anwyn-sidebar-ground: #f6f4ee;
+    --anwyn-sidebar-card: #fefdfa;
+    --anwyn-sidebar-bed: rgb(38 36 33 / 0.085);
+    --anwyn-sidebar-hover: rgb(38 36 33 / 0.045);
+    --anwyn-sidebar-line: rgb(38 36 33 / 0.13);
+    --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
 
-  @variant anwyn-dark {
-    --anwyn-sidebar-colour: #eae7df;
-    --anwyn-sidebar-quiet: #a19d94;
-    --anwyn-sidebar-ground: #1f1e1b;
-    --anwyn-sidebar-card: #2a2925;
-    --anwyn-sidebar-bed: rgb(234 231 223 / 0.11);
-    --anwyn-sidebar-hover: rgb(234 231 223 / 0.06);
-    --anwyn-sidebar-line: rgb(234 231 223 / 0.15);
-    --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
+    @variant anwyn-dark {
+      --anwyn-sidebar-colour: #eae7df;
+      --anwyn-sidebar-quiet: #a19d94;
+      --anwyn-sidebar-ground: #1f1e1b;
+      --anwyn-sidebar-card: #2a2925;
+      --anwyn-sidebar-bed: rgb(234 231 223 / 0.11);
+      --anwyn-sidebar-hover: rgb(234 231 223 / 0.06);
+      --anwyn-sidebar-line: rgb(234 231 223 / 0.15);
+      --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
+    }
   }
 }
 @layer base {

@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-crop) {
-  --anwyn-crop-colour: #262421;
-  --anwyn-crop-ink: #fbfaf6;
-  --anwyn-crop-quiet: #6a665e;
-  --anwyn-crop-bed: rgb(38 36 33 / 0.065);
-  --anwyn-crop-paper: #fbfaf6;
-  --anwyn-crop-danger: #a8452f;
+@layer base {
+  :where(.anwyn-crop) {
+    --anwyn-crop-colour: #262421;
+    --anwyn-crop-ink: #fbfaf6;
+    --anwyn-crop-quiet: #6a665e;
+    --anwyn-crop-bed: rgb(38 36 33 / 0.065);
+    --anwyn-crop-paper: #fbfaf6;
+    --anwyn-crop-danger: #a8452f;
 
-  @variant anwyn-dark {
-    --anwyn-crop-colour: #eae7df;
-    --anwyn-crop-ink: #1b1a17;
-    --anwyn-crop-quiet: #a19d94;
-    --anwyn-crop-bed: rgb(234 231 223 / 0.09);
-    --anwyn-crop-paper: #1b1a17;
-    --anwyn-crop-danger: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-crop-colour: #eae7df;
+      --anwyn-crop-ink: #1b1a17;
+      --anwyn-crop-quiet: #a19d94;
+      --anwyn-crop-bed: rgb(234 231 223 / 0.09);
+      --anwyn-crop-paper: #1b1a17;
+      --anwyn-crop-danger: #e08a72;
+    }
   }
 }
 @layer base {

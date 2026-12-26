@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-toaster) {
-  --anwyn-toast-width: 23rem;
-  --anwyn-toast-edge: 1.25rem;
-  --anwyn-toast-radius: 1.25rem;
-  --anwyn-toast-paper: #fdfcfa;
-  --anwyn-toast-ink: #1f1e1b;
-  --anwyn-toast-quiet: #67635b;
-  --anwyn-toast-line: rgb(31 30 27 / 0.1);
-  --anwyn-toast-done: #2f7a50;
-  --anwyn-toast-failed: #b5402f;
+@layer base {
+  :where(.anwyn-toaster) {
+    --anwyn-toast-width: 23rem;
+    --anwyn-toast-edge: 1.25rem;
+    --anwyn-toast-radius: 1.25rem;
+    --anwyn-toast-paper: #fdfcfa;
+    --anwyn-toast-ink: #1f1e1b;
+    --anwyn-toast-quiet: #67635b;
+    --anwyn-toast-line: rgb(31 30 27 / 0.1);
+    --anwyn-toast-done: #2f7a50;
+    --anwyn-toast-failed: #b5402f;
 
-  @variant anwyn-dark {
-    --anwyn-toast-paper: #232321;
-    --anwyn-toast-ink: #ecebe8;
-    --anwyn-toast-quiet: #a7a49c;
-    --anwyn-toast-line: rgb(255 255 255 / 0.11);
-    --anwyn-toast-done: #7cc99a;
-    --anwyn-toast-failed: #f0917f;
+    @variant anwyn-dark {
+      --anwyn-toast-paper: #232321;
+      --anwyn-toast-ink: #ecebe8;
+      --anwyn-toast-quiet: #a7a49c;
+      --anwyn-toast-line: rgb(255 255 255 / 0.11);
+      --anwyn-toast-done: #7cc99a;
+      --anwyn-toast-failed: #f0917f;
+    }
   }
 }
 

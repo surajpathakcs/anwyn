@@ -7,31 +7,33 @@
   initial-value: 360deg;
 }
 
-/* Six that people who don't see every colour can still tell from their neighbours, all the way round, checked in this order for light and dark. */
-:where(.anwyn-pie) {
-  --anwyn-pie-1: #5b7f2e;
-  --anwyn-pie-2: #2f78a8;
-  --anwyn-pie-3: #d08a1f;
-  --anwyn-pie-4: #2a9d8a;
-  --anwyn-pie-5: #c0563a;
-  --anwyn-pie-6: #7d5aa6;
-  --anwyn-pie-other: #a5a199;
-  --anwyn-pie-colour: #262421;
-  --anwyn-pie-quiet: #6a665e;
-  --anwyn-pie-line: rgb(38 36 33 / 0.1);
-  --anwyn-pie-size: 13rem;
+@layer base {
+  /* Six that people who don't see every colour can still tell from their neighbours, all the way round, checked in this order for light and dark. */
+  :where(.anwyn-pie) {
+    --anwyn-pie-1: #5b7f2e;
+    --anwyn-pie-2: #2f78a8;
+    --anwyn-pie-3: #d08a1f;
+    --anwyn-pie-4: #2a9d8a;
+    --anwyn-pie-5: #c0563a;
+    --anwyn-pie-6: #7d5aa6;
+    --anwyn-pie-other: #a5a199;
+    --anwyn-pie-colour: #262421;
+    --anwyn-pie-quiet: #6a665e;
+    --anwyn-pie-line: rgb(38 36 33 / 0.1);
+    --anwyn-pie-size: 13rem;
 
-  @variant anwyn-dark {
-    --anwyn-pie-1: #6f9a45;
-    --anwyn-pie-2: #3f8cc0;
-    --anwyn-pie-3: #c98a2c;
-    --anwyn-pie-4: #2fa08c;
-    --anwyn-pie-5: #cc664a;
-    --anwyn-pie-6: #9273c4;
-    --anwyn-pie-other: #77736b;
-    --anwyn-pie-colour: #eae7df;
-    --anwyn-pie-quiet: #a19d94;
-    --anwyn-pie-line: rgb(234 231 223 / 0.13);
+    @variant anwyn-dark {
+      --anwyn-pie-1: #6f9a45;
+      --anwyn-pie-2: #3f8cc0;
+      --anwyn-pie-3: #c98a2c;
+      --anwyn-pie-4: #2fa08c;
+      --anwyn-pie-5: #cc664a;
+      --anwyn-pie-6: #9273c4;
+      --anwyn-pie-other: #77736b;
+      --anwyn-pie-colour: #eae7df;
+      --anwyn-pie-quiet: #a19d94;
+      --anwyn-pie-line: rgb(234 231 223 / 0.13);
+    }
   }
 }
 @layer base {

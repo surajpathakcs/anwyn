@@ -1,18 +1,20 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-video, .anwyn-video-cinema) {
-  /* Behind the picture until it's there. */
-  --anwyn-video-ground: #dedad1;
-  --anwyn-video-ring: #262421;
-  --anwyn-video-radius: 0.875rem;
-  /* Over the page while a film is open, and round its edges. */
-  --anwyn-video-dark: rgb(13 12 11 / 0.94);
-  /* The controls. */
-  --anwyn-video-light: #fff;
+@layer base {
+  :where(.anwyn-video, .anwyn-video-cinema) {
+    /* Behind the picture until it's there. */
+    --anwyn-video-ground: #dedad1;
+    --anwyn-video-ring: #262421;
+    --anwyn-video-radius: 0.875rem;
+    /* Over the page while a film is open, and round its edges. */
+    --anwyn-video-dark: rgb(13 12 11 / 0.94);
+    /* The controls. */
+    --anwyn-video-light: #fff;
 
-  @variant anwyn-dark {
-    --anwyn-video-ground: #2a2824;
-    --anwyn-video-ring: #eae7df;
+    @variant anwyn-dark {
+      --anwyn-video-ground: #2a2824;
+      --anwyn-video-ring: #eae7df;
+    }
   }
 }
 @layer base {

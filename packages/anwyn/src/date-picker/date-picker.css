@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-date) {
-  --anwyn-date-colour: #262421;
-  --anwyn-date-ink: #fbfaf6;
-  --anwyn-date-quiet: #6a665e;
-  --anwyn-date-bed: rgb(38 36 33 / 0.065);
-  --anwyn-date-edge: rgb(38 36 33 / 0.16);
-  --anwyn-date-paper: #fdfcfa;
-  --anwyn-date-error: #a8452f;
-  --anwyn-date-radius: 0.875em;
-  --anwyn-date-cell: 2.75em;
+@layer base {
+  :where(.anwyn-date) {
+    --anwyn-date-colour: #262421;
+    --anwyn-date-ink: #fbfaf6;
+    --anwyn-date-quiet: #6a665e;
+    --anwyn-date-bed: rgb(38 36 33 / 0.065);
+    --anwyn-date-edge: rgb(38 36 33 / 0.16);
+    --anwyn-date-paper: #fdfcfa;
+    --anwyn-date-error: #a8452f;
+    --anwyn-date-radius: 0.875em;
+    --anwyn-date-cell: 2.75em;
 
-  @variant anwyn-dark {
-    --anwyn-date-colour: #eae7df;
-    --anwyn-date-ink: #1b1a17;
-    --anwyn-date-quiet: #a19d94;
-    --anwyn-date-bed: rgb(234 231 223 / 0.09);
-    --anwyn-date-edge: rgb(234 231 223 / 0.2);
-    --anwyn-date-paper: #2a2926;
-    --anwyn-date-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-date-colour: #eae7df;
+      --anwyn-date-ink: #1b1a17;
+      --anwyn-date-quiet: #a19d94;
+      --anwyn-date-bed: rgb(234 231 223 / 0.09);
+      --anwyn-date-edge: rgb(234 231 223 / 0.2);
+      --anwyn-date-paper: #2a2926;
+      --anwyn-date-error: #e08a72;
+    }
   }
 }
 @layer base {

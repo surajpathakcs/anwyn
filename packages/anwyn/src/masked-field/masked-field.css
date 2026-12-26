@@ -7,20 +7,22 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-masked) {
-  --anwyn-masked-colour: #262421;
-  --anwyn-masked-quiet: #6a665e;
-  --anwyn-masked-bed: rgb(38 36 33 / 0.065);
-  --anwyn-masked-edge: rgb(38 36 33 / 0.16);
-  --anwyn-masked-error: #a8452f;
-  --anwyn-masked-radius: 0.875em;
+@layer base {
+  :where(.anwyn-masked) {
+    --anwyn-masked-colour: #262421;
+    --anwyn-masked-quiet: #6a665e;
+    --anwyn-masked-bed: rgb(38 36 33 / 0.065);
+    --anwyn-masked-edge: rgb(38 36 33 / 0.16);
+    --anwyn-masked-error: #a8452f;
+    --anwyn-masked-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-masked-colour: #eae7df;
-    --anwyn-masked-quiet: #a19d94;
-    --anwyn-masked-bed: rgb(234 231 223 / 0.09);
-    --anwyn-masked-edge: rgb(234 231 223 / 0.2);
-    --anwyn-masked-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-masked-colour: #eae7df;
+      --anwyn-masked-quiet: #a19d94;
+      --anwyn-masked-bed: rgb(234 231 223 / 0.09);
+      --anwyn-masked-edge: rgb(234 231 223 / 0.2);
+      --anwyn-masked-error: #e08a72;
+    }
   }
 }
 @layer base {

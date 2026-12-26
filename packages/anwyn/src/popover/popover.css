@@ -1,16 +1,18 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-popover-shell, .anwyn-popover) {
-  --anwyn-popover-colour: #262421;
-  --anwyn-popover-paper: #fdfcfa;
-  --anwyn-popover-edge: rgb(38 36 33 / 0.09);
-  --anwyn-popover-width: 24rem;
-  --anwyn-popover-ring: var(--anwyn-popover-colour);
+@layer base {
+  :where(.anwyn-popover-shell, .anwyn-popover) {
+    --anwyn-popover-colour: #262421;
+    --anwyn-popover-paper: #fdfcfa;
+    --anwyn-popover-edge: rgb(38 36 33 / 0.09);
+    --anwyn-popover-width: 24rem;
+    --anwyn-popover-ring: var(--anwyn-popover-colour);
 
-  @variant anwyn-dark {
-    --anwyn-popover-colour: #eae7df;
-    --anwyn-popover-paper: #2a2926;
-    --anwyn-popover-edge: rgb(234 231 223 / 0.13);
+    @variant anwyn-dark {
+      --anwyn-popover-colour: #eae7df;
+      --anwyn-popover-paper: #2a2926;
+      --anwyn-popover-edge: rgb(234 231 223 / 0.13);
+    }
   }
 }
 @layer base {

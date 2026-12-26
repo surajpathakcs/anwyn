@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-tooltip) {
-  --anwyn-tooltip-colour: #262421;
-  --anwyn-tooltip-ink: #fbfaf6;
+@layer base {
+  :where(.anwyn-tooltip) {
+    --anwyn-tooltip-colour: #262421;
+    --anwyn-tooltip-ink: #fbfaf6;
 
-  @variant anwyn-dark {
-    --anwyn-tooltip-colour: #eae7df;
-    --anwyn-tooltip-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-tooltip-colour: #eae7df;
+      --anwyn-tooltip-ink: #1b1a17;
+    }
   }
-}
-:where(.anwyn-preview) {
-  --anwyn-preview-colour: #262421;
-  --anwyn-preview-quiet: #6a665e;
-  --anwyn-preview-paper: #fdfcfa;
+  :where(.anwyn-preview) {
+    --anwyn-preview-colour: #262421;
+    --anwyn-preview-quiet: #6a665e;
+    --anwyn-preview-paper: #fdfcfa;
 
-  @variant anwyn-dark {
-    --anwyn-preview-colour: #eae7df;
-    --anwyn-preview-quiet: #a19d94;
-    --anwyn-preview-paper: #2a2926;
+    @variant anwyn-dark {
+      --anwyn-preview-colour: #eae7df;
+      --anwyn-preview-quiet: #a19d94;
+      --anwyn-preview-paper: #2a2926;
+    }
   }
 }
 @layer base {

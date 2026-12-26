@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-stack) {
-  --anwyn-stack-ground: #f1eee7;
-  --anwyn-stack-colour: #262421;
-  --anwyn-stack-radius: 1.5rem;
-  --anwyn-stack-dim: 0.07;
-  --anwyn-stack-rest: 30svh;
+@layer base {
+  :where(.anwyn-stack) {
+    --anwyn-stack-ground: #f1eee7;
+    --anwyn-stack-colour: #262421;
+    --anwyn-stack-radius: 1.5rem;
+    --anwyn-stack-dim: 0.07;
+    --anwyn-stack-rest: 30svh;
 
-  @variant anwyn-dark {
-    --anwyn-stack-ground: #262421;
-    --anwyn-stack-colour: #eae7df;
-    --anwyn-stack-dim: 0.16;
+    @variant anwyn-dark {
+      --anwyn-stack-ground: #262421;
+      --anwyn-stack-colour: #eae7df;
+      --anwyn-stack-dim: 0.16;
+    }
   }
-}
-/* Measured values are this stack's own: one inside a card starts clean. */
-:where(.anwyn-stack) {
-  --anwyn-stack-tail: initial;
-  --anwyn-stack-h: initial;
-  --anwyn-stack-back: 0;
+  /* Measured values are this stack's own: one inside a card starts clean. */
+  :where(.anwyn-stack) {
+    --anwyn-stack-tail: initial;
+    --anwyn-stack-h: initial;
+    --anwyn-stack-back: 0;
+  }
 }
 @layer base {
   .anwyn-stack {

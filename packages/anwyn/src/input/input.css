@@ -7,22 +7,24 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-input) {
-  --anwyn-input-colour: #262421;
-  --anwyn-input-quiet: #6a665e;
-  --anwyn-input-bed: rgb(38 36 33 / 0.065);
-  --anwyn-input-edge: rgb(38 36 33 / 0.16);
-  --anwyn-input-error: #a8452f;
-  --anwyn-input-success: #3f6b4f;
-  --anwyn-input-radius: 0.875em;
+@layer base {
+  :where(.anwyn-input) {
+    --anwyn-input-colour: #262421;
+    --anwyn-input-quiet: #6a665e;
+    --anwyn-input-bed: rgb(38 36 33 / 0.065);
+    --anwyn-input-edge: rgb(38 36 33 / 0.16);
+    --anwyn-input-error: #a8452f;
+    --anwyn-input-success: #3f6b4f;
+    --anwyn-input-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-input-colour: #eae7df;
-    --anwyn-input-quiet: #a19d94;
-    --anwyn-input-bed: rgb(234 231 223 / 0.09);
-    --anwyn-input-edge: rgb(234 231 223 / 0.2);
-    --anwyn-input-error: #e08a72;
-    --anwyn-input-success: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-input-colour: #eae7df;
+      --anwyn-input-quiet: #a19d94;
+      --anwyn-input-bed: rgb(234 231 223 / 0.09);
+      --anwyn-input-edge: rgb(234 231 223 / 0.2);
+      --anwyn-input-error: #e08a72;
+      --anwyn-input-success: #8fbf9c;
+    }
   }
 }
 @layer base {

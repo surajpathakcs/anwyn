@@ -1,19 +1,21 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-peek) {
-  --anwyn-peek-colour: #262421;
-  --anwyn-peek-quiet: #6a665e;
-  --anwyn-peek-line: rgb(38 36 33 / 0.14);
-  --anwyn-peek-bed: rgb(38 36 33 / 0.065);
-  --anwyn-peek-paper: #fbfaf6;
-  --anwyn-peek-size: 18em;
+@layer base {
+  :where(.anwyn-peek) {
+    --anwyn-peek-colour: #262421;
+    --anwyn-peek-quiet: #6a665e;
+    --anwyn-peek-line: rgb(38 36 33 / 0.14);
+    --anwyn-peek-bed: rgb(38 36 33 / 0.065);
+    --anwyn-peek-paper: #fbfaf6;
+    --anwyn-peek-size: 18em;
 
-  @variant anwyn-dark {
-    --anwyn-peek-colour: #eae7df;
-    --anwyn-peek-quiet: #a19d94;
-    --anwyn-peek-line: rgb(234 231 223 / 0.16);
-    --anwyn-peek-bed: rgb(234 231 223 / 0.09);
-    --anwyn-peek-paper: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-peek-colour: #eae7df;
+      --anwyn-peek-quiet: #a19d94;
+      --anwyn-peek-line: rgb(234 231 223 / 0.16);
+      --anwyn-peek-bed: rgb(234 231 223 / 0.09);
+      --anwyn-peek-paper: #1b1a17;
+    }
   }
 }
 @layer base {

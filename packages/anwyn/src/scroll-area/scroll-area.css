@@ -22,16 +22,18 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-scroll) {
-  --anwyn-scroll-bar: rgb(38 36 33 / 0.5);
-  --anwyn-scroll-bar-held: rgb(38 36 33 / 0.75);
-  --anwyn-scroll-ring: #262421;
-  --anwyn-scroll-fade: 2rem;
+@layer base {
+  :where(.anwyn-scroll) {
+    --anwyn-scroll-bar: rgb(38 36 33 / 0.5);
+    --anwyn-scroll-bar-held: rgb(38 36 33 / 0.75);
+    --anwyn-scroll-ring: #262421;
+    --anwyn-scroll-fade: 2rem;
 
-  @variant anwyn-dark {
-    --anwyn-scroll-bar: rgb(234 231 223 / 0.45);
-    --anwyn-scroll-bar-held: rgb(234 231 223 / 0.75);
-    --anwyn-scroll-ring: #eae7df;
+    @variant anwyn-dark {
+      --anwyn-scroll-bar: rgb(234 231 223 / 0.45);
+      --anwyn-scroll-bar-held: rgb(234 231 223 / 0.75);
+      --anwyn-scroll-ring: #eae7df;
+    }
   }
 }
 @layer base {

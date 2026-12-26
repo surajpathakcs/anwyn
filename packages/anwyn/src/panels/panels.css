@@ -1,14 +1,16 @@
-:where(.anwyn-panels) {
-  --anwyn-panels-height: 30rem;
-  --anwyn-panels-closed: 5rem;
-  --anwyn-panels-open: 20rem;
-  --anwyn-panels-row: 3.75rem;
-  --anwyn-panels-gap: 0.5rem;
-  --anwyn-panels-radius: 1.25rem;
-  --anwyn-panels-ink: #fbfaf6;
-  --anwyn-panels-shade: #14130f;
-  --anwyn-panels-ring: currentColor;
-  --anwyn-panels-time: 700ms;
+@layer base {
+  :where(.anwyn-panels) {
+    --anwyn-panels-height: 30rem;
+    --anwyn-panels-closed: 5rem;
+    --anwyn-panels-open: 20rem;
+    --anwyn-panels-row: 3.75rem;
+    --anwyn-panels-gap: 0.5rem;
+    --anwyn-panels-radius: 1.25rem;
+    --anwyn-panels-ink: #fbfaf6;
+    --anwyn-panels-shade: #14130f;
+    --anwyn-panels-ring: currentColor;
+    --anwyn-panels-time: 700ms;
+  }
 }
 @layer base {
   .anwyn-panels {

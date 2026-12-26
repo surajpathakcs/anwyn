@@ -1,18 +1,20 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-upload) {
-  --anwyn-upload-colour: #1d1d1f;
-  --anwyn-upload-quiet: #6e6e73;
-  --anwyn-upload-bed: rgb(0 0 0 / 0.03);
-  --anwyn-upload-line: rgb(0 0 0 / 0.12);
-  --anwyn-upload-error: #d70015;
+@layer base {
+  :where(.anwyn-upload) {
+    --anwyn-upload-colour: #1d1d1f;
+    --anwyn-upload-quiet: #6e6e73;
+    --anwyn-upload-bed: rgb(0 0 0 / 0.03);
+    --anwyn-upload-line: rgb(0 0 0 / 0.12);
+    --anwyn-upload-error: #d70015;
 
-  @variant anwyn-dark {
-    --anwyn-upload-colour: #f5f5f7;
-    --anwyn-upload-quiet: #98989d;
-    --anwyn-upload-bed: rgb(255 255 255 / 0.05);
-    --anwyn-upload-line: rgb(255 255 255 / 0.16);
-    --anwyn-upload-error: #ff6961;
+    @variant anwyn-dark {
+      --anwyn-upload-colour: #f5f5f7;
+      --anwyn-upload-quiet: #98989d;
+      --anwyn-upload-bed: rgb(255 255 255 / 0.05);
+      --anwyn-upload-line: rgb(255 255 255 / 0.16);
+      --anwyn-upload-error: #ff6961;
+    }
   }
 }
 @layer base {

@@ -4,23 +4,25 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-pond) {
-  --anwyn-pond-tint: rgb(52 84 78);
-  --anwyn-pond-tint-amount: 0.06;
-  --anwyn-pond-glint: #fffaf0;
-  --anwyn-pond-glint-amount: 0.5;
-  --anwyn-pond-shade: #0d1a1a;
-  --anwyn-pond-shade-amount: 0.35;
-  --anwyn-pond-radius: 0px;
-  --anwyn-pond-ring: currentColor;
-  --anwyn-pond-focus: 50% 50%;
-  @variant anwyn-dark {
-    --anwyn-pond-tint: rgb(14 30 32);
-    --anwyn-pond-tint-amount: 0.1;
-    --anwyn-pond-glint: #dfeae6;
-    --anwyn-pond-glint-amount: 0.35;
-    --anwyn-pond-shade: #000a0c;
-    --anwyn-pond-shade-amount: 0.45;
+@layer base {
+  :where(.anwyn-pond) {
+    --anwyn-pond-tint: rgb(52 84 78);
+    --anwyn-pond-tint-amount: 0.06;
+    --anwyn-pond-glint: #fffaf0;
+    --anwyn-pond-glint-amount: 0.5;
+    --anwyn-pond-shade: #0d1a1a;
+    --anwyn-pond-shade-amount: 0.35;
+    --anwyn-pond-radius: 0px;
+    --anwyn-pond-ring: currentColor;
+    --anwyn-pond-focus: 50% 50%;
+    @variant anwyn-dark {
+      --anwyn-pond-tint: rgb(14 30 32);
+      --anwyn-pond-tint-amount: 0.1;
+      --anwyn-pond-glint: #dfeae6;
+      --anwyn-pond-glint-amount: 0.35;
+      --anwyn-pond-shade: #000a0c;
+      --anwyn-pond-shade-amount: 0.45;
+    }
   }
 }
 

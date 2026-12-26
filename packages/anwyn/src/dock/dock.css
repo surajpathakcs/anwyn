@@ -1,25 +1,27 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-dock) {
-  --anwyn-dock-colour: #1d1d1f;
-  --anwyn-dock-ink: #1d1d1f;
-  --anwyn-dock-bed: rgb(246 246 248 / 0.42);
-  --anwyn-dock-rim: rgb(255 255 255 / 0.55);
-  --anwyn-dock-edge: rgb(0 0 0 / 0.12);
-  --anwyn-dock-tile: #fff;
-  --anwyn-dock-pill: rgb(246 246 248 / 0.78);
-  --anwyn-dock-solid: #f2f2f4;
-  --anwyn-dock-badge: #ff3b30;
+@layer base {
+  :where(.anwyn-dock) {
+    --anwyn-dock-colour: #1d1d1f;
+    --anwyn-dock-ink: #1d1d1f;
+    --anwyn-dock-bed: rgb(246 246 248 / 0.42);
+    --anwyn-dock-rim: rgb(255 255 255 / 0.55);
+    --anwyn-dock-edge: rgb(0 0 0 / 0.12);
+    --anwyn-dock-tile: #fff;
+    --anwyn-dock-pill: rgb(246 246 248 / 0.78);
+    --anwyn-dock-solid: #f2f2f4;
+    --anwyn-dock-badge: #ff3b30;
 
-  @variant anwyn-dark {
-    --anwyn-dock-colour: #f5f5f7;
-    --anwyn-dock-ink: #f5f5f7;
-    --anwyn-dock-bed: rgb(40 40 44 / 0.42);
-    --anwyn-dock-rim: rgb(255 255 255 / 0.22);
-    --anwyn-dock-edge: rgb(0 0 0 / 0.45);
-    --anwyn-dock-tile: #2c2c2e;
-    --anwyn-dock-pill: rgb(44 44 48 / 0.78);
-    --anwyn-dock-solid: #2c2c2e;
+    @variant anwyn-dark {
+      --anwyn-dock-colour: #f5f5f7;
+      --anwyn-dock-ink: #f5f5f7;
+      --anwyn-dock-bed: rgb(40 40 44 / 0.42);
+      --anwyn-dock-rim: rgb(255 255 255 / 0.22);
+      --anwyn-dock-edge: rgb(0 0 0 / 0.45);
+      --anwyn-dock-tile: #2c2c2e;
+      --anwyn-dock-pill: rgb(44 44 48 / 0.78);
+      --anwyn-dock-solid: #2c2c2e;
+    }
   }
 }
 @layer base {

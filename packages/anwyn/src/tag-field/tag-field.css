@@ -9,24 +9,26 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-tag) {
-  --anwyn-tag-colour: #262421;
-  --anwyn-tag-quiet: #6a665e;
-  --anwyn-tag-bed: rgb(38 36 33 / 0.065);
-  --anwyn-tag-fill: rgb(38 36 33 / 0.1);
-  --anwyn-tag-edge: rgb(38 36 33 / 0.16);
-  --anwyn-tag-paper: #fbfaf6;
-  --anwyn-tag-error: #a8452f;
-  --anwyn-tag-radius: 0.875em;
+@layer base {
+  :where(.anwyn-tag) {
+    --anwyn-tag-colour: #262421;
+    --anwyn-tag-quiet: #6a665e;
+    --anwyn-tag-bed: rgb(38 36 33 / 0.065);
+    --anwyn-tag-fill: rgb(38 36 33 / 0.1);
+    --anwyn-tag-edge: rgb(38 36 33 / 0.16);
+    --anwyn-tag-paper: #fbfaf6;
+    --anwyn-tag-error: #a8452f;
+    --anwyn-tag-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-tag-colour: #eae7df;
-    --anwyn-tag-quiet: #a19d94;
-    --anwyn-tag-bed: rgb(234 231 223 / 0.09);
-    --anwyn-tag-fill: rgb(234 231 223 / 0.14);
-    --anwyn-tag-edge: rgb(234 231 223 / 0.2);
-    --anwyn-tag-paper: #262421;
-    --anwyn-tag-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-tag-colour: #eae7df;
+      --anwyn-tag-quiet: #a19d94;
+      --anwyn-tag-bed: rgb(234 231 223 / 0.09);
+      --anwyn-tag-fill: rgb(234 231 223 / 0.14);
+      --anwyn-tag-edge: rgb(234 231 223 / 0.2);
+      --anwyn-tag-paper: #262421;
+      --anwyn-tag-error: #e08a72;
+    }
   }
 }
 @layer base {

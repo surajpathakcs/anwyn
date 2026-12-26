@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-markdown) {
-  --anwyn-markdown-colour: #262421;
-  --anwyn-markdown-quiet: #6a665e;
-  --anwyn-markdown-line: rgb(38 36 33 / 0.14);
-  --anwyn-markdown-bed: rgb(38 36 33 / 0.055);
-  --anwyn-markdown-string: #55682f;
-  --anwyn-markdown-gap: 1em;
-  --anwyn-markdown-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+@layer base {
+  :where(.anwyn-markdown) {
+    --anwyn-markdown-colour: #262421;
+    --anwyn-markdown-quiet: #6a665e;
+    --anwyn-markdown-line: rgb(38 36 33 / 0.14);
+    --anwyn-markdown-bed: rgb(38 36 33 / 0.055);
+    --anwyn-markdown-string: #55682f;
+    --anwyn-markdown-gap: 1em;
+    --anwyn-markdown-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
-  @variant anwyn-dark {
-    --anwyn-markdown-colour: #eae7df;
-    --anwyn-markdown-quiet: #a19d94;
-    --anwyn-markdown-line: rgb(234 231 223 / 0.16);
-    --anwyn-markdown-bed: rgb(234 231 223 / 0.08);
-    --anwyn-markdown-string: #b3c48b;
+    @variant anwyn-dark {
+      --anwyn-markdown-colour: #eae7df;
+      --anwyn-markdown-quiet: #a19d94;
+      --anwyn-markdown-line: rgb(234 231 223 / 0.16);
+      --anwyn-markdown-bed: rgb(234 231 223 / 0.08);
+      --anwyn-markdown-string: #b3c48b;
+    }
   }
 }
 @layer base {

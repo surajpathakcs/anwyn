@@ -14,27 +14,29 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-toggles, .anwyn-toggle) {
-  --anwyn-toggle-colour: #262421;
-  --anwyn-toggle-ink: #fbfaf6;
-  --anwyn-toggle-quiet: #6a665e;
-  --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
-  --anwyn-toggle-edge: rgb(38 36 33 / 0.16);
-  --anwyn-toggle-error: #a8452f;
-  --anwyn-toggle-radius: 0.5625em;
+@layer base {
+  :where(.anwyn-toggles, .anwyn-toggle) {
+    --anwyn-toggle-colour: #262421;
+    --anwyn-toggle-ink: #fbfaf6;
+    --anwyn-toggle-quiet: #6a665e;
+    --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
+    --anwyn-toggle-edge: rgb(38 36 33 / 0.16);
+    --anwyn-toggle-error: #a8452f;
+    --anwyn-toggle-radius: 0.5625em;
 
-  @variant anwyn-dark {
-    --anwyn-toggle-colour: #eae7df;
-    --anwyn-toggle-ink: #1b1a17;
-    --anwyn-toggle-quiet: #a19d94;
-    --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
-    --anwyn-toggle-edge: rgb(234 231 223 / 0.2);
-    --anwyn-toggle-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-toggle-colour: #eae7df;
+      --anwyn-toggle-ink: #1b1a17;
+      --anwyn-toggle-quiet: #a19d94;
+      --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
+      --anwyn-toggle-edge: rgb(234 231 223 / 0.2);
+      --anwyn-toggle-error: #e08a72;
+    }
   }
-}
-/* The corners of Input, in the smaller words of the options. */
-:where(.anwyn-toggles[data-anwyn-kind="field"]) {
-  --anwyn-toggle-radius: calc(0.9333em - 3px);
+  /* The corners of Input, in the smaller words of the options. */
+  :where(.anwyn-toggles[data-anwyn-kind="field"]) {
+    --anwyn-toggle-radius: calc(0.9333em - 3px);
+  }
 }
 @layer base {
   .anwyn-toggles[data-anwyn-kind="bed"],

@@ -4,23 +4,25 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-globe) {
-  --anwyn-globe-size: 34rem;
-  --anwyn-globe-pin: #fffdf8;
-  --anwyn-globe-lamp: #ffdfae;
-  --anwyn-globe-route: #fffaf0;
-  --anwyn-globe-surface: #fbfaf7;
-  --anwyn-globe-ink: #2b2a27;
-  --anwyn-globe-muted: #66635c;
-  --anwyn-globe-line: rgb(43 42 39 / 0.12);
-  --anwyn-globe-accent: #a3602a;
-  --anwyn-globe-ring: currentColor;
-  @variant anwyn-dark {
-    --anwyn-globe-surface: #23221f;
-    --anwyn-globe-ink: #f0eee8;
-    --anwyn-globe-muted: #aaa69c;
-    --anwyn-globe-line: rgb(240 238 232 / 0.14);
-    --anwyn-globe-accent: #e8a264;
+@layer base {
+  :where(.anwyn-globe) {
+    --anwyn-globe-size: 34rem;
+    --anwyn-globe-pin: #fffdf8;
+    --anwyn-globe-lamp: #ffdfae;
+    --anwyn-globe-route: #fffaf0;
+    --anwyn-globe-surface: #fbfaf7;
+    --anwyn-globe-ink: #2b2a27;
+    --anwyn-globe-muted: #66635c;
+    --anwyn-globe-line: rgb(43 42 39 / 0.12);
+    --anwyn-globe-accent: #a3602a;
+    --anwyn-globe-ring: currentColor;
+    @variant anwyn-dark {
+      --anwyn-globe-surface: #23221f;
+      --anwyn-globe-ink: #f0eee8;
+      --anwyn-globe-muted: #aaa69c;
+      --anwyn-globe-line: rgb(240 238 232 / 0.14);
+      --anwyn-globe-accent: #e8a264;
+    }
   }
 }
 

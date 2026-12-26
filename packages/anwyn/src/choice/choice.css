@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
-  --anwyn-choice-colour: #262421;
-  --anwyn-choice-ink: #fbfaf6;
-  --anwyn-choice-quiet: #6a665e;
-  --anwyn-choice-bed: rgb(38 36 33 / 0.065);
-  --anwyn-choice-edge: rgb(38 36 33 / 0.22);
-  --anwyn-choice-error: #a8452f;
-  --anwyn-choice-radius: 1em;
+@layer base {
+  :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
+    --anwyn-choice-colour: #262421;
+    --anwyn-choice-ink: #fbfaf6;
+    --anwyn-choice-quiet: #6a665e;
+    --anwyn-choice-bed: rgb(38 36 33 / 0.065);
+    --anwyn-choice-edge: rgb(38 36 33 / 0.22);
+    --anwyn-choice-error: #a8452f;
+    --anwyn-choice-radius: 1em;
 
-  @variant anwyn-dark {
-    --anwyn-choice-colour: #eae7df;
-    --anwyn-choice-ink: #1b1a17;
-    --anwyn-choice-quiet: #a19d94;
-    --anwyn-choice-bed: rgb(234 231 223 / 0.09);
-    --anwyn-choice-edge: rgb(234 231 223 / 0.26);
-    --anwyn-choice-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-choice-colour: #eae7df;
+      --anwyn-choice-ink: #1b1a17;
+      --anwyn-choice-quiet: #a19d94;
+      --anwyn-choice-bed: rgb(234 231 223 / 0.09);
+      --anwyn-choice-edge: rgb(234 231 223 / 0.26);
+      --anwyn-choice-error: #e08a72;
+    }
   }
 }
 @layer base {

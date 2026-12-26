@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-bento) {
-  --anwyn-bento-row: 12.5rem;
-  --anwyn-bento-gap: 0.75rem;
-  --anwyn-bento-radius: 1.5rem;
-  --anwyn-bento-card: #f1efeb;
-  --anwyn-bento-ink: #1f1e1b;
-  --anwyn-bento-quiet: #67635b;
-  --anwyn-bento-edge: rgb(31 30 27 / 0.07);
-  --anwyn-bento-light: rgb(60 50 30 / 0.5);
+@layer base {
+  :where(.anwyn-bento) {
+    --anwyn-bento-row: 12.5rem;
+    --anwyn-bento-gap: 0.75rem;
+    --anwyn-bento-radius: 1.5rem;
+    --anwyn-bento-card: #f1efeb;
+    --anwyn-bento-ink: #1f1e1b;
+    --anwyn-bento-quiet: #67635b;
+    --anwyn-bento-edge: rgb(31 30 27 / 0.07);
+    --anwyn-bento-light: rgb(60 50 30 / 0.5);
 
-  @variant anwyn-dark {
-    --anwyn-bento-card: #1a1a18;
-    --anwyn-bento-ink: #ecebe8;
-    --anwyn-bento-quiet: #a19e96;
-    --anwyn-bento-edge: rgb(255 255 255 / 0.08);
-    --anwyn-bento-light: rgb(255 248 230 / 0.75);
+    @variant anwyn-dark {
+      --anwyn-bento-card: #1a1a18;
+      --anwyn-bento-ink: #ecebe8;
+      --anwyn-bento-quiet: #a19e96;
+      --anwyn-bento-edge: rgb(255 255 255 / 0.08);
+      --anwyn-bento-light: rgb(255 248 230 / 0.75);
+    }
   }
 }
 

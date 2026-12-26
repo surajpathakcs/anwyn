@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-navbar) {
-  --anwyn-navbar-colour: #262421;
-  --anwyn-navbar-ink: #fbfaf6;
-  --anwyn-navbar-quiet: #6a665e;
-  --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
-  --anwyn-navbar-line: rgb(38 36 33 / 0.1);
-  --anwyn-navbar-ground: #fbfaf6;
-  --anwyn-navbar-frost: rgb(251 250 246 / 0.76);
-  --anwyn-navbar-sheet: #fefdfa;
+@layer base {
+  :where(.anwyn-navbar) {
+    --anwyn-navbar-colour: #262421;
+    --anwyn-navbar-ink: #fbfaf6;
+    --anwyn-navbar-quiet: #6a665e;
+    --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
+    --anwyn-navbar-line: rgb(38 36 33 / 0.1);
+    --anwyn-navbar-ground: #fbfaf6;
+    --anwyn-navbar-frost: rgb(251 250 246 / 0.76);
+    --anwyn-navbar-sheet: #fefdfa;
 
-  @variant anwyn-dark {
-    --anwyn-navbar-colour: #eae7df;
-    --anwyn-navbar-ink: #1b1a17;
-    --anwyn-navbar-quiet: #a19d94;
-    --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
-    --anwyn-navbar-line: rgb(234 231 223 / 0.12);
-    --anwyn-navbar-ground: #1b1a17;
-    --anwyn-navbar-frost: rgb(27 26 23 / 0.76);
-    --anwyn-navbar-sheet: #25241f;
+    @variant anwyn-dark {
+      --anwyn-navbar-colour: #eae7df;
+      --anwyn-navbar-ink: #1b1a17;
+      --anwyn-navbar-quiet: #a19d94;
+      --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
+      --anwyn-navbar-line: rgb(234 231 223 / 0.12);
+      --anwyn-navbar-ground: #1b1a17;
+      --anwyn-navbar-frost: rgb(27 26 23 / 0.76);
+      --anwyn-navbar-sheet: #25241f;
+    }
   }
 }
 @layer base {

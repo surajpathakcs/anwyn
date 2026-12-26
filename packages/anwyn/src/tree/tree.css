@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-tree) {
-  --anwyn-tree-colour: #262421;
-  --anwyn-tree-quiet: #6a665e;
-  --anwyn-tree-bed: rgb(38 36 33 / 0.085);
-  --anwyn-tree-hover: rgb(38 36 33 / 0.045);
-  --anwyn-tree-line: rgb(38 36 33 / 0.14);
-  --anwyn-tree-row: 2em;
-  /* Shrinks in a narrow place, so that deep trees still fit. */
-  --anwyn-tree-indent: clamp(0.6em, 4cqi, 1.25em);
+@layer base {
+  :where(.anwyn-tree) {
+    --anwyn-tree-colour: #262421;
+    --anwyn-tree-quiet: #6a665e;
+    --anwyn-tree-bed: rgb(38 36 33 / 0.085);
+    --anwyn-tree-hover: rgb(38 36 33 / 0.045);
+    --anwyn-tree-line: rgb(38 36 33 / 0.14);
+    --anwyn-tree-row: 2em;
+    /* Shrinks in a narrow place, so that deep trees still fit. */
+    --anwyn-tree-indent: clamp(0.6em, 4cqi, 1.25em);
 
-  @variant anwyn-dark {
-    --anwyn-tree-colour: #eae7df;
-    --anwyn-tree-quiet: #a19d94;
-    --anwyn-tree-bed: rgb(234 231 223 / 0.11);
-    --anwyn-tree-hover: rgb(234 231 223 / 0.06);
-    --anwyn-tree-line: rgb(234 231 223 / 0.16);
+    @variant anwyn-dark {
+      --anwyn-tree-colour: #eae7df;
+      --anwyn-tree-quiet: #a19d94;
+      --anwyn-tree-bed: rgb(234 231 223 / 0.11);
+      --anwyn-tree-hover: rgb(234 231 223 / 0.06);
+      --anwyn-tree-line: rgb(234 231 223 / 0.16);
+    }
   }
 }
 @layer base {
@@ -255,9 +257,11 @@ li[aria-expanded="true"] > .anwyn-tree-row .anwyn-tree-front {
   box-shadow: inset 0 0 0 1px var(--anwyn-tree-quiet);
 }
 
-@media (pointer: coarse) {
-  :where(.anwyn-tree) {
-    --anwyn-tree-row: max(44px, 2em);
+@layer base {
+  @media (pointer: coarse) {
+    :where(.anwyn-tree) {
+      --anwyn-tree-row: max(44px, 2em);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

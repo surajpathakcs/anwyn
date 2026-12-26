@@ -7,20 +7,22 @@
   initial-value: 0;
 }
 
-:where(.anwyn-rating) {
-  --anwyn-rating-colour: #262421;
-  --anwyn-rating-quiet: #6a665e;
-  --anwyn-rating-edge: #8c867b;
-  --anwyn-rating-fill: #b07a2c;
-  --anwyn-rating-error: #a8452f;
-  --anwyn-rating-size: 1.75em;
+@layer base {
+  :where(.anwyn-rating) {
+    --anwyn-rating-colour: #262421;
+    --anwyn-rating-quiet: #6a665e;
+    --anwyn-rating-edge: #8c867b;
+    --anwyn-rating-fill: #b07a2c;
+    --anwyn-rating-error: #a8452f;
+    --anwyn-rating-size: 1.75em;
 
-  @variant anwyn-dark {
-    --anwyn-rating-colour: #eae7df;
-    --anwyn-rating-quiet: #a19d94;
-    --anwyn-rating-edge: #7f7a70;
-    --anwyn-rating-fill: #d9ab62;
-    --anwyn-rating-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-rating-colour: #eae7df;
+      --anwyn-rating-quiet: #a19d94;
+      --anwyn-rating-edge: #7f7a70;
+      --anwyn-rating-fill: #d9ab62;
+      --anwyn-rating-error: #e08a72;
+    }
   }
 }
 @layer base {

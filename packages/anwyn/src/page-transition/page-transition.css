@@ -1,11 +1,13 @@
-/*
+@layer base {
+  /*
  * The pictures of the two pages belong to the document, not to any element, so the colours and timing are set on :root.
  */
-:where(:root) {
-  --anwyn-page-colour: #22332a;
-  --anwyn-page-ink: #f4f0e4;
-  --anwyn-page-time: 950ms;
-  --anwyn-page-ease: cubic-bezier(0.76, 0, 0.16, 1);
+  :where(:root) {
+    --anwyn-page-colour: #22332a;
+    --anwyn-page-ink: #f4f0e4;
+    --anwyn-page-time: 950ms;
+    --anwyn-page-ease: cubic-bezier(0.76, 0, 0.16, 1);
+  }
 }
 .anwyn-page {
   display: contents;

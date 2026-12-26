@@ -1,10 +1,12 @@
-:where(.anwyn-compare) {
-  --anwyn-compare-line: #fffdf8;
-  --anwyn-compare-glass: rgb(255 253 248 / 0.74);
-  --anwyn-compare-ink: #262421;
-  --anwyn-compare-label: #fbfaf6;
-  --anwyn-compare-label-bed: rgb(28 27 24 / 0.66);
-  --anwyn-compare-ring: currentColor;
+@layer base {
+  :where(.anwyn-compare) {
+    --anwyn-compare-line: #fffdf8;
+    --anwyn-compare-glass: rgb(255 253 248 / 0.74);
+    --anwyn-compare-ink: #262421;
+    --anwyn-compare-label: #fbfaf6;
+    --anwyn-compare-label-bed: rgb(28 27 24 / 0.66);
+    --anwyn-compare-ring: currentColor;
+  }
 }
 @layer base {
   .anwyn-compare {

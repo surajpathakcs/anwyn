@@ -1,39 +1,42 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-stat, .anwyn-stat-group) {
-  --anwyn-stat-ground: #fbfaf6;
-  --anwyn-stat-edge: rgb(38 36 33 / 0.1);
-  --anwyn-stat-colour: #262421;
-  --anwyn-stat-muted: #67635a;
-  --anwyn-stat-good: #2f5a3f;
-  --anwyn-stat-bad: #943a25;
+@layer base {
+  :where(.anwyn-stat, .anwyn-stat-group) {
+    --anwyn-stat-least: 13rem;
+    --anwyn-stat-ground: #fbfaf6;
+    --anwyn-stat-edge: rgb(38 36 33 / 0.1);
+    --anwyn-stat-colour: #262421;
+    --anwyn-stat-muted: #67635a;
+    --anwyn-stat-good: #2f5a3f;
+    --anwyn-stat-bad: #943a25;
 
-  @variant anwyn-dark {
-    --anwyn-stat-ground: #232220;
-    --anwyn-stat-edge: rgb(234 231 223 / 0.1);
-    --anwyn-stat-colour: #eae7df;
-    --anwyn-stat-muted: #a7a296;
-    --anwyn-stat-good: #9accab;
-    --anwyn-stat-bad: #efa48f;
+    @variant anwyn-dark {
+      --anwyn-stat-ground: #232220;
+      --anwyn-stat-edge: rgb(234 231 223 / 0.1);
+      --anwyn-stat-colour: #eae7df;
+      --anwyn-stat-muted: #a7a296;
+      --anwyn-stat-good: #9accab;
+      --anwyn-stat-bad: #efa48f;
+    }
   }
-}
-/* In a group, one ground and one palette: what's set on the group holds for all. */
-:where(.anwyn-stat-group .anwyn-stat[data-anwyn-theme="auto"]) {
-  --anwyn-stat-ground: inherit;
-  --anwyn-stat-edge: inherit;
-  --anwyn-stat-colour: inherit;
-  --anwyn-stat-muted: inherit;
-  --anwyn-stat-good: inherit;
-  --anwyn-stat-bad: inherit;
-}
-:where(.anwyn-stat) {
-  --anwyn-stat-tone: var(--anwyn-stat-muted);
-}
-:where(.anwyn-stat[data-anwyn-tone="good"]) {
-  --anwyn-stat-tone: var(--anwyn-stat-good);
-}
-:where(.anwyn-stat[data-anwyn-tone="bad"]) {
-  --anwyn-stat-tone: var(--anwyn-stat-bad);
+  /* In a group, one ground and one palette: what's set on the group holds for all. */
+  :where(.anwyn-stat-group .anwyn-stat[data-anwyn-theme="auto"]) {
+    --anwyn-stat-ground: inherit;
+    --anwyn-stat-edge: inherit;
+    --anwyn-stat-colour: inherit;
+    --anwyn-stat-muted: inherit;
+    --anwyn-stat-good: inherit;
+    --anwyn-stat-bad: inherit;
+  }
+  :where(.anwyn-stat) {
+    --anwyn-stat-tone: var(--anwyn-stat-muted);
+  }
+  :where(.anwyn-stat[data-anwyn-tone="good"]) {
+    --anwyn-stat-tone: var(--anwyn-stat-good);
+  }
+  :where(.anwyn-stat[data-anwyn-tone="bad"]) {
+    --anwyn-stat-tone: var(--anwyn-stat-bad);
+  }
 }
 
 @layer base {
@@ -62,7 +65,7 @@
 /* Each draws a line above it and before it; the outermost are pushed out of sight. */
 .anwyn-stat-group > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--anwyn-stat-least), 100%), 1fr));
   margin-block-start: -1px;
   margin-inline-start: -1px;
 }

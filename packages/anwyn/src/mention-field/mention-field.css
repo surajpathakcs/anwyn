@@ -9,24 +9,26 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-mention) {
-  --anwyn-mention-colour: #262421;
-  --anwyn-mention-quiet: #6a665e;
-  --anwyn-mention-bed: rgb(38 36 33 / 0.065);
-  --anwyn-mention-fill: rgb(38 36 33 / 0.12);
-  --anwyn-mention-edge: rgb(38 36 33 / 0.16);
-  --anwyn-mention-paper: #fbfaf6;
-  --anwyn-mention-error: #a8452f;
-  --anwyn-mention-radius: 0.875em;
+@layer base {
+  :where(.anwyn-mention) {
+    --anwyn-mention-colour: #262421;
+    --anwyn-mention-quiet: #6a665e;
+    --anwyn-mention-bed: rgb(38 36 33 / 0.065);
+    --anwyn-mention-fill: rgb(38 36 33 / 0.12);
+    --anwyn-mention-edge: rgb(38 36 33 / 0.16);
+    --anwyn-mention-paper: #fbfaf6;
+    --anwyn-mention-error: #a8452f;
+    --anwyn-mention-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-mention-colour: #eae7df;
-    --anwyn-mention-quiet: #a19d94;
-    --anwyn-mention-bed: rgb(234 231 223 / 0.09);
-    --anwyn-mention-fill: rgb(234 231 223 / 0.17);
-    --anwyn-mention-edge: rgb(234 231 223 / 0.2);
-    --anwyn-mention-paper: #262421;
-    --anwyn-mention-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-mention-colour: #eae7df;
+      --anwyn-mention-quiet: #a19d94;
+      --anwyn-mention-bed: rgb(234 231 223 / 0.09);
+      --anwyn-mention-fill: rgb(234 231 223 / 0.17);
+      --anwyn-mention-edge: rgb(234 231 223 / 0.2);
+      --anwyn-mention-paper: #262421;
+      --anwyn-mention-error: #e08a72;
+    }
   }
 }
 @layer base {

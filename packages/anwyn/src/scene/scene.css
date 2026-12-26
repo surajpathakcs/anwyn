@@ -1,10 +1,12 @@
-:where(.anwyn-scene) {
-  --anwyn-scene-off: #060607;
-  --anwyn-scene-backlight: #1b1d20;
-  --anwyn-scene-sheen: 0.055;
-  --anwyn-scene-button: rgb(20 20 21 / 0.72);
-  --anwyn-scene-button-ink: #fbfaf6;
-  --anwyn-scene-ring: #fbfaf6;
+@layer base {
+  :where(.anwyn-scene) {
+    --anwyn-scene-off: #060607;
+    --anwyn-scene-backlight: #1b1d20;
+    --anwyn-scene-sheen: 0.055;
+    --anwyn-scene-button: rgb(20 20 21 / 0.72);
+    --anwyn-scene-button-ink: #fbfaf6;
+    --anwyn-scene-ring: #fbfaf6;
+  }
 }
 @layer base {
   .anwyn-scene {

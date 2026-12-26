@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sortable) {
-  --anwyn-sortable-gap: 0.5rem;
-  --anwyn-sortable-radius: 1.1rem;
-  --anwyn-sortable-card: #ffffff;
-  --anwyn-sortable-ink: #1f1e1b;
-  --anwyn-sortable-quiet: #7d786f;
-  --anwyn-sortable-edge: rgb(31 30 27 / 0.09);
-  --anwyn-sortable-shade: rgb(40 32 20 / 0.24);
+@layer base {
+  :where(.anwyn-sortable) {
+    --anwyn-sortable-gap: 0.5rem;
+    --anwyn-sortable-radius: 1.1rem;
+    --anwyn-sortable-card: #ffffff;
+    --anwyn-sortable-ink: #1f1e1b;
+    --anwyn-sortable-quiet: #7d786f;
+    --anwyn-sortable-edge: rgb(31 30 27 / 0.09);
+    --anwyn-sortable-shade: rgb(40 32 20 / 0.24);
 
-  @variant anwyn-dark {
-    --anwyn-sortable-card: #1d1d1b;
-    --anwyn-sortable-ink: #ecebe8;
-    --anwyn-sortable-quiet: #98948b;
-    --anwyn-sortable-edge: rgb(255 255 255 / 0.1);
-    --anwyn-sortable-shade: rgb(0 0 0 / 0.7);
+    @variant anwyn-dark {
+      --anwyn-sortable-card: #1d1d1b;
+      --anwyn-sortable-ink: #ecebe8;
+      --anwyn-sortable-quiet: #98948b;
+      --anwyn-sortable-edge: rgb(255 255 255 / 0.1);
+      --anwyn-sortable-shade: rgb(0 0 0 / 0.7);
+    }
   }
 }
 

@@ -5,10 +5,12 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-lit) {
-  --anwyn-lit-dim: 0.16;
-  @variant anwyn-dark {
-    --anwyn-lit-dim: 0.22;
+@layer base {
+  :where(.anwyn-lit) {
+    --anwyn-lit-dim: 0.16;
+    @variant anwyn-dark {
+      --anwyn-lit-dim: 0.22;
+    }
   }
 }
 

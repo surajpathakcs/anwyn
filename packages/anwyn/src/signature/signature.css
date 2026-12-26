@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-signature) {
-  --anwyn-signature-colour: #262421;
-  --anwyn-signature-quiet: #6a665e;
-  --anwyn-signature-bed: rgb(38 36 33 / 0.065);
-  --anwyn-signature-edge: rgb(38 36 33 / 0.16);
-  --anwyn-signature-error: #a8452f;
-  --anwyn-signature-radius: 0.875em;
-  --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
+@layer base {
+  :where(.anwyn-signature) {
+    --anwyn-signature-colour: #262421;
+    --anwyn-signature-quiet: #6a665e;
+    --anwyn-signature-bed: rgb(38 36 33 / 0.065);
+    --anwyn-signature-edge: rgb(38 36 33 / 0.16);
+    --anwyn-signature-error: #a8452f;
+    --anwyn-signature-radius: 0.875em;
+    --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
 
-  @variant anwyn-dark {
-    --anwyn-signature-colour: #eae7df;
-    --anwyn-signature-quiet: #a19d94;
-    --anwyn-signature-bed: rgb(234 231 223 / 0.09);
-    --anwyn-signature-edge: rgb(234 231 223 / 0.2);
-    --anwyn-signature-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-signature-colour: #eae7df;
+      --anwyn-signature-quiet: #a19d94;
+      --anwyn-signature-bed: rgb(234 231 223 / 0.09);
+      --anwyn-signature-edge: rgb(234 231 223 / 0.2);
+      --anwyn-signature-error: #e08a72;
+    }
   }
 }
 @layer base {

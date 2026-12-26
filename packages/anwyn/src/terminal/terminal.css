@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-terminal) {
-  --anwyn-terminal-ground: #f8f4ea;
-  --anwyn-terminal-colour: #2b2822;
-  --anwyn-terminal-quiet: #6b6557;
-  --anwyn-terminal-accent: #5a6d31;
-  --anwyn-terminal-line: rgb(74 60 32 / 0.16);
-  --anwyn-terminal-shade: rgb(74 60 32 / 0.16);
-  --anwyn-terminal-light: rgb(255 255 255 / 0.9);
-  --anwyn-terminal-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --anwyn-terminal-radius: 0.75rem;
+@layer base {
+  :where(.anwyn-terminal) {
+    --anwyn-terminal-ground: #f8f4ea;
+    --anwyn-terminal-colour: #2b2822;
+    --anwyn-terminal-quiet: #6b6557;
+    --anwyn-terminal-accent: #5a6d31;
+    --anwyn-terminal-line: rgb(74 60 32 / 0.16);
+    --anwyn-terminal-shade: rgb(74 60 32 / 0.16);
+    --anwyn-terminal-light: rgb(255 255 255 / 0.9);
+    --anwyn-terminal-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --anwyn-terminal-radius: 0.75rem;
 
-  @variant anwyn-dark {
-    --anwyn-terminal-ground: #2b3032;
-    --anwyn-terminal-colour: #ecebe4;
-    --anwyn-terminal-quiet: #a9b0ae;
-    --anwyn-terminal-accent: #bccb95;
-    --anwyn-terminal-line: rgb(226 236 236 / 0.11);
-    --anwyn-terminal-shade: rgb(0 0 0 / 0.5);
-    --anwyn-terminal-light: rgb(255 255 255 / 0.1);
+    @variant anwyn-dark {
+      --anwyn-terminal-ground: #2b3032;
+      --anwyn-terminal-colour: #ecebe4;
+      --anwyn-terminal-quiet: #a9b0ae;
+      --anwyn-terminal-accent: #bccb95;
+      --anwyn-terminal-line: rgb(226 236 236 / 0.11);
+      --anwyn-terminal-shade: rgb(0 0 0 / 0.5);
+      --anwyn-terminal-light: rgb(255 255 255 / 0.1);
+    }
   }
 }
 @layer base {

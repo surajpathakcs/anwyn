@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 @import "./field.css";
 
-:where(.anwyn-color) {
-  --anwyn-color-ink: #262421;
-  --anwyn-color-quiet: #6a665e;
-  --anwyn-color-bed: rgb(38 36 33 / 0.065);
-  --anwyn-color-edge: rgb(38 36 33 / 0.16);
-  --anwyn-color-paper: #fdfcfa;
-  --anwyn-color-error: #a8452f;
-  --anwyn-color-success: #3f6b4f;
-  --anwyn-color-radius: 0.875em;
+@layer base {
+  :where(.anwyn-color) {
+    --anwyn-color-ink: #262421;
+    --anwyn-color-quiet: #6a665e;
+    --anwyn-color-bed: rgb(38 36 33 / 0.065);
+    --anwyn-color-edge: rgb(38 36 33 / 0.16);
+    --anwyn-color-paper: #fdfcfa;
+    --anwyn-color-error: #a8452f;
+    --anwyn-color-success: #3f6b4f;
+    --anwyn-color-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-color-ink: #eae7df;
-    --anwyn-color-quiet: #a19d94;
-    --anwyn-color-bed: rgb(234 231 223 / 0.09);
-    --anwyn-color-edge: rgb(234 231 223 / 0.2);
-    --anwyn-color-paper: #2a2926;
-    --anwyn-color-error: #e08a72;
-    --anwyn-color-success: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-color-ink: #eae7df;
+      --anwyn-color-quiet: #a19d94;
+      --anwyn-color-bed: rgb(234 231 223 / 0.09);
+      --anwyn-color-edge: rgb(234 231 223 / 0.2);
+      --anwyn-color-paper: #2a2926;
+      --anwyn-color-error: #e08a72;
+      --anwyn-color-success: #8fbf9c;
+    }
   }
 }
 @layer base {

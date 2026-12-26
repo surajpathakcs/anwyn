@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-embed, .anwyn-embed-cinema) {
-  /* Behind the picture until it's there. */
-  --anwyn-embed-ground: #dedad1;
-  --anwyn-embed-ink: #262421;
-  --anwyn-embed-ring: #262421;
-  --anwyn-embed-radius: 0.875rem;
-  /* Over the page while a film is open. */
-  --anwyn-embed-dark: rgb(13 12 11 / 0.94);
-  /* The title and the close button. */
-  --anwyn-embed-light: #fff;
+@layer base {
+  :where(.anwyn-embed, .anwyn-embed-cinema) {
+    /* Behind the picture until it's there. */
+    --anwyn-embed-ground: #dedad1;
+    --anwyn-embed-ink: #262421;
+    --anwyn-embed-ring: #262421;
+    --anwyn-embed-radius: 0.875rem;
+    /* Over the page while a film is open. */
+    --anwyn-embed-dark: rgb(13 12 11 / 0.94);
+    /* The title and the close button. */
+    --anwyn-embed-light: #fff;
 
-  @variant anwyn-dark {
-    --anwyn-embed-ground: #2a2824;
-    --anwyn-embed-ink: #eae7df;
-    --anwyn-embed-ring: #eae7df;
+    @variant anwyn-dark {
+      --anwyn-embed-ground: #2a2824;
+      --anwyn-embed-ink: #eae7df;
+      --anwyn-embed-ring: #eae7df;
+    }
   }
 }
 @layer base {

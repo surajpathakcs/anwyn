@@ -1,18 +1,20 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-empty) {
-  --anwyn-empty-colour: #262421;
-  --anwyn-empty-muted: #67635a;
-  --anwyn-empty-ink: #8d887c;
-  --anwyn-empty-card: #fbfaf6;
-  --anwyn-empty-accent: #5d8a69;
+@layer base {
+  :where(.anwyn-empty) {
+    --anwyn-empty-colour: #262421;
+    --anwyn-empty-muted: #67635a;
+    --anwyn-empty-ink: #8d887c;
+    --anwyn-empty-card: #fbfaf6;
+    --anwyn-empty-accent: #5d8a69;
 
-  @variant anwyn-dark {
-    --anwyn-empty-colour: #eae7df;
-    --anwyn-empty-muted: #a7a296;
-    --anwyn-empty-ink: #827e73;
-    --anwyn-empty-card: #252421;
-    --anwyn-empty-accent: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-empty-colour: #eae7df;
+      --anwyn-empty-muted: #a7a296;
+      --anwyn-empty-ink: #827e73;
+      --anwyn-empty-card: #252421;
+      --anwyn-empty-accent: #8fbf9c;
+    }
   }
 }
 @layer base {

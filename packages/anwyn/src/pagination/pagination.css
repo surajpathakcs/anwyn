@@ -1,17 +1,19 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-pages) {
-  --anwyn-pages-colour: #262421;
-  --anwyn-pages-ink: #fbfaf6;
-  --anwyn-pages-quiet: #6a665e;
-  --anwyn-pages-bed: rgb(38 36 33 / 0.065);
-  --anwyn-pages-radius: 0.72em;
+@layer base {
+  :where(.anwyn-pages) {
+    --anwyn-pages-colour: #262421;
+    --anwyn-pages-ink: #fbfaf6;
+    --anwyn-pages-quiet: #6a665e;
+    --anwyn-pages-bed: rgb(38 36 33 / 0.065);
+    --anwyn-pages-radius: 0.72em;
 
-  @variant anwyn-dark {
-    --anwyn-pages-colour: #eae7df;
-    --anwyn-pages-ink: #1b1a17;
-    --anwyn-pages-quiet: #a19d94;
-    --anwyn-pages-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-pages-colour: #eae7df;
+      --anwyn-pages-ink: #1b1a17;
+      --anwyn-pages-quiet: #a19d94;
+      --anwyn-pages-bed: rgb(234 231 223 / 0.09);
+    }
   }
 }
 @layer base {

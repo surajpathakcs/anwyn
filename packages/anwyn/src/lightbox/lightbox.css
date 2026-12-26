@@ -1,18 +1,20 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-lightbox, .anwyn-lightbox-viewer) {
-  --anwyn-lightbox-colour: #262421;
-  --anwyn-lightbox-quiet: #6a665e;
-  --anwyn-lightbox-paper: rgb(246 244 239 / 0.97);
-  --anwyn-lightbox-bed: rgb(38 36 33 / 0.065);
-  --anwyn-lightbox-gap: 0.5em;
-  --anwyn-lightbox-radius: 0.625em;
+@layer base {
+  :where(.anwyn-lightbox, .anwyn-lightbox-viewer) {
+    --anwyn-lightbox-colour: #262421;
+    --anwyn-lightbox-quiet: #6a665e;
+    --anwyn-lightbox-paper: rgb(246 244 239 / 0.97);
+    --anwyn-lightbox-bed: rgb(38 36 33 / 0.065);
+    --anwyn-lightbox-gap: 0.5em;
+    --anwyn-lightbox-radius: 0.625em;
 
-  @variant anwyn-dark {
-    --anwyn-lightbox-colour: #eae7df;
-    --anwyn-lightbox-quiet: #a19d94;
-    --anwyn-lightbox-paper: rgb(17 16 14 / 0.97);
-    --anwyn-lightbox-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-lightbox-colour: #eae7df;
+      --anwyn-lightbox-quiet: #a19d94;
+      --anwyn-lightbox-paper: rgb(17 16 14 / 0.97);
+      --anwyn-lightbox-bed: rgb(234 231 223 / 0.09);
+    }
   }
 }
 @layer base {

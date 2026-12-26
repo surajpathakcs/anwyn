@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-combobox) {
-  --anwyn-combobox-colour: #262421;
-  --anwyn-combobox-quiet: #6a665e;
-  --anwyn-combobox-bed: rgb(38 36 33 / 0.065);
-  --anwyn-combobox-tag: rgb(38 36 33 / 0.13);
-  --anwyn-combobox-edge: rgb(38 36 33 / 0.16);
-  --anwyn-combobox-paper: #fdfcfa;
-  --anwyn-combobox-error: #a8452f;
-  --anwyn-combobox-radius: 0.875em;
+@layer base {
+  :where(.anwyn-combobox) {
+    --anwyn-combobox-colour: #262421;
+    --anwyn-combobox-quiet: #6a665e;
+    --anwyn-combobox-bed: rgb(38 36 33 / 0.065);
+    --anwyn-combobox-tag: rgb(38 36 33 / 0.13);
+    --anwyn-combobox-edge: rgb(38 36 33 / 0.16);
+    --anwyn-combobox-paper: #fdfcfa;
+    --anwyn-combobox-error: #a8452f;
+    --anwyn-combobox-radius: 0.875em;
 
-  @variant anwyn-dark {
-    --anwyn-combobox-colour: #eae7df;
-    --anwyn-combobox-quiet: #a19d94;
-    --anwyn-combobox-bed: rgb(234 231 223 / 0.09);
-    --anwyn-combobox-tag: rgb(234 231 223 / 0.18);
-    --anwyn-combobox-edge: rgb(234 231 223 / 0.2);
-    --anwyn-combobox-paper: #2a2926;
-    --anwyn-combobox-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-combobox-colour: #eae7df;
+      --anwyn-combobox-quiet: #a19d94;
+      --anwyn-combobox-bed: rgb(234 231 223 / 0.09);
+      --anwyn-combobox-tag: rgb(234 231 223 / 0.18);
+      --anwyn-combobox-edge: rgb(234 231 223 / 0.2);
+      --anwyn-combobox-paper: #2a2926;
+      --anwyn-combobox-error: #e08a72;
+    }
   }
 }
 @layer base {

@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sources) {
-  --anwyn-sources-colour: #262421;
-  --anwyn-sources-quiet: #6a665e;
-  --anwyn-sources-bed: rgb(38 36 33 / 0.065);
-  --anwyn-sources-lit: #587050;
-  --anwyn-sources-lit-ink: #fbfaf6;
-  --anwyn-sources-paper: #fdfcfa;
-  --anwyn-sources-edge: rgb(38 36 33 / 0.09);
-  --anwyn-sources-width: 21rem;
+@layer base {
+  :where(.anwyn-sources) {
+    --anwyn-sources-colour: #262421;
+    --anwyn-sources-quiet: #6a665e;
+    --anwyn-sources-bed: rgb(38 36 33 / 0.065);
+    --anwyn-sources-lit: #587050;
+    --anwyn-sources-lit-ink: #fbfaf6;
+    --anwyn-sources-paper: #fdfcfa;
+    --anwyn-sources-edge: rgb(38 36 33 / 0.09);
+    --anwyn-sources-width: 21rem;
 
-  @variant anwyn-dark {
-    --anwyn-sources-colour: #eae7df;
-    --anwyn-sources-quiet: #a19d94;
-    --anwyn-sources-bed: rgb(234 231 223 / 0.11);
-    --anwyn-sources-lit: #9fb993;
-    --anwyn-sources-lit-ink: #1b1a17;
-    --anwyn-sources-paper: #2a2926;
-    --anwyn-sources-edge: rgb(234 231 223 / 0.13);
+    @variant anwyn-dark {
+      --anwyn-sources-colour: #eae7df;
+      --anwyn-sources-quiet: #a19d94;
+      --anwyn-sources-bed: rgb(234 231 223 / 0.11);
+      --anwyn-sources-lit: #9fb993;
+      --anwyn-sources-lit-ink: #1b1a17;
+      --anwyn-sources-paper: #2a2926;
+      --anwyn-sources-edge: rgb(234 231 223 / 0.13);
+    }
   }
 }
 @layer base {

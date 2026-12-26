@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-progress, .anwyn-steps) {
-  --anwyn-progress-colour: #262421;
-  --anwyn-progress-quiet: #6a665e;
-  --anwyn-progress-bed: rgb(38 36 33 / 0.065);
-  --anwyn-progress-light: rgb(255 255 255 / 0.3);
-  --anwyn-progress-good: #3f6b4f;
-  --anwyn-progress-error: #a8452f;
+@layer base {
+  :where(.anwyn-progress, .anwyn-steps) {
+    --anwyn-progress-colour: #262421;
+    --anwyn-progress-quiet: #6a665e;
+    --anwyn-progress-bed: rgb(38 36 33 / 0.065);
+    --anwyn-progress-light: rgb(255 255 255 / 0.3);
+    --anwyn-progress-good: #3f6b4f;
+    --anwyn-progress-error: #a8452f;
 
-  @variant anwyn-dark {
-    --anwyn-progress-colour: #eae7df;
-    --anwyn-progress-quiet: #a19d94;
-    --anwyn-progress-bed: rgb(234 231 223 / 0.09);
-    --anwyn-progress-light: rgb(255 255 255 / 0.7);
-    --anwyn-progress-good: #8fbf9c;
-    --anwyn-progress-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-progress-colour: #eae7df;
+      --anwyn-progress-quiet: #a19d94;
+      --anwyn-progress-bed: rgb(234 231 223 / 0.09);
+      --anwyn-progress-light: rgb(255 255 255 / 0.7);
+      --anwyn-progress-good: #8fbf9c;
+      --anwyn-progress-error: #e08a72;
+    }
   }
 }
 @layer base {

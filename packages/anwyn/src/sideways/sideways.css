@@ -1,19 +1,21 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sideways) {
-  --anwyn-sideways-colour: #262421;
-  --anwyn-sideways-line: rgb(38 36 33 / 0.14);
-  --anwyn-sideways-gap: 1.5rem;
-  --anwyn-sideways-pad: max(1.5rem, (100vw - 72rem) / 2);
-  --dir: 1;
+@layer base {
+  :where(.anwyn-sideways) {
+    --anwyn-sideways-colour: #262421;
+    --anwyn-sideways-line: rgb(38 36 33 / 0.14);
+    --anwyn-sideways-gap: 1.5rem;
+    --anwyn-sideways-pad: max(1.5rem, (100vw - 72rem) / 2);
+    --dir: 1;
 
-  @variant anwyn-dark {
-    --anwyn-sideways-colour: #eae7df;
-    --anwyn-sideways-line: rgb(234 231 223 / 0.18);
+    @variant anwyn-dark {
+      --anwyn-sideways-colour: #eae7df;
+      --anwyn-sideways-line: rgb(234 231 223 / 0.18);
+    }
   }
-}
-:where(.anwyn-sideways:dir(rtl)) {
-  --dir: -1;
+  :where(.anwyn-sideways:dir(rtl)) {
+    --dir: -1;
+  }
 }
 @layer base {
   .anwyn-sideways {

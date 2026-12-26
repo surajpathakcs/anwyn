@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-form) {
-  --anwyn-form-colour: #262421;
-  --anwyn-form-ink: #fbfaf6;
-  --anwyn-form-quiet: #6a665e;
-  --anwyn-form-bed: rgb(38 36 33 / 0.065);
-  --anwyn-form-error: #a8452f;
-  --anwyn-form-success: #3f6b4f;
-  --anwyn-form-gap: 1em;
+@layer base {
+  :where(.anwyn-form) {
+    --anwyn-form-colour: #262421;
+    --anwyn-form-ink: #fbfaf6;
+    --anwyn-form-quiet: #6a665e;
+    --anwyn-form-bed: rgb(38 36 33 / 0.065);
+    --anwyn-form-error: #a8452f;
+    --anwyn-form-success: #3f6b4f;
+    --anwyn-form-gap: 1em;
 
-  @variant anwyn-dark {
-    --anwyn-form-colour: #eae7df;
-    --anwyn-form-ink: #1b1a17;
-    --anwyn-form-quiet: #a19d94;
-    --anwyn-form-bed: rgb(234 231 223 / 0.09);
-    --anwyn-form-error: #e08a72;
-    --anwyn-form-success: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-form-colour: #eae7df;
+      --anwyn-form-ink: #1b1a17;
+      --anwyn-form-quiet: #a19d94;
+      --anwyn-form-bed: rgb(234 231 223 / 0.09);
+      --anwyn-form-error: #e08a72;
+      --anwyn-form-success: #8fbf9c;
+    }
   }
 }
 @layer base {
@@ -143,7 +145,7 @@
   margin: 0;
   padding: 0.25em 1.5em;
   border: 0;
-  border-radius: 100vmax;
+  border-radius: 0.72em;
   font: inherit;
   font-weight: 500;
   cursor: pointer;

@@ -12,35 +12,37 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-code) {
-  --anwyn-code-ground: transparent;
-  --anwyn-code-colour: #262421;
-  --anwyn-code-quiet: #6a665e;
-  --anwyn-code-line: rgb(38 36 33 / 0.12);
-  --anwyn-code-bed: rgb(38 36 33 / 0.065);
-  /* The one accent. Give the others below a colour of their own for more. */
-  --anwyn-code-string: #55682f;
-  --anwyn-code-removed: #9a4a36;
+@layer base {
+  :where(.anwyn-code) {
+    --anwyn-code-ground: transparent;
+    --anwyn-code-colour: #262421;
+    --anwyn-code-quiet: #6a665e;
+    --anwyn-code-line: rgb(38 36 33 / 0.12);
+    --anwyn-code-bed: rgb(38 36 33 / 0.065);
+    /* The one accent. Give the others below a colour of their own for more. */
+    --anwyn-code-string: #55682f;
+    --anwyn-code-removed: #9a4a36;
 
-  --anwyn-code-comment: var(--anwyn-code-quiet);
-  --anwyn-code-punctuation: var(--anwyn-code-quiet);
-  --anwyn-code-keyword: var(--anwyn-code-colour);
-  --anwyn-code-number: var(--anwyn-code-string);
-  --anwyn-code-function: var(--anwyn-code-colour);
-  --anwyn-code-tag: var(--anwyn-code-colour);
-  --anwyn-code-property: var(--anwyn-code-colour);
+    --anwyn-code-comment: var(--anwyn-code-quiet);
+    --anwyn-code-punctuation: var(--anwyn-code-quiet);
+    --anwyn-code-keyword: var(--anwyn-code-colour);
+    --anwyn-code-number: var(--anwyn-code-string);
+    --anwyn-code-function: var(--anwyn-code-colour);
+    --anwyn-code-tag: var(--anwyn-code-colour);
+    --anwyn-code-property: var(--anwyn-code-colour);
 
-  --anwyn-code-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --anwyn-code-radius: 0.875rem;
-  --anwyn-code-tab: 2;
+    --anwyn-code-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --anwyn-code-radius: 0.875rem;
+    --anwyn-code-tab: 2;
 
-  @variant anwyn-dark {
-    --anwyn-code-colour: #eae7df;
-    --anwyn-code-quiet: #a19d94;
-    --anwyn-code-line: rgb(234 231 223 / 0.14);
-    --anwyn-code-bed: rgb(234 231 223 / 0.09);
-    --anwyn-code-string: #b3c48b;
-    --anwyn-code-removed: #e0a08c;
+    @variant anwyn-dark {
+      --anwyn-code-colour: #eae7df;
+      --anwyn-code-quiet: #a19d94;
+      --anwyn-code-line: rgb(234 231 223 / 0.14);
+      --anwyn-code-bed: rgb(234 231 223 / 0.09);
+      --anwyn-code-string: #b3c48b;
+      --anwyn-code-removed: #e0a08c;
+    }
   }
 }
 @layer base {
