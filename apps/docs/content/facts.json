@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 845,
-    "server": 160,
-    "page": 751,
-    "browser": 485
+    "logic": 860,
+    "server": 161,
+    "page": 757,
+    "browser": 488
   },
   "pieces": {
     "accordion": {
@@ -69,16 +69,16 @@
       "tests": 11
     },
     "chat": {
-      "size": 5596,
-      "tests": 15
+      "size": 5887,
+      "tests": 11
     },
     "choice": {
       "size": 4729,
       "tests": 13
     },
     "code": {
-      "size": 11374,
-      "tests": 39
+      "size": 12909,
+      "tests": 23
     },
     "color-picker": {
       "size": 14138,
@@ -219,6 +219,10 @@
     "loader": {
       "size": 2423,
       "tests": 5
+    },
+    "markdown": {
+      "size": 14558,
+      "tests": 21
     },
     "marquee": {
       "size": 4669,

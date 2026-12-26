@@ -25,6 +25,7 @@ export type Slug =
   | "chart"
   | "upload"
   | "chat"
+  | "markdown"
   | "slider"
   | "choice"
   | "dock"
@@ -431,6 +432,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "chat",
     name: "Chat",
     blurb: "A conversation that writes itself in smoothly, and a box to answer from.",
+  },
+  {
+    slug: "markdown",
+    name: "Markdown",
+    blurb: "An AI's answer with its headings, lists, tables and code, while it is still being written.",
   },
   {
     slug: "slider",

@@ -160,6 +160,11 @@
       "import": "./dist/chat.js"
     },
     "./chat.css": "./dist/chat.css",
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./markdown.css": "./dist/markdown.css",
     "./slider": {
       "types": "./dist/slider.d.ts",
       "import": "./dist/slider.js"

@@ -1,4 +1,4 @@
-import type { CodeToken, CodeTokenKind } from "../types";
+import type { CodeToken, CodeTokenKind } from "./types";
 
 /** Colours `start` to `end`. Calls go forwards; whatever they skip stays plain. */
 export type Add = (start: number, end: number, kind?: CodeTokenKind) => void;

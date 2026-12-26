@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState, type ReactElement } from "react";
 import { createLoop, type Loop } from "../internal/loop";
 import { prefersReducedMotion, useReducedMotion } from "../internal/media";
-import { pace, ready, words } from "./flow";
+import { pace, ready, words } from "../internal/flow";
 
 // Memoised, so words already on screen are left alone.
 const Word = memo(function Word({ text }: { text: string }): ReactElement {

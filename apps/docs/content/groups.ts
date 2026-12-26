@@ -105,7 +105,7 @@ export const groups: readonly Group[] = [
     name: "AI and code",
     blurb: "A conversation, what the assistant did, and what it stands on.",
     face: "trace",
-    pieces: ["chat", "trace", "sources", "code", "terminal"],
+    pieces: ["chat", "markdown", "trace", "sources", "code", "terminal"],
   },
   {
     slug: "media",

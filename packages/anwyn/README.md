@@ -1401,6 +1401,19 @@ import "anwyn/chat.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/chat)
 
+### Markdown
+
+An AI's answer as it should look, also while it is still arriving: headings, lists, tables and coloured code. It never shows raw symbols, and an answer can't slip in a script or load a picture unless you allow it.
+
+```tsx
+import { Markdown } from "anwyn/markdown";
+import "anwyn/markdown.css";
+
+<Markdown text={answer} streaming={isStreaming} />;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/markdown)
+
 ### Slider
 
 One value, or a range with a histogram behind it.

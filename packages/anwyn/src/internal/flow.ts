@@ -24,3 +24,23 @@ export function pace(backlog: number, dt: number, carry: number): { count: numbe
   const count = Math.min(backlog, Math.floor(total));
   return { count, carry: count < backlog ? total - count : 0 };
 }
+
+/** How far into the text may be shown: a word that may still be half here waits for its end. */
+export function settled(text: string, done: boolean): number {
+  if (done) return text.length;
+  let at = text.length;
+  while (at > 0 && text.length - at < LONGEST && !/\s/.test(text[at - 1])) at--;
+  return text.length - at >= LONGEST ? text.length : at;
+}
+
+const NEXT = new RegExp(`\\s*\\S{1,${String(LONGEST)}}\\s*|\\s+`, "uy");
+
+/** Where `count` words after `from` end. */
+export function advance(text: string, from: number, count: number): number {
+  let at = from;
+  for (let i = 0; i < count && at < text.length; i++) {
+    NEXT.lastIndex = at;
+    at += NEXT.exec(text)?.[0].length ?? 1;
+  }
+  return at;
+}

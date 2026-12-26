@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { CodeLang, CodeToken } from "../types";
+import type { CodeLang, CodeToken } from "./types";
 import { langOf, scan, toLines } from "./index";
 
 /** Milliseconds of this process's own work, so a busy machine doesn't count. */
@@ -9,7 +9,25 @@ function stopwatch(): () => number {
   return () => process.cpuUsage(start).user / 1000;
 }
 
-const LANGS: CodeLang[] = ["tsx", "ts", "jsx", "js", "css", "html", "json", "bash", "diff", "text"];
+const LANGS: CodeLang[] = [
+  "tsx",
+  "ts",
+  "jsx",
+  "js",
+  "css",
+  "html",
+  "json",
+  "bash",
+  "diff",
+  "python",
+  "sql",
+  "yaml",
+  "go",
+  "rust",
+  "java",
+  "c",
+  "text",
+];
 
 const join = (lines: CodeToken[][]): string => lines.map((line) => line.map((token) => token.text).join("")).join("\n");
 
@@ -43,6 +61,48 @@ const NASTY = [
   "</",
   "${",
 ];
+
+describe("the languages from outside the web", () => {
+  it("colours Python", () => {
+    assert.deepEqual(coloured('def due(n: int) -> str:  # nights\n    return f"{n * 95.5}"', "python"), [
+      "keyword:def",
+      "function:due",
+      "comment:# nights",
+      "keyword:return",
+      'string:f"{n * 95.5}"',
+    ]);
+    assert.deepEqual(coloured('"""One\ntwo"""\nx = 1_000', "python"), [
+      'string:"""One',
+      'string:two"""',
+      "number:1_000",
+    ]);
+  });
+  it("colours SQL in either case", () => {
+    assert.deepEqual(coloured("SELECT count(*) from stays where room = 'Loft' -- all", "sql"), [
+      "keyword:SELECT",
+      "function:count",
+      "keyword:from",
+      "keyword:where",
+      "string:'Loft'",
+      "comment:-- all",
+    ]);
+  });
+  it("colours YAML's keys, and leaves an address whole", () => {
+    assert.deepEqual(coloured("url: https://a.b/c # home\n- on: true", "yaml"), [
+      "property:url",
+      "comment:# home",
+      "property:on",
+      "keyword:true",
+    ]);
+  });
+  it("tells a lifetime from a character in Rust", () => {
+    assert.deepEqual(coloured("fn a<'x>(c: &'x str) { let q = 'z'; }", "rust"), [
+      "keyword:fn",
+      "keyword:let",
+      "string:'z'",
+    ]);
+  });
+});
 
 describe("round trip", () => {
   const check = (source: string): void => {

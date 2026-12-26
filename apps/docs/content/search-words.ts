@@ -96,6 +96,8 @@ export const searchWords: Record<Slug, string> = {
   backdrop: "background aurora gradient shader animated hero sky stars water paper waves webgl",
   "data-grid": "spreadsheet excel table editable cells rows columns virtual paste sheet",
   editor: "rich text wysiwyg markdown bold italic link html content writing",
+  markdown:
+    "ai llm answer response streaming react-markdown streamdown gfm table code highlight openai claude vercel ai sdk",
   "data-table":
     "tanstack react-table datatable virtual infinite scroll pagination server search filter sort columns large rows",
   filters: "filter query facets search refine conditions builder",

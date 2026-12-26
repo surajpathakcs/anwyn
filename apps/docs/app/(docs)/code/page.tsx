@@ -65,8 +65,9 @@ import "anwyn/code.css";
 
       <h3 className={h3}>Other languages</h3>
       <p className={p}>
-        It knows TypeScript, JavaScript, JSX, CSS, HTML, JSON, shell and diffs. For any other, pass <C>tokens</C>: the
-        lines, each as a list of <C>{"{ text, kind }"}</C>, from Shiki or from your server.
+        It knows TypeScript, JavaScript, JSX, CSS, HTML, JSON, shell, diffs, Python, SQL, YAML, Go, Rust, Java and C.
+        For any other, pass <C>tokens</C>: the lines, each as a list of <C>{"{ text, kind }"}</C>, from Shiki or from
+        your server.
       </p>
 
       <h2 className={h2}>Props</h2>
@@ -82,7 +83,7 @@ import "anwyn/code.css";
             name: "lang",
             type: "CodeLang",
             default: "from name",
-            children: <>tsx, ts, jsx, js, css, html, json, bash, diff or text.</>,
+            children: <>tsx, ts, jsx, js, css, html, json, bash, diff, python, sql, yaml, go, rust, java, c or text.</>,
           },
           { name: "name", type: "string", optional: true, children: <>A file name above the code.</> },
           {

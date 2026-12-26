@@ -105,6 +105,7 @@ import { Stage as TableStage } from "./table.stage";
 import { Stage as ChartStage } from "./chart.stage";
 import { Stage as UploadStage } from "./upload.stage";
 import { Stage as ChatStage } from "./chat.stage";
+import { Stage as MarkdownStage } from "./markdown.stage";
 import { Stage as SliderStage } from "./slider.stage";
 import { Stage as ChoiceStage } from "./choice.stage";
 import { Stage as DockStage } from "./dock.stage";
@@ -299,6 +300,7 @@ const pieces = {
   chart: ChartStage,
   upload: UploadStage,
   chat: ChatStage,
+  markdown: MarkdownStage,
   slider: SliderStage,
   choice: ChoiceStage,
   dock: DockStage,

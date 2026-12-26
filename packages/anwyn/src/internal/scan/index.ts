@@ -1,6 +1,7 @@
-import type { CodeLang, CodeToken } from "../types";
+import type { CodeLang, CodeToken } from "./types";
 import { css } from "./css";
 import { json } from "./json";
+import { c, go, java, python, rust, sql, yaml } from "./others";
 import { markup } from "./markup";
 import { script } from "./script";
 import { shell } from "./shell";
@@ -26,6 +27,13 @@ const SCANNERS: Record<CodeLang, Scanner> = {
   json,
   bash: shell,
   diff,
+  python,
+  sql,
+  yaml,
+  go,
+  rust,
+  java,
+  c,
   text,
 };
 
@@ -39,7 +47,17 @@ const ENDINGS: readonly (readonly [CodeLang, string])[] = [
   ["json", "json jsonc webmanifest"],
   ["bash", "sh bash zsh"],
   ["diff", "diff patch"],
+  ["python", "py pyi"],
+  ["sql", "sql"],
+  ["yaml", "yaml yml toml"],
+  ["go", "go"],
+  ["rust", "rs"],
+  ["java", "java kt cs"],
+  ["c", "c h cc cpp hpp"],
 ];
+
+/** Whether it's a language this can colour. */
+export const isLang = (name: string): name is CodeLang => Object.hasOwn(SCANNERS, name);
 
 /** The language a file's ending points to, or plain text. */
 export function langOf(name: string | undefined): CodeLang {

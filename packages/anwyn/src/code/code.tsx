@@ -7,9 +7,9 @@ import { srOnly } from "../internal/sr-only";
 import { useEdges } from "../internal/use-edges";
 import { Copy, Files } from "./bar";
 import { parseFocus } from "./ranges";
-import { langOf, scan, toLines } from "./scan";
+import { isLang, langOf, scan, toLines } from "../internal/scan";
 import type { CodeFile, CodeLabels, CodeLang, CodeProps } from "./types";
-import { useCopy } from "./use-copy";
+import { useCopy } from "../internal/use-copy";
 import { useLines } from "./use-lines";
 import { useMoves } from "./use-moves";
 import { useScrolls } from "./use-scrolls";
@@ -22,24 +22,12 @@ const ENGLISH: CodeLabels = {
   less: "Show less",
   code: "Code",
 };
-const LANGS: ReadonlySet<string> = new Set<CodeLang>([
-  "tsx",
-  "ts",
-  "jsx",
-  "js",
-  "css",
-  "html",
-  "json",
-  "bash",
-  "diff",
-  "text",
-]);
-
 /** The language to colour a file in. */
 function langFor({ lang, name }: Partial<CodeFile>): CodeLang {
   if (lang === undefined) return langOf(name);
-  if (LANGS.has(lang)) return lang;
-  warnOnce(`code-lang-${lang}`, `Code doesn't know the language "${lang}". Pass \`tokens\` to colour it.`);
+  const asked: string = lang;
+  if (isLang(asked)) return asked;
+  warnOnce(`code-lang-${asked}`, `Code doesn't know the language "${asked}". Pass \`tokens\` to colour it.`);
   return "text";
 }
 
