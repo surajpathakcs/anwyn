@@ -13,6 +13,9 @@ const LABELS: DateLabels = {
   unavailable: "unavailable",
   from: "From",
   to: "To",
+  askFrom: "Choose the first day",
+  askTo: "Choose the last day",
+  clear: "Clear",
   nights: (least, most) =>
     most === Infinity
       ? `${String(least)} nights or more`

@@ -126,6 +126,122 @@ describe("date picker in a real browser", () => {
     await page.close();
   });
 
+  /** Opens Stay with a finished stay in it, 5 to 8 January, by its button. */
+  async function withStay(page: Page) {
+    await openHarness(page, server.url);
+    await mount(page, "date-picker");
+    const fields = page.getByRole("group", { name: "Stay" }).getByRole("textbox");
+    const open = async () => {
+      await opener(page, "Stay").click();
+      await page.getByRole("dialog").waitFor();
+      await untilStill(page);
+    };
+    await open();
+    await day(page, "5 January").click();
+    await day(page, "8 January").click();
+    await gone(page);
+    const stay = async () => [await fields.first().inputValue(), await fields.last().inputValue()];
+    return { open, stay, last: fields.last() };
+  }
+
+  it("a double click keeps the first day, and doesn't start again from the last", async () => {
+    const page = await browser.newPage();
+    const { open, stay } = await withStay(page);
+    await open();
+    await day(page, "11 January").dblclick();
+    assert.deepEqual(await stay(), ["11 Jan 2027", ""]);
+    await day(page, "14 January").dblclick();
+    await gone(page);
+    assert.deepEqual(await stay(), ["11 Jan 2027", "14 Jan 2027"]);
+    await page.close();
+  });
+
+  it("puts a finished stay back when it's left with only a new first day", async () => {
+    const page = await browser.newPage();
+    const { open, stay } = await withStay(page);
+    await open();
+    await day(page, "11 January").click();
+    await page.keyboard.press("Escape");
+    await gone(page);
+    assert.deepEqual(await stay(), ["5 Jan 2027", "8 Jan 2027"]);
+    await page.close();
+  });
+
+  it("starts a new stay from its button, whichever date was asked for before", async () => {
+    const page = await browser.newPage();
+    const { open, stay, last } = await withStay(page);
+    await last.click();
+    await page.getByRole("dialog").waitFor();
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await open();
+    await day(page, "11 January").click();
+    assert.deepEqual(await stay(), ["11 Jan 2027", ""]);
+    await page.close();
+  });
+
+  it("moves the first day alone, and says which it wants next", async () => {
+    const page = await browser.newPage();
+    const { stay } = await withStay(page);
+    await page.getByRole("group", { name: "Stay" }).getByRole("textbox").first().click();
+    await page.getByText("Choose the first day").waitFor();
+    await day(page, "4 January").click();
+    assert.deepEqual(await stay(), ["4 Jan 2027", "8 Jan 2027"]);
+    await page.getByText("Choose the last day").waitFor();
+    await page.getByRole("button", { name: "Clear" }).click();
+    assert.deepEqual(await stay(), ["", ""]);
+    await page.getByText("Choose the first day").waitFor();
+    await page.close();
+  });
+
+  it("chooses the day a hand slipped off, and a stay drawn from one day to another", async () => {
+    const page = await browser.newPage();
+    const { open, stay } = await withStay(page);
+    const from = async (date: string, by: number) => {
+      const box = await day(page, date).boundingBox();
+      assert.ok(box);
+      await page.mouse.move(box.x + box.width - 3, box.y + 12);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width - 3 + by, box.y + 12, { steps: 4 });
+      await page.mouse.up();
+      return box.width;
+    };
+    await open();
+    const width = await from("11 January", 8);
+    assert.deepEqual(await stay(), ["11 Jan 2027", ""]);
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await open();
+    await from("11 January", width * 3);
+    await gone(page);
+    assert.deepEqual(await stay(), ["11 Jan 2027", "14 Jan 2027"]);
+    await page.close();
+  });
+
+  it("takes a day pressed while the month is still sliding in", async () => {
+    const page = await browser.newPage();
+    await openHarness(page, server.url);
+    await mount(page, "date-picker");
+    await opener(page, "Sailing").click();
+    await page.getByRole("dialog").waitFor();
+    await untilStill(page);
+    const box = await day(page, "20 January").boundingBox();
+    assert.ok(box);
+    await page.getByRole("button", { name: "Next month" }).click();
+    await page.mouse.move(box.x + box.width / 2, box.y + 12);
+    await page.mouse.down();
+    const meant = await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x, y)?.closest("[data-anwyn-day]")?.getAttribute("data-anwyn-day"),
+      [box.x + box.width / 2, box.y + 12],
+    );
+    await page.mouse.up();
+    await gone(page);
+    const held = await page.getByRole("textbox", { name: "Sailing" }).inputValue();
+    assert.ok(meant?.startsWith("2027-02"));
+    assert.equal(held, `${Number(meant.slice(-2))} Feb 2027`);
+    await page.close();
+  });
+
   const chromiumOnly = engine === "chrome" ? false : "only Chromium lets a test move a finger";
   it("changes month under a finger, without choosing the day it started on", { skip: chromiumOnly }, async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });

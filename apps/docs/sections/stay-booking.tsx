@@ -130,7 +130,12 @@ export function StayBooking({ rooms = ours, onRequest }: StayBookingProps) {
                 label="Your stay"
                 locale={locale}
                 name="stay"
-                labels={{ from: "Arrive", to: "Leave" }}
+                labels={{
+                  from: "Arrive",
+                  to: "Leave",
+                  askFrom: "Choose the day you arrive",
+                  askTo: "Choose the day you leave",
+                }}
                 value={stay}
                 onValueChange={setStay}
                 min={min}

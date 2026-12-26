@@ -117,8 +117,12 @@ describe("date picker", () => {
     assert.match(day("10 January").getAttribute("aria-label") ?? "", /unavailable/);
     fireEvent.click(day("8 January"));
     assert.equal(day("9 January").getAttribute("aria-disabled"), "true");
+    // Past a taken night: nothing moves.
+    fireEvent.click(day("14 January"));
+    assert.ok(screen.getByText("Choose the last day"));
     fireEvent.click(day("5 January"));
-    assert.deepEqual(seen, ["2027-01-08 ", "2027-01-05 2027-01-08"]);
+    fireEvent.click(day("8 January"));
+    assert.deepEqual(seen, ["2027-01-08 ", "2027-01-05 ", "2027-01-05 2027-01-08"]);
     assert.equal(hidden("stay.from"), "2027-01-05");
     assert.equal(hidden("stay.to"), "2027-01-08");
     type("To", "12 jan 2027");

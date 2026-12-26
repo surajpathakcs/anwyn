@@ -107,6 +107,7 @@
 .anwyn-date-title,
 .anwyn-date-day,
 .anwyn-date-chooser > button,
+.anwyn-date-clear,
 .anwyn-date-close {
   box-sizing: border-box;
   margin: 0;
@@ -119,7 +120,14 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-:is(.anwyn-date-open, .anwyn-date-step, .anwyn-date-title, .anwyn-date-day, .anwyn-date-close):focus-visible,
+:is(
+  .anwyn-date-open,
+  .anwyn-date-step,
+  .anwyn-date-title,
+  .anwyn-date-day,
+  .anwyn-date-clear,
+  .anwyn-date-close
+):focus-visible,
 .anwyn-date-chooser > button:focus-visible {
   outline: 2px solid var(--anwyn-date-colour);
   outline-offset: 2px;
@@ -465,6 +473,9 @@
 .anwyn-date-day[aria-disabled="true"] {
   cursor: default;
 }
+.anwyn-date-day[aria-disabled="true"]:not([data-anwyn-end]) {
+  opacity: 0.45;
+}
 .anwyn-date-day[aria-disabled="true"]:not([data-anwyn-end]),
 .anwyn-date-day[data-anwyn-taken]:not([data-anwyn-end]) {
   color: var(--anwyn-date-quiet);
@@ -536,6 +547,7 @@
   .anwyn-date-open,
   .anwyn-date-step,
   .anwyn-date-title,
+  .anwyn-date-clear,
   .anwyn-date-close {
     min-width: 44px;
     min-height: 44px;
@@ -613,12 +625,53 @@
   }
 }
 
-/* It keeps its room, so nothing moves when it's said. */
-.anwyn-date-hint {
-  min-height: 1.4em;
-  margin: 0.5em 0 0;
+/* What a range asks for, and the date it's asking for. */
+.anwyn-date-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  min-height: 2.75em;
+  padding-inline-start: 0.75em;
+}
+.anwyn-date-ask > p {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.anwyn-date-ask span {
+  display: block;
   color: var(--anwyn-date-quiet);
   font-size: 0.8125em;
-  line-height: 1.4;
-  text-align: center;
+  font-weight: 400;
+}
+.anwyn-date-clear {
+  flex: none;
+  min-height: 2.75em;
+  padding-inline: 0.75em;
+  border-radius: calc(var(--anwyn-date-radius) - 0.25em);
+  color: var(--anwyn-date-quiet);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--anwyn-date-edge);
+}
+.anwyn-date-clear:hover {
+  color: var(--anwyn-date-colour);
+}
+.anwyn-date-clear[aria-disabled="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.anwyn-date-cell {
+  border-radius: calc(var(--anwyn-date-radius) - 0.25em);
+  transition: background-color 200ms ease;
+}
+.anwyn-date-cell[data-anwyn-asked] {
+  margin: 0.25em;
+  padding-block: 0.1875em;
+  padding-inline: 0.75em 0;
+  background: var(--anwyn-date-bed);
+}
+.anwyn-date-field > span + span > .anwyn-date-cell[data-anwyn-asked] {
+  border-inline-start-color: transparent;
 }

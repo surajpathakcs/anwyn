@@ -19,30 +19,35 @@ describe("choosing a range", () => {
     assert.equal(canSpan(day(12), day(19), rules), true);
   });
 
-  it("starts, finishes, and turns round for an earlier day", () => {
-    assert.deepEqual(pick(NONE, day(3), rules), range(3));
-    assert.deepEqual(pick(range(3), day(6), rules), range(3, 6));
-    assert.deepEqual(pick(range(6), day(3), rules), range(3, 6));
-    assert.deepEqual(pick(range(3, 6), day(20), rules), range(20));
-    assert.deepEqual(pick(range(7), day(10), rules), range(7, 10));
+  it("asks for the first day, then the last", () => {
+    assert.deepEqual(pick(NONE, day(3), rules, "from"), range(3));
+    assert.deepEqual(pick(range(3), day(6), rules, "to"), range(3, 6));
+    assert.deepEqual(pick(range(7), day(10), rules, "to"), range(7, 10));
+    assert.deepEqual(pick(range(6), day(3), rules, "to"), range(3));
   });
 
-  it("starts again rather than crossing a taken night, and ignores a stay too short", () => {
-    assert.deepEqual(pick(range(7), day(14), rules), range(14));
-    const short = range(3);
-    assert.equal(pick(short, day(4), rules), short);
-    assert.equal(canPress(short, day(4), rules), false);
-    assert.equal(canPress(short, day(10), rules), true);
-    assert.equal(canPress(NONE, day(10), rules), false);
-    assert.equal(canPress(null, day(9), rules), true);
-    assert.deepEqual(pick(range(3), day(3), rules), NONE);
-    assert.deepEqual(pick(range(3), day(3), { ...rules, minNights: 0 }), range(3, 3));
-    assert.equal(pick(NONE, day(10), rules), NONE);
+  it("moves one end alone, and drops the last day only when the two no longer fit", () => {
+    assert.deepEqual(pick(range(3, 6), day(2), rules, "from"), range(2, 6));
+    assert.deepEqual(pick(range(3, 6), day(20), rules, "from"), range(20));
+    assert.deepEqual(pick(range(3, 6), day(8), rules, "to"), range(3, 8));
   });
 
-  it("draws a band to where you point, either way", () => {
+  it("never moves the first day when the last can't be had", () => {
+    for (const date of [3, 4, 14]) {
+      const half = range(3);
+      assert.equal(pick(half, day(date), { ...rules, maxNights: 20 }, "to"), half);
+    }
+    assert.equal(canPress(range(7), day(14), rules, "to"), false);
+    assert.equal(canPress(range(7), day(10), rules, "to"), true);
+    assert.equal(canPress(range(7), day(7), rules, "to"), true);
+    assert.equal(canPress(NONE, day(10), rules, "from"), false);
+    assert.equal(canPress(null, day(9), rules, "from"), true);
+    assert.deepEqual(pick(range(3), day(3), { ...rules, minNights: 0 }, "to"), range(3, 3));
+  });
+
+  it("draws a band to where you point", () => {
     assert.deepEqual(bandOf(range(3), day(6), rules), range(3, 6));
-    assert.deepEqual(bandOf(range(6), day(3), rules), range(3, 6));
+    assert.equal(bandOf(range(6), day(3), rules), null);
     assert.equal(bandOf(range(7), day(14), rules), null);
     assert.deepEqual(bandOf(range(3, 6), day(20), rules), range(3, 6));
   });

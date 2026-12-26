@@ -35,34 +35,33 @@ export function canSpan(from: Day, to: Day, rules: Rules): boolean {
   return true;
 }
 
-/** The range after a day is pressed. `last` when it was the last day that was asked for. */
-export function pick(range: DateRange, day: Day, rules: Rules, last = false): DateRange {
-  const fresh = canStart(day, rules) ? { from: day, to: "" } : range;
+/** Which of its days is being asked for. */
+export type End = "from" | "to";
+
+/**
+ * The range after a day is pressed, or the same one if that day can't be it. A new first day keeps the last if the two
+ * still fit. When the last is asked for, an earlier day is a new first; one that would cross a taken night is refused.
+ */
+export function pick(range: DateRange, day: Day, rules: Rules, end: End): DateRange {
   const { from, to } = range;
-  if (last && from && to && day !== to && canSpan(from, day, rules)) return { from, to: day };
-  if (!from || to) return fresh;
-  if (day === from) return canSpan(from, day, rules) ? { from, to: day } : NONE;
-  if (day > from) {
-    if (canSpan(from, day, rules)) return { from, to: day };
-    return daysBetween(from, day) < rules.minNights ? range : fresh;
+  if (end === "from" || !from || day < from) {
+    if (!canStart(day, rules)) return range;
+    return { from: day, to: to && canSpan(day, to, rules) ? to : "" };
   }
-  // An earlier day turns it round.
-  return canSpan(day, from, rules) ? { from: day, to: from } : fresh;
+  return canSpan(from, day, rules) ? { from, to: day } : range;
 }
 
-/** Whether pressing the day would do anything. `range` is null when single days are chosen. */
-export function canPress(range: DateRange | null, day: Day, rules: Rules, last = false): boolean {
-  if (!range) return canStart(day, rules);
-  return pick(range, day, rules, last) !== range;
+/** Whether the day can be pressed. `range` is null when single days are chosen. */
+export function canPress(range: DateRange | null, day: Day, rules: Rules, end: End): boolean {
+  if (!range || end === "from") return canStart(day, rules);
+  return day === range.from || pick(range, day, rules, end) !== range;
 }
 
 /** The band to draw: the chosen range, or the one that pressing `pointed` would make. */
 export function bandOf(range: DateRange, pointed: Day, rules: Rules): DateRange | null {
   const { from, to } = range;
   if (from && to) return from < to ? range : null;
-  if (!from || !pointed || pointed === from) return null;
-  const [a, b] = pointed > from ? [from, pointed] : [pointed, from];
-  return canSpan(a, b, rules) ? { from: a, to: b } : null;
+  return from && pointed > from && canSpan(from, pointed, rules) ? { from, to: pointed } : null;
 }
 
 export interface Stretch {

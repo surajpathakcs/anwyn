@@ -14,6 +14,8 @@ interface FieldProps {
   required: boolean;
   disabled: boolean;
   invalid: boolean;
+  /** The open calendar is asking for this one. */
+  asked?: boolean;
   describedBy: string | undefined;
   /** Takes what was typed. Returns what is wrong with it, or "". */
   onType: (text: string) => string;
@@ -29,7 +31,7 @@ interface FieldProps {
 
 /** One typed date. It tidies itself once you leave it. */
 export function Field(props: FieldProps): ReactElement {
-  const { id, name, label, text, value, required, disabled, invalid, describedBy, missing } = props;
+  const { id, name, label, text, value, required, disabled, invalid, asked, describedBy, missing } = props;
   const { onType, onProblem, onOpen, onShut } = props;
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{ text: string; value: string } | null>(null);
@@ -63,7 +65,7 @@ export function Field(props: FieldProps): ReactElement {
   };
 
   return (
-    <div className="anwyn-date-cell">
+    <div className="anwyn-date-cell" data-anwyn-asked={asked ? "" : undefined}>
       <label htmlFor={id}>{label}</label>
       <input
         ref={input}

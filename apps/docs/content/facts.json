@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 885,
+    "logic": 886,
     "server": 164,
     "page": 773,
-    "browser": 500
+    "browser": 506
   },
   "pieces": {
     "accordion": {
@@ -121,8 +121,8 @@
       "tests": 26
     },
     "date-picker": {
-      "size": 15164,
-      "tests": 29
+      "size": 15927,
+      "tests": 36
     },
     "develop": {
       "size": 10259,

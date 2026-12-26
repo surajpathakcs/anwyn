@@ -36,8 +36,8 @@ export default function Page() {
       </p>
       <p className={p}>
         Months slide the way you go, by the arrows, with a finger or by the keys. A range is one band that stretches to
-        where you point, and choosing an earlier day turns it round. Press the month&apos;s name to jump to another
-        month or year.
+        where you point, and the calendar says which day it wants next. Days that would cross a taken night can&apos;t
+        be chosen. Press the month&apos;s name to jump to another month or year.
       </p>
       <p className={p}>
         Days are plain strings like <C>2027-05-13</C>, never <C>Date</C>, so a time zone can&apos;t move them. In a

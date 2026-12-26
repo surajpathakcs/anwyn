@@ -92,6 +92,7 @@ export function DatePicker({ value, defaultValue = "", onValueChange, ...props }
           rules={rules}
           chosen={{ from: chosen, to: "" }}
           isRange={false}
+          steady
           today={today}
           defaultMonth={props.defaultMonth}
           noteOf={props.noteOf}

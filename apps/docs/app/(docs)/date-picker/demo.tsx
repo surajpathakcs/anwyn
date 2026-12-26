@@ -48,7 +48,12 @@ export function StayDemo() {
           className="mt-5 w-full"
           label="Your stay"
           name="stay"
-          labels={{ from: "Arrive", to: "Leave" }}
+          labels={{
+            from: "Arrive",
+            to: "Leave",
+            askFrom: "Choose the day you arrive",
+            askTo: "Choose the day you leave",
+          }}
           value={stay}
           onValueChange={setStay}
           min={OPEN}

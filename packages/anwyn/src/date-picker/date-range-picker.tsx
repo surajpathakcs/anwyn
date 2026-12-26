@@ -8,14 +8,13 @@ import { isDay } from "../internal/days";
 import { Field } from "./field";
 import { Frame } from "./frame";
 import { parseDay } from "./parse";
-import { canSpan, canStart, inBounds, NONE, pick, type DateRange, type Rules } from "./range";
+import { canSpan, canStart, inBounds, NONE, pick, type DateRange, type End, type Rules } from "./range";
 import type { DateRangePickerProps } from "./types";
 import { localToday, useToday } from "../internal/day-context";
 import { useTongue } from "./use-context";
 import { usePopover, useReset } from "./use-picker";
 
-const ENDS = ["from", "to"] as const;
-type End = (typeof ENDS)[number];
+const ENDS = ["from", "to"] as const satisfies End[];
 
 /** The range after one end is typed, or null if that day can't be it. */
 function typed(range: DateRange, end: End, day: string, rules: Rules): DateRange | null {
@@ -42,7 +41,7 @@ export function DateRangePicker({
   const id = useDomId("anwyn-date");
   const tongue = useTongue(props.locale, props.weekStart, props.labels);
   const today = useToday();
-  const { anchor, opener, ...pop } = usePopover();
+  const { anchor, opener, ...paper } = usePopover();
   const [own, setOwn] = useState(defaultValue);
   const [problems, setProblems] = useState({ from: "", to: "" });
   const [asked, setAsked] = useState<End>("from");
@@ -86,7 +85,30 @@ export function DateRangePicker({
     for (const end of ENDS) values[end].ask([next[end]]);
     put(next);
   };
+  // A finished stay comes back if the calendar is left with only a new first day.
+  const before = useRef<DateRange | null>(null);
+  const giveUp = (): void => {
+    const was = before.current;
+    before.current = null;
+    if (was && !now.current.to) change(was);
+  };
+  const pop = {
+    ...paper,
+    close: (refocus: boolean): void => {
+      giveUp();
+      paper.close(refocus);
+    },
+    shut: (): boolean => {
+      giveUp();
+      return paper.shut();
+    },
+    open: (typing = false): void => {
+      setAsked("from");
+      paper.open(typing);
+    },
+  };
   const type = (end: End, text: string): string => {
+    before.current = null;
     if (!text.trim()) {
       change({ ...range, [end]: "" });
       return "";
@@ -133,10 +155,11 @@ export function DateRangePicker({
             onType={(text) => type(end, text)}
             onProblem={(problem) => setProblems((now) => (now[end] === problem ? now : { ...now, [end]: problem }))}
             onOpen={(typing) => {
-              setAsked(end);
               pop.open(typing);
+              if (from) setAsked(end); // a last day needs a first
             }}
             onShut={pop.shut}
+            asked={paper.isOpen && asked === end}
             missing={tongue.labels.missing}
           />
           {name === undefined ? null : <FormValue {...values[end].held} name={`${name}.${end}`} disabled={disabled} />}
@@ -149,22 +172,33 @@ export function DateRangePicker({
           rules={rules}
           chosen={range}
           isRange
-          last={asked === "to"}
-          hint={
-            from && !to && (rules.minNights > 1 || rules.maxNights < Infinity)
-              ? tongue.labels.nights(rules.minNights, rules.maxNights)
-              : ""
-          }
+          steady
+          asked={asked}
+          ask={{
+            text: asked === "from" ? tongue.labels.askFrom : tongue.labels.askTo,
+            hint:
+              asked === "to" && (rules.minNights > 1 || rules.maxNights < Infinity)
+                ? tongue.labels.nights(rules.minNights, rules.maxNights)
+                : "",
+          }}
+          onClear={() => {
+            before.current = null;
+            setAsked("from");
+            change(NONE);
+          }}
           today={today}
           defaultMonth={props.defaultMonth}
           noteOf={props.noteOf}
           onPick={(day) => {
-            const next = pick(range, day, rules, asked === "to");
-            if (next === range) return;
+            // The second half of a double click, while the finished range is being shown.
+            if (pop.phase === "chosen") return;
+            const next = pick(range, day, rules, asked);
+            const isLast = asked === "to" && next.to === day;
+            if (next.to) before.current = null;
+            else if (to) before.current = range;
             change(next);
-            setAsked("from");
-            if (next.to) pop.done();
-            else pop.open(pop.typing); // starting again while the last range is still being shown
+            if (isLast) pop.done();
+            else if (next !== range || day === from) setAsked("to");
           }}
         />
       }

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { srOnly } from "../internal/sr-only";
 import { monthGrid, partsOf, type Day, type Month } from "../internal/days";
-import { bandOf, canPress, inBounds, isTaken, stretchOf, type DateRange, type Rules } from "./range";
+import { bandOf, canPress, inBounds, isTaken, stretchOf, type DateRange, type End, type Rules } from "./range";
 import type { Tongue } from "./use-context";
 
 interface MonthProps {
@@ -13,8 +13,8 @@ interface MonthProps {
   rules: Rules;
   chosen: DateRange;
   isRange: boolean;
-  /** The last day was asked for, so the first stays. */
-  last: boolean;
+  /** Which day of a range is asked for. */
+  asked: End;
   pointed: Day;
   today: Day;
   /** The one day the Tab key reaches. */
@@ -29,7 +29,7 @@ const vars = (values: Record<string, number>): CSSProperties =>
 
 /** One month. Its neighbours wait at either side, out of reach, until it's their turn. */
 export function MonthPane(props: MonthProps): ReactElement {
-  const { id, month, side, tongue, rules, chosen, isRange, last, pointed, today, roving, noteOf } = props;
+  const { id, month, side, tongue, rules, chosen, isRange, asked, pointed, today, roving, noteOf } = props;
   const { onPress, onPoint } = props;
   const { words, weekStart, labels } = tongue;
   const weeks = monthGrid(month, weekStart);
@@ -81,10 +81,11 @@ export function MonthPane(props: MonthProps): ReactElement {
               if (!day) return <div key={i} role="gridcell" />;
               const note = noteOf?.(day);
               const noteId = note === null || note === undefined ? undefined : `${id}-${day}`;
-              const taken = isTaken(day, rules);
               const end = day === chosen.from || day === chosen.to;
               const within = band !== null && day >= band.from && day <= band.to;
-              const off = !canPress(isRange ? chosen : null, day, rules, last);
+              const off = !canPress(isRange ? chosen : null, day, rules, asked);
+              // The day somebody else arrives can still be the one you leave on.
+              const taken = off && isTaken(day, rules);
               return (
                 <div key={day} role="gridcell" aria-selected={end || (isRange && chosen.to !== "" && within)}>
                   <button
