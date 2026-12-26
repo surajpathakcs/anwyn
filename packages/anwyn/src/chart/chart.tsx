@@ -55,13 +55,16 @@ export function Chart({
   const number = new Intl.NumberFormat(locale, format);
   const names = data.map((row) => String(row[x] ?? ""));
   const values = series.map((s) => data.map((row) => Number(row[s.id]) || 0));
-  const piled = stacked && kind !== "line";
+  const kinds = series.map((s) => s.kind ?? kind);
+  /** Lines are never put on each other: a line shows its own height. */
+  const pilesUp = (n: number): boolean => stacked && kinds[n] !== "line";
   // Each series' floor and top. Stacked ones stand on the sum of those before.
-  const sums = data.map(() => 0);
-  const spans = values.map((row) =>
+  const sums = { bar: data.map(() => 0), area: data.map(() => 0), line: [] as number[] };
+  const spans = values.map((row, s) =>
     row.map((value, n): [number, number] => {
-      const floor = piled ? (sums[n] ?? 0) : 0;
-      if (piled) sums[n] = floor + value;
+      const pile = sums[kinds[s]];
+      const floor = pilesUp(s) ? (pile[n] ?? 0) : 0;
+      if (pilesUp(s)) pile[n] = floor + value;
       return [floor, floor + value];
     }),
   );
@@ -72,7 +75,10 @@ export function Chart({
   const share = (v: number): number => (v - low) / range;
   const shape = useMorph(spans.flatMap((s) => [s.map((p) => share(p[0])), s.map((p) => share(p[1]))]));
 
-  const bars = kind === "bar";
+  /** With a bar among them, everything stands in the middle of its slot. */
+  const bars = kinds.includes("bar");
+  /** The bars that stand side by side. */
+  const side = stacked ? 1 : kinds.filter((each) => each === "bar").length;
   const top = 12;
   const bottom = 26;
   const left = Math.max(...ticks.map((t) => number.format(t).length)) * 7 + 10;
@@ -92,13 +98,17 @@ export function Chart({
   const floors = series.map((_, s) => shape[s * 2] ?? []);
   const points = (row: readonly number[]): Point[] => row.map((f, n) => [across(n), up(f)]);
 
+  const places = series.map((_, n) => n);
+  const lines = places.filter((n) => kinds[n] !== "bar");
+  const order = [...places.filter((n) => kinds[n] === "bar"), ...lines];
+
   const index = Math.min(at, Math.max(0, data.length - 1));
   // Names along the bottom thin out when there isn't room for them all.
   const every = Math.ceil((Math.max(1, ...names.map((n) => n.length)) * 7 + 8) / (wide / Math.max(1, data.length)));
   const said = data.length
     ? `${names[index] ?? ""}: ${series.map((s, n) => `${s.name} ${number.format(values[n]?.[index] ?? 0)}`).join(", ")}`
     : "";
-  const beside = bars ? (series.length > 1 && !piled ? slot.step * 0.36 : slot.step * 0.3) : 12;
+  const beside = bars ? (side > 1 ? slot.step * 0.36 : slot.step * 0.3) : 12;
   const flip = across(index) > width / 2;
   // Where the label would sit, held so that neither edge leaves the plot. cqw is the plot, % the label.
   const at100 = (across(index) / width) * 100;
@@ -209,9 +219,13 @@ export function Chart({
             y2={top + tall}
             style={{ translate: `${String(across(index))}px` }}
           />
-          {series.map((s, i) => {
-            if (bars) {
-              const each = (slot.step * 0.5) / (piled ? 1 : series.length);
+          {/* Bars first, so that a line lies over them. */}
+          {order.map((i) => {
+            const s = series[i];
+            const piled = pilesUp(i);
+            if (kinds[i] === "bar") {
+              const each = (slot.step * 0.5) / side;
+              const place = stacked ? 0 : kinds.slice(0, i).filter((k) => k === "bar").length;
               return (
                 <g key={s.id} className="anwyn-chart-bars" style={{ fill: colour(i) }}>
                   {(tops[i] ?? []).map((f, n) => {
@@ -219,7 +233,7 @@ export function Chart({
                     return (
                       <rect
                         key={n}
-                        x={across(n) - slot.step * 0.25 + (piled ? 0 : i * each) + 1}
+                        x={across(n) - slot.step * 0.25 + place * each + 1}
                         y={up(Math.max(f, floor))}
                         width={Math.max(1, each - 2)}
                         height={Math.abs(f - floor) * tall}
@@ -234,7 +248,7 @@ export function Chart({
             const line = points(tops[i] ?? []);
             return (
               <g key={s.id} style={{ color: colour(i) }}>
-                {kind === "area" && (
+                {kinds[i] === "area" && (
                   <>
                     <linearGradient id={`${id}-${String(i)}`} x1="0" y1="0" x2="0" y2="1">
                       <stop stopColor="currentColor" stopOpacity={piled ? 0.5 : i === 0 ? 0.09 : 0} />
@@ -252,11 +266,10 @@ export function Chart({
             );
           })}
           {/* One point makes no line, so it gets a mark that stays. */}
-          {!bars &&
-            data.length === 1 &&
-            series.map((s, i) => (
+          {data.length === 1 &&
+            lines.map((i) => (
               <circle
-                key={s.id}
+                key={series[i].id}
                 className="anwyn-chart-point"
                 cx={across(0)}
                 cy={up(tops[i]?.[0] ?? 0)}
@@ -264,18 +277,17 @@ export function Chart({
                 style={{ fill: colour(i) }}
               />
             ))}
-          {!bars &&
-            series.map((s, i) => (
-              <circle
-                key={s.id}
-                className="anwyn-chart-dot"
-                r={3.5}
-                style={{
-                  fill: colour(i),
-                  translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,
-                }}
-              />
-            ))}
+          {lines.map((i) => (
+            <circle
+              key={series[i].id}
+              className="anwyn-chart-dot"
+              r={3.5}
+              style={{
+                fill: colour(i),
+                translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,
+              }}
+            />
+          ))}
           {atEnd &&
             series.map((s, i) => (
               <text

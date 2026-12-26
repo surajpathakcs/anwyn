@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 860,
-    "server": 161,
-    "page": 757,
-    "browser": 488
+    "logic": 864,
+    "server": 162,
+    "page": 761,
+    "browser": 490
   },
   "pieces": {
     "accordion": {
@@ -65,8 +65,8 @@
       "tests": 14
     },
     "chart": {
-      "size": 7366,
-      "tests": 11
+      "size": 7501,
+      "tests": 12
     },
     "chat": {
       "size": 5887,
@@ -77,7 +77,7 @@
       "tests": 13
     },
     "code": {
-      "size": 12909,
+      "size": 12934,
       "tests": 23
     },
     "color-picker": {
@@ -221,7 +221,7 @@
       "tests": 5
     },
     "markdown": {
-      "size": 14558,
+      "size": 14610,
       "tests": 21
     },
     "marquee": {
@@ -267,6 +267,10 @@
     "phone-field": {
       "size": 23410,
       "tests": 45
+    },
+    "pie": {
+      "size": 4400,
+      "tests": 10
     },
     "pond": {
       "size": 8352,

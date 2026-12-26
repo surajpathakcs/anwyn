@@ -1374,6 +1374,25 @@ import "anwyn/chart.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/chart)
 
+### Pie
+
+Parts of a whole, as a ring, a pie or one bar, with every number written beside it. Small parts are put together, and the percents always add up to 100.
+
+```tsx
+import { Pie } from "anwyn/pie";
+import "anwyn/pie.css";
+
+<Pie
+  label="Guests by country"
+  data={[
+    { id: "uk", name: "UK", value: 214 },
+    { id: "de", name: "Germany", value: 96 },
+  ]}
+/>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/pie)
+
 ### Upload
 
 Drop files in, and see each one land and fill as it goes up.

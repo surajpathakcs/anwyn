@@ -23,6 +23,7 @@ export type Slug =
   | "table"
   | "data-table"
   | "chart"
+  | "pie"
   | "upload"
   | "chat"
   | "markdown"
@@ -423,6 +424,7 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     name: "Chart",
     blurb: "Line, area and bar charts you can run a finger along.",
   },
+  { slug: "pie", name: "Pie", blurb: "Parts of a whole, as a ring, a pie or a bar, with every number beside it." },
   {
     slug: "upload",
     name: "Upload",

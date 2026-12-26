@@ -103,6 +103,7 @@ import { Stage as DatePickerStage } from "./date-picker.stage";
 import { Stage as MenuStage } from "./menu.stage";
 import { Stage as TableStage } from "./table.stage";
 import { Stage as ChartStage } from "./chart.stage";
+import { Stage as PieStage } from "./pie.stage";
 import { Stage as UploadStage } from "./upload.stage";
 import { Stage as ChatStage } from "./chat.stage";
 import { Stage as MarkdownStage } from "./markdown.stage";
@@ -298,6 +299,7 @@ const pieces = {
   menu: MenuStage,
   table: TableStage,
   chart: ChartStage,
+  pie: PieStage,
   upload: UploadStage,
   chat: ChatStage,
   markdown: MarkdownStage,

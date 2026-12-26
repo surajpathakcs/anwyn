@@ -1,0 +1,195 @@
+@import "../internal/theme.css";
+
+/* Registered, so that the ring can be drawn round. */
+@property --anwyn-pie-drawn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 360deg;
+}
+
+/* Six that people who don't see every colour can still tell from their neighbours, all the way round, checked in this order for light and dark. */
+:where(.anwyn-pie) {
+  --anwyn-pie-1: #5b7f2e;
+  --anwyn-pie-2: #2f78a8;
+  --anwyn-pie-3: #d08a1f;
+  --anwyn-pie-4: #2a9d8a;
+  --anwyn-pie-5: #c0563a;
+  --anwyn-pie-6: #7d5aa6;
+  --anwyn-pie-other: #a5a199;
+  --anwyn-pie-colour: #262421;
+  --anwyn-pie-quiet: #6a665e;
+  --anwyn-pie-line: rgb(38 36 33 / 0.1);
+  --anwyn-pie-size: 13rem;
+
+  @variant anwyn-dark {
+    --anwyn-pie-1: #6f9a45;
+    --anwyn-pie-2: #3f8cc0;
+    --anwyn-pie-3: #c98a2c;
+    --anwyn-pie-4: #2fa08c;
+    --anwyn-pie-5: #cc664a;
+    --anwyn-pie-6: #9273c4;
+    --anwyn-pie-other: #77736b;
+    --anwyn-pie-colour: #eae7df;
+    --anwyn-pie-quiet: #a19d94;
+    --anwyn-pie-line: rgb(234 231 223 / 0.13);
+  }
+}
+@layer base {
+  .anwyn-pie {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+    color: var(--anwyn-pie-colour);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+
+/* Side by side where there's room, one above the other where there isn't. */
+.anwyn-pie {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75em 2.5em;
+}
+.anwyn-pie[data-anwyn-kind="bar"] {
+  flex-flow: column nowrap;
+  align-items: stretch;
+  gap: 1.25em;
+}
+.anwyn-pie-round {
+  position: relative;
+  flex: none;
+  width: var(--anwyn-pie-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+.anwyn-pie-round > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: conic-gradient(#000 var(--anwyn-pie-drawn), transparent 0);
+  transition: --anwyn-pie-drawn 900ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.anwyn-pie[data-anwyn-state="waiting"] svg {
+  --anwyn-pie-drawn: 0deg;
+  transition: none;
+}
+.anwyn-pie-slice {
+  fill: var(--anwyn-pie-ink);
+}
+.anwyn-pie-none {
+  fill: var(--anwyn-pie-line);
+}
+.anwyn-pie :is(.anwyn-pie-slice, .anwyn-pie-bar > span) {
+  transition: opacity 160ms ease;
+}
+.anwyn-pie :is(.anwyn-pie-slice, .anwyn-pie-bar > span)[data-anwyn-dim] {
+  opacity: 0.3;
+}
+
+.anwyn-pie-centre {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.anwyn-pie-centre > strong {
+  font-size: 1.6em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.anwyn-pie-centre > span {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--anwyn-pie-quiet);
+  font-size: 0.875em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.anwyn-pie-bar {
+  display: flex;
+  gap: 2px;
+  height: 1.5em;
+  overflow: hidden;
+  border-radius: 0.35em;
+  background: linear-gradient(var(--anwyn-pie-line), var(--anwyn-pie-line)) no-repeat;
+}
+.anwyn-pie-bar:not(:empty) {
+  background: none;
+}
+.anwyn-pie-bar > span {
+  flex: 0 1 0;
+  min-width: 2px;
+  background: var(--anwyn-pie-ink);
+}
+
+.anwyn-pie-list {
+  flex: 1 1 15em;
+  max-width: 24em;
+  border-collapse: collapse;
+}
+.anwyn-pie[data-anwyn-kind="bar"] .anwyn-pie-list {
+  max-width: none;
+}
+.anwyn-pie-list :is(th, td) {
+  padding: 0.45em 0;
+  border: 0;
+  border-bottom: 1px solid var(--anwyn-pie-line);
+  font-weight: 400;
+  vertical-align: baseline;
+}
+.anwyn-pie-list tr:last-child > * {
+  border-bottom: 0;
+}
+.anwyn-pie-list th {
+  padding-inline-end: 1em;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.anwyn-pie-list th::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-inline-end: 0.7em;
+  border-radius: 0.17em;
+  background: var(--anwyn-pie-ink);
+}
+.anwyn-pie-list td {
+  width: 1%;
+  padding-inline-start: 1.25em;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.anwyn-pie-list td:last-child {
+  color: var(--anwyn-pie-quiet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-pie :is(svg, .anwyn-pie-slice, .anwyn-pie-bar > span) {
+    transition: none;
+  }
+}
+/* Colours are what tells the parts apart, so they stay, with a line round each. */
+@media (forced-colors: active) {
+  .anwyn-pie-slice {
+    forced-color-adjust: none;
+    stroke: CanvasText;
+  }
+  .anwyn-pie :is(.anwyn-pie-bar > span, .anwyn-pie-list th::before) {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

@@ -82,6 +82,7 @@ import { BackdropBlueprint } from "./backdrop";
 import { DataGridBlueprint } from "./data-grid";
 import { EditorBlueprint } from "./editor";
 import { DataTableBlueprint } from "./data-table";
+import { PieBlueprint } from "./pie";
 import { MarkdownBlueprint } from "./markdown";
 import { FiltersBlueprint } from "./filters";
 import { NotificationsBlueprint } from "./notifications";
@@ -202,6 +203,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   "data-grid": DataGridBlueprint,
   editor: EditorBlueprint,
   "data-table": DataTableBlueprint,
+  pie: PieBlueprint,
   markdown: MarkdownBlueprint,
   filters: FiltersBlueprint,
   notifications: NotificationsBlueprint,

@@ -6,11 +6,14 @@ export interface ChartSeries {
   id: string;
   /** What it's called. */
   name: string;
+  /** How this one is drawn, if not as the others: a line over bars, say. Default: the chart's `kind`. */
+  kind?: "line" | "area" | "bar";
   /** Any CSS colour. Default: one of four from the palette, in order. */
   colour?: string;
 }
 
 export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "children"> {
+  /** How series are drawn that don't say so themselves. Default "line". */
   kind?: "line" | "area" | "bar";
   /** What the chart shows, for screen readers and the table's caption. */
   label: string;

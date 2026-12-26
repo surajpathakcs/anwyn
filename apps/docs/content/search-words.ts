@@ -98,6 +98,7 @@ export const searchWords: Record<Slug, string> = {
   editor: "rich text wysiwyg markdown bold italic link html content writing",
   markdown:
     "ai llm answer response streaming react-markdown streamdown gfm table code highlight openai claude vercel ai sdk",
+  pie: "pie chart donut doughnut ring share percentage part to whole segmented bar recharts",
   "data-table":
     "tanstack react-table datatable virtual infinite scroll pagination server search filter sort columns large rows",
   filters: "filter query facets search refine conditions builder",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
+import Link from "next/link";
+import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
-import { ChartDemo, GuestsDemo } from "./demo";
+import { ChartDemo, GuestsDemo, MixedDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "chart") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -41,6 +42,27 @@ import "anwyn/chart.css";
 />`}</Code>
       <GuestsDemo />
 
+      <h3 className={h3}>Bars and lines together</h3>
+      <p className={p}>
+        Give a series a <C>kind</C> of its own. Lines are drawn over the bars, on the same scale. There is no second
+        scale at the side: where two lines cross would then depend only on how you set it. For two kinds of number, put
+        two charts under each other.
+      </p>
+      <MixedDemo />
+      <Code>{`<Chart
+  kind="bar"
+  label="Nights sold and nights hoped for"
+  data={months}
+  x="month"
+  series={[
+    { id: "hoped", name: "Hoped for", kind: "line" },
+    { id: "now", name: "Sold", colour: "var(--anwyn-chart-2)" },
+  ]}
+/>`}</Code>
+      <p className={p}>
+        For parts of a whole there is <Link href="/pie">Pie</Link>.
+      </p>
+
       <h2 className={h2}>Props</h2>
       <PropsTable
         rows={[
@@ -50,7 +72,7 @@ import "anwyn/chart.css";
             children: "One row for each place along the bottom.",
           },
           { name: "x", type: "string", children: "The key of a row's name." },
-          { name: "series", type: "{ id, name, colour? }[]", children: "What to draw. Up to four read well." },
+          { name: "series", type: "{ id, name, kind?, colour? }[]", children: "What to draw. Up to four read well." },
           { name: "label", type: "string", children: "What the chart shows, for screen readers." },
           { name: "kind", type: '"line" | "area" | "bar"', default: '"line"', children: "How it's drawn." },
           { name: "stacked", type: "boolean", default: "false", children: "Areas and bars sit on each other." },

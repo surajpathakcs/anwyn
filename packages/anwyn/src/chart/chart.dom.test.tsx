@@ -49,4 +49,35 @@ describe("chart", () => {
     assert.equal(slider.getAttribute("aria-valuenow"), "0");
     assert.equal(slider.getAttribute("aria-valuetext"), "");
   });
+
+  it("draws a line over bars, on one scale", () => {
+    const { container } = render(
+      <Chart
+        label="Nights"
+        x="m"
+        data={[
+          { m: "May", a: 4, b: 2, c: 3 },
+          { m: "Jun", a: 5, b: 1, c: 9 },
+        ]}
+        kind="bar"
+        series={[
+          { id: "c", name: "Target", kind: "line" },
+          { id: "a", name: "Direct" },
+          { id: "b", name: "Agents" },
+        ]}
+        stacked
+      />,
+    );
+    const drawn = [...container.querySelectorAll(".anwyn-chart-bars, .anwyn-chart-line")];
+    assert.deepEqual(
+      drawn.map((el) => el.getAttribute("class")),
+      ["anwyn-chart-bars", "anwyn-chart-bars", "anwyn-chart-line"],
+    );
+    assert.equal(container.querySelectorAll(".anwyn-chart-dot").length, 1);
+    // The line's points stand over the middle of the bars.
+    const bar = container.querySelector("rect");
+    const middle = Number(bar?.getAttribute("x")) + Number(bar?.getAttribute("width")) / 2;
+    const start = Number(/^M([\d.]+)/.exec(drawn[2].getAttribute("d") ?? "")?.[1]);
+    assert.ok(Math.abs(middle - start) < 0.1, `${middle} and ${start}`);
+  });
 });

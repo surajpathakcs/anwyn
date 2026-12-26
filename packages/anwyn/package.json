@@ -150,6 +150,11 @@
       "import": "./dist/chart.js"
     },
     "./chart.css": "./dist/chart.css",
+    "./pie": {
+      "types": "./dist/pie.d.ts",
+      "import": "./dist/pie.js"
+    },
+    "./pie.css": "./dist/pie.css",
     "./upload": {
       "types": "./dist/upload.d.ts",
       "import": "./dist/upload.js"
