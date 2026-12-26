@@ -824,6 +824,27 @@ import "anwyn/data-grid.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/data-grid)
 
+### Spreadsheet import
+
+An Excel or CSV file, or cells pasted from one, become clean rows. People match the columns and correct what's wrong before anything is sent. `.xlsx` files are read in the browser, with nothing to add.
+
+```tsx
+import { SheetImport } from "anwyn/sheet-import";
+import "anwyn/sheet-import.css";
+
+<SheetImport
+  label="Import guests"
+  columns={[
+    { id: "name", name: "Name", required: true },
+    { id: "email", name: "Email", kind: "email", required: true, unique: true },
+    { id: "arrives", name: "Arrives", kind: "date" },
+  ]}
+  onImport={(rows) => saveGuests(rows)}
+/>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/sheet-import)
+
 ### Rich text editor
 
 Writes clean text you can keep. What's pasted from Word or a web page comes out as the few things you allow.

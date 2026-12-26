@@ -26,6 +26,7 @@ const PIECES: [name: string, root: string][] = [
   ["scene", ".anwyn-scene"],
   ["sundial", ".anwyn-sundial"],
   ["table", ".anwyn-table"],
+  ["sheet-import", ".anwyn-sheet-import"],
   ["timeline", ".anwyn-timeline"],
   ["tree", ".anwyn-tree"],
   ["video", ".anwyn-video"],

@@ -524,6 +524,11 @@
       "import": "./dist/data-grid.js"
     },
     "./data-grid.css": "./dist/data-grid.css",
+    "./sheet-import": {
+      "types": "./dist/sheet-import.d.ts",
+      "import": "./dist/sheet-import.js"
+    },
+    "./sheet-import.css": "./dist/sheet-import.css",
     "./editor": {
       "types": "./dist/editor.d.ts",
       "import": "./dist/editor.js"

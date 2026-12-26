@@ -95,6 +95,7 @@ export type Slug =
   | "globe"
   | "backdrop"
   | "data-grid"
+  | "sheet-import"
   | "editor"
   | "filters"
   | "notifications"
@@ -245,6 +246,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     name: "Data grid",
     blurb:
       "A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.",
+  },
+  {
+    slug: "sheet-import",
+    name: "Spreadsheet import",
+    blurb: "An Excel or CSV file becomes clean rows: columns matched, mistakes corrected on the spot.",
   },
   {
     slug: "editor",

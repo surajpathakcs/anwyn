@@ -1,0 +1,77 @@
+import { useEffect, useRef, type ReactElement } from "react";
+import { cx } from "../internal/cx";
+import { useMergedRefs } from "../internal/ref";
+import { CheckStep } from "./check-step";
+import { labelsOf } from "./labels";
+import { MatchStep } from "./match-step";
+import { Pick } from "./pick";
+import type { SheetImportProps } from "./types";
+import { useSheet } from "./use-sheet";
+
+/** Takes a spreadsheet and gives you clean rows: the columns are matched, and what's wrong is corrected on the spot. */
+export function SheetImport({
+  columns,
+  label,
+  onImport,
+  most = 10_000,
+  dates = "day-first",
+  locale = "en-US",
+  labels: own,
+  theme = "auto",
+  className,
+  ref,
+  ...rest
+}: SheetImportProps): ReactElement {
+  const root = useRef<HTMLDivElement>(null);
+  const merged = useMergedRefs(root, ref);
+  const title = useRef<HTMLHeadingElement>(null);
+  const labels = labelsOf(own);
+  const format = new Intl.NumberFormat(locale);
+  const number = (value: number): string => format.format(value);
+  const sheet = useSheet({ columns, onImport, most, dayFirst: dates === "day-first", labels, number });
+  const { step, problem, imported } = sheet;
+
+  // Each step starts at its title, for the keyboard and for screen readers.
+  const before = useRef(step);
+  useEffect(() => {
+    if (before.current === step) return;
+    before.current = step;
+    if (step === "file") root.current?.querySelector("input")?.focus();
+    else title.current?.focus();
+  }, [step]);
+
+  return (
+    <div
+      {...rest}
+      ref={merged}
+      className={cx("anwyn-sheet-import", className)}
+      data-anwyn-theme={theme}
+      data-anwyn-step={step}
+    >
+      <div className="anwyn-sheet-import-in">
+        {step === "file" ? null : (
+          <h3 ref={title} tabIndex={-1} className="anwyn-sheet-import-title">
+            {step === "match"
+              ? labels.match
+              : step === "check"
+                ? labels.check
+                : labels.done(imported, number(imported))}
+          </h3>
+        )}
+        {step === "file" ? <Pick sheet={sheet} label={label} labels={labels} root={root} /> : null}
+        {step === "match" ? <MatchStep sheet={sheet} columns={columns} labels={labels} /> : null}
+        {step === "check" ? (
+          <CheckStep sheet={sheet} columns={columns} label={label} labels={labels} number={number} />
+        ) : null}
+        {step === "done" ? (
+          <button type="button" className="anwyn-sheet-import-button" data-anwyn-tone="soft" onClick={sheet.restart}>
+            {labels.other}
+          </button>
+        ) : null}
+        <p role="alert" className="anwyn-sheet-import-problem">
+          {problem}
+        </p>
+      </div>
+    </div>
+  );
+}
