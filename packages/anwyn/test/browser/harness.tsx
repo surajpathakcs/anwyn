@@ -76,6 +76,7 @@ import { Stage as GlobeStage } from "./globe.stage";
 import { Stage as BackdropStage } from "./backdrop.stage";
 import { Stage as DataGridStage } from "./data-grid.stage";
 import { Stage as SheetImportStage } from "./sheet-import.stage";
+import { Stage as FlowStage } from "./flow.stage";
 import { Stage as EditorStage } from "./editor.stage";
 import { Stage as FiltersStage } from "./filters.stage";
 import { Stage as DataTableStage } from "./data-table.stage";
@@ -273,6 +274,7 @@ const pieces = {
   backdrop: BackdropStage,
   "data-grid": DataGridStage,
   "sheet-import": SheetImportStage,
+  flow: FlowStage,
   editor: EditorStage,
   filters: FiltersStage,
   "data-table": DataTableStage,

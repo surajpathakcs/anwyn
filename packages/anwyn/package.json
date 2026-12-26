@@ -529,6 +529,11 @@
       "import": "./dist/sheet-import.js"
     },
     "./sheet-import.css": "./dist/sheet-import.css",
+    "./flow": {
+      "types": "./dist/flow.d.ts",
+      "import": "./dist/flow.js"
+    },
+    "./flow.css": "./dist/flow.css",
     "./editor": {
       "types": "./dist/editor.d.ts",
       "import": "./dist/editor.js"

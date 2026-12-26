@@ -845,6 +845,30 @@ import "anwyn/sheet-import.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/sheet-import)
 
+### Flow diagram
+
+Steps joined by lines: a workflow, an agent's run, an approval. It lays itself out, so you never work out a coordinate. People can move steps, join them and take them away, by hand or by keyboard.
+
+```tsx
+import { Flow } from "anwyn/flow";
+import "anwyn/flow.css";
+
+<Flow
+  label="Refund request"
+  steps={[
+    { id: "ask", title: "Request comes in", status: "done" },
+    { id: "check", title: "Check the order", status: "running" },
+    { id: "pay", title: "Pay it back" },
+  ]}
+  lines={[
+    { from: "ask", to: "check" },
+    { from: "check", to: "pay", label: "Under £100" },
+  ]}
+/>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/flow)
+
 ### Rich text editor
 
 Writes clean text you can keep. What's pasted from Word or a web page comes out as the few things you allow.

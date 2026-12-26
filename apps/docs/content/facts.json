@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 877,
-    "server": 163,
-    "page": 767,
-    "browser": 493
+    "logic": 883,
+    "server": 164,
+    "page": 772,
+    "browser": 498
   },
   "pieces": {
     "accordion": {
@@ -167,6 +167,10 @@
     "filters": {
       "size": 23684,
       "tests": 39
+    },
+    "flow": {
+      "size": 9537,
+      "tests": 17
     },
     "form": {
       "size": 8324,

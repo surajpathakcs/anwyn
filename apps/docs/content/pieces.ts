@@ -96,6 +96,7 @@ export type Slug =
   | "backdrop"
   | "data-grid"
   | "sheet-import"
+  | "flow"
   | "editor"
   | "filters"
   | "notifications"
@@ -251,6 +252,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "sheet-import",
     name: "Spreadsheet import",
     blurb: "An Excel or CSV file becomes clean rows: columns matched, mistakes corrected on the spot.",
+  },
+  {
+    slug: "flow",
+    name: "Flow diagram",
+    blurb: "Steps joined by lines, laid out for you. Move them, join them, and watch them run.",
   },
   {
     slug: "editor",

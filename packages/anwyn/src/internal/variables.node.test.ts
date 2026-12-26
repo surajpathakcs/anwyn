@@ -10,7 +10,7 @@ const src = join(import.meta.dirname, "..");
 const files = readdirSync(src, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".css"));
 
 const layered = (node: AnyNode): boolean => {
-  for (let at = node.parent; at; at = at.parent as AnyNode["parent"])
+  for (let at = node.parent; at; at = at.parent)
     if (at.type === "atrule" && (at as postcss.AtRule).name === "layer") return true;
   return false;
 };

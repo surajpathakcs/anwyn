@@ -88,6 +88,7 @@ export const groups: readonly Group[] = [
       "table",
       "data-grid",
       "sheet-import",
+      "flow",
       "filters",
       "chart",
       "pie",
