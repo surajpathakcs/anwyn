@@ -81,7 +81,7 @@
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    border-radius: 1em;
+    border-radius: var(--anwyn-radius, 1em);
     background: var(--anwyn-cal-paper);
     box-shadow: 0 0 0 1px var(--anwyn-cal-line);
     color: var(--anwyn-cal-ink);
@@ -195,7 +195,7 @@
   position: relative;
   display: flex;
   padding: 0.1875em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-cal-bed);
 }
 .anwyn-cal-views > button {
@@ -948,7 +948,7 @@
   inset-block: 0.75em;
   inset-inline-start: 0.625em;
   width: 0.25em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--edge);
 }
 .anwyn-cal-row > .anwyn-cal-when {
@@ -1012,7 +1012,7 @@
   .anwyn-cal-week [data-shape="line"]::before {
     width: 0.25em;
     height: 1em;
-    border-radius: 1em;
+    border-radius: var(--anwyn-radius, 1em);
   }
   .anwyn-cal-week [data-shape="line"] > .anwyn-cal-when {
     display: none;

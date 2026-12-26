@@ -165,13 +165,13 @@
 .anwyn-carousel-mark {
   width: calc(max(24px, 1.5em) + var(--on) * 0.875em);
   height: max(24px, 1.5em);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
 }
 .anwyn-carousel-mark::before {
   content: "";
   width: calc(0.375em + var(--on) * 0.875em);
   height: 0.375em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: currentColor;
   opacity: calc(0.22 + var(--on) * 0.78);
 }

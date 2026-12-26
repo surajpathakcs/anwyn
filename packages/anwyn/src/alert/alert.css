@@ -56,7 +56,7 @@
     position: relative;
     display: flex;
     padding: 0.9em 1em;
-    border-radius: 0.9em;
+    border-radius: var(--anwyn-radius, 0.9em);
     background-color: var(--anwyn-alert-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-alert-line);
     color: var(--anwyn-alert-colour);

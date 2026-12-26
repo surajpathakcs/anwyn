@@ -10,7 +10,7 @@
     --anwyn-terminal-shade: rgb(74 60 32 / 0.16);
     --anwyn-terminal-light: rgb(255 255 255 / 0.9);
     --anwyn-terminal-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-    --anwyn-terminal-radius: 0.75rem;
+    --anwyn-terminal-radius: var(--anwyn-radius, 0.75rem);
 
     @variant anwyn-dark {
       --anwyn-terminal-ground: #2b3032;

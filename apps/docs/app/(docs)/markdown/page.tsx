@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { MarkdownDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "markdown") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
         the code and the table come in.
       </DocHeader>
 
-      <MarkdownDemo />
+      <Views slug="markdown">
+        <MarkdownDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

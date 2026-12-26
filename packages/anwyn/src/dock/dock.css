@@ -132,15 +132,20 @@
   left: 50%;
   display: block;
   box-sizing: border-box;
-  width: 100%;
-  height: 100%;
+  /* As large as it gets, and scaled down from there: that way it's sharp at every size and grows without steps. */
+  width: calc(100% * var(--anwyn-dock-most, 1));
+  height: calc(100% * var(--anwyn-dock-most, 1));
+  font-size: calc(1em * var(--anwyn-dock-most, 1));
+  scale: calc(1 / var(--anwyn-dock-most, 1));
+  transform-origin: 50% 100%;
+  will-change: scale;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: var(--anwyn-dock-round);
   background: none;
   color: inherit;
-  font: inherit;
+  font-family: inherit;
   translate: -50% 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -150,6 +155,7 @@
   bottom: auto;
   left: 0;
   translate: 0 -50%;
+  transform-origin: 0 50%;
 }
 [data-anwyn-side="right"] .anwyn-dock-hit {
   top: 50%;
@@ -157,10 +163,11 @@
   bottom: auto;
   left: auto;
   translate: 0 -50%;
+  transform-origin: 100% 50%;
 }
 .anwyn-dock-hit:focus-visible {
-  outline: 2px solid var(--anwyn-dock-colour);
-  outline-offset: 3px;
+  outline: calc(2px * var(--anwyn-dock-most, 1)) solid var(--anwyn-dock-colour);
+  outline-offset: calc(3px * var(--anwyn-dock-most, 1));
 }
 .anwyn-dock[data-anwyn-pointed] .anwyn-dock-hit:focus {
   outline: none;
@@ -277,7 +284,7 @@
   top: 0;
   left: 0;
   padding: 0.3em 0.75em;
-  border-radius: 0.6em;
+  border-radius: var(--anwyn-radius, 0.6em);
   background: var(--anwyn-dock-pill);
   box-shadow:
     0 0 0 0.5px var(--anwyn-dock-edge),

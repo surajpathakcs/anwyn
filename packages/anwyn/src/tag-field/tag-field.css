@@ -14,16 +14,18 @@
     --anwyn-tag-colour: #262421;
     --anwyn-tag-quiet: #6a665e;
     --anwyn-tag-bed: rgb(38 36 33 / 0.065);
+    --anwyn-tag-ground: rgb(255 255 255 / 0.9);
     --anwyn-tag-fill: rgb(38 36 33 / 0.1);
-    --anwyn-tag-edge: rgb(38 36 33 / 0.16);
+    --anwyn-tag-edge: rgb(38 36 33 / 0.2);
     --anwyn-tag-paper: #fbfaf6;
     --anwyn-tag-error: #a8452f;
-    --anwyn-tag-radius: 0.875em;
+    --anwyn-tag-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
       --anwyn-tag-colour: #eae7df;
       --anwyn-tag-quiet: #a19d94;
       --anwyn-tag-bed: rgb(234 231 223 / 0.09);
+      --anwyn-tag-ground: rgb(234 231 223 / 0.05);
       --anwyn-tag-fill: rgb(234 231 223 / 0.14);
       --anwyn-tag-edge: rgb(234 231 223 / 0.2);
       --anwyn-tag-paper: #262421;
@@ -53,8 +55,10 @@
   min-height: 3.5em;
   padding: 1.45em 0.5em 0.55em;
   border-radius: var(--anwyn-tag-radius);
-  background: var(--anwyn-tag-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-tag-edge);
+  background: var(--anwyn-tag-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-tag-edge),
+    0 1px 2px rgb(38 36 33 / 0.05);
   cursor: text;
 }
 .anwyn-tag-box:has(input:disabled) {

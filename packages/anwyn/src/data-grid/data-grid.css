@@ -44,7 +44,7 @@
     max-width: 100%;
     max-height: var(--anwyn-grid-height);
     overflow: clip;
-    border-radius: 0.875em;
+    border-radius: var(--anwyn-radius, 0.875em);
     background: var(--anwyn-grid-paper);
     box-shadow: 0 0 0 1px var(--anwyn-grid-line);
     color: var(--anwyn-grid-ink);

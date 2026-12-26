@@ -87,7 +87,7 @@
 .anwyn-markdown img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
 }
 .anwyn-markdown hr {
   height: 1px;
@@ -140,7 +140,7 @@
   width: 1em;
   height: 1em;
   margin: 0.3em 0 0;
-  accent-color: var(--anwyn-markdown-colour);
+  accent-color: var(--anwyn-markdown-fill, var(--anwyn-brand, var(--anwyn-markdown-colour)));
 }
 .anwyn-markdown li > div {
   min-width: 0;
@@ -160,7 +160,7 @@
 }
 .anwyn-markdown-block {
   overflow: clip;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-markdown-bed);
 }
 .anwyn-markdown-bar {

@@ -27,6 +27,16 @@ Tailwind classes work on the outside of every component, with no `!` needed:
 
 So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid button takes its colour from `--anwyn-button-colour`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
 
+**Your colour and corners, everywhere.** Set any of these three, and every component follows:
+
+```css
+:root {
+  --anwyn-brand: #0a7d5a; /* what is chosen, filled or pressed */
+  --anwyn-brand-ink: #ffffff; /* the words on it */
+  --anwyn-radius: 10px;
+}
+```
+
 **Not using Tailwind?** Put your page's reset in a layer, or it will also reset the components' padding and link colours:
 
 ```css

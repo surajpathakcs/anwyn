@@ -203,7 +203,7 @@
   position: relative;
   height: 10.5em;
   flex: none;
-  border-radius: 0.7em;
+  border-radius: var(--anwyn-radius, 0.7em);
   overflow: hidden;
   background: var(--anwyn-hc-art);
   background-size: 160% 160%;

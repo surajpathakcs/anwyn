@@ -11,6 +11,7 @@ import {
   ownSwitchCode,
   packageOf,
   propsOf,
+  readable,
   readmeSection,
 } from "./registry.mjs";
 
@@ -46,18 +47,51 @@ test("leaves React out of the packages", () => {
   assert.equal(packageOf("clsx"), "clsx");
 });
 
-test("keeps the folder shape and adds the styles", () => {
-  const item = makeItem({
+test("keeps the folder shape and adds the styles", async () => {
+  const item = await makeItem({
     name: "a",
-    files: new Map([["a/a.tsx", "code"]]),
+    files: new Map([
+      ["a/index.ts", '"use client";\nexport * from "./a";'],
+      ["a/a.tsx", "code"],
+    ]),
     dependencies: [],
-    styles: [["a", ".a{}"]],
+    styles: [
+      ["a", ".a{}"],
+      ["b", ".b{}"],
+    ],
   });
   assert.deepEqual(
     item.files.map((file) => file.target),
-    ["components/anwyn/a/a.tsx", "components/anwyn/a/a.css"],
+    ["a/index.ts", "a/a.tsx", "a/a.css", "b/b.css"].map((path) => `components/anwyn/${path}`),
   );
-  assert.match(item.docs, /a\/a\.css/);
+  assert.equal(item.files[0].content, '"use client";\nimport "./a.css";\nimport "../b/b.css";\nexport * from "./a";');
+});
+
+test("writes a copied stylesheet out in lines, and changes nothing in it", async () => {
+  const css =
+    '@layer base{.a{color:red;margin:0}.a[b="}"]{--x: ;inset:0}}@media (width<30em){.a::before{content:"a  b"}}';
+  const written = await readable(css);
+  assert.equal(
+    written,
+    `@layer base {
+  .a {
+    color: red;
+    margin: 0;
+  }
+
+  .a[b="}"] {
+    --x: ;
+    inset: 0;
+  }
+}
+
+@media (width<30em) {
+  .a::before {
+    content: "a  b";
+  }
+}
+`,
+  );
 });
 
 test("finds a README example and keeps doc comments", () => {
@@ -75,7 +109,7 @@ test("points a section at the copied pieces and the site's photographs", () => {
   assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/a-b.json"]);
   assert.equal(
     item.files[0].content,
-    'import { A } from "@/components/anwyn/a-b";\nimport "@/components/anwyn/a-b/a-b.css";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
+    'import { A } from "@/components/anwyn/a-b";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
   );
 });
 
@@ -124,7 +158,8 @@ test("an app brings its routes and its parts, and links to where it will be", ()
   );
   assert.match(item.files[0].content, /"@\/components\/desk\/home"/);
   assert.equal(item.files[1].content, 'export const base = "/desk";');
-  assert.match(item.files[2].content, /"@\/components\/anwyn\/button\/button\.css"/);
+  assert.match(item.files[2].content, /"@\/components\/anwyn\/button"/);
+  assert.doesNotMatch(item.files[2].content, /\.css/);
   assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/button.json"]);
 });
 

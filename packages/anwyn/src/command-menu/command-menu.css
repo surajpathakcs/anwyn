@@ -4,7 +4,7 @@
   :where(.anwyn-command) {
     --anwyn-command-width: 36rem;
     --anwyn-command-height: 23rem;
-    --anwyn-command-radius: 1.5rem;
+    --anwyn-command-radius: calc(var(--anwyn-radius, 0.75rem) * 2);
     --anwyn-command-paper: rgb(253 252 250 / 0.94);
     --anwyn-command-ink: #1f1e1b;
     --anwyn-command-quiet: #67635b;

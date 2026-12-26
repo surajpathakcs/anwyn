@@ -3,16 +3,16 @@
 @layer base {
   :where(.anwyn-chat, .anwyn-chat-composer) {
     --anwyn-chat-colour: #262421;
-    --anwyn-chat-ink: #fbfaf6;
+    --anwyn-chat-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-chat-quiet: #6a665e;
     --anwyn-chat-bed: rgb(38 36 33 / 0.065);
     --anwyn-chat-edge: rgb(38 36 33 / 0.16);
     --anwyn-chat-error: #a8452f;
-    --anwyn-chat-radius: 1.5em;
+    --anwyn-chat-radius: calc(var(--anwyn-radius, 0.75em) * 2);
 
     @variant anwyn-dark {
       --anwyn-chat-colour: #eae7df;
-      --anwyn-chat-ink: #1b1a17;
+      --anwyn-chat-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-chat-quiet: #a19d94;
       --anwyn-chat-bed: rgb(234 231 223 / 0.09);
       --anwyn-chat-edge: rgb(234 231 223 / 0.2);
@@ -164,7 +164,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-chat-colour);
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-colour)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;
@@ -255,7 +255,7 @@
   border: 0;
   /* The box's radius less its padding. */
   border-radius: calc(var(--anwyn-chat-radius) - 0.5em);
-  background: var(--anwyn-chat-colour);
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-colour)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;

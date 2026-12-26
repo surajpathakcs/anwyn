@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-crop) {
     --anwyn-crop-colour: #262421;
-    --anwyn-crop-ink: #fbfaf6;
+    --anwyn-crop-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-crop-quiet: #6a665e;
     --anwyn-crop-bed: rgb(38 36 33 / 0.065);
     --anwyn-crop-paper: #fbfaf6;
@@ -11,7 +11,7 @@
 
     @variant anwyn-dark {
       --anwyn-crop-colour: #eae7df;
-      --anwyn-crop-ink: #1b1a17;
+      --anwyn-crop-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-crop-quiet: #a19d94;
       --anwyn-crop-bed: rgb(234 231 223 / 0.09);
       --anwyn-crop-paper: #1b1a17;
@@ -34,7 +34,7 @@
   /* As tall as it's wide, or as the frame when that is wider. */
   aspect-ratio: max(1, var(--anwyn-crop-ratio));
   overflow: hidden;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-crop-bed);
   cursor: grab;
   /* Here the gesture is the point, so the page doesn't scroll from the stage. */
@@ -190,14 +190,14 @@
   margin-top: -0.4375em;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-colour)));
 }
 .anwyn-crop-zoom::-moz-range-thumb {
   width: 1.125em;
   height: 1.125em;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-colour)));
 }
 .anwyn-crop-zoom:focus-visible {
   outline: none;
@@ -262,7 +262,7 @@
   color: var(--anwyn-crop-quiet);
 }
 .anwyn-crop-done {
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-colour)));
   color: var(--anwyn-crop-ink);
 }
 .anwyn-crop :is(button):active:enabled {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { ChatDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "chat") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
         while it is still answering.
       </DocHeader>
 
-      <ChatDemo />
+      <Views slug="chat">
+        <ChatDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

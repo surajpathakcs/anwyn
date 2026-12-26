@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { FlowDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "flow") ?? pieces[0];
@@ -13,7 +14,9 @@ export default function Page() {
         What happens to a refund request. Run it, move a step, or pull a line from the dot on its edge to another step.
       </DocHeader>
 
-      <FlowDemo />
+      <Views slug="flow">
+        <FlowDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

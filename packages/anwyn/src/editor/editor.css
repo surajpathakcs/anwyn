@@ -21,7 +21,7 @@
     --anwyn-editor-paper: #fbfaf6;
     --anwyn-editor-accent: #4a6b52;
     --anwyn-editor-error: #a8452f;
-    --anwyn-editor-radius: 0.875em;
+    --anwyn-editor-radius: var(--anwyn-radius, 0.875em);
     /* The least and the most height of the text. More than that scrolls. */
     --anwyn-editor-min: 9em;
     --anwyn-editor-max: none;

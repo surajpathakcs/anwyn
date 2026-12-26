@@ -5,6 +5,7 @@
     --anwyn-sheet-import-colour: #262421;
     --anwyn-sheet-import-quiet: #6a665e;
     --anwyn-sheet-import-paper: #fbfaf6;
+    --anwyn-sheet-import-ground: rgb(255 255 255 / 0.9);
     --anwyn-sheet-import-line: rgb(38 36 33 / 0.14);
     --anwyn-sheet-import-bed: rgb(38 36 33 / 0.055);
     --anwyn-sheet-import-wrong: #a03f29;
@@ -14,6 +15,7 @@
       --anwyn-sheet-import-colour: #eae7df;
       --anwyn-sheet-import-quiet: #a19d94;
       --anwyn-sheet-import-paper: #1b1a17;
+      --anwyn-sheet-import-ground: rgb(234 231 223 / 0.05);
       --anwyn-sheet-import-line: rgb(234 231 223 / 0.17);
       --anwyn-sheet-import-bed: rgb(234 231 223 / 0.08);
       --anwyn-sheet-import-wrong: #eb9d86;
@@ -66,31 +68,104 @@
 .anwyn-sheet-import-face {
   display: grid;
   justify-items: center;
-  gap: 0.3em;
-  padding: 3em 1.5em;
-  border: 1px dashed var(--anwyn-sheet-import-line);
-  border-radius: 1em;
+  overflow: hidden;
+  padding: 2.5em 1.5em 0;
+  border-radius: var(--anwyn-radius, 1.25em);
+  background: var(--anwyn-sheet-import-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-sheet-import-line),
+    0 1px 2px rgb(38 36 33 / 0.05);
   text-align: center;
   cursor: pointer;
-  transition: background-color 160ms ease;
-}
-.anwyn-sheet-import-face > svg {
-  width: 3rem;
-  margin-block-end: 0.6em;
-  color: var(--anwyn-sheet-import-quiet);
+  transition: background-color 200ms ease;
 }
 .anwyn-sheet-import-choose {
+  display: grid;
+  place-items: center;
+  min-height: 2.75em;
+  margin-block-end: 0.9em;
+  padding-inline: 1.25em;
+  border-radius: var(--anwyn-radius, 0.72em);
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  color: var(--anwyn-brand-ink, var(--anwyn-sheet-import-paper));
   font-weight: 500;
 }
-.anwyn-sheet-import-pick[data-anwyn-over] > .anwyn-sheet-import-face {
-  border-style: solid;
-  border-color: currentColor;
+/* It stands half out of the card, and rises to meet a file. */
+.anwyn-sheet-import-sketch {
+  display: flex;
+  box-sizing: border-box;
+  width: min(100%, 40em);
+  height: 8.25em;
+  margin-block-start: 2em;
+  overflow: hidden;
+  border: 1px solid var(--anwyn-sheet-import-line);
+  border-block-end: 0;
+  border-radius: 0.75em 0.75em 0 0;
+  text-align: start;
+  mask-image: linear-gradient(#000 35%, transparent);
+  translate: 0 0.75em;
+  transition: translate 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.anwyn-sheet-import-sketch > span {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 2.4em;
+  align-items: center;
+  min-width: 0;
+}
+.anwyn-sheet-import-sketch > span + span {
+  border-inline-start: 1px solid var(--anwyn-sheet-import-line);
+}
+.anwyn-sheet-import-sketch b {
+  align-self: stretch;
+  overflow: hidden;
+  padding-inline: 0.9em;
   background: var(--anwyn-sheet-import-bed);
+  font-size: 0.8125em;
+  font-weight: 500;
+  line-height: 2.95;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anwyn-sheet-import-sketch i {
+  width: 58%;
+  height: 0.45em;
+  margin-inline-start: 0.75em;
+  border-radius: 100vmax;
+  background: var(--anwyn-sheet-import-line);
+}
+.anwyn-sheet-import-sketch > span:nth-child(even) i {
+  width: 42%;
+}
+.anwyn-sheet-import-sketch i:nth-of-type(2) {
+  width: 70%;
+}
+.anwyn-sheet-import-pick[data-anwyn-over] > .anwyn-sheet-import-face {
+  background: var(--anwyn-sheet-import-bed);
+  box-shadow: inset 0 0 0 2px var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+}
+.anwyn-sheet-import-pick[data-anwyn-over] .anwyn-sheet-import-sketch {
+  translate: 0 -0.25em;
 }
 @media (hover: hover) {
-  .anwyn-sheet-import-face:hover {
-    background: var(--anwyn-sheet-import-bed);
+  .anwyn-sheet-import-face:hover .anwyn-sheet-import-sketch {
+    translate: none;
   }
+}
+/* How far along it is. */
+.anwyn-sheet-import-way {
+  display: flex;
+  gap: 0.375em;
+  margin-block-end: 1.25em;
+}
+.anwyn-sheet-import-way > span {
+  width: 2em;
+  height: 0.25em;
+  border-radius: 100vmax;
+  background: var(--anwyn-sheet-import-line);
+}
+.anwyn-sheet-import-way > [data-anwyn-past] {
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
 }
 .anwyn-sheet-import-input:focus-visible + .anwyn-sheet-import-face,
 .anwyn-sheet-import :is(button, select, input):focus-visible {
@@ -101,8 +176,12 @@
 .anwyn-sheet-import-matches {
   display: grid;
   margin: 0 0 1.25em;
-  padding: 0;
-  border-block-start: 1px solid var(--anwyn-sheet-import-line);
+  padding: 0.25em 1.25em;
+  border-radius: var(--anwyn-radius, 1.25em);
+  background: var(--anwyn-sheet-import-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-sheet-import-line),
+    0 1px 2px rgb(38 36 33 / 0.05);
   list-style: none;
 }
 .anwyn-sheet-import-matches > li {
@@ -110,12 +189,18 @@
   grid-template-columns: minmax(0, 12em) minmax(0, 15em) minmax(0, 1fr);
   align-items: center;
   gap: 0.4em 1.25em;
-  padding-block: 0.6em;
-  border-block-end: 1px solid var(--anwyn-sheet-import-line);
+  padding-block: 0.8em;
+}
+.anwyn-sheet-import-matches > li + li {
+  border-block-start: 1px solid var(--anwyn-sheet-import-line);
+}
+.anwyn-sheet-import-matches label {
+  font-weight: 500;
 }
 .anwyn-sheet-import-needed {
   color: var(--anwyn-sheet-import-quiet);
   font-size: 0.8125em;
+  font-weight: 400;
 }
 .anwyn-sheet-import-needed[data-anwyn-wrong] {
   color: var(--anwyn-sheet-import-wrong);
@@ -126,14 +211,34 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.anwyn-sheet-import-select {
+  position: relative;
+}
+.anwyn-sheet-import-select::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 0.35em);
+  inset-inline-end: 1em;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid var(--anwyn-sheet-import-quiet);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+.anwyn-sheet-import-select > select {
+  appearance: none;
+  padding-inline: 0.9em 2.25em;
+  text-overflow: ellipsis;
+}
 .anwyn-sheet-import select {
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.6em;
+  min-height: 2.75em;
   margin: 0;
-  padding: 0.3em 0.6em;
+  padding-block: 0.3em;
   border: 1px solid var(--anwyn-sheet-import-line);
-  border-radius: 0.55em;
+  border-radius: var(--anwyn-radius, 0.72em);
   background: var(--anwyn-sheet-import-paper);
   color: inherit;
   font: inherit;
@@ -150,7 +255,7 @@
   width: 1.1em;
   height: 1.1em;
   margin: 0;
-  accent-color: var(--anwyn-sheet-import-colour);
+  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
 }
 
 .anwyn-sheet-import-bar {
@@ -164,7 +269,9 @@
 }
 .anwyn-sheet-import-scroll {
   overflow-x: auto;
-  border-block: 1px solid var(--anwyn-sheet-import-line);
+  border: 1px solid var(--anwyn-sheet-import-line);
+  border-radius: var(--anwyn-radius, 1em);
+  background: var(--anwyn-sheet-import-ground);
   transition: opacity 160ms ease;
 }
 .anwyn-sheet-import-scroll[inert] {
@@ -176,6 +283,9 @@
 }
 .anwyn-sheet-import thead th {
   min-width: 8em;
+}
+.anwyn-sheet-import thead td {
+  background: var(--anwyn-sheet-import-bed);
 }
 .anwyn-sheet-import :is(th, td) {
   padding: 0.3em 0.25em;
@@ -200,12 +310,14 @@
 }
 .anwyn-sheet-import thead th {
   padding-inline: 0.85em 0.25em;
+  padding-block: 0.8em;
+  background: var(--anwyn-sheet-import-bed);
   color: var(--anwyn-sheet-import-quiet);
   font-size: 0.875em;
   white-space: nowrap;
 }
 .anwyn-sheet-import tr > th:first-child {
-  padding-inline: 0 0.75em;
+  padding-inline: 1.25em 0.75em;
 }
 .anwyn-sheet-import tbody th {
   padding-block-start: 0.85em;
@@ -277,7 +389,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0.6em;
+  border-radius: var(--anwyn-radius, 0.6em);
   background: none;
   color: inherit;
   font: inherit;
@@ -300,9 +412,9 @@
   margin: 0;
   padding: 0.25em 1.25em;
   border: 0;
-  border-radius: 0.72em;
-  background: var(--anwyn-sheet-import-colour);
-  color: var(--anwyn-sheet-import-paper);
+  border-radius: var(--anwyn-radius, 0.72em);
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  color: var(--anwyn-brand-ink, var(--anwyn-sheet-import-paper));
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -322,7 +434,7 @@
 .anwyn-sheet-import progress {
   flex: 0 1 14em;
   height: 0.3em;
-  accent-color: var(--anwyn-sheet-import-colour);
+  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
 }
 .anwyn-sheet-import-problem:not(:empty) {
   margin-block-start: 1em;
@@ -347,7 +459,7 @@
     position: relative;
     display: grid;
     gap: 0.35em;
-    padding-block: 0.9em;
+    padding: 0.9em 1.25em;
     border-block-end: 1px solid var(--anwyn-sheet-import-line);
   }
   .anwyn-sheet-import tbody tr:last-child {
@@ -369,7 +481,7 @@
   .anwyn-sheet-import tbody td:last-child {
     position: absolute;
     inset-block-start: 0.9em;
-    inset-inline-end: 0;
+    inset-inline-end: 0.75em;
   }
   .anwyn-sheet-import-name {
     display: inline;

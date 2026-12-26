@@ -13,6 +13,8 @@ interface MonthProps {
   rules: Rules;
   chosen: DateRange;
   isRange: boolean;
+  /** The last day was asked for, so the first stays. */
+  last: boolean;
   pointed: Day;
   today: Day;
   /** The one day the Tab key reaches. */
@@ -27,7 +29,7 @@ const vars = (values: Record<string, number>): CSSProperties =>
 
 /** One month. Its neighbours wait at either side, out of reach, until it's their turn. */
 export function MonthPane(props: MonthProps): ReactElement {
-  const { id, month, side, tongue, rules, chosen, isRange, pointed, today, roving, noteOf } = props;
+  const { id, month, side, tongue, rules, chosen, isRange, last, pointed, today, roving, noteOf } = props;
   const { onPress, onPoint } = props;
   const { words, weekStart, labels } = tongue;
   const weeks = monthGrid(month, weekStart);
@@ -82,7 +84,7 @@ export function MonthPane(props: MonthProps): ReactElement {
               const taken = isTaken(day, rules);
               const end = day === chosen.from || day === chosen.to;
               const within = band !== null && day >= band.from && day <= band.to;
-              const off = !canPress(isRange ? chosen : null, day, rules);
+              const off = !canPress(isRange ? chosen : null, day, rules, last);
               return (
                 <div key={day} role="gridcell" aria-selected={end || (isRange && chosen.to !== "" && within)}>
                   <button

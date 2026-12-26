@@ -34,7 +34,7 @@
   .anwyn-board-card,
   .anwyn-board-writer {
     padding: 0.75em;
-    border-radius: 0.75em;
+    border-radius: var(--anwyn-radius, 0.75em);
     background: var(--anwyn-board-paper);
   }
 }
@@ -60,7 +60,7 @@
   min-width: 0;
   max-height: var(--anwyn-board-height);
   padding: 0.25em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-board-bed);
   scroll-snap-align: start;
   transition: background-color 240ms ease;
@@ -241,7 +241,7 @@
   margin: 0.15em 0 0;
   padding: 0 0.75em;
   border: 0;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: none;
   color: var(--anwyn-board-quiet);
   font: inherit;

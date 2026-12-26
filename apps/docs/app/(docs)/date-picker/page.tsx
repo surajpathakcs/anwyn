@@ -35,7 +35,7 @@ export default function Page() {
         calendar opens under it, or from the bottom of a phone.
       </p>
       <p className={p}>
-        Months slide the way you go, by the arrows, by dragging or by the keys. A range is one band that stretches to
+        Months slide the way you go, by the arrows, with a finger or by the keys. A range is one band that stretches to
         where you point, and choosing an earlier day turns it round. Press the month&apos;s name to jump to another
         month or year.
       </p>

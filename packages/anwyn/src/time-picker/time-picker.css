@@ -5,15 +5,17 @@
     --anwyn-time-colour: #262421;
     --anwyn-time-quiet: #6a665e;
     --anwyn-time-bed: rgb(38 36 33 / 0.065);
-    --anwyn-time-edge: rgb(38 36 33 / 0.16);
+    --anwyn-time-ground: rgb(255 255 255 / 0.9);
+    --anwyn-time-edge: rgb(38 36 33 / 0.2);
     --anwyn-time-paper: #fdfcfa;
     --anwyn-time-error: #a8452f;
-    --anwyn-time-radius: 0.875em;
+    --anwyn-time-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
       --anwyn-time-colour: #eae7df;
       --anwyn-time-quiet: #a19d94;
       --anwyn-time-bed: rgb(234 231 223 / 0.09);
+      --anwyn-time-ground: rgb(234 231 223 / 0.05);
       --anwyn-time-edge: rgb(234 231 223 / 0.2);
       --anwyn-time-paper: #2a2926;
       --anwyn-time-error: #e08a72;
@@ -41,8 +43,10 @@
   position: relative;
   height: 3.5em;
   border-radius: var(--anwyn-time-radius);
-  background: var(--anwyn-time-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-time-edge);
+  background: var(--anwyn-time-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-time-edge),
+    0 1px 2px rgb(38 36 33 / 0.05);
   transition: box-shadow 200ms ease;
 }
 .anwyn-time-field:has(> input:focus) {
@@ -251,8 +255,8 @@
 .anwyn-time-list > button[aria-selected="true"],
 .anwyn-time-periods > button[aria-pressed="true"],
 .anwyn-time-done {
-  background: var(--anwyn-time-colour);
-  color: var(--anwyn-time-paper);
+  background: var(--anwyn-time-fill, var(--anwyn-brand, var(--anwyn-time-colour)));
+  color: var(--anwyn-brand-ink, var(--anwyn-time-paper));
 }
 .anwyn-time-list > button:focus-visible {
   outline-color: var(--anwyn-time-quiet);

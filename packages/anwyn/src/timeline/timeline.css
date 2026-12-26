@@ -118,7 +118,7 @@
 .anwyn-timeline-media > * {
   display: block;
   max-width: 100%;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
 }
 
 .anwyn-timeline-mark {

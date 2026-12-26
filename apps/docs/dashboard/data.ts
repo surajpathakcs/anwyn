@@ -87,7 +87,7 @@ export async function getOverview(months: number, signal?: AbortSignal): Promise
     const here = paying.filter((customer) => customer.since.slice(0, 7) <= month.id);
     return {
       month: month.name,
-      revenue: here.reduce((sum, customer) => sum + customer.monthly, 0),
+      revenue: here.reduce((sum, customer) => sum + customer.monthly, month.gone),
       customers: here.length,
       joined: here.filter((customer) => customer.since.startsWith(month.id)).length,
       left: month.left,
@@ -239,6 +239,8 @@ const calendar = Array.from({ length: 12 }, (_, i) => ({
   id: `2026-${String(i + 1).padStart(2, "0")}`,
   name: new Date(Date.UTC(2026, i, 1)).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }),
   left: [2, 1, 3, 2, 2, 4, 3, 1, 2, 3, 4, 2][i],
+  /** What customers who have left since then were paying. */
+  gone: [1180, 620, 940, 1390, 1050, 480, 760, 1240, 690, 330, 0, 0][i],
 }));
 
 const places =

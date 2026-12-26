@@ -7,7 +7,7 @@
     --anwyn-menu-bed: rgb(38 36 33 / 0.065);
     --anwyn-menu-paper: #fdfcfa;
     --anwyn-menu-danger: #a8452f;
-    --anwyn-menu-radius: 0.875em;
+    --anwyn-menu-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
       --anwyn-menu-colour: #eae7df;

@@ -22,7 +22,7 @@
   height: 1.6em;
   padding-inline: 0.35em;
   overflow: hidden;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-notifications-accent);
   color: var(--anwyn-notifications-accent-ink);
   font-size: 0.75em;

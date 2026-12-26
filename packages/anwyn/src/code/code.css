@@ -32,7 +32,7 @@
     --anwyn-code-property: var(--anwyn-code-colour);
 
     --anwyn-code-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-    --anwyn-code-radius: 0.875rem;
+    --anwyn-code-radius: var(--anwyn-radius, 0.875rem);
     --anwyn-code-tab: 2;
 
     @variant anwyn-dark {

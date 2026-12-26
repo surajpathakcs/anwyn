@@ -50,6 +50,13 @@ export function SheetImport({
     >
       <div className="anwyn-sheet-import-in">
         {step === "file" ? null : (
+          <div className="anwyn-sheet-import-way" aria-hidden="true">
+            {["match", "check", "done"].map((each, i, all) => (
+              <span key={each} data-anwyn-past={i <= all.indexOf(step) ? "" : undefined} />
+            ))}
+          </div>
+        )}
+        {step === "file" ? null : (
           <h3 ref={title} tabIndex={-1} className="anwyn-sheet-import-title">
             {step === "match"
               ? labels.match
@@ -58,7 +65,7 @@ export function SheetImport({
                 : labels.done(imported, number(imported))}
           </h3>
         )}
-        {step === "file" ? <Pick sheet={sheet} label={label} labels={labels} root={root} /> : null}
+        {step === "file" ? <Pick sheet={sheet} columns={columns} label={label} labels={labels} root={root} /> : null}
         {step === "match" ? <MatchStep sheet={sheet} columns={columns} labels={labels} /> : null}
         {step === "check" ? (
           <CheckStep sheet={sheet} columns={columns} label={label} labels={labels} number={number} />

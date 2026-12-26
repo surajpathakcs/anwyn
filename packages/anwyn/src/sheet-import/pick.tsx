@@ -1,16 +1,17 @@
 import { useEffect, useId, useState, type DragEvent, type ReactElement, type RefObject } from "react";
-import type { SheetImportLabels } from "./types";
+import type { SheetColumn, SheetImportLabels } from "./types";
 import type { Sheet } from "./use-sheet";
 
 interface PickProps {
   sheet: Sheet;
+  columns: readonly SheetColumn[];
   label: string;
   labels: SheetImportLabels;
   root: RefObject<HTMLElement | null>;
 }
 
 /** Where a file is chosen, dropped, or its cells pasted. */
-export function Pick({ sheet, label, labels, root }: PickProps): ReactElement {
+export function Pick({ sheet, columns, label, labels, root }: PickProps): ReactElement {
   const id = useId();
   const [over, setOver] = useState(false);
 
@@ -68,15 +69,22 @@ export function Pick({ sheet, label, labels, root }: PickProps): ReactElement {
         }}
       />
       <label htmlFor={id} className="anwyn-sheet-import-face">
-        <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <rect x="4.75" y="4.75" width="38.500" height="30.500" rx="4" />
-          <path d="M5 14h38M5 24.500h38M17 14v21M30 14v21" />
-        </svg>
         <span className="anwyn-sheet-import-choose">{sheet.reading ? labels.reading : labels.choose}</span>
         <span id={`${id}-about`} className="anwyn-sheet-import-quiet">
           {labels.drop}
           <br />
           {labels.takes}
+        </span>
+        {/* A sheet with the columns it hopes for, so people see what to bring. */}
+        <span className="anwyn-sheet-import-sketch" aria-hidden="true">
+          {columns.slice(0, 5).map(({ id: column, name }) => (
+            <span key={column}>
+              <b>{name}</b>
+              <i />
+              <i />
+              <i />
+            </span>
+          ))}
         </span>
       </label>
     </div>

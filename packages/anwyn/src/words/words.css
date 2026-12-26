@@ -281,7 +281,7 @@
   position: absolute;
   inset-block: 0.2em 0.14em;
   width: max(2px, 0.045em);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-words-caret);
 }
 .anwyn-words-caret {

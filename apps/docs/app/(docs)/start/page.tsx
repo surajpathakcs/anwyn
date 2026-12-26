@@ -35,6 +35,14 @@ export function Save() {
       </p>
 
       <h2 className={h2}>Make it yours</h2>
+      <p className={p}>
+        Three lines give every component your colour and your corners. Leave out any you don&apos;t need.
+      </p>
+      <Code lang="css">{`:root {
+  --anwyn-brand: #0a7d5a;     /* what is chosen, filled or pressed */
+  --anwyn-brand-ink: #ffffff; /* the words on it */
+  --anwyn-radius: 10px;
+}`}</Code>
       <p className={p}>Tailwind classes work on the outside of every component, and so does your own CSS.</p>
       <Code>{`<Button className="rounded-full bg-red-600 px-8 text-white">Delete</Button>`}</Code>
       <p className={p}>

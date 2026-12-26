@@ -103,6 +103,7 @@ export function Frame(props: FrameProps): ReactElement {
           anchor={anchor}
           opener={opener}
           leaving={pop.phase === "leaving"}
+          typing={pop.typing}
           onClose={pop.close}
           onGone={pop.gone}
         >

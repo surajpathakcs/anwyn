@@ -131,7 +131,7 @@
   display: none;
 }
 .anwyn-button.anwyn-button-liquid[data-anwyn-tone]::before {
-  background: var(--anwyn-button-colour);
+  background: var(--anwyn-button-face, var(--anwyn-button-colour));
   box-shadow: none;
 }
 .anwyn-button-liquid > .anwyn-button-disc {
@@ -145,7 +145,7 @@
   height: 100%;
   overflow: visible;
   visibility: hidden;
-  fill: var(--anwyn-button-colour);
+  fill: var(--anwyn-button-face, var(--anwyn-button-colour));
 }
 .anwyn-button-liquid[data-anwyn-flowing] > .anwyn-button-shape {
   visibility: visible;

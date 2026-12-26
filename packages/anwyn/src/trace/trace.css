@@ -4,7 +4,7 @@
   :where(.anwyn-trace) {
     --anwyn-trace-colour: #262421;
     --anwyn-trace-quiet: #6a665e;
-    --anwyn-trace-ink: #fbfaf6;
+    --anwyn-trace-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-trace-bed: rgb(38 36 33 / 0.065);
     --anwyn-trace-edge: rgb(38 36 33 / 0.16);
     --anwyn-trace-accent: #587050;
@@ -13,7 +13,7 @@
     @variant anwyn-dark {
       --anwyn-trace-colour: #eae7df;
       --anwyn-trace-quiet: #a19d94;
-      --anwyn-trace-ink: #1b1a17;
+      --anwyn-trace-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-trace-bed: rgb(234 231 223 / 0.09);
       --anwyn-trace-edge: rgb(234 231 223 / 0.2);
       --anwyn-trace-accent: #9fb993;
@@ -321,7 +321,7 @@
 .anwyn-trace-input > dl {
   margin: 0.25em 0;
   padding: 0.625em 0.875em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-trace-bed);
 }
 .anwyn-trace-input > dl > div {
@@ -358,7 +358,7 @@
   transition: opacity 180ms ease;
 }
 .anwyn-trace-ask > button[data-anwyn-main] {
-  background: var(--anwyn-trace-colour);
+  background: var(--anwyn-trace-fill, var(--anwyn-brand, var(--anwyn-trace-colour)));
   color: var(--anwyn-trace-ink);
 }
 .anwyn-trace-ask > button[aria-disabled="true"] {

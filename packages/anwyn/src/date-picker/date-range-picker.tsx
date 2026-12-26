@@ -45,6 +45,7 @@ export function DateRangePicker({
   const { anchor, opener, ...pop } = usePopover();
   const [own, setOwn] = useState(defaultValue);
   const [problems, setProblems] = useState({ from: "", to: "" });
+  const [asked, setAsked] = useState<End>("from");
   const given = value ?? own;
   const from = isDay(given.from) ? given.from : "";
   const to = isDay(given.to) ? given.to : "";
@@ -131,7 +132,11 @@ export function DateRangePicker({
             describedBy={message ? `${id}-error` : undefined}
             onType={(text) => type(end, text)}
             onProblem={(problem) => setProblems((now) => (now[end] === problem ? now : { ...now, [end]: problem }))}
-            onOpen={pop.open}
+            onOpen={(typing) => {
+              setAsked(end);
+              pop.open(typing);
+            }}
+            onShut={pop.shut}
             missing={tongue.labels.missing}
           />
           {name === undefined ? null : <FormValue {...values[end].held} name={`${name}.${end}`} disabled={disabled} />}
@@ -144,15 +149,22 @@ export function DateRangePicker({
           rules={rules}
           chosen={range}
           isRange
+          last={asked === "to"}
+          hint={
+            from && !to && (rules.minNights > 1 || rules.maxNights < Infinity)
+              ? tongue.labels.nights(rules.minNights, rules.maxNights)
+              : ""
+          }
           today={today}
           defaultMonth={props.defaultMonth}
           noteOf={props.noteOf}
           onPick={(day) => {
-            const next = pick(range, day, rules);
+            const next = pick(range, day, rules, asked === "to");
             if (next === range) return;
             change(next);
+            setAsked("from");
             if (next.to) pop.done();
-            else pop.open(); // starting again while the last range is still being shown
+            else pop.open(pop.typing); // starting again while the last range is still being shown
           }}
         />
       }

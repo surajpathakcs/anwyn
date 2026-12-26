@@ -182,7 +182,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 0.65em;
+  border-radius: var(--anwyn-radius, 0.65em);
   background: none;
   color: var(--anwyn-sidebar-quiet);
   font: inherit;
@@ -353,7 +353,7 @@
   top: 0;
   inset-inline: 0;
   z-index: -1;
-  border-radius: 0.65em;
+  border-radius: var(--anwyn-radius, 0.65em);
   background: var(--anwyn-sidebar-bed);
   opacity: 0;
   pointer-events: none;
@@ -384,7 +384,7 @@
   padding: 0.35em;
   overflow: auto;
   border: 1px solid var(--anwyn-sidebar-line);
-  border-radius: 0.9em;
+  border-radius: var(--anwyn-radius, 0.9em);
   background: var(--anwyn-sidebar-card);
   color: var(--anwyn-sidebar-colour);
   font: inherit;

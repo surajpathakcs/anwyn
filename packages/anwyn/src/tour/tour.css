@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-tour) {
     --anwyn-tour-width: 20em;
-    --anwyn-tour-radius: 1em;
+    --anwyn-tour-radius: var(--anwyn-radius, 1em);
     --anwyn-tour-paper: #fdfcfa;
     --anwyn-tour-ink: #1f1e1b;
     --anwyn-tour-quiet: #67635b;

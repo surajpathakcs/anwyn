@@ -26,6 +26,8 @@ export interface DateLabels {
   from: string;
   /** Over the last. Default "To". */
   to: string;
+  /** Under the days once the first is chosen, when a stay has a least or a most. Default such as "2 to 14 nights". */
+  nights: (least: number, most: number) => string;
   /** Shown when typed text isn't a date. Default "That doesn't read as a date". */
   invalid: string;
   /** Shown when a typed date can't be chosen. Default "That date can't be chosen". */

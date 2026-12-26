@@ -2,6 +2,7 @@
 // Paths are relative to the library's src/, with forward slashes.
 import { posix } from "node:path";
 import postcss from "postcss";
+import { format } from "prettier";
 import ts from "typescript";
 
 export const SITE = "https://anwyn.surajpathak.com";
@@ -46,6 +47,9 @@ export function follow(entry, read) {
   return { files, dependencies: [...packages].sort() };
 }
 
+/** A copied piece brings its own styles, so what imported them from npm goes. */
+const OWN_STYLES = /^import "anwyn\/[\w-]+\.css";\n/gm;
+
 const file = (path, content) => ({
   path: `components/anwyn/${path}`,
   content,
@@ -53,9 +57,26 @@ const file = (path, content) => ({
   target: `components/anwyn/${path}`,
 });
 
+const tidied = new Map();
+/** A stylesheet as a person would write it: it comes compiled into one line, and a copied piece is there to be changed. */
+export async function readable(css) {
+  const done = tidied.get(css);
+  if (done) return done;
+  const lines = await format(css, { parser: "css", printWidth: 120 });
+  const spaced = lines.replace(/^( *)\}\n(?=\1[^\s}])/gm, "$1}\n\n");
+  tidied.set(css, spaced);
+  return spaced;
+}
+
 /** A registry item. `styles` are [piece, compiled css] pairs. */
-export function makeItem({ name, title, description, files, dependencies, styles }) {
-  const imports = styles.map(([piece]) => `import "@/components/anwyn/${piece}/${piece}.css";`);
+export async function makeItem({ name, title, description, files, dependencies, styles }) {
+  // The piece brings its styles, so there is nothing to forget.
+  const imports = styles.map(([piece]) => `import "${piece === name ? "." : `../${piece}`}/${piece}.css";\n`).join("");
+  const withStyles = (path, code) =>
+    path === `${name}/index.ts` ? code.replace(/^("use client";\n+)?/, (first) => first + imports) : code;
+  const sheets = await Promise.all(
+    styles.map(async ([piece, css]) => file(`${piece}/${piece}.css`, await readable(ownSwitch(css)))),
+  );
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
@@ -63,11 +84,7 @@ export function makeItem({ name, title, description, files, dependencies, styles
     title,
     description,
     dependencies,
-    files: [
-      ...[...files].map(([path, content]) => file(path, ownSwitchCode(content))),
-      ...styles.map(([piece, css]) => file(`${piece}/${piece}.css`, ownSwitch(css))),
-    ],
-    ...(imports.length && { docs: `Import the styles once:\n${imports.join("\n")}` }),
+    files: [...[...files].map(([path, content]) => file(path, withStyles(path, ownSwitchCode(content)))), ...sheets],
   };
 }
 
@@ -79,9 +96,10 @@ export function makeSection({ slug, title, description, source }) {
   const pieces = new Set();
   const file = (name) => {
     const content = source(name)
-      .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
+      .replace(OWN_STYLES, "")
+      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
         pieces.add(piece);
-        return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
+        return `"@/components/anwyn/${piece}"`;
       })
       .replaceAll('"/samples/', `"${SITE}/samples/`);
     const path = `components/sections/${name}`;
@@ -129,9 +147,10 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
   const pieces = new Set();
   const turn = (code) =>
     code
-      .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
+      .replace(OWN_STYLES, "")
+      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
         pieces.add(piece);
-        return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
+        return `"@/components/anwyn/${piece}"`;
       })
       .replaceAll(`"@/${slug}/`, `"@/components/${slug}/`)
       .replace(/(export const base = )"[^"]*"/, `$1"/${slug}"`);

@@ -38,7 +38,7 @@
     min-width: 0;
     height: var(--anwyn-flow-height);
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: var(--anwyn-radius, 1rem);
     background: var(--anwyn-flow-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
     color: var(--anwyn-flow-colour);
@@ -103,7 +103,7 @@
   inset: 0 auto auto 0;
   box-sizing: border-box;
   width: var(--anwyn-flow-width);
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-flow-card);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-flow-edge),
@@ -305,7 +305,7 @@
 }
 .anwyn-flow-label {
   padding: 0.1em 0.55em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-flow-ground);
   color: var(--anwyn-flow-quiet);
   font-size: 0.8125em;
@@ -316,14 +316,14 @@
   position: absolute;
   inset: auto auto 0.75rem 0.75rem;
   display: flex;
-  border-radius: 0.7em;
+  border-radius: var(--anwyn-radius, 0.7em);
   background: var(--anwyn-flow-card);
   box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
 }
 .anwyn-flow-tools > button {
   width: 2.5em;
   height: 2.5em;
-  border-radius: 0.7em;
+  border-radius: var(--anwyn-radius, 0.7em);
 }
 .anwyn-flow-tools > button > svg {
   width: 1.05em;

@@ -8,8 +8,8 @@
     --anwyn-filters-hover: rgb(38 36 33 / 0.08);
     --anwyn-filters-edge: rgb(38 36 33 / 0.16);
     --anwyn-filters-paper: #fdfcfa;
-    --anwyn-filters-ink: #fbfaf6;
-    --anwyn-filters-radius: 0.75em;
+    --anwyn-filters-ink: var(--anwyn-brand-ink, #fbfaf6);
+    --anwyn-filters-radius: var(--anwyn-radius, 0.75em);
     --anwyn-filters-ring: var(--anwyn-filters-colour);
 
     @variant anwyn-dark {
@@ -19,7 +19,7 @@
       --anwyn-filters-hover: rgb(234 231 223 / 0.1);
       --anwyn-filters-edge: rgb(234 231 223 / 0.2);
       --anwyn-filters-paper: #2a2926;
-      --anwyn-filters-ink: #1b1a17;
+      --anwyn-filters-ink: var(--anwyn-brand-ink, #1b1a17);
     }
   }
 }
@@ -585,7 +585,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   background: var(--anwyn-filters-bed);
 }
 .anwyn-filters-day[data-anwyn-end] {
-  background: var(--anwyn-filters-colour);
+  background: var(--anwyn-filters-fill, var(--anwyn-brand, var(--anwyn-filters-colour)));
   color: var(--anwyn-filters-ink);
 }
 

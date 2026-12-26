@@ -5,7 +5,7 @@
     /* Behind the picture until it's there. */
     --anwyn-video-ground: #dedad1;
     --anwyn-video-ring: #262421;
-    --anwyn-video-radius: 0.875rem;
+    --anwyn-video-radius: var(--anwyn-radius, 0.875rem);
     /* Over the page while a film is open, and round its edges. */
     --anwyn-video-dark: rgb(13 12 11 / 0.94);
     /* The controls. */
@@ -510,7 +510,7 @@
 .anwyn-video-frame .anwyn-video-failed > button {
   width: auto;
   padding-inline: 1.25rem;
-  border-radius: 1.25rem;
+  border-radius: var(--anwyn-radius, 1.25rem);
   background: rgb(255 255 255 / 0.16);
 }
 .anwyn-video-frame:has(.anwyn-video-failed) > .anwyn-video-bar {

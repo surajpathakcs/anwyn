@@ -3,14 +3,14 @@
 @layer base {
   :where(.anwyn-pages) {
     --anwyn-pages-colour: #262421;
-    --anwyn-pages-ink: #fbfaf6;
+    --anwyn-pages-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-pages-quiet: #6a665e;
     --anwyn-pages-bed: rgb(38 36 33 / 0.065);
-    --anwyn-pages-radius: 0.72em;
+    --anwyn-pages-radius: var(--anwyn-radius, 0.72em);
 
     @variant anwyn-dark {
       --anwyn-pages-colour: #eae7df;
-      --anwyn-pages-ink: #1b1a17;
+      --anwyn-pages-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-pages-quiet: #a19d94;
       --anwyn-pages-bed: rgb(234 231 223 / 0.09);
     }
@@ -171,7 +171,7 @@
   position: absolute;
   inset: 2px;
   border-radius: calc(var(--anwyn-pages-radius) - 2px);
-  background: var(--anwyn-pages-colour);
+  background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour)));
 }
 
 /* On its way: a light goes round the edge. Not at once, since most pages come sooner than that. */
@@ -187,7 +187,12 @@
   inset: -1.5px;
   padding: 1.5px;
   border-radius: calc(var(--anwyn-pages-radius) + 1.5px);
-  background: conic-gradient(from var(--anwyn-pages-turn), transparent 35%, var(--anwyn-pages-colour) 95%, transparent);
+  background: conic-gradient(
+    from var(--anwyn-pages-turn),
+    transparent 35%,
+    var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour))) 95%,
+    transparent
+  );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
@@ -309,7 +314,7 @@ input.anwyn-pages-now:is(:focus, :hover) {
   /* A still ring says the same. */
   .anwyn-pages [data-anwyn-busy]::after {
     animation: none;
-    background: var(--anwyn-pages-colour);
+    background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour)));
     opacity: 0.5;
   }
 }

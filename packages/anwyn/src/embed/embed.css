@@ -6,7 +6,7 @@
     --anwyn-embed-ground: #dedad1;
     --anwyn-embed-ink: #262421;
     --anwyn-embed-ring: #262421;
-    --anwyn-embed-radius: 0.875rem;
+    --anwyn-embed-radius: var(--anwyn-radius, 0.875rem);
     /* Over the page while a film is open. */
     --anwyn-embed-dark: rgb(13 12 11 / 0.94);
     /* The title and the close button. */

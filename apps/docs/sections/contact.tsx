@@ -86,7 +86,7 @@ export function Contact({ onSend }: { onSend: Send<ContactMessage> }) {
                   name="message"
                   required
                   rows={5}
-                  className="mt-3 block field-sizing-content min-h-36 w-full resize-none rounded-[0.875rem] border border-foreground/15 bg-foreground/6 px-4 py-3.5 leading-relaxed outline-offset-2 focus-visible:outline-2"
+                  className="mt-3 block field-sizing-content min-h-36 w-full resize-none rounded-(--anwyn-radius,0.875rem) border border-foreground/20 bg-white/90 shadow-xs dark:bg-foreground/5 px-4 py-3.5 leading-relaxed outline-offset-2 focus-visible:outline-2"
                 />
               </label>
               <FormButton>Send it</FormButton>

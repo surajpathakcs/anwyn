@@ -174,7 +174,7 @@
   width: 1.1em;
   height: 1.1em;
   margin: 0;
-  accent-color: var(--anwyn-table-colour);
+  accent-color: var(--anwyn-table-fill, var(--anwyn-brand, var(--anwyn-table-colour)));
   cursor: pointer;
 }
 
@@ -456,7 +456,7 @@
   }
   /* The chosen band reaches a little past the words. */
   .anwyn-table[data-anwyn-selectable] tbody tr[data-picked] {
-    border-radius: 0.75em;
+    border-radius: var(--anwyn-radius, 0.75em);
     box-shadow: none;
   }
   .anwyn-table tbody tr[data-picked][data-joined-above] {

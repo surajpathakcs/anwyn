@@ -1,10 +1,11 @@
-// Drag the month sideways to change it. A finger moving up or down still scrolls the page.
+// Slide the month sideways with a finger to change it; moving up or down still scrolls the page. A mouse has the
+// arrows, and a hand that slips while it clicks a day has still chosen that day.
 import { useRef, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import { createTrail, type Trail } from "../internal/throw";
 import { useFollow } from "../internal/use-follow";
 
 /** Movement before it counts as a drag, in px. */
-const SLOP = 8;
+const SLOP = 10;
 
 interface Drag {
   id: number;
@@ -55,7 +56,7 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, go: (by: -1 | 1) =>
   return {
     onPointerDown: (event: ReactPointerEvent<HTMLElement>): void => {
       dragged.current = false;
-      if (event.button !== 0 || !event.isPrimary) return;
+      if (event.pointerType === "mouse" || event.button !== 0 || !event.isPrimary) return;
       const { pointerId: id, clientX: x, clientY: y, timeStamp } = event;
       drag.current = { id, x, y, by: 0, on: false, trail: createTrail(timeStamp) };
       follow(id, move, end);

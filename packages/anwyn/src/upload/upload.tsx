@@ -4,6 +4,7 @@ import { useDomId } from "../internal/dom-id";
 import { tell } from "../internal/native-event";
 import { useLatest, useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
+import { Fan } from "./fan";
 import { Tile } from "./tile";
 import type { UploadLabels, UploadProps } from "./types";
 import { useDrop, type Point } from "./use-drop";
@@ -11,6 +12,7 @@ import { useGlide } from "./use-glide";
 import { useQueue, type Entry } from "./use-queue";
 
 const words: UploadLabels = {
+  choose: "Choose files",
   list: "Files",
   waiting: "Waiting",
   uploading: "Uploading",
@@ -54,7 +56,7 @@ export function Upload({
   ref,
   ...rest
 }: UploadProps): ReactElement {
-  const text = { ...words, ...labels };
+  const text = { ...words, ...(multiple ? null : { choose: "Choose a file" }), ...labels };
   const id = useDomId("anwyn-upload");
   const root = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(root, ref);
@@ -189,17 +191,20 @@ export function Upload({
         aria-labelledby={`${id}-label`}
       />
       <label className="anwyn-upload-face" htmlFor={`${id}-input`}>
-        <svg className="anwyn-upload-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M12 19V5M6 11l6-6 6 6" />
-        </svg>
-        <span id={`${id}-label`} className="anwyn-upload-label">
-          {label}
-        </span>
-        {hint ? (
-          <span id={`${id}-hint`} className="anwyn-upload-hint">
-            {hint}
+        <Fan pictures={accept?.split(",").every((kind) => kind.trim().startsWith("image/")) ?? false} />
+        <span className="anwyn-upload-says">
+          <span id={`${id}-label`} className="anwyn-upload-label">
+            {label}
           </span>
-        ) : null}
+          {hint ? (
+            <span id={`${id}-hint`} className="anwyn-upload-hint">
+              {hint}
+            </span>
+          ) : null}
+        </span>
+        <span className="anwyn-upload-choose" aria-hidden="true">
+          {text.choose}
+        </span>
       </label>
       <ul ref={list} className="anwyn-upload-list" aria-label={text.list}>
         {entries.map((entry) => (

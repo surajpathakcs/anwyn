@@ -154,7 +154,7 @@
 }
 .anwyn-peek-card {
   height: calc(var(--anwyn-peek-width) * var(--anwyn-peek-shape));
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   overflow: hidden;
   /* Solid, so that the list doesn't show through a picture still loading. The bed is the slide's. */
   background: var(--anwyn-peek-paper);

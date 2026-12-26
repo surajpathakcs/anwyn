@@ -31,7 +31,7 @@
   }
   .anwyn-preview {
     width: min(18em, calc(100vw - 16px));
-    border-radius: 1em;
+    border-radius: var(--anwyn-radius, 1em);
     font-size: 0.875rem;
   }
 }

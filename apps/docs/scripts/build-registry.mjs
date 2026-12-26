@@ -31,7 +31,7 @@ const order = (slug) => {
 slugs.sort((a, b) => order(a) - order(b));
 
 const missing = new Set();
-const built = slugs.map((slug) => {
+const building = slugs.map(async (slug) => {
   const entry = ["index.ts", "index.tsx"].map((name) => `${slug}/${name}`).find((path) => source(path) !== null);
   if (!entry) throw new Error(`${slug}: exported, but has no src/${slug}/index.ts`);
   const { files, dependencies } = follow(entry, source);
@@ -46,8 +46,9 @@ const built = slugs.map((slug) => {
   const known = pieces.find((piece) => piece.slug === slug);
   const title = known?.name ?? slug[0].toUpperCase() + slug.slice(1).replaceAll("-", " ");
   const description = known?.blurb ?? "";
-  return { slug, styles, item: makeItem({ name: slug, title, description, files, dependencies, styles }) };
+  return { slug, styles, item: await makeItem({ name: slug, title, description, files, dependencies, styles }) };
 });
+const built = await Promise.all(building);
 
 if (missing.size) {
   console.error(
@@ -127,7 +128,7 @@ npx shadcn@latest add ${SITE}/r/navbar.json
 
 ## Styles
 
-Each component has its own stylesheet. Import it beside the component, such as \`import "anwyn/navbar.css";\` (the rose needs none). If you copied the source with shadcn, import the copied file instead, such as \`import "@/components/anwyn/navbar/navbar.css";\`.
+Each component has its own stylesheet. Import it beside the component, such as \`import "anwyn/navbar.css";\` (the rose needs none). If you copied the source with shadcn, a component brings its styles with it.
 
 ## Theming
 

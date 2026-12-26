@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-sortable) {
     --anwyn-sortable-gap: 0.5rem;
-    --anwyn-sortable-radius: 1.1rem;
+    --anwyn-sortable-radius: calc(var(--anwyn-radius, 0.55rem) * 2);
     --anwyn-sortable-card: #ffffff;
     --anwyn-sortable-ink: #1f1e1b;
     --anwyn-sortable-quiet: #7d786f;

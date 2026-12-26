@@ -19,8 +19,10 @@ interface FieldProps {
   onType: (text: string) => string;
   /** What is wrong with what stands in the field, or "" once it's right. */
   onProblem: (problem: string) => void;
-  /** Asked to open the calendar from the keyboard. */
-  onOpen: () => void;
+  /** Asked to open the calendar. `typing` when the caret should stay in the field. */
+  onOpen: (typing: boolean) => void;
+  /** Asked to close it. Returns whether it was open. */
+  onShut: () => boolean;
   /** Said when the form is sent without it. */
   missing: string;
 }
@@ -28,7 +30,7 @@ interface FieldProps {
 /** One typed date. It tidies itself once you leave it. */
 export function Field(props: FieldProps): ReactElement {
   const { id, name, label, text, value, required, disabled, invalid, describedBy, missing } = props;
-  const { onType, onProblem, onOpen } = props;
+  const { onType, onProblem, onOpen, onShut } = props;
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{ text: string; value: string } | null>(null);
   const shown = draft?.value === value ? draft.text : text;
@@ -82,13 +84,26 @@ export function Field(props: FieldProps): ReactElement {
           setDraft({ text: event.currentTarget.value, value });
         }}
         onBlur={commit}
+        onClick={(event) => {
+          // With a finger the calendar takes over, or the keyboard would cover it.
+          const mouse = (event.nativeEvent as Partial<PointerEvent>).pointerType === "mouse";
+          if (event.detail > 0) onOpen(mouse);
+        }}
         onKeyDown={(event) => {
           // Before the form it may send reads it.
-          if (event.key === "Enter") flushSync(commit);
-          else if (event.key === "ArrowDown") {
+          if (event.key === "Enter") {
+            flushSync(commit);
+            onShut();
+          } else if (event.key === "Escape") {
+            // A dialog around it stays open.
+            if (onShut()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          } else if (event.key === "ArrowDown") {
             event.preventDefault();
             commit();
-            onOpen();
+            onOpen(false);
           }
         }}
         onInvalid={(event) => {

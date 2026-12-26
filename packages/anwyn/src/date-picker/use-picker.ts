@@ -8,6 +8,8 @@ const SEEN = 320;
 export function usePopover() {
   const anchor = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  /** Whether the caret stays in the field while the calendar is open. */
+  const [typing, setTyping] = useState(false);
   const [phase, setPhase] = useState<"closed" | "open" | "chosen" | "leaving">("closed");
 
   const close = (refocus: boolean): void => {
@@ -25,8 +27,18 @@ export function usePopover() {
     opener,
     phase,
     isOpen: phase === "open" || phase === "chosen",
-    open: (): void => setPhase("open"),
+    typing,
+    open: (stay = false): void => {
+      setTyping(stay);
+      setPhase("open");
+    },
     close,
+    /** Closes it if it's open, and says whether it was. */
+    shut: (): boolean => {
+      if (phase !== "open" && phase !== "chosen") return false;
+      setPhase("leaving");
+      return true;
+    },
     /** Closes after a moment to look. */
     done: (): void => {
       if (prefersReducedMotion()) close(true);

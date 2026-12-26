@@ -464,6 +464,6 @@
   }
   .anwyn-navbar-panel {
     border: 1px solid CanvasText;
-    border-radius: 1.25em;
+    border-radius: var(--anwyn-radius, 1.25em);
   }
 }

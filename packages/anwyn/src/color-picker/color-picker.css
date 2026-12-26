@@ -10,7 +10,7 @@
     --anwyn-color-paper: #fdfcfa;
     --anwyn-color-error: #a8452f;
     --anwyn-color-success: #3f6b4f;
-    --anwyn-color-radius: 0.875em;
+    --anwyn-color-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
       --anwyn-color-ink: #eae7df;

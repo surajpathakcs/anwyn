@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SectionGallery } from "@/components/sections/gallery";
 import { families, sections } from "@/content/sections";
 
@@ -14,6 +15,14 @@ export default function SectionsPage() {
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
         Whole parts of a page. One command puts the file in your project, with your words at the top of it to change.
         They take their colours from your theme.
+      </p>
+      <p className="mt-4">
+        <Link
+          href="/sections/compose"
+          className="underline decoration-rule underline-offset-4 hover:decoration-current"
+        >
+          Try a few of them together
+        </Link>
       </p>
       {families.map(({ slug, name, blurb }) => (
         <section key={slug} aria-labelledby={slug} className="mt-20">

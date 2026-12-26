@@ -182,7 +182,7 @@
   bottom: 0.5em;
   padding: 0.5em 1em;
   border: 1px solid var(--anwyn-notifications-danger);
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-notifications-paper);
   color: var(--anwyn-notifications-danger);
   pointer-events: none;

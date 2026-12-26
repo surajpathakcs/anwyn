@@ -35,10 +35,11 @@ export function canSpan(from: Day, to: Day, rules: Rules): boolean {
   return true;
 }
 
-/** The range after a day is pressed. */
-export function pick(range: DateRange, day: Day, rules: Rules): DateRange {
+/** The range after a day is pressed. `last` when it was the last day that was asked for. */
+export function pick(range: DateRange, day: Day, rules: Rules, last = false): DateRange {
   const fresh = canStart(day, rules) ? { from: day, to: "" } : range;
   const { from, to } = range;
+  if (last && from && to && day !== to && canSpan(from, day, rules)) return { from, to: day };
   if (!from || to) return fresh;
   if (day === from) return canSpan(from, day, rules) ? { from, to: day } : NONE;
   if (day > from) {
@@ -50,9 +51,9 @@ export function pick(range: DateRange, day: Day, rules: Rules): DateRange {
 }
 
 /** Whether pressing the day would do anything. `range` is null when single days are chosen. */
-export function canPress(range: DateRange | null, day: Day, rules: Rules): boolean {
+export function canPress(range: DateRange | null, day: Day, rules: Rules, last = false): boolean {
   if (!range) return canStart(day, rules);
-  return pick(range, day, rules) !== range;
+  return pick(range, day, rules, last) !== range;
 }
 
 /** The band to draw: the chosen range, or the one that pressing `pointed` would make. */

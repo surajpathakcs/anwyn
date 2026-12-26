@@ -13,6 +13,14 @@ const LABELS: DateLabels = {
   unavailable: "unavailable",
   from: "From",
   to: "To",
+  nights: (least, most) =>
+    most === Infinity
+      ? `${String(least)} nights or more`
+      : least === most
+        ? `${String(least)} ${least === 1 ? "night" : "nights"}`
+        : least > 1
+          ? `${String(least)} to ${String(most)} nights`
+          : `Up to ${String(most)} nights`,
   invalid: "That doesn't read as a date",
   refused: "That date can't be chosen",
   missing: "Please choose a date",

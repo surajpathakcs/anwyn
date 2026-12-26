@@ -79,6 +79,7 @@ export function DatePicker({ value, defaultValue = "", onValueChange, ...props }
             onType={type}
             onProblem={setProblem}
             onOpen={pop.open}
+            onShut={pop.shut}
             missing={tongue.labels.missing}
           />
           {name === undefined ? null : <FormValue {...held} name={name} disabled={disabled} />}

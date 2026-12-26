@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, Table, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { DataGridDemo, ManyRows } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "data-grid") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
         fill, and undo it all. Each save shows where it happens.
       </DocHeader>
 
-      <DataGridDemo />
+      <Views slug="data-grid">
+        <DataGridDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

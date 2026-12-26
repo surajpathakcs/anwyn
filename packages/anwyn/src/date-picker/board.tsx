@@ -29,6 +29,10 @@ export interface BoardProps {
   rules: Rules;
   chosen: DateRange;
   isRange: boolean;
+  /** The last day was asked for, so the first stays. */
+  last?: boolean;
+  /** Said under the days, such as how long a stay has to be. */
+  hint?: string;
   today: Day;
   defaultMonth: Month | undefined;
   noteOf: ((day: Day) => ReactNode) | undefined;
@@ -68,7 +72,7 @@ const realMonth = (month: string | undefined): Month => (month && isDay(`${month
 
 /** The calendar itself: a heading, the weekdays and the month, sliding the way you go. */
 export function Board(props: BoardProps): ReactElement {
-  const { root, tongue, rules, chosen, isRange, today, defaultMonth, noteOf, onPick } = props;
+  const { root, tongue, rules, chosen, isRange, last = false, hint = "", today, defaultMonth, noteOf, onPick } = props;
   const { words, weekStart, labels } = tongue;
   const { min, max } = rules;
   const id = useDomId("anwyn-date");
@@ -284,6 +288,7 @@ export function Board(props: BoardProps): ReactElement {
                       rules={rules}
                       chosen={chosen}
                       isRange={isRange}
+                      last={last}
                       pointed={pointed}
                       today={today}
                       roving={rovingDay}
@@ -303,6 +308,11 @@ export function Board(props: BoardProps): ReactElement {
           <Chooser label={title} choices={choices} roving={cell} onRove={setCell} onChoose={choose} onPast={page} />
         )}
       </div>
+      {isRange ? (
+        <p className="anwyn-date-hint" aria-live="polite">
+          {hint}
+        </p>
+      ) : null}
       <div aria-live="polite" style={srOnly}>
         {said}
       </div>

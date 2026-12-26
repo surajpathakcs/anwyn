@@ -21,7 +21,7 @@ import { useLoad } from "./use-load";
 const none = { now: 0, was: 0, line: [0, 0] };
 /** What the page is drawn with until the numbers arrive, so that nothing moves when they do. */
 const blank: Data = {
-  months: Array.from({ length: 6 }, (_, i) => ({ month: String(i), revenue: 1, hoped: 1 })),
+  months: Array.from({ length: 12 }, (_, i) => ({ month: String(i), revenue: 1, hoped: 1 })),
   revenue: none,
   customers: none,
   joined: none,
@@ -31,7 +31,7 @@ const blank: Data = {
 };
 
 export function Overview() {
-  const [months, setMonths] = useState("6");
+  const [months, setMonths] = useState("12");
   const { data, failed, again } = useLoad(getOverview, Number(months));
   const { revenue, customers, joined, left, ...rest } = data ?? blank;
 
@@ -66,13 +66,13 @@ export function Overview() {
 
             <Panel title="Revenue" aside="A month, against the plan">
               <Chart
-                kind="bar"
+                kind="area"
                 label="Revenue by month, and what was planned"
                 data={rest.months}
                 x="month"
                 series={[
-                  { id: "hoped", name: "Planned", kind: "line" },
-                  { id: "revenue", name: "Revenue", colour: "#5b7f2e" },
+                  { id: "revenue", name: "Revenue", colour: "var(--anwyn-brand, #5b7f2e)" },
+                  { id: "hoped", name: "Planned", kind: "line", dashed: true },
                 ]}
                 format={pounds}
                 locale={locale}

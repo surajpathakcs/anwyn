@@ -7,7 +7,7 @@
 @layer base {
   .anwyn-button {
     --anwyn-button-colour: #262421;
-    --anwyn-button-ink: #fbfaf6;
+    --anwyn-button-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-button-height: 2.75em;
     --anwyn-button-pad: 1.2em;
     --anwyn-button-ring: var(--anwyn-button-colour);
@@ -27,13 +27,13 @@
     text-align: center;
     text-decoration: none;
 
-    border-radius: 0.72em;
+    border-radius: var(--anwyn-radius, 0.72em);
     font-size: 0.9375rem;
     font-weight: 500;
 
     @variant anwyn-dark {
       --anwyn-button-colour: #eae7df;
-      --anwyn-button-ink: #1b1a17;
+      --anwyn-button-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-button-glint: rgb(255 255 255 / 0.95);
       --anwyn-button-top: 35%;
       --anwyn-button-under: 23%;
@@ -62,7 +62,9 @@
 }
 @layer base {
   .anwyn-button[data-anwyn-tone="solid"] {
-    background-color: var(--anwyn-button-colour);
+    /* The brand is for the one main action; the others stay quiet. */
+    --anwyn-button-face: var(--anwyn-button-fill, var(--anwyn-brand, var(--anwyn-button-colour)));
+    background-color: var(--anwyn-button-face);
   }
   .anwyn-button:not([data-anwyn-tone="solid"]) {
     color: var(--anwyn-button-colour);

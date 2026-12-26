@@ -121,7 +121,7 @@
 }
 .anwyn-editor-text pre {
   padding: 0.75em 1em;
-  border-radius: 0.6em;
+  border-radius: var(--anwyn-radius, 0.6em);
   background: var(--anwyn-editor-fill);
   white-space: pre-wrap;
   /* Code is read from left to right in every language. */

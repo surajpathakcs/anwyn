@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { DataTableDemo, LoadDemo, ManyDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "data-table") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
       </DocHeader>
 
       <div className="my-10">
-        <DataTableDemo />
+        <Views slug="data-table">
+          <DataTableDemo />
+        </Views>
       </div>
 
       <h2 className={h2}>What it does</h2>

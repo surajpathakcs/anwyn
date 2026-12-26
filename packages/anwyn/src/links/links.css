@@ -144,7 +144,7 @@
   max-width: 11rem;
   padding: 0.2em 0.7em;
   border: 1px solid var(--anwyn-links-tag-line);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-links-tag);
   color: var(--anwyn-links-tag-colour);
   font-size: 0.75rem;

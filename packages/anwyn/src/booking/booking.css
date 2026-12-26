@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-book) {
     --anwyn-book-colour: #262421;
-    --anwyn-book-ink: #fbfaf6;
+    --anwyn-book-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-book-quiet: #6a665e;
     --anwyn-book-bed: rgb(38 36 33 / 0.065);
     --anwyn-book-deep: rgb(38 36 33 / 0.13);
@@ -12,7 +12,7 @@
 
     @variant anwyn-dark {
       --anwyn-book-colour: #eae7df;
-      --anwyn-book-ink: #1b1a17;
+      --anwyn-book-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-book-quiet: #a19d94;
       --anwyn-book-bed: rgb(234 231 223 / 0.09);
       --anwyn-book-deep: rgb(234 231 223 / 0.17);
@@ -202,7 +202,7 @@
   background: var(--anwyn-book-deep);
 }
 .anwyn-book-day[data-anwyn-chosen] {
-  background: var(--anwyn-book-colour);
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-colour)));
   color: var(--anwyn-book-ink);
 }
 /* Inside the day: a fold clips at its edges. */
@@ -252,7 +252,7 @@
 .anwyn-book-time {
   min-width: 0;
   min-height: 2.75em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-book-bed);
   font-variant-numeric: tabular-nums;
   transition:
@@ -291,7 +291,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 1.125em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-book-bed);
   font-variant-numeric: tabular-nums;
 }
@@ -341,8 +341,8 @@
 }
 .anwyn-book-confirm {
   min-height: 3em;
-  border-radius: 0.75em;
-  background: var(--anwyn-book-colour);
+  border-radius: var(--anwyn-radius, 0.75em);
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-colour)));
   color: var(--anwyn-book-ink);
   font-weight: 500;
 }

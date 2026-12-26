@@ -117,3 +117,41 @@ body {
   --anwyn-button-colour: var(--site-button);
   --anwyn-form-colour: var(--site-button);
 }
+
+/* The home page's colour strip: every hue, at the one lightness it uses. */
+.home-hue {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  cursor: pointer;
+  background: none;
+}
+.home-hue::-webkit-slider-runnable-track {
+  height: 1.25rem;
+  border-radius: 100vmax;
+  background: linear-gradient(to right in oklch longer hue, oklch(0.55 0.15 0), oklch(0.55 0.15 359));
+}
+.home-hue::-moz-range-track {
+  height: 1.25rem;
+  border-radius: 100vmax;
+  background: linear-gradient(to right in oklch longer hue, oklch(0.55 0.15 0), oklch(0.55 0.15 359));
+}
+.home-hue::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.375rem;
+  width: 0.75rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 100vmax;
+  background: #1a1a19;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.home-hue::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 100vmax;
+  background: #1a1a19;
+}

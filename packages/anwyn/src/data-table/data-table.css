@@ -11,7 +11,7 @@
     --anwyn-data-table-danger: #a8452f;
     --anwyn-data-table-row: 3em;
     --anwyn-data-table-height: 32em;
-    --anwyn-data-table-radius: 0.6em;
+    --anwyn-data-table-radius: var(--anwyn-radius, 0.6em);
 
     @variant anwyn-dark {
       --anwyn-data-table-colour: #eae7df;
@@ -68,7 +68,7 @@
   flex: none;
   width: 1.1em;
   height: 1.1em;
-  accent-color: var(--anwyn-data-table-colour);
+  accent-color: var(--anwyn-data-table-fill, var(--anwyn-brand, var(--anwyn-data-table-colour)));
 }
 .anwyn-data-table input::placeholder {
   color: var(--anwyn-data-table-quiet);

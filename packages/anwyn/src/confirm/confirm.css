@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-confirm) {
     --anwyn-confirm-width: 24rem;
-    --anwyn-confirm-radius: 1.5rem;
+    --anwyn-confirm-radius: calc(var(--anwyn-radius, 0.75rem) * 2);
     --anwyn-confirm-paper: #fdfcfa;
     --anwyn-confirm-ink: #1f1e1b;
     --anwyn-confirm-quiet: #67635b;
@@ -86,7 +86,7 @@
   margin: 0;
   padding: 0.5em 0.875em;
   border: 0;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-confirm-bed);
   color: inherit;
   font: inherit;

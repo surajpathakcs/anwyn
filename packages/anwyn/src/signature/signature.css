@@ -7,7 +7,7 @@
     --anwyn-signature-bed: rgb(38 36 33 / 0.065);
     --anwyn-signature-edge: rgb(38 36 33 / 0.16);
     --anwyn-signature-error: #a8452f;
-    --anwyn-signature-radius: 0.875em;
+    --anwyn-signature-radius: var(--anwyn-radius, 0.875em);
     --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
 
     @variant anwyn-dark {

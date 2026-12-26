@@ -8,7 +8,7 @@
     --anwyn-copy-paper: #fdfcfa;
     --anwyn-copy-success: #3f6b4f;
     --anwyn-copy-error: #a8452f;
-    --anwyn-copy-radius: 0.875em;
+    --anwyn-copy-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
       --anwyn-copy-colour: #eae7df;

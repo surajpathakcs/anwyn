@@ -20,7 +20,7 @@
     max-width: var(--anwyn-popover-width);
     padding: 1em;
     border: 0;
-    border-radius: 1em;
+    border-radius: var(--anwyn-radius, 1em);
     background: var(--anwyn-popover-paper);
     color: var(--anwyn-popover-colour);
     font-size: 0.9375rem;

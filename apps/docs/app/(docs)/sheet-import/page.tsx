@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { SheetImportDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "sheet-import") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
         correct it before anything is sent.
       </DocHeader>
 
-      <SheetImportDemo />
+      <Views slug="sheet-import">
+        <SheetImportDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

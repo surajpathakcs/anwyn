@@ -17,16 +17,16 @@
 @layer base {
   :where(.anwyn-toggles, .anwyn-toggle) {
     --anwyn-toggle-colour: #262421;
-    --anwyn-toggle-ink: #fbfaf6;
+    --anwyn-toggle-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-toggle-quiet: #6a665e;
     --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
     --anwyn-toggle-edge: rgb(38 36 33 / 0.16);
     --anwyn-toggle-error: #a8452f;
-    --anwyn-toggle-radius: 0.5625em;
+    --anwyn-toggle-radius: var(--anwyn-radius, 0.5625em);
 
     @variant anwyn-dark {
       --anwyn-toggle-colour: #eae7df;
-      --anwyn-toggle-ink: #1b1a17;
+      --anwyn-toggle-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-toggle-quiet: #a19d94;
       --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
       --anwyn-toggle-edge: rgb(234 231 223 / 0.2);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { EventCalendarDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "event-calendar") ?? pieces[0];
@@ -21,7 +22,9 @@ export default function Page() {
         empty time to make one.
       </DocHeader>
 
-      <EventCalendarDemo />
+      <Views slug="event-calendar">
+        <EventCalendarDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

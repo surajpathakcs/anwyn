@@ -10,8 +10,7 @@ export interface Group {
   pieces: readonly Slug[];
 }
 
-/** Every piece once, by the job it does. The order is the order of the menu. `groups.test.ts` holds this to `pieces`. */
-export const groups: readonly Group[] = [
+const byJob: readonly Group[] = [
   {
     slug: "buttons",
     name: "Buttons and choices",
@@ -161,6 +160,12 @@ export const groups: readonly Group[] = [
 ];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
+
+/** Every piece once, by the job it does, and by name within it. `groups.test.ts` holds this to `pieces`. */
+export const groups: readonly Group[] = byJob.map((group) => ({
+  ...group,
+  pieces: group.pieces.toSorted((a, b) => pieceOf(a).name.localeCompare(pieceOf(b).name, "en")),
+}));
 
 /** A piece's name and blurb. */
 export function pieceOf(slug: Slug): (typeof pieces)[number] {

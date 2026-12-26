@@ -3,16 +3,16 @@
 @layer base {
   :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
     --anwyn-choice-colour: #262421;
-    --anwyn-choice-ink: #fbfaf6;
+    --anwyn-choice-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-choice-quiet: #6a665e;
     --anwyn-choice-bed: rgb(38 36 33 / 0.065);
     --anwyn-choice-edge: rgb(38 36 33 / 0.22);
     --anwyn-choice-error: #a8452f;
-    --anwyn-choice-radius: 1em;
+    --anwyn-choice-radius: var(--anwyn-radius, 1em);
 
     @variant anwyn-dark {
       --anwyn-choice-colour: #eae7df;
-      --anwyn-choice-ink: #1b1a17;
+      --anwyn-choice-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-choice-quiet: #a19d94;
       --anwyn-choice-bed: rgb(234 231 223 / 0.09);
       --anwyn-choice-edge: rgb(234 231 223 / 0.26);
@@ -109,7 +109,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--anwyn-choice-colour);
+  background: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
   clip-path: circle(0 at 0.8125em 50%);
   transition: clip-path 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
@@ -219,8 +219,8 @@ input:active ~ .anwyn-checkbox-box {
 }
 input:checked ~ .anwyn-checkbox-box,
 [data-anwyn-mixed] .anwyn-checkbox-box {
-  background: var(--anwyn-choice-colour);
-  box-shadow: inset 0 0 0 1px var(--anwyn-choice-colour);
+  background: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
 }
 input:checked ~ .anwyn-checkbox-box > path,
 [data-anwyn-mixed] .anwyn-checkbox-box > path {
@@ -308,10 +308,10 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
 }
 /* Each card's own mark, for before the gliding one is there. */
 .anwyn-radio-card:has(> input:checked) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
 }
 .anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot {
-  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
 }
 [data-anwyn-framed] > .anwyn-radio-card:has(> input:checked) {
   box-shadow: none;
@@ -337,7 +337,7 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
   width: var(--anwyn-choice-w);
   height: var(--anwyn-choice-h);
   border-radius: var(--anwyn-choice-radius);
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
   translate: var(--anwyn-choice-x) var(--anwyn-choice-y);
   pointer-events: none;
   transition:
@@ -348,7 +348,7 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
 /* It takes the direction of the grid, so the dot keeps to the same corner as the rings. */
 .anwyn-radio-cards-frame::after {
   content: "";
-  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-colour)));
 }
 [data-anwyn-framed] > .anwyn-radio-cards-frame {
   display: block;

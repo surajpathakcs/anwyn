@@ -20,6 +20,8 @@ export interface UploadTools {
 }
 
 export interface UploadLabels {
+  /** On the button. Default "Choose files", or "Choose a file" when it takes one. */
+  choose: string;
   list: string;
   waiting: string;
   uploading: string;

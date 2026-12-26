@@ -38,6 +38,7 @@ export function Dock({
       className={cx("anwyn-dock", className)}
       data-anwyn-theme={theme}
       data-anwyn-side={side}
+      style={{ "--anwyn-dock-most": most, ...rest.style } as CSSProperties}
     >
       <Glass upright={side !== "bottom"} />
       <ul className="anwyn-dock-list">

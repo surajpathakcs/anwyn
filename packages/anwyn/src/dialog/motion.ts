@@ -4,7 +4,10 @@ import { foldInto, visibleRadius, type Box } from "./fold";
 import type { DialogSide } from "./types";
 
 const ID = "anwyn-dialog";
-const EASE = "cubic-bezier(0.3, 0.95, 0.2, 1)";
+/** Gathers speed, so the way is seen, and lands softly. */
+const EASE = "cubic-bezier(0.45, 0.05, 0.1, 1)";
+const IN = 640;
+const OUT = 460;
 
 export interface Motion {
   /** Called halfway through the other way, it turns round from there. Resolves true if it got to the end. */
@@ -69,13 +72,20 @@ export function createMotion(dialog: HTMLDialogElement, opener: HTMLElement | nu
       if (side === "center") hidden = opener?.animate({ opacity: [0, 0] }, { duration: 1, fill: "forwards" });
       const timing: KeyframeAnimationOptions = {
         id: ID,
-        duration: way === "in" ? 560 : 380,
+        duration: way === "in" ? IN : OUT,
         easing: EASE,
         fill: way === "out" ? "forwards" : "none",
       };
       const animations = [
         dialog.animate([from.dialog, to.dialog], timing),
-        panel.animate([from.panel, to.panel], timing),
+        panel.animate([{ clipPath: from.panel.clipPath }, { clipPath: to.panel.clipPath }], timing),
+        // The button's colour is only seen near the button: it turns to paper early, and back late.
+        panel.animate(
+          [{ backgroundColor: from.panel.backgroundColor }, { backgroundColor: to.panel.backgroundColor }],
+          way === "in"
+            ? { ...timing, duration: IN * 0.35, easing: "ease-out" }
+            : { ...timing, delay: OUT * 0.45, duration: OUT * 0.35, easing: "ease-in", fill: "both" },
+        ),
       ];
       return Promise.all(animations.map((animation) => animation.finished)).then(
         () => true,

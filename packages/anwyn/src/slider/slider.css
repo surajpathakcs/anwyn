@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-slider) {
     --anwyn-slider-colour: #262421;
-    --anwyn-slider-ink: #fbfaf6;
+    --anwyn-slider-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-slider-quiet: #6a665e;
     --anwyn-slider-bed: rgb(38 36 33 / 0.12);
     --anwyn-slider-thumb: #fbfaf6;
@@ -11,7 +11,7 @@
 
     @variant anwyn-dark {
       --anwyn-slider-colour: #eae7df;
-      --anwyn-slider-ink: #1b1a17;
+      --anwyn-slider-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-slider-quiet: #a19d94;
       --anwyn-slider-bed: rgb(234 231 223 / 0.16);
       --anwyn-slider-thumb: #eae7df;
@@ -81,7 +81,7 @@
   transition: background-color 160ms ease;
 }
 .anwyn-slider-bars > span[data-anwyn-in] {
-  background: var(--anwyn-slider-colour);
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
 }
 
 .anwyn-slider-rail {
@@ -117,7 +117,7 @@
   inset-inline-start: calc(var(--anwyn-slider-from) * 100%);
   width: calc((var(--anwyn-slider-to) - var(--anwyn-slider-from)) * 100%);
   translate: 0 -50%;
-  background: var(--anwyn-slider-colour);
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
   pointer-events: none;
   transition:
     inset-inline-start 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
@@ -224,7 +224,7 @@
   left: 0;
   padding: 0.2em 0.65em;
   border-radius: 100vmax;
-  background: var(--anwyn-slider-colour);
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
   color: var(--anwyn-slider-ink);
   font-weight: 500;
   white-space: nowrap;

@@ -8,6 +8,8 @@ export interface ChartSeries {
   name: string;
   /** How this one is drawn, if not as the others: a line over bars, say. Default: the chart's `kind`. */
   kind?: "line" | "area" | "bar";
+  /** Draws its line in dashes: what was planned, or how last year went. Default false. */
+  dashed?: boolean;
   /** Any CSS colour. Default: one of four from the palette, in order. */
   colour?: string;
 }
@@ -31,6 +33,8 @@ export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "child
   yTicks?: number;
   /** Puts areas and bars on top of each other instead of side by side. */
   stacked?: boolean;
+  /** The one bar that matters, by its place in `data` or as "last". The others step back. */
+  standout?: number | "last";
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

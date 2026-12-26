@@ -13,6 +13,7 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { BoardDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "board") ?? pieces[0];
@@ -25,7 +26,9 @@ export default function Page() {
         You carry a card, and the board makes room. Take one across to another column, or lift it with the space bar.
       </DocHeader>
 
-      <BoardDemo />
+      <Views slug="board">
+        <BoardDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>

@@ -39,8 +39,8 @@
     padding: 0 1.25rem;
     border: 0;
     border-radius: 100vmax;
-    background: var(--anwyn-empty-colour);
-    color: var(--anwyn-empty-card);
+    background: var(--anwyn-empty-fill, var(--anwyn-brand, var(--anwyn-empty-colour)));
+    color: var(--anwyn-brand-ink, var(--anwyn-empty-card));
     font: inherit;
     font-size: 0.875rem;
     font-weight: 550;
