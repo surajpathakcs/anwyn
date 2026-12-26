@@ -52,6 +52,20 @@
 }
 .anwyn-grid {
   box-sizing: border-box;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-grid::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-grid-in {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   container: anwyn-grid / inline-size;
 }
 .anwyn-grid :where(div, span, button, input, textarea) {

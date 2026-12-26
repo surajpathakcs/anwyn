@@ -26,7 +26,17 @@
 .anwyn-carousel {
   min-width: 0;
 }
+/* Its row is far wider than a page, so the row asks for no width. These two words, a wide space apart, ask instead. */
+.anwyn-carousel::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
 .anwyn-carousel-rail {
+  contain: inline-size;
   display: flex;
   align-items: flex-start;
   gap: var(--anwyn-carousel-gap);

@@ -31,6 +31,17 @@
 /* The rows' offsets are counted from here: nothing between may be positioned. */
 .anwyn-tree {
   isolation: isolate;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-tree::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-tree-in {
   container-type: inline-size;
 }
 .anwyn-tree :is(ul, li) {

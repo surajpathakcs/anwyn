@@ -36,6 +36,16 @@
   }
 }
 
+/* Its photos are laid out in the width it is given. These two words, a wide space apart, ask a page for one. */
+.anwyn-gallery::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+
 .anwyn-gallery-chips {
   --lead: 240ms cubic-bezier(0.3, 0.7, 0.2, 1);
   --follow: 460ms cubic-bezier(0.45, 0, 0.1, 1);

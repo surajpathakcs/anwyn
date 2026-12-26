@@ -71,26 +71,28 @@ export function Tree(props: TreeProps): ReactElement {
         hover(null);
       }}
     >
-      <div className="anwyn-tree-bed anwyn-tree-hover" aria-hidden="true" />
-      <div
-        className="anwyn-tree-bed anwyn-tree-chosen"
-        data-anwyn-on={tree.chosenShows || undefined}
-        aria-hidden="true"
-      />
-      <ul role="tree" aria-label={label} {...tree.handlers}>
-        <Nodes items={items} level={1} view={view} />
-      </ul>
-      <div className="anwyn-tree-line" aria-hidden="true" />
-      {onMove ? (
-        <>
-          <span id={`${id}-help`} hidden>
-            {say.help}
-          </span>
-          <span role="status" style={srOnly}>
-            {tree.heard}
-          </span>
-        </>
-      ) : null}
+      <div className="anwyn-tree-in">
+        <div className="anwyn-tree-bed anwyn-tree-hover" aria-hidden="true" />
+        <div
+          className="anwyn-tree-bed anwyn-tree-chosen"
+          data-anwyn-on={tree.chosenShows || undefined}
+          aria-hidden="true"
+        />
+        <ul role="tree" aria-label={label} {...tree.handlers}>
+          <Nodes items={items} level={1} view={view} />
+        </ul>
+        <div className="anwyn-tree-line" aria-hidden="true" />
+        {onMove ? (
+          <>
+            <span id={`${id}-help`} hidden>
+              {say.help}
+            </span>
+            <span role="status" style={srOnly}>
+              {tree.heard}
+            </span>
+          </>
+        ) : null}
+      </div>
     </div>
   );
 }

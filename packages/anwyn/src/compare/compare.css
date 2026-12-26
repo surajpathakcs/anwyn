@@ -24,6 +24,16 @@
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
+/* Nothing in it has a width of its own. These two words, a wide space apart, ask a page for one. */
+.anwyn-compare::before {
+  content: ". .";
+  display: block;
+  grid-area: 1 / 1;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
 .anwyn-compare[data-anwyn-held] {
   user-select: none;
   -webkit-user-select: none;

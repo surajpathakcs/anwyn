@@ -51,8 +51,21 @@
 .anwyn-frames {
   --lean-x: 0;
   --lean-y: 0;
-  container-type: inline-size;
   aspect-ratio: var(--span) / var(--tall);
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-frames::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-frames-in {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
 }
 .anwyn-frames[data-anwyn-frame="phone"] {
   --page-w: 390;
@@ -462,6 +475,8 @@
 /* At an angle: a solid thing, cut into slices from front to back. */
 .anwyn-frames[data-anwyn-tilt] {
   --turn: 31deg;
+}
+[data-anwyn-tilt] > .anwyn-frames-in {
   perspective: 450cqw;
 }
 .anwyn-frames[data-anwyn-tilt="right"] {
@@ -474,7 +489,7 @@
 .anwyn-frames:is([data-anwyn-frame="tablet"], [data-anwyn-frame="browser"])[data-anwyn-tilt="right"] {
   --turn: -21deg;
 }
-[data-anwyn-tilt] > .anwyn-frames-body {
+[data-anwyn-tilt] > .anwyn-frames-in > .anwyn-frames-body {
   --deep: calc(var(--thick, 8) * var(--u));
   transform-style: preserve-3d;
   transform: rotateX(calc(11deg - var(--lean-y) * 5deg)) rotateY(calc(var(--turn) + var(--lean-x) * 8deg))

@@ -28,6 +28,15 @@
 .anwyn-embed {
   box-sizing: border-box;
 }
+/* Nothing in it has a width of its own. These two words, a wide space apart, ask a page for one. */
+.anwyn-embed::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
 
 /* At rest */
 .anwyn-embed-still,

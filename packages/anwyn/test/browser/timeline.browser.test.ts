@@ -47,6 +47,17 @@ describe("timeline in a real browser", () => {
     await page.close();
   });
 
+  it("keeps the entries clear of the year beside them when wide", async () => {
+    const { page, errors } = await open(720);
+    const clear = await page.evaluate(() => {
+      const edge = (el: Element | null): number => el?.getBoundingClientRect().left ?? 0;
+      return edge(document.querySelector(".anwyn-timeline-entry")) - edge(document.querySelector(".anwyn-timeline"));
+    });
+    assert.ok(clear >= 80, `they start ${clear} px in`);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("rolls the year beside you when wide", async () => {
     const { page } = await open(720);
     await page.evaluate(() => {

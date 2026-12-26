@@ -164,28 +164,30 @@ export function Sundial({
       data-anwyn-state={moment ? stateOf(moment.altitude) : "pending"}
       data-anwyn-live={moment?.live ? "" : undefined}
     >
-      <svg
-        ref={svgRef}
-        className="anwyn-sundial-dial"
-        viewBox="-200 -200 400 400"
-        aria-label={name}
-        tabIndex={0}
-        {...dial}
-      >
-        <DialFace
-          uid={uid}
-          lat={lat}
-          lon={lon}
-          place={place}
-          days={days}
-          gradientRef={gradient}
-          blurRef={blur}
-          shadowGroupRef={shadowGroup}
-          shadowRef={shadowEl}
-          pinHiRef={pinHi}
-          veilRef={veil}
-        />
-      </svg>
+      <div className="anwyn-sundial-in">
+        <svg
+          ref={svgRef}
+          className="anwyn-sundial-dial"
+          viewBox="-200 -200 400 400"
+          aria-label={name}
+          tabIndex={0}
+          {...dial}
+        >
+          <DialFace
+            uid={uid}
+            lat={lat}
+            lon={lon}
+            place={place}
+            days={days}
+            gradientRef={gradient}
+            blurRef={blur}
+            shadowGroupRef={shadowGroup}
+            shadowRef={shadowEl}
+            pinHiRef={pinHi}
+            veilRef={veil}
+          />
+        </svg>
+      </div>
       {caption ? <figcaption className="anwyn-sundial-caption">{captionNode}</figcaption> : null}
     </figure>
   );

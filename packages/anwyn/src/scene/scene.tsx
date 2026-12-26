@@ -121,37 +121,39 @@ export function Scene({
       data-anwyn-state={state}
       data-anwyn-cut={room.cut ? "" : undefined}
     >
-      <div
-        className="anwyn-scene-space"
-        style={
-          {
-            width: room.size[0],
-            height: room.size[1],
-            "--anwyn-scene-across": `${room.size[0]}px`,
-          } as CSSProperties
-        }
-      >
-        {screen}
-      </div>
-      <img {...layer} className="anwyn-scene-photo" src={room.photo} />
-      {room.dim ? (
-        <img {...layer} data-anwyn-layer="" className="anwyn-scene-dim" src={room.dim} style={darkness} />
-      ) : null}
-      {room.glow?.map((src, i) => (
-        <img {...layer} data-anwyn-layer="" key={i} className="anwyn-scene-glow" src={src} />
-      ))}
-      {shot !== undefined && scroll === "auto" && tall && !still ? (
-        <button
-          type="button"
-          className="anwyn-scene-pause"
-          aria-label={playing ? (labels?.pause ?? "Pause") : (labels?.play ?? "Play")}
-          onClick={() => setPlaying(!playing)}
+      <div className="anwyn-scene-in">
+        <div
+          className="anwyn-scene-space"
+          style={
+            {
+              width: room.size[0],
+              height: room.size[1],
+              "--anwyn-scene-across": `${room.size[0]}px`,
+            } as CSSProperties
+          }
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d={playing ? "M9 7v10M15 7v10" : "M9 6.5v11l8.5-5.5z"} />
-          </svg>
-        </button>
-      ) : null}
+          {screen}
+        </div>
+        <img {...layer} className="anwyn-scene-photo" src={room.photo} />
+        {room.dim ? (
+          <img {...layer} data-anwyn-layer="" className="anwyn-scene-dim" src={room.dim} style={darkness} />
+        ) : null}
+        {room.glow?.map((src, i) => (
+          <img {...layer} data-anwyn-layer="" key={i} className="anwyn-scene-glow" src={src} />
+        ))}
+        {shot !== undefined && scroll === "auto" && tall && !still ? (
+          <button
+            type="button"
+            className="anwyn-scene-pause"
+            aria-label={playing ? (labels?.pause ?? "Pause") : (labels?.play ?? "Play")}
+            onClick={() => setPlaying(!playing)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={playing ? "M9 7v10M15 7v10" : "M9 6.5v11l8.5-5.5z"} />
+            </svg>
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

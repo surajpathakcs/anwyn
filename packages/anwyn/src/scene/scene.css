@@ -17,6 +17,19 @@
 .anwyn-scene {
   overflow: hidden;
   isolation: isolate;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-scene::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-scene-in {
+  position: absolute;
+  inset: 0;
   container-type: inline-size;
 }
 /* The photo's own pixels, shrunk to the scene. The engine sets the scale. Until it does, CSS works it out: a length
@@ -30,7 +43,7 @@
   transform-origin: 0 0;
   pointer-events: none;
 }
-.anwyn-scene[data-anwyn-cut] > .anwyn-scene-space {
+.anwyn-scene[data-anwyn-cut] .anwyn-scene-space {
   z-index: 0;
 }
 .anwyn-scene-screen {
@@ -151,7 +164,7 @@
   transition: opacity 200ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.anwyn-scene:hover > .anwyn-scene-pause,
+.anwyn-scene:hover .anwyn-scene-pause,
 .anwyn-scene-pause:focus-visible {
   opacity: 1;
 }

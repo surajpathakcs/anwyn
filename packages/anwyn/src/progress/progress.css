@@ -140,7 +140,16 @@
 }
 
 /* The steps: a column, and a row where there is room */
-.anwyn-steps {
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-steps::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-steps-in {
   container-type: inline-size;
 }
 .anwyn-steps-list {

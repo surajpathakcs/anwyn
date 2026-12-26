@@ -25,12 +25,24 @@
 }
 @layer base {
   .anwyn-table {
-    container: anwyn-table / inline-size;
     min-width: 0;
     width: 100%;
     color: var(--anwyn-table-colour);
     font-size: 0.9375rem;
   }
+}
+
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-table::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-table-in {
+  container: anwyn-table / inline-size;
 }
 
 .anwyn-table-bar {
@@ -59,7 +71,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-.anwyn-table[data-anwyn-sticky] > .anwyn-table-scroll {
+.anwyn-table[data-anwyn-sticky] .anwyn-table-scroll {
   max-height: var(--anwyn-table-height);
   overflow: auto;
 }
@@ -321,7 +333,7 @@
     box-shadow: inset 0 -1px 0 var(--anwyn-table-bed);
     color: var(--anwyn-table-quiet);
   }
-  .anwyn-table[data-anwyn-selectable] > :is(.anwyn-table-bar, .anwyn-table-tools) {
+  .anwyn-table[data-anwyn-selectable] :is(.anwyn-table-bar, .anwyn-table-tools) {
     padding-inline: var(--anwyn-table-inset);
   }
   .anwyn-table-tools > p {

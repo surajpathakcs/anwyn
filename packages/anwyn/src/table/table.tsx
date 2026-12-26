@@ -120,142 +120,149 @@ export function Table<Row>({
       data-anwyn-selectable={selectable || undefined}
       data-anwyn-sticky={stickyHeader || undefined}
     >
-      {/* Never inert: a live region that has only just appeared is often not read. */}
-      {actions ? (
-        <div
-          className="anwyn-table-bar"
-          data-anwyn-open={chosen.length > 0 || undefined}
-          onFocus={() => {
-            inBar.current = true;
-          }}
-          onBlur={(event) => {
-            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) inBar.current = false;
-          }}
-        >
-          <span role="status">{chosen.length > 0 ? `${chosen.length} selected` : ""}</span>
-          {chosen.length > 0 ? actions(chosen, () => pick([])) : null}
-        </div>
-      ) : null}
-      <Tools
-        title={caption}
-        columns={columns}
-        sort={by}
-        onSort={order}
-        choice={selectable ? { all, some: chosen.length > 0, onToggle: pickAll } : null}
-      />
-      <div ref={scroller} className="anwyn-table-scroll">
-        <table role="table" aria-busy={loading || undefined} style={fixed}>
-          <caption>{caption}</caption>
-          <thead role="rowgroup">
-            <tr role="row" ref={head}>
-              {selectable ? (
-                <th role="columnheader" scope="col" className="anwyn-table-check" data-anwyn-all="">
-                  <label>
-                    <Check label="Select all rows" checked={all} mixed={!all && chosen.length > 0} onClick={pickAll} />
-                  </label>
-                </th>
-              ) : null}
-              {columns.map((column) => {
-                const direction = by?.column === column.id ? by.direction : null;
-                return (
-                  <th
-                    key={column.id}
-                    role="columnheader"
-                    scope="col"
-                    data-column={column.id}
-                    data-align={column.align}
-                    data-sortable={column.sortable ? "" : undefined}
-                    aria-sort={direction ? (direction === "asc" ? "ascending" : "descending") : undefined}
-                    style={{ width: widths?.[column.id] ?? column.width }}
-                  >
-                    {column.sortable ? (
-                      <button type="button" onClick={() => order(nextSort(by, column.id))}>
-                        <span>{column.header}</span>
-                        <svg viewBox="0 0 12 12" aria-hidden="true" data-direction={direction ?? undefined}>
-                          <path d="M6 10V2.5M2.75 5.5 6 2.25 9.25 5.5" />
-                        </svg>
-                      </button>
-                    ) : (
-                      <span>{column.header}</span>
-                    )}
-                    <Edge
-                      label={`Width of ${column.header}`}
-                      width={widths?.[column.id]}
-                      onStart={() => {
-                        const now = drawn();
-                        setWidths((old) => old ?? now);
-                        return widths?.[column.id] ?? now[column.id];
-                      }}
-                      onWidth={(width) => resize(column.id, width)}
-                    />
+      <div className="anwyn-table-in">
+        {/* Never inert: a live region that has only just appeared is often not read. */}
+        {actions ? (
+          <div
+            className="anwyn-table-bar"
+            data-anwyn-open={chosen.length > 0 || undefined}
+            onFocus={() => {
+              inBar.current = true;
+            }}
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) inBar.current = false;
+            }}
+          >
+            <span role="status">{chosen.length > 0 ? `${chosen.length} selected` : ""}</span>
+            {chosen.length > 0 ? actions(chosen, () => pick([])) : null}
+          </div>
+        ) : null}
+        <Tools
+          title={caption}
+          columns={columns}
+          sort={by}
+          onSort={order}
+          choice={selectable ? { all, some: chosen.length > 0, onToggle: pickAll } : null}
+        />
+        <div ref={scroller} className="anwyn-table-scroll">
+          <table role="table" aria-busy={loading || undefined} style={fixed}>
+            <caption>{caption}</caption>
+            <thead role="rowgroup">
+              <tr role="row" ref={head}>
+                {selectable ? (
+                  <th role="columnheader" scope="col" className="anwyn-table-check" data-anwyn-all="">
+                    <label>
+                      <Check
+                        label="Select all rows"
+                        checked={all}
+                        mixed={!all && chosen.length > 0}
+                        onClick={pickAll}
+                      />
+                    </label>
                   </th>
+                ) : null}
+                {columns.map((column) => {
+                  const direction = by?.column === column.id ? by.direction : null;
+                  return (
+                    <th
+                      key={column.id}
+                      role="columnheader"
+                      scope="col"
+                      data-column={column.id}
+                      data-align={column.align}
+                      data-sortable={column.sortable ? "" : undefined}
+                      aria-sort={direction ? (direction === "asc" ? "ascending" : "descending") : undefined}
+                      style={{ width: widths?.[column.id] ?? column.width }}
+                    >
+                      {column.sortable ? (
+                        <button type="button" onClick={() => order(nextSort(by, column.id))}>
+                          <span>{column.header}</span>
+                          <svg viewBox="0 0 12 12" aria-hidden="true" data-direction={direction ?? undefined}>
+                            <path d="M6 10V2.5M2.75 5.5 6 2.25 9.25 5.5" />
+                          </svg>
+                        </button>
+                      ) : (
+                        <span>{column.header}</span>
+                      )}
+                      <Edge
+                        label={`Width of ${column.header}`}
+                        width={widths?.[column.id]}
+                        onStart={() => {
+                          const now = drawn();
+                          setWidths((old) => old ?? now);
+                          return widths?.[column.id] ?? now[column.id];
+                        }}
+                        onWidth={(width) => resize(column.id, width)}
+                      />
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody role="rowgroup" ref={body}>
+              {shown.map((row, i) => {
+                const key = keys[i];
+                const on = has.has(key);
+                return (
+                  <tr
+                    key={key}
+                    role="row"
+                    data-key={key}
+                    data-picked={on || undefined}
+                    data-joined-above={(on && i > 0 && has.has(keys[i - 1])) || undefined}
+                    data-joined-below={(on && i < keys.length - 1 && has.has(keys[i + 1])) || undefined}
+                    data-pressable={onRowPress ? true : undefined}
+                    onClick={onRowPress ? (event) => press(event, row) : undefined}
+                  >
+                    {selectable ? (
+                      <td role="cell" className="anwyn-table-check">
+                        <label>
+                          <Check
+                            label={`Select ${String((columns[0] ? valueIn(columns[0], row) : null) ?? key)}`}
+                            checked={on}
+                            onClick={(shift) => choose(key, shift)}
+                          />
+                        </label>
+                      </td>
+                    ) : null}
+                    {columns.map((column, at) => {
+                      const content = column.cell ? column.cell(row) : valueIn(column, row);
+                      return (
+                        <td key={column.id} role="cell" data-label={column.header} data-align={column.align}>
+                          {at === 0 && onRowPress ? (
+                            <button type="button" className="anwyn-table-press" onClick={() => onRowPress(row)}>
+                              {content}
+                            </button>
+                          ) : (
+                            <span>{content}</span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
                 );
               })}
-            </tr>
-          </thead>
-          <tbody role="rowgroup" ref={body}>
-            {shown.map((row, i) => {
-              const key = keys[i];
-              const on = has.has(key);
-              return (
-                <tr
-                  key={key}
-                  role="row"
-                  data-key={key}
-                  data-picked={on || undefined}
-                  data-joined-above={(on && i > 0 && has.has(keys[i - 1])) || undefined}
-                  data-joined-below={(on && i < keys.length - 1 && has.has(keys[i + 1])) || undefined}
-                  data-pressable={onRowPress ? true : undefined}
-                  onClick={onRowPress ? (event) => press(event, row) : undefined}
-                >
-                  {selectable ? (
-                    <td role="cell" className="anwyn-table-check">
-                      <label>
-                        <Check
-                          label={`Select ${String((columns[0] ? valueIn(columns[0], row) : null) ?? key)}`}
-                          checked={on}
-                          onClick={(shift) => choose(key, shift)}
-                        />
-                      </label>
-                    </td>
-                  ) : null}
-                  {columns.map((column, at) => {
-                    const content = column.cell ? column.cell(row) : valueIn(column, row);
-                    return (
-                      <td key={column.id} role="cell" data-label={column.header} data-align={column.align}>
-                        {at === 0 && onRowPress ? (
-                          <button type="button" className="anwyn-table-press" onClick={() => onRowPress(row)}>
-                            {content}
-                          </button>
-                        ) : (
-                          <span>{content}</span>
-                        )}
-                      </td>
-                    );
-                  })}
+              {shown.length === 0 && !loading ? (
+                <tr role="row" className="anwyn-table-empty">
+                  <td role="cell" colSpan={span}>
+                    {empty}
+                  </td>
                 </tr>
-              );
-            })}
-            {shown.length === 0 && !loading ? (
-              <tr role="row" className="anwyn-table-empty">
-                <td role="cell" colSpan={span}>
-                  {empty}
-                </td>
-              </tr>
-            ) : null}
-            {shown.length === 0 && loading
-              ? [0, 1, 2].map((i) => (
-                  <tr key={i} className="anwyn-table-wait" aria-hidden="true">
-                    {Array.from({ length: span }, (_, at) => (
-                      <td key={at}>
-                        <span />
-                      </td>
-                    ))}
-                  </tr>
-                ))
-              : null}
-          </tbody>
-        </table>
+              ) : null}
+              {shown.length === 0 && loading
+                ? [0, 1, 2].map((i) => (
+                    <tr key={i} className="anwyn-table-wait" aria-hidden="true">
+                      {Array.from({ length: span }, (_, at) => (
+                        <td key={at}>
+                          <span />
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                : null}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

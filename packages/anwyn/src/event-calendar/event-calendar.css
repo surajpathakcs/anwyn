@@ -89,6 +89,19 @@
 }
 .anwyn-cal {
   box-sizing: border-box;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-cal::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-cal-in {
+  border-radius: inherit;
+  background: inherit;
   container: anwyn-cal / inline-size;
 }
 .anwyn-cal :where(div, span, button, p, h3, ol, ul, li) {

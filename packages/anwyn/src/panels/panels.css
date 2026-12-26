@@ -16,11 +16,20 @@
     font-size: 1rem;
   }
 }
-.anwyn-panels {
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-panels::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-panels-in {
   container-type: inline-size;
 }
 
-.anwyn-panels > ul {
+.anwyn-panels-in > ul {
   /* The size of the open panel. Every photo is this big all the time, so opening one never scales or reflows it. */
   --wide: calc(100cqi - var(--anwyn-panels-others) * (var(--anwyn-panels-closed) + var(--anwyn-panels-gap)));
   --tall: var(--anwyn-panels-height);
@@ -175,7 +184,7 @@
 
 /* On a phone they lie one above the other and open downwards. */
 @container (width < 40em) {
-  .anwyn-panels > ul {
+  .anwyn-panels-in > ul {
     --wide: 100cqi;
     --tall: var(--anwyn-panels-open);
     flex-direction: column;

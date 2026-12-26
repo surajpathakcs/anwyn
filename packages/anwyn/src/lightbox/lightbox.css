@@ -17,7 +17,6 @@
 }
 @layer base {
   .anwyn-lightbox:not([data-anwyn-own]) {
-    container-type: inline-size;
     min-width: 0;
     width: 100%;
   }
@@ -26,6 +25,19 @@
     flex-direction: column;
     gap: var(--anwyn-lightbox-gap);
   }
+}
+
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-lightbox:not([data-anwyn-own])::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-lightbox-in {
+  container-type: inline-size;
 }
 
 /* Your own layout: the slots that mark your thumbnails take no part in it. */

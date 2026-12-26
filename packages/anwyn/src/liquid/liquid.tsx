@@ -62,20 +62,22 @@ export function Liquid({
   return (
     <section {...rest} ref={merged} className={cx("anwyn-liquid", className)}>
       {src !== undefined ? <img ref={image} className="anwyn-liquid-image" src={src} alt="" decoding="async" /> : null}
-      <Heading
-        ref={heading}
-        className="anwyn-liquid-words"
-        // A good guess until it can be measured.
-        style={{ "--anwyn-liquid-fit": (1 / (longest * 0.56)).toFixed(4) } as CSSProperties}
-      >
-        {lines.map((line, i) => (
-          <Fragment key={i}>
-            <span>
-              <span data-line="">{line}</span>
-            </span>{" "}
-          </Fragment>
-        ))}
-      </Heading>
+      <div className="anwyn-liquid-room">
+        <Heading
+          ref={heading}
+          className="anwyn-liquid-words"
+          // A good guess until it can be measured.
+          style={{ "--anwyn-liquid-fit": (1 / (longest * 0.56)).toFixed(4) } as CSSProperties}
+        >
+          {lines.map((line, i) => (
+            <Fragment key={i}>
+              <span>
+                <span data-line="">{line}</span>
+              </span>{" "}
+            </Fragment>
+          ))}
+        </Heading>
+      </div>
       <canvas key={`${src ?? ""}${still ? " still" : ""}`} ref={canvas} aria-hidden="true" />
       {children !== undefined ? <div className="anwyn-liquid-over">{children}</div> : null}
     </section>

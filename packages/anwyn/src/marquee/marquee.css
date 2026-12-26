@@ -21,6 +21,18 @@
     height: 20em;
   }
 }
+/* Its row is far wider than a page, so the row asks for no width. These two words, a wide space apart, ask instead. */
+.anwyn-marquee:not([data-anwyn-direction="column"])::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-marquee:not([data-anwyn-direction="column"]) > .anwyn-marquee-view {
+  contain: inline-size;
+}
 .anwyn-marquee-view {
   /* Not "hidden": the browser would scroll it to whatever takes focus, on top of our own move. */
   overflow: clip;

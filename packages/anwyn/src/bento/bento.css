@@ -19,7 +19,16 @@
   }
 }
 
-.anwyn-bento-room {
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-bento-room::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-bento-in {
   container: anwyn-bento / inline-size;
 }
 .anwyn-bento {

@@ -68,52 +68,54 @@ export function EventCalendar({
       data-view={unsure ? undefined : view}
       data-anwyn-unsure={unsure ? "" : undefined}
     >
-      <Toolbar page={page} title={title} id={id} onToday={toToday} onView={toView} />
-      <div ref={frame} className="anwyn-cal-frame">
-        <div
-          key={layout?.kind ?? "list"}
-          id={`${id}-page`}
-          className="anwyn-cal-page"
-          data-page=""
-          role={page.views.length > 1 ? "tabpanel" : undefined}
-          aria-labelledby={page.views.length > 1 ? `${id}-${view}` : undefined}
-        >
-          {date === null ? <Waiting page={page} hours={[from, to]} /> : null}
-          {layout && date !== null ? (
-            <div
-              ref={body}
-              className="anwyn-cal-body"
-              // Its arrow keys are its own, so a screen reader has to let them through.
-              role="application"
-              aria-label={`${label}, ${title}`}
-              tabIndex={active ? undefined : 0}
-              data-anwyn-makes={onCreate ? "" : undefined}
-              onPointerDown={pointer.onPointerDown}
-              onClick={pointer.onClick}
-              onKeyDown={keys.onKeyDown}
-              onFocus={keys.onFocus}
-              onBlur={keys.onBlur}
-            >
-              {layout.kind === "month" ? (
-                <Month layout={layout} date={date} acts={opensDays || onCreate !== undefined} {...shared} />
-              ) : (
-                <Hours layout={layout} date={date} active={active} scrollTo={scrollTo} {...shared} />
-              )}
-            </div>
-          ) : null}
-          {date !== null && (view === "list" || unsure) ? (
-            <List days={listDays} items={items} words={words} say={say} today={today} onOpen={onOpen} />
-          ) : null}
+      <div className="anwyn-cal-in">
+        <Toolbar page={page} title={title} id={id} onToday={toToday} onView={toView} />
+        <div ref={frame} className="anwyn-cal-frame">
+          <div
+            key={layout?.kind ?? "list"}
+            id={`${id}-page`}
+            className="anwyn-cal-page"
+            data-page=""
+            role={page.views.length > 1 ? "tabpanel" : undefined}
+            aria-labelledby={page.views.length > 1 ? `${id}-${view}` : undefined}
+          >
+            {date === null ? <Waiting page={page} hours={[from, to]} /> : null}
+            {layout && date !== null ? (
+              <div
+                ref={body}
+                className="anwyn-cal-body"
+                // Its arrow keys are its own, so a screen reader has to let them through.
+                role="application"
+                aria-label={`${label}, ${title}`}
+                tabIndex={active ? undefined : 0}
+                data-anwyn-makes={onCreate ? "" : undefined}
+                onPointerDown={pointer.onPointerDown}
+                onClick={pointer.onClick}
+                onKeyDown={keys.onKeyDown}
+                onFocus={keys.onFocus}
+                onBlur={keys.onBlur}
+              >
+                {layout.kind === "month" ? (
+                  <Month layout={layout} date={date} acts={opensDays || onCreate !== undefined} {...shared} />
+                ) : (
+                  <Hours layout={layout} date={date} active={active} scrollTo={scrollTo} {...shared} />
+                )}
+              </div>
+            ) : null}
+            {date !== null && (view === "list" || unsure) ? (
+              <List days={listDays} items={items} words={words} say={say} today={today} onOpen={onOpen} />
+            ) : null}
+          </div>
         </div>
+        {/* Filled by hand with the event in the air. */}
+        <div ref={layer} className="anwyn-cal-layer" popover="manual" aria-hidden="true" />
+        <span id={`${id}-help`} hidden>
+          {say.help}
+        </span>
+        <span role="status" style={srOnly}>
+          {moves.heard}
+        </span>
       </div>
-      {/* Filled by hand with the event in the air. */}
-      <div ref={layer} className="anwyn-cal-layer" popover="manual" aria-hidden="true" />
-      <span id={`${id}-help`} hidden>
-        {say.help}
-      </span>
-      <span role="status" style={srOnly}>
-        {moves.heard}
-      </span>
     </div>
   );
 }

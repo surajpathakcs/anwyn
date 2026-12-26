@@ -15,9 +15,17 @@ export function Bento({ theme = "auto", className, ref, onPointerMove, children,
   };
   return (
     <div className="anwyn-bento-room">
-      <ul {...rest} ref={merged} className={cx("anwyn-bento", className)} data-anwyn-theme={theme} onPointerMove={move}>
-        {children}
-      </ul>
+      <div className="anwyn-bento-in">
+        <ul
+          {...rest}
+          ref={merged}
+          className={cx("anwyn-bento", className)}
+          data-anwyn-theme={theme}
+          onPointerMove={move}
+        >
+          {children}
+        </ul>
+      </div>
     </div>
   );
 }

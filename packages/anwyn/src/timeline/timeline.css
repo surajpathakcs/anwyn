@@ -25,9 +25,20 @@
 }
 
 .anwyn-timeline {
-  container-type: inline-size;
   /* A detail opening must not move what's above it. */
   overflow-anchor: none;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-timeline::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-timeline-in {
+  container-type: inline-size;
 }
 .anwyn-timeline :where(ol, li, p) {
   margin: 0;
@@ -142,7 +153,7 @@
   background: var(--anwyn-timeline-line);
   pointer-events: none;
 }
-[data-headed] > .anwyn-timeline-line {
+[data-headed] > .anwyn-timeline-in > .anwyn-timeline-line {
   top: 2.75em;
 }
 .anwyn-timeline-line > span {
@@ -208,12 +219,12 @@
   .anwyn-timeline-list {
     --gutter: 3em;
   }
-  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-list > .anwyn-timeline-group {
     display: grid;
     grid-template-columns: 5em minmax(0, 1fr);
     align-items: start;
   }
-  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group > ol {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-list > .anwyn-timeline-group > ol {
     grid-column: 2;
   }
   .anwyn-timeline-year {
@@ -228,7 +239,7 @@
   .anwyn-timeline-line {
     inset-inline-start: calc(1.5em - 0.75px);
   }
-  [data-dated] > .anwyn-timeline-line {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-line {
     top: 0.75em;
     inset-inline-start: calc(6.5em - 0.75px);
   }
