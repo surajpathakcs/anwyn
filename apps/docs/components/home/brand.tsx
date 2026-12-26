@@ -81,7 +81,7 @@ export function Brand() {
         />
         <Code code={cssOf(look)} lang="css" className="min-w-0" />
         <div className="mt-auto flex min-h-11 items-center justify-between gap-4 text-sm text-muted">
-          <p aria-live="polite">{changed ? "The whole page changed, dashboard too." : "Nothing set yet."}</p>
+          <p aria-live="polite">{changed ? "The whole page changed, sign-up too." : "Nothing set yet."}</p>
           {changed ? (
             <button
               type="button"

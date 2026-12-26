@@ -17,6 +17,7 @@ const PIECES: [name: string, root: string][] = [
   ["event-calendar", ".anwyn-cal"],
   ["frames", ".anwyn-frames"],
   ["gallery", ".anwyn-gallery"],
+  ["glass-carousel", ".anwyn-glass"],
   ["lightbox", ".anwyn-lightbox:not([data-anwyn-own])"],
   ["liquid", ".anwyn-liquid"],
   ["marquee", ".anwyn-marquee"],

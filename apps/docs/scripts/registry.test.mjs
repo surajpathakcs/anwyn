@@ -4,6 +4,8 @@ import { test } from "node:test";
 import {
   follow,
   makeApp,
+  makeBackend,
+  makeTemplate,
   makeConnector,
   makeItem,
   makeSection,
@@ -181,4 +183,48 @@ test("no built piece follows the visitor's system", () => {
       /^(?!registry)/.test(name) && /prefers-color-scheme:\s*dark/.test(readFileSync(new URL(name, folder), "utf8")),
   );
   assert.deepEqual(wrong, []);
+});
+
+test("an app's backend puts its routes where Next.js looks, and points at the copied app", () => {
+  const code = {
+    "auth.ts": 'import { base } from "@/desk/base";',
+    "route-auth.ts": "// app/api/auth/[...all]/route.ts\nexport const GET = 1;",
+  };
+  const item = makeBackend({
+    app: "desk",
+    title: "",
+    description: "",
+    dependencies: ["better-auth"],
+    env: ["KEY"],
+    files: Object.keys(code),
+    file: (name) => code[name],
+  });
+  assert.deepEqual(
+    item.files.map(({ target }) => target),
+    ["connectors/desk/auth.ts", "app/api/auth/[...all]/route.ts"],
+  );
+  assert.match(item.files[0].content, /"@\/components\/desk\/base"/);
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/app-desk.json"]);
+});
+
+test("a one-page template becomes a route, with its pieces and our photographs", () => {
+  const code = {
+    "content.ts": 'export const src = "/samples/a.jpg";',
+    "page.tsx": 'import { Copy } from "anwyn/copy";\nimport "anwyn/copy.css";\nimport { src } from "./content";',
+  };
+  const item = makeTemplate({
+    slug: "hello",
+    title: "",
+    description: "",
+    files: Object.keys(code),
+    file: (name) => code[name],
+  });
+  assert.deepEqual(
+    item.files.map(({ target }) => target),
+    ["app/hello/content.ts", "app/hello/page.tsx"],
+  );
+  assert.match(item.files[0].content, /"https:\/\/anwyn\.surajpathak\.com\/samples\/a\.jpg"/);
+  assert.match(item.files[1].content, /"@\/components\/anwyn\/copy"/);
+  assert.doesNotMatch(item.files[1].content, /copy\.css/);
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/copy.json"]);
 });

@@ -17,7 +17,7 @@ const link = "transition-colors hover:text-foreground";
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const whole = wholeWindow.includes(path);
-  const beside = !whole && path !== "/" && !path.startsWith("/sections");
+  const beside = !whole && path !== "/" && !path.startsWith("/sections") && path !== "/templates";
   return (
     <>
       <a
@@ -43,6 +43,9 @@ export function Shell({ children }: { children: ReactNode }) {
             </Link>
             <Link href="/sections" className={link}>
               Sections
+            </Link>
+            <Link href="/templates" className={link}>
+              Templates
             </Link>
           </nav>
           <div className="ml-auto flex items-center gap-4 text-muted sm:gap-6">

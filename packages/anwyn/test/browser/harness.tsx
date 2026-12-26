@@ -96,6 +96,7 @@ import { Stage as TreeStage } from "./tree.stage";
 import { Stage as EmbedStage } from "./embed.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
+import { Stage as GlassCarouselStage } from "./glass-carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
 import { Stage as NavbarStage } from "./navbar.stage";
 import { Stage as AccordionStage } from "./accordion.stage";
@@ -294,6 +295,7 @@ const pieces = {
   embed: EmbedStage,
   compare: CompareStage,
   carousel: CarouselStage,
+  "glass-carousel": GlassCarouselStage,
   progress: ProgressStage,
   navbar: NavbarStage,
   accordion: AccordionStage,

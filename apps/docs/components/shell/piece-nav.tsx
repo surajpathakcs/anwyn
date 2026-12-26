@@ -13,6 +13,8 @@ const guides = [
   { href: "/start", name: "Get started" },
   { href: "/connect", name: "Connect it" },
   { href: "/dashboard", name: "Dashboard" },
+  { href: "/account", name: "Sign-up to paid" },
+  { href: "/templates", name: "Templates" },
   { href: "/quality", name: "How it's checked" },
   { href: "/components", name: "All components" },
 ];

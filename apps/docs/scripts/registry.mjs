@@ -201,6 +201,58 @@ export function makeConnector({ slug, title, section, env, source }) {
   };
 }
 
+/** The registry item of a one-page template: its folder, as app/<slug>. Its photographs stay on the docs site. */
+export function makeTemplate({ slug, title, description, files, file }) {
+  const pieces = new Set();
+  const turn = (code) =>
+    code
+      .replace(OWN_STYLES, "")
+      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
+        pieces.add(piece);
+        return `"@/components/anwyn/${piece}"`;
+      })
+      .replaceAll('"/samples/', `"${SITE}/samples/`);
+  const parts = files.map((name) => {
+    const path = `app/${slug}/${name}`;
+    return { path, content: turn(file(name)), type: "registry:file", target: path };
+  });
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `template-${slug}`,
+    type: "registry:block",
+    title,
+    description,
+    docs: `Your page is at /${slug}, and every word is in app/${slug}/content.ts. To see our photographs until you add yours, allow ${new URL(SITE).hostname} in images.remotePatterns in next.config.`,
+    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    files: parts,
+  };
+}
+
+/**
+ * The registry item of an app's own backend: `connectors/<app>`. A file that opens with a path in a comment, such as
+ * `// app/api/x/route.ts`, goes there. The rest stay together, and `api.ts` is what the app is pointed at.
+ */
+export function makeBackend({ app, title, description, dependencies, env, files, file }) {
+  const folder = `connectors/${app}`;
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `connect-${app}`,
+    type: "registry:block",
+    title,
+    description,
+    dependencies,
+    registryDependencies: [`${SITE}/r/app-${app}.json`],
+    files: files.map((name) => {
+      const content = file(name)
+        .replaceAll(`"@/${app}/`, `"@/components/${app}/`)
+        .replaceAll(`\`${app}/`, `\`components/${app}/`);
+      const target = /^\/\/ (app\/\S+)\n/.exec(content)?.[1] ?? `${folder}/${name}`;
+      return { path: `${folder}/${name}`, content, type: "registry:file", target };
+    }),
+    envVars: Object.fromEntries(env.map((name) => [name, ""])),
+  };
+}
+
 /** The README section whose example imports the piece, without its heading and docs link. */
 export function readmeSection(readme, slug) {
   const section = readme

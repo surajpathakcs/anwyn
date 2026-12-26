@@ -77,6 +77,7 @@ import { EmptyBlueprint } from "./empty";
 import { LoaderBlueprint } from "./loader";
 import { StatBlueprint } from "./stat";
 import { QrBlueprint } from "./qr";
+import { GlassCarouselBlueprint } from "./glass-carousel";
 import { GlobeBlueprint } from "./globe";
 import { BackdropBlueprint } from "./backdrop";
 import { DataGridBlueprint } from "./data-grid";
@@ -123,6 +124,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   scene: SceneBlueprint,
   compare: CompareBlueprint,
   carousel: CarouselBlueprint,
+  "glass-carousel": GlassCarouselBlueprint,
   progress: ProgressBlueprint,
   navbar: NavbarBlueprint,
   accordion: AccordionBlueprint,

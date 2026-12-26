@@ -1271,6 +1271,26 @@ import "anwyn/carousel.css";
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/carousel)
 
+### Glass carousel
+
+Photographs on an endless strip that bends at both sides, as if it ran behind the rounded edge of thick glass. Throw it and it settles slowly on one. Without WebGL the strip is flat and does the same.
+
+```tsx
+import { GlassCarousel } from "anwyn/glass-carousel";
+import "anwyn/glass-carousel.css";
+
+<GlassCarousel
+  label="Walks"
+  items={[
+    { src: "/ridge.jpg", alt: "A road below green cliffs", title: "The ridge", href: "/walks/ridge", ratio: 1.45 },
+    { src: "/burn.jpg", alt: "A waterfall between mossy rocks", title: "The burn", href: "/walks/burn" },
+    { src: "/stacks.jpg", alt: "Two sea stacks in green water", title: "The stacks", href: "/walks/stacks" },
+  ]}
+/>;
+```
+
+[Props, styling and accessibility →](https://anwyn.surajpathak.com/glass-carousel)
+
 ### Progress
 
 A bar that never jumps or goes back, and `Steps` for things done in order.

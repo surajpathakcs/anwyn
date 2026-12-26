@@ -12,6 +12,7 @@ export type Slug =
   | "scene"
   | "compare"
   | "carousel"
+  | "glass-carousel"
   | "progress"
   | "swipe-row"
   | "navbar"
@@ -379,6 +380,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "carousel",
     name: "Carousel",
     blurb: "Pictures on a rail with real weight. Throw it and it settles softly on the nearest one.",
+  },
+  {
+    slug: "glass-carousel",
+    name: "Glass carousel",
+    blurb: "An endless strip of photographs that bends at both sides, as if behind the rounded edge of thick glass.",
   },
   {
     slug: "progress",

@@ -15,6 +15,7 @@ export const searchWords: Record<Slug, string> = {
   scene: "device mockup laptop screenshot browser frame portfolio cover case study",
   compare: "before after image slider split difference",
   carousel: "slider gallery slideshow swipe photos",
+  "glass-carousel": "slider gallery bend curved lens refraction distortion webgl infinite loop portfolio projects",
   progress: "loading bar upload percent steps stepper wizard",
   "swipe-row": "list actions delete archive gesture mail",
   navbar: "header navigation menu dropdown mega mobile hamburger",

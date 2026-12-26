@@ -105,6 +105,11 @@
       "import": "./dist/carousel.js"
     },
     "./carousel.css": "./dist/carousel.css",
+    "./glass-carousel": {
+      "types": "./dist/glass-carousel.d.ts",
+      "import": "./dist/glass-carousel.js"
+    },
+    "./glass-carousel.css": "./dist/glass-carousel.css",
     "./progress": {
       "types": "./dist/progress.d.ts",
       "import": "./dist/progress.js"

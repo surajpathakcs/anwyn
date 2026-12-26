@@ -3,7 +3,18 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { follow, makeApp, makeItem, makeConnector, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
+import {
+  follow,
+  makeApp,
+  makeBackend,
+  makeItem,
+  makeConnector,
+  makeTemplate,
+  makeSection,
+  propsOf,
+  readmeSection,
+  SITE,
+} from "./registry.mjs";
 
 const docs = fileURLToPath(new URL("../", import.meta.url));
 const lib = fileURLToPath(new URL("../../../packages/anwyn/", import.meta.url));
@@ -91,7 +102,32 @@ const apps = templates
       file: (path) => read(`${docs}${app}/${path}`),
     });
   });
-const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...apps];
+const whole = templates
+  .filter(({ copies }) => copies)
+  .map(({ slug, name, blurb }) => {
+    const folder = `${docs}app/templates/${slug}/`;
+    const files = readdirSync(folder).sort();
+    return makeTemplate({ slug, title: name, description: blurb, files, file: (path) => read(`${folder}${path}`) });
+  });
+const accountPlans = ["SOLO", "TEAM", "STUDIO"].flatMap((plan) => [`${plan}_MONTH`, `${plan}_YEAR`]);
+const accountBackend = makeBackend({
+  app: "account",
+  title: "Sign-up to paid, on Better Auth and Stripe",
+  description: "The real backend for the account pages: codes by email, companies, invites and payments.",
+  dependencies: ["better-auth", "@better-auth/passkey", "stripe"],
+  env: [
+    "BETTER_AUTH_SECRET",
+    "BETTER_AUTH_URL",
+    "RESEND_API_KEY",
+    "EMAIL_FROM",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    ...accountPlans.map((name) => `STRIPE_PRICE_${name}`),
+  ],
+  files: readdirSync(`${docs}connectors/account`).sort(),
+  file: (name) => read(`${docs}connectors/account/${name}`),
+});
+const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...apps, accountBackend, ...whole];
 for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -139,7 +175,11 @@ writeFileSync(
   `${docs}public/llms.txt`,
   `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
-    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${apps
+    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${[
+    ...apps,
+    accountBackend,
+    ...whole,
+  ]
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n`,
 );

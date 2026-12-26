@@ -1,0 +1,212 @@
+@import "../internal/theme.css";
+
+@layer base {
+  :where(.anwyn-glass) {
+    --anwyn-glass-height: clamp(17rem, 34vw, 30rem);
+    --anwyn-glass-gap: 1rem;
+    --anwyn-glass-radius: 0.75rem;
+    --anwyn-glass-colour: #262421;
+    --anwyn-glass-bed: rgb(38 36 33 / 0.065);
+
+    @variant anwyn-dark {
+      --anwyn-glass-colour: #eae7df;
+      --anwyn-glass-bed: rgb(234 231 223 / 0.09);
+    }
+  }
+  .anwyn-glass {
+    margin: 0;
+    color: var(--anwyn-glass-colour);
+  }
+}
+
+.anwyn-glass {
+  min-width: 0;
+}
+/* The strip asks a page for no width. These two words, a wide space apart, ask instead. */
+.anwyn-glass::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+/* Higher than the pictures: the sides rise as they bend. */
+.anwyn-glass-room {
+  contain: inline-size;
+  position: relative;
+  height: calc(var(--anwyn-glass-height) * (1 + 0.15 * var(--bend)));
+  column-gap: var(--anwyn-glass-gap);
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.anwyn-glass-room > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.anwyn-glass-card {
+  --way: 1;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--anwyn-glass-height) * 0.075 * var(--bend));
+  height: var(--anwyn-glass-height);
+  width: calc(var(--anwyn-glass-height) * var(--ratio));
+  margin-left: calc(var(--anwyn-glass-height) * var(--ratio) / -2);
+  border-radius: var(--anwyn-glass-radius);
+  background: var(--anwyn-glass-bed);
+  transform: translateX(
+    calc(var(--way) * (var(--anwyn-glass-height) * var(--heights) + var(--anwyn-glass-gap) * var(--gaps)))
+  );
+}
+.anwyn-glass-card:dir(rtl) {
+  --way: -1;
+}
+.anwyn-glass-card > a {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  color: inherit;
+}
+.anwyn-glass-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: inherit;
+  object-fit: cover;
+}
+/* The canvas shows the pictures now. These stay to be read out, clicked and focused. */
+.anwyn-glass[data-anwyn-state="ready"] > .anwyn-glass-room > canvas {
+  visibility: visible;
+}
+.anwyn-glass[data-anwyn-state="ready"] > .anwyn-glass-room > .anwyn-glass-card {
+  background: none;
+}
+.anwyn-glass[data-anwyn-state="ready"] .anwyn-glass-card img:not([data-failed]) {
+  opacity: 0;
+}
+@media (pointer: fine) {
+  .anwyn-glass-room {
+    cursor: grab;
+  }
+}
+.anwyn-glass-room[data-anwyn-drag],
+.anwyn-glass-room[data-anwyn-drag] * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.anwyn-glass-foot {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-block-start: 0.75em;
+  min-height: 2.5em;
+}
+.anwyn-glass-names {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.anwyn-glass-names > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.anwyn-glass-names > span[data-on] {
+  opacity: 1;
+  transition: opacity 420ms ease 160ms;
+}
+.anwyn-glass-arrows {
+  display: flex;
+  gap: 0.5em;
+}
+.anwyn-glass-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anwyn-glass-bed);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.anwyn-glass-arrow:active {
+  scale: 0.94;
+  transition-duration: 60ms;
+}
+.anwyn-glass-arrow > svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anwyn-glass-arrow:dir(rtl) > svg {
+  scale: -1 1;
+}
+.anwyn-glass-arrow:focus-visible {
+  outline: 2px solid var(--anwyn-glass-colour);
+  outline-offset: 2px;
+}
+/* Inside the edge: outside it would be cut off, and over a photograph one colour alone can be lost. */
+.anwyn-glass-room:focus-visible,
+.anwyn-glass-card > a:focus-visible {
+  outline: 2px solid var(--anwyn-glass-colour);
+  outline-offset: -2px;
+}
+.anwyn-glass-card > a:focus-visible {
+  box-shadow: inset 0 0 0 4px Canvas;
+}
+
+@media (pointer: coarse) {
+  .anwyn-glass-arrow {
+    width: max(2.75em, 44px);
+    height: max(2.75em, 44px);
+  }
+}
+/* Without scripts it's a row to scroll. */
+@media (scripting: none) {
+  .anwyn-glass-room {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .anwyn-glass-card {
+    position: static;
+    flex: none;
+    margin: 0;
+    transform: none;
+  }
+  .anwyn-glass-foot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-glass-names > span,
+  .anwyn-glass-names > span[data-on],
+  .anwyn-glass-arrow {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-glass-arrow {
+    border: 1px solid ButtonText;
+  }
+}

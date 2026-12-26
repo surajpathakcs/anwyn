@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 886,
-    "server": 164,
-    "page": 773,
-    "browser": 506
+    "logic": 898,
+    "server": 166,
+    "page": 780,
+    "browser": 514
   },
   "pieces": {
     "accordion": {
@@ -183,6 +183,10 @@
     "gallery": {
       "size": 6778,
       "tests": 19
+    },
+    "glass-carousel": {
+      "size": 9784,
+      "tests": 29
     },
     "globe": {
       "size": 21555,

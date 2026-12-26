@@ -84,7 +84,7 @@ export function States() {
           {states.find(({ id }) => id === state)?.about}
         </p>
       </div>
-      <div className="mt-8 min-h-[27rem]">
+      <div className="mt-6 min-h-[25rem]">
         <DataTable
           key={state}
           caption="Invoices"

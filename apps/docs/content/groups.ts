@@ -117,6 +117,7 @@ const byJob: readonly Group[] = [
     pieces: [
       "gallery",
       "carousel",
+      "glass-carousel",
       "lightbox",
       "compare",
       "video",

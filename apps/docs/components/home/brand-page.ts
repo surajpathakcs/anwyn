@@ -62,17 +62,27 @@ export function cssOf(brand: Brand): string {
     : ":root {\n  /* Move something */\n}";
 }
 
-/** Sets it on this page and on the dashboard inside it. What comes back takes it off again. */
+const names = ["--anwyn-brand", "--anwyn-brand-ink", "--anwyn-radius"];
+
+/** Gives a page inside this one what is set here. */
+export function dress(frame: HTMLIFrameElement): void {
+  const inside = frame.contentDocument?.documentElement;
+  const here = document.documentElement.style;
+  for (const name of names) {
+    const value = here.getPropertyValue(name);
+    if (value) inside?.style.setProperty(name, value);
+    else inside?.style.removeProperty(name);
+  }
+}
+
+/** Sets it on this page and on the ones running inside it. What comes back takes it off again. */
 export function paint(brand: Brand): () => void {
-  const frame = document.querySelector<HTMLIFrameElement>("iframe[data-brand]");
-  const roots = () => [document.documentElement, frame?.contentDocument?.documentElement];
-  const put = () => {
-    for (const root of roots()) for (const [name, value] of linesOf(brand)) root?.style.setProperty(name, value);
-  };
-  put();
-  frame?.addEventListener("load", put);
+  const here = document.documentElement.style;
+  const dressAll = () => document.querySelectorAll<HTMLIFrameElement>("iframe[data-brand]").forEach(dress);
+  for (const [name, value] of linesOf(brand)) here.setProperty(name, value);
+  dressAll();
   return () => {
-    frame?.removeEventListener("load", put);
-    for (const root of roots()) for (const [name] of linesOf(brand)) root?.style.removeProperty(name);
+    for (const name of names) here.removeProperty(name);
+    dressAll();
   };
 }

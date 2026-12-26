@@ -4,9 +4,12 @@ import { Code } from "@/components/doc";
 import { Brand } from "@/components/home/brand";
 import { Everything } from "@/components/home/everything";
 import { InstallLine } from "@/components/home/install-line";
-import { Jobs } from "@/components/home/jobs";
-import { States } from "@/components/home/states";
+import { Journey } from "@/components/home/journey";
+import { Trouble } from "@/components/home/trouble";
+import { Wall } from "@/components/home/wall";
 import { facts, kB } from "@/content/facts";
+import { pieces } from "@/content/pieces";
+import { templates } from "@/content/templates";
 
 const wide = "mx-auto w-full max-w-[80rem] px-6";
 const gap = "mt-36 sm:mt-52";
@@ -25,120 +28,144 @@ const checks = [
   },
 ];
 
-/** What it is, a real product made with it, and the pieces at work. How to use it is on Get started. */
+/** The flow has a part of the page to itself. */
+const others = templates.filter(({ slug }) => ["admin", "introduction", "visitors"].includes(slug));
+
+const api = `// account/api.ts
+export const api: AccountApi = {
+  async sendCode({ email }) {
+    await auth.emailCode(email);
+    return { ok: true, data: { again: 30 } };
+  },
+  async changePlan({ plan, every }) {
+    const { url } = await payments.checkout(plan, every);
+    return { ok: true, data: { to: url } };
+  },
+  // …the rest are the same shape
+};`;
+
+/** What it saves you, running, and then the pieces it's made of. How to use them is on Get started. */
 export default function Home() {
   return (
     <main className="w-full flex-1 pb-36">
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-20 pb-16 text-center sm:pt-28 sm:pb-20">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-16 pb-12 text-center sm:pt-20 sm:pb-14">
         <h1 className="text-5xl leading-[1.02] font-medium tracking-[-0.05em] text-balance sm:text-7xl lg:text-[5.25rem]">
-          React components for the product you’re building
+          React components for real products
         </h1>
-        <p className="mt-7 max-w-xl text-lg leading-8 text-pretty text-muted">
-          Tables, forms, charts and whole screens, with the waiting, the errors and the empty states already done.
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-balance text-muted">
+          {pieces.length} free components, from a button to a data table to AI chat, and whole screens made with them.
+          Loading, errors and empty states are already handled.
         </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/start" className={start}>
-            Get started
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/components" className={start}>
+            Browse components
           </Link>
           <InstallLine />
         </div>
+        <p className="mt-6 text-sm text-muted">Free under MIT. React 19, TypeScript, no other packages.</p>
       </div>
 
-      <div className="mx-auto max-w-[92rem] px-3 sm:px-6">
-        <div className="relative isolate overflow-hidden rounded-[1.75rem] px-3 py-10 sm:rounded-[2.5rem] sm:px-10 sm:py-14 lg:px-20 lg:py-20">
-          <Image
-            src="/samples/p1018-wide.jpg"
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 1472px) 1424px, 100vw"
-            className="-z-10 object-cover dark:brightness-[0.6]"
-          />
-          {/* It doesn't scroll by itself, so the wheel always moves this page. */}
-          <iframe
-            src="/templates/admin"
-            title="A dashboard made with Anwyn"
-            data-brand=""
-            scrolling="no"
-            className="block h-[44rem] w-full rounded-xl bg-background shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)] sm:h-[52rem] sm:rounded-2xl"
-          />
-        </div>
-        <p className="mt-5 px-3 text-center text-muted">
-          This is running, so press things.{" "}
-          <Link href="/dashboard" className={`text-foreground ${link}`}>
-            Add it to your project
-          </Link>{" "}
-          with one command, or{" "}
-          <a href="/templates/admin" target="_blank" rel="noreferrer" className={`text-foreground ${link}`}>
-            open it on its own page
-          </a>
-          .
-        </p>
+      <div className="mx-auto w-full max-w-[84rem] px-4 sm:px-6">
+        <Wall />
+        <p className="mt-6 text-center text-muted">All of these are running, so press things.</p>
       </div>
+
+      <section aria-labelledby="flow" className={gap}>
+        <div className={wide}>
+          <h2 id="flow" className={h2}>
+            Or take whole screens
+          </h2>
+          <p className={`${lead} mb-14`}>
+            Every product needs sign-up, a team page and billing. These are made from the same components, and the code
+            goes into your project.
+          </p>
+        </div>
+        <div className="mx-auto max-w-[92rem] px-3 sm:px-6">
+          <Journey />
+          <p className="mt-6 text-center">
+            <Link href="/account" className={link}>
+              Add it to your project
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="trouble" className={`${wide} ${gap}`}>
+        <h2 id="trouble" className={h2}>
+          They’re built for the bad days too
+        </h2>
+        <p className={`${lead} mb-14`}>
+          The happy path is the easy half. Choose something that goes wrong, and see what your customer sees.
+        </p>
+        <Trouble />
+      </section>
+
+      <section aria-labelledby="backend" className={`${wide} ${gap}`}>
+        <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div>
+            <h2 id="backend" className={h2}>
+              It works with your backend
+            </h2>
+            <p className={lead}>
+              The screens call one file, and you say what each call does. Any login, any payments, any database.
+            </p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-pretty text-muted">
+              Haven’t got one? Ours runs on Better Auth and Stripe, in your own project.{" "}
+              <Link href="/account" className={`text-foreground ${link}`}>
+                How to add it
+              </Link>
+            </p>
+          </div>
+          <div className="min-w-0">
+            <Code>{api}</Code>
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="brand" className={`${wide} ${gap}`}>
         <h2 id="brand" className={h2}>
           Make it yours
         </h2>
-        <p className={`${lead} mb-12`}>Move the colour or the corners, and everything on this page follows.</p>
+        <p className={`${lead} mb-12`}>
+          Move the colour or the corners, and everything on this page follows, the running screens too.
+        </p>
         <Brand />
       </section>
 
-      <section aria-labelledby="states" className={`${wide} ${gap}`}>
-        <h2 id="states" className={h2}>
-          The parts that take the time are done
+      <section aria-labelledby="templates" className={`${wide} ${gap}`}>
+        <h2 id="templates" className={h2}>
+          Start from a whole page
         </h2>
-        <p className={`${lead} mb-12`}>
-          A table is easy until the server is slow, down, or has nothing to say. Press Failed, and see what this one
-          does.
-        </p>
-        <States />
-      </section>
-
-      <section aria-labelledby="jobs" className={`${wide} ${gap}`}>
-        <h2 id="jobs" className={`${h2} mb-14 sm:mb-20`}>
-          What do you need to do?
-        </h2>
-        <Jobs />
-      </section>
-
-      <section aria-labelledby="code" className={`${wide} ${gap}`}>
-        <h2 id="code" className={h2}>
-          Install it, or own it
-        </h2>
-        <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-2">
-          <div className="min-w-0">
-            <h3 className="text-xl font-medium tracking-tight">From npm</h3>
-            <p className="mt-2 leading-7 text-muted">Fixes reach you with an update.</p>
-            <Code>{`import { DataTable } from "anwyn/data-table";
-import "anwyn/data-table.css";
-
-<DataTable
-  caption="Invoices"
-  columns={columns}
-  load={getInvoices}
-  keyOf={(row) => row.id}
-  search
-/>`}</Code>
-          </div>
-          <div className="min-w-0">
-            <h3 className="text-xl font-medium tracking-tight">Into your project, with shadcn</h3>
-            <p className="mt-2 leading-7 text-muted">The source is yours to change.</p>
-            <Code>npx shadcn@latest add https://anwyn.surajpathak.com/r/data-table.json</Code>
-            <p className="leading-7 text-muted">
-              Either way there&apos;s no provider and nothing to set up. Your data stays yours: a component takes rows,
-              or a function that gets them, and doesn&apos;t mind what is behind it.{" "}
-              <Link href="/connect" className={`text-foreground ${link}`}>
-                How to connect it
+        <ul className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
+          {others.map(({ slug, name, blurb }) => (
+            <li key={slug} className="min-w-0">
+              <Link href={`/templates/${slug}`} className="group block">
+                <Image
+                  src={`/templates/${slug}.jpg`}
+                  alt=""
+                  width={1440}
+                  height={1080}
+                  sizes="(min-width: 768px) 400px, 100vw"
+                  className="aspect-4/3 w-full rounded-xl border border-rule object-cover object-top"
+                />
+                <h3 className="mt-5 text-xl font-medium tracking-tight decoration-rule underline-offset-4 group-hover:underline">
+                  {name}
+                </h3>
+                <p className="mt-2 leading-7 text-pretty text-muted">{blurb}</p>
               </Link>
-            </p>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10">
+          <Link href="/templates" className={link}>
+            All templates
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="all" className={`${wide} ${gap}`}>
         <h2 id="all" className={h2}>
-          Everything there is
+          All {pieces.length} components
         </h2>
         <Everything />
       </section>
