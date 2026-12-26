@@ -58,16 +58,16 @@ export default function Home() {
         <h2 id="pages" className={h2}>
           Or start from a finished one
         </h2>
-        <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-3">
-          {templates.map(({ slug, name, blurb }) => (
+        <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          {templates.map(({ slug, name, blurb, app }) => (
             <li key={slug}>
-              <Link href={`/templates/${slug}`} className={card}>
+              <Link href={app ? `/${app}` : `/templates/${slug}`} className={card}>
                 <Image
                   src={`/templates/${slug}.jpg`}
                   alt=""
                   width={1440}
                   height={1080}
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 640px) 50vw, 100vw"
                   className="rounded-xl border border-rule transition-colors group-hover:border-foreground/25"
                 />
                 <span className="mt-5 block text-xl font-medium tracking-tight">{name}</span>

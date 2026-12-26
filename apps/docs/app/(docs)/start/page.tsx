@@ -58,7 +58,9 @@ export function Save() {
       <h2 className={h2}>Dark mode</h2>
       <p className={p}>
         Components follow your site&apos;s own switch: a <C>dark</C> or <C>light</C> class, or <C>data-theme</C>. With
-        neither, they follow the visitor&apos;s system. To fix one, give it <C>{`theme="dark"`}</C>.
+        neither, they follow the visitor&apos;s system, so if your site is only ever light, put <C>{`class="light"`}</C>{" "}
+        on your <C>html</C>. Copied with shadcn, they follow only the <C>dark</C> class, as the rest of your project
+        does. To fix one, give it <C>{`theme="dark"`}</C>.
       </p>
 
       <h2 className={h2}>Own the code instead</h2>

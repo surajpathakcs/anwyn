@@ -93,12 +93,12 @@ export const siteCommands = (go: (path: string) => void): Command[] => [
     icon: box,
     onSelect: () => go(`/sections/${slug}`),
   })),
-  ...templates.map(({ slug, name, blurb }) => ({
+  ...templates.map(({ slug, name, blurb, app }) => ({
     id: `template-${slug}`,
     label: name,
     group: "Whole pages",
     keywords: `${blurb} template example site`,
     icon: box,
-    onSelect: () => go(`/templates/${slug}`),
+    onSelect: () => go(app ? `/${app}` : `/templates/${slug}`),
   })),
 ];

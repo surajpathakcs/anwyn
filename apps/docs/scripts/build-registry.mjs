@@ -1,9 +1,9 @@
 // Writes the shadcn registry (public/r/) and public/llms.txt and llms-full.txt from the library's source.
 // Needs the library built first, for its compiled stylesheets.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { follow, makeItem, makeConnector, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
+import { follow, makeApp, makeItem, makeConnector, makeSection, propsOf, readmeSection, SITE } from "./registry.mjs";
 
 const docs = fileURLToPath(new URL("../", import.meta.url));
 const lib = fileURLToPath(new URL("../../../packages/anwyn/", import.meta.url));
@@ -18,6 +18,7 @@ const contentOf = (name) => {
   return import(`data:text/javascript,${encodeURIComponent(js)}`);
 };
 const { pieces } = await contentOf("pieces");
+const { templates } = await contentOf("templates");
 const { connectors, emailSettings, sections } = await contentOf("sections");
 
 const slugs = Object.keys(JSON.parse(read(`${lib}package.json`)).exports)
@@ -71,7 +72,25 @@ const connects = connectors.map((connector) =>
     source: (name) => read(`${docs}connectors/${name}`),
   }),
 );
-const items = [...built.map(({ item }) => item), ...blocks, ...connects];
+/** The templates that are whole apps: their pages are in app/templates, and the rest in a folder of their own. */
+const apps = templates
+  .filter(({ app }) => app)
+  .map(({ slug, name, blurb, app }) => {
+    const pages = `${docs}app/templates/${slug}/`;
+    const paths = readdirSync(pages, { recursive: true, encoding: "utf8" }).map((path) => path.replaceAll("\\", "/"));
+    return makeApp({
+      slug: app,
+      title: name,
+      description: blurb,
+      pages: paths.filter((path) => path.endsWith(".tsx")).sort(),
+      files: readdirSync(`${docs}${app}`)
+        .filter((file) => !file.includes(".test."))
+        .sort(),
+      page: (path) => read(`${pages}${path}`),
+      file: (path) => read(`${docs}${app}/${path}`),
+    });
+  });
+const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...apps];
 for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -118,6 +137,8 @@ const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): 
 writeFileSync(
   `${docs}public/llms.txt`,
   `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
+    .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
+    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${apps
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n`,
 );

@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { follow, makeConnector, makeItem, makeSection, packageOf, propsOf, readmeSection } from "./registry.mjs";
+import {
+  follow,
+  makeApp,
+  makeConnector,
+  makeItem,
+  makeSection,
+  ownSwitch,
+  ownSwitchCode,
+  packageOf,
+  propsOf,
+  readmeSection,
+} from "./registry.mjs";
 
 const src = {
   "a/index.ts": '"use client";\nexport { A } from "./a";\nexport type { P } from "./types";',
@@ -35,7 +47,12 @@ test("leaves React out of the packages", () => {
 });
 
 test("keeps the folder shape and adds the styles", () => {
-  const item = makeItem({ name: "a", files: new Map([["a/a.tsx", "code"]]), dependencies: [], styles: [["a", "css"]] });
+  const item = makeItem({
+    name: "a",
+    files: new Map([["a/a.tsx", "code"]]),
+    dependencies: [],
+    styles: [["a", ".a{}"]],
+  });
   assert.deepEqual(
     item.files.map((file) => file.target),
     ["components/anwyn/a/a.tsx", "components/anwyn/a/a.css"],
@@ -84,4 +101,49 @@ test("a connector brings its section and its helper, and leaves its settings to 
     ["connectors/send.ts", "connectors/mail.ts"],
   );
   assert.match(item.files[0].content, /"@\/components\/sections\/answer"/);
+});
+
+test("an app brings its routes and its parts, and links to where it will be", () => {
+  const code = {
+    "page.tsx": 'import { Home } from "@/desk/home";',
+    "home.tsx": 'import { Button } from "anwyn/button";\nimport "anwyn/button.css";\nimport { base } from "./base";',
+    "base.ts": 'export const base = "/templates/x";',
+  };
+  const item = makeApp({
+    slug: "desk",
+    title: "",
+    description: "",
+    pages: ["page.tsx"],
+    files: ["base.ts", "home.tsx"],
+    page: (path) => code[path],
+    file: (path) => code[path],
+  });
+  assert.deepEqual(
+    item.files.map(({ target }) => target),
+    ["app/desk/page.tsx", "components/desk/base.ts", "components/desk/home.tsx"],
+  );
+  assert.match(item.files[0].content, /"@\/components\/desk\/home"/);
+  assert.equal(item.files[1].content, 'export const base = "/desk";');
+  assert.match(item.files[2].content, /"@\/components\/anwyn\/button\/button\.css"/);
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/button.json"]);
+});
+
+test("a copied piece goes dark by the project's own class, and not by the visitor's system", () => {
+  const css =
+    ":where(.a){--a:1}:where(.a):where([data-anwyn-theme=dark],:is(.dark,[data-theme=dark]) [data-anwyn-theme=auto]){--a:2}" +
+    "@media (prefers-color-scheme:dark){:where(.a):where([data-anwyn-theme=auto]:not(:is(.light,[data-theme=light]) *)){--a:2}@supports (color:red){:where(.a):where([data-anwyn-theme=auto]:not(:is(.light,[data-theme=light]) *)){--a:3}}}" +
+    "@media (prefers-reduced-motion:reduce){.a{transition:none}}";
+  const own = ownSwitch(css);
+  assert.ok(!own.includes("prefers-color-scheme"));
+  assert.ok(own.includes(":is(.dark,") && own.includes("prefers-reduced-motion"));
+  assert.equal(ownSwitchCode('const D = "(prefers-color-scheme: dark)";'), 'const D = "not all";');
+});
+
+test("no built piece follows the visitor's system", () => {
+  const folder = new URL("../public/r/", import.meta.url);
+  const wrong = readdirSync(folder).filter(
+    (name) =>
+      /^(?!registry)/.test(name) && /prefers-color-scheme:\s*dark/.test(readFileSync(new URL(name, folder), "utf8")),
+  );
+  assert.deepEqual(wrong, []);
 });

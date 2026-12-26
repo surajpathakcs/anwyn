@@ -1,6 +1,7 @@
 // The pure parts of build-registry.mjs: finding what a piece is made of, and making its registry item.
 // Paths are relative to the library's src/, with forward slashes.
 import { posix } from "node:path";
+import postcss from "postcss";
 import ts from "typescript";
 
 export const SITE = "https://anwyn.surajpathak.com";
@@ -63,8 +64,8 @@ export function makeItem({ name, title, description, files, dependencies, styles
     description,
     dependencies,
     files: [
-      ...[...files].map(([path, content]) => file(path, content)),
-      ...styles.map(([piece, css]) => file(`${piece}/${piece}.css`, css)),
+      ...[...files].map(([path, content]) => file(path, ownSwitchCode(content))),
+      ...styles.map(([piece, css]) => file(`${piece}/${piece}.css`, ownSwitch(css))),
     ],
     ...(imports.length && { docs: `Import the styles once:\n${imports.join("\n")}` }),
   };
@@ -96,6 +97,64 @@ export function makeSection({ slug, title, description, source }) {
     description,
     registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
     files: [main, ...beside],
+  };
+}
+
+/**
+ * A piece's stylesheet for a shadcn project. Those go dark by a class, and without it they're light whatever the
+ * visitor's system says, so what follows the system is left out: it would put pale words on a light page.
+ */
+export function ownSwitch(css) {
+  const root = postcss.parse(css);
+  root.walkAtRules("media", (media) => {
+    if (!/^\(prefers-color-scheme:\s*dark\)$/.test(media.params)) return;
+    media.walkRules((rule) => {
+      if (/\[data-anwyn-theme="?auto"?\]:not\(:is\(\.light/.test(rule.selector)) rule.remove();
+    });
+    media.walkAtRules((inner) => {
+      if (inner.nodes?.length === 0) inner.remove();
+    });
+    if (!media.nodes.length) media.remove();
+  });
+  return root.toString();
+}
+/** The same, for what is drawn by a script. */
+export const ownSwitchCode = (code) => code.replace('"(prefers-color-scheme: dark)"', '"not all"');
+
+/**
+ * The registry item of a whole app: `pages`, by their paths in the app's folder, become routes under app/<slug>, and
+ * `files` go beside them in components/<slug>.
+ */
+export function makeApp({ slug, title, description, pages, files, page, file }) {
+  const pieces = new Set();
+  const turn = (code) =>
+    code
+      .replace(/"anwyn\/([\w-]+?)(\.css)?"/g, (_, piece, css) => {
+        pieces.add(piece);
+        return `"@/components/anwyn/${piece}${css ? `/${piece}.css` : ""}"`;
+      })
+      .replaceAll(`"@/${slug}/`, `"@/components/${slug}/`)
+      .replace(/(export const base = )"[^"]*"/, `$1"/${slug}"`);
+  const routes = pages.map((path) => ({
+    path: `app/${slug}/${path}`,
+    content: turn(page(path)),
+    type: "registry:page",
+    target: `app/${slug}/${path}`,
+  }));
+  const parts = files.map((name) => ({
+    path: `components/${slug}/${name}`,
+    content: turn(file(name)),
+    type: "registry:component",
+    target: `components/${slug}/${name}`,
+  }));
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `app-${slug}`,
+    type: "registry:block",
+    title,
+    description,
+    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    files: [...routes, ...parts],
   };
 }
 

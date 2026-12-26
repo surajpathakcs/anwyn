@@ -65,6 +65,7 @@ import "anwyn/stat.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
+          { name: "--anwyn-stat-least", light: "13rem", dark: "13rem", children: "In a group, how narrow one may be." },
           { name: "--anwyn-stat-ground", light: "#fbfaf6", dark: "#232220", children: "The card." },
           { name: "--anwyn-stat-edge", light: "faint", dark: "faint", children: "Its edge, and the group's lines." },
           { name: "--anwyn-stat-colour", light: "#262421", dark: "#eae7df", children: "The figure." },
