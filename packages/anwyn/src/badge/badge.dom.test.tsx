@@ -115,8 +115,8 @@ describe("Badge", () => {
     fireEvent.click(button("Remove Bath"));
     assert.ok(document.activeElement === screen.getByRole("link"));
     await waitFor(() => assert.deepEqual(names(), []));
-    // The testing library's own timer ends with its wait.
-    await act(async () => Promise.resolve());
+    // jsdom has a timer of its own, one frame long, after an element is removed. One of ours would be 600ms.
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
     assertClean();
   });
 

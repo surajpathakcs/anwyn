@@ -33,5 +33,6 @@ export default defineConfig({
       if (map.sources.length === 0 || !map.sources.every((source) => source.includes("globe/photo/"))) continue;
       writeFileSync(`dist/_chunks/${file}`, JSON.stringify({ ...map, sourcesContent: map.sources.map(() => null) }));
     }
+    return Promise.resolve();
   },
 });
