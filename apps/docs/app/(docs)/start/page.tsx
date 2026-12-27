@@ -49,6 +49,21 @@ export function Save() {
         the lines, and <C>--anwyn-error</C> and <C>--anwyn-success</C> the news. Set the colours again where your site
         is dark.
       </p>
+      <p className={p}>
+        If you have a shadcn theme, point them at it once. They follow it in the light and in the dark, as long as your{" "}
+        <C>html</C> says which with a <C>light</C> or <C>dark</C> class.
+      </p>
+      <Code lang="css">{`:root {
+  --anwyn-brand: var(--primary);
+  --anwyn-brand-ink: var(--primary-foreground);
+  --anwyn-radius: var(--radius);
+  --anwyn-color: var(--foreground);
+  --anwyn-quiet: var(--muted-foreground);
+  --anwyn-paper: var(--popover);
+  --anwyn-ground: var(--background);
+  --anwyn-bed: var(--muted);
+  --anwyn-edge: var(--border);
+}`}</Code>
       <p className={p}>Tailwind classes work on the outside of every component, and so does your own CSS.</p>
       <Code>{`<Button className="rounded-full bg-red-600 px-8 text-white">Delete</Button>`}</Code>
       <p className={p}>

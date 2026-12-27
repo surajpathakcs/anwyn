@@ -47,7 +47,23 @@ So does any CSS of your own. The parts inside a component, such as the rows of a
 }
 ```
 
-A colour you set is used in the light and in the dark, so set it again where your site is dark: `.dark { --anwyn-color: #e4ecf4; … }`. With shadcn's theme, point them at its names once and both follow: `--anwyn-color: var(--foreground)`, `--anwyn-paper: var(--popover)`, `--anwyn-edge: var(--border)`. One component can still differ: `--anwyn-select-paper` wins over `--anwyn-paper`. The pieces that are pictures, such as Letter and Sundial, keep colours of their own.
+A colour you set is used in the light and in the dark, so set it again where your site is dark: `.dark { --anwyn-color: #e4ecf4; … }`. One component can still differ: `--anwyn-select-paper` wins over `--anwyn-paper`. The pieces that are pictures, such as Letter and Sundial, keep colours of their own.
+
+With a shadcn theme, point them at it once. They follow it in the light and in the dark, as long as your `<html>` says which with a `light` or `dark` class:
+
+```css
+:root {
+  --anwyn-brand: var(--primary);
+  --anwyn-brand-ink: var(--primary-foreground);
+  --anwyn-radius: var(--radius);
+  --anwyn-color: var(--foreground);
+  --anwyn-quiet: var(--muted-foreground);
+  --anwyn-paper: var(--popover);
+  --anwyn-ground: var(--background);
+  --anwyn-bed: var(--muted);
+  --anwyn-edge: var(--border);
+}
+```
 
 **Not using Tailwind?** Put your page's reset in a layer, or it will also reset the components' padding and link colours:
 
