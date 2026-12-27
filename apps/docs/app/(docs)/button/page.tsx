@@ -27,8 +27,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Button">
-        Ten buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and motion
-        you can change your mind about halfway.
+        Eleven buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and
+        motion you can change your mind about halfway.
       </DocHeader>
 
       <ButtonGallery />
@@ -80,6 +80,14 @@ import "anwyn/button.css";`}</Code>
         drawn from arcs, so it stays sharp at any size. Pass <C>icon</C> to change the arrow.
       </p>
       <Code>{`<LiquidButton href="/visit">Come on in</LiquidButton>`}</Code>
+
+      <h3 className={h3}>Pour</h3>
+      <p className={p}>
+        An outline that fills with ink from the side you come from. Its words change colour just where the ink has
+        reached, and it runs out where you leave. A press sends a ring through it. The words are drawn twice, once in
+        each colour, so leave out anything with an <C>id</C>.
+      </p>
+      <Code>{`<PourButton href="/contact">Start a project</PourButton>`}</Code>
 
       <h3 className={h3}>Magnetic</h3>
       <p className={p}>
@@ -196,7 +204,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
       <h2 className={h2}>Props</h2>
       <p className={p}>
         These are for <C>Button</C>. The others take what their examples above show, plus everything a button takes.
-        Roll, Liquid, Magnetic, Glass and Expand can be links too.
+        Roll, Liquid, Pour, Magnetic, Glass and Expand can be links too.
       </p>
       <PropsTable
         rows={[
@@ -287,8 +295,8 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
 
       <h2 className={h2}>Reduced motion</h2>
       <p className={p}>
-        The magnet stops pulling and changes happen at once. Hold still fills, because that&apos;s how you know to keep
-        holding.
+        The magnet stops pulling, Pour fills in one go and changes happen at once. Hold still fills, because that&apos;s
+        how you know to keep holding.
       </p>
       <p className={p}>
         Nothing sinks, turns or shakes. The words are swapped for a still ring, then the tick or the mark, and then come

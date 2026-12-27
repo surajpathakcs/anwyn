@@ -2,10 +2,10 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 901,
+    "logic": 904,
     "server": 166,
     "page": 782,
-    "browser": 515
+    "browser": 516
   },
   "pieces": {
     "accordion": {
@@ -29,7 +29,7 @@
       "tests": 15
     },
     "avatar": {
-      "size": 7164,
+      "size": 7161,
       "tests": 26
     },
     "backdrop": {
@@ -57,8 +57,8 @@
       "tests": 25
     },
     "button": {
-      "size": 11590,
-      "tests": 38
+      "size": 12728,
+      "tests": 42
     },
     "carousel": {
       "size": 5502,
@@ -429,7 +429,7 @@
       "tests": 24
     },
     "tree": {
-      "size": 9415,
+      "size": 9419,
       "tests": 18
     },
     "upload": {

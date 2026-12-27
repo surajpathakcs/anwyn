@@ -54,7 +54,7 @@ So does any CSS of your own. The parts inside a component, such as the rows of a
 
 ### Button
 
-Ten buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `LiquidButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton`, `LikeButton` and `ExpandButton`.
+Eleven buttons with one body: an edge that catches the light, a press you can feel, and motion you can interrupt. `Button`, `RollButton`, `LiquidButton`, `PourButton`, `MagneticButton`, `GlassButton`, `HoldButton`, `SlideButton`, `MorphButton`, `LikeButton` and `ExpandButton`.
 
 ```tsx
 import { Button, HoldButton, RollButton } from "anwyn/button";

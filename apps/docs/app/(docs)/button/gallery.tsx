@@ -11,6 +11,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "anwyn/button";
@@ -112,6 +113,12 @@ export function ButtonGallery() {
         <LiquidButton className="text-xl [--anwyn-button-colour:#c4502e] [--anwyn-button-ink:#fff6ec]">
           Come on in
         </LiquidButton>
+      </Tile>
+      <Tile name="Pour" hint="Point at it from any side, then press it" wide>
+        <PourButton className="text-xl">Start a project</PourButton>
+        <PourButton className="text-xl [--anwyn-button-colour:#2f4a3c] dark:[--anwyn-button-colour:#b9cfae]">
+          See the work
+        </PourButton>
       </Tile>
       <Tile name="Magnetic" hint="Come near it">
         <MagneticButton className="rounded-full text-lg">Get in touch</MagneticButton>

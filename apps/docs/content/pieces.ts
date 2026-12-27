@@ -314,7 +314,7 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "button",
     name: "Button",
     blurb:
-      "Ten buttons worth pressing: one that rolls, one that lets go a drop, clear glass, a like that sheds petals and more.",
+      "Eleven buttons worth pressing: one that rolls, one that lets go a drop, one that fills with ink, clear glass, a like that sheds petals and more.",
   },
   {
     slug: "liquid",

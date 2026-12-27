@@ -64,7 +64,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid w-full max-w-[88rem] flex-1 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <div
             data-nav-scroll
-            className="sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain py-8 pr-2 pl-3 [scrollbar-width:thin] max-lg:hidden"
+            className="sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain py-8 pr-2 pl-3 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] focus-within:[scrollbar-color:var(--rule)_transparent] hover:[scrollbar-color:var(--rule)_transparent] max-lg:hidden"
           >
             <PieceNav />
           </div>

@@ -8,6 +8,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "../../dist/button.js";
@@ -336,6 +337,7 @@ const pieces = {
   "liquid-button": LiquidButton,
   "magnetic-button": MagneticButton,
   "morph-button": MorphButton,
+  "pour-button": PourButton,
   "roll-button": RollButton,
   "slide-button": SlideButton,
   "reading-line": ReadingLine,

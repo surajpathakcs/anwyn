@@ -85,6 +85,12 @@ export type LiquidButtonProps = Action &
     icon?: ReactNode;
   };
 
+export type PourButtonProps = Action &
+  Themed & {
+    /** Its words. They're drawn twice, once in each colour, so leave out anything with an id. */
+    children: ReactNode;
+  };
+
 export type MagneticButtonProps = Action &
   Themed & {
     children: ReactNode;

@@ -8,6 +8,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "anwyn/button";
@@ -112,6 +113,19 @@ export const liquid = define({
     <LiquidButton {...looks(values)} style={style}>
       {values.words}
     </LiquidButton>
+  ),
+});
+
+export const pour = define({
+  ...coloured,
+  component: "PourButton",
+  controls: { words: say("Start a project"), size },
+  fixed: looks,
+  children: (values) => words(values.words),
+  render: (values, style) => (
+    <PourButton {...looks(values)} style={style}>
+      {values.words}
+    </PourButton>
   ),
 });
 

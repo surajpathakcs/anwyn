@@ -11,6 +11,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "./index";
@@ -22,10 +23,11 @@ describe("the animated buttons", () => {
   beforeEach(resetStubs);
   afterEach(cleanup);
 
-  it("roll, liquid, glass and expand keep one plain name, as buttons and as links", () => {
+  it("roll, liquid, pour, glass and expand keep one plain name, as buttons and as links", () => {
     for (const [Piece, props] of [
       [RollButton, {}],
       [LiquidButton, {}],
+      [PourButton, {}],
       [GlassButton, {}],
       [ExpandButton, { icon: <svg /> }],
     ] as const) {

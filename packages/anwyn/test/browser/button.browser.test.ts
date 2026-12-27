@@ -125,6 +125,34 @@ describe("button in a real browser", () => {
     await page.close();
   });
 
+  it("pour: fills from where the pointer came, turns the words with it, and runs out where it left", async () => {
+    const page = await open("pour-button", { children: "Start a project" });
+    const cut = (): Promise<string> =>
+      page.locator(".anwyn-button-poured").evaluate((el) => getComputedStyle(el).clipPath);
+    const at = await middle(page, ".anwyn-button-pour");
+    assert.equal(await cut(), "circle(0px)");
+    await page.mouse.move(at.x - at.width / 2 + 6, at.y);
+    await page.waitForFunction(() => {
+      const face = document.querySelector(".anwyn-button-poured");
+      return face && getComputedStyle(face).clipPath === "none";
+    });
+    await untilAsleep(page);
+    // Both sets of words lie in the same place, so that nothing moves as the ink passes.
+    const words = await page.locator(".anwyn-button-words").evaluateAll((all) =>
+      all.map((el) => {
+        const { x, y, width } = el.getBoundingClientRect();
+        return [x, y, width].map((n) => n.toFixed(1)).join();
+      }),
+    );
+    assert.equal(words.length, 2);
+    assert.equal(words[0], words[1]);
+    await page.mouse.move(at.x + at.width / 2 + 40, at.y);
+    await untilAsleep(page);
+    const [x, y] = (/path\("M ?(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(await cut()) ?? []).slice(1).map(Number);
+    assert.ok(Math.abs(x - at.width) < 1 && y > 0, `it ran out at ${x},${y}`);
+    await page.close();
+  });
+
   it("slide: only the far end confirms", async () => {
     const page = await open("slide-button", { children: "Slide to pay" });
     const state = (): Promise<string | null> => page.locator(".anwyn-button-slide").getAttribute("data-anwyn-state");
@@ -140,20 +168,24 @@ describe("button in a real browser", () => {
       (x) => Math.abs((document.querySelector(".anwyn-button-knob")?.getBoundingClientRect().left ?? 0) - x) < 1,
       knob.x - knob.width / 2,
     );
+    // As far from this end as it was from the other. "done" shows for a second, which a slow machine can look past from
+    // out here, so the page itself keeps watch from before the slide.
+    const gap = knob.x - knob.width / 2 - (track.x - track.width / 2);
+    await page.evaluate((gap) => {
+      const bed = document.querySelector<HTMLElement>(".anwyn-button-slide");
+      const watch = setInterval(() => {
+        const end = bed?.querySelector(".anwyn-button-knob")?.getBoundingClientRect();
+        if (!bed || !end || bed.dataset.anwynState !== "done") return;
+        if (Math.abs(bed.getBoundingClientRect().right - end.right - gap) >= 1) return;
+        document.body.dataset.arrived = "";
+        clearInterval(watch);
+      }, 10);
+    }, gap);
     await page.mouse.move(knob.x, knob.y);
     await page.mouse.down();
     await page.mouse.move(track.x + track.width / 2, knob.y, { steps: 4 });
     await page.mouse.up();
-    await page.waitForFunction(
-      () => document.querySelector<HTMLElement>(".anwyn-button-slide")?.dataset.anwynState === "done",
-    );
-    // As far from this end as it was from the other.
-    const gap = knob.x - knob.width / 2 - (track.x - track.width / 2);
-    await page.waitForFunction((gap) => {
-      const bed = document.querySelector(".anwyn-button-slide")?.getBoundingClientRect();
-      const end = document.querySelector(".anwyn-button-knob")?.getBoundingClientRect();
-      return bed && end && Math.abs(bed.right - end.right - gap) < 1;
-    }, gap);
+    await page.waitForFunction(() => document.body.dataset.arrived === "");
     await page.close();
   });
 
