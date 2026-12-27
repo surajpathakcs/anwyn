@@ -11,7 +11,7 @@
   :where(.anwyn-sidebar) {
     --anwyn-sidebar-width: 16em;
     --anwyn-sidebar-height: 100dvh;
-    --anwyn-sidebar-colour: #262421;
+    --anwyn-sidebar-color: #262421;
     --anwyn-sidebar-quiet: #6a665e;
     --anwyn-sidebar-ground: #f6f4ee;
     --anwyn-sidebar-card: #fefdfa;
@@ -21,7 +21,7 @@
     --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
 
     @variant anwyn-dark {
-      --anwyn-sidebar-colour: #eae7df;
+      --anwyn-sidebar-color: #eae7df;
       --anwyn-sidebar-quiet: #a19d94;
       --anwyn-sidebar-ground: #1f1e1b;
       --anwyn-sidebar-card: #2a2925;
@@ -40,7 +40,7 @@
     flex: none;
     align-self: flex-start;
     height: var(--anwyn-sidebar-height);
-    color: var(--anwyn-sidebar-colour);
+    color: var(--anwyn-sidebar-color);
     font-size: 0.9375rem;
     line-height: 1.35;
   }
@@ -200,11 +200,11 @@
   transition: color 160ms ease;
 }
 .anwyn-sidebar-row:is(:hover, :focus-visible, [aria-current], [data-anwyn-holds]) {
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
 }
 .anwyn-sidebar-row:focus-visible,
 .anwyn-sidebar :is(.anwyn-sidebar-toggle, .anwyn-sidebar-close):focus-visible {
-  outline: 2px solid var(--anwyn-sidebar-colour);
+  outline: 2px solid var(--anwyn-sidebar-color);
   outline-offset: -2px;
 }
 .anwyn-sidebar [data-anwyn-pointed]:focus {
@@ -263,7 +263,7 @@
   padding: 0 0.45em;
   border-radius: 100vmax;
   background: var(--anwyn-sidebar-bed);
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
   font-size: 0.8em;
   line-height: 1.6;
   text-align: center;
@@ -393,7 +393,7 @@
   border: 1px solid var(--anwyn-sidebar-line);
   border-radius: var(--anwyn-radius, 0.9em);
   background: var(--anwyn-sidebar-card);
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
   font: inherit;
   box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
   overflow-wrap: anywhere;

@@ -20,7 +20,7 @@ export function PhoneField({
   onValueChange,
   country: startingCountry,
   countries,
-  favourites,
+  favorites,
   locale,
   hint,
   error,
@@ -73,7 +73,7 @@ export function PhoneField({
           id={`${id}-country`}
           country={country}
           countries={countries}
-          favourites={favourites}
+          favorites={favorites}
           disabled={(rest.disabled ?? false) || (rest.readOnly ?? false)}
           box={box}
           input={input}

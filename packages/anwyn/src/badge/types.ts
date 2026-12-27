@@ -10,7 +10,7 @@ export interface BadgeProps extends Omit<ComponentPropsWithRef<"span">, "childre
    * How loud it is. Default "soft".
    * Exception to CONVENTIONS §4.8: the three are for a list, for the one that matters, and for a busy ground.
    */
-  look?: "soft" | "solid" | "outline";
+  variant?: "soft" | "solid" | "outline";
   /** A dot before the words. Default false. */
   dot?: boolean;
   /** The dot breathes: something is happening now. Default false. */

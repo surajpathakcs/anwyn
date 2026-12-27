@@ -24,7 +24,7 @@ export function Today() {
           label="Rooms taken each night from 17 to 23 June"
           data={nights}
           x="day"
-          series={[{ id: "taken", name: "Rooms taken", colour: "light-dark(#3f6b4f, #8fbf9c)" }]}
+          series={[{ id: "taken", name: "Rooms taken", color: "light-dark(#3f6b4f, #8fbf9c)" }]}
           locale="en-GB"
           height={180}
         />

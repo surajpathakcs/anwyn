@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-select, .anwyn-select-pop, .anwyn-select-set) {
-    --anwyn-select-colour: #262421;
+    --anwyn-select-color: #262421;
     --anwyn-select-quiet: #6a665e;
     --anwyn-select-bed: rgb(38 36 33 / 0.065);
     --anwyn-select-ground: rgb(255 255 255 / 0.9);
@@ -12,7 +12,7 @@
     --anwyn-select-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-select-colour: #eae7df;
+      --anwyn-select-color: #eae7df;
       --anwyn-select-quiet: #a19d94;
       --anwyn-select-bed: rgb(234 231 223 / 0.09);
       --anwyn-select-ground: rgb(234 231 223 / 0.05);
@@ -35,7 +35,7 @@
     box-shadow:
       inset 0 0 0 1px var(--anwyn-select-edge),
       0 1px 2px rgb(38 36 33 / 0.05);
-    color: var(--anwyn-select-colour);
+    color: var(--anwyn-select-color);
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -55,7 +55,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-select:focus-visible {
-  outline: 2px solid var(--anwyn-select-colour);
+  outline: 2px solid var(--anwyn-select-color);
   outline-offset: 3px;
 }
 /* We move the focus by script, which browsers take for the keyboard. And the open list shows where you are by itself. */
@@ -134,7 +134,7 @@
   overflow: visible;
   border-radius: var(--anwyn-select-radius);
   background: var(--anwyn-select-paper);
-  color: var(--anwyn-select-colour);
+  color: var(--anwyn-select-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-select-bed),
@@ -262,7 +262,7 @@
 }
 .anwyn-select-name {
   justify-self: start;
-  color: var(--anwyn-select-colour);
+  color: var(--anwyn-select-color);
   font-size: 0.875rem;
   font-weight: 500;
 }

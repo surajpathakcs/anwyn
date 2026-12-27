@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-qr) {
-    --anwyn-qr-colour: #1b1a17;
+    --anwyn-qr-color: #1b1a17;
     --anwyn-qr-ground: #fdfcf9;
     --anwyn-qr-edge: rgb(38 36 33 / 0.12);
     --anwyn-qr-size: 12rem;
@@ -37,7 +37,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  fill: var(--anwyn-qr-colour);
+  fill: var(--anwyn-qr-color);
 }
 .anwyn-qr image {
   clip-path: inset(0 round 18%);
@@ -47,7 +47,7 @@
   height: 100%;
   place-content: center;
   padding: 1rem;
-  color: var(--anwyn-qr-colour);
+  color: var(--anwyn-qr-color);
   font-size: 0.875rem;
   text-align: center;
 }

@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-sources) {
-    --anwyn-sources-colour: #262421;
+    --anwyn-sources-color: #262421;
     --anwyn-sources-quiet: #6a665e;
     --anwyn-sources-bed: rgb(38 36 33 / 0.065);
     --anwyn-sources-lit: #587050;
@@ -19,7 +19,7 @@
     --anwyn-sources-width: 21rem;
 
     @variant anwyn-dark {
-      --anwyn-sources-colour: #eae7df;
+      --anwyn-sources-color: #eae7df;
       --anwyn-sources-quiet: #a19d94;
       --anwyn-sources-bed: rgb(234 231 223 / 0.11);
       --anwyn-sources-lit: #9fb993;
@@ -93,7 +93,7 @@
   }
 }
 .anwyn-sources :is(a, button):focus-visible {
-  outline: 2px solid var(--anwyn-sources-colour);
+  outline: 2px solid var(--anwyn-sources-color);
   outline-offset: 2px;
 }
 .anwyn-sources-missing {
@@ -122,7 +122,7 @@
   border: 0;
   border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-sources-paper);
-  color: var(--anwyn-sources-colour);
+  color: var(--anwyn-sources-color);
   font-size: 0.9375rem;
   font-style: normal;
   font-weight: 400;
@@ -183,7 +183,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--anwyn-sources-colour);
+  color: var(--anwyn-sources-color);
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
@@ -278,7 +278,7 @@
 /* The list */
 .anwyn-sources-list {
   padding: 0;
-  color: var(--anwyn-sources-colour);
+  color: var(--anwyn-sources-color);
   list-style: none;
 }
 .anwyn-sources-list > li {

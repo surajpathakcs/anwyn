@@ -177,7 +177,7 @@ import "anwyn/date-picker.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-date-colour", light: "#262421", dark: "#eae7df", children: "Words and the mark." },
+          { name: "--anwyn-date-color", light: "#262421", dark: "#eae7df", children: "Words and the mark." },
           { name: "--anwyn-date-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
           { name: "--anwyn-date-quiet", light: "#6a665e", dark: "#a19d94", children: "Weekdays, notes, taken days." },
           { name: "--anwyn-date-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and band." },

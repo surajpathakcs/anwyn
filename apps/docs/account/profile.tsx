@@ -86,7 +86,7 @@ export function Profile() {
         text="A passkey uses your fingerprint, your face or this device's own lock. Nothing to type."
       >
         <Button
-          tone="soft"
+          variant="soft"
           onClick={async () => {
             const answer = await ask(() => api.addPasskey());
             if (answer.ok) toast.done("You can sign in with a passkey now");

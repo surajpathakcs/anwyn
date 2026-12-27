@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-copy) {
-    --anwyn-copy-colour: #262421;
+    --anwyn-copy-color: #262421;
     --anwyn-copy-quiet: #6a665e;
     --anwyn-copy-bed: rgb(38 36 33 / 0.065);
     --anwyn-copy-paper: #fdfcfa;
@@ -11,7 +11,7 @@
     --anwyn-copy-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-copy-colour: #eae7df;
+      --anwyn-copy-color: #eae7df;
       --anwyn-copy-quiet: #a19d94;
       --anwyn-copy-bed: rgb(234 231 223 / 0.09);
       --anwyn-copy-paper: #2a2926;
@@ -28,7 +28,7 @@
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
-    color: var(--anwyn-copy-colour);
+    color: var(--anwyn-copy-color);
     line-height: 1.4;
   }
   .anwyn-copy[data-anwyn-shows] {
@@ -84,7 +84,7 @@
   scale: 0.95;
 }
 .anwyn-copy-button:focus-visible {
-  outline: 2px solid var(--anwyn-copy-colour);
+  outline: 2px solid var(--anwyn-copy-color);
   outline-offset: -2px;
 }
 .anwyn-copy-button > svg {
@@ -175,7 +175,7 @@
   border: 0;
   border-radius: var(--anwyn-copy-radius);
   background: var(--anwyn-copy-paper);
-  color: var(--anwyn-copy-colour);
+  color: var(--anwyn-copy-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-copy-bed),
@@ -202,7 +202,7 @@
   word-break: break-all;
 }
 .anwyn-copy-selected > textarea:focus {
-  outline: 2px solid var(--anwyn-copy-colour);
+  outline: 2px solid var(--anwyn-copy-color);
 }
 
 @media (pointer: coarse) {

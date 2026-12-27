@@ -62,8 +62,8 @@ export function SidebarDemo() {
         data-anwyn-contained=""
         label="Back office"
         groups={groups}
-        folded={folded}
-        onFoldedChange={setFolded}
+        collapsed={folded}
+        onCollapsedChange={setFolded}
         brand="Ashgrove"
         brandSmall={<span className="font-semibold">A</span>}
         end={

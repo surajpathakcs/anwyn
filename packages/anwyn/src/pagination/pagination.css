@@ -2,14 +2,14 @@
 
 @layer base {
   :where(.anwyn-pages) {
-    --anwyn-pages-colour: #262421;
+    --anwyn-pages-color: #262421;
     --anwyn-pages-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-pages-quiet: #6a665e;
     --anwyn-pages-bed: rgb(38 36 33 / 0.065);
     --anwyn-pages-radius: var(--anwyn-radius, 0.72em);
 
     @variant anwyn-dark {
-      --anwyn-pages-colour: #eae7df;
+      --anwyn-pages-color: #eae7df;
       --anwyn-pages-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-pages-quiet: #a19d94;
       --anwyn-pages-bed: rgb(234 231 223 / 0.09);
@@ -22,7 +22,7 @@
     justify-content: center;
     min-width: 0;
     max-width: 100%;
-    color: var(--anwyn-pages-colour);
+    color: var(--anwyn-pages-color);
     font-size: 0.9375rem;
   }
 }
@@ -115,7 +115,7 @@
 }
 @media (hover: hover) {
   .anwyn-pages-cell:not([aria-disabled], [aria-current]):hover {
-    color: var(--anwyn-pages-colour);
+    color: var(--anwyn-pages-color);
   }
   .anwyn-pages-cell:not([aria-disabled], [aria-current]):hover::before {
     opacity: 1;
@@ -127,7 +127,7 @@
   transition-duration: 60ms;
 }
 .anwyn-pages-cell:focus-visible {
-  outline: 2px solid var(--anwyn-pages-colour);
+  outline: 2px solid var(--anwyn-pages-color);
   outline-offset: 0;
   z-index: 1;
 }
@@ -141,7 +141,7 @@
 }
 .anwyn-pages-step {
   flex: none;
-  color: var(--anwyn-pages-colour);
+  color: var(--anwyn-pages-color);
 }
 .anwyn-pages-step > svg {
   width: 1.2em;
@@ -171,7 +171,7 @@
   position: absolute;
   inset: 2px;
   border-radius: calc(var(--anwyn-pages-radius) - 2px);
-  background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour)));
+  background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-color)));
 }
 
 /* On its way: a light goes round the edge. Not at once, since most pages come sooner than that. */
@@ -190,7 +190,7 @@
   background: conic-gradient(
     from var(--anwyn-pages-turn),
     transparent 35%,
-    var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour))) 95%,
+    var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-color))) 95%,
     transparent
   );
   -webkit-mask:
@@ -225,7 +225,7 @@ input.anwyn-pages-cell {
   -webkit-user-select: auto;
 }
 .anwyn-pages-gap {
-  caret-color: var(--anwyn-pages-colour);
+  caret-color: var(--anwyn-pages-color);
 }
 .anwyn-pages-gap::placeholder {
   color: var(--anwyn-pages-quiet);
@@ -238,10 +238,10 @@ input.anwyn-pages-cell {
 input.anwyn-pages-cell:is(:focus, :hover) {
   background: var(--anwyn-pages-bed) content-box;
   padding: 2px;
-  color: var(--anwyn-pages-colour);
+  color: var(--anwyn-pages-color);
 }
 input.anwyn-pages-cell:focus {
-  outline: 2px solid var(--anwyn-pages-colour);
+  outline: 2px solid var(--anwyn-pages-color);
 }
 
 /* Little room */
@@ -258,7 +258,7 @@ input.anwyn-pages-cell:focus {
 }
 .anwyn-pages-now {
   background: var(--anwyn-pages-bed);
-  color: var(--anwyn-pages-colour);
+  color: var(--anwyn-pages-color);
 }
 input.anwyn-pages-now:is(:focus, :hover) {
   padding: 0;
@@ -314,7 +314,7 @@ input.anwyn-pages-now:is(:focus, :hover) {
   /* A still ring says the same. */
   .anwyn-pages [data-anwyn-busy]::after {
     animation: none;
-    background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-colour)));
+    background: var(--anwyn-pages-fill, var(--anwyn-brand, var(--anwyn-pages-color)));
     opacity: 0.5;
   }
 }

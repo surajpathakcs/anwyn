@@ -17,7 +17,7 @@ export interface Question {
   text?: ReactNode;
   options: readonly QuestionOption[];
   /** Takes more than one answer. Default false. */
-  many?: boolean;
+  multiple?: boolean;
   /** Also takes an answer in the reader's own words. Default false. */
   other?: boolean;
   /** May be left without an answer. Default false. */

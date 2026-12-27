@@ -89,7 +89,7 @@ import "anwyn/breadcrumbs.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-crumbs-colour",
+            name: "--anwyn-crumbs-color",
             light: "#262421",
             dark: "#eae7df",
             children: "The page you're on, and whatever is pointed at.",

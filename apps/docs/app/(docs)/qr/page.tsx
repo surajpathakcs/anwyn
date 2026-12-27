@@ -37,7 +37,7 @@ export default function Page() {
 import "anwyn/qr.css";
 
 <QR value="https://example.com/menu" />
-<QR value={link} shape="round" colour="#2f4a3a" picture="/mark.png" label="The menu" />
+<QR value={link} shape="round" color="#2f4a3a" picture="/mark.png" label="The menu" />
 
 // A whole SVG file, to save or print.
 const file = toSVG({ value: link, shape: "round" });`}</Code>
@@ -53,7 +53,7 @@ const file = toSVG({ value: link, shape: "round" });`}</Code>
             children: "Bears about 7, 15, 25 or 30% damage. With a picture it's H, or Q if H has no room.",
           },
           { name: "shape", type: '"square" | "round"', default: '"square"', children: "How the modules are drawn." },
-          { name: "colour", type: "string", optional: true, children: "The code's colour." },
+          { name: "color", type: "string", optional: true, children: "The code's colour." },
           { name: "ground", type: "string", optional: true, children: "What it's printed on." },
           { name: "picture", type: "string", optional: true, children: "A picture for the middle, as a URL." },
           { name: "label", type: "string", default: '"QR code:" and the value', children: "Its name, spoken." },
@@ -69,7 +69,7 @@ const file = toSVG({ value: link, shape: "round" });`}</Code>
       <VarsTable
         rows={[
           { name: "--anwyn-qr-size", light: "12rem", dark: "12rem", children: "Its width and height." },
-          { name: "--anwyn-qr-colour", light: "#1b1a17", dark: "#1b1a17", children: "The code." },
+          { name: "--anwyn-qr-color", light: "#1b1a17", dark: "#1b1a17", children: "The code." },
           { name: "--anwyn-qr-ground", light: "#fdfcf9", dark: "#e4e1d8", children: "The paper." },
           { name: "--anwyn-qr-edge", light: "faint", dark: "none", children: "A hairline round the paper." },
         ]}

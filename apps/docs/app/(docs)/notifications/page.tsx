@@ -85,7 +85,7 @@ import "anwyn/notifications.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-notifications-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-notifications-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-notifications-muted", light: "#66625a", dark: "#a19d94", children: "Times and days." },
           { name: "--anwyn-notifications-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list." },
           { name: "--anwyn-notifications-rule", light: "#2624211c", dark: "#eae7df1f", children: "Lines." },

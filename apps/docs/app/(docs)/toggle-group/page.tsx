@@ -22,8 +22,8 @@ export default function Page() {
         its way. The words change ink exactly where it covers them.
       </p>
       <p className={p}>
-        With <C>many</C>, an option that is turned on opens out of the neighbour that was on already, and they become
-        one shape. With none beside it, it opens from its middle.
+        With <C>multiple</C>, an option that is turned on opens out of the neighbour that was on already, and they
+        become one shape. With none beside it, it opens from its middle.
       </p>
 
       <Blueprint slug="toggle-group">Above, one mark on its way. Below, a neighbour joining.</Blueprint>
@@ -52,7 +52,7 @@ import "anwyn/toggle-group.css";
       <Code>{`const [on, setOn] = useState(["bold"]);
 
 <ToggleGroup
-  many
+  multiple
   label="Style"
   value={on}
   onValueChange={setOn}
@@ -65,8 +65,8 @@ import "anwyn/toggle-group.css";
       <h3 className={h3}>More than there is room for</h3>
       <p className={p}>
         It scrolls sideways, fades where there is more, and brings the chosen one to the middle. The wheel scrolls it
-        too, and with <C>many</C> so does dragging it. <C>fill</C> takes the whole width, shared equally while there is
-        enough.
+        too, and with <C>multiple</C> so does dragging it. <C>fill</C> takes the whole width, shared equally while there
+        is enough.
       </p>
       <MonthsDemo />
 
@@ -118,12 +118,12 @@ import "anwyn/toggle-group.css";
             type: "{ value, label, name?, disabled? }[]",
             children: "The options, in order. A name is read in place of the label.",
           },
-          { name: "many", type: "boolean", default: "false", children: "Lets several be on at once." },
+          { name: "multiple", type: "boolean", default: "false", children: "Lets several be on at once." },
           {
             name: "value",
             type: "string | string[]",
             optional: true,
-            children: "What is chosen, if you keep track of it yourself. A list with many.",
+            children: "What is chosen, if you keep track of it yourself. A list with multiple.",
           },
           {
             name: "defaultValue",
@@ -135,7 +135,7 @@ import "anwyn/toggle-group.css";
             name: "onValueChange",
             type: "(value) => void",
             optional: true,
-            children: "Called with the value, or with many, every value that is on.",
+            children: "Called with the value, or with multiple, every value that is on.",
           },
           { name: "size", type: '"small" | "medium"', default: '"medium"', children: "How large it is." },
           { name: "fill", type: "boolean", default: "false", children: "Takes the whole width, shared equally." },
@@ -146,7 +146,7 @@ import "anwyn/toggle-group.css";
             name: "labels",
             type: "Partial<ToggleGroupLabels>",
             optional: true,
-            children: "What many says when a form needs one and none is on, for translating.",
+            children: "What multiple says when a form needs one and none is on, for translating.",
           },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
@@ -174,7 +174,7 @@ import "anwyn/toggle-group.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-toggle-colour", light: "#262421", dark: "#eae7df", children: "What marks an option." },
+          { name: "--anwyn-toggle-color", light: "#262421", dark: "#eae7df", children: "What marks an option." },
           { name: "--anwyn-toggle-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
           { name: "--anwyn-toggle-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
           { name: "--anwyn-toggle-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
@@ -195,8 +195,8 @@ import "anwyn/toggle-group.css";
         any script has run, and a form sends them as it sends any radio.
       </p>
       <p className={p}>
-        With <C>many</C> they are buttons that are pressed or not. Tab stops once, the left and right arrows walk, Home
-        and End go to the ends, and Space presses. Given a <C>name</C>, a form is sent every value that is on.
+        With <C>multiple</C> they are buttons that are pressed or not. Tab stops once, the left and right arrows walk,
+        Home and End go to the ends, and Space presses. Given a <C>name</C>, a form is sent every value that is on.
       </p>
       <p className={p}>
         A finger has 44 px to hit. It can slide the mark along where all the options fit; where they don&apos;t, it

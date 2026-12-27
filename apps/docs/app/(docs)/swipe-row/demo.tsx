@@ -47,7 +47,7 @@ export function PostDemo() {
                   id: "keep",
                   label: kept.includes(letter.id) ? "Unkeep" : "Keep",
                   icon: keepIcon,
-                  colour: "good",
+                  color: "good",
                   onSelect: () =>
                     setKept((all) =>
                       all.includes(letter.id) ? all.filter((id) => id !== letter.id) : [...all, letter.id],
@@ -60,7 +60,7 @@ export function PostDemo() {
                   id: "delete",
                   label: "Delete",
                   icon: deleteIcon,
-                  colour: "danger",
+                  color: "danger",
                   onSelect: () => remove(letter, "Deleted"),
                 },
               ]}

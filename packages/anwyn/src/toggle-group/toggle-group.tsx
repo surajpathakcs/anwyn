@@ -5,5 +5,5 @@ import type { ToggleGroupProps } from "./types";
 
 /** A few options side by side. One mark slides to the chosen one, or with `many`, neighbours that are on join up. */
 export function ToggleGroup(props: ToggleGroupProps): ReactElement {
-  return props.many ? <Many {...props} /> : <One {...props} many={undefined} />;
+  return props.multiple ? <Many {...props} /> : <One {...props} multiple={undefined} />;
 }

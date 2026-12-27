@@ -93,7 +93,7 @@ import "anwyn/sundial.css";
       <p className={p}>Show a fixed moment instead of the live time.</p>
       <Code>{`<Sundial ... time={Date.UTC(2026, 5, 21, 6, 0)} />`}</Code>
       <p className={p}>Use 24 hour times.</p>
-      <Code>{`<Sundial ... hourCycle="h23" />`}</Code>
+      <Code>{`<Sundial ... hour12={false} />`}</Code>
       <p className={p}>Write your own caption, or leave it out.</p>
       <Code>{`
 <Sundial ... caption={(m) => (m.live ? \`\${m.formatted} now\` : m.formatted)} />
@@ -129,7 +129,7 @@ import "anwyn/sundial.css";
             default: "visitor's",
             children: "Language and region for times, such as en-GB.",
           },
-          { name: "hourCycle", type: '"h12" | "h23"', default: "locale's", children: "12 or 24 hour times." },
+          { name: "hour12", type: "boolean", default: "locale's", children: "12 or 24 hour times." },
           {
             name: "caption",
             type: "boolean | (moment) => ReactNode",

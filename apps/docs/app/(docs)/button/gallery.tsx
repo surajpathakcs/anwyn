@@ -105,18 +105,18 @@ export function ButtonGallery() {
   return (
     <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <Tile name="Roll" hint="Point at it" wide>
-        <RollButton className="text-xl [--anwyn-button-colour:#2f4a3c] [--anwyn-button-ink:#f6f2e7]">
+        <RollButton className="text-xl [--anwyn-button-color:#2f4a3c] [--anwyn-button-ink:#f6f2e7]">
           Start a project
         </RollButton>
       </Tile>
       <Tile name="Liquid" hint="Point at it, then leave" wide>
-        <LiquidButton className="text-xl [--anwyn-button-colour:#c4502e] [--anwyn-button-ink:#fff6ec]">
+        <LiquidButton className="text-xl [--anwyn-button-color:#c4502e] [--anwyn-button-ink:#fff6ec]">
           Come on in
         </LiquidButton>
       </Tile>
       <Tile name="Pour" hint="Point at it from any side, then press it" wide>
         <PourButton className="text-xl">Start a project</PourButton>
-        <PourButton className="text-xl [--anwyn-button-colour:#2f4a3c] dark:[--anwyn-button-colour:#b9cfae]">
+        <PourButton className="text-xl [--anwyn-button-color:#2f4a3c] dark:[--anwyn-button-color:#b9cfae]">
           See the work
         </PourButton>
       </Tile>
@@ -145,10 +145,10 @@ export function ButtonGallery() {
           <ExpandButton icon={<Heart />} className="text-lg">
             Like
           </ExpandButton>
-          <ExpandButton icon={<Bookmark />} tone="soft" className="text-lg">
+          <ExpandButton icon={<Bookmark />} variant="soft" className="text-lg">
             Save
           </ExpandButton>
-          <ExpandButton icon={<Share />} tone="soft" className="text-lg">
+          <ExpandButton icon={<Share />} variant="soft" className="text-lg">
             Share
           </ExpandButton>
         </div>

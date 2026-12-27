@@ -120,7 +120,7 @@ export function Start() {
             </Title>
             <div className="mt-9 grid gap-3">
               <Button
-                tone="soft"
+                variant="soft"
                 className="w-full"
                 disabled={busy !== null && busy !== "google"}
                 status={busy === "google" ? "busy" : "idle"}
@@ -129,7 +129,7 @@ export function Start() {
                 {googleMark} Continue with Google
               </Button>
               <Button
-                tone="soft"
+                variant="soft"
                 className="w-full"
                 disabled={busy !== null && busy !== "passkey"}
                 status={busy === "passkey" ? "busy" : "idle"}
@@ -198,7 +198,7 @@ export function Start() {
               <CodeStep email={email.trim()} again={again} onDone={put} />
             </div>
             <Button
-              tone="plain"
+              variant="plain"
               className="mt-4 w-full"
               onClick={() => {
                 setAgain(null);

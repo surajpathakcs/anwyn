@@ -14,7 +14,7 @@
   overflow: visible;
   border-radius: var(--anwyn-mention-radius);
   background: var(--anwyn-mention-paper);
-  color: var(--anwyn-mention-colour);
+  color: var(--anwyn-mention-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-mention-bed),

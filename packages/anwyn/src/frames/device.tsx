@@ -27,7 +27,7 @@ function Status(): ReactElement {
 
 function Device({
   kind,
-  colour = "graphite",
+  color = "graphite",
   tilt = false,
   theme = "auto",
   status,
@@ -54,7 +54,7 @@ function Device({
       className={cx("anwyn-frames", className)}
       data-anwyn-theme={theme}
       data-anwyn-frame={kind}
-      data-anwyn-colour={colour}
+      data-anwyn-color={color}
       data-anwyn-tilt={tilt === true ? "left" : tilt || undefined}
       data-anwyn-status={row || undefined}
     >

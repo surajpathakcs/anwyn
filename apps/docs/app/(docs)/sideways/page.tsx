@@ -92,7 +92,7 @@ import "anwyn/sideways.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-sideways-colour", light: "#262421", dark: "#eae7df", children: "Words, hairline and ring." },
+          { name: "--anwyn-sideways-color", light: "#262421", dark: "#eae7df", children: "Words, hairline and ring." },
           {
             name: "--anwyn-sideways-line",
             light: "#262421 at 14%",

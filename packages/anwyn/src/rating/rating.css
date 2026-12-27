@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-rating) {
-    --anwyn-rating-colour: #262421;
+    --anwyn-rating-color: #262421;
     --anwyn-rating-quiet: #6a665e;
     --anwyn-rating-edge: #8c867b;
     --anwyn-rating-fill: #b07a2c;
@@ -17,7 +17,7 @@
     --anwyn-rating-size: 1.75em;
 
     @variant anwyn-dark {
-      --anwyn-rating-colour: #eae7df;
+      --anwyn-rating-color: #eae7df;
       --anwyn-rating-quiet: #a19d94;
       --anwyn-rating-edge: #7f7a70;
       --anwyn-rating-fill: #d9ab62;
@@ -30,7 +30,7 @@
     min-width: 0;
     font-size: 1rem;
     line-height: 1.4;
-    color: var(--anwyn-rating-colour);
+    color: var(--anwyn-rating-color);
   }
   /* It sits in a line of words. */
   .anwyn-rating[data-anwyn-shown] {
@@ -153,7 +153,7 @@
 }
 .anwyn-rating-star:has(> input:focus-visible) {
   border-radius: 0.5em;
-  outline: 2px solid var(--anwyn-rating-colour);
+  outline: 2px solid var(--anwyn-rating-color);
   outline-offset: 1px;
 }
 

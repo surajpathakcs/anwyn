@@ -13,7 +13,7 @@ export function SheetImport({
   columns,
   label,
   onImport,
-  most = 10_000,
+  maxRows = 10_000,
   dates = "day-first",
   locale = "en-US",
   labels: own,
@@ -28,7 +28,7 @@ export function SheetImport({
   const labels = labelsOf(own);
   const format = new Intl.NumberFormat(locale);
   const number = (value: number): string => format.format(value);
-  const sheet = useSheet({ columns, onImport, most, dayFirst: dates === "day-first", labels, number });
+  const sheet = useSheet({ columns, onImport, maxRows, dayFirst: dates === "day-first", labels, number });
   const { step, problem, imported } = sheet;
 
   // Each step starts at its title, for the keyboard and for screen readers.

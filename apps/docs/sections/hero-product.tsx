@@ -31,7 +31,7 @@ export function HeroProduct() {
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Button href="#start">Send your first invoice</Button>
-          <Button href="#tour" tone="soft">
+          <Button href="#tour" variant="soft">
             See how it works
           </Button>
         </div>

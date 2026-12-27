@@ -155,7 +155,7 @@ import "anwyn/code.css";
       <VarsTable
         rows={[
           { name: "--anwyn-code-ground", light: "transparent", children: <>Behind the code.</> },
-          { name: "--anwyn-code-colour", light: "#262421", dark: "#eae7df", children: <>Its ink.</> },
+          { name: "--anwyn-code-color", light: "#262421", dark: "#eae7df", children: <>Its ink.</> },
           {
             name: "--anwyn-code-quiet",
             light: "#6a665e",

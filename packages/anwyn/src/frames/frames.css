@@ -20,19 +20,19 @@
     }
   }
   /* The metal: in the light, in the open, in the shade, and at its darkest edge. */
-  :where(.anwyn-frames[data-anwyn-colour="graphite"]) {
+  :where(.anwyn-frames[data-anwyn-color="graphite"]) {
     --metal-1: #a9a8a6;
     --metal-2: #5f5e5d;
     --metal-3: #3a3a3a;
     --metal-4: #1b1b1c;
   }
-  :where(.anwyn-frames[data-anwyn-colour="silver"]) {
+  :where(.anwyn-frames[data-anwyn-color="silver"]) {
     --metal-1: #ffffff;
     --metal-2: #d3d3d1;
     --metal-3: #a3a3a2;
     --metal-4: #6f6f6f;
   }
-  :where(.anwyn-frames[data-anwyn-colour="sand"]) {
+  :where(.anwyn-frames[data-anwyn-color="sand"]) {
     --metal-1: #fbf0df;
     --metal-2: #cdb89b;
     --metal-3: #a28c6e;
@@ -384,13 +384,13 @@
   --bar-well: rgb(255 255 255 / 0.85);
   --bar-edge: rgb(60 52 40 / 0.2);
 }
-[data-anwyn-frame="browser"][data-anwyn-colour="sand"] {
+[data-anwyn-frame="browser"][data-anwyn-color="sand"] {
   --bar-1: #f4ebdd;
   --bar-2: #e7dac5;
   --bar-ink: #66573f;
   --bar-well: rgb(255 252 245 / 0.75);
 }
-[data-anwyn-frame="browser"][data-anwyn-colour="graphite"] {
+[data-anwyn-frame="browser"][data-anwyn-color="graphite"] {
   --bar-1: #3a3937;
   --bar-2: #2c2b2a;
   --bar-ink: #b9b5ac;

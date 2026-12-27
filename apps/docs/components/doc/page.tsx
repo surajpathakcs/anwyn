@@ -68,7 +68,7 @@ export function DocHeader({ name, children }: { name: string; children: ReactNod
         <div className="sm:ml-auto">
           <dt className="sr-only">Import</dt>
           <dd>
-            <Copy className="text-xs" value={`anwyn/${slug}`} shows labels={{ copy: "Copy the import path" }} />
+            <Copy className="text-xs" value={`anwyn/${slug}`} showValue labels={{ copy: "Copy the import path" }} />
           </dd>
         </div>
       </dl>

@@ -13,7 +13,7 @@ export function ColorPicker({
   value,
   defaultValue,
   onValueChange,
-  onValueCommitted,
+  onValueCommit,
   alpha = false,
   swatches,
   format = "hex",
@@ -28,7 +28,7 @@ export function ColorPicker({
   ...rest
 }: ColorPickerProps): ReactElement {
   const words = { ...defaultLabels, ...labels };
-  const state = useColour({ value, defaultValue, onValueChange, onValueCommitted, alpha, format, clears: false });
+  const state = useColour({ value, defaultValue, onValueChange, onValueCommit, alpha, format, clears: false });
 
   return (
     <div

@@ -3,7 +3,7 @@
 @layer base {
   :where(.anwyn-terminal) {
     --anwyn-terminal-ground: #f8f4ea;
-    --anwyn-terminal-colour: #2b2822;
+    --anwyn-terminal-color: #2b2822;
     --anwyn-terminal-quiet: #6b6557;
     --anwyn-terminal-accent: #5a6d31;
     --anwyn-terminal-line: rgb(74 60 32 / 0.16);
@@ -14,7 +14,7 @@
 
     @variant anwyn-dark {
       --anwyn-terminal-ground: #2b3032;
-      --anwyn-terminal-colour: #ecebe4;
+      --anwyn-terminal-color: #ecebe4;
       --anwyn-terminal-quiet: #a9b0ae;
       --anwyn-terminal-accent: #bccb95;
       --anwyn-terminal-line: rgb(226 236 236 / 0.11);
@@ -31,7 +31,7 @@
     margin: 0;
     border-radius: var(--anwyn-terminal-radius);
     background-color: var(--anwyn-terminal-ground);
-    color: var(--anwyn-terminal-colour);
+    color: var(--anwyn-terminal-color);
     font: 0.875rem / 1.75 var(--anwyn-terminal-font);
   }
 }
@@ -85,7 +85,7 @@
 }
 .anwyn-terminal-bar > button:hover {
   background: var(--anwyn-terminal-line);
-  color: var(--anwyn-terminal-colour);
+  color: var(--anwyn-terminal-color);
 }
 .anwyn-terminal-bar > button:focus-visible {
   outline: 2px solid var(--anwyn-terminal-accent);
@@ -177,7 +177,7 @@
   white-space: pre-wrap;
 }
 .anwyn-terminal-out :is(b, strong) {
-  color: var(--anwyn-terminal-colour);
+  color: var(--anwyn-terminal-color);
   font-weight: 500;
 }
 .anwyn-terminal-out mark {

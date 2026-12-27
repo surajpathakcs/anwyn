@@ -9,14 +9,14 @@
 
 @layer base {
   :where(.anwyn-timeline) {
-    --anwyn-timeline-colour: #262421;
+    --anwyn-timeline-color: #262421;
     --anwyn-timeline-quiet: #6a665e;
     --anwyn-timeline-line: rgb(38 36 33 / 0.18);
     --anwyn-timeline-paper: #fbfaf6;
     --anwyn-timeline-top: 6rem;
 
     @variant anwyn-dark {
-      --anwyn-timeline-colour: #eae7df;
+      --anwyn-timeline-color: #eae7df;
       --anwyn-timeline-quiet: #a19d94;
       --anwyn-timeline-line: rgb(234 231 223 / 0.2);
       --anwyn-timeline-paper: #1b1a17;
@@ -28,7 +28,7 @@
     position: relative;
     width: 100%;
     min-width: 0;
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
     text-align: start;
   }
 }
@@ -106,7 +106,7 @@
   transition: color 260ms ease;
 }
 [data-current] > .anwyn-timeline-title {
-  color: var(--anwyn-timeline-colour);
+  color: var(--anwyn-timeline-color);
 }
 .anwyn-timeline-place {
   color: var(--anwyn-timeline-quiet);
@@ -144,7 +144,7 @@
   position: absolute;
   inset: -1.5px;
   border-radius: 50%;
-  background: var(--anwyn-timeline-colour);
+  background: var(--anwyn-timeline-color);
   scale: 0;
   transition: scale 200ms ease;
 }
@@ -168,7 +168,7 @@
 .anwyn-timeline-line > span {
   display: block;
   height: 100%;
-  background: var(--anwyn-timeline-colour);
+  background: var(--anwyn-timeline-color);
   transform: scaleY(var(--anwyn-timeline-ink, 0));
   transform-origin: top;
 }
@@ -182,7 +182,7 @@
   border: 0;
   border-radius: 0.3em;
   background: none;
-  color: var(--anwyn-timeline-colour);
+  color: var(--anwyn-timeline-color);
   font: inherit;
   font-weight: 500;
   text-decoration: underline;
@@ -197,7 +197,7 @@
   text-decoration-color: currentColor;
 }
 .anwyn-timeline-more:focus-visible {
-  outline: 2px solid var(--anwyn-timeline-colour);
+  outline: 2px solid var(--anwyn-timeline-color);
   outline-offset: 3px;
 }
 @media (pointer: coarse) {
@@ -337,7 +337,7 @@
     scale: 1;
   }
   .anwyn-timeline-title {
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
   }
   .anwyn-timeline-fold {
     grid-template-rows: 1fr;
@@ -354,7 +354,7 @@
     scale: 1;
   }
   .anwyn-timeline-title {
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
   }
   .anwyn-timeline-year {
     position: static;

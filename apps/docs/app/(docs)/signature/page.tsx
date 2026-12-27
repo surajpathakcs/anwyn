@@ -85,7 +85,7 @@ const png = await pad.current?.toBlob({ width: 1200 });`}</Code>
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-signature-colour", light: "#262421", dark: "#eae7df", children: "Ink and words." },
+          { name: "--anwyn-signature-color", light: "#262421", dark: "#eae7df", children: "Ink and words." },
           { name: "--anwyn-signature-quiet", light: "#6a665e", dark: "#a19d94", children: "Hint and buttons." },
           { name: "--anwyn-signature-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The pad." },
           {
@@ -120,7 +120,7 @@ const png = await pad.current?.toBlob({ width: 1200 });`}</Code>
       <h2 className={h2}>Notes</h2>
       <p className={p}>
         A typed signature&apos;s SVG names the font and does not carry it, so another computer may show another hand.
-        Use <C>toBlob</C> to keep the look. Its ink is dark unless you give a <C>colour</C>.
+        Use <C>toBlob</C> to keep the look. Its ink is dark unless you give a <C>color</C>.
       </p>
     </DocPage>
   );

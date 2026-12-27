@@ -10,7 +10,7 @@ export function QR({
   value,
   level,
   shape = "square",
-  colour,
+  color,
   ground,
   picture,
   label,
@@ -30,7 +30,7 @@ export function QR({
   });
 
   const chosen: Record<string, string> = {};
-  if (colour) chosen["--anwyn-qr-colour"] = colour;
+  if (color) chosen["--anwyn-qr-color"] = color;
   if (ground) chosen["--anwyn-qr-ground"] = ground;
 
   return (

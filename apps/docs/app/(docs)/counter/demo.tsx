@@ -50,13 +50,13 @@ export function PriceDemo() {
   return (
     <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-code p-7">
       <div className="flex items-center gap-3">
-        <Button tone="soft" aria-label="One night less" disabled={nights < 2} onClick={() => setNights(nights - 1)}>
+        <Button variant="soft" aria-label="One night less" disabled={nights < 2} onClick={() => setNights(nights - 1)}>
           −
         </Button>
         <span className="min-w-24 text-center">
           <Counter value={nights} /> {nights === 1 ? "night" : "nights"}
         </span>
-        <Button tone="soft" aria-label="One night more" disabled={nights > 29} onClick={() => setNights(nights + 1)}>
+        <Button variant="soft" aria-label="One night more" disabled={nights > 29} onClick={() => setNights(nights + 1)}>
           +
         </Button>
       </div>

@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-date) {
-    --anwyn-date-colour: #262421;
+    --anwyn-date-color: #262421;
     --anwyn-date-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-date-quiet: #6a665e;
     --anwyn-date-bed: rgb(38 36 33 / 0.065);
@@ -21,7 +21,7 @@
     --anwyn-date-cell: 2.75em;
 
     @variant anwyn-dark {
-      --anwyn-date-colour: #eae7df;
+      --anwyn-date-color: #eae7df;
       --anwyn-date-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-date-quiet: #a19d94;
       --anwyn-date-bed: rgb(234 231 223 / 0.09);
@@ -36,7 +36,7 @@
   .anwyn-date {
     min-width: 0;
     max-width: 100%;
-    color: var(--anwyn-date-colour);
+    color: var(--anwyn-date-color);
     line-height: 1.4;
   }
   .anwyn-date-picker {
@@ -68,7 +68,7 @@
   transition: box-shadow 200ms ease;
 }
 .anwyn-date-field:has(input:focus) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-color);
 }
 .anwyn-date-field:is([data-anwyn-invalid], :has(input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-date-error);
@@ -136,7 +136,7 @@
   .anwyn-date-close
 ):focus-visible,
 .anwyn-date-chooser > button:focus-visible {
-  outline: 2px solid var(--anwyn-date-colour);
+  outline: 2px solid var(--anwyn-date-color);
   outline-offset: 2px;
 }
 .anwyn-date-open,
@@ -156,7 +156,7 @@
 .anwyn-date-open:hover,
 .anwyn-date-step:hover {
   background: var(--anwyn-date-bed);
-  color: var(--anwyn-date-colour);
+  color: var(--anwyn-date-color);
 }
 .anwyn-date-open:active,
 .anwyn-date-step:active {
@@ -226,7 +226,7 @@
   overflow: auto;
   border-radius: calc(var(--anwyn-date-radius) + 0.5em);
   background: var(--anwyn-date-paper);
-  color: var(--anwyn-date-colour);
+  color: var(--anwyn-date-color);
   font-size: 0.9375em;
   text-align: start;
   box-shadow:
@@ -403,7 +403,7 @@
   box-sizing: border-box;
   border-inline: 1px solid transparent;
   border-radius: var(--anwyn-date-radius);
-  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-colour))) padding-box;
+  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-color))) padding-box;
   translate: calc(var(--col) * 100% * var(--way)) calc(var(--anwyn-date-row) * var(--row));
   transition:
     translate 380ms cubic-bezier(0.2, 0.9, 0.2, 1),
@@ -538,7 +538,7 @@
   background: var(--anwyn-date-bed);
 }
 .anwyn-date-chooser > button[aria-pressed="true"] {
-  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-colour)));
+  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-color)));
   color: var(--anwyn-date-ink);
 }
 .anwyn-date-chooser > button[aria-disabled="true"] {
@@ -666,7 +666,7 @@
   text-decoration-color: var(--anwyn-date-edge);
 }
 .anwyn-date-clear:hover {
-  color: var(--anwyn-date-colour);
+  color: var(--anwyn-date-color);
 }
 .anwyn-date-clear[aria-disabled="true"] {
   opacity: 0;

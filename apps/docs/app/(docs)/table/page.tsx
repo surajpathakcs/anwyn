@@ -69,7 +69,7 @@ import "anwyn/table.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-table-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-table-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-table-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Behind pinned cells." },
           { name: "--anwyn-table-quiet", light: "#6a665e", dark: "#a19d94", children: "Headers and labels." },
           { name: "--anwyn-table-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The band." },

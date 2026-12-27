@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-swipe) {
-    --anwyn-swipe-colour: #262421;
+    --anwyn-swipe-color: #262421;
     --anwyn-swipe-paper: #fdfcfa;
     --anwyn-swipe-neutral: #6a665e;
     --anwyn-swipe-good: #3f6b4f;
@@ -11,7 +11,7 @@
     --anwyn-swipe-action: 4.75em;
 
     @variant anwyn-dark {
-      --anwyn-swipe-colour: #eae7df;
+      --anwyn-swipe-color: #eae7df;
       --anwyn-swipe-paper: #2a2926;
       --anwyn-swipe-neutral: #a19d94;
       --anwyn-swipe-good: #8fbf9c;
@@ -24,7 +24,7 @@
   .anwyn-swipe {
     display: grid;
     margin: 0;
-    color: var(--anwyn-swipe-colour);
+    color: var(--anwyn-swipe-color);
   }
   .anwyn-swipe-front {
     background: var(--anwyn-swipe-paper);
@@ -141,7 +141,7 @@
   border: 0;
   /* Covers the end of the row from top to bottom, so nothing beneath is cut in half. */
   background: linear-gradient(to right, transparent, var(--anwyn-swipe-paper) 40%);
-  color: var(--anwyn-swipe-colour);
+  color: var(--anwyn-swipe-color);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -178,7 +178,7 @@
 }
 .anwyn-swipe-more:focus-visible > svg {
   border-radius: 50%;
-  outline: 2px solid var(--anwyn-swipe-colour);
+  outline: 2px solid var(--anwyn-swipe-color);
   outline-offset: 0.375em;
 }
 .anwyn-swipe-more[data-anwyn-pointed] > svg {

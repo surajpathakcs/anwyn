@@ -55,7 +55,7 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
                 <p className="mt-0.5 truncate text-muted-foreground">{session.company.name}</p>
               </div>
               <Avatar name={session.user.name || session.user.email} />
-              <Button tone="plain" onClick={leave}>
+              <Button variant="plain" onClick={leave}>
                 Sign out
               </Button>
             </div>

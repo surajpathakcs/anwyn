@@ -29,15 +29,15 @@ function warnOfColours(colour: string, ground: string): void {
  * `RangeError` when the value is too long for any code.
  */
 export function toSVG(options: QRSVGOptions): string {
-  const { colour = "#1b1a17", ground = "#ffffff", picture, value, label = `QR code: ${value}` } = options;
+  const { color = "#1b1a17", ground = "#ffffff", picture, value, label = `QR code: ${value}` } = options;
   const code = codeOf(options);
   if (!code) throw new RangeError("anwyn: the value is too long for a QR code.");
-  warnOfColours(colour, ground);
+  warnOfColours(color, ground);
   const { side, path } = code;
   const image =
     code.picture && picture
       ? `<image href="${safe(picture)}" x="${code.picture.at}" y="${code.picture.at}" width="${code.picture.side}" height="${code.picture.side}" preserveAspectRatio="xMidYMid slice" style="clip-path:inset(0 round 18%)"/>`
       : "";
   // Ten pixels a module, so it's sharp wherever a size isn't given.
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}" width="${side * 10}" height="${side * 10}" role="img" aria-label="${safe(label)}"><rect width="${side}" height="${side}" fill="${safe(ground)}"/><path fill="${safe(colour)}" fill-rule="evenodd" d="${path}"/>${image}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}" width="${side * 10}" height="${side * 10}" role="img" aria-label="${safe(label)}"><rect width="${side}" height="${side}" fill="${safe(ground)}"/><path fill="${safe(color)}" fill-rule="evenodd" d="${path}"/>${image}</svg>`;
 }

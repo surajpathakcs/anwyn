@@ -93,7 +93,7 @@ import "anwyn/time-picker.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-time-colour", light: "#262421", dark: "#eae7df", children: "Words and the chosen time." },
+          { name: "--anwyn-time-color", light: "#262421", dark: "#eae7df", children: "Words and the chosen time." },
           { name: "--anwyn-time-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and button." },
           { name: "--anwyn-time-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and band." },
           { name: "--anwyn-time-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Outlines." },

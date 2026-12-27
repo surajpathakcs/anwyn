@@ -4,9 +4,9 @@ import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { keep, recall } from "./remember";
 
 interface Options {
-  folded: boolean | undefined;
-  defaultFolded: boolean;
-  onFoldedChange: ((folded: boolean) => void) | undefined;
+  collapsed: boolean | undefined;
+  defaultCollapsed: boolean;
+  onCollapsedChange: ((collapsed: boolean) => void) | undefined;
   remember: string | undefined;
   /** False where there's no column to fold. */
   keys: boolean;
@@ -16,10 +16,10 @@ const typing = (target: EventTarget | null): boolean =>
   target instanceof Element &&
   target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false])") !== null;
 
-export function useFolded({ folded, defaultFolded, onFoldedChange, remember, keys }: Options): boolean {
-  const [own, setOwn] = useState(defaultFolded);
-  const now = folded ?? own;
-  const latest = useLatest({ now, controlled: folded !== undefined, onFoldedChange, remember });
+export function useFolded({ collapsed, defaultCollapsed, onCollapsedChange, remember, keys }: Options): boolean {
+  const [own, setOwn] = useState(defaultCollapsed);
+  const now = collapsed ?? own;
+  const latest = useLatest({ now, controlled: collapsed !== undefined, onCollapsedChange, remember });
 
   useIsoLayoutEffect(() => {
     if (remember === undefined) return;
@@ -33,7 +33,7 @@ export function useFolded({ folded, defaultFolded, onFoldedChange, remember, key
       const chord = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey;
       if (!chord || event.key.toLowerCase() !== "b" || event.defaultPrevented || typing(event.target)) return;
       event.preventDefault();
-      const { now: was, controlled, onFoldedChange: tell, remember: key } = latest.current;
+      const { now: was, controlled, onCollapsedChange: tell, remember: key } = latest.current;
       if (!controlled) {
         setOwn(!was);
         if (key !== undefined) keep(key, !was);
@@ -46,8 +46,8 @@ export function useFolded({ folded, defaultFolded, onFoldedChange, remember, key
 
   // A folding driven from outside is remembered too.
   useEffect(() => {
-    if (folded !== undefined && remember !== undefined) keep(remember, folded);
-  }, [folded, remember]);
+    if (collapsed !== undefined && remember !== undefined) keep(remember, collapsed);
+  }, [collapsed, remember]);
 
   return now;
 }

@@ -25,7 +25,7 @@ export function Pagination({
   page,
   defaultPage,
   onPageChange,
-  hrefFor,
+  hrefOf,
   as,
   around = 1,
   compact = "auto",
@@ -62,9 +62,9 @@ export function Pagination({
       "aria-disabled": off ? true : undefined,
       "aria-current": kind === "anwyn-pages-page" && to === shown ? ("page" as const) : undefined,
     };
-    if (hrefFor)
+    if (hrefOf)
       return (
-        <Link {...shared} href={hrefFor(to)} onClick={(event: MouseEvent) => onLink(event, to)}>
+        <Link {...shared} href={hrefOf(to)} onClick={(event: MouseEvent) => onLink(event, to)}>
           {inside}
         </Link>
       );
@@ -74,9 +74,9 @@ export function Pagination({
       </button>
     );
   };
-  const field = { pages, as: Link, hrefFor, onLink };
+  const field = { pages, as: Link, hrefOf, onLink };
   const jump = (to: number): void => {
-    if (!hrefFor) go(to);
+    if (!hrefOf) go(to);
   };
 
   return (

@@ -3,7 +3,7 @@ import { place } from "./place";
 
 /** What the list takes from the button, so that a className there reaches it too. */
 const SHARED = [
-  "--anwyn-select-colour",
+  "--anwyn-select-color",
   "--anwyn-select-quiet",
   "--anwyn-select-bed",
   "--anwyn-select-paper",

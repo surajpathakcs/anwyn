@@ -13,7 +13,7 @@ describe("Button on the server", () => {
   });
   it("is a real link with an href, with nothing to announce", () => {
     const html = renderToString(
-      <Button href="/work" tone="soft">
+      <Button href="/work" variant="soft">
         Work
       </Button>,
     );

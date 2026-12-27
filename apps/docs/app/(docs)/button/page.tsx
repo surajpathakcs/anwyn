@@ -136,14 +136,14 @@ import "anwyn/button.css";`}</Code>
       </p>
       <Code>{`<ExpandButton icon={<HeartIcon />}>Like</ExpandButton>`}</Code>
 
-      <h3 className={h3}>Three tones</h3>
+      <h3 className={h3}>Three variants</h3>
       <Code>{`<Button>Publish</Button>
-<Button tone="soft">Preview</Button>
-<Button tone="plain">Cancel</Button>`}</Code>
+<Button variant="soft">Preview</Button>
+<Button variant="plain">Cancel</Button>`}</Code>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button>Publish</Button>
-        <Button tone="soft">Preview</Button>
-        <Button tone="plain">Cancel</Button>
+        <Button variant="soft">Preview</Button>
+        <Button variant="plain">Cancel</Button>
       </div>
 
       <h3 className={h3}>In a form</h3>
@@ -166,9 +166,9 @@ import Link from "next/link";
 import { Button, type LinkButtonProps } from "anwyn/button";
 
 export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...props} />;`}</Code>
-      <Code>{`<LinkButton href="/" tone="soft">All components</LinkButton>`}</Code>
+      <Code>{`<LinkButton href="/" variant="soft">All components</LinkButton>`}</Code>
       <div className="mt-6">
-        <LinkButton href="/" tone="soft">
+        <LinkButton href="/" variant="soft">
           All components
         </LinkButton>
       </div>
@@ -220,7 +220,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
             children: "Called when it's pressed. Return a promise and the button shows the work.",
           },
           {
-            name: "tone",
+            name: "variant",
             type: '"solid" | "soft" | "plain"',
             default: '"solid"',
             children: "How much it asks to be pressed.",
@@ -260,7 +260,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
       <VarsTable
         rows={[
           {
-            name: "--anwyn-button-colour",
+            name: "--anwyn-button-color",
             light: "#262421",
             dark: "#eae7df",
             children: "Its face. For soft and plain, also its words.",

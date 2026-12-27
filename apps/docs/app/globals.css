@@ -114,8 +114,8 @@ body {
 
 /* The site on the home page: its buttons take the colour of its look. */
 .composed :is(.anwyn-button, .anwyn-form-button) {
-  --anwyn-button-colour: var(--site-button);
-  --anwyn-form-colour: var(--site-button);
+  --anwyn-button-color: var(--site-button);
+  --anwyn-form-color: var(--site-button);
 }
 
 /* The home page's colour strip: every hue, at the one lightness it uses. */

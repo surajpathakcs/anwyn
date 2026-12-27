@@ -64,7 +64,7 @@ import "anwyn/video.css";
       <h3 className={h3}>In place</h3>
       <p className={p}>For a course or a long page, where the words around it matter too.</p>
       <InlineDemo />
-      <Code>{`<Video src="/film.mp4" poster="/film.jpg" title="Lesson 1" open="inline" />`}</Code>
+      <Code>{`<Video src="/film.mp4" poster="/film.jpg" title="Lesson 1" opens="inline" />`}</Code>
 
       <h3 className={h3}>Any shape</h3>
       <TallDemo />
@@ -91,7 +91,7 @@ import "anwyn/video.css";
           },
           { name: "ratio", type: "string", default: '"16 / 9"', children: "The shape of its place on the page." },
           {
-            name: "open",
+            name: "opens",
             type: '"grow" | "inline"',
             default: '"grow"',
             children: "Opens into the middle of the screen, or plays where it is.",

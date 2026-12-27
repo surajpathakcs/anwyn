@@ -87,7 +87,7 @@ function PlanCard({ plan, every, taken, isCurrent, isTrial, paysEvery, busy, onC
       <div className="mt-auto">
         <Button
           className="w-full"
-          tone={isSmall || isPaid || (!isCurrent && plan.id !== "team") ? "soft" : "solid"}
+          variant={isSmall || isPaid || (!isCurrent && plan.id !== "team") ? "soft" : "solid"}
           disabled={isSmall || isPaid || (busy !== null && busy !== plan.id)}
           status={busy === plan.id ? "busy" : "idle"}
           onClick={onChoose}

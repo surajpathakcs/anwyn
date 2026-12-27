@@ -31,7 +31,7 @@ const items: Question[] = [
   {
     id: "extras",
     title: "Anything else?",
-    many: true,
+    multiple: true,
     other: true,
     optional: true,
     options: [

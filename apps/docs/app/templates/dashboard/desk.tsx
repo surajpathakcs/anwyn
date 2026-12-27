@@ -111,7 +111,7 @@ export function Desk() {
             ))}
           </nav>
           <Tooltip content="Do anything" shortcut="Ctrl K" side="bottom">
-            <Button tone="soft" onClick={() => setMenu(true)}>
+            <Button variant="soft" onClick={() => setMenu(true)}>
               Search
             </Button>
           </Tooltip>

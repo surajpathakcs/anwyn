@@ -141,7 +141,7 @@ import "anwyn/editor.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-editor-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
+          { name: "--anwyn-editor-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
           { name: "--anwyn-editor-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and quotes." },
           { name: "--anwyn-editor-paper", light: "#fbfaf6", dark: "#262421", children: "Beneath it all." },
           { name: "--anwyn-editor-bed", light: "#262421 at 4%", dark: "#eae7df at 5%", children: "The field." },

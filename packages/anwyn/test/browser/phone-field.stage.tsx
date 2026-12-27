@@ -12,7 +12,7 @@ export function Stage({ dir }: { dir?: "rtl" }): ReactNode {
             label="Your phone number"
             name="phone"
             country="GB"
-            favourites={["GB", "NO"]}
+            favorites={["GB", "NO"]}
             hint="We only ring on the day"
             required
           />

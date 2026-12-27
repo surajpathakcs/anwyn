@@ -132,7 +132,7 @@ import "anwyn/selection.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-selection-colour", light: "#262421", dark: "#eae7df", children: "Toolbar, ring and tick." },
+          { name: "--anwyn-selection-color", light: "#262421", dark: "#eae7df", children: "Toolbar, ring and tick." },
           { name: "--anwyn-selection-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the toolbar." },
           {
             name: "--anwyn-selection-quiet",

@@ -21,7 +21,7 @@ export function PourButton({ children, ref, className, ...rest }: PourButtonProp
 
   return (
     // The ref is for a button or a link, whichever this is.
-    <Shell {...({ ...rest, ref: merged } as Action)} tone="plain" className={cx("anwyn-button-pour", className)}>
+    <Shell {...({ ...rest, ref: merged } as Action)} variant="plain" className={cx("anwyn-button-pour", className)}>
       <span className="anwyn-button-words">{children}</span>
       <span ref={face} className="anwyn-button-poured" aria-hidden="true">
         <span className="anwyn-button-words">{children}</span>

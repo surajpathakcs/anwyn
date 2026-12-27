@@ -10,7 +10,7 @@ import { useRemove } from "./use-remove";
 export function Badge({
   children,
   tone = "neutral",
-  look = "soft",
+  variant = "soft",
   dot = false,
   pulse = false,
   count,
@@ -36,7 +36,7 @@ export function Badge({
       className={cx("anwyn-badge", className)}
       data-anwyn-theme={theme}
       data-anwyn-tone={tone}
-      data-anwyn-look={look}
+      data-anwyn-look={variant}
     >
       {dot || pulse ? (
         <span className="anwyn-badge-dot" data-anwyn-pulse={pulse ? "" : undefined} aria-hidden="true" />

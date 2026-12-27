@@ -11,7 +11,7 @@
   :where(.anwyn-flow) {
     --anwyn-flow-height: 26rem;
     --anwyn-flow-width: 13rem;
-    --anwyn-flow-colour: #262421;
+    --anwyn-flow-color: #262421;
     --anwyn-flow-quiet: #6a665e;
     --anwyn-flow-ground: #f6f4ee;
     --anwyn-flow-dot: rgb(38 36 33 / 0.13);
@@ -23,7 +23,7 @@
     --anwyn-flow-failed: #a8452f;
 
     @variant anwyn-dark {
-      --anwyn-flow-colour: #eae7df;
+      --anwyn-flow-color: #eae7df;
       --anwyn-flow-quiet: #a19d94;
       --anwyn-flow-ground: #171613;
       --anwyn-flow-dot: rgb(234 231 223 / 0.12);
@@ -48,7 +48,7 @@
     border-radius: var(--anwyn-radius, 1rem);
     background: var(--anwyn-flow-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
-    color: var(--anwyn-flow-colour);
+    color: var(--anwyn-flow-color);
     font-size: 0.9375rem;
     line-height: 1.35;
   }
@@ -97,7 +97,7 @@
   animation: anwyn-flow-along 700ms linear infinite;
 }
 .anwyn-flow-lines > .anwyn-flow-loose {
-  stroke: var(--anwyn-flow-colour);
+  stroke: var(--anwyn-flow-color);
 }
 @keyframes anwyn-flow-along {
   to {
@@ -134,7 +134,7 @@
   z-index: 1;
 }
 .anwyn-flow :is(.anwyn-flow-step, button):focus-visible {
-  outline: 2px solid var(--anwyn-flow-colour);
+  outline: 2px solid var(--anwyn-flow-color);
   outline-offset: 2px;
 }
 .anwyn-flow[data-anwyn-joining] .anwyn-flow-step:not([data-anwyn-target]) {
@@ -145,7 +145,7 @@
 }
 @media (hover: hover) {
   .anwyn-flow-step[data-anwyn-target]:hover {
-    box-shadow: inset 0 0 0 1.5px var(--anwyn-flow-colour);
+    box-shadow: inset 0 0 0 1.5px var(--anwyn-flow-color);
   }
 }
 
@@ -285,7 +285,7 @@
 }
 @media (hover: hover) {
   .anwyn-flow-handle:hover::before {
-    border-color: var(--anwyn-flow-colour);
+    border-color: var(--anwyn-flow-color);
     scale: 1.35;
   }
   .anwyn-flow-step:hover .anwyn-flow-cross,
@@ -293,7 +293,7 @@
     opacity: 1;
   }
   .anwyn-flow :is(.anwyn-flow-cross, .anwyn-flow-cut):hover {
-    color: var(--anwyn-flow-colour);
+    color: var(--anwyn-flow-color);
   }
 }
 /* Without a mouse there's nothing to hover with, so a line's cross is always there. */

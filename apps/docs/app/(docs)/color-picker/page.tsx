@@ -48,8 +48,8 @@ import "anwyn/color-picker.css";
   onValueChange={setColour}
 />`}</Code>
       <p className={p}>
-        <C>onValueChange</C> is called while the colour is dragged or typed, and <C>onValueCommitted</C> once that is
-        done. Save in the second.
+        <C>onValueChange</C> is called while the colour is dragged or typed, and <C>onValueCommit</C> once that is done.
+        Save in the second.
       </p>
 
       <h3 className={h3}>As a field</h3>
@@ -91,7 +91,7 @@ import "anwyn/color-picker.css";
             children: "Called whenever it changes, also while it's dragged or typed.",
           },
           {
-            name: "onValueCommitted",
+            name: "onValueCommit",
             type: "(value: string) => void",
             optional: true,
             children: "Called once it's let go, or the typing is done.",

@@ -35,7 +35,7 @@ export interface SundialProps extends Omit<ComponentPropsWithRef<"figure">, "chi
   /** Language and region for times, such as "en-GB". Default: the visitor's. */
   locale?: string;
   /** 12 or 24 hour times. Default: the locale's. */
-  hourCycle?: "h12" | "h23";
+  hour12?: boolean;
   /** The line under the dial. true: the built-in one; false: none; or a function that gets the moment. Default true. */
   caption?: boolean | ((moment: SundialMoment) => ReactNode);
   /** Which palette the stone uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

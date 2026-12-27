@@ -80,7 +80,7 @@ export function Team({ people, onChange, onInvited }: TeamProps) {
                   options={choices}
                   onValueChange={(role) => void setRole(person, role as Role)}
                 />
-                <Button tone="plain" onClick={() => void remove(person)}>
+                <Button variant="plain" onClick={() => void remove(person)}>
                   Remove<span className="sr-only"> {person.name}</span>
                 </Button>
               </div>

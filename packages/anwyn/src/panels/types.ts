@@ -26,6 +26,6 @@ export interface PanelsProps extends Omit<ComponentPropsWithRef<"div">, "childre
   defaultValue?: string;
   /** Called with a panel's id when it opens. */
   onValueChange?: (id: string) => void;
-  /** What opens a panel: a mouse resting on it for 80 milliseconds, or only a press. A press always does. Default "point". */
-  openOn?: "point" | "press";
+  /** What opens a panel: a mouse resting on it for 80 milliseconds, or only a press. A press always does. Default "hover". */
+  openOn?: "hover" | "press";
 }

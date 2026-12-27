@@ -209,7 +209,7 @@ function Finds(): ReactNode {
 function Places(): ReactNode {
   const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
   return (
-    <Sortable label="Places" items={items} onChange={setItems} keyOf={String} nameOf={String} removable>
+    <Sortable label="Places" items={items} onItemsChange={setItems} keyOf={String} nameOf={String} removable>
       {(place) => place}
     </Sortable>
   );

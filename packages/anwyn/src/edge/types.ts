@@ -23,7 +23,7 @@ export interface EdgeProps extends Omit<HTMLAttributes<HTMLDivElement>, "childre
    */
   when?: EdgeWhen;
   /** The colour of the light. Any CSS colour. Each kind has its own. */
-  colour?: string;
+  color?: string;
   /** How wide the lit edge is, in whole px. Default 2. */
   width?: number;
   /** How fast it goes. Default 1: a glint runs 240 px in a second, whatever it runs round. */

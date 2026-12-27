@@ -15,7 +15,7 @@ export function Stage(): ReactNode {
       <Board
         label="Jobs"
         columns={columns}
-        onChange={setColumns}
+        onColumnsChange={setColumns}
         onWrite={write}
         onOpen={setOpened}
         keyOf={String}

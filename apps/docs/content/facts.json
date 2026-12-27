@@ -4,8 +4,8 @@
   "tests": {
     "logic": 904,
     "server": 166,
-    "page": 782,
-    "browser": 516
+    "page": 785,
+    "browser": 517
   },
   "pieces": {
     "accordion": {
@@ -97,7 +97,7 @@
       "tests": 11
     },
     "confirm": {
-      "size": 5456,
+      "size": 5455,
       "tests": 17
     },
     "copy": {
@@ -117,12 +117,12 @@
       "tests": 62
     },
     "data-table": {
-      "size": 15309,
-      "tests": 26
+      "size": 15366,
+      "tests": 28
     },
     "date-picker": {
-      "size": 16290,
-      "tests": 39
+      "size": 16291,
+      "tests": 40
     },
     "develop": {
       "size": 10259,
@@ -173,8 +173,8 @@
       "tests": 17
     },
     "form": {
-      "size": 8356,
-      "tests": 25
+      "size": 8508,
+      "tests": 26
     },
     "frames": {
       "size": 6894,

@@ -112,7 +112,7 @@ export function Questions({
       input.focus();
       const own = "anwynOwn" in input.dataset;
       if (own) field.current?.querySelector<HTMLInputElement>("[data-anwyn-words]")?.focus();
-      if (item.many ? !own || !input.checked : !input.checked) input.click();
+      if (item.multiple ? !own || !input.checked : !input.checked) input.click();
     }
   };
 

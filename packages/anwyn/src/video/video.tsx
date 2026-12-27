@@ -36,7 +36,7 @@ export function Video({
   poster,
   duration = 0,
   ratio = "16 / 9",
-  open = "grow",
+  opens = "grow",
   chapters,
   captions,
   previews = true,
@@ -54,7 +54,7 @@ export function Video({
   const [phase, setPhase] = useState<Phase | "cold">("cold");
   const still = useRef<HTMLButtonElement>(null);
   const kept = useRef<HTMLCanvasElement>(null);
-  const inline = open === "inline";
+  const inline = opens === "inline";
 
   const warm = (): void => {
     if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;

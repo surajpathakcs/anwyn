@@ -42,11 +42,11 @@ export interface SidebarProps extends Omit<ComponentPropsWithRef<"div">, "childr
   /** At the foot, such as the account. Put its picture first: the rest is clipped when folded. */
   end?: ReactNode;
   /** Whether the column is folded to its icons. */
-  folded?: boolean;
+  collapsed?: boolean;
   /** Whether it starts folded. Default false. */
-  defaultFolded?: boolean;
+  defaultCollapsed?: boolean;
   /** Called when Ctrl or Cmd with B folds or unfolds it. */
-  onFoldedChange?: (folded: boolean) => void;
+  onCollapsedChange?: (folded: boolean) => void;
   /** A localStorage key to keep the folding under. */
   remember?: string;
   /** Whether the drawer is open, on a phone. */

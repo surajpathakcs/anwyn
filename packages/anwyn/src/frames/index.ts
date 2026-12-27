@@ -2,4 +2,4 @@
 
 export { Phone, Tablet } from "./device";
 export { Browser } from "./browser";
-export type { BrowserProps, FrameColour, FrameLabels, FrameProps, FrameSource, PhoneProps, TabletProps } from "./types";
+export type { BrowserProps, FrameColor, FrameLabels, FrameProps, FrameSource, PhoneProps, TabletProps } from "./types";

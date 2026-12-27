@@ -17,7 +17,7 @@
     --anwyn-pie-5: #c0563a;
     --anwyn-pie-6: #7d5aa6;
     --anwyn-pie-other: #a5a199;
-    --anwyn-pie-colour: #262421;
+    --anwyn-pie-color: #262421;
     --anwyn-pie-quiet: #6a665e;
     --anwyn-pie-line: rgb(38 36 33 / 0.1);
     --anwyn-pie-size: 13rem;
@@ -30,7 +30,7 @@
       --anwyn-pie-5: #cc664a;
       --anwyn-pie-6: #9273c4;
       --anwyn-pie-other: #77736b;
-      --anwyn-pie-colour: #eae7df;
+      --anwyn-pie-color: #eae7df;
       --anwyn-pie-quiet: #a19d94;
       --anwyn-pie-line: rgb(234 231 223 / 0.13);
     }
@@ -41,7 +41,7 @@
     display: flex;
     margin: 0;
     min-width: 0;
-    color: var(--anwyn-pie-colour);
+    color: var(--anwyn-pie-color);
     font-size: 0.9375rem;
     line-height: 1.4;
   }

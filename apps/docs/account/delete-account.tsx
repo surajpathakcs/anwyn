@@ -42,7 +42,7 @@ export function DeleteAccount() {
 
   return (
     <>
-      <Button tone="soft" onClick={start}>
+      <Button variant="soft" onClick={start}>
         Delete my account
       </Button>
       <Dialog

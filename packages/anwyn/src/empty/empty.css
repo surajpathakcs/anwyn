@@ -2,14 +2,14 @@
 
 @layer base {
   :where(.anwyn-empty) {
-    --anwyn-empty-colour: #262421;
+    --anwyn-empty-color: #262421;
     --anwyn-empty-muted: #67635a;
     --anwyn-empty-ink: #8d887c;
     --anwyn-empty-card: #fbfaf6;
     --anwyn-empty-accent: #5d8a69;
 
     @variant anwyn-dark {
-      --anwyn-empty-colour: #eae7df;
+      --anwyn-empty-color: #eae7df;
       --anwyn-empty-muted: #a7a296;
       --anwyn-empty-ink: #827e73;
       --anwyn-empty-card: #252421;
@@ -26,7 +26,7 @@
     justify-content: center;
     gap: 1rem;
     padding: 2rem 1.25rem;
-    color: var(--anwyn-empty-colour);
+    color: var(--anwyn-empty-color);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -39,7 +39,7 @@
     padding: 0 1.25rem;
     border: 0;
     border-radius: 100vmax;
-    background: var(--anwyn-empty-fill, var(--anwyn-brand, var(--anwyn-empty-colour)));
+    background: var(--anwyn-empty-fill, var(--anwyn-brand, var(--anwyn-empty-color)));
     color: var(--anwyn-brand-ink, var(--anwyn-empty-card));
     font: inherit;
     font-size: 0.875rem;

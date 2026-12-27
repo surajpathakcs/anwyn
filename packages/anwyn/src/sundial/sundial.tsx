@@ -40,7 +40,7 @@ export function Sundial({
   place,
   time,
   locale,
-  hourCycle,
+  hour12,
   caption = true,
   theme = "auto",
   label,
@@ -73,7 +73,7 @@ export function Sundial({
       warnOnce("sundial-zone", `Sundial: unknown time zone "${timeZone}"; using mean solar time for the longitude.`);
     return z;
   }, [timeZone, lon]);
-  const fmt = useMemo(() => makeFormats(locale, hourCycle), [locale, hourCycle]);
+  const fmt = useMemo(() => makeFormats(locale, hour12), [locale, hour12]);
   const fixedMs = time === undefined ? NaN : +time;
   const fixed = Number.isFinite(fixedMs) ? fixedMs : null;
 

@@ -125,7 +125,7 @@ import "anwyn/dock.css";
           { name: "--anwyn-dock-pill", light: "#f6f6f8 at 78%", dark: "#2c2c30 at 78%", children: "The name's glass." },
           { name: "--anwyn-dock-ink", light: "#1d1d1f", dark: "#f5f5f7", children: "The name." },
           {
-            name: "--anwyn-dock-colour",
+            name: "--anwyn-dock-color",
             light: "#1d1d1f",
             dark: "#f5f5f7",
             children: "The dot, the line between groups and the focus ring.",

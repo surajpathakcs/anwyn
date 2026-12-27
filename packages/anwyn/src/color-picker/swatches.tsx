@@ -6,7 +6,7 @@ import type { ColorPickerLabels, ColorPickerProps } from "./types";
 import type { ColourState } from "./use-colour";
 
 interface Ready {
-  colour: Hsva;
+  color: Hsva;
   label: string;
   /** The same for the same colour, however it's spelt. */
   key: string;
@@ -31,7 +31,7 @@ export function useReady(
         }
         const colour = alpha ? read : { ...read, a: 1 };
         return {
-          colour,
+          color: colour,
           key: keyOf(colour),
           label: typeof one === "string" ? name(toOklch(toRgb(colour))) : one.label,
         };
@@ -65,12 +65,12 @@ export function Swatches({ ready, state, label, disabled }: SwatchesProps): Reac
     if (from < 0 || (by === 0 && event.key !== "Home" && event.key !== "End")) return;
     event.preventDefault();
     all[to].focus();
-    state.choose(ready[to].colour);
+    state.choose(ready[to].color);
   };
 
   return (
     <div className="anwyn-color-swatches" role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
-      {ready.map(({ colour, label: name }, i) => (
+      {ready.map(({ color, label: name }, i) => (
         <button
           key={i}
           type="button"
@@ -79,11 +79,11 @@ export function Swatches({ ready, state, label, disabled }: SwatchesProps): Reac
           aria-label={name}
           title={name}
           className="anwyn-color-swatch"
-          data-anwyn-ink={inkOn(colour)}
+          data-anwyn-ink={inkOn(color)}
           disabled={disabled}
           tabIndex={i === Math.max(0, chosen) ? 0 : -1}
-          style={{ "--anwyn-color-own": write(colour, "rgb") } as CSSProperties}
-          onClick={() => state.choose(colour)}
+          style={{ "--anwyn-color-own": write(color, "rgb") } as CSSProperties}
+          onClick={() => state.choose(color)}
         >
           <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
             <path d="m4 8.5 2.75 2.75L12 5.5" pathLength={1} />

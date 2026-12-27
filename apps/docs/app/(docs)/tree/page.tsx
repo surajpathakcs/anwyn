@@ -99,7 +99,7 @@ import "anwyn/tree.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tree-colour", light: "#262421", dark: "#eae7df", children: "Words and the current line." },
+          { name: "--anwyn-tree-color", light: "#262421", dark: "#eae7df", children: "Words and the current line." },
           { name: "--anwyn-tree-quiet", light: "#6a665e", dark: "#a19d94", children: "Icons and notes." },
           { name: "--anwyn-tree-bed", light: "#262421 at 8.5%", dark: "#eae7df at 11%", children: "The chosen row." },
           { name: "--anwyn-tree-hover", light: "#262421 at 4.5%", dark: "#eae7df at 6%", children: "Under the mouse." },

@@ -14,14 +14,14 @@
 
 @layer base {
   :where(.anwyn-tabs) {
-    --anwyn-tabs-colour: #262421;
+    --anwyn-tabs-color: #262421;
     --anwyn-tabs-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-tabs-quiet: #6a665e;
     --anwyn-tabs-bed: rgb(38 36 33 / 0.065);
     --anwyn-tabs-gap: 1.5rem;
 
     @variant anwyn-dark {
-      --anwyn-tabs-colour: #eae7df;
+      --anwyn-tabs-color: #eae7df;
       --anwyn-tabs-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-tabs-quiet: #a19d94;
       --anwyn-tabs-bed: rgb(234 231 223 / 0.09);
@@ -112,10 +112,10 @@
   transition: color 160ms ease;
 }
 .anwyn-tabs-list > button:hover {
-  color: var(--anwyn-tabs-colour);
+  color: var(--anwyn-tabs-color);
 }
 .anwyn-tabs-list > button:focus-visible {
-  outline: 2px solid var(--anwyn-tabs-colour);
+  outline: 2px solid var(--anwyn-tabs-color);
   outline-offset: -4px;
 }
 .anwyn-tabs-list > button[aria-selected="true"]:focus-visible {
@@ -124,7 +124,7 @@
 }
 /* Before its place is known (and without scripts), the chosen tab marks itself. */
 .anwyn-tabs-list:not([data-anwyn-placed]) > button[aria-selected="true"] {
-  background: var(--anwyn-tabs-fill, var(--anwyn-brand, var(--anwyn-tabs-colour)));
+  background: var(--anwyn-tabs-fill, var(--anwyn-brand, var(--anwyn-tabs-color)));
   color: var(--anwyn-tabs-ink);
 }
 
@@ -132,7 +132,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   display: flex;
-  background: var(--anwyn-tabs-fill, var(--anwyn-brand, var(--anwyn-tabs-colour)));
+  background: var(--anwyn-tabs-fill, var(--anwyn-brand, var(--anwyn-tabs-color)));
   color: var(--anwyn-tabs-ink);
   clip-path: inset(
     3px calc(var(--anwyn-tabs-right) + 3px) 3px calc(var(--anwyn-tabs-left) + 3px) round
@@ -158,8 +158,8 @@
 }
 .anwyn-tabs[data-anwyn-mark="line"] > .anwyn-tabs-list > button[aria-selected="true"] {
   background: none;
-  color: var(--anwyn-tabs-colour);
-  outline-color: var(--anwyn-tabs-colour);
+  color: var(--anwyn-tabs-color);
+  outline-color: var(--anwyn-tabs-color);
 }
 .anwyn-tabs[data-anwyn-mark="line"] .anwyn-tabs-mark {
   gap: 1.75em;
@@ -183,7 +183,7 @@
     visibility 0s;
 }
 .anwyn-tabs-panels > [role="tabpanel"]:focus-visible {
-  outline: 2px solid var(--anwyn-tabs-colour);
+  outline: 2px solid var(--anwyn-tabs-color);
   outline-offset: 4px;
 }
 .anwyn-tabs-panels > [data-side] {

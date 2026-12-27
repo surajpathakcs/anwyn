@@ -107,7 +107,7 @@ export function Join() {
   };
 
   const home = (
-    <Button href={session ? inside : base} tone="soft">
+    <Button href={session ? inside : base} variant="soft">
       {session ? "Go to your account" : `Go to ${product.name}`}
     </Button>
   );

@@ -37,7 +37,7 @@ export default function Page() {
       >
         <div className="mt-auto flex flex-wrap items-end justify-between gap-6 pt-10">
           <p className="max-w-64 text-pretty">Six rooms above a loch, and nothing at all to do.</p>
-          <LiquidButton href="#usage" className="text-lg [--anwyn-button-colour:#f7ead6] [--anwyn-button-ink:#5c2212]">
+          <LiquidButton href="#usage" className="text-lg [--anwyn-button-color:#f7ead6] [--anwyn-button-ink:#5c2212]">
             Come on in
           </LiquidButton>
         </div>

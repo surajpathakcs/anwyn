@@ -2,11 +2,11 @@
 
 @layer base {
   :where(.anwyn-marquee) {
-    --anwyn-marquee-colour: #262421;
+    --anwyn-marquee-color: #262421;
     --anwyn-marquee-ink: #fbfaf6;
 
     @variant anwyn-dark {
-      --anwyn-marquee-colour: #eae7df;
+      --anwyn-marquee-color: #eae7df;
       --anwyn-marquee-ink: #1b1a17;
     }
   }
@@ -125,7 +125,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-marquee-colour);
+  background: var(--anwyn-marquee-color);
   color: var(--anwyn-marquee-ink);
   opacity: 0;
   cursor: pointer;
@@ -143,7 +143,7 @@
   transition-duration: 220ms;
 }
 .anwyn-marquee-pause:focus-visible {
-  outline: 2px solid var(--anwyn-marquee-colour);
+  outline: 2px solid var(--anwyn-marquee-color);
   outline-offset: 3px;
 }
 /* With no hover there's nothing to bring it out, so it's always there: under the band, clear of the words. */

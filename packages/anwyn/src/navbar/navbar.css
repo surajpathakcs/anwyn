@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-navbar) {
-    --anwyn-navbar-colour: #262421;
+    --anwyn-navbar-color: #262421;
     --anwyn-navbar-ink: #fbfaf6;
     --anwyn-navbar-quiet: #6a665e;
     --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
@@ -12,7 +12,7 @@
     --anwyn-navbar-sheet: #fefdfa;
 
     @variant anwyn-dark {
-      --anwyn-navbar-colour: #eae7df;
+      --anwyn-navbar-color: #eae7df;
       --anwyn-navbar-ink: #1b1a17;
       --anwyn-navbar-quiet: #a19d94;
       --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
@@ -28,7 +28,7 @@
     position: relative;
     z-index: 20;
     margin: 0;
-    color: var(--anwyn-navbar-colour);
+    color: var(--anwyn-navbar-color);
     font-size: 0.9375rem;
   }
   .anwyn-navbar[data-anwyn-sticky] {
@@ -143,10 +143,10 @@
   transition: color 160ms ease;
 }
 .anwyn-navbar-entry:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"]) {
-  color: var(--anwyn-navbar-colour);
+  color: var(--anwyn-navbar-color);
 }
 .anwyn-navbar :is(a, button):focus-visible {
-  outline: 2px solid var(--anwyn-navbar-colour);
+  outline: 2px solid var(--anwyn-navbar-color);
   outline-offset: -2px;
 }
 .anwyn-navbar[data-anwyn-pointed] :is(a, button):focus {

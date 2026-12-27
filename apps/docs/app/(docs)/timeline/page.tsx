@@ -106,7 +106,7 @@ import "anwyn/timeline.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-timeline-colour",
+            name: "--anwyn-timeline-color",
             light: "#262421",
             dark: "#eae7df",
             children: "The ink and current title.",

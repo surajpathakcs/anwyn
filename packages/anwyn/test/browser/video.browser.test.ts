@@ -172,7 +172,7 @@ describe("video in a real browser", () => {
   });
 
   it("plays in place, at 360 px, without a sideways scroll", async () => {
-    const { page, errors } = await open({ open: "inline" }, { width: 328, reducedMotion: true });
+    const { page, errors } = await open({ opens: "inline" }, { width: 328, reducedMotion: true });
     await press(page);
     assert.equal(await page.locator("dialog").count(), 0);
     const [bar, frame] = await Promise.all([".anwyn-video-bar", ".anwyn-video-frame"].map((of) => box(page, of)));

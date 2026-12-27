@@ -85,7 +85,7 @@ import "anwyn/menu.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-menu-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-menu-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-menu-paper", light: "#fdfcfa", dark: "#2a2926", children: "The menu." },
           { name: "--anwyn-menu-quiet", light: "#6a665e", dark: "#a19d94", children: "Shortcuts and headings." },
           { name: "--anwyn-menu-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The highlight." },

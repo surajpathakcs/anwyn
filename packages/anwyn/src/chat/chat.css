@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-chat, .anwyn-chat-composer) {
-    --anwyn-chat-colour: #262421;
+    --anwyn-chat-color: #262421;
     --anwyn-chat-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-chat-quiet: #6a665e;
     --anwyn-chat-bed: rgb(38 36 33 / 0.065);
@@ -18,7 +18,7 @@
     --anwyn-chat-radius: calc(var(--anwyn-radius, 0.75em) * 2);
 
     @variant anwyn-dark {
-      --anwyn-chat-colour: #eae7df;
+      --anwyn-chat-color: #eae7df;
       --anwyn-chat-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-chat-quiet: #a19d94;
       --anwyn-chat-bed: rgb(234 231 223 / 0.09);
@@ -33,7 +33,7 @@
     min-width: 0;
     font-size: 1rem;
     line-height: 1.5;
-    color: var(--anwyn-chat-colour);
+    color: var(--anwyn-chat-color);
   }
   .anwyn-chat {
     position: relative;
@@ -155,7 +155,7 @@
   border: 0;
   border-radius: 99em;
   background: var(--anwyn-chat-bed);
-  color: var(--anwyn-chat-colour);
+  color: var(--anwyn-chat-color);
   font: inherit;
   cursor: pointer;
 }
@@ -171,7 +171,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-colour)));
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-color)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;
@@ -218,7 +218,7 @@
   transition: box-shadow 200ms ease;
 }
 .anwyn-chat-box:has(> textarea:focus-visible) {
-  box-shadow: inset 0 0 0 2px var(--anwyn-chat-colour);
+  box-shadow: inset 0 0 0 2px var(--anwyn-chat-color);
 }
 .anwyn-chat-box > textarea {
   display: block;
@@ -262,7 +262,7 @@
   border: 0;
   /* The box's radius less its padding. */
   border-radius: calc(var(--anwyn-chat-radius) - 0.5em);
-  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-colour)));
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-color)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;

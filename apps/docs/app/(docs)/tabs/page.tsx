@@ -101,7 +101,7 @@ import "anwyn/tabs.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tabs-colour", light: "#262421", dark: "#eae7df", children: "The mark." },
+          { name: "--anwyn-tabs-color", light: "#262421", dark: "#eae7df", children: "The mark." },
           { name: "--anwyn-tabs-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
           { name: "--anwyn-tabs-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
           { name: "--anwyn-tabs-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },

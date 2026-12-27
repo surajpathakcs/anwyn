@@ -53,7 +53,7 @@ export function Stage({ picker, field, dir, strict }: StageProps): ReactNode {
           swatches={swatches}
           against="#ffffff"
           onValueChange={setValue}
-          onValueCommitted={(next) => setKept((all) => [...all, next])}
+          onValueCommit={(next) => setKept((all) => [...all, next])}
           {...picker}
         />
       </div>

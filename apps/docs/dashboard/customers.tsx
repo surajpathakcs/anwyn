@@ -62,7 +62,7 @@ export function Customers() {
         selectable
         actions={(ids, clear) => (
           <Button
-            tone="soft"
+            variant="soft"
             onClick={async () => {
               const count = await sendReminders(ids);
               toast.done(count === 1 ? "Reminder sent" : `${String(count)} reminders sent`);

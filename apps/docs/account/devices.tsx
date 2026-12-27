@@ -95,7 +95,7 @@ export function Devices() {
               </p>
             </div>
             {device.isThis ? null : (
-              <Button tone="plain" onClick={() => signOut(device.id, `${device.name} is signed out`)}>
+              <Button variant="plain" onClick={() => signOut(device.id, `${device.name} is signed out`)}>
                 Sign out<span className="sr-only"> {device.name}</span>
               </Button>
             )}
@@ -103,7 +103,7 @@ export function Devices() {
         )}
       </SoftList>
       {others > 1 ? (
-        <Button tone="soft" className="mt-6" onClick={() => signOut("others", "Only this one is signed in now")}>
+        <Button variant="soft" className="mt-6" onClick={() => signOut("others", "Only this one is signed in now")}>
           Sign out all the others
         </Button>
       ) : null}

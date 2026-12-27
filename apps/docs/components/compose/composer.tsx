@@ -150,7 +150,7 @@ export function Composer() {
             className="mt-3"
             label="Parts of the site"
             items={parts}
-            onChange={setParts}
+            onItemsChange={setParts}
             keyOf={(part) => part}
             nameOf={nameOf}
             removable

@@ -15,7 +15,7 @@ export interface Added {
 
 /** The files and their uploads. `say` is told what a screen reader should hear. */
 export function useQueue(
-  props: Pick<UploadProps, "onUpload" | "onChange" | "accept" | "maxSize" | "maxFiles" | "multiple">,
+  props: Pick<UploadProps, "onUpload" | "onItemsChange" | "accept" | "maxSize" | "maxFiles" | "multiple">,
   say: (entry: Entry) => void,
 ) {
   const [entries, setEntries] = useState<readonly Entry[]>([]);
@@ -31,7 +31,7 @@ export function useQueue(
   const commit = (next: readonly Entry[]): void => {
     now.current = next;
     setEntries(next);
-    latest.current.props.onChange?.(held(next));
+    latest.current.props.onItemsChange?.(held(next));
   };
   const patch = (id: string, change: Partial<Pick<UploadItem, "status" | "progress">>): void => {
     commit(

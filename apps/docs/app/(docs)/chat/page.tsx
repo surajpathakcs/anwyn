@@ -76,7 +76,7 @@ import "anwyn/chat.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-chat-colour", light: "#262421", dark: "#eae7df", children: "Words and buttons." },
+          { name: "--anwyn-chat-color", light: "#262421", dark: "#eae7df", children: "Words and buttons." },
           { name: "--anwyn-chat-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Icons on buttons." },
           { name: "--anwyn-chat-quiet", light: "#6a665e", dark: "#a19d94", children: "Placeholder and dots." },
           { name: "--anwyn-chat-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and bubble." },

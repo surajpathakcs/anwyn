@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-trace) {
-    --anwyn-trace-colour: #262421;
+    --anwyn-trace-color: #262421;
     --anwyn-trace-quiet: #6a665e;
     --anwyn-trace-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-trace-bed: rgb(38 36 33 / 0.065);
@@ -18,7 +18,7 @@
     --anwyn-trace-error: #a8452f;
 
     @variant anwyn-dark {
-      --anwyn-trace-colour: #eae7df;
+      --anwyn-trace-color: #eae7df;
       --anwyn-trace-quiet: #a19d94;
       --anwyn-trace-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-trace-bed: rgb(234 231 223 / 0.09);
@@ -35,7 +35,7 @@
     max-width: 100%;
     font-size: 0.9375rem;
     line-height: 1.5;
-    color: var(--anwyn-trace-colour);
+    color: var(--anwyn-trace-color);
   }
 }
 .anwyn-trace {
@@ -68,15 +68,15 @@
   transition: color 160ms ease;
 }
 .anwyn-trace-line[aria-expanded="true"] {
-  color: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-color);
 }
 @media (hover: hover) {
   .anwyn-trace-line:hover {
-    color: var(--anwyn-trace-colour);
+    color: var(--anwyn-trace-color);
   }
 }
 .anwyn-trace :is(button, summary):focus-visible {
-  outline: 2px solid var(--anwyn-trace-colour);
+  outline: 2px solid var(--anwyn-trace-color);
   outline-offset: 2px;
 }
 .anwyn-trace-roll {
@@ -172,7 +172,7 @@
   fill: currentColor;
 }
 .anwyn-trace-mark[data-state="running"] {
-  color: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-color);
 }
 .anwyn-trace-mark[data-state="running"] > circle {
   animation: anwyn-trace-breathe 1800ms ease-in-out infinite;
@@ -308,7 +308,7 @@
   display: none;
 }
 .anwyn-trace-input > summary:hover {
-  color: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-color);
 }
 .anwyn-trace-input > summary > span {
   overflow: hidden;
@@ -339,7 +339,7 @@
 }
 .anwyn-trace-input dd {
   margin: 0;
-  color: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-color);
   white-space: pre-wrap;
 }
 
@@ -358,14 +358,14 @@
   border: 0;
   border-radius: 99em;
   background: var(--anwyn-trace-bed);
-  color: var(--anwyn-trace-colour);
+  color: var(--anwyn-trace-color);
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
   transition: opacity 180ms ease;
 }
 .anwyn-trace-ask > button[data-anwyn-main] {
-  background: var(--anwyn-trace-fill, var(--anwyn-brand, var(--anwyn-trace-colour)));
+  background: var(--anwyn-trace-fill, var(--anwyn-brand, var(--anwyn-trace-color)));
   color: var(--anwyn-trace-ink);
 }
 .anwyn-trace-ask > button[aria-disabled="true"] {

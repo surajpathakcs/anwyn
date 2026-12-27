@@ -14,7 +14,7 @@ import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { createDrag, type Drag } from "./drag";
 import { cardOf, createFlights, type Flights } from "./flight";
 import { find, moved, step, type Place } from "./landing";
-import type { BoardProps, BoardWords } from "./types";
+import type { BoardProps, BoardLabels } from "./types";
 
 /** Things on a card that keep their own presses. */
 const OWN = "a, button, input, textarea, select, label, summary, audio, video, [contenteditable], [role=button]";
@@ -35,8 +35,8 @@ export interface CardHandlers {
 }
 
 export function useBoard<T>(
-  props: Pick<BoardProps<T>, "columns" | "onChange" | "onOpen" | "nameOf"> & { keyOf: (card: T) => string },
-  say: Required<BoardWords>,
+  props: Pick<BoardProps<T>, "columns" | "onColumnsChange" | "onOpen" | "nameOf"> & { keyOf: (card: T) => string },
+  say: Required<BoardLabels>,
   track: RefObject<HTMLDivElement | null>,
   layer: RefObject<HTMLDivElement | null>,
 ) {
@@ -85,11 +85,11 @@ export function useBoard<T>(
 
   /** Asks for the card to be put at `to`. False when the board stays as it was. */
   const put = (key: string, to: Place): boolean => {
-    const { columns, onChange, keyOf } = latest.current;
+    const { columns, onColumnsChange, keyOf } = latest.current;
     const from = find(columns, key, keyOf);
     if (!from || (from.column === to.column && from.index === to.index)) return true;
     flushSync(() =>
-      onChange(moved(columns, from, to), {
+      onColumnsChange(moved(columns, from, to), {
         card: key,
         from: columns[from.column].id,
         to: columns[to.column].id,

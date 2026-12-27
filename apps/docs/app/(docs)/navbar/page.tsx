@@ -82,7 +82,7 @@ import "anwyn/navbar.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-navbar-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-navbar-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-navbar-quiet", light: "#6a665e", dark: "#a19d94", children: "Links at rest." },
           { name: "--anwyn-navbar-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The mark." },
           { name: "--anwyn-navbar-line", light: "#262421 at 10%", dark: "#eae7df at 12%", children: "Hairlines." },

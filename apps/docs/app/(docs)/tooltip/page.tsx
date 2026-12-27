@@ -99,9 +99,9 @@ import "anwyn/tooltip.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tooltip-colour", light: "#262421", dark: "#eae7df", children: "The pill." },
+          { name: "--anwyn-tooltip-color", light: "#262421", dark: "#eae7df", children: "The pill." },
           { name: "--anwyn-tooltip-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Its words." },
-          { name: "--anwyn-preview-colour", light: "#262421", dark: "#eae7df", children: "The card's title." },
+          { name: "--anwyn-preview-color", light: "#262421", dark: "#eae7df", children: "The card's title." },
           { name: "--anwyn-preview-quiet", light: "#6a665e", dark: "#a19d94", children: "Its other lines." },
           { name: "--anwyn-preview-paper", light: "#fdfcfa", dark: "#2a2926", children: "The card." },
         ]}

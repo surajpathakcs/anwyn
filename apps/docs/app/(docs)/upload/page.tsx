@@ -53,7 +53,7 @@ import "anwyn/upload.css";
           { name: "multiple", type: "boolean", default: "true", children: "When false, a new file replaces the old." },
           { name: "maxSize", type: "number", optional: true, children: "In bytes, per file." },
           { name: "maxFiles", type: "number", optional: true, children: "How many it holds." },
-          { name: "onChange", type: "(items) => void", optional: true, children: "The files and their progress." },
+          { name: "onItemsChange", type: "(items) => void", optional: true, children: "The files and their progress." },
           { name: "name", type: "string", optional: true, children: "So the files go with a form." },
           { name: "labels", type: "Partial<UploadLabels>", optional: true, children: "Its other words." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
@@ -65,7 +65,7 @@ import "anwyn/upload.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-upload-colour",
+            name: "--anwyn-upload-color",
             light: "#1d1d1f",
             dark: "#f5f5f7",
             children: "Words, the ring and the lit edge.",

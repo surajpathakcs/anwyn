@@ -3,7 +3,7 @@ import type { Theme } from "../internal/media";
 import type { Key } from "../internal/key";
 
 /** What it says, for translating. Each one you leave out keeps its default. */
-export interface SortableWords {
+export interface SortableLabels {
   /** The handle's name. Default "Move Skye". */
   move?: (name: string) => string;
   /** The remove button's name. Default "Remove Skye". */
@@ -24,7 +24,7 @@ export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "ch
   /** The items, in order. Change the order yourself, to sort by name say, and they glide to their new places. */
   items: readonly T[];
   /** Called with the new list when something is moved, removed or brought back. */
-  onChange: (items: T[]) => void;
+  onItemsChange: (items: T[]) => void;
   /** A stable, unique key for an item. Text or a number; it comes back as text. */
   keyOf: (item: T) => Key;
   /** An item's name, for screen readers and for the undo message. */
@@ -37,7 +37,7 @@ export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "ch
   removable?: boolean;
   /** Shown in the list's place when nothing is left in it. */
   empty?: ReactNode;
-  words?: SortableWords;
+  labels?: SortableLabels;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -63,7 +63,7 @@ describe("panels in a real browser", () => {
 
   async function open(
     width: number,
-    { reducedMotion, ...props }: { reducedMotion?: boolean; openOn?: "point" | "press" } = {},
+    { reducedMotion, ...props }: { reducedMotion?: boolean; openOn?: "hover" | "press" } = {},
   ): Promise<{ page: Page; errors: () => string[] }> {
     const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
     const errors = watchErrors(page);

@@ -28,7 +28,7 @@ describe("Button", () => {
   it("passes className, style, rest props and ref to the button", () => {
     const ref = createRef<HTMLButtonElement>();
     render(
-      <Button ref={ref} className="c" style={{ color: "red" }} data-x="1" tone="plain" theme="dark">
+      <Button ref={ref} className="c" style={{ color: "red" }} data-x="1" variant="plain" theme="dark">
         Save
       </Button>,
     );

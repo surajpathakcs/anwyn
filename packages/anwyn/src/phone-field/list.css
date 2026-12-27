@@ -15,7 +15,7 @@
   outline: none;
   border-radius: var(--anwyn-phone-radius);
   background: var(--anwyn-phone-paper);
-  color: var(--anwyn-phone-colour);
+  color: var(--anwyn-phone-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-phone-bed),
@@ -58,7 +58,7 @@
   outline: none;
   appearance: none;
   background: none;
-  color: var(--anwyn-phone-colour);
+  color: var(--anwyn-phone-color);
   font: inherit;
   caret-color: currentColor;
 }
@@ -126,7 +126,7 @@
   font-weight: 600;
 }
 .anwyn-phone-row[aria-selected="true"] > .anwyn-phone-plate {
-  background: var(--anwyn-phone-colour);
+  background: var(--anwyn-phone-color);
   color: var(--anwyn-phone-paper);
 }
 .anwyn-phone-empty {

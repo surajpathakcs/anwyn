@@ -182,7 +182,7 @@ export function BillingSettings() {
               title="Your last payment didn’t go through"
               action={
                 canChange ? (
-                  <Button tone="soft" onClick={changeCard}>
+                  <Button variant="soft" onClick={changeCard}>
                     Update the card
                   </Button>
                 ) : undefined
@@ -198,7 +198,7 @@ export function BillingSettings() {
               title={`${name} ends on ${dayText(billing.until)}`}
               action={
                 canChange ? (
-                  <Button tone="soft" onClick={resume}>
+                  <Button variant="soft" onClick={resume}>
                     Keep my plan
                   </Button>
                 ) : undefined
@@ -226,7 +226,7 @@ export function BillingSettings() {
                 <Button
                   as={Link}
                   href={`${base}/plans`}
-                  tone={status === "trial" || status === "ended" ? "solid" : "soft"}
+                  variant={status === "trial" || status === "ended" ? "solid" : "soft"}
                 >
                   {status === "trial" || status === "ended" ? "Choose a plan" : "Change plan"}
                 </Button>
@@ -254,7 +254,7 @@ export function BillingSettings() {
             title="Card"
             aside={
               canChange ? (
-                <Button tone="soft" onClick={changeCard}>
+                <Button variant="soft" onClick={changeCard}>
                   {card ? "Change card" : "Add a card"}
                 </Button>
               ) : undefined
@@ -293,7 +293,7 @@ export function BillingSettings() {
 
           {isLive && canChange && data ? (
             <div className="border-t border-border pt-6">
-              <Button tone="plain" className="-ms-4" onClick={() => setLeaving(true)}>
+              <Button variant="plain" className="-ms-4" onClick={() => setLeaving(true)}>
                 {status === "trial" ? "End the trial" : "Cancel the plan"}
               </Button>
             </div>

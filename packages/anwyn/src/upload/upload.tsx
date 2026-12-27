@@ -44,7 +44,7 @@ export function Upload({
   multiple = true,
   maxSize,
   maxFiles,
-  onChange,
+  onItemsChange,
   name,
   labels,
   theme = "auto",
@@ -69,7 +69,10 @@ export function Upload({
   const say = (entry: Entry): void => {
     if (entry.status !== "refused") setSaid(`${entry.file.name}: ${text[entry.status]}`);
   };
-  const { entries, add, remove, retry } = useQueue({ onUpload, onChange, accept, maxSize, maxFiles, multiple }, say);
+  const { entries, add, remove, retry } = useQueue(
+    { onUpload, onItemsChange, accept, maxSize, maxFiles, multiple },
+    say,
+  );
   const take = (files: File[], point: Point | null): void => {
     from.current = point;
     const { taken, refused } = add(files);

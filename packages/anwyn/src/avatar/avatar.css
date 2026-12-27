@@ -27,7 +27,7 @@
 @layer base {
   :where(.anwyn-avatar) {
     /* Stone, for a name that isn't known. */
-    --anwyn-avatar-colour: #dfdbd2;
+    --anwyn-avatar-color: #dfdbd2;
     --anwyn-avatar-ink: #5d584e;
     --anwyn-avatar-edge: rgb(38 36 33 / 0.1);
     --anwyn-avatar-online: #4c8a60;
@@ -36,7 +36,7 @@
     --anwyn-avatar-offline: #8b867c;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #3d3a34;
+      --anwyn-avatar-color: #3d3a34;
       --anwyn-avatar-ink: #c9c4b8;
       --anwyn-avatar-edge: rgb(255 255 255 / 0.12);
       --anwyn-avatar-online: #7fbd92;
@@ -47,56 +47,56 @@
   }
   /* Moss, rust, slate, straw, heather, sea. */
   :where(.anwyn-avatar[data-anwyn-tint="0"]) {
-    --anwyn-avatar-colour: #d3decf;
+    --anwyn-avatar-color: #d3decf;
     --anwyn-avatar-ink: #3a5a43;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #2f4034;
+      --anwyn-avatar-color: #2f4034;
       --anwyn-avatar-ink: #b9d3bf;
     }
   }
   :where(.anwyn-avatar[data-anwyn-tint="1"]) {
-    --anwyn-avatar-colour: #edd6ca;
+    --anwyn-avatar-color: #edd6ca;
     --anwyn-avatar-ink: #843f2b;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #4d3127;
+      --anwyn-avatar-color: #4d3127;
       --anwyn-avatar-ink: #eabba9;
     }
   }
   :where(.anwyn-avatar[data-anwyn-tint="2"]) {
-    --anwyn-avatar-colour: #d2dbe3;
+    --anwyn-avatar-color: #d2dbe3;
     --anwyn-avatar-ink: #3b5167;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #2d3a47;
+      --anwyn-avatar-color: #2d3a47;
       --anwyn-avatar-ink: #b5c9da;
     }
   }
   :where(.anwyn-avatar[data-anwyn-tint="3"]) {
-    --anwyn-avatar-colour: #ebdfbd;
+    --anwyn-avatar-color: #ebdfbd;
     --anwyn-avatar-ink: #6b5314;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #453a20;
+      --anwyn-avatar-color: #453a20;
       --anwyn-avatar-ink: #e2cd92;
     }
   }
   :where(.anwyn-avatar[data-anwyn-tint="4"]) {
-    --anwyn-avatar-colour: #e1d5e4;
+    --anwyn-avatar-color: #e1d5e4;
     --anwyn-avatar-ink: #674a75;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #40324a;
+      --anwyn-avatar-color: #40324a;
       --anwyn-avatar-ink: #d3bede;
     }
   }
   :where(.anwyn-avatar[data-anwyn-tint="5"]) {
-    --anwyn-avatar-colour: #cbdedc;
+    --anwyn-avatar-color: #cbdedc;
     --anwyn-avatar-ink: #2d5957;
 
     @variant anwyn-dark {
-      --anwyn-avatar-colour: #263f3e;
+      --anwyn-avatar-color: #263f3e;
       --anwyn-avatar-ink: #a9d0cd;
     }
   }
@@ -115,7 +115,7 @@
     height: max-content;
     aspect-ratio: 1;
     border-radius: 50%;
-    background-color: var(--anwyn-avatar-colour);
+    background-color: var(--anwyn-avatar-color);
     color: var(--anwyn-avatar-ink);
     vertical-align: middle;
   }

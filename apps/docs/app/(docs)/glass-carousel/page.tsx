@@ -136,7 +136,7 @@ import "anwyn/glass-carousel.css";
           { name: "--anwyn-glass-gap", light: "1rem", dark: "1rem", children: "Between the pictures." },
           { name: "--anwyn-glass-radius", light: "0.75rem", dark: "0.75rem", children: "Their corners." },
           {
-            name: "--anwyn-glass-colour",
+            name: "--anwyn-glass-color",
             light: "#262421",
             dark: "#eae7df",
             children: "The name, the arrows and the focus ring.",

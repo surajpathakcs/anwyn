@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-carousel) {
-    --anwyn-carousel-colour: #262421;
+    --anwyn-carousel-color: #262421;
     --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
     --anwyn-carousel-size: min(78%, 28rem);
     --anwyn-carousel-gap: 1rem;
@@ -10,7 +10,7 @@
     --dir: 1;
 
     @variant anwyn-dark {
-      --anwyn-carousel-colour: #eae7df;
+      --anwyn-carousel-color: #eae7df;
       --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
     }
   }
@@ -21,7 +21,7 @@
 @layer base {
   .anwyn-carousel {
     margin: 0;
-    color: var(--anwyn-carousel-colour);
+    color: var(--anwyn-carousel-color);
   }
 }
 
@@ -59,7 +59,7 @@
 }
 .anwyn-carousel:has(> .anwyn-carousel-rail:focus-visible:not([data-anwyn-pointed])) {
   border-radius: 0.5em;
-  outline: 2px solid var(--anwyn-carousel-colour);
+  outline: 2px solid var(--anwyn-carousel-color);
   outline-offset: 4px;
 }
 /* A slide at the middle never reaches the ends, so only its neighbours fade. */
@@ -212,7 +212,7 @@
 }
 .anwyn-carousel-mark:focus-visible,
 .anwyn-carousel-arrow:focus-visible {
-  outline: 2px solid var(--anwyn-carousel-colour);
+  outline: 2px solid var(--anwyn-carousel-color);
   outline-offset: 2px;
 }
 

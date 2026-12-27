@@ -121,7 +121,7 @@ import "anwyn/form.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-form-colour", light: "#262421", dark: "#eae7df", children: "Words and the button." },
+          { name: "--anwyn-form-color", light: "#262421", dark: "#eae7df", children: "Words and the button." },
           { name: "--anwyn-form-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
           { name: "--anwyn-form-quiet", light: "#6a665e", dark: "#a19d94", children: "The step count." },
           {

@@ -118,7 +118,7 @@ import "anwyn/select.css";
       <p className={p}>Set these on the button. The list takes them, and the font, from there.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-select-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-select-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-select-quiet", light: "#6a665e", dark: "#a19d94", children: "Details and headings." },
           {
             name: "--anwyn-select-bed",

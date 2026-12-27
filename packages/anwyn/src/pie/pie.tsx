@@ -16,7 +16,7 @@ const GAP = 2.5;
 const inkOf = (part: Part): CSSProperties =>
   ({
     "--anwyn-pie-ink":
-      part.colour ?? (part.ink === 0 ? "var(--anwyn-pie-other)" : `var(--anwyn-pie-${String(part.ink)})`),
+      part.color ?? (part.ink === 0 ? "var(--anwyn-pie-other)" : `var(--anwyn-pie-${String(part.ink)})`),
   }) as CSSProperties;
 
 /** Parts of a whole, as a ring, a pie or a bar, with every number beside it. */
@@ -24,10 +24,10 @@ export function Pie({
   data,
   label,
   kind = "donut",
-  most = 6,
+  max = 6,
   other = "Other",
   total = "Total",
-  centre,
+  center,
   format,
   locale = "en-US",
   theme = "auto",
@@ -41,7 +41,7 @@ export function Pie({
   const seen = useInView(root, { once: true, threshold: 0.35 });
   const [over, setOver] = useState<string | null>(null);
 
-  const parts = partsOf(data, most, other);
+  const parts = partsOf(data, max, other);
   const values = parts.map(({ value }) => value);
   const sum = values.reduce((a, b) => a + b, 0);
   const hundredths = percents(values);
@@ -110,7 +110,7 @@ export function Pie({
                   <span>{parts[active].name}</span>
                 </>
               ) : (
-                (centre ?? (
+                (center ?? (
                   <>
                     <strong>{number.format(sum)}</strong>
                     <span>{total}</span>

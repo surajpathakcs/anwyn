@@ -108,7 +108,7 @@ import "anwyn/peek.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-peek-colour", light: "#262421", dark: "#eae7df", children: "Titles and focus ring." },
+          { name: "--anwyn-peek-color", light: "#262421", dark: "#eae7df", children: "Titles and focus ring." },
           { name: "--anwyn-peek-quiet", light: "#6a665e", dark: "#a19d94", children: "Notes, meta and other rows." },
           { name: "--anwyn-peek-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "The hairlines." },
           { name: "--anwyn-peek-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind a picture." },

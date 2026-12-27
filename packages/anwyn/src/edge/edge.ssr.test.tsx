@@ -6,7 +6,7 @@ import { Edge } from "./index";
 describe("Edge on the server", () => {
   it("is the element itself, with nothing lit yet", () => {
     const html = renderToString(
-      <Edge className="c" colour="teal" width={1.4}>
+      <Edge className="c" color="teal" width={1.4}>
         <p>Card</p>
       </Edge>,
     );

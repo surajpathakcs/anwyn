@@ -117,7 +117,7 @@ import "anwyn/lightbox.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-lightbox-colour", light: "#262421", dark: "#eae7df", children: "Words and icons." },
+          { name: "--anwyn-lightbox-color", light: "#262421", dark: "#eae7df", children: "Words and icons." },
           { name: "--anwyn-lightbox-quiet", light: "#6a665e", dark: "#a19d94", children: "The count." },
           {
             name: "--anwyn-lightbox-paper",

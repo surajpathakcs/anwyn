@@ -110,8 +110,8 @@ describe("Video", () => {
   it("plays one at a time, and remembers the sound", () => {
     render(
       <>
-        <Video src="/a.mp4" title="One" open="inline" />
-        <Video src="/b.mp4" title="Two" open="inline" />
+        <Video src="/a.mp4" title="One" opens="inline" />
+        <Video src="/b.mp4" title="Two" opens="inline" />
       </>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Play One" }));
@@ -123,7 +123,7 @@ describe("Video", () => {
   });
 
   it("goes back at the end, and offers to play again", () => {
-    render(<Video src="/a.mp4" title="Coast" open="inline" />);
+    render(<Video src="/a.mp4" title="Coast" opens="inline" />);
     open();
     assert.equal(screen.queryByRole("button", { name: /^Play Coast/ }), null);
     act(() => {

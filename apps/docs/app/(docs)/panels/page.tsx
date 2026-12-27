@@ -115,8 +115,8 @@ import "anwyn/panels.css";
           },
           {
             name: "openOn",
-            type: '"point" | "press"',
-            default: '"point"',
+            type: '"hover" | "press"',
+            default: '"hover"',
             children: "Whether a resting mouse opens a panel. A press always does.",
           },
         ]}

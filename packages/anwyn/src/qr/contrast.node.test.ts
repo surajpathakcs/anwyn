@@ -16,9 +16,9 @@ it("reads hex, rgb(), hsl() and names, and nothing else", () => {
 
 it("warns of what can't be read, or can't be told", () => {
   const warn = mock.method(console, "warn", () => undefined);
-  toSVG({ value: "x", colour: "rgb(160 160 160)" });
+  toSVG({ value: "x", color: "rgb(160 160 160)" });
   toSVG({ value: "x", ground: "transparent" });
-  toSVG({ value: "x", colour: "var(--ink)" });
+  toSVG({ value: "x", color: "var(--ink)" });
   assert.deepEqual(
     warn.mock.calls.map((call) => /alike|see-through|can't tell whether/.exec(String(call.arguments[0]))?.[0]),
     ["alike", "see-through", "can't tell whether"],

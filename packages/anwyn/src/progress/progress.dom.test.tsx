@@ -65,7 +65,7 @@ describe("Progress", () => {
   it("makes finished steps buttons and keeps the focus", () => {
     const seen: number[] = [];
     const steps = ["Dates", "Room", "Pay"].map((label) => ({ id: label, label }));
-    render(<Steps steps={steps} current={2} onStepSelect={(i) => seen.push(i)} />);
+    render(<Steps steps={steps} current={2} onStepPress={(i) => seen.push(i)} />);
     assert.equal(screen.getAllByRole("button").length, 2);
     const button = screen.getByRole("button", { name: "Room, Done" });
     const step = button.parentElement;

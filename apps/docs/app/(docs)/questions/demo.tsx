@@ -28,7 +28,7 @@ const items: Question[] = [
     id: "extras",
     title: "Anything we can have ready?",
     text: "As many as you like.",
-    many: true,
+    multiple: true,
     other: true,
     optional: true,
     options: [

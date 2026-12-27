@@ -5,17 +5,17 @@
     --anwyn-glass-height: clamp(17rem, 34vw, 30rem);
     --anwyn-glass-gap: 1rem;
     --anwyn-glass-radius: 0.75rem;
-    --anwyn-glass-colour: #262421;
+    --anwyn-glass-color: #262421;
     --anwyn-glass-bed: rgb(38 36 33 / 0.065);
 
     @variant anwyn-dark {
-      --anwyn-glass-colour: #eae7df;
+      --anwyn-glass-color: #eae7df;
       --anwyn-glass-bed: rgb(234 231 223 / 0.09);
     }
   }
   .anwyn-glass {
     margin: 0;
-    color: var(--anwyn-glass-colour);
+    color: var(--anwyn-glass-color);
   }
 }
 
@@ -162,13 +162,13 @@
   scale: -1 1;
 }
 .anwyn-glass-arrow:focus-visible {
-  outline: 2px solid var(--anwyn-glass-colour);
+  outline: 2px solid var(--anwyn-glass-color);
   outline-offset: 2px;
 }
 /* Inside the edge: outside it would be cut off, and over a photograph one colour alone can be lost. */
 .anwyn-glass-room:focus-visible,
 .anwyn-glass-card > a:focus-visible {
-  outline: 2px solid var(--anwyn-glass-colour);
+  outline: 2px solid var(--anwyn-glass-color);
   outline-offset: -2px;
 }
 .anwyn-glass-card > a:focus-visible {

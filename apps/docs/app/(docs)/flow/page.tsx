@@ -145,7 +145,7 @@ import "anwyn/flow.css";
         rows={[
           { name: "--anwyn-flow-height", light: "26rem", children: "How tall the window is." },
           { name: "--anwyn-flow-width", light: "13rem", children: "How wide a step is. In a narrow place, 10.5rem." },
-          { name: "--anwyn-flow-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-flow-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-flow-quiet", light: "#6a665e", dark: "#a19d94", children: "Quieter words." },
           { name: "--anwyn-flow-ground", light: "#f6f4ee", dark: "#171613", children: "Behind it all." },
           { name: "--anwyn-flow-dot", light: "#262421 at 13%", dark: "#eae7df at 12%", children: "The dots on it." },

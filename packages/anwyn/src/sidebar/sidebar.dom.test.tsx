@@ -70,7 +70,7 @@ describe("Sidebar", () => {
     render(
       <>
         <input aria-label="Find" />
-        <Sidebar groups={groups} remember="side" onFoldedChange={(folded) => heard.push(folded)} />
+        <Sidebar groups={groups} remember="side" onCollapsedChange={(folded) => heard.push(folded)} />
       </>,
     );
     chord(screen.getByRole("textbox"));
@@ -89,7 +89,7 @@ describe("Sidebar", () => {
   });
 
   it("folded, a folder opens a card, and Escape closes it and returns the focus", () => {
-    render(<Sidebar groups={groups} defaultFolded />);
+    render(<Sidebar groups={groups} defaultCollapsed />);
     const rooms = button(/Rooms/);
     fireEvent.click(rooms);
     const card = document.querySelector('.anwyn-sidebar-card[aria-label="Rooms"]') ?? document.body;
@@ -104,7 +104,7 @@ describe("Sidebar", () => {
   });
 
   it("folded, a scroll while the mouse comes to rest only makes the card wait, and a later one closes it", async () => {
-    render(<Sidebar groups={groups} defaultFolded />);
+    render(<Sidebar groups={groups} defaultCollapsed />);
     const scroller = document.querySelector(".anwyn-sidebar-scroll") ?? document.body;
     fireEvent.pointerOver(button(/Rooms/), { pointerType: "mouse" });
     fireEvent.scroll(scroller);

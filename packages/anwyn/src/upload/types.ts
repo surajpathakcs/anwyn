@@ -52,7 +52,7 @@ export interface UploadProps extends Omit<ComponentPropsWithRef<"div">, "childre
   maxSize?: number;
   maxFiles?: number;
   /** Called with the files it holds whenever they or their progress change. */
-  onChange?: (items: readonly UploadItem[]) => void;
+  onItemsChange?: (items: readonly UploadItem[]) => void;
   /** The file input's name, so the files go with a form. */
   name?: string;
   labels?: Partial<UploadLabels>;

@@ -114,7 +114,7 @@ describe("choices", () => {
     assert.equal(choicesIn("de", ({ id }) => id === "DE")[0].name, "Deutschland");
     assert.equal(choicesIn("not a language", ({ id }) => id === "DE")[0].name, "Germany");
   });
-  it("puts the favourites first, once, in their own order", () => {
+  it("puts the favorites first, once, in their own order", () => {
     const [first, rest] = withFavourites(all, ["NO", "GB", "XX"]);
     assert.deepEqual(
       first.map((choice) => choice.id),

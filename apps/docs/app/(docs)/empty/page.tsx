@@ -58,7 +58,7 @@ import "anwyn/empty.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-empty-colour", light: "#262421", dark: "#eae7df", children: "The title and the button." },
+          { name: "--anwyn-empty-color", light: "#262421", dark: "#eae7df", children: "The title and the button." },
           { name: "--anwyn-empty-muted", light: "#67635a", dark: "#a7a296", children: "The line under it." },
           { name: "--anwyn-empty-ink", light: "#8d887c", dark: "#827e73", children: "The drawing's lines." },
           { name: "--anwyn-empty-card", light: "#fbfaf6", dark: "#252421", children: "The drawing's paper." },

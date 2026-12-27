@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-peek) {
-    --anwyn-peek-colour: #262421;
+    --anwyn-peek-color: #262421;
     --anwyn-peek-quiet: #6a665e;
     --anwyn-peek-line: rgb(38 36 33 / 0.14);
     --anwyn-peek-bed: rgb(38 36 33 / 0.065);
@@ -10,7 +10,7 @@
     --anwyn-peek-size: 18em;
 
     @variant anwyn-dark {
-      --anwyn-peek-colour: #eae7df;
+      --anwyn-peek-color: #eae7df;
       --anwyn-peek-quiet: #a19d94;
       --anwyn-peek-line: rgb(234 231 223 / 0.16);
       --anwyn-peek-bed: rgb(234 231 223 / 0.09);
@@ -21,7 +21,7 @@
 @layer base {
   .anwyn-peek {
     min-width: 0;
-    color: var(--anwyn-peek-colour);
+    color: var(--anwyn-peek-color);
   }
 }
 
@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 .anwyn-peek-hit:focus-visible {
-  outline: 2px solid var(--anwyn-peek-colour);
+  outline: 2px solid var(--anwyn-peek-color);
   outline-offset: -2px;
 }
 .anwyn-peek-words {

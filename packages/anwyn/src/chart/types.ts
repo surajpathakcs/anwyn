@@ -11,7 +11,7 @@ export interface ChartSeries {
   /** Draws its line in dashes: what was planned, or how last year went. Default false. */
   dashed?: boolean;
   /** Any CSS colour. Default: one of four from the palette, in order. */
-  colour?: string;
+  color?: string;
 }
 
 export interface ChartProps extends Omit<ComponentPropsWithRef<"figure">, "children"> {

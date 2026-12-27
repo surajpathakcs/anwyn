@@ -110,7 +110,7 @@ export function Team() {
               options={choices}
               onValueChange={(role) => void setRole(member, role as Role)}
             />
-            <Button tone="plain" onClick={() => void remove(member)}>
+            <Button variant="plain" onClick={() => void remove(member)}>
               Remove<span className="sr-only"> {member.name}</span>
             </Button>
           </div>
@@ -140,7 +140,7 @@ export function Team() {
       {isLead ? (
         <div className="flex gap-1 max-sm:w-full max-sm:ps-10">
           <Button
-            tone="plain"
+            variant="plain"
             onClick={() =>
               change(() => api.resendInvite({ id: invite.id }), "Sent again, for another 7 days", "It wasn't sent")
             }
@@ -148,7 +148,7 @@ export function Team() {
             Send again<span className="sr-only"> to {invite.email}</span>
           </Button>
           <Button
-            tone="plain"
+            variant="plain"
             onClick={() => change(() => api.cancelInvite({ id: invite.id }), "Taken back", "It's still open")}
           >
             Take back<span className="sr-only"> the invite to {invite.email}</span>
@@ -177,7 +177,7 @@ export function Team() {
           format={() => `${String(taken)} of ${String(team.seats)}`}
         />
         {isLead ? (
-          <Button as={Link} href={`${base}/plans`} tone={isFull ? "solid" : "soft"}>
+          <Button as={Link} href={`${base}/plans`} variant={isFull ? "solid" : "soft"}>
             {isFull ? "Get more seats" : "See bigger plans"}
           </Button>
         ) : null}

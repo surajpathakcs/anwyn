@@ -47,7 +47,7 @@ export function SortableDemo() {
         <Sortable
           label="Places to visit"
           items={stops}
-          onChange={(next) => {
+          onItemsChange={(next) => {
             setStops(next);
             setBy("mine");
           }}

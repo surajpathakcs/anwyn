@@ -39,7 +39,7 @@ export function Stage({ width = 420, dir, silent }: { width?: number; dir?: stri
             title: "Anything else?",
             optional: true,
             other: true,
-            many: true,
+            multiple: true,
             options: [{ value: "soup", label: "Soup" }],
           },
         ]}

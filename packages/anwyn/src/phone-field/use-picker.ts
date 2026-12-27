@@ -20,7 +20,7 @@ interface Options {
   /** What's typed into when it opens. */
   query: RefObject<HTMLInputElement | null>;
   choices: readonly Choice[];
-  favourites: readonly string[];
+  favorites: readonly string[];
   current: string;
   onPick: (id: string) => void;
   /** Where the focus goes after Tab: on to the number. */
@@ -30,7 +30,7 @@ interface Options {
 export interface Picker {
   phase: "closed" | "open" | "leaving";
   text: string;
-  /** The rows, the favourites apart. */
+  /** The rows, the favorites apart. */
   first: readonly Choice[];
   rest: readonly Choice[];
   active: string | undefined;
@@ -42,7 +42,7 @@ export interface Picker {
 }
 
 export function usePicker(options: Options): Picker {
-  const { box, button, panel, query, choices, favourites, current } = options;
+  const { box, button, panel, query, choices, favorites, current } = options;
   const [phase, setPhase] = useState<Picker["phase"]>("closed");
   const [text, setText] = useState("");
   const [pointed, setPointed] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export function usePicker(options: Options): Picker {
   const now = useLatest(options);
 
   const isSearching = text.trim() !== "";
-  const [first, rest] = isSearching ? [[], search(choices, text)] : withFavourites(choices, favourites);
+  const [first, rest] = isSearching ? [[], search(choices, text)] : withFavourites(choices, favorites);
   const rows = [...first, ...rest];
   const wanted = pointed ?? (isSearching ? undefined : current);
   const active = rows.find((row) => row.id === wanted)?.id ?? rows.at(0)?.id;

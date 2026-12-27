@@ -41,11 +41,11 @@ import "anwyn/pagination.css";
 
       <h3 className={h3}>Real links</h3>
       <p className={p}>
-        <C>hrefFor</C> makes every page a link, for search engines and for opening one in a new tab. Give your
+        <C>hrefOf</C> makes every page a link, for search engines and for opening one in a new tab. Give your
         router&apos;s <C>Link</C> as <C>as</C>. Without a router, a plain press calls <C>onPageChange</C> if there is
         one, and otherwise the browser goes there.
       </p>
-      <Code>{`<Pagination as={Link} page={page} pages={40} hrefFor={(page) => \`/guests?page=\${page}\`} />`}</Code>
+      <Code>{`<Pagination as={Link} page={page} pages={40} hrefOf={(page) => \`/guests?page=\${page}\`} />`}</Code>
 
       <h3 className={h3}>Beside something else</h3>
       <p className={p}>
@@ -83,7 +83,7 @@ import "anwyn/pagination.css";
             children: "Called with the page asked for. Give back a promise to show that it's loading.",
           },
           {
-            name: "hrefFor",
+            name: "hrefOf",
             type: "(page) => string",
             optional: true,
             children: "Makes every page a real link to this address.",
@@ -112,7 +112,7 @@ import "anwyn/pagination.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-pages-colour",
+            name: "--anwyn-pages-color",
             light: "#262421",
             dark: "#eae7df",
             children: "The mark, the arrows, and whatever is pointed at.",

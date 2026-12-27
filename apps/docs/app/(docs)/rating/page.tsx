@@ -113,7 +113,7 @@ import "anwyn/rating.css";
         rows={[
           { name: "--anwyn-rating-fill", light: "#b07a2c", dark: "#d9ab62", children: "Stars that are given." },
           { name: "--anwyn-rating-edge", light: "#8c867b", dark: "#7f7a70", children: "The outline of the others." },
-          { name: "--anwyn-rating-colour", light: "#262421", dark: "#eae7df", children: "The label and the ring." },
+          { name: "--anwyn-rating-color", light: "#262421", dark: "#eae7df", children: "The label and the ring." },
           { name: "--anwyn-rating-quiet", light: "#6a665e", dark: "#a19d94", children: "The words." },
           {
             name: "--anwyn-rating-error",

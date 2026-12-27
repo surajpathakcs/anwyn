@@ -5,7 +5,7 @@ import { locale, money, rooms } from "./stay";
 
 const colours = {
   "--anwyn-stack-ground": "color-mix(in oklab, var(--foreground) 6%, var(--background))",
-  "--anwyn-stack-colour": "var(--foreground)",
+  "--anwyn-stack-color": "var(--foreground)",
 } as CSSProperties;
 const price = new Intl.NumberFormat(locale, money);
 

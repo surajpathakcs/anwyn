@@ -11,7 +11,7 @@
 
 @layer base {
   :where(.anwyn-notifications, .anwyn-bell) {
-    --anwyn-notifications-colour: #262421;
+    --anwyn-notifications-color: #262421;
     --anwyn-notifications-muted: #66625a;
     --anwyn-notifications-paper: #fdfcfa;
     --anwyn-notifications-rule: #2624211c;
@@ -21,7 +21,7 @@
     --anwyn-notifications-height: 30em;
 
     @variant anwyn-dark {
-      --anwyn-notifications-colour: #eae7df;
+      --anwyn-notifications-color: #eae7df;
       --anwyn-notifications-muted: #a19d94;
       --anwyn-notifications-paper: #2a2926;
       --anwyn-notifications-rule: #eae7df1f;
@@ -37,7 +37,7 @@
     flex-direction: column;
     max-height: var(--anwyn-notifications-height);
     background: var(--anwyn-notifications-paper);
-    color: var(--anwyn-notifications-colour);
+    color: var(--anwyn-notifications-color);
     line-height: 1.45;
     text-align: start;
   }
@@ -51,7 +51,7 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--anwyn-notifications-colour);
+    color: var(--anwyn-notifications-color);
     cursor: pointer;
   }
 }

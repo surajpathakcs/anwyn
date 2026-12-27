@@ -92,7 +92,7 @@ import "anwyn/booking.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-book-colour", light: "#262421", dark: "#eae7df", children: "Words and the chosen day." },
+          { name: "--anwyn-book-color", light: "#262421", dark: "#eae7df", children: "Words and the chosen day." },
           { name: "--anwyn-book-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on it." },
           { name: "--anwyn-book-quiet", light: "#6a665e", dark: "#a19d94", children: "Quiet words." },
           { name: "--anwyn-book-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Under free days." },

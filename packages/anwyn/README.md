@@ -25,7 +25,7 @@ Tailwind classes work on the outside of every component, with no `!` needed:
 <Select className="hidden md:inline-flex" />
 ```
 
-So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid and Pour buttons take their colour from `--anwyn-button-colour`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
+So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid and Pour buttons take their colour from `--anwyn-button-color`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
 
 **Your colour and corners, everywhere.** Set any of these three, and every component follows:
 
@@ -270,7 +270,7 @@ Cards in columns. Carry one by mouse, finger or keys, and the board makes room f
 import { Board } from "anwyn/board";
 import "anwyn/board.css";
 
-<Board label="Jobs" columns={columns} onChange={setColumns} keyOf={(job) => job.id} nameOf={(job) => job.title}>
+<Board label="Jobs" columns={columns} onColumnsChange={setColumns} keyOf={(job) => job.id} nameOf={(job) => job.title}>
   {(job) => job.title}
 </Board>;
 ```
@@ -580,7 +580,7 @@ Your page in a real phone, tablet or browser, sharp at any size and alive in it.
 import { Browser, Phone } from "anwyn/frames";
 import "anwyn/frames.css";
 
-<Phone tilt="left" colour="sand" scroll>
+<Phone tilt="left" color="sand" scroll>
   <HomePage />
 </Phone>;
 <Browser address="theguesthouse.example" src="/home.png" label="The home page" />;
@@ -665,7 +665,7 @@ import "anwyn/questions.css";
     {
       id: "extras",
       title: "Anything else?",
-      many: true,
+      multiple: true,
       other: true,
       optional: true,
       options: [{ value: "soup", label: "Soup on arrival" }],
@@ -711,7 +711,7 @@ A button that copies, and shows that it has: two sheets become a tick, without c
 import { Copy } from "anwyn/copy";
 import "anwyn/copy.css";
 
-<Copy value="https://house.example/loft" shows />;
+<Copy value="https://house.example/loft" showValue />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/copy)
@@ -923,7 +923,7 @@ For buttons in every row, add a column with `headerHidden`:
   headerHidden: true,
   hideable: false,
   width: 110,
-  cell: (booking) => <Button tone="plain" onClick={() => remove(booking)}>Delete</Button>,
+  cell: (booking) => <Button variant="plain" onClick={() => remove(booking)}>Delete</Button>,
 }
 ```
 
@@ -1008,7 +1008,7 @@ Type or paste a number any way you like. It's written as its country writes it, 
 import { PhoneField } from "anwyn/phone-field";
 import "anwyn/phone-field.css";
 
-<PhoneField label="Your phone number" name="phone" country="GB" favourites={["GB", "IE"]} />;
+<PhoneField label="Your phone number" name="phone" country="GB" favorites={["GB", "IE"]} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/phone-field)
@@ -1056,7 +1056,7 @@ import "anwyn/toggle-group.css";
     { value: "week", label: "Week" },
   ]}
 />;
-<ToggleGroup many label="Style" options={styles} value={on} onValueChange={setOn} />;
+<ToggleGroup multiple label="Style" options={styles} value={on} onValueChange={setOn} />;
 <Toggle defaultPressed>Quiet hours</Toggle>;
 ```
 
@@ -1326,7 +1326,7 @@ Wrap a row of a list, and pull it aside to find what can be done with it. Pull i
 import { SwipeRow } from "anwyn/swipe-row";
 import "anwyn/swipe-row.css";
 
-<SwipeRow end={[{ id: "delete", label: "Delete", colour: "danger", onSelect: remove }]}>
+<SwipeRow end={[{ id: "delete", label: "Delete", color: "danger", onSelect: remove }]}>
   <Message message={message} />
 </SwipeRow>;
 ```
@@ -1662,7 +1662,7 @@ import "anwyn/sortable.css";
 <Sortable
   label="Places to visit"
   items={places}
-  onChange={setPlaces}
+  onItemsChange={setPlaces}
   keyOf={(place) => place.id}
   nameOf={(place) => place.name}
   removable

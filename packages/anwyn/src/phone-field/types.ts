@@ -53,7 +53,7 @@ export interface PhoneFieldProps extends Omit<
   /** The countries it takes. Default all of them. */
   countries?: readonly string[];
   /** Countries to put at the top of the list. Default none. */
-  favourites?: readonly string[];
+  favorites?: readonly string[];
   /** The language of the countries' names. Default the page's `lang`. */
   locale?: string;
   /** A few words beneath the field. An error takes their place. */

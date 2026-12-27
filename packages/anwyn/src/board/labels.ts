@@ -1,9 +1,9 @@
-import type { BoardWords } from "./types";
+import type { BoardLabels } from "./types";
 
 type Where = (name: string, column: string, place: number, count: number) => string;
 const where: Where = (name, column, place, count) => `${name}, ${column}, ${place} of ${count}`;
 
-export const WORDS: Required<BoardWords> = {
+export const WORDS: Required<BoardLabels> = {
   card: "card",
   help: "Space lifts the card, the arrows move it, space or enter puts it down, escape puts it back.",
   openHelp: "Enter opens the card.",

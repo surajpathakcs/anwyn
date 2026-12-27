@@ -19,7 +19,7 @@ export interface CopyProps extends Omit<ComponentPropsWithRef<"span">, "children
   /** The button's words. Without them it is the picture alone. */
   children?: ReactNode;
   /** Shows the value beside the button, the middle cut if there isn't room. Only for a value that is a string. */
-  shows?: boolean;
+  showValue?: boolean;
   /** The words it says. Give the ones you want to change. */
   labels?: Partial<CopyLabels>;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

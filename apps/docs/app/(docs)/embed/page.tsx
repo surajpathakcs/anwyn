@@ -55,7 +55,7 @@ export default function Page() {
 import "anwyn/embed.css";
 
 <Embed src="https://youtu.be/aqz-KE-bpKQ" title="Big Buck Bunny" poster="/bunny.jpg" />
-<Embed src="https://vimeo.com/76979871" title="A short film" poster="/film.jpg" open="inline" />`}</Code>
+<Embed src="https://vimeo.com/76979871" title="A short film" poster="/film.jpg" opens="inline" />`}</Code>
 
       <h2 className={h2}>Props</h2>
       <PropsTable
@@ -76,7 +76,7 @@ import "anwyn/embed.css";
             children: "The shape of its place. A YouTube Short is 9 / 16.",
           },
           {
-            name: "open",
+            name: "opens",
             type: '"grow" | "inline"',
             default: '"grow"',
             children: "Opens into the middle of the screen, or plays where it is.",

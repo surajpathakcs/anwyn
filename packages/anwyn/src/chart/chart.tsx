@@ -97,7 +97,7 @@ export function Chart({
   const across = (n: number): number =>
     left + (bars ? slot.centre(n) : data.length < 2 ? wide / 2 : (n / (data.length - 1)) * wide);
   const up = (f: number): number => top + tall * (1 - f);
-  const colour = (n: number): string => series[n]?.colour ?? `var(--anwyn-chart-${String((n % 4) + 1)})`;
+  const colour = (n: number): string => series[n]?.color ?? `var(--anwyn-chart-${String((n % 4) + 1)})`;
   const tops = series.map((_, s) => shape[s * 2 + 1] ?? []);
   const floors = series.map((_, s) => shape[s * 2] ?? []);
   const points = (row: readonly number[]): Point[] => row.map((f, n) => [across(n), up(f)]);

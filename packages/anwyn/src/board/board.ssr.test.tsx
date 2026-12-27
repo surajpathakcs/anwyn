@@ -11,7 +11,7 @@ it("Board on the server has its columns and cards in order", () => {
         { id: "todo", title: "To do", cards: ["Gate", "Gutter"], limit: 1 },
         { id: "done", title: "Done", cards: [] },
       ]}
-      onChange={() => undefined}
+      onColumnsChange={() => undefined}
       onAdd={() => undefined}
       keyOf={String}
       nameOf={String}

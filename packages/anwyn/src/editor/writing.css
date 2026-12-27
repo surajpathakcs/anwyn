@@ -9,7 +9,7 @@
   overscroll-behavior: contain;
   border-radius: var(--anwyn-editor-radius);
   outline: none;
-  caret-color: var(--anwyn-editor-colour);
+  caret-color: var(--anwyn-editor-color);
   text-align: start;
   /* Every space shows as it's typed. */
   white-space: pre-wrap;

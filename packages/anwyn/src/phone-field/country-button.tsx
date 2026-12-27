@@ -6,7 +6,7 @@ import type { Country } from "./numbering";
 import type { PhoneFieldLabels, PhoneFieldProps } from "./types";
 import { usePicker } from "./use-picker";
 
-interface CountryButtonProps extends Pick<PhoneFieldProps, "countries" | "favourites" | "disabled"> {
+interface CountryButtonProps extends Pick<PhoneFieldProps, "countries" | "favorites" | "disabled"> {
   id: string;
   country: Country | undefined;
   /** The field, which the list opens beside. */
@@ -21,7 +21,7 @@ const none: readonly string[] = [];
 
 /** The country's two letters, and the list they open. */
 export function CountryButton(props: CountryButtonProps): ReactElement {
-  const { id, country, countries, favourites = none, disabled, box, input, ownLocale, labels, onPick } = props;
+  const { id, country, countries, favorites = none, disabled, box, input, ownLocale, labels, onPick } = props;
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const query = useRef<HTMLInputElement>(null);
@@ -40,7 +40,7 @@ export function CountryButton(props: CountryButtonProps): ReactElement {
     panel,
     query,
     choices,
-    favourites,
+    favorites,
     current: country?.id ?? "",
     onPick: (picked) => {
       onPick(picked);

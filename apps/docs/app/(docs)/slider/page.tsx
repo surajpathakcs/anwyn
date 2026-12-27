@@ -71,7 +71,7 @@ import "anwyn/slider.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-slider-colour", light: "#262421", dark: "#eae7df", children: "The filled track and pill." },
+          { name: "--anwyn-slider-color", light: "#262421", dark: "#eae7df", children: "The filled track and pill." },
           { name: "--anwyn-slider-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the pill." },
           { name: "--anwyn-slider-quiet", light: "#6a665e", dark: "#a19d94", children: "Value and mark labels." },
           { name: "--anwyn-slider-bed", light: "#262421 at 12%", dark: "#eae7df at 16%", children: "The empty track." },

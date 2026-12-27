@@ -91,7 +91,7 @@ import "anwyn/sheet-import.css";
             type: "(rows, { progress, signal }) => Promise<refused?>",
             children: "Gets the clean rows. Resolve with what was refused, if anything.",
           },
-          { name: "most", type: "number", default: "10000", children: "The most rows it takes." },
+          { name: "maxRows", type: "number", default: "10000", children: "The most rows it takes." },
           { name: "dates", type: '"day-first" | "month-first"', default: '"day-first"', children: "For 03/04/2026." },
           { name: "locale", type: "string", default: '"en-US"', children: "How numbers are written on the screen." },
           { name: "labels", type: "Partial<SheetImportLabels>", optional: true, children: "The words it says." },
@@ -121,7 +121,7 @@ import "anwyn/sheet-import.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-sheet-import-colour",
+            name: "--anwyn-sheet-import-color",
             light: "#262421",
             dark: "#eae7df",
             children: "Words, and the button.",

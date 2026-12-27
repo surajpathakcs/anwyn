@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-sheet-import) {
-    --anwyn-sheet-import-colour: #262421;
+    --anwyn-sheet-import-color: #262421;
     --anwyn-sheet-import-quiet: #6a665e;
     --anwyn-sheet-import-paper: #fbfaf6;
     --anwyn-sheet-import-ground: rgb(255 255 255 / 0.9);
@@ -12,7 +12,7 @@
     --anwyn-sheet-import-wrong-bed: rgb(168 69 47 / 0.09);
 
     @variant anwyn-dark {
-      --anwyn-sheet-import-colour: #eae7df;
+      --anwyn-sheet-import-color: #eae7df;
       --anwyn-sheet-import-quiet: #a19d94;
       --anwyn-sheet-import-paper: #1b1a17;
       --anwyn-sheet-import-ground: rgb(234 231 223 / 0.05);
@@ -25,7 +25,7 @@
   .anwyn-sheet-import {
     min-width: 0;
     width: 100%;
-    color: var(--anwyn-sheet-import-colour);
+    color: var(--anwyn-sheet-import-color);
     font-size: 0.9375rem;
     line-height: 1.4;
   }
@@ -86,7 +86,7 @@
   margin-block-end: 0.9em;
   padding-inline: 1.25em;
   border-radius: var(--anwyn-radius, 0.72em);
-  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
   color: var(--anwyn-brand-ink, var(--anwyn-sheet-import-paper));
   font-weight: 500;
 }
@@ -142,7 +142,7 @@
 }
 .anwyn-sheet-import-pick[data-anwyn-over] > .anwyn-sheet-import-face {
   background: var(--anwyn-sheet-import-bed);
-  box-shadow: inset 0 0 0 2px var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  box-shadow: inset 0 0 0 2px var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
 }
 .anwyn-sheet-import-pick[data-anwyn-over] .anwyn-sheet-import-sketch {
   translate: 0 -0.25em;
@@ -165,7 +165,7 @@
   background: var(--anwyn-sheet-import-line);
 }
 .anwyn-sheet-import-way > [data-anwyn-past] {
-  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
 }
 .anwyn-sheet-import-input:focus-visible + .anwyn-sheet-import-face,
 .anwyn-sheet-import :is(button, select, input):focus-visible {
@@ -255,7 +255,7 @@
   width: 1.1em;
   height: 1.1em;
   margin: 0;
-  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
 }
 
 .anwyn-sheet-import-bar {
@@ -413,7 +413,7 @@
   padding: 0.25em 1.25em;
   border: 0;
   border-radius: var(--anwyn-radius, 0.72em);
-  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  background: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
   color: var(--anwyn-brand-ink, var(--anwyn-sheet-import-paper));
   font: inherit;
   font-weight: 500;
@@ -434,7 +434,7 @@
 .anwyn-sheet-import progress {
   flex: 0 1 14em;
   height: 0.3em;
-  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-colour)));
+  accent-color: var(--anwyn-sheet-import-fill, var(--anwyn-brand, var(--anwyn-sheet-import-color)));
 }
 .anwyn-sheet-import-problem:not(:empty) {
   margin-block-start: 1em;

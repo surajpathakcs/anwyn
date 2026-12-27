@@ -15,7 +15,7 @@ export type {
   ButtonLabels,
   ButtonProps,
   ButtonStatus,
-  ButtonTone,
+  ButtonVariant,
   ExpandButtonProps,
   GlassButtonProps,
   HoldButtonProps,

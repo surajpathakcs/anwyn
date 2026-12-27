@@ -133,7 +133,7 @@ const renderLink = ({ href, children }) =>
       <p className={p}>It takes the size of the text around it, and has no space of its own on the outside.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-markdown-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-markdown-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-markdown-quiet", light: "#6a665e", dark: "#a19d94", children: "Quotes and comments." },
           { name: "--anwyn-markdown-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "Lines." },
           { name: "--anwyn-markdown-bed", light: "#262421 at 5.5%", dark: "#eae7df at 8%", children: "Behind code." },

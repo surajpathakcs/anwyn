@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-data-table) {
-    --anwyn-data-table-colour: #262421;
+    --anwyn-data-table-color: #262421;
     --anwyn-data-table-quiet: #6a665e;
     --anwyn-data-table-paper: #fbfaf6;
     --anwyn-data-table-raised: #fdfcfa;
@@ -14,7 +14,7 @@
     --anwyn-data-table-radius: var(--anwyn-radius, 0.6em);
 
     @variant anwyn-dark {
-      --anwyn-data-table-colour: #eae7df;
+      --anwyn-data-table-color: #eae7df;
       --anwyn-data-table-quiet: #a19d94;
       --anwyn-data-table-paper: #1b1a17;
       --anwyn-data-table-raised: #2a2926;
@@ -28,7 +28,7 @@
   .anwyn-data-table {
     min-width: 0;
     width: 100%;
-    color: var(--anwyn-data-table-colour);
+    color: var(--anwyn-data-table-color);
     font-size: 0.9375rem;
   }
 }
@@ -61,14 +61,14 @@
   cursor: pointer;
 }
 .anwyn-data-table :is(button, input, select, .anwyn-data-table-edge, .anwyn-data-table-scroll):focus-visible {
-  outline: 2px solid var(--anwyn-data-table-colour);
+  outline: 2px solid var(--anwyn-data-table-color);
   outline-offset: -2px;
 }
 .anwyn-data-table input[type="checkbox"] {
   flex: none;
   width: 1.1em;
   height: 1.1em;
-  accent-color: var(--anwyn-data-table-fill, var(--anwyn-brand, var(--anwyn-data-table-colour)));
+  accent-color: var(--anwyn-data-table-fill, var(--anwyn-brand, var(--anwyn-data-table-color)));
 }
 .anwyn-data-table input::placeholder {
   color: var(--anwyn-data-table-quiet);
@@ -186,7 +186,7 @@
   border: 0;
   border-radius: calc(var(--anwyn-data-table-radius) + 0.4em);
   background: var(--anwyn-data-table-raised);
-  color: var(--anwyn-data-table-colour);
+  color: var(--anwyn-data-table-color);
   box-shadow:
     0 0 0 1px var(--anwyn-data-table-bed),
     0 1em 2.5em -0.5em rgb(20 18 14 / 0.25);
@@ -347,7 +347,7 @@
 }
 .anwyn-data-table th > button:hover,
 .anwyn-data-table th[aria-sort] > button {
-  color: var(--anwyn-data-table-colour);
+  color: var(--anwyn-data-table-color);
 }
 .anwyn-data-table th > button > svg {
   width: 0.85em;
@@ -479,7 +479,7 @@
 .anwyn-data-table :is(.anwyn-data-table-empty, .anwyn-data-table-failed) button {
   min-height: 2.75em;
   padding: 0 0.5em;
-  color: var(--anwyn-data-table-colour);
+  color: var(--anwyn-data-table-color);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -515,7 +515,7 @@
   padding: 0 0.3em;
   border-radius: var(--anwyn-data-table-radius);
   box-shadow: inset 0 0 0 1px var(--anwyn-data-table-edge);
-  color: var(--anwyn-data-table-colour);
+  color: var(--anwyn-data-table-color);
   text-align: center;
 }
 .anwyn-data-table-pages > button {
@@ -524,7 +524,7 @@
   width: 2.5em;
   height: 2.5em;
   border-radius: var(--anwyn-data-table-radius);
-  color: var(--anwyn-data-table-colour);
+  color: var(--anwyn-data-table-color);
 }
 .anwyn-data-table-pages > button[aria-disabled] {
   opacity: 0.35;
@@ -568,7 +568,7 @@
   }
   .anwyn-data-table-order option {
     background: var(--anwyn-data-table-raised);
-    color: var(--anwyn-data-table-colour);
+    color: var(--anwyn-data-table-color);
   }
   .anwyn-data-table-order > button {
     display: grid;

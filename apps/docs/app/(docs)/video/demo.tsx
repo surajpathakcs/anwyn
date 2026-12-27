@@ -26,7 +26,7 @@ export const InlineDemo = (): ReactElement => (
     {...film}
     className="mt-6"
     title="Four landscapes, in place"
-    open="inline"
+    opens="inline"
     captions={[{ src: "/samples/film.en.vtt", lang: "en", label: "English" }]}
   />
 );

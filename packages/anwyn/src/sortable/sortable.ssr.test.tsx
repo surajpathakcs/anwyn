@@ -5,7 +5,7 @@ import { Sortable } from "./index";
 
 it("Sortable on the server is a named list, in order", () => {
   const html = renderToString(
-    <Sortable label="Places" items={["Skye", "Khumbu"]} onChange={() => undefined} keyOf={String} nameOf={String}>
+    <Sortable label="Places" items={["Skye", "Khumbu"]} onItemsChange={() => undefined} keyOf={String} nameOf={String}>
       {(place) => <b>{place}</b>}
     </Sortable>,
   );

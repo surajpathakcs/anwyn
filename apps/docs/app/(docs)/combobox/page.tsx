@@ -102,7 +102,7 @@ import "anwyn/combobox.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-combobox-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
+          { name: "--anwyn-combobox-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
           { name: "--anwyn-combobox-quiet", light: "#6a665e", dark: "#a19d94", children: "Quieter words." },
           {
             name: "--anwyn-combobox-bed",

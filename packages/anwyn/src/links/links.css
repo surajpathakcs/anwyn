@@ -9,7 +9,7 @@
     --anwyn-links-failed: #a9563e;
     --anwyn-links-width: 2.5px;
     --anwyn-links-tag: #fffefb;
-    --anwyn-links-tag-colour: #5c574e;
+    --anwyn-links-tag-color: #5c574e;
     --anwyn-links-tag-line: rgb(38 36 33 / 0.12);
     --anwyn-links-shade: rgb(60 48 30 / 0.07);
 
@@ -19,7 +19,7 @@
       --anwyn-links-light: #f3cd85;
       --anwyn-links-failed: #cf8168;
       --anwyn-links-tag: #2a2926;
-      --anwyn-links-tag-colour: #c9c4b8;
+      --anwyn-links-tag-color: #c9c4b8;
       --anwyn-links-tag-line: rgb(234 231 223 / 0.14);
       --anwyn-links-shade: rgb(0 0 0 / 0.3);
     }
@@ -146,7 +146,7 @@
   border: 1px solid var(--anwyn-links-tag-line);
   border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-links-tag);
-  color: var(--anwyn-links-tag-colour);
+  color: var(--anwyn-links-tag-color);
   font-size: 0.75rem;
   line-height: 1.4;
   text-align: center;

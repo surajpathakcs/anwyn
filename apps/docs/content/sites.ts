@@ -114,12 +114,12 @@ ${
     : "/* Or your own typeface. */\nbody {\n  font-family: var(--font-geist-sans), system-ui, sans-serif;\n}\n"
 }.anwyn-button,
 .anwyn-form-button {
-  --anwyn-button-colour: ${look.light.button};
-  --anwyn-form-colour: ${look.light.button};
+  --anwyn-button-color: ${look.light.button};
+  --anwyn-form-color: ${look.light.button};
 }
 .dark :is(.anwyn-button, .anwyn-form-button) {
-  --anwyn-button-colour: ${look.dark.button};
-  --anwyn-form-colour: ${look.dark.button};
+  --anwyn-button-color: ${look.dark.button};
+  --anwyn-form-color: ${look.dark.button};
 }`;
   return [
     { name: "Terminal", code: command.join(" \\\n") },

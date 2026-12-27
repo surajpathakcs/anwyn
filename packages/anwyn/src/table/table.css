@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-table) {
-    --anwyn-table-colour: #262421;
+    --anwyn-table-color: #262421;
     --anwyn-table-ink: #fbfaf6;
     --anwyn-table-paper: #fbfaf6;
     --anwyn-table-quiet: #6a665e;
@@ -17,7 +17,7 @@
     --anwyn-table-height: 24em;
 
     @variant anwyn-dark {
-      --anwyn-table-colour: #eae7df;
+      --anwyn-table-color: #eae7df;
       --anwyn-table-ink: #1b1a17;
       --anwyn-table-paper: #1b1a17;
       --anwyn-table-quiet: #a19d94;
@@ -29,7 +29,7 @@
   .anwyn-table {
     min-width: 0;
     width: 100%;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     font-size: 0.9375rem;
   }
 }
@@ -174,7 +174,7 @@
   width: 1.1em;
   height: 1.1em;
   margin: 0;
-  accent-color: var(--anwyn-table-fill, var(--anwyn-brand, var(--anwyn-table-colour)));
+  accent-color: var(--anwyn-table-fill, var(--anwyn-brand, var(--anwyn-table-color)));
   cursor: pointer;
 }
 
@@ -230,10 +230,10 @@
 }
 .anwyn-table th > button:hover,
 .anwyn-table th[aria-sort] > button {
-  color: var(--anwyn-table-colour);
+  color: var(--anwyn-table-color);
 }
 .anwyn-table :is(button, input, .anwyn-table-edge):focus-visible {
-  outline: 2px solid var(--anwyn-table-colour);
+  outline: 2px solid var(--anwyn-table-color);
   outline-offset: -2px;
 }
 .anwyn-table th svg {
@@ -341,7 +341,7 @@
   .anwyn-table-tools > p {
     flex: 1 0 100%;
     margin: 0.5em 0 0;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     font-weight: 600;
     text-wrap: balance;
   }
@@ -369,7 +369,7 @@
     border: 0;
     border-radius: 0.4em;
     background: none;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     /* Below 16px, iOS zooms the page in when it opens. */
     font: inherit;
     font-size: max(16px, 1em);
@@ -389,7 +389,7 @@
   }
   .anwyn-table-order option {
     background: var(--anwyn-table-paper);
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
   }
   .anwyn-table-order button {
     display: grid;
@@ -403,7 +403,7 @@
     border: 0;
     border-radius: 0.4em;
     background: none;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     cursor: pointer;
   }
   .anwyn-table-order svg {
@@ -420,7 +420,7 @@
     rotate: 180deg;
   }
   .anwyn-table-tools :is(select, button, input):focus-visible {
-    outline: 2px solid var(--anwyn-table-colour);
+    outline: 2px solid var(--anwyn-table-color);
     outline-offset: -2px;
   }
 

@@ -38,7 +38,7 @@ const contrast = (a: number[], b: number[]): number => {
 it("Badge can be read in every tone and look, light and dark", () => {
   const css = readFileSync(join(import.meta.dirname, "badge.css"), "utf8");
   const tones = [
-    ...css.matchAll(/--anwyn-badge-colour: (#\w{6});\s+(?:--anwyn-badge-ink: #\w{6};\s+)?--anwyn-badge-bed: ([^;]+);/g),
+    ...css.matchAll(/--anwyn-badge-color: (#\w{6});\s+(?:--anwyn-badge-ink: #\w{6};\s+)?--anwyn-badge-bed: ([^;]+);/g),
   ];
   assert.equal(tones.length, 10);
   tones.forEach(([, colour, bed], i) => {

@@ -35,7 +35,7 @@ import "anwyn/questions.css";
   aria-label="Before we book"
   items={[
     { id: "room", title: "Which room?", options: [{ value: "byre", label: "The Byre" }] },
-    { id: "extras", title: "Anything else?", many: true, other: true, optional: true, options },
+    { id: "extras", title: "Anything else?", multiple: true, other: true, optional: true, options },
   ]}
   onDone={(answers) => send(answers)} // { room: ["byre"], extras: ["soup", "A late key"] }
 />`}</Code>
@@ -71,7 +71,7 @@ import "anwyn/questions.css";
           { name: "title", type: "string", children: "The question." },
           { name: "text", type: "ReactNode", optional: true, children: "A line under it." },
           { name: "options", type: "{ value, label, text? }[]", children: "What there is to choose." },
-          { name: "many", type: "boolean", default: "false", children: "Takes more than one." },
+          { name: "multiple", type: "boolean", default: "false", children: "Takes more than one." },
           { name: "other", type: "boolean", default: "false", children: "Also takes the reader's own words." },
           { name: "optional", type: "boolean", default: "false", children: "May be left without an answer." },
         ]}
@@ -80,7 +80,7 @@ import "anwyn/questions.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-questions-colour", light: "#262421", dark: "#eae7df", children: "Words and the button." },
+          { name: "--anwyn-questions-color", light: "#262421", dark: "#eae7df", children: "Words and the button." },
           { name: "--anwyn-questions-quiet", light: "#6a665e", dark: "#a19d94", children: "Lines under a title." },
           { name: "--anwyn-questions-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
           { name: "--anwyn-questions-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "A row chosen." },

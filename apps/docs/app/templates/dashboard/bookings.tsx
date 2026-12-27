@@ -82,7 +82,7 @@ export function Bookings({ bookings, checkedIn, view, room, ...on }: BookingsPro
         actions={(chosen, clear) => (
           <>
             <Button
-              tone="soft"
+              variant="soft"
               onClick={() => {
                 on.onMarkPaid(chosen);
                 clear();
@@ -91,7 +91,7 @@ export function Bookings({ bookings, checkedIn, view, room, ...on }: BookingsPro
               Mark paid
             </Button>
             <Button
-              tone="plain"
+              variant="plain"
               onClick={() => {
                 on.onSendDirections(chosen);
                 clear();

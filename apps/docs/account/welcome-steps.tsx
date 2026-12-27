@@ -201,7 +201,7 @@ export function InviteStep({ draft, change, next }: StepProps) {
         return { ...result, errors: { emails: list.join(" ") } };
       }}
       other={
-        <Button tone="plain" className="mt-2 w-full" onClick={next}>
+        <Button variant="plain" className="mt-2 w-full" onClick={next}>
           {draft.invited.length > 0 ? "Go on without them" : "I'll do this later"}
         </Button>
       }

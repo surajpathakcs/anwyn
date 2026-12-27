@@ -2,19 +2,19 @@
 import type { ElementType, ReactElement, ReactNode } from "react";
 import { cx } from "../internal/cx";
 import type { Theme } from "../internal/media";
-import type { Action, ButtonStatus, ButtonTone } from "./types";
+import type { Action, ButtonStatus, ButtonVariant } from "./types";
 import { useGlint } from "./use-glint";
 
 type ShellProps = Action & {
   children: ReactNode;
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
   theme?: Theme;
   state?: ButtonStatus;
 };
 
 export function Shell({
   as,
-  tone = "solid",
+  variant = "solid",
   theme = "auto",
   state = "idle",
   className,
@@ -33,7 +33,7 @@ export function Shell({
       {...glint}
       className={cx("anwyn-button", className)}
       data-anwyn-theme={theme}
-      data-anwyn-tone={tone}
+      data-anwyn-tone={variant}
       data-anwyn-state={state}
     />
   );

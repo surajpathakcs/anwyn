@@ -8,7 +8,7 @@
     --anwyn-chart-2: #b4b4b9;
     --anwyn-chart-3: #6e6e73;
     --anwyn-chart-4: #d8d8dc;
-    --anwyn-chart-colour: #1d1d1f;
+    --anwyn-chart-color: #1d1d1f;
     --anwyn-chart-quiet: #6e6e73;
     --anwyn-chart-grid: rgb(0 0 0 / 0.16);
     --anwyn-chart-glass: rgb(255 255 255 / 0.94);
@@ -18,7 +18,7 @@
       --anwyn-chart-2: #636368;
       --anwyn-chart-3: #98989d;
       --anwyn-chart-4: #48484a;
-      --anwyn-chart-colour: #f5f5f7;
+      --anwyn-chart-color: #f5f5f7;
       --anwyn-chart-quiet: #98989d;
       --anwyn-chart-grid: rgb(255 255 255 / 0.18);
       --anwyn-chart-glass: rgb(38 37 35 / 0.94);
@@ -30,7 +30,7 @@
     margin: 0;
     min-width: 0;
     font-size: 0.9375rem;
-    color: var(--anwyn-chart-colour);
+    color: var(--anwyn-chart-color);
   }
 }
 
@@ -219,7 +219,7 @@
   --anwyn-counter-time: 320ms;
   margin-inline-start: auto;
   padding-inline-start: 1.2em;
-  color: var(--anwyn-chart-colour);
+  color: var(--anwyn-chart-color);
 }
 .anwyn-chart-plot[data-anwyn-open] :is(.anwyn-chart-hair, .anwyn-chart-dot, .anwyn-chart-tip) {
   opacity: 1;

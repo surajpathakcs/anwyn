@@ -71,7 +71,7 @@ export function Overview() {
                 data={rest.months}
                 x="month"
                 series={[
-                  { id: "revenue", name: "Revenue", colour: "var(--anwyn-brand, #5b7f2e)" },
+                  { id: "revenue", name: "Revenue", color: "var(--anwyn-brand, #5b7f2e)" },
                   { id: "hoped", name: "Planned", kind: "line", dashed: true },
                 ]}
                 format={pounds}
@@ -101,7 +101,7 @@ export function Overview() {
                           <p className="text-sm text-muted-foreground tabular-nums">{money(customer.monthly)} due</p>
                         </div>
                         <Button
-                          tone="soft"
+                          variant="soft"
                           onClick={() => sendReminders([customer.id])}
                           labels={{ busy: "Sending", done: "Sent", failed: "Not sent, try again" }}
                         >

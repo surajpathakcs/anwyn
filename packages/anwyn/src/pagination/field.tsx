@@ -12,14 +12,14 @@ interface FieldProps {
   /** What it shows while nobody types in it. A gap shows dots. */
   page?: number;
   as: ElementType;
-  hrefFor?: (page: number) => string;
+  hrefOf?: (page: number) => string;
   /** A press on the link to that page. */
   onLink: (event: MouseEvent, page: number) => void;
   /** Called on Enter with the page typed. */
   onGo: (page: number, field: HTMLInputElement) => void;
 }
 
-export function Field({ className, label, pages, page, as: Link, hrefFor, onLink, onGo }: FieldProps): ReactElement {
+export function Field({ className, label, pages, page, as: Link, hrefOf, onLink, onGo }: FieldProps): ReactElement {
   const link = useRef<HTMLSpanElement>(null);
   const [typed, setTyped] = useState<string | null>(null);
   const to = read(typed ?? "", pages);
@@ -66,9 +66,9 @@ export function Field({ className, label, pages, page, as: Link, hrefFor, onLink
           }
         }}
       />
-      {hrefFor && to !== null ? (
+      {hrefOf && to !== null ? (
         <span ref={link} style={srOnly} aria-hidden="true">
-          <Link href={hrefFor(to)} tabIndex={-1} onClick={(event: MouseEvent) => onLink(event, to)} />
+          <Link href={hrefOf(to)} tabIndex={-1} onClick={(event: MouseEvent) => onLink(event, to)} />
         </span>
       ) : null}
     </>

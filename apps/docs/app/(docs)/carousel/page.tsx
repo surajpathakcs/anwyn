@@ -96,7 +96,7 @@ import "anwyn/carousel.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-carousel-colour", light: "#262421", dark: "#eae7df", children: "Marks and arrows." },
+          { name: "--anwyn-carousel-color", light: "#262421", dark: "#eae7df", children: "Marks and arrows." },
           {
             name: "--anwyn-carousel-bed",
             light: "#262421 at 6.5%",

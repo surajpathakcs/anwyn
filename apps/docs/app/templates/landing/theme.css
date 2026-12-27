@@ -19,18 +19,18 @@
   --anwyn-navbar-frost: color-mix(in srgb, var(--paper) 80%, transparent);
 }
 .ashgrove .anwyn-button {
-  --anwyn-button-colour: var(--moss);
+  --anwyn-button-color: var(--moss);
   --anwyn-button-ink: var(--on-moss);
 }
 .ashgrove .anwyn-date {
-  --anwyn-date-colour: var(--ink);
+  --anwyn-date-color: var(--ink);
 }
 .ashgrove .anwyn-stack {
   --anwyn-stack-ground: var(--card);
-  --anwyn-stack-colour: var(--ink);
+  --anwyn-stack-color: var(--ink);
 }
 /* On the photograph the button is paper in both light and dark. */
 .ashgrove #top .anwyn-button {
-  --anwyn-button-colour: #f8f6f0;
+  --anwyn-button-color: #f8f6f0;
   --anwyn-button-ink: #1d1c19;
 }

@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-questions) {
-    --anwyn-questions-colour: #262421;
+    --anwyn-questions-color: #262421;
     --anwyn-questions-quiet: #6a665e;
     --anwyn-questions-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-questions-bed: rgb(38 36 33 / 0.065);
@@ -11,7 +11,7 @@
     --anwyn-questions-error: #a8452f;
 
     @variant anwyn-dark {
-      --anwyn-questions-colour: #eae7df;
+      --anwyn-questions-color: #eae7df;
       --anwyn-questions-quiet: #a19d94;
       --anwyn-questions-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-questions-bed: rgb(234 231 223 / 0.09);
@@ -27,7 +27,7 @@
     max-width: 100%;
     font-size: 1rem;
     line-height: 1.5;
-    color: var(--anwyn-questions-colour);
+    color: var(--anwyn-questions-color);
   }
 }
 .anwyn-questions {
@@ -58,7 +58,7 @@
   cursor: default;
 }
 .anwyn-questions button:focus-visible {
-  outline: 2px solid var(--anwyn-questions-colour);
+  outline: 2px solid var(--anwyn-questions-color);
   outline-offset: 2px;
 }
 .anwyn-questions-top {
@@ -104,7 +104,7 @@
 }
 @media (hover: hover) {
   .anwyn-questions-top > button:hover {
-    color: var(--anwyn-questions-colour);
+    color: var(--anwyn-questions-color);
   }
 }
 
@@ -188,7 +188,7 @@
   }
 }
 .anwyn-questions-option:has(> input:focus-visible) {
-  outline: 2px solid var(--anwyn-questions-colour);
+  outline: 2px solid var(--anwyn-questions-color);
   outline-offset: -2px;
 }
 .anwyn-questions-key {
@@ -317,7 +317,7 @@
   padding: 0.25em 1.25em;
   /* The card's radius less its padding. */
   border-radius: var(--anwyn-radius, 0.8em);
-  background: var(--anwyn-questions-fill, var(--anwyn-brand, var(--anwyn-questions-colour)));
+  background: var(--anwyn-questions-fill, var(--anwyn-brand, var(--anwyn-questions-color)));
   color: var(--anwyn-questions-ink);
   transition: opacity 180ms ease;
 }

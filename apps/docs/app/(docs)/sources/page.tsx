@@ -79,7 +79,7 @@ import "anwyn/sources.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-sources-colour", light: "#262421", dark: "#eae7df", children: "Titles." },
+          { name: "--anwyn-sources-color", light: "#262421", dark: "#eae7df", children: "Titles." },
           { name: "--anwyn-sources-quiet", light: "#6a665e", dark: "#a19d94", children: "Numbers, sites and quotes." },
           {
             name: "--anwyn-sources-bed",

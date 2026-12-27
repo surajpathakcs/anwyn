@@ -3,14 +3,14 @@
 @layer base {
   :where(.anwyn-stack) {
     --anwyn-stack-ground: #f1eee7;
-    --anwyn-stack-colour: #262421;
+    --anwyn-stack-color: #262421;
     --anwyn-stack-radius: 1.5rem;
     --anwyn-stack-dim: 0.07;
     --anwyn-stack-rest: 30svh;
 
     @variant anwyn-dark {
       --anwyn-stack-ground: #262421;
-      --anwyn-stack-colour: #eae7df;
+      --anwyn-stack-color: #eae7df;
       --anwyn-stack-dim: 0.16;
     }
   }
@@ -68,7 +68,7 @@
   overflow: clip;
   border-radius: var(--anwyn-stack-radius);
   background: var(--anwyn-stack-ground);
-  color: var(--anwyn-stack-colour);
+  color: var(--anwyn-stack-color);
   box-shadow: 0 -0.25rem 1.5rem rgb(0 0 0 / 0.07);
   transform-origin: 50% 0;
 }

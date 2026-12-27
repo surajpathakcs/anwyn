@@ -7,7 +7,7 @@ it("is drawn on the server as it stands, the value whole in two halves, and does
   let asked = 0;
   const html = renderToString(
     <>
-      <Copy value="https://house.example/k/9f3a" shows />
+      <Copy value="https://house.example/k/9f3a" showValue />
       <Copy value={() => String(++asked)}>Copy link</Copy>
     </>,
   );

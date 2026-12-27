@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
-  color: var(--anwyn-editor-colour);
+  color: var(--anwyn-editor-color);
 }
 .anwyn-editor-group {
   display: flex;
@@ -61,7 +61,7 @@
   cursor: default;
 }
 .anwyn-editor-tools button:focus-visible {
-  box-shadow: 0 0 0 2px var(--anwyn-editor-colour);
+  box-shadow: 0 0 0 2px var(--anwyn-editor-color);
 }
 @media (hover: hover) {
   .anwyn-editor-tools button:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]):hover {

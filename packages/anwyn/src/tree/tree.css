@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-tree) {
-    --anwyn-tree-colour: #262421;
+    --anwyn-tree-color: #262421;
     --anwyn-tree-quiet: #6a665e;
     --anwyn-tree-bed: rgb(38 36 33 / 0.085);
     --anwyn-tree-hover: rgb(38 36 33 / 0.045);
@@ -12,7 +12,7 @@
     --anwyn-tree-indent: clamp(0.6em, 4cqi, 1.25em);
 
     @variant anwyn-dark {
-      --anwyn-tree-colour: #eae7df;
+      --anwyn-tree-color: #eae7df;
       --anwyn-tree-quiet: #a19d94;
       --anwyn-tree-bed: rgb(234 231 223 / 0.11);
       --anwyn-tree-hover: rgb(234 231 223 / 0.06);
@@ -24,7 +24,7 @@
   .anwyn-tree {
     position: relative;
     width: 100%;
-    color: var(--anwyn-tree-colour);
+    color: var(--anwyn-tree-color);
     font-size: 0.9375rem;
     line-height: 1.35;
   }
@@ -69,7 +69,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 li:focus-visible > .anwyn-tree-row {
-  outline: 2px solid var(--anwyn-tree-colour);
+  outline: 2px solid var(--anwyn-tree-color);
   outline-offset: -2px;
 }
 li[aria-disabled="true"] > .anwyn-tree-row {
@@ -196,7 +196,7 @@ li[aria-expanded="true"] > .anwyn-tree-row .anwyn-tree-front {
   background-position-x: right 1.025em;
 }
 .anwyn-tree .anwyn-tree-fold > ul[data-anwyn-current] {
-  --anwyn-tree-rule: var(--anwyn-tree-colour);
+  --anwyn-tree-rule: var(--anwyn-tree-color);
 }
 
 .anwyn-tree-bed {
@@ -237,7 +237,7 @@ li[aria-expanded="true"] > .anwyn-tree-row .anwyn-tree-front {
   left: 0;
   height: 2px;
   border-radius: 1px;
-  background: var(--anwyn-tree-colour);
+  background: var(--anwyn-tree-color);
   opacity: 0;
   pointer-events: none;
 }

@@ -23,7 +23,7 @@
 
 @layer base {
   :where(.anwyn-toggles, .anwyn-toggle) {
-    --anwyn-toggle-colour: #262421;
+    --anwyn-toggle-color: #262421;
     --anwyn-toggle-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-toggle-quiet: #6a665e;
     --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
@@ -32,7 +32,7 @@
     --anwyn-toggle-radius: var(--anwyn-radius, 0.5625em);
 
     @variant anwyn-dark {
-      --anwyn-toggle-colour: #eae7df;
+      --anwyn-toggle-color: #eae7df;
       --anwyn-toggle-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-toggle-quiet: #a19d94;
       --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
@@ -163,7 +163,7 @@
 }
 @media (hover: hover) {
   :is(.anwyn-toggle-cell, .anwyn-toggle):not([aria-pressed="true"], :has(> input:checked)):hover {
-    color: var(--anwyn-toggle-colour);
+    color: var(--anwyn-toggle-color);
   }
 }
 :is(.anwyn-toggle-cell, .anwyn-toggle):is(:disabled, :has(> input:disabled)) {

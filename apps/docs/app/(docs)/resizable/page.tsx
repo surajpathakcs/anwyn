@@ -93,7 +93,7 @@ import "anwyn/resizable.css";
             optional: true,
             children: "Called with every size in percent once an edge comes to rest. 0 is folded away.",
           },
-          { name: "labels", type: "{ edge, size, folded }", optional: true, children: "What the edges say." },
+          { name: "labels", type: "{ edge, size, collapsed }", optional: true, children: "What the edges say." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -137,7 +137,7 @@ import "anwyn/resizable.css";
             children: "The hairline.",
           },
           {
-            name: "--anwyn-resize-colour",
+            name: "--anwyn-resize-color",
             light: "#262421",
             dark: "#eae7df",
             children: "The handle, and the edge that's held.",

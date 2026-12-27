@@ -9,7 +9,7 @@
 
 @layer base {
   :where(.anwyn-book) {
-    --anwyn-book-colour: #262421;
+    --anwyn-book-color: #262421;
     --anwyn-book-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-book-quiet: #6a665e;
     --anwyn-book-bed: rgb(38 36 33 / 0.065);
@@ -18,7 +18,7 @@
     --anwyn-book-success: #3f6b4f;
 
     @variant anwyn-dark {
-      --anwyn-book-colour: #eae7df;
+      --anwyn-book-color: #eae7df;
       --anwyn-book-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-book-quiet: #a19d94;
       --anwyn-book-bed: rgb(234 231 223 / 0.09);
@@ -34,7 +34,7 @@
     width: 100%;
     min-width: 0;
     max-width: 24em;
-    color: var(--anwyn-book-colour);
+    color: var(--anwyn-book-color);
     line-height: 1.4;
     text-align: start;
   }
@@ -64,7 +64,7 @@
 }
 .anwyn-book :is(button, h3):focus-visible,
 .anwyn-book-zone:has(select:focus-visible) {
-  outline: 2px solid var(--anwyn-book-colour);
+  outline: 2px solid var(--anwyn-book-color);
   outline-offset: 2px;
 }
 /* We move the focus by script, which browsers may take for the keyboard. */
@@ -202,14 +202,14 @@
 }
 .anwyn-book-day[data-anwyn-free] {
   background: var(--anwyn-book-bed);
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
   font-weight: 500;
 }
 .anwyn-book-day[data-anwyn-free]:hover {
   background: var(--anwyn-book-deep);
 }
 .anwyn-book-day[data-anwyn-chosen] {
-  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-colour)));
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-color)));
   color: var(--anwyn-book-ink);
 }
 /* Inside the day: a fold clips at its edges. */
@@ -287,7 +287,7 @@
   padding-inline: 1em;
   border-radius: 0.625em;
   background: var(--anwyn-book-bed);
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
 }
 .anwyn-book-note > button {
   margin-block-start: 0.5em;
@@ -349,7 +349,7 @@
 .anwyn-book-confirm {
   min-height: 3em;
   border-radius: var(--anwyn-radius, 0.75em);
-  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-colour)));
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-color)));
   color: var(--anwyn-book-ink);
   font-weight: 500;
 }
@@ -374,7 +374,7 @@
   overflow-wrap: anywhere;
 }
 .anwyn-book-zone:hover {
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
 }
 .anwyn-book-zone > select {
   position: absolute;

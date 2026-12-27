@@ -10,7 +10,8 @@ export interface Formats {
   hour: Intl.DateTimeFormat;
 }
 
-export function makeFormats(locale: string | undefined, hourCycle: "h12" | "h23" | undefined): Formats {
+export function makeFormats(locale: string | undefined, hour12: boolean | undefined): Formats {
+  const hourCycle = hour12 === undefined ? undefined : hour12 ? "h12" : "h23";
   const build = (loc: string | undefined): Formats => ({
     time: new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit", hourCycle, timeZone: "UTC" }),
     hour: new Intl.DateTimeFormat(loc, { hour: "numeric", hourCycle, timeZone: "UTC" }),

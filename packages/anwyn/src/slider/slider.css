@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-slider) {
-    --anwyn-slider-colour: #262421;
+    --anwyn-slider-color: #262421;
     --anwyn-slider-ink: var(--anwyn-brand-ink, #fbfaf6);
     --anwyn-slider-quiet: #6a665e;
     --anwyn-slider-bed: rgb(38 36 33 / 0.12);
@@ -10,7 +10,7 @@
     --anwyn-slider-error: #a8452f;
 
     @variant anwyn-dark {
-      --anwyn-slider-colour: #eae7df;
+      --anwyn-slider-color: #eae7df;
       --anwyn-slider-ink: var(--anwyn-brand-ink, #1b1a17);
       --anwyn-slider-quiet: #a19d94;
       --anwyn-slider-bed: rgb(234 231 223 / 0.16);
@@ -24,7 +24,7 @@
     width: 100%;
     min-width: 8em;
     font-size: 0.9375rem;
-    color: var(--anwyn-slider-colour);
+    color: var(--anwyn-slider-color);
   }
   .anwyn-slider[data-anwyn-labelled] {
     padding-bottom: 1.5em;
@@ -81,7 +81,7 @@
   transition: background-color 160ms ease;
 }
 .anwyn-slider-bars > span[data-anwyn-in] {
-  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-color)));
 }
 
 .anwyn-slider-rail {
@@ -117,7 +117,7 @@
   inset-inline-start: calc(var(--anwyn-slider-from) * 100%);
   width: calc((var(--anwyn-slider-to) - var(--anwyn-slider-from)) * 100%);
   translate: 0 -50%;
-  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-color)));
   pointer-events: none;
   transition:
     inset-inline-start 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
@@ -211,7 +211,7 @@
   scale: 1.18;
 }
 .anwyn-slider-thumb > input:focus-visible + .anwyn-slider-knob {
-  outline: 2px solid var(--anwyn-slider-colour);
+  outline: 2px solid var(--anwyn-slider-color);
   outline-offset: 3px;
 }
 .anwyn-slider[data-anwyn-pointed] .anwyn-slider-knob {
@@ -224,7 +224,7 @@
   left: 0;
   padding: 0.2em 0.65em;
   border-radius: 100vmax;
-  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-colour)));
+  background: var(--anwyn-slider-fill, var(--anwyn-brand, var(--anwyn-slider-color)));
   color: var(--anwyn-slider-ink);
   font-weight: 500;
   white-space: nowrap;
@@ -257,7 +257,7 @@
 
 /* Only the track: the words keep their colour. */
 .anwyn-slider-rail:has(input[aria-invalid="true"]) {
-  --anwyn-slider-colour: var(--anwyn-slider-error);
+  --anwyn-slider-color: var(--anwyn-slider-error);
 }
 
 /* Under the finger it follows exactly; only a press elsewhere makes it travel. */

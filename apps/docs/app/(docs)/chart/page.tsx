@@ -56,7 +56,7 @@ import "anwyn/chart.css";
   x="month"
   series={[
     { id: "hoped", name: "Hoped for", kind: "line" },
-    { id: "now", name: "Sold", colour: "var(--anwyn-chart-2)" },
+    { id: "now", name: "Sold", color: "var(--anwyn-chart-2)" },
   ]}
 />`}</Code>
       <p className={p}>
@@ -99,7 +99,7 @@ import "anwyn/chart.css";
           { name: "--anwyn-chart-2", light: "#b4b4b9", dark: "#636368", children: "Second series." },
           { name: "--anwyn-chart-3", light: "#6e6e73", dark: "#98989d", children: "Third series." },
           { name: "--anwyn-chart-4", light: "#d8d8dc", dark: "#48484a", children: "Fourth series." },
-          { name: "--anwyn-chart-colour", light: "#1d1d1f", dark: "#f5f5f7", children: "Numbers." },
+          { name: "--anwyn-chart-color", light: "#1d1d1f", dark: "#f5f5f7", children: "Numbers." },
           { name: "--anwyn-chart-quiet", light: "#6e6e73", dark: "#98989d", children: "Axes and names." },
           { name: "--anwyn-chart-grid", light: "black at 6%", dark: "white at 8%", children: "Grid lines." },
           { name: "--anwyn-chart-glass", light: "white at 80%", dark: "#2c2c2e at 78%", children: "The label." },

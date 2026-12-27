@@ -8,7 +8,7 @@ export interface PiePart {
   /** Nothing below 0. */
   value: number;
   /** Any CSS colour. Default: one of six from the palette, in order. */
-  colour?: string;
+  color?: string;
 }
 
 export interface PieProps extends Omit<ComponentPropsWithRef<"figure">, "children"> {
@@ -19,13 +19,13 @@ export interface PieProps extends Omit<ComponentPropsWithRef<"figure">, "childre
   /** A ring, a whole pie, or one bar cut into parts, which is the easiest to compare. Default "donut". */
   kind?: "donut" | "pie" | "bar";
   /** The most parts to draw. The smallest are put together as `other`. Default 6. */
-  most?: number;
+  max?: number;
   /** What the rest are called together. Default "Other". */
   other?: string;
   /** Under the total in the ring. Default "Total". */
   total?: string;
   /** Takes the total's place in the ring. */
-  centre?: ReactNode;
+  center?: ReactNode;
   /** How numbers are written, as for Intl.NumberFormat. */
   format?: Intl.NumberFormatOptions;
   /** Default "en-US". */

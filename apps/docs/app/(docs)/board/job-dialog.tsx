@@ -39,7 +39,7 @@ function JobForm({ job, onClose, onSave, onRemove }: Omit<JobDialogProps, "open"
       <div className="mt-2 flex justify-between gap-3">
         <Button
           type="button"
-          tone="plain"
+          variant="plain"
           onClick={() => {
             onRemove(job.id);
             onClose();

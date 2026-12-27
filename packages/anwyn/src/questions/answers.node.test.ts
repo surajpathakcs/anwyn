@@ -5,7 +5,7 @@ import type { Question } from "./types";
 
 const options = ["a", "b", "c"].map((value) => ({ value, label: value.toUpperCase() }));
 const one: Question = { id: "one", title: "One", options, other: true };
-const many: Question = { id: "many", title: "Many", options, many: true, other: true, optional: true };
+const many: Question = { id: "many", title: "Many", options, multiple: true, other: true, optional: true };
 
 describe("answers", () => {
   it("keep one, or many in the order of the options", () => {

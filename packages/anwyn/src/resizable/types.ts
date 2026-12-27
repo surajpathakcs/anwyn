@@ -8,7 +8,7 @@ export interface ResizableLabels {
   /** Where an edge is, by the pane before it. Default "Folders 25%". */
   size: (pane: string, percent: number) => string;
   /** The same when that pane is folded away. Default "Folders folded away". */
-  folded: (pane: string) => string;
+  collapsed: (pane: string) => string;
 }
 
 export interface ResizablePanelProps extends ComponentPropsWithRef<"div"> {

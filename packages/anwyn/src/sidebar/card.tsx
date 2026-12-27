@@ -14,15 +14,15 @@ interface CardProps {
   shown: Shown;
   card: Held;
   /** Whether a folder's items go in it. */
-  folded: boolean;
+  collapsed: boolean;
   Link: ElementType;
   id: string;
   onChoose: (item: SidebarItem) => void;
 }
 
-export function Card({ item, shown, card, folded, Link, id, onChoose }: CardProps): ReactElement {
+export function Card({ item, shown, card, collapsed, Link, id, onChoose }: CardProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
-  const folder = folded && isFolder(item);
+  const folder = collapsed && isFolder(item);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;

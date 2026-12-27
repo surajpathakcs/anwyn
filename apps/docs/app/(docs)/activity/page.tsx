@@ -76,7 +76,7 @@ import "anwyn/activity.css";
       <p className={p}>Everything is in em, so the font size scales it.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-activity-colour", light: "#262421", dark: "#eae7df", children: "Words, ring and label." },
+          { name: "--anwyn-activity-color", light: "#262421", dark: "#eae7df", children: "Words, ring and label." },
           { name: "--anwyn-activity-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the label." },
           { name: "--anwyn-activity-quiet", light: "#6a665e", dark: "#a19d94", children: "Names and summary." },
           {

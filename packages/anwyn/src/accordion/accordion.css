@@ -9,12 +9,12 @@
 
 @layer base {
   :where(.anwyn-accordion) {
-    --anwyn-accordion-colour: #262421;
+    --anwyn-accordion-color: #262421;
     --anwyn-accordion-quiet: #6a665e;
     --anwyn-accordion-line: rgb(38 36 33 / 0.12);
 
     @variant anwyn-dark {
-      --anwyn-accordion-colour: #eae7df;
+      --anwyn-accordion-color: #eae7df;
       --anwyn-accordion-quiet: #a19d94;
       --anwyn-accordion-line: rgb(234 231 223 / 0.15);
     }
@@ -23,7 +23,7 @@
 @layer base {
   .anwyn-accordion {
     min-width: 0;
-    color: var(--anwyn-accordion-colour);
+    color: var(--anwyn-accordion-color);
     text-align: start;
   }
 }
@@ -65,10 +65,10 @@
   transition: color 160ms ease;
 }
 .anwyn-accordion-title:is(:hover, :focus-visible, [aria-expanded="true"]):enabled {
-  color: var(--anwyn-accordion-colour);
+  color: var(--anwyn-accordion-color);
 }
 .anwyn-accordion-title:focus-visible {
-  outline: 2px solid var(--anwyn-accordion-colour);
+  outline: 2px solid var(--anwyn-accordion-color);
   outline-offset: 3px;
 }
 .anwyn-accordion-title:disabled {

@@ -117,7 +117,7 @@ export interface SheetImportProps extends Omit<ComponentPropsWithRef<"div">, "ch
   // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- returning nothing means they are all in
   onImport: (rows: SheetRow[], tools: SheetTools) => Promise<SheetRefusals | void>;
   /** The most rows it takes. Default 10,000. */
-  most?: number;
+  maxRows?: number;
   /** How a day like 03/04/2026 is meant. Default "day-first". */
   dates?: "day-first" | "month-first";
   /** How numbers are written on the screen. Default "en-US". */

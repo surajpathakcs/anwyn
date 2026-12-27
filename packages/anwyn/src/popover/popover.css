@@ -2,14 +2,14 @@
 
 @layer base {
   :where(.anwyn-popover-shell, .anwyn-popover) {
-    --anwyn-popover-colour: #262421;
+    --anwyn-popover-color: #262421;
     --anwyn-popover-paper: #fdfcfa;
     --anwyn-popover-edge: rgb(38 36 33 / 0.09);
     --anwyn-popover-width: 24rem;
-    --anwyn-popover-ring: var(--anwyn-popover-colour);
+    --anwyn-popover-ring: var(--anwyn-popover-color);
 
     @variant anwyn-dark {
-      --anwyn-popover-colour: #eae7df;
+      --anwyn-popover-color: #eae7df;
       --anwyn-popover-paper: #2a2926;
       --anwyn-popover-edge: rgb(234 231 223 / 0.13);
     }
@@ -22,7 +22,7 @@
     border: 0;
     border-radius: var(--anwyn-radius, 1em);
     background: var(--anwyn-popover-paper);
-    color: var(--anwyn-popover-colour);
+    color: var(--anwyn-popover-color);
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.5;
@@ -128,7 +128,7 @@
   height: 8px;
   margin: -0.5px 0 0 -8px;
   overflow: visible;
-  fill: var(--anwyn-popover-arrow-colour, var(--anwyn-popover-paper));
+  fill: var(--anwyn-popover-arrow-color, var(--anwyn-popover-paper));
   filter: drop-shadow(0 1px 0 var(--anwyn-popover-edge));
   pointer-events: none;
 }

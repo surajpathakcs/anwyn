@@ -52,15 +52,15 @@ export function LooksDemo() {
     <div className="mt-6 grid justify-start gap-4 rounded-3xl bg-code p-7 sm:p-9">
       {(["soft", "solid", "outline"] as const).map((look) => (
         <div key={look} className="flex flex-wrap gap-2">
-          <Badge look={look}>Draft</Badge>
-          <Badge look={look} tone="good" dot>
+          <Badge variant={look}>Draft</Badge>
+          <Badge variant={look} tone="good" dot>
             Paid
           </Badge>
-          <Badge look={look} tone="warn">
+          <Badge variant={look} tone="warn">
             Due
           </Badge>
-          <Badge look={look} tone="bad" count={3} />
-          <Badge look={look} tone="info" pulse>
+          <Badge variant={look} tone="bad" count={3} />
+          <Badge variant={look} tone="info" pulse>
             Live
           </Badge>
         </div>

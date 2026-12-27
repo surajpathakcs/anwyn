@@ -15,7 +15,7 @@ function hold(event: MouseEvent<HTMLButtonElement>): void {
 export function Steps({
   steps,
   current,
-  onStepSelect,
+  onStepPress,
   direction = "row",
   labels,
   theme = "auto",
@@ -29,7 +29,7 @@ export function Steps({
         <ol className="anwyn-steps-list" data-direction={direction}>
           {steps.map((step, i) => {
             const state = i < current ? "done" : i === current ? "current" : "todo";
-            const button = state === "done" && onStepSelect !== undefined;
+            const button = state === "done" && onStepPress !== undefined;
             return (
               <li
                 key={step.id}
@@ -58,7 +58,7 @@ export function Steps({
                     className="anwyn-steps-button"
                     onClick={(event) => {
                       hold(event);
-                      onStepSelect(i);
+                      onStepPress(i);
                     }}
                   >
                     <span style={srOnly}>

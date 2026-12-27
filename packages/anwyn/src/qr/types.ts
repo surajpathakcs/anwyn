@@ -12,7 +12,7 @@ export interface QRSVGOptions {
   /** "round" joins neighbouring modules into soft shapes. Default "square". */
   shape?: "square" | "round";
   /** The code's colour. Keep it much darker than the ground. */
-  colour?: string;
+  color?: string;
   /** What it's printed on, quiet margin and all. */
   ground?: string;
   /** A picture for the middle, as a URL. It gets a square cleared for it, small enough to be read around. */

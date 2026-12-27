@@ -8,7 +8,7 @@ import { useLean } from "./use-lean";
 
 /** A browser's window with your page in it, laid out as wide as you say. */
 export function Browser({
-  colour = "silver",
+  color = "silver",
   tilt = false,
   theme = "auto",
   address,
@@ -38,7 +38,7 @@ export function Browser({
       style={{ "--page-w": width, "--page-h": height, ...style } as CSSProperties}
       data-anwyn-theme={theme}
       data-anwyn-frame="browser"
-      data-anwyn-colour={colour}
+      data-anwyn-color={color}
       data-anwyn-tilt={tilt === true ? "left" : tilt || undefined}
     >
       <div className="anwyn-frames-in">

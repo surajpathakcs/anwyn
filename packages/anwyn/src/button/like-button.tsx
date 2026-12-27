@@ -12,7 +12,7 @@ export function LikeButton({
   onLikedChange,
   count,
   label = "Like",
-  tone = "soft",
+  variant = "soft",
   className,
   onClick,
   ...rest
@@ -31,7 +31,7 @@ export function LikeButton({
       aria-pressed={liked}
       aria-label={count === undefined ? label : `${label}, ${count}`}
       {...rest}
-      tone={tone}
+      variant={variant}
       className={cx("anwyn-button-like", className)}
       onClick={press}
     >

@@ -103,7 +103,7 @@ describe("SheetImport", () => {
   });
 
   it("says why a file won't do, and takes pasted cells", async () => {
-    show(() => Promise.resolve(), { most: 2 });
+    show(() => Promise.resolve(), { maxRows: 2 });
     give("");
     await waitFor(() => assert.match(screen.getByRole("alert").textContent, /no rows/));
     give("Name,Email\n" + "a,a@x.example\n".repeat(4));

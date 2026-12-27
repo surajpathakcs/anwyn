@@ -40,7 +40,7 @@ export function MorphButton({
   icon,
   pressed,
   label,
-  tone = "soft",
+  variant = "soft",
   className,
   ...rest
 }: MorphButtonProps): ReactElement {
@@ -50,7 +50,7 @@ export function MorphButton({
       aria-pressed={rest["aria-expanded"] === undefined ? pressed : undefined}
       aria-label={label}
       {...rest}
-      tone={tone}
+      variant={variant}
       className={cx("anwyn-button-morph", className)}
     >
       <span className="anwyn-button-icon" data-icon={icon} data-pressed={pressed} aria-hidden="true">

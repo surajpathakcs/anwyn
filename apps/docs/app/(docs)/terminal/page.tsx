@@ -104,7 +104,7 @@ import "anwyn/terminal.css";
       <VarsTable
         rows={[
           { name: "--anwyn-terminal-ground", light: "#f8f4ea", dark: "#2b3032", children: <>Paper, and slate.</> },
-          { name: "--anwyn-terminal-colour", light: "#2b2822", dark: "#ecebe4", children: <>What is typed.</> },
+          { name: "--anwyn-terminal-color", light: "#2b2822", dark: "#ecebe4", children: <>What is typed.</> },
           { name: "--anwyn-terminal-quiet", light: "#6b6557", dark: "#a9b0ae", children: <>What is printed.</> },
           {
             name: "--anwyn-terminal-accent",

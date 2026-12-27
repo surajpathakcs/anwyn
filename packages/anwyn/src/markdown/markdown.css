@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-markdown) {
-    --anwyn-markdown-colour: #262421;
+    --anwyn-markdown-color: #262421;
     --anwyn-markdown-quiet: #6a665e;
     --anwyn-markdown-line: rgb(38 36 33 / 0.14);
     --anwyn-markdown-bed: rgb(38 36 33 / 0.055);
@@ -11,7 +11,7 @@
     --anwyn-markdown-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
     @variant anwyn-dark {
-      --anwyn-markdown-colour: #eae7df;
+      --anwyn-markdown-color: #eae7df;
       --anwyn-markdown-quiet: #a19d94;
       --anwyn-markdown-line: rgb(234 231 223 / 0.16);
       --anwyn-markdown-bed: rgb(234 231 223 / 0.08);
@@ -22,7 +22,7 @@
 @layer base {
   .anwyn-markdown {
     min-width: 0;
-    color: var(--anwyn-markdown-colour);
+    color: var(--anwyn-markdown-color);
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -140,7 +140,7 @@
   width: 1em;
   height: 1em;
   margin: 0.3em 0 0;
-  accent-color: var(--anwyn-markdown-fill, var(--anwyn-brand, var(--anwyn-markdown-colour)));
+  accent-color: var(--anwyn-markdown-fill, var(--anwyn-brand, var(--anwyn-markdown-color)));
 }
 .anwyn-markdown li > div {
   min-width: 0;
@@ -186,7 +186,7 @@
   transition: color 160ms ease;
 }
 .anwyn-markdown-bar > button:is(:hover, [data-anwyn-state="copied"]) {
-  color: var(--anwyn-markdown-colour);
+  color: var(--anwyn-markdown-color);
 }
 .anwyn-markdown-block > pre {
   overflow: auto hidden;

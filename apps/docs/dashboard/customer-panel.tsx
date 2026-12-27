@@ -83,7 +83,7 @@ export function CustomerPanel({ customer, onClose, onChange }: CustomerPanelProp
       </dl>
       <div className="mt-8 border-t border-border pt-8">
         <Button
-          tone="soft"
+          variant="soft"
           onClick={() => void change({ status: paused ? "Active" : "Paused" }, paused ? "Started again" : "Paused")}
         >
           {paused ? "Start again" : "Pause this customer"}

@@ -174,7 +174,7 @@ import "anwyn/data-table.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-data-table-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-data-table-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-data-table-quiet", light: "#6a665e", dark: "#a19d94", children: "Headers and labels." },
           { name: "--anwyn-data-table-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Behind pinned cells." },
           { name: "--anwyn-data-table-raised", light: "#fdfcfa", dark: "#2a2926", children: "What opens." },

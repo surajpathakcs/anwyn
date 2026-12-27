@@ -19,7 +19,7 @@ it("ToggleGroup on the server is radios, with the chosen one ticked", () => {
 });
 
 it("with many it is buttons, and one of them is reached by Tab", () => {
-  const html = renderToString(<ToggleGroup many label="Show" options={options} defaultValue={["Week"]} />);
+  const html = renderToString(<ToggleGroup multiple label="Show" options={options} defaultValue={["Week"]} />);
   assert.equal(html.match(/tabindex="0"/gi)?.length, 1);
   assert.match(html, /aria-pressed="true"[^>]*><span>Week/);
   assert.match(renderToString(<ToggleGroup label="None" options={[]} />), /anwyn-toggles/);

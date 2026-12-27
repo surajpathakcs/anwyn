@@ -17,7 +17,7 @@ export interface Line {
 export type Step = "file" | "match" | "check" | "done";
 
 interface Options extends Pick<SheetImportProps, "columns" | "onImport"> {
-  most: number;
+  maxRows: number;
   dayFirst: boolean;
   labels: SheetImportLabels;
   number: (value: number) => string;
@@ -42,7 +42,7 @@ const linesOf = (rows: readonly string[][], heading: boolean, matches: readonly 
     .map(({ at, cells }) => ({ at, cells: matches.map((from) => (from === null ? "" : (cells[from] ?? ""))) }));
 
 /** Everything the import knows, from the file to the last row sent. */
-export function useSheet({ columns, onImport, most, dayFirst, labels, number }: Options) {
+export function useSheet({ columns, onImport, maxRows, dayFirst, labels, number }: Options) {
   const [step, setStep] = useState<Step>("file");
   const [rows, setRows] = useState<string[][]>([]);
   const [heading, setHeading] = useState(true);
@@ -74,7 +74,8 @@ export function useSheet({ columns, onImport, most, dayFirst, labels, number }: 
     const width = Math.max(0, ...kept.slice(0, 50).map((cells) => cells.filter((cell) => cell.trim()).length));
     const first = kept.findIndex((cells) => cells.filter((cell) => cell.trim()).length > width / 2);
     const count = kept.filter(filled).length;
-    const refuse = first < 0 ? labels.nothing : count > most + 1 ? labels.tooMany(number(count), number(most)) : null;
+    const refuse =
+      first < 0 ? labels.nothing : count > maxRows + 1 ? labels.tooMany(number(count), number(maxRows)) : null;
     if (refuse) {
       setProblem(refuse);
       return;

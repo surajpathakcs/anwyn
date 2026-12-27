@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-progress, .anwyn-steps) {
-    --anwyn-progress-colour: #262421;
+    --anwyn-progress-color: #262421;
     --anwyn-progress-quiet: #6a665e;
     --anwyn-progress-bed: rgb(38 36 33 / 0.065);
     --anwyn-progress-light: rgb(255 255 255 / 0.3);
@@ -10,7 +10,7 @@
     --anwyn-progress-error: #a8452f;
 
     @variant anwyn-dark {
-      --anwyn-progress-colour: #eae7df;
+      --anwyn-progress-color: #eae7df;
       --anwyn-progress-quiet: #a19d94;
       --anwyn-progress-bed: rgb(234 231 223 / 0.09);
       --anwyn-progress-light: rgb(255 255 255 / 0.7);
@@ -24,7 +24,7 @@
   .anwyn-steps {
     margin: 0;
     width: 100%;
-    color: var(--anwyn-progress-colour);
+    color: var(--anwyn-progress-color);
     font-size: 0.9375rem;
     line-height: 1.5;
     text-align: start;
@@ -114,7 +114,7 @@
   inset-inline-start: var(--anwyn-progress-from);
   width: calc(var(--anwyn-progress-to) - var(--anwyn-progress-from));
   border-radius: inherit;
-  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-colour)));
+  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-color)));
   overflow: hidden;
   transition: background-color 200ms ease;
 }
@@ -173,7 +173,7 @@
   padding-block-end: 0;
 }
 .anwyn-steps-step:focus {
-  outline: 2px solid var(--anwyn-progress-colour);
+  outline: 2px solid var(--anwyn-progress-color);
   outline-offset: 3px;
 }
 .anwyn-steps-step[data-anwyn-pointed] {
@@ -272,7 +272,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-steps-button:focus-visible {
-  outline: 2px solid var(--anwyn-progress-colour);
+  outline: 2px solid var(--anwyn-progress-color);
   outline-offset: 3px;
 }
 .anwyn-steps-step:has(> .anwyn-steps-button:hover) .anwyn-steps-label {
@@ -294,7 +294,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-colour)));
+  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-color)));
   scale: 1 0;
   transform-origin: top;
   transition: scale 260ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;

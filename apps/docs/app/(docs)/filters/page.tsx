@@ -157,7 +157,7 @@ const change = (next: Filter[]) => {
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-filters-colour", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-filters-color", light: "#262421", dark: "#eae7df", children: "Words." },
           { name: "--anwyn-filters-quiet", light: "#6a665e", dark: "#a19d94", children: "Verbs, signs and counts." },
           {
             name: "--anwyn-filters-bed",

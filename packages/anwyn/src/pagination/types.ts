@@ -32,7 +32,7 @@ export interface PaginationProps extends Omit<ComponentPropsWithRef<"nav">, "chi
    */
   onPageChange?: ((page: number) => void) | ((page: number) => Promise<unknown>);
   /** Makes every page a real link to this address. */
-  hrefFor?: (page: number) => string;
+  hrefOf?: (page: number) => string;
   /**
    * The component to render links with, such as Next.js's `Link`. Default "a". Without it, a plain press on a link calls
    * `onPageChange`, if there is one, instead of leaving the page.

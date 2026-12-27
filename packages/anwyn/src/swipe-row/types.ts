@@ -15,7 +15,7 @@ export interface SwipeRowAction {
    */
   onSelect: () => unknown;
   /** "good" is green and "danger" is red. Default "neutral". */
-  colour?: "neutral" | "good" | "danger";
+  color?: "neutral" | "good" | "danger";
 }
 
 export interface SwipeRowProps extends Omit<ComponentPropsWithRef<"div">, "children"> {

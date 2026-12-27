@@ -47,7 +47,7 @@ export default function Page() {
       <Code>{`import { PhoneField } from "anwyn/phone-field";
 import "anwyn/phone-field.css";
 
-<PhoneField label="Your phone number" name="phone" country="GB" favourites={["GB", "IE"]} />`}</Code>
+<PhoneField label="Your phone number" name="phone" country="GB" favorites={["GB", "IE"]} />`}</Code>
       <p className={p}>
         Without <C>country</C> it starts in the one your page&apos;s <C>lang</C> names, as <C>en-GB</C> does; else in
         the one the visitor&apos;s browser names; else in the one where the page&apos;s language is mostly spoken. To
@@ -78,7 +78,7 @@ import "anwyn/phone-field.css";
           },
           { name: "country", type: "string", default: "from the page", children: "The country to start with." },
           { name: "countries", type: "readonly string[]", default: "all 245", children: "The countries it takes." },
-          { name: "favourites", type: "readonly string[]", default: "[]", children: "Put at the top of the list." },
+          { name: "favorites", type: "readonly string[]", default: "[]", children: "Put at the top of the list." },
           { name: "locale", type: "string", default: "the page's lang", children: "The language of their names." },
           { name: "hint", type: "ReactNode", optional: true, children: "A few words beneath." },
           {
@@ -111,7 +111,7 @@ import "anwyn/phone-field.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-phone-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
+          { name: "--anwyn-phone-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
           { name: "--anwyn-phone-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, code and hint." },
           { name: "--anwyn-phone-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
           { name: "--anwyn-phone-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },

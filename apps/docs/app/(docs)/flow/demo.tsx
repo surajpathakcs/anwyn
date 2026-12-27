@@ -79,7 +79,7 @@ export function FlowDemo() {
           Run it
         </Button>
         <Button
-          tone="soft"
+          variant="soft"
           onClick={() => {
             count.current++;
             setSteps((old) => [
@@ -91,7 +91,7 @@ export function FlowDemo() {
           Add a step
         </Button>
         <Button
-          tone="soft"
+          variant="soft"
           onClick={() => {
             run.current++;
             setRunning(false);

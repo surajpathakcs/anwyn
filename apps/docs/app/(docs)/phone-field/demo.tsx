@@ -21,7 +21,7 @@ export function PhoneFieldDemo() {
         label="Your phone number"
         name="phone"
         country="GB"
-        favourites={["GB", "IE", "NO"]}
+        favorites={["GB", "IE", "NO"]}
         value={value}
         onValueChange={(next, facts) => {
           setValue(next);

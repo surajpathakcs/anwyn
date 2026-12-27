@@ -35,7 +35,7 @@ export interface StepsProps extends Omit<ComponentPropsWithRef<"div">, "children
   /** The index of the step you're on, from 0. The number of steps when all are done. */
   current: number;
   /** With it, finished steps are buttons. */
-  onStepSelect?: (index: number) => void;
+  onStepPress?: (index: number) => void;
   /** Default "row", which becomes a column when it has less than 30rem. */
   direction?: "row" | "column";
   /** What screen readers hear after a finished step. Default { done: "Done" }. */

@@ -104,7 +104,7 @@ import "anwyn/trace.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-trace-colour", light: "#262421", dark: "#eae7df", children: "Words, and the Allow button." },
+          { name: "--anwyn-trace-color", light: "#262421", dark: "#eae7df", children: "Words, and the Allow button." },
           { name: "--anwyn-trace-quiet", light: "#6a665e", dark: "#a19d94", children: "The line at rest, and times." },
           { name: "--anwyn-trace-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The word Allow." },
           { name: "--anwyn-trace-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Under the input." },

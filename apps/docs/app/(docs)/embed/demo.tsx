@@ -13,6 +13,12 @@ export const FilmDemo = (): ReactElement => (
       poster="/samples/p1018.jpg"
       duration={635}
     />
-    <Embed src="https://youtu.be/eRsGyueVLvQ" title="Sintel" poster="/samples/p1043.jpg" duration={888} open="inline" />
+    <Embed
+      src="https://youtu.be/eRsGyueVLvQ"
+      title="Sintel"
+      poster="/samples/p1043.jpg"
+      duration={888}
+      opens="inline"
+    />
   </div>
 );

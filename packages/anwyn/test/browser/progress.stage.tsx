@@ -17,7 +17,7 @@ export function Stage(): ReactNode {
       <button type="button" onClick={() => setStatus("done")}>
         Finish
       </button>
-      <Steps steps={steps} current={current} onStepSelect={setCurrent} />
+      <Steps steps={steps} current={current} onStepPress={setCurrent} />
       <button type="button" onClick={() => setCurrent(current + 1)}>
         Next
       </button>

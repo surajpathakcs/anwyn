@@ -130,11 +130,11 @@ import "anwyn/avatar.css";
 
       <h2 className={h2}>Styling</h2>
       <p className={p}>
-        <C>--anwyn-avatar-colour</C> and <C>--anwyn-avatar-ink</C> replace the tint that comes from the name.
+        <C>--anwyn-avatar-color</C> and <C>--anwyn-avatar-ink</C> replace the tint that comes from the name.
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-avatar-colour", light: "by name", dark: "by name", children: "Behind the initials." },
+          { name: "--anwyn-avatar-color", light: "by name", dark: "by name", children: "Behind the initials." },
           { name: "--anwyn-avatar-ink", light: "by name", dark: "by name", children: "The initials." },
           { name: "--anwyn-avatar-online", light: "#4c8a60", dark: "#7fbd92", children: "Online." },
           { name: "--anwyn-avatar-away", light: "#b8842a", dark: "#dcae5c", children: "Away." },

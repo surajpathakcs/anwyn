@@ -46,7 +46,7 @@ export function ToggleDemo() {
         </p>
       </div>
       <div className="flex flex-col items-start justify-between gap-10 bg-background p-6 sm:p-9">
-        <ToggleGroup many label="Style" options={styles} value={on} onValueChange={setOn} />
+        <ToggleGroup multiple label="Style" options={styles} value={on} onValueChange={setOn} />
         <p
           className="min-h-14 text-lg leading-7 text-balance underline-offset-4"
           style={{

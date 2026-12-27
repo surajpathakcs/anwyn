@@ -86,7 +86,7 @@
   width: var(--disc);
   height: var(--disc);
   overflow: clip;
-  color: var(--anwyn-button-colour);
+  color: var(--anwyn-button-color);
 }
 .anwyn-button-disc > span {
   grid-area: 1 / 1;
@@ -101,7 +101,7 @@
     clip-path: circle(150% at calc(100% - 0.35em - var(--disc) / 2) 50%);
   }
   .anwyn-button-letters {
-    color: var(--anwyn-button-colour);
+    color: var(--anwyn-button-color);
   }
   .anwyn-button-letters > span {
     translate: 0 -100%;
@@ -132,7 +132,7 @@
   display: none;
 }
 .anwyn-button.anwyn-button-liquid[data-anwyn-tone]::before {
-  background: var(--anwyn-button-face, var(--anwyn-button-colour));
+  background: var(--anwyn-button-face, var(--anwyn-button-color));
   box-shadow: none;
 }
 .anwyn-button-liquid > .anwyn-button-disc {
@@ -146,7 +146,7 @@
   height: 100%;
   overflow: visible;
   visibility: hidden;
-  fill: var(--anwyn-button-face, var(--anwyn-button-colour));
+  fill: var(--anwyn-button-face, var(--anwyn-button-color));
 }
 .anwyn-button-liquid[data-anwyn-flowing] > .anwyn-button-shape {
   visibility: visible;
@@ -163,7 +163,7 @@
 }
 .anwyn-button.anwyn-button-pour[data-anwyn-tone]::before {
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-button-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-button-color);
   opacity: 1;
 }
 .anwyn-button-pour::after {
@@ -179,7 +179,7 @@
   padding: inherit;
   border-radius: inherit;
   overflow: hidden;
-  background: var(--anwyn-button-colour);
+  background: var(--anwyn-button-color);
   color: var(--anwyn-button-ink);
   clip-path: circle(0);
   pointer-events: none;
@@ -545,21 +545,21 @@
 /* Slide: a knob in a bed. --slide runs from 0 to 1. */
 @layer base {
   .anwyn-button-slide {
-    --anwyn-button-colour: #262421;
+    --anwyn-button-color: #262421;
     --anwyn-button-ink: #fbfaf6;
     --anwyn-button-height: 3.4em;
     position: relative;
     border-radius: 100vmax;
-    background: color-mix(in oklab, var(--anwyn-button-colour) 8%, transparent);
-    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
-    color: var(--anwyn-button-colour);
+    background: color-mix(in oklab, var(--anwyn-button-color) 8%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--anwyn-button-color) 12%, transparent);
+    color: var(--anwyn-button-color);
     width: 19em;
     max-width: 100%;
     font-size: 0.9375rem;
     font-weight: 500;
 
     @variant anwyn-dark {
-      --anwyn-button-colour: #eae7df;
+      --anwyn-button-color: #eae7df;
       --anwyn-button-ink: #1b1a17;
     }
   }
@@ -610,7 +610,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: color-mix(in oklab, var(--anwyn-button-colour) 12%, transparent);
+  background: color-mix(in oklab, var(--anwyn-button-color) 12%, transparent);
   opacity: min(1, var(--slide) * 5);
   clip-path: inset(0 calc((1 - var(--slide)) * (100% - var(--anwyn-button-height))) 0 0 round 100vmax);
   transition:

@@ -69,7 +69,7 @@ import "anwyn/loader.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-loader-colour",
+            name: "--anwyn-loader-color",
             light: "currentColor",
             dark: "currentColor",
             children: "The mark. A leaf is green.",

@@ -86,7 +86,7 @@ export function MixedDemo() {
         x="month"
         series={[
           { id: "hoped", name: "Hoped for", kind: "line" },
-          { id: "now", name: "Sold", colour: "var(--anwyn-chart-2)" },
+          { id: "now", name: "Sold", color: "var(--anwyn-chart-2)" },
         ]}
         height={200}
       />

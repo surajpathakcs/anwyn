@@ -3,7 +3,7 @@
   .anwyn-toggles[data-anwyn-kind="field"] {
     font-size: 1rem;
     line-height: 1.4;
-    color: var(--anwyn-toggle-colour);
+    color: var(--anwyn-toggle-color);
   }
 }
 .anwyn-toggle-title {

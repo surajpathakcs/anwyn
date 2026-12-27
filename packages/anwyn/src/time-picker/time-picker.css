@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-time) {
-    --anwyn-time-colour: #262421;
+    --anwyn-time-color: #262421;
     --anwyn-time-quiet: #6a665e;
     --anwyn-time-bed: rgb(38 36 33 / 0.065);
     --anwyn-time-ground: rgb(255 255 255 / 0.9);
@@ -12,7 +12,7 @@
     --anwyn-time-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-time-colour: #eae7df;
+      --anwyn-time-color: #eae7df;
       --anwyn-time-quiet: #a19d94;
       --anwyn-time-bed: rgb(234 231 223 / 0.09);
       --anwyn-time-ground: rgb(234 231 223 / 0.05);
@@ -30,11 +30,11 @@
     /* Any smaller, and iPhones zoom in on the field. */
     font-size: 1rem;
     line-height: 1.4;
-    color: var(--anwyn-time-colour);
+    color: var(--anwyn-time-color);
   }
 }
 .anwyn-time:focus-visible {
-  outline: 2px solid var(--anwyn-time-colour);
+  outline: 2px solid var(--anwyn-time-color);
   outline-offset: 2px;
 }
 
@@ -50,7 +50,7 @@
   transition: box-shadow 200ms ease;
 }
 .anwyn-time-field:has(> input:focus) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-color);
 }
 .anwyn-time-field:is([data-anwyn-invalid], :has(> input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-time-error);
@@ -129,7 +129,7 @@
 }
 .anwyn-time-open:hover {
   background: var(--anwyn-time-bed);
-  color: var(--anwyn-time-colour);
+  color: var(--anwyn-time-color);
 }
 .anwyn-time-open:disabled {
   background: none;
@@ -145,7 +145,7 @@
   stroke-linejoin: round;
 }
 .anwyn-time :is(button, .anwyn-time-wheel):focus-visible {
-  outline: 2px solid var(--anwyn-time-colour);
+  outline: 2px solid var(--anwyn-time-color);
   outline-offset: -2px;
 }
 
@@ -209,7 +209,7 @@
   outline: none;
   border-radius: calc(var(--anwyn-time-radius) + 0.25em);
   background: var(--anwyn-time-paper);
-  color: var(--anwyn-time-colour);
+  color: var(--anwyn-time-color);
   font-size: 1em;
   text-align: center;
   box-shadow:
@@ -255,7 +255,7 @@
 .anwyn-time-list > button[aria-selected="true"],
 .anwyn-time-periods > button[aria-pressed="true"],
 .anwyn-time-done {
-  background: var(--anwyn-time-fill, var(--anwyn-brand, var(--anwyn-time-colour)));
+  background: var(--anwyn-time-fill, var(--anwyn-brand, var(--anwyn-time-color)));
   color: var(--anwyn-brand-ink, var(--anwyn-time-paper));
 }
 .anwyn-time-list > button:focus-visible {

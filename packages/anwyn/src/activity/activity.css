@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-activity) {
-    --anwyn-activity-colour: #262421;
+    --anwyn-activity-color: #262421;
     --anwyn-activity-ink: #fbfaf6;
     --anwyn-activity-quiet: #6a665e;
     --anwyn-activity-bed: rgb(38 36 33 / 0.065);
@@ -12,7 +12,7 @@
     --anwyn-activity-shade-4: #3f6b4f;
 
     @variant anwyn-dark {
-      --anwyn-activity-colour: #eae7df;
+      --anwyn-activity-color: #eae7df;
       --anwyn-activity-ink: #1b1a17;
       --anwyn-activity-quiet: #a19d94;
       --anwyn-activity-bed: rgb(234 231 223 / 0.09);
@@ -28,7 +28,7 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    color: var(--anwyn-activity-colour);
+    color: var(--anwyn-activity-color);
     line-height: 1.4;
     text-align: start;
   }
@@ -62,7 +62,7 @@
   opacity: 1;
 }
 .anwyn-activity [data-anwyn-lit] {
-  color: var(--anwyn-activity-colour);
+  color: var(--anwyn-activity-color);
 }
 
 .anwyn-activity-scroll {
@@ -135,7 +135,7 @@
   white-space: nowrap;
 }
 .anwyn-activity-grid thead span[data-anwyn-lit] {
-  color: var(--anwyn-activity-colour);
+  color: var(--anwyn-activity-color);
 }
 .anwyn-activity-grid tbody td {
   width: 0.9375em;
@@ -182,10 +182,10 @@
   background: var(--anwyn-activity-shade-4);
 }
 .anwyn-activity-day[data-anwyn-on]::before {
-  box-shadow: 0 0 0 1.5px var(--anwyn-activity-colour);
+  box-shadow: 0 0 0 1.5px var(--anwyn-activity-color);
 }
 .anwyn-activity-day:focus-visible::before {
-  outline: 2px solid var(--anwyn-activity-colour);
+  outline: 2px solid var(--anwyn-activity-color);
   outline-offset: 2px;
 }
 
@@ -235,7 +235,7 @@
   cursor: default;
 }
 .anwyn-activity-pages > button:focus-visible {
-  outline: 2px solid var(--anwyn-activity-colour);
+  outline: 2px solid var(--anwyn-activity-color);
   outline-offset: 2px;
 }
 .anwyn-activity-pages svg {
@@ -288,7 +288,7 @@
   border: 0;
   border-radius: 0.5em;
   overflow: hidden;
-  background: var(--anwyn-activity-colour);
+  background: var(--anwyn-activity-color);
   color: var(--anwyn-activity-ink);
   font-size: 0.8125em;
   font-variant-numeric: tabular-nums;

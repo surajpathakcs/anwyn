@@ -72,7 +72,7 @@ describe("Embed", () => {
   });
 
   it("folds back at the end, and offers to play again from the start", async () => {
-    render(<Embed src={src} title="Bunny" open="inline" />);
+    render(<Embed src={src} title="Bunny" opens="inline" />);
     await press(/^Play Bunny/);
     assert.equal(screen.queryByRole("dialog"), null);
     from({ playerState: 0 });

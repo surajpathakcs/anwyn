@@ -67,7 +67,7 @@ export function CancelPlan({ billing, open, onClose, onDone }: CancelPlanProps) 
         </Alert>
       ) : null}
       <div className="mt-8 flex flex-wrap justify-end gap-3">
-        <Button tone="soft" onClick={onClose}>
+        <Button variant="soft" onClick={onClose}>
           Keep {name}
         </Button>
         <Button status={busy ? "busy" : "idle"} onClick={() => void cancel()}>

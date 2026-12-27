@@ -69,7 +69,7 @@ import "anwyn/edge.css";
             children:
               "Always, under the pointer or with the focus inside, while aria-busy is true, or one time round when it's first seen.",
           },
-          { name: "colour", type: "string", optional: true, children: "Any CSS colour. Each kind has its own." },
+          { name: "color", type: "string", optional: true, children: "Any CSS colour. Each kind has its own." },
           { name: "width", type: "number", default: "2", children: "How wide the lit edge is, in whole px." },
           {
             name: "pace",

@@ -99,9 +99,9 @@ export function search(choices: readonly Choice[], typed: string): Choice[] {
     .map((found) => found.choice);
 }
 
-/** The favourites first, and only there. */
-export function withFavourites(choices: readonly Choice[], favourites: readonly string[]): [Choice[], Choice[]] {
-  const first = favourites.flatMap((id) => choices.find((choice) => choice.id === id) ?? []);
+/** The favorites first, and only there. */
+export function withFavourites(choices: readonly Choice[], favorites: readonly string[]): [Choice[], Choice[]] {
+  const first = favorites.flatMap((id) => choices.find((choice) => choice.id === id) ?? []);
   return [first, choices.filter((choice) => !first.includes(choice))];
 }
 

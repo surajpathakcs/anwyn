@@ -6,7 +6,7 @@ import type { Theme } from "../internal/media";
  * How much a button asks to be pressed. "solid": the one main action. "soft": a tint, for the others.
  * "plain": only its words until it's pointed at.
  */
-export type ButtonTone = "solid" | "soft" | "plain";
+export type ButtonVariant = "solid" | "soft" | "plain";
 
 /** What the button's work is doing. */
 export type ButtonStatus = "idle" | "busy" | "done" | "failed";
@@ -25,7 +25,7 @@ interface SharedProps {
   /** The button's words, with an icon before or after them if you like. An svg inside is sized to the text. */
   children: ReactNode;
   /** How much it asks to be pressed. Default "solid". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
@@ -95,7 +95,7 @@ export type MagneticButtonProps = Action &
   Themed & {
     children: ReactNode;
     /** How much it asks to be pressed. Default "solid". */
-    tone?: ButtonTone;
+    variant?: ButtonVariant;
     /** How far it follows the mouse, as a share of the distance: 0 to 1. Default 0.25. */
     strength?: number;
     /** How near its edge the mouse has to come, in pixels. Default 48. */
@@ -113,7 +113,7 @@ export type ExpandButtonProps = Action &
     /** The words it opens to show. Always its name for screen readers. */
     children: ReactNode;
     /** How much it asks to be pressed. Default "solid". */
-    tone?: ButtonTone;
+    variant?: ButtonVariant;
   };
 
 export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
@@ -124,7 +124,7 @@ export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"bu
   /** Its name for screen readers, such as "Menu". */
   label: string;
   /** How much it asks to be pressed. Default "soft". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
 }
 
 export interface LikeButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
@@ -136,7 +136,7 @@ export interface LikeButtonProps extends Themed, Omit<ComponentPropsWithRef<"but
   /** Its name for screen readers. Default "Like". */
   label?: string;
   /** How much it asks to be pressed. Default "soft". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
 }
 
 interface Confirmed extends Themed {

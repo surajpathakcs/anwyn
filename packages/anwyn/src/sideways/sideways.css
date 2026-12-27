@@ -2,14 +2,14 @@
 
 @layer base {
   :where(.anwyn-sideways) {
-    --anwyn-sideways-colour: #262421;
+    --anwyn-sideways-color: #262421;
     --anwyn-sideways-line: rgb(38 36 33 / 0.14);
     --anwyn-sideways-gap: 1.5rem;
     --anwyn-sideways-pad: max(1.5rem, (100vw - 72rem) / 2);
     --dir: 1;
 
     @variant anwyn-dark {
-      --anwyn-sideways-colour: #eae7df;
+      --anwyn-sideways-color: #eae7df;
       --anwyn-sideways-line: rgb(234 231 223 / 0.18);
     }
   }
@@ -20,7 +20,7 @@
 @layer base {
   .anwyn-sideways {
     position: relative;
-    color: var(--anwyn-sideways-colour);
+    color: var(--anwyn-sideways-color);
   }
 }
 
@@ -52,7 +52,7 @@
   display: none;
 }
 .anwyn-sideways-view:focus-visible {
-  outline: 2px solid var(--anwyn-sideways-colour);
+  outline: 2px solid var(--anwyn-sideways-color);
   outline-offset: -2px;
 }
 .anwyn-sideways-track {

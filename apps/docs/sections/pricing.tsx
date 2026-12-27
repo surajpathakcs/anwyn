@@ -83,7 +83,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <Button href="#start" tone={main ? "solid" : "soft"} className="mt-auto w-full">
+              <Button href="#start" variant={main ? "solid" : "soft"} className="mt-auto w-full">
                 {ask}
               </Button>
             </li>

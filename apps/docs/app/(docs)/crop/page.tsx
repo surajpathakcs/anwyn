@@ -114,7 +114,7 @@ import "anwyn/crop.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-crop-colour", light: "#262421", dark: "#eae7df", children: "Words, slider and button." },
+          { name: "--anwyn-crop-color", light: "#262421", dark: "#eae7df", children: "Words, slider and button." },
           { name: "--anwyn-crop-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
           { name: "--anwyn-crop-quiet", light: "#6a665e", dark: "#a19d94", children: "Cancel and the small icons." },
           { name: "--anwyn-crop-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Stage and track." },

@@ -67,7 +67,7 @@ describe("a name's tint", () => {
 
 it("every tint can be read, light and dark", () => {
   const css = readFileSync(join(import.meta.dirname, "avatar.css"), "utf8");
-  const colours = [...css.matchAll(/--anwyn-avatar-colour: (#\w{6});\s+--anwyn-avatar-ink: (#\w{6});/g)];
+  const colours = [...css.matchAll(/--anwyn-avatar-color: (#\w{6});\s+--anwyn-avatar-ink: (#\w{6});/g)];
   assert.equal(colours.length, (TINTS + 1) * 2);
   for (const [, ground, ink] of colours) assert.ok(contrast(ground, ink) >= 4.5, `${ground} ${ink}`);
 });

@@ -24,9 +24,9 @@ export function Sidebar({
   brand,
   brandSmall,
   end,
-  folded,
-  defaultFolded = false,
-  onFoldedChange,
+  collapsed,
+  defaultCollapsed = false,
+  onCollapsedChange,
   remember,
   open,
   onOpenChange,
@@ -42,13 +42,13 @@ export function Sidebar({
   const hydrated = useHydrated();
   const contained = (rest as Record<string, unknown>)["data-anwyn-contained"] !== undefined;
   const narrow = useNarrow(root, contained);
-  const isFolded = useFolded({ folded, defaultFolded, onFoldedChange, remember, keys: !narrow });
+  const isFolded = useFolded({ collapsed, defaultCollapsed, onCollapsedChange, remember, keys: !narrow });
   const folders = useFolders(groups);
   const drawer = useDrawer(narrow, open, onOpenChange);
   const lastPress = useLastPress();
   useReady(root);
   const words = { ...LABELS, ...labels };
-  const column: Omit<ColumnProps, "folded"> = {
+  const column: Omit<ColumnProps, "collapsed"> = {
     groups,
     label,
     brand,
@@ -59,7 +59,7 @@ export function Sidebar({
     folders,
   };
   // Only in the server's HTML and while it's being taken over, and not where the prop decides.
-  const early = !hydrated && remember !== undefined && folded === undefined ? earlyScript(remember) : undefined;
+  const early = !hydrated && remember !== undefined && collapsed === undefined ? earlyScript(remember) : undefined;
 
   return (
     <div {...rest} ref={merged} className={cx("anwyn-sidebar", className)} data-anwyn-theme={theme}>
@@ -75,7 +75,7 @@ export function Sidebar({
           <path d="M4 8h16M4 16h16" />
         </svg>
       </button>
-      <Column {...column} folded={isFolded} early={early} />
+      <Column {...column} collapsed={isFolded} early={early} />
       {drawer.here ? (
         <Drawer
           open={drawer.open}
@@ -86,7 +86,7 @@ export function Sidebar({
           lastPress={lastPress}
           onGone={drawer.gone}
         >
-          <Column {...column} folded={false} onPick={() => drawer.set(false)} />
+          <Column {...column} collapsed={false} onPick={() => drawer.set(false)} />
         </Drawer>
       ) : null}
     </div>

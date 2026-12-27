@@ -117,7 +117,7 @@ function Steps({ session }: { session: Session }) {
       picture={card}
       aside={
         canGoBack ? (
-          <Button tone="plain" onClick={() => go(step - 1)}>
+          <Button variant="plain" onClick={() => go(step - 1)}>
             Back
           </Button>
         ) : null

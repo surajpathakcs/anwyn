@@ -23,7 +23,7 @@ export function Panels({
   value,
   defaultValue,
   onValueChange,
-  openOn = "point",
+  openOn = "hover",
   className,
   style,
   ...rest
@@ -51,7 +51,7 @@ export function Panels({
     onValueChange?.(items[index].id);
   };
   const onPointerEnter = (event: PointerEvent, index: number): void => {
-    if (openOn === "point" && event.pointerType === "mouse") wait.start(() => choose(index));
+    if (openOn === "hover" && event.pointerType === "mouse") wait.start(() => choose(index));
   };
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number): void => {
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";

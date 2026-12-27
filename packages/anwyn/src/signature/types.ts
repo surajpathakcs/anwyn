@@ -43,7 +43,7 @@ export interface SignatureHandle {
    * A picture of it, or null when there is nothing or no canvas. `width` in pixels, 16 to 4096, default 1000.
    * `type` default "image/png". `colour` default the dark ink, whatever the theme.
    */
-  toBlob: (options?: { width?: number; type?: "image/png" | "image/webp"; colour?: string }) => Promise<Blob | null>;
+  toBlob: (options?: { width?: number; type?: "image/png" | "image/webp"; color?: string }) => Promise<Blob | null>;
 }
 
 export interface SignatureProps extends Omit<ComponentPropsWithRef<"div">, "children" | "onChange"> {

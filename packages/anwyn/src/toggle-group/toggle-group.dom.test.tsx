@@ -20,7 +20,7 @@ describe("ToggleGroup", () => {
     const { unmount } = render(
       <StrictMode>
         <ToggleGroup ref={ref} className="c" data-x="1" label="Show" options={options} onKeyDown={() => keys++} />
-        <ToggleGroup many label="Style" options={[{ value: "b", label: <svg />, name: "Bold" }]} />
+        <ToggleGroup multiple label="Style" options={[{ value: "b", label: <svg />, name: "Bold" }]} />
       </StrictMode>,
     );
     assert.equal(ref.current?.className, "anwyn-toggles c");
@@ -52,7 +52,7 @@ describe("ToggleGroup", () => {
     render(
       <form>
         <ToggleGroup
-          many
+          multiple
           label="Show"
           name="show"
           options={options}
@@ -80,7 +80,7 @@ describe("ToggleGroup", () => {
     const group = (list: typeof options) => (
       <form>
         <ToggleGroup
-          many
+          multiple
           label="Show"
           name="show"
           options={list}
@@ -113,7 +113,7 @@ describe("ToggleGroup", () => {
   });
 
   it("many: one tab stop, that walks with the arrows", () => {
-    render(<ToggleGroup many label="Show" options={options} defaultValue={["week"]} />);
+    render(<ToggleGroup multiple label="Show" options={options} defaultValue={["week"]} />);
     const stops = (): (string | null)[] =>
       screen
         .getAllByRole("button")

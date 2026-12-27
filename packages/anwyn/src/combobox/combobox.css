@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-combobox) {
-    --anwyn-combobox-colour: #262421;
+    --anwyn-combobox-color: #262421;
     --anwyn-combobox-quiet: #6a665e;
     --anwyn-combobox-bed: rgb(38 36 33 / 0.065);
     --anwyn-combobox-ground: rgb(255 255 255 / 0.9);
@@ -13,7 +13,7 @@
     --anwyn-combobox-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-combobox-colour: #eae7df;
+      --anwyn-combobox-color: #eae7df;
       --anwyn-combobox-quiet: #a19d94;
       --anwyn-combobox-bed: rgb(234 231 223 / 0.09);
       --anwyn-combobox-ground: rgb(234 231 223 / 0.05);
@@ -29,7 +29,7 @@
     margin: 0;
     min-width: 0;
     max-width: 100%;
-    color: var(--anwyn-combobox-colour);
+    color: var(--anwyn-combobox-color);
     /* Any smaller, and iPhones zoom in on the field. */
     font-size: 1rem;
     line-height: 1.4;
@@ -75,7 +75,7 @@
   padding-inline-end: 5em;
 }
 .anwyn-combobox-field:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-combobox-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-combobox-color);
 }
 .anwyn-combobox-field:is([data-invalid], :has(> input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-combobox-error);
@@ -151,7 +151,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-combobox-ends > button:hover {
-  color: var(--anwyn-combobox-colour);
+  color: var(--anwyn-combobox-color);
 }
 .anwyn-combobox-ends > button:disabled {
   cursor: default;
@@ -201,7 +201,7 @@
 }
 .anwyn-combobox-tag[data-marked],
 .anwyn-combobox-tag:focus-within {
-  border-color: var(--anwyn-combobox-colour);
+  border-color: var(--anwyn-combobox-color);
 }
 .anwyn-combobox-tag-words {
   overflow: hidden;
@@ -229,7 +229,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-combobox-tag > button:is(:hover, :focus-visible) {
-  color: var(--anwyn-combobox-colour);
+  color: var(--anwyn-combobox-color);
 }
 
 .anwyn-combobox-message {
@@ -253,7 +253,7 @@
   overflow: visible;
   border-radius: var(--anwyn-combobox-radius);
   background: var(--anwyn-combobox-paper);
-  color: var(--anwyn-combobox-colour);
+  color: var(--anwyn-combobox-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-combobox-bed),
@@ -357,7 +357,7 @@
   white-space: nowrap;
 }
 .anwyn-combobox-words > b {
-  color: var(--anwyn-combobox-colour);
+  color: var(--anwyn-combobox-color);
   font-weight: 600;
 }
 .anwyn-combobox-list[data-searching] .anwyn-combobox-row:not([data-create]) > .anwyn-combobox-words {
@@ -404,7 +404,7 @@
   border: 0;
   overflow: hidden;
   background: none;
-  color: var(--anwyn-combobox-colour);
+  color: var(--anwyn-combobox-color);
   pointer-events: none;
 }
 .anwyn-combobox-flight > span {

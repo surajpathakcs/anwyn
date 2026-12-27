@@ -77,7 +77,7 @@ export function SessionEnded({ email, onBack, onLeave }: SessionEndedProps) {
           </div>
         )}
       </div>
-      <Button tone="plain" className="mt-2 w-full" onClick={() => close(onLeave)}>
+      <Button variant="plain" className="mt-2 w-full" onClick={() => close(onLeave)}>
         Leave without signing in
       </Button>
     </Dialog>

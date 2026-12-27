@@ -67,7 +67,7 @@ export function BookingDemo() {
   const [current, setCurrent] = useState(1);
   return (
     <div className="mt-6 rounded-3xl bg-code p-7 sm:p-9">
-      <Steps steps={steps} current={current} onStepSelect={setCurrent} />
+      <Steps steps={steps} current={current} onStepPress={setCurrent} />
       <div className="mt-8 flex justify-between gap-2">
         <button type="button" className={soft} onClick={() => setCurrent(current - 1)} disabled={current === 0}>
           Back

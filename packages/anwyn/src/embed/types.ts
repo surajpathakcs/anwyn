@@ -26,7 +26,7 @@ export interface EmbedProps extends Omit<ComponentPropsWithRef<"figure">, "child
   /** The shape of its place on the page, as in CSS. Default "16 / 9", and "9 / 16" for a YouTube Short. */
   ratio?: string;
   /** "grow" opens it into the middle of the screen, "inline" plays it where it is. Default "grow". */
-  open?: "grow" | "inline";
+  opens?: "grow" | "inline";
   /** Where to start, in seconds. Wins over the address. */
   start?: number;
   /** Passed on to their player, such as `{ rel: "0" }`. */

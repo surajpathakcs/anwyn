@@ -18,7 +18,7 @@ export function BoardDemo() {
         style={{ fontSize: "0.9375rem", "--anwyn-board-column": "max(15em, (100% - 1.5em) / 3)" } as CSSProperties}
         label="Getting ready for spring"
         columns={columns}
-        onChange={setColumns}
+        onColumnsChange={setColumns}
         onWrite={write}
         onOpen={(card) => {
           setJob(card);

@@ -2,7 +2,7 @@
 
 @layer base {
   :where(.anwyn-menu) {
-    --anwyn-menu-colour: #262421;
+    --anwyn-menu-color: #262421;
     --anwyn-menu-quiet: #6a665e;
     --anwyn-menu-bed: rgb(38 36 33 / 0.065);
     --anwyn-menu-paper: #fdfcfa;
@@ -10,7 +10,7 @@
     --anwyn-menu-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-menu-colour: #eae7df;
+      --anwyn-menu-color: #eae7df;
       --anwyn-menu-quiet: #a19d94;
       --anwyn-menu-bed: rgb(234 231 223 / 0.09);
       --anwyn-menu-paper: #2a2926;
@@ -25,7 +25,7 @@
     padding: 0.3125em;
     border-radius: var(--anwyn-menu-radius);
     background: var(--anwyn-menu-paper);
-    color: var(--anwyn-menu-colour);
+    color: var(--anwyn-menu-color);
     font: inherit;
     font-size: 0.9375rem;
     line-height: 1.5;
@@ -163,7 +163,7 @@ a.anwyn-menu-row {
   content: "";
   width: 0.3em;
   height: 0.6em;
-  border: solid var(--anwyn-menu-colour);
+  border: solid var(--anwyn-menu-color);
   border-width: 0 1.5px 1.5px 0;
   rotate: 45deg;
   translate: 0 -0.08em;
