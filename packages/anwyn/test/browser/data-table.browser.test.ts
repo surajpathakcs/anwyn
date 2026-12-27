@@ -79,10 +79,10 @@ describe("data table in a real browser", () => {
   it("asks a server only for the parts that are looked at", async () => {
     const { page, box, done } = await open({ isRemote: true });
     await box.evaluate((el) => (el.scrollTop = 1_000_000));
+    await eventually(() => page.evaluate(() => window.__offsets.some((offset) => offset > 20_000)), "it was asked");
     await eventually(async () => (await page.locator(".anwyn-data-table-blank").count()) === 0, "all here");
     const offsets = await page.evaluate(() => window.__offsets);
     assert.ok(offsets.length <= 4, offsets.join());
-    assert.ok(offsets.some((offset) => offset > 20_000));
     await done();
   });
 

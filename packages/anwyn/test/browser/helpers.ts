@@ -13,7 +13,7 @@ export const engine = process.env.ANWYN_BROWSER ?? "chrome";
  * The installed Chrome (or CHROME_PATH). Never downloads a browser: the other two come from
  * `npx playwright-core install firefox webkit`. SwiftShader gives WebGL in headless mode.
  */
-export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): Promise<Browser> {
+export function launch({ frameLimit = process.platform === "linux" }: { frameLimit?: boolean } = {}): Promise<Browser> {
   if (engine === "firefox") return firefox.launch();
   // Where Windows won't run WebKit, ANWYN_WEBKIT is the address of a Playwright server that has it.
   const elsewhere = process.env.ANWYN_WEBKIT;
@@ -28,7 +28,8 @@ export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): P
       "--hide-scrollbars",
       // Headless Chrome here caps rAF near 27 fps; frame-count checks need the real pace of the piece.
       "--disable-gpu-vsync",
-      // View transitions never advance without the limit, so their tests keep it.
+      // View transitions never advance without the limit, so their tests keep it. On Linux nothing may go without:
+      // Chrome there draws at 60 fps with it, and without it can go half a minute between two frames.
       ...(frameLimit ? [] : ["--disable-frame-rate-limit"]),
     ],
   });
@@ -111,7 +112,7 @@ export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
   for (let quiet = 0; quiet < 2;) {
     const asked = (await framesDuring(page, 300)) + (await framesAskedInThree(page));
     quiet = asked > 0 ? 0 : quiet + 1;
-    if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
+    if (quiet < 2 && Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
   }
 }
 
@@ -153,8 +154,15 @@ export async function fling(page: Page, from: { x: number; y: number }, by: numb
         });
       }),
   );
-  await page.mouse.move(from.x + by, from.y, { steps: 4 });
-  await page.mouse.up();
+  // At the pace of a hand, without waiting for the page to answer: where software draws every frame, that's a hand
+  // that stops.
+  const sent: Promise<void>[] = [];
+  for (let i = 1; i <= 6; i++) {
+    sent.push(page.mouse.move(from.x + (by * i) / 6, from.y));
+    await new Promise((resolve) => setTimeout(resolve, 16));
+  }
+  sent.push(page.mouse.up());
+  await Promise.all(sent);
   return (await gap) < 80;
 }
 

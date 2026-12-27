@@ -251,7 +251,7 @@ describe("globe in a real browser", () => {
     await drawn(page);
     assert.ok((await framesDuring(page, 600)) > 0);
     await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(400);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 600), 0);
     await page.locator(".anwyn-globe").evaluate((el) => el.scrollIntoView({ block: "center" }));
     await page.evaluate(() => {

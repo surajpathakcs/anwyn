@@ -61,11 +61,12 @@ describe("glass carousel in a real browser", () => {
   const open = async (
     options: Parameters<typeof openHarness>[2] = {},
     props?: Record<string, unknown>,
+    width?: number,
   ): Promise<{ page: Page; errors: () => string[] }> => {
     const page = await browser.newPage();
     const errors = watchErrors(page);
     await openHarness(page, server.url, options);
-    await mount(page, piece, props);
+    await mount(page, piece, props, { width });
     return { page, errors };
   };
 
@@ -85,7 +86,8 @@ describe("glass carousel in a real browser", () => {
   it("is thrown, settles on a picture further on and does not follow its link", async () => {
     let errors = (): string[] => [];
     const page = await untilThrown(async () => {
-      const opened = await open();
+      // Software draws every pixel here, and a throw has to be quick: a narrow strip has fewer.
+      const opened = await open({}, undefined, 420);
       errors = opened.errors;
       await state(opened.page, "ready");
       const box = await card(opened.page, 1).boundingBox();

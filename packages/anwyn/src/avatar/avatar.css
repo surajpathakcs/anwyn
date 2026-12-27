@@ -476,7 +476,8 @@ svg.anwyn-avatar-initials {
   /* "+5" is "+5" in a page that runs from right to left too. */
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: min(0.85em, 2.75em / var(--anwyn-avatar-long, 2));
+  /* Four signs of a wide font, such as Linux has, still leave room on both sides. */
+  font-size: min(0.85em, 2.5em / var(--anwyn-avatar-long, 2));
   letter-spacing: -0.02em;
   /* In the middle of what can be seen, not of the whole circle. */
   translate: calc(var(--way) * var(--anwyn-avatar-covered) / 2);

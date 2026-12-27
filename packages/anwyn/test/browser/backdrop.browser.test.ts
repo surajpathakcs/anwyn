@@ -27,7 +27,10 @@ const worst = (page: Page): Promise<number> =>
     const share = canvas.width / from.width;
     let low = 21;
     for (const el of document.querySelectorAll(".anwyn-backdrop h2, .anwyn-backdrop p")) {
-      const box = el.getBoundingClientRect();
+      // The words themselves: beside them, in a block that's wider, the weather may do as it likes.
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const box = range.getBoundingClientRect();
       const ink = light(...((getComputedStyle(el).color.match(/\d+/g) ?? []).map(Number) as [number, number, number]));
       const { data } = ctx.getImageData(
         Math.floor((box.left - from.left) * share),
