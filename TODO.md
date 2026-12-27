@@ -11,10 +11,10 @@ Parked on 26 December 2026. The landing page comes first.
 - [x] Installed pieces bring their own styles, so nobody (person or AI agent) has to remember a separate CSS import
 - [x] One place to set a brand colour and corners for every piece. Today each piece has its own setting
 - [ ] Try it on a real iPhone, in Safari, and with a screen reader
-- [ ] Rights for every photo: the samples are credited Unsplash photos, the films are made from them, and the globe credits NASA. Still to confirm: where the two laptop scenes (`tools/scene/originals`) came from
+- [x] Rights for every photo: the samples are credited Unsplash photos, the films are made from them, the globe credits NASA, and the laptop scenes are our own
 - [x] A README that sells it in one screen
 - [ ] Automatic checks on GitHub: written, and they pass here. They still have to be run there
-- [ ] A last look for anything private: no keys or passwords, now or in the history. Still to decide: whether the working notes (`HANDOFF.md`, `PLAN.md`, `TODO.md`, `specs`, `experiments`) go public
+- [ ] Open the repo with a fresh history, without the working notes (`HANDOFF.md`, `PLAN.md`, `TODO.md`, `specs`, `experiments`). This one stays as the private archive. No keys or passwords were found, now or in the history
 - [ ] Host the docs, publish to npm, open the repo (ask first, each one)
 
 ## To build
