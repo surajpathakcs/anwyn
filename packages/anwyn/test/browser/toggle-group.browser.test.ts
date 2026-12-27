@@ -72,11 +72,8 @@ describe("toggle group in a real browser", () => {
     await page.getByRole("button", { name: "Other options" }).click();
     await page.getByRole("radio", { name: "The afternoon" }).waitFor({ state: "attached" });
     await marked(page, 1);
-    const mark = await page
-      .locator(".anwyn-toggle-mark")
-      .first()
-      .evaluate((el) => getComputedStyle(el).opacity);
-    assert.equal(mark, "1");
+    const mark = page.locator(".anwyn-toggle-mark").first();
+    await eventually(async () => (await mark.evaluate((el) => getComputedStyle(el).opacity)) === "1", "faded in");
     await page.close();
   });
 
