@@ -47,6 +47,10 @@ export function follow(entry, read) {
   return { files, dependencies: [...packages].sort() };
 }
 
+/** Notes to our own linter. Other projects don't have these rules, and theirs warns about a note it has no use for. */
+const OUR_RULES = /^ *\/\/ eslint-disable-next-line @typescript-eslint\/(?:no-deprecated|no-invalid-void-type)\b.*\n/gm;
+export const withoutOurNotes = (code) => code.replace(OUR_RULES, "");
+
 /** A copied piece brings its own styles, so what imported them from npm goes. */
 const OWN_STYLES = /^import "anwyn\/[\w-]+\.css";\n/gm;
 
@@ -84,7 +88,10 @@ export async function makeItem({ name, title, description, files, dependencies, 
     title,
     description,
     dependencies,
-    files: [...[...files].map(([path, content]) => file(path, withStyles(path, ownSwitchCode(content)))), ...sheets],
+    files: [
+      ...[...files].map(([path, content]) => file(path, withStyles(path, ownSwitchCode(withoutOurNotes(content))))),
+      ...sheets,
+    ],
   };
 }
 

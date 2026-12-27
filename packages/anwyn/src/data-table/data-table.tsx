@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
@@ -32,7 +33,7 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
     load,
     first,
     version,
-    keyOf,
+    keyOf: keyGiven,
     caption,
     search = false,
     pageSize,
@@ -54,6 +55,7 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
     ref,
     ...rest
   } = props;
+  const keyOf = useMemo(() => asText(keyGiven), [keyGiven]);
   const labels = useMemo(() => ({ ...english, ...words }), [words]);
   const root = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(root, ref);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { add, rangeOf, toggle } from "../internal/range";
 import { useEdges } from "../internal/use-edges";
@@ -13,7 +14,7 @@ import { useFlip } from "./use-flip";
 export function Table<Row>({
   columns,
   rows,
-  keyOf,
+  keyOf: given,
   caption,
   sort,
   defaultSort = null,
@@ -31,6 +32,7 @@ export function Table<Row>({
   className,
   ...rest
 }: TableProps<Row>): ReactElement {
+  const keyOf = asText(given);
   const scroller = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLTableSectionElement>(null);
   const head = useRef<HTMLTableRowElement>(null);

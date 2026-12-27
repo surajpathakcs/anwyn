@@ -130,7 +130,7 @@ const columns = [
           { name: "rows", type: "Row[]", children: "Your rows, in the order you want them." },
           {
             name: "keyOf",
-            type: "(row) => string",
+            type: "(row) => string | number",
             children: "A key for each row that stays the same. Rows that share one can't be edited.",
           },
           {

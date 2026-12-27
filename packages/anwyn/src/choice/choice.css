@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
+    text-align: start;
+  }
+}
+
 @layer base {
   :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
     --anwyn-choice-colour: #262421;

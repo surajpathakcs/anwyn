@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-code {
+    text-align: start;
+  }
+}
+
 /* Registered, so the two sides of the mark can move at their own pace. */
 @property --anwyn-code-left {
   syntax: "<length>";

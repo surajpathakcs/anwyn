@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 /** What a column holds for a row. A date is "2026-12-26", or starts with that. */
 export type DataTableValue = string | number | null;
@@ -134,8 +135,8 @@ export interface DataTableLabels {
 
 interface DataTableShared<Row> extends Omit<ComponentPropsWithRef<"div">, "children"> {
   columns: readonly DataTableColumn<Row>[];
-  /** A key for each row that stays the same however they are ordered. */
-  keyOf: (row: Row) => string;
+  /** A key for each row that stays the same however they are ordered. Text or a number; it comes back as text. */
+  keyOf: (row: Row) => Key;
   /** Says what the table is. */
   caption: string;
   /** A search box. Default false. */

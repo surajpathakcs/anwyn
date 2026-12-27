@@ -33,6 +33,20 @@ describe("Select", () => {
   });
   afterEach(cleanup);
 
+  it("shows its label when asked, tied to the button", () => {
+    render(<Select showLabel label="Room" options={options} />);
+    const label = screen.getByText("Room");
+    assert.equal(label.tagName, "LABEL");
+    assert.equal(label.getAttribute("for"), button().id);
+    cleanup();
+    render(<Select showLabel id="mine" label="Room" options={options} />);
+    assert.equal(button().id, "mine");
+    assert.equal(screen.getByText("Room").getAttribute("for"), "mine");
+    cleanup();
+    render(<Select label="Room" options={options} />);
+    assert.equal(screen.queryByText("Room"), null);
+  });
+
   it("passes props, className and ref to the button, and leaves nothing behind", async () => {
     const ref = createRef<HTMLButtonElement>();
     const { unmount } = render(

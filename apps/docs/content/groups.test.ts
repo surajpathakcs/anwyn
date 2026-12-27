@@ -39,3 +39,9 @@ test("every piece's page is headed by the name it has in the menu", () => {
     );
   }
 });
+
+test("the README on GitHub lists every piece, by the name it has here", () => {
+  const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8");
+  for (const { slug, name } of pieces)
+    assert.ok(readme.includes(`[${name}](https://anwyn.surajpathak.com/${slug})`), slug);
+});

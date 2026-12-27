@@ -2,14 +2,14 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 900,
+    "logic": 901,
     "server": 166,
-    "page": 780,
+    "page": 782,
     "browser": 515
   },
   "pieces": {
     "accordion": {
-      "size": 3058,
+      "size": 3062,
       "tests": 11
     },
     "activity": {
@@ -17,7 +17,7 @@
       "tests": 21
     },
     "alert": {
-      "size": 6070,
+      "size": 6082,
       "tests": 22
     },
     "anatomy": {
@@ -45,11 +45,11 @@
       "tests": 4
     },
     "board": {
-      "size": 9597,
+      "size": 9616,
       "tests": 21
     },
     "booking": {
-      "size": 10230,
+      "size": 10235,
       "tests": 14
     },
     "breadcrumbs": {
@@ -69,15 +69,15 @@
       "tests": 13
     },
     "chat": {
-      "size": 5918,
+      "size": 5926,
       "tests": 11
     },
     "choice": {
-      "size": 4758,
+      "size": 4766,
       "tests": 13
     },
     "code": {
-      "size": 12937,
+      "size": 12950,
       "tests": 23
     },
     "color-picker": {
@@ -113,15 +113,15 @@
       "tests": 17
     },
     "data-grid": {
-      "size": 26539,
+      "size": 26547,
       "tests": 62
     },
     "data-table": {
-      "size": 15280,
+      "size": 15309,
       "tests": 26
     },
     "date-picker": {
-      "size": 16284,
+      "size": 16290,
       "tests": 39
     },
     "develop": {
@@ -145,7 +145,7 @@
       "tests": 17
     },
     "editor": {
-      "size": 26385,
+      "size": 26392,
       "tests": 70
     },
     "embed": {
@@ -157,11 +157,11 @@
       "tests": 5
     },
     "event-calendar": {
-      "size": 24888,
-      "tests": 81
+      "size": 24982,
+      "tests": 82
     },
     "fields": {
-      "size": 7826,
+      "size": 7835,
       "tests": 21
     },
     "filters": {
@@ -169,7 +169,7 @@
       "tests": 39
     },
     "flow": {
-      "size": 9548,
+      "size": 9561,
       "tests": 17
     },
     "form": {
@@ -201,7 +201,7 @@
       "tests": 10
     },
     "input": {
-      "size": 6183,
+      "size": 6199,
       "tests": 19
     },
     "letter": {
@@ -237,11 +237,11 @@
       "tests": 9
     },
     "masked-field": {
-      "size": 7979,
+      "size": 7983,
       "tests": 38
     },
     "mention-field": {
-      "size": 13551,
+      "size": 13559,
       "tests": 41
     },
     "menu": {
@@ -253,7 +253,7 @@
       "tests": 13
     },
     "notifications": {
-      "size": 10612,
+      "size": 10619,
       "tests": 35
     },
     "page-transition": {
@@ -265,7 +265,7 @@
       "tests": 24
     },
     "panels": {
-      "size": 2638,
+      "size": 2650,
       "tests": 17
     },
     "peek": {
@@ -273,7 +273,7 @@
       "tests": 19
     },
     "phone-field": {
-      "size": 23441,
+      "size": 23445,
       "tests": 45
     },
     "pie": {
@@ -325,11 +325,11 @@
       "tests": 19
     },
     "select": {
-      "size": 6612,
-      "tests": 17
+      "size": 6732,
+      "tests": 18
     },
     "selection": {
-      "size": 6171,
+      "size": 6195,
       "tests": 10
     },
     "sheet-import": {
@@ -337,7 +337,7 @@
       "tests": 21
     },
     "sidebar": {
-      "size": 9188,
+      "size": 9195,
       "tests": 17
     },
     "sideways": {
@@ -345,7 +345,7 @@
       "tests": 16
     },
     "signature": {
-      "size": 8258,
+      "size": 8266,
       "tests": 18
     },
     "skeleton": {
@@ -357,11 +357,11 @@
       "tests": 12
     },
     "sortable": {
-      "size": 5638,
+      "size": 5657,
       "tests": 10
     },
     "sources": {
-      "size": 7666,
+      "size": 7671,
       "tests": 17
     },
     "stack": {
@@ -381,15 +381,15 @@
       "tests": 15
     },
     "table": {
-      "size": 6886,
-      "tests": 14
+      "size": 6907,
+      "tests": 15
     },
     "tabs": {
       "size": 3388,
       "tests": 6
     },
     "tag-field": {
-      "size": 14254,
+      "size": 14260,
       "tests": 37
     },
     "terminal": {
@@ -405,7 +405,7 @@
       "tests": 19
     },
     "timeline": {
-      "size": 4655,
+      "size": 4660,
       "tests": 16
     },
     "toast": {
@@ -413,7 +413,7 @@
       "tests": 14
     },
     "toggle-group": {
-      "size": 7344,
+      "size": 7355,
       "tests": 26
     },
     "tooltip": {
@@ -425,7 +425,7 @@
       "tests": 16
     },
     "trace": {
-      "size": 6765,
+      "size": 6770,
       "tests": 24
     },
     "tree": {

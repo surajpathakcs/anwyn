@@ -5,10 +5,8 @@ import { useLatest } from "../internal/ref";
 import type { Source } from "./source";
 import type { DataTableProps } from "./types";
 
-interface Options<Row> extends Pick<
-  DataTableProps<Row>,
-  "selected" | "defaultSelected" | "onSelectedChange" | "keyOf"
-> {
+interface Options<Row> extends Pick<DataTableProps<Row>, "selected" | "defaultSelected" | "onSelectedChange"> {
+  keyOf: (row: Row) => string;
   source: Source<Row>;
   /** The places on this page, or null for one long list. */
   page: { from: number; to: number } | null;

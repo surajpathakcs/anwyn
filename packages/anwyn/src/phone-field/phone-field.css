@@ -1,6 +1,13 @@
 @import "../internal/theme.css";
 @import "./list.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-phone {
+    text-align: start;
+  }
+}
+
 /* How far the outline has been drawn. Registered, so it can move. */
 @property --anwyn-phone-reach {
   syntax: "<percentage>";

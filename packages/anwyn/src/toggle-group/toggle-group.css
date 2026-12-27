@@ -2,6 +2,13 @@
 @import "./marks.css";
 @import "./field.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-toggles {
+    text-align: start;
+  }
+}
+
 /* Registered, so the two sides can move at their own pace. */
 @property --anwyn-toggle-left {
   syntax: "<length>";

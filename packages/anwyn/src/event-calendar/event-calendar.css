@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-cal {
+    text-align: start;
+  }
+}
+
 /* The view's mark, moved by its sides so that it stretches on the way. */
 @property --anwyn-cal-left {
   syntax: "<length>";

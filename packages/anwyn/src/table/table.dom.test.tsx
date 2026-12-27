@@ -35,6 +35,23 @@ describe("Table", () => {
     assert.deepEqual(names(), ["Cara", "Ailsa", "Bram", "Dina"]);
   });
 
+  it("takes ids that are numbers, as a database gives them, and hands them back as text", () => {
+    const seen: string[][] = [];
+    render(
+      <Table
+        caption="Bookings"
+        columns={columns}
+        rows={rows}
+        keyOf={(row) => row.nights}
+        selectable
+        onSelectedChange={(keys) => seen.push([...keys])}
+      />,
+    );
+    assert.deepEqual(names(), ["4", "3", "2", "1"]);
+    fireEvent.click(document.querySelectorAll<HTMLInputElement>("tbody input")[1]);
+    assert.deepEqual(seen, [["3"]]);
+  });
+
   it("chooses ranges with Shift, and all with a mixed state", () => {
     const seen: string[][] = [];
     render(

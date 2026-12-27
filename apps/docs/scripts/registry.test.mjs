@@ -15,6 +15,7 @@ import {
   propsOf,
   readable,
   readmeSection,
+  withoutOurNotes,
 } from "./registry.mjs";
 
 const src = {
@@ -227,4 +228,17 @@ test("a one-page template becomes a route, with its pieces and our photographs",
   assert.match(item.files[1].content, /"@\/components\/anwyn\/copy"/);
   assert.doesNotMatch(item.files[1].content, /copy\.css/);
   assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/copy.json"]);
+});
+
+test("a copied piece leaves our own linter's notes behind, and keeps the ones others need", () => {
+  const code = [
+    "  // eslint-disable-next-line @typescript-eslint/no-deprecated -- for old browsers",
+    "  clip: 0,",
+    "  // eslint-disable-next-line react-hooks/exhaustive-deps -- once",
+    "}, []);",
+  ].join("\n");
+  assert.equal(
+    withoutOurNotes(code),
+    "  clip: 0,\n  // eslint-disable-next-line react-hooks/exhaustive-deps -- once\n}, []);",
+  );
 });

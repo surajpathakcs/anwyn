@@ -21,6 +21,7 @@ const OPENING_KEYS = ["Enter", " ", "ArrowDown", "ArrowUp"];
 export function Select({
   options,
   label,
+  showLabel = false,
   value,
   defaultValue = "",
   onValueChange,
@@ -41,6 +42,7 @@ export function Select({
   ...rest
 }: SelectProps): ReactElement {
   const id = useDomId("anwyn-select");
+  const buttonId = rest.id ?? `${id}-button`;
   const button = useRef<HTMLButtonElement>(null);
   const merged = useMergedRefs(button, ref);
   const pop = useRef<HTMLDivElement>(null);
@@ -121,56 +123,70 @@ export function Select({
     event.preventDefault();
   };
 
+  const face = (
+    <button
+      aria-label={label}
+      {...rest}
+      id={buttonId}
+      ref={merged}
+      type="button"
+      role="combobox"
+      className={cx("anwyn-select", className)}
+      data-anwyn-theme={theme}
+      disabled={disabled}
+      form={form}
+      aria-haspopup="listbox"
+      aria-expanded={isOpen}
+      aria-controls={isOpen ? `${id}-list` : undefined}
+      aria-activedescendant={isOpen && active >= 0 ? `${id}-${active}` : undefined}
+      aria-required={required || undefined}
+      aria-invalid={isMissing ? true : rest["aria-invalid"]}
+      data-anwyn-field={name}
+      onPointerDown={both(onPointerDown, (event) => {
+        if (event.button !== 0) return;
+        pointer.onPress(event);
+        event.currentTarget.setAttribute("data-anwyn-pointed", "");
+        if (event.pointerType !== "mouse") return; // a finger may be about to scroll: wait for its click
+        event.currentTarget.focus({ preventScroll: true });
+        if (isOpen) leave();
+        else open();
+      })}
+      onMouseDown={both(onMouseDown, (event) => event.preventDefault())} // or dragging to a row selects text
+      onClick={both(onClick, (event) => {
+        if (event.detail > 0 && pointer.wasMouse()) return;
+        event.currentTarget.focus({ preventScroll: true });
+        if (isOpen) leave();
+        else open();
+      })}
+      onKeyDown={press}
+      onKeyUp={both(onKeyUp, (event) => {
+        if (event.key === " ") event.preventDefault(); // Firefox would click
+      })}
+      onBlur={both(onBlur, leave)}
+    >
+      {chosen >= 0 && option ? (
+        <Face option={option} />
+      ) : (
+        <span className="anwyn-select-face" data-empty="">
+          <span className="anwyn-select-label">{placeholder}</span>
+        </span>
+      )}
+      <Sign d="m5 6 3-3 3 3M5 10l3 3 3-3" />
+    </button>
+  );
+
   return (
     <>
-      <button
-        aria-label={label}
-        {...rest}
-        ref={merged}
-        type="button"
-        role="combobox"
-        className={cx("anwyn-select", className)}
-        data-anwyn-theme={theme}
-        disabled={disabled}
-        form={form}
-        aria-haspopup="listbox"
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? `${id}-list` : undefined}
-        aria-activedescendant={isOpen && active >= 0 ? `${id}-${active}` : undefined}
-        aria-required={required || undefined}
-        aria-invalid={isMissing ? true : rest["aria-invalid"]}
-        data-anwyn-field={name}
-        onPointerDown={both(onPointerDown, (event) => {
-          if (event.button !== 0) return;
-          pointer.onPress(event);
-          event.currentTarget.setAttribute("data-anwyn-pointed", "");
-          if (event.pointerType !== "mouse") return; // a finger may be about to scroll: wait for its click
-          event.currentTarget.focus({ preventScroll: true });
-          if (isOpen) leave();
-          else open();
-        })}
-        onMouseDown={both(onMouseDown, (event) => event.preventDefault())} // or dragging to a row selects text
-        onClick={both(onClick, (event) => {
-          if (event.detail > 0 && pointer.wasMouse()) return;
-          event.currentTarget.focus({ preventScroll: true });
-          if (isOpen) leave();
-          else open();
-        })}
-        onKeyDown={press}
-        onKeyUp={both(onKeyUp, (event) => {
-          if (event.key === " ") event.preventDefault(); // Firefox would click
-        })}
-        onBlur={both(onBlur, leave)}
-      >
-        {chosen >= 0 && option ? (
-          <Face option={option} />
-        ) : (
-          <span className="anwyn-select-face" data-empty="">
-            <span className="anwyn-select-label">{placeholder}</span>
-          </span>
-        )}
-        <Sign d="m5 6 3-3 3 3M5 10l3 3 3-3" />
-      </button>
+      {showLabel ? (
+        <span className="anwyn-select-set" data-anwyn-theme={theme}>
+          <label className="anwyn-select-name" htmlFor={buttonId}>
+            {label}
+          </label>
+          {face}
+        </span>
+      ) : (
+        face
+      )}
       {name === undefined ? null : (
         <Field
           {...held}

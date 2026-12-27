@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { srOnly } from "../internal/sr-only";
 import type { Drag } from "./drag";
@@ -31,7 +32,7 @@ const WORDS: Required<SortableWords> = {
 export function Sortable<T>({
   items,
   onChange,
-  keyOf,
+  keyOf: given,
   nameOf,
   children,
   label,
@@ -43,6 +44,7 @@ export function Sortable<T>({
   ...rest
 }: SortableProps<T>): ReactElement {
   const say: Required<SortableWords> = { ...WORDS, ...words };
+  const keyOf = asText(given);
   const list = useRef<HTMLUListElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [heard, setHeard] = useState("");

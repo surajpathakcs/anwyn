@@ -1,34 +1,85 @@
 # Anwyn
 
-A tiny UI library of quiet, crafted effects for React. Published to npm as [`anwyn`](https://www.npmjs.com/package/anwyn); docs at [anwyn.surajpathak.com](https://anwyn.surajpathak.com).
+React components for real products. Over 100 of them, from a button to a data table to AI chat, and whole screens made with them.
 
-## Layout
+[**See them all**](https://anwyn.surajpathak.com/components) · [Get started](https://anwyn.surajpathak.com/start) · [Sections](https://anwyn.surajpathak.com/sections) · [Templates](https://anwyn.surajpathak.com/templates)
 
-- `packages/anwyn`: the library. One entry per component (`src/<name>/index.tsx`) with its stylesheet beside it (`src/<name>/<name>.css`).
-- `apps/docs`: the docs site. It uses the library's source directly, so edits reload live.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/components-dark.png">
+  <img src=".github/images/components-light.png" alt="A form, a chart, a calendar, a list of people, an AI chat and a file upload, all made with Anwyn">
+</picture>
 
-## Develop
+## Start
 
 ```sh
-npm install
-npm run dev        # the docs site, at localhost:3000
-npm run build      # the library, then the docs
-npm run typecheck
+npm i anwyn
 ```
 
-## Add a component
+```tsx
+import { Button } from "anwyn/button";
+import "anwyn/button.css";
 
-1. Write it in `packages/anwyn/src/<name>/index.tsx`, starting with `"use client"` if it uses state or effects.
-2. Put its styles in `packages/anwyn/src/<name>/<name>.css`. Prefix every class and keyframe `anwyn-`.
-3. Add it as an entry in `packages/anwyn/tsup.config.ts`, and add `./<name>` and `./<name>.css` to `exports` in `packages/anwyn/package.json`.
-4. Alias both in `apps/docs/next.config.ts` and `apps/docs/tsconfig.json`, and give it a docs page.
+<Button onClick={() => saveBooking()}>Save</Button>;
+```
 
-Every component works with no props, respects reduced motion, renders safely on the server, and is themable with CSS variables.
+If `saveBooking` returns a promise, the button shows the wait, then a tick, or a mark if it failed. There's no provider to add and nothing to set up. It needs React 19 or later.
 
-## Release
+**Prefer to own the code?** Copy a component into your project with shadcn. Its styles come with it.
 
-Bump the version in `packages/anwyn/package.json`, commit, then push a matching tag (`v0.2.0`). The release workflow stages it on npm; it goes live once you approve it on npmjs.com.
+```sh
+npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
+```
 
-## Building on Windows
+## Why use it
 
-The library's devDependencies alias `rollup` to `@rollup/wasm-node`, the WebAssembly build. Windows Application Control blocks rollup's native binary on this machine, and the WebAssembly build has none to block.
+- **Built for the bad days too.** Waiting, empty and failed are designed, not left to you.
+- **It works with your backend.** Forms and tables take plain functions, so any API, validation or database will do.
+- **No dependencies.** It brings no other package, and only what you import reaches your visitors.
+- **For everyone.** Components work by keyboard, have names for screen readers, and keep still for people who ask for less motion.
+- **It looks like yours.** Three lines set your colour and corners everywhere. Tailwind classes work too.
+
+```css
+:root {
+  --anwyn-brand: #0a7d5a;
+  --anwyn-brand-ink: #ffffff;
+  --anwyn-radius: 10px;
+}
+```
+
+## What's in it
+
+**Buttons and choices:** [Button](https://anwyn.surajpathak.com/button), [Copy button](https://anwyn.surajpathak.com/copy), [Rating](https://anwyn.surajpathak.com/rating), [Slider](https://anwyn.surajpathak.com/slider), [Switch and Checkbox](https://anwyn.surajpathak.com/choice), [Theme switch](https://anwyn.surajpathak.com/theme-switch), [Toggle group](https://anwyn.surajpathak.com/toggle-group)
+
+**Forms:** [Booking](https://anwyn.surajpathak.com/booking), [Color picker](https://anwyn.surajpathak.com/color-picker), [Combobox](https://anwyn.surajpathak.com/combobox), [Crop](https://anwyn.surajpathak.com/crop), [Date picker](https://anwyn.surajpathak.com/date-picker), [Fields](https://anwyn.surajpathak.com/fields), [Form](https://anwyn.surajpathak.com/form), [Input](https://anwyn.surajpathak.com/input), [Masked field](https://anwyn.surajpathak.com/masked-field), [Mention field](https://anwyn.surajpathak.com/mention-field), [Phone field](https://anwyn.surajpathak.com/phone-field), [Questions](https://anwyn.surajpathak.com/questions), [Rich text editor](https://anwyn.surajpathak.com/editor), [Select](https://anwyn.surajpathak.com/select), [Signature](https://anwyn.surajpathak.com/signature), [Tag field](https://anwyn.surajpathak.com/tag-field), [Time picker](https://anwyn.surajpathak.com/time-picker), [Upload](https://anwyn.surajpathak.com/upload)
+
+**Getting around:** [Breadcrumbs](https://anwyn.surajpathak.com/breadcrumbs), [Command menu](https://anwyn.surajpathak.com/command-menu), [Dock](https://anwyn.surajpathak.com/dock), [Menu](https://anwyn.surajpathak.com/menu), [Navbar](https://anwyn.surajpathak.com/navbar), [Page transition](https://anwyn.surajpathak.com/page-transition), [Pagination](https://anwyn.surajpathak.com/pagination), [Reading line](https://anwyn.surajpathak.com/reading-line), [Sidebar](https://anwyn.surajpathak.com/sidebar), [Tabs](https://anwyn.surajpathak.com/tabs), [Tour](https://anwyn.surajpathak.com/tour)
+
+**Dialogs and messages:** [Alert](https://anwyn.surajpathak.com/alert), [Confirm](https://anwyn.surajpathak.com/confirm), [Dialog](https://anwyn.surajpathak.com/dialog), [Notification centre](https://anwyn.surajpathak.com/notifications), [Popover](https://anwyn.surajpathak.com/popover), [Toast](https://anwyn.surajpathak.com/toast), [Tooltip](https://anwyn.surajpathak.com/tooltip)
+
+**Status and waiting:** [Avatar](https://anwyn.surajpathak.com/avatar), [Badge](https://anwyn.surajpathak.com/badge), [Counter](https://anwyn.surajpathak.com/counter), [Empty state](https://anwyn.surajpathak.com/empty), [Loader](https://anwyn.surajpathak.com/loader), [Progress](https://anwyn.surajpathak.com/progress), [Skeleton](https://anwyn.surajpathak.com/skeleton), [Stat](https://anwyn.surajpathak.com/stat)
+
+**Data:** [Activity](https://anwyn.surajpathak.com/activity), [Board](https://anwyn.surajpathak.com/board), [Chart](https://anwyn.surajpathak.com/chart), [Data grid](https://anwyn.surajpathak.com/data-grid), [Data table](https://anwyn.surajpathak.com/data-table), [Event calendar](https://anwyn.surajpathak.com/event-calendar), [Filters](https://anwyn.surajpathak.com/filters), [Flow diagram](https://anwyn.surajpathak.com/flow), [Pie](https://anwyn.surajpathak.com/pie), [QR code](https://anwyn.surajpathak.com/qr), [Selection](https://anwyn.surajpathak.com/selection), [Sortable](https://anwyn.surajpathak.com/sortable), [Spreadsheet import](https://anwyn.surajpathak.com/sheet-import), [Swipe row](https://anwyn.surajpathak.com/swipe-row), [Table](https://anwyn.surajpathak.com/table), [Timeline](https://anwyn.surajpathak.com/timeline), [Tree](https://anwyn.surajpathak.com/tree)
+
+**AI and code:** [Chat](https://anwyn.surajpathak.com/chat), [Code](https://anwyn.surajpathak.com/code), [Markdown](https://anwyn.surajpathak.com/markdown), [Sources](https://anwyn.surajpathak.com/sources), [Terminal](https://anwyn.surajpathak.com/terminal), [Trace](https://anwyn.surajpathak.com/trace)
+
+**Photos and film:** [Carousel](https://anwyn.surajpathak.com/carousel), [Compare](https://anwyn.surajpathak.com/compare), [Develop](https://anwyn.surajpathak.com/develop), [Embed](https://anwyn.surajpathak.com/embed), [Frames](https://anwyn.surajpathak.com/frames), [Gallery](https://anwyn.surajpathak.com/gallery), [Glass carousel](https://anwyn.surajpathak.com/glass-carousel), [Lightbox](https://anwyn.surajpathak.com/lightbox), [Panels](https://anwyn.surajpathak.com/panels), [Peek](https://anwyn.surajpathak.com/peek), [Scene](https://anwyn.surajpathak.com/scene), [Video](https://anwyn.surajpathak.com/video)
+
+**Page layout:** [Accordion](https://anwyn.surajpathak.com/accordion), [Approach](https://anwyn.surajpathak.com/approach), [Backdrop](https://anwyn.surajpathak.com/backdrop), [Bento](https://anwyn.surajpathak.com/bento), [Edge](https://anwyn.surajpathak.com/edge), [Headline](https://anwyn.surajpathak.com/headline), [Links](https://anwyn.surajpathak.com/links), [Lit text](https://anwyn.surajpathak.com/lit-text), [Marquee](https://anwyn.surajpathak.com/marquee), [Resizable](https://anwyn.surajpathak.com/resizable), [Scroll area](https://anwyn.surajpathak.com/scroll-area), [Sideways](https://anwyn.surajpathak.com/sideways), [Stack](https://anwyn.surajpathak.com/stack), [Words](https://anwyn.surajpathak.com/words)
+
+**Showpieces:** [Anatomy](https://anwyn.surajpathak.com/anatomy), [Dust](https://anwyn.surajpathak.com/dust), [Globe](https://anwyn.surajpathak.com/globe), [Holo card](https://anwyn.surajpathak.com/holo-card), [Letter](https://anwyn.surajpathak.com/letter), [Liquid](https://anwyn.surajpathak.com/liquid), [Pond](https://anwyn.surajpathak.com/pond), [Rose](https://anwyn.surajpathak.com/rose), [Sundial](https://anwyn.surajpathak.com/sundial)
+
+**Whole screens:** a [sign-up to paid flow](https://anwyn.surajpathak.com/templates) with its backend, a dashboard, portfolios and a landing page. Copy one and change it.
+
+## Using an AI assistant?
+
+Point it at [llms.txt](https://anwyn.surajpathak.com/llms.txt), a plain list of every component and how to use it.
+
+## Before you rely on it
+
+This is an early version, so a prop may still change its name before 1.0. It hasn't been tried on a real iPhone or with a real screen reader yet. [How it's checked](https://anwyn.surajpathak.com/quality) says what has been tested and what hasn't.
+
+## Help
+
+Something broken or missing? [Open an issue](https://github.com/surajpathakcs/anwyn/issues). To work on Anwyn itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+[MIT](LICENSE) © Suraj Pathak

@@ -80,7 +80,13 @@ import "anwyn/select.css";
             type: "{ value, label, detail?, icon?, group?, disabled? }[]",
             children: "The rows, in order.",
           },
-          { name: "label", type: "string", children: "Its name for screen readers." },
+          { name: "label", type: "string", children: "Its name. Screen readers always say it." },
+          {
+            name: "showLabel",
+            type: "boolean",
+            default: "false",
+            children: "Puts the label above it, as the other fields in a form do.",
+          },
           { name: "defaultValue", type: "string", optional: true, children: "The option to start with." },
           {
             name: "value",

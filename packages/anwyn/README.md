@@ -1,6 +1,6 @@
 # Anwyn
 
-A tiny UI library of quiet, crafted effects for React. Each component is its own import, so you only ship what you use.
+React components for real products. Over 100 of them, from a button to a data table to AI chat. Each is its own import, so you only ship what you use.
 
 Docs and live demos: **[anwyn.surajpathak.com](https://anwyn.surajpathak.com)**
 
@@ -1159,7 +1159,7 @@ A select that opens with the chosen row exactly over the button. Press, slide an
 import { Select } from "anwyn/select";
 import "anwyn/select.css";
 
-<Select label="Room" options={rooms} value={room} onValueChange={setRoom} />;
+<Select showLabel label="Room" options={rooms} value={room} onValueChange={setRoom} />;
 ```
 
 [Props, styling and accessibility →](https://anwyn.surajpathak.com/select)

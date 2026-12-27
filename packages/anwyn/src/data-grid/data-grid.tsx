@@ -1,4 +1,5 @@
 import { useMemo, useRef, type FocusEvent, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useLatest, useMergedRefs } from "../internal/ref";
@@ -25,7 +26,7 @@ export function DataGrid<Row>({
   label,
   columns: asked,
   rows: given,
-  keyOf,
+  keyOf: keyGiven,
   onChange,
   onWidthsChange,
   empty,
@@ -36,6 +37,7 @@ export function DataGrid<Row>({
   ref,
   ...rest
 }: DataGridProps<Row>): ReactElement {
+  const keyOf = useMemo(() => asText(keyGiven), [keyGiven]);
   const id = useDomId("anwyn-grid");
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);

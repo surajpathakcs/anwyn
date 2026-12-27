@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 /** What it says, for translating. Each one you leave out keeps its default. */
 export interface SortableWords {
@@ -24,8 +25,8 @@ export interface SortableProps<T> extends Omit<ComponentPropsWithRef<"div">, "ch
   items: readonly T[];
   /** Called with the new list when something is moved, removed or brought back. */
   onChange: (items: T[]) => void;
-  /** A stable, unique key for an item. */
-  keyOf: (item: T) => string;
+  /** A stable, unique key for an item. Text or a number; it comes back as text. */
+  keyOf: (item: T) => Key;
   /** An item's name, for screen readers and for the undo message. */
   nameOf: (item: T) => string;
   /** Draws an item. */

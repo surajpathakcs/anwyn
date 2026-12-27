@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useIsoLayoutEffect } from "../internal/ref";
@@ -18,7 +19,7 @@ const NONE: readonly string[] = [];
  */
 export function Selection<T>({
   items,
-  keyOf,
+  keyOf: given,
   nameOf,
   label,
   actions,
@@ -36,6 +37,7 @@ export function Selection<T>({
   onKeyDown,
   ...rest
 }: SelectionProps<T>): ReactElement {
+  const keyOf = asText(given);
   const countId = useDomId("anwyn-selection-count");
   const grid = useRef<HTMLDivElement>(null);
   const leaving = useRef<HTMLDivElement>(null);

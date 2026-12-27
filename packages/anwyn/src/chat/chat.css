@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-chat {
+    text-align: start;
+  }
+}
+
 @layer base {
   :where(.anwyn-chat, .anwyn-chat-composer) {
     --anwyn-chat-colour: #262421;

@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 /** One column and what's in it. */
 export interface BoardColumn<T> {
@@ -64,8 +65,8 @@ export interface BoardProps<T> extends Omit<ComponentPropsWithRef<"div">, "child
   columns: readonly BoardColumn<T>[];
   /** Called with the new columns when a card is moved. Leave `columns` as they were and the card goes home. */
   onChange: (columns: BoardColumn<T>[], move: BoardMove) => void;
-  /** A stable key for a card, unique across the whole board. */
-  keyOf: (card: T) => string;
+  /** A stable key for a card, unique across the whole board. Text or a number; it comes back as text. */
+  keyOf: (card: T) => Key;
   /** A card's name, for screen readers. */
   nameOf: (card: T) => string;
   /** Draws what's on a card. */

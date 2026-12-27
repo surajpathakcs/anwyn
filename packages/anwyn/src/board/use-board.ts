@@ -35,7 +35,7 @@ export interface CardHandlers {
 }
 
 export function useBoard<T>(
-  props: Pick<BoardProps<T>, "columns" | "onChange" | "onOpen" | "keyOf" | "nameOf">,
+  props: Pick<BoardProps<T>, "columns" | "onChange" | "onOpen" | "nameOf"> & { keyOf: (card: T) => string },
   say: Required<BoardWords>,
   track: RefObject<HTMLDivElement | null>,
   layer: RefObject<HTMLDivElement | null>,

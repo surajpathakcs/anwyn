@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 export type TableValue = string | number | null;
 
@@ -27,8 +28,8 @@ export interface TableSort {
 export interface TableProps<Row> extends Omit<ComponentPropsWithRef<"div">, "children"> {
   columns: readonly TableColumn<Row>[];
   rows: readonly Row[];
-  /** A key for each row that stays the same however they are ordered. */
-  keyOf: (row: Row) => string;
+  /** A key for each row that stays the same however they are ordered. Text or a number; it comes back as text. */
+  keyOf: (row: Row) => Key;
   /** Says what the table is. */
   caption: string;
   /** The order, if you keep track of it yourself. `null` is the order of `rows`. */

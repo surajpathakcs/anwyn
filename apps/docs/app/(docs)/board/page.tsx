@@ -110,7 +110,7 @@ async function move(next, change) {
             type: "(columns, { card, from, to, index }) => void",
             children: "Called when a card is moved.",
           },
-          { name: "keyOf", type: "(card) => string", children: "A key, unique across the board." },
+          { name: "keyOf", type: "(card) => string | number", children: "A key, unique across the board." },
           { name: "nameOf", type: "(card) => string", children: "The card's name for screen readers." },
           { name: "children", type: "(card) => ReactNode", children: "Draws what's on a card." },
           { name: "label", type: "string", children: "The board's name for screen readers." },

@@ -119,7 +119,7 @@ import "anwyn/data-table.css";
           },
           { name: "first", type: "{ rows, total }", optional: true, children: "What load would answer first." },
           { name: "version", type: "string | number", optional: true, children: "Change it to fetch again." },
-          { name: "keyOf", type: "(row) => string", children: "A lasting key for each row." },
+          { name: "keyOf", type: "(row) => string | number", children: "A lasting key for each row." },
           { name: "caption", type: "string", children: "Says what the table is." },
           { name: "search", type: "boolean", default: "false", children: "Adds a search box." },
           { name: "pageSize", type: "number", optional: true, children: "Rows to a page. Without it, one long list." },

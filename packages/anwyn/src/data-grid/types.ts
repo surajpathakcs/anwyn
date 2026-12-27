@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 /** What a cell holds. A date is "2026-12-24", never a `Date`. */
 export type GridValue = string | number | boolean | null;
@@ -109,8 +110,8 @@ export interface DataGridProps<Row> extends Omit<ComponentPropsWithRef<"div">, "
   columns: readonly GridColumn<Row>[];
   /** In the order you want them. Sorting and filtering are yours. */
   rows: readonly Row[];
-  /** A key for each row that stays the same whatever its place. */
-  keyOf: (row: Row) => string;
+  /** A key for each row that stays the same whatever its place. Text or a number; it comes back as text. */
+  keyOf: (row: Row) => Key;
   /**
    * Called with every change of one act: a paste is one act, and so is an undo. Put them in `rows`. Return a promise
    * and the cells show that they're saving; if it's rejected they go back and say why. Once it settles your `rows` are

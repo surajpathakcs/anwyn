@@ -1,4 +1,5 @@
 import { useRef, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { srOnly } from "../internal/sr-only";
@@ -14,7 +15,7 @@ import { Writer } from "./writer";
 export function Board<T>({
   columns,
   onChange,
-  keyOf,
+  keyOf: given,
   nameOf,
   children,
   label,
@@ -28,6 +29,7 @@ export function Board<T>({
   ...rest
 }: BoardProps<T>): ReactElement {
   const say: Required<BoardWords> = { ...WORDS, ...words };
+  const keyOf = asText(given);
   const id = useDomId("anwyn-board");
   const track = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);

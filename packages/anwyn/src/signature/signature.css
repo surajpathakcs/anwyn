@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-signature {
+    text-align: start;
+  }
+}
+
 @layer base {
   :where(.anwyn-signature) {
     --anwyn-signature-colour: #262421;

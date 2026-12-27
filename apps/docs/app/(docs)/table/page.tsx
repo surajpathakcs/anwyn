@@ -49,7 +49,7 @@ import "anwyn/table.css";
             children: "The columns.",
           },
           { name: "rows", type: "Row[]", children: "The data." },
-          { name: "keyOf", type: "(row) => string", children: "A lasting key for each row." },
+          { name: "keyOf", type: "(row) => string | number", children: "A lasting key for each row." },
           { name: "caption", type: "string", children: "Says what the table is." },
           { name: "sort, defaultSort", type: "{ column, direction } | null", default: "null", children: "The order." },
           { name: "onSortChange", type: "(sort) => void", optional: true, children: "Called when the order changes." },

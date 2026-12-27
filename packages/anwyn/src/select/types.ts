@@ -21,8 +21,10 @@ export interface SelectProps extends Omit<
   "children" | "defaultValue" | "role" | "type" | "value"
 > {
   options: readonly SelectOption[];
-  /** Its name for screen readers, such as "Room". */
+  /** Its name, such as "Room". Screen readers always say it; `showLabel` puts it on the page. */
   label: string;
+  /** Show the label above it, as the other fields in a form do. Default false. */
+  showLabel?: boolean;
   /** The chosen option's value, if you keep track of it yourself. An empty string is none. */
   value?: string;
   /** The option to start with. Default: none, and the placeholder is shown. */

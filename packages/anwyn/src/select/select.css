@@ -1,7 +1,7 @@
 @import "../internal/theme.css";
 
 @layer base {
-  :where(.anwyn-select, .anwyn-select-pop) {
+  :where(.anwyn-select, .anwyn-select-pop, .anwyn-select-set) {
     --anwyn-select-colour: #262421;
     --anwyn-select-quiet: #6a665e;
     --anwyn-select-bed: rgb(38 36 33 / 0.065);
@@ -251,4 +251,18 @@
     opacity: 1;
     color: GrayText;
   }
+}
+
+/* With its label above it. */
+.anwyn-select-set {
+  display: grid;
+  justify-items: stretch;
+  gap: 0.5em;
+  text-align: start;
+}
+.anwyn-select-name {
+  justify-self: start;
+  color: var(--anwyn-select-colour);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
