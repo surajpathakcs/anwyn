@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const foldHeight = (page: Page, nth: number): Promise<number> =>
@@ -36,14 +36,14 @@ describe("accordion in a real browser", () => {
     const second = page.getByRole("button", { name: "Late arrival" });
     await first.hover();
     await first.click();
-    await page.waitForTimeout(600);
+    await pause(page, 600);
     await page.evaluate(() => window.scrollTo(0, 250));
     await second.hover();
     const before = (await second.boundingBox())?.y ?? 0;
     await second.click();
     // However long that takes on a slow machine.
     await eventually(async () => (await foldHeight(page, 0)) === 0, "the first row closes");
-    await page.waitForTimeout(200);
+    await pause(page, 200);
     assert.ok(Math.abs(((await second.boundingBox())?.y ?? 0) - before) < 2);
     assert.ok((await foldHeight(page, 1)) > 200);
     assert.deepEqual(errors(), []);

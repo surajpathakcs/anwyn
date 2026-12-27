@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -140,7 +140,7 @@ describe("confirm in a real browser", () => {
       await page.emulateMedia({ reducedMotion });
       await button(page, "Close the house").tap();
       await asked(page).waitFor();
-      await page.waitForTimeout(600);
+      await pause(page, 600);
       const box = await asked(page).boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= 320 && box.y + box.height > 560);
       const yes = button(page, "Close it");

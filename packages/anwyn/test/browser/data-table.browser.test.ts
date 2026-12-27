@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Locator, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("data table in a real browser", () => {
@@ -149,7 +149,7 @@ describe("data table in a real browser", () => {
     const { page, box, done } = await open({ selectable: true }, { width: 360, touch: true, dark: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
     await box.evaluate((el) => (el.scrollTop = 3_000_000));
-    await page.waitForTimeout(200);
+    await pause(page, 200);
     const tall = await page
       .locator("tr[data-key]")
       .evaluateAll((all) => all.map((tr) => (tr as HTMLElement).offsetHeight));

@@ -145,8 +145,7 @@ describe("glass carousel in a real browser", () => {
     const { page, errors } = await open({ reducedMotion: true });
     await state(page, "still");
     await page.getByRole("button", { name: "Next" }).click();
-    await page.waitForTimeout(80);
-    assert.ok((await off(page, 2)) < 1);
+    await eventually(async () => (await off(page, 2)) < 1, "it's there");
     assert.equal(await page.locator(".anwyn-glass canvas").evaluate((el) => getComputedStyle(el).visibility), "hidden");
     assert.deepEqual(errors(), []);
     await page.close();

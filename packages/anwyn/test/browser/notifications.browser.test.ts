@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, startAtTop, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, startAtTop, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const row = (page: Page, id: string) => page.locator(`[data-id="${id}"]`);
@@ -15,7 +15,7 @@ const focused = (page: Page) =>
   );
 
 async function still(page: Page, id: string, was: number, what: string): Promise<void> {
-  await page.waitForTimeout(80);
+  await pause(page, 80);
   const is = await top(page, id);
   assert.ok(Math.abs(is - was) <= 1, `${what}: ${id} went from ${was} to ${is}`);
 }
@@ -47,7 +47,7 @@ describe("notification centre in a real browser", () => {
       const box = await scroller(page).boundingBox();
       assert.ok(box);
       await page.mouse.move(box.x + 120, box.y + 420);
-      await page.waitForTimeout(80);
+      await pause(page, 80);
       const id = await page.evaluate(
         ([x, y]) => document.elementFromPoint(x, y)?.closest("[data-id]")?.getAttribute("data-id"),
         [box.x + 120, box.y + 420] as const,
@@ -225,7 +225,7 @@ describe("notification centre in a real browser", () => {
   it("takes three hundred, and holds its place there too", async () => {
     const page = await start({ count: 300 });
     await scroller(page).evaluate((el) => (el.scrollTop = 9000));
-    await page.waitForTimeout(100);
+    await pause(page, 100);
     const id = await page.evaluate(() => {
       const box = document.querySelector(".anwyn-notifications-scroll")?.getBoundingClientRect();
       const rows = [...document.querySelectorAll<HTMLElement>("[data-id]")];

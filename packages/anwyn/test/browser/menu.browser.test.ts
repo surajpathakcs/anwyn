@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("menu in a real browser", () => {
@@ -33,7 +33,7 @@ describe("menu in a real browser", () => {
     await button.click();
     const menu = page.getByRole("menu", { name: "Photo" });
     const under = await button.boundingBox();
-    await page.waitForTimeout(300);
+    await pause(page, 300);
     const box = await menu.boundingBox();
     assert.ok(under && box && box.y >= under.y + under.height && Math.abs(box.x - under.x) < 1);
     await page.getByRole("menuitem", { name: "Move to" }).hover();

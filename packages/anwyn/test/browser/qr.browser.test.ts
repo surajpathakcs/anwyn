@@ -3,7 +3,7 @@ import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
 import { encode } from "../../src/qr/encode";
 import { matrixOf } from "../../src/qr/matrix";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 /** What the screen shows at the middle of every module: 1 for dark. */
@@ -99,7 +99,7 @@ describe("qr in a real browser", () => {
       await openHarness(page, server.url);
       await page.addStyleTag({ content: `body { background: ${page_} }` });
       await mount(page, "qr", { ground });
-      await page.waitForTimeout(100);
+      await pause(page, 100);
       if (said) assert.match(warned.join(), said);
       else assert.deepEqual(warned, []);
       await page.close();

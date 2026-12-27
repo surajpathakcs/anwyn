@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const ROOT = "#stage .anwyn-letter";
@@ -54,7 +54,7 @@ describe("letter in a real browser", () => {
     await page.setViewportSize({ width: 360, height: 480 });
     await openHarness(page, server.url);
     await mount(page, "letter", { children: "$text:1", seal: "A" }, { scrollIntoView: false, width: 320 });
-    await page.waitForTimeout(300);
+    await pause(page, 300);
     assert.equal(await state(page), "folded");
     const foldedAngle = await topAngle(page);
     const foldedHeight = (await page.locator(ROOT).boundingBox())?.height ?? 0;
@@ -89,8 +89,7 @@ describe("letter in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { reducedMotion: true });
     await mount(page, "letter", { children: "$text:3", seal: "A" });
-    await page.waitForTimeout(500);
-    assert.equal(await state(page), "still");
+    await eventually(async () => (await state(page)) === "still", "it's still");
     await scrollCentre(page);
     assert.equal(await framesDuring(page, 800), 0);
     assert.equal(await state(page), "still");

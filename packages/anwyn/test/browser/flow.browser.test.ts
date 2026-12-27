@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Locator, Page } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("flow diagram in a real browser", () => {
@@ -20,7 +20,7 @@ describe("flow diagram in a real browser", () => {
     await openHarness(page, server.url);
     await mount(page, "flow", props, { width });
     await page.locator(".anwyn-flow-step").first().waitFor();
-    await page.waitForTimeout(100);
+    await pause(page, 100);
     return page;
   };
   const step = (page: Page, id: string): Locator => page.locator(`[data-anwyn-flow-step="${id}"]`);
@@ -37,7 +37,7 @@ describe("flow diagram in a real browser", () => {
         const words = await page.locator(".anwyn-flow-title").first().boundingBox();
         assert.ok((words?.height ?? 0) > 13, "it opens large enough to be read");
         await page.getByRole("button", { name: "Show all of it" }).click();
-        await page.waitForTimeout(350);
+        await pause(page, 350);
         const { out, over } = await page.evaluate(() => {
           const stage = document.querySelector(".anwyn-flow")?.getBoundingClientRect() ?? new DOMRect();
           const all = [...document.querySelectorAll(".anwyn-flow-step")].map((el) => el.getBoundingClientRect());
@@ -61,7 +61,7 @@ describe("flow diagram in a real browser", () => {
     const page = await open(900);
     const errors = watchErrors(page);
     await page.getByRole("button", { name: "Zoom out" }).click();
-    await page.waitForTimeout(350);
+    await pause(page, 350);
     const pay = step(page, "Pay");
     const [x, y] = await middle(pay);
     await page.mouse.move(x, y);
@@ -117,25 +117,23 @@ describe("flow diagram in a real browser", () => {
     await page.keyboard.down("Control");
     await page.mouse.wheel(0, 40);
     await page.keyboard.up("Control");
-    await page.waitForTimeout(100);
-    assert.ok((await width()) < was);
+    await eventually(async () => (await width()) < was, "it's smaller");
+    await pause(page, 100);
     const [before] = await middle(ask);
     await page.mouse.down();
     await page.mouse.move(box.x + 90, box.y + 30, { steps: 3 });
     await page.mouse.up();
     assert.ok(Math.abs((await middle(ask))[0] - before - 60) < 2);
     await page.getByRole("button", { name: "Show all of it" }).click();
-    await page.waitForTimeout(350);
-    assert.ok(Math.abs((await width()) - was) < 1);
+    await eventually(async () => Math.abs((await width()) - was) < 1, "it's as it was");
     await page.mouse.wheel(0, 200);
-    await page.waitForTimeout(200);
-    assert.ok((await page.evaluate(() => scrollY)) > 0);
+    await eventually(() => page.evaluate(() => scrollY > 0), "the page scrolls");
     await page.close();
   });
 
   it("carries one of 300 steps without a stutter", async () => {
     const page = await open(900, { many: 300 });
-    await page.waitForTimeout(300);
+    await pause(page, 300);
     const [x, y] = await middle(step(page, "0"));
     await page.mouse.move(x, y);
     await page.mouse.down();

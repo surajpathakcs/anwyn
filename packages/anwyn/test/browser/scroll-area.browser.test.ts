@@ -136,8 +136,7 @@ describe("scroll area in a real browser", () => {
       page.evaluate(({ x, y }) => document.elementFromPoint(x + 20, y + 60)?.textContent ?? "", box);
     const read = await first();
     await add.click();
-    await page.waitForTimeout(100);
-    assert.ok((await at(page)).bottom > 150);
+    await eventually(async () => (await at(page)).bottom > 150, "there's more below");
     if (await page.evaluate(() => CSS.supports("overflow-anchor: auto"))) assert.equal(await first(), read);
 
     await page.mouse.move(box.x + 50, box.y + 50);

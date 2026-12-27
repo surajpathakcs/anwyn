@@ -76,7 +76,7 @@ describe("links in a real browser", () => {
       el.animate([{ translate: "0 0" }, { translate: "0 120px" }], { duration: 300, fill: "forwards" });
     });
     await page.waitForTimeout(800);
-    assert.ok((await gap(page)) < 1, `it was ${await gap(page)}px off after an el.animate()`);
+    await eventually(async () => (await gap(page)) < 1, "it's on its line after an el.animate()");
     await untilAsleep(page);
     await page.locator("#ruled").evaluate((el) => {
       el.setAttribute("data-far", "");
@@ -165,7 +165,7 @@ describe("links in a real browser", () => {
     await page.close();
     const { page: busy } = await open();
     await busy.evaluate(() => window.scrollTo(0, 1200));
-    await busy.waitForTimeout(200);
+    await untilAsleep(busy);
     assert.equal(await framesDuring(busy, 300), 0);
     await busy.close();
   });

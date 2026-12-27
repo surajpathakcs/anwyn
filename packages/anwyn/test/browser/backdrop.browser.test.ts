@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const KINDS = ["dawn", "mist", "leaves", "water", "paper", "stars"];
@@ -168,14 +168,14 @@ describe("backdrop in a real browser", () => {
     );
     assert.ok((await framesDuring(page, 500)) > 0);
     await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(500);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 500), 0);
     assert.deepEqual(errors(), []);
     await page.close();
 
     const calm = await open({ kind: "paper" }, { reducedMotion: true });
     await drawn(calm.page);
-    await calm.page.waitForTimeout(300);
+    await untilAsleep(calm.page);
     assert.equal(await framesDuring(calm.page, 500), 0);
     await calm.page.close();
   });

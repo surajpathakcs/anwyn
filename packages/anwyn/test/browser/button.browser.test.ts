@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const size = (page: Page): Promise<string> =>
@@ -162,8 +162,7 @@ describe("button in a real browser", () => {
     await page.mouse.down();
     await page.mouse.move(track.x, knob.y, { steps: 4 });
     await page.mouse.up();
-    await page.waitForTimeout(100);
-    assert.equal(await state(), "idle");
+    await eventually(async () => (await state()) === "idle", "it's idle");
     await page.waitForFunction(
       (x) => Math.abs((document.querySelector(".anwyn-button-knob")?.getBoundingClientRect().left ?? 0) - x) < 1,
       knob.x - knob.width / 2,

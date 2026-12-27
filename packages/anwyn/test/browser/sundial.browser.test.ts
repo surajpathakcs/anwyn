@@ -73,8 +73,7 @@ describe("sundial", () => {
     for (let i = 1; i <= 10; i++)
       await page.mouse.move(box.x + (box.width * i) / 10 - 2, box.y + box.height / 2, { steps: 2 });
     assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
-    await page.waitForTimeout(300);
-    assert.notEqual(await shadowD(page), before);
+    await eventually(async () => (await shadowD(page)) !== before, "the shadow moves");
     await page.mouse.move(box.x - 40, box.y - 40);
     // Back at the start first: a slow machine can take a while to notice the pointer has left.
     await page.waitForFunction(
@@ -107,8 +106,7 @@ describe("sundial", () => {
     assert.equal(await framesDuring(page, 1000), 0);
     await page.locator(dial).focus();
     await page.keyboard.press("ArrowRight");
-    await page.waitForTimeout(100);
-    assert.equal(await valueNow(page), 915);
+    await eventually(async () => (await valueNow(page)) === 915, "a quarter later");
     await page.close();
   });
 

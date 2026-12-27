@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Locator, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("sources in a real browser", () => {
@@ -48,7 +48,7 @@ describe("sources in a real browser", () => {
     await page.keyboard.press("Tab"); // the first one's link
     await page.keyboard.press("Tab");
     await page.locator(".anwyn-sources-turn").waitFor();
-    await page.waitForTimeout(300); // for it to have grown
+    await pause(page, 300); // for it to have grown
     const size = await panel(page).boundingBox();
     await page.keyboard.press("ArrowRight");
     await panel(page).getByText("2 of 2").waitFor();

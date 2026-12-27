@@ -125,6 +125,14 @@ export async function eventually(check: () => Promise<boolean>, what: string, ti
   }
 }
 
+/** Waits `ms`, and then until the page has been drawn again: a slow machine may not have come to it by then. */
+export async function pause(page: Page, ms: number): Promise<void> {
+  await page.waitForTimeout(ms);
+  await page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+  });
+}
+
 /** Does `act` and gives the file chooser it opened. */
 export async function chooserFrom(page: Page, act: () => Promise<void>): Promise<FileChooser> {
   const opening = page.waitForEvent("filechooser");

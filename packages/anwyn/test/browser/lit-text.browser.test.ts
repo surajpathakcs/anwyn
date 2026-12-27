@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, framesDuring, launch, mount, openHarness, pause, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const words = (page: Page, which: "first" | "last"): Promise<number> =>
@@ -36,21 +36,25 @@ describe("lit text in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url);
     await mount(page, "lit-text", undefined, { scrollIntoView: false });
+    const dim = async (): Promise<boolean> => Math.abs((await words(page, "first")) - 0.16) < 0.02;
     await scrollTo(page, "top", 0.85);
-    await page.waitForTimeout(300);
-    assert.ok(Math.abs((await words(page, "first")) - 0.16) < 0.02);
+    await eventually(dim, "it's dim");
     await scrollTo(page, "top", 0.65);
-    await page.waitForTimeout(300);
-    const mid = await page.evaluate(() =>
-      Array.from(document.querySelectorAll(".anwyn-lit-w")).map((w) => Number(getComputedStyle(w).opacity)),
+    await eventually(
+      () =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll(".anwyn-lit-w")).some((w) => {
+            const opacity = Number(getComputedStyle(w).opacity);
+            return opacity > 0.2 && opacity < 0.99;
+          }),
+        ),
+      "it's partly lit",
     );
-    assert.ok(mid.some((o) => o > 0.2 && o < 0.99));
     await scrollTo(page, "bottom", 0.45);
-    await page.waitForTimeout(400);
-    assert.equal(await words(page, "last"), 1);
+    await eventually(async () => (await words(page, "last")) === 1, "it's all lit");
     await scrollTo(page, "top", 0.85);
-    await page.waitForTimeout(400);
-    assert.ok(Math.abs((await words(page, "first")) - 0.16) < 0.02);
+    await eventually(dim, "it's dim again");
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -60,7 +64,7 @@ describe("lit text in a real browser", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { reducedMotion: true });
     await mount(page, "lit-text", undefined, { scrollIntoView: false });
-    await page.waitForTimeout(300);
+    await pause(page, 300);
     assert.equal(await words(page, "first"), 1);
     assert.equal(await words(page, "last"), 1);
     await page.close();
