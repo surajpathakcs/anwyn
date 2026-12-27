@@ -108,7 +108,7 @@ export function TraceDemo() {
     });
 
   return (
-    <div className="mt-12 rounded-3xl border border-rule p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
+    <div className="mt-12 panel p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
       <Chat label="Planning a stay" messages={messages} style={{ height: "27em" }} />
       <button
         type="button"

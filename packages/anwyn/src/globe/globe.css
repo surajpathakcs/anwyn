@@ -10,16 +10,16 @@
     --anwyn-globe-pin: #fffdf8;
     --anwyn-globe-lamp: #ffdfae;
     --anwyn-globe-route: #fffaf0;
-    --anwyn-globe-surface: #fbfaf7;
+    --anwyn-globe-surface: #ffffff;
     --anwyn-globe-ink: #2b2a27;
-    --anwyn-globe-muted: #66635c;
+    --anwyn-globe-muted: var(--anwyn-quiet, #66635c);
     --anwyn-globe-line: rgb(43 42 39 / 0.12);
     --anwyn-globe-accent: #a3602a;
     --anwyn-globe-ring: currentColor;
     @variant anwyn-dark {
       --anwyn-globe-surface: #23221f;
       --anwyn-globe-ink: #f0eee8;
-      --anwyn-globe-muted: #aaa69c;
+      --anwyn-globe-muted: var(--anwyn-quiet, #aaa69c);
       --anwyn-globe-line: rgb(240 238 232 / 0.14);
       --anwyn-globe-accent: #e8a264;
     }
@@ -31,7 +31,7 @@
     display: grid;
     gap: 1.25rem;
     width: 100%;
-    font-size: 0.875rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
     line-height: 1.4;
   }
 }
@@ -180,7 +180,7 @@
   border-radius: 0.5rem;
   background: var(--anwyn-globe-surface);
   color: var(--anwyn-globe-ink);
-  font-size: 0.75rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.75);
   box-shadow:
     0 0 0 1px var(--anwyn-globe-line),
     0 2px 6px rgb(10 16 20 / 0.16);
@@ -191,7 +191,7 @@
   }
   &[data-anwyn-chosen] {
     z-index: 1;
-    font-size: 0.875rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
     font-weight: 500;
   }
   &:has(> .anwyn-globe-content) {
@@ -208,7 +208,7 @@
 .anwyn-globe-content {
   margin-top: 0.125rem;
   color: var(--anwyn-globe-muted);
-  font-size: 0.8125rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   font-weight: 400;
 }
 

@@ -24,15 +24,15 @@
 
 @layer base {
   :where(.anwyn-scroll) {
-    --anwyn-scroll-bar: rgb(38 36 33 / 0.5);
-    --anwyn-scroll-bar-held: rgb(38 36 33 / 0.75);
-    --anwyn-scroll-ring: #262421;
+    --anwyn-scroll-bar: rgb(23 23 23 / 0.5);
+    --anwyn-scroll-bar-held: rgb(23 23 23 / 0.75);
+    --anwyn-scroll-ring: var(--anwyn-color, #171717);
     --anwyn-scroll-fade: 2rem;
 
     @variant anwyn-dark {
-      --anwyn-scroll-bar: rgb(234 231 223 / 0.45);
-      --anwyn-scroll-bar-held: rgb(234 231 223 / 0.75);
-      --anwyn-scroll-ring: #eae7df;
+      --anwyn-scroll-bar: rgb(255 255 255 / 0.45);
+      --anwyn-scroll-bar-held: rgb(255 255 255 / 0.75);
+      --anwyn-scroll-ring: var(--anwyn-color, #ededed);
     }
   }
 }

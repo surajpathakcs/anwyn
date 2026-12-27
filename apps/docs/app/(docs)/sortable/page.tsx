@@ -109,14 +109,14 @@ const [places, setPlaces] = useState(trip);
         rows={[
           { name: "--anwyn-sortable-gap", light: "0.5rem", dark: "0.5rem", children: "The space between rows." },
           { name: "--anwyn-sortable-radius", light: "1.1rem", dark: "1.1rem", children: "Their corners." },
-          { name: "--anwyn-sortable-card", light: "#ffffff", dark: "#1d1d1b", children: "A row." },
+          { name: "--anwyn-sortable-card", light: "#ffffff", dark: "#1e1e1e", children: "A row." },
           {
             name: "--anwyn-sortable-ink",
-            light: "#1f1e1b",
-            dark: "#ecebe8",
+            light: "#1e1e1e",
+            dark: "#ededed",
             children: "Its words, and the undo message.",
           },
-          { name: "--anwyn-sortable-quiet", light: "#7d786f", dark: "#98948b", children: "The handle and the cross." },
+          { name: "--anwyn-sortable-quiet", light: "#737373", dark: "#949494", children: "The handle and the cross." },
         ]}
       />
 

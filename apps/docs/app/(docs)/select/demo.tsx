@@ -36,7 +36,7 @@ export function RoomDemo() {
   const [value, setValue] = useState("garden");
   const room = rooms.find((one) => one.value === value) ?? rooms[0];
   return (
-    <div className="mt-12 grid overflow-hidden rounded-3xl bg-code sm:grid-cols-2">
+    <div className="mt-12 panel grid overflow-hidden sm:grid-cols-2">
       <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-96">
         {rooms.map(({ value: id, photo }) => (
           <Image
@@ -84,7 +84,7 @@ const ferries = Object.entries(sailings).flatMap(([group, times]) =>
 
 export function FerryDemo() {
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel flex flex-wrap items-center justify-between gap-4 p-7 sm:p-9">
       <p className="text-lg">We&apos;ll meet you at the pier.</p>
       <Select className="w-60" label="Ferry" placeholder="Your ferry" options={ferries} />
     </div>

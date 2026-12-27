@@ -12,7 +12,7 @@ export function ControlledDemo() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="rounded-full border border-rule px-5 py-2 text-sm hover:bg-code focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="rounded-full border border-edge px-5 py-2 text-sm hover:bg-code focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         {open ? "Fold" : "Open"}
       </button>

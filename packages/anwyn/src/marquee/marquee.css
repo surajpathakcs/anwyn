@@ -2,12 +2,12 @@
 
 @layer base {
   :where(.anwyn-marquee) {
-    --anwyn-marquee-color: #262421;
-    --anwyn-marquee-ink: #fbfaf6;
+    --anwyn-marquee-color: var(--anwyn-color, #171717);
+    --anwyn-marquee-ink: #ffffff;
 
     @variant anwyn-dark {
-      --anwyn-marquee-color: #eae7df;
-      --anwyn-marquee-ink: #1b1a17;
+      --anwyn-marquee-color: var(--anwyn-color, #ededed);
+      --anwyn-marquee-ink: #171717;
     }
   }
 }

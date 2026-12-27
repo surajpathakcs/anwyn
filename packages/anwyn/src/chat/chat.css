@@ -9,21 +9,21 @@
 
 @layer base {
   :where(.anwyn-chat, .anwyn-chat-composer) {
-    --anwyn-chat-color: #262421;
-    --anwyn-chat-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-chat-quiet: #6a665e;
-    --anwyn-chat-bed: rgb(38 36 33 / 0.065);
-    --anwyn-chat-edge: rgb(38 36 33 / 0.16);
-    --anwyn-chat-error: #a8452f;
+    --anwyn-chat-color: var(--anwyn-color, #171717);
+    --anwyn-chat-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-chat-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-chat-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-chat-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-chat-error: var(--anwyn-error, #a8452f);
     --anwyn-chat-radius: calc(var(--anwyn-radius, 0.75em) * 2);
 
     @variant anwyn-dark {
-      --anwyn-chat-color: #eae7df;
-      --anwyn-chat-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-chat-quiet: #a19d94;
-      --anwyn-chat-bed: rgb(234 231 223 / 0.09);
-      --anwyn-chat-edge: rgb(234 231 223 / 0.2);
-      --anwyn-chat-error: #e08a72;
+      --anwyn-chat-color: var(--anwyn-color, #ededed);
+      --anwyn-chat-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-chat-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-chat-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-chat-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-chat-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -31,7 +31,7 @@
   .anwyn-chat,
   .anwyn-chat-composer {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.5;
     color: var(--anwyn-chat-color);
   }

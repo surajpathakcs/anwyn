@@ -85,13 +85,13 @@ const png = await pad.current?.toBlob({ width: 1200 });`}</Code>
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-signature-color", light: "#262421", dark: "#eae7df", children: "Ink and words." },
-          { name: "--anwyn-signature-quiet", light: "#6a665e", dark: "#a19d94", children: "Hint and buttons." },
-          { name: "--anwyn-signature-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The pad." },
+          { name: "--anwyn-signature-color", light: "#171717", dark: "#ededed", children: "Ink and words." },
+          { name: "--anwyn-signature-quiet", light: "#666666", dark: "#a1a1a1", children: "Hint and buttons." },
+          { name: "--anwyn-signature-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The pad." },
           {
             name: "--anwyn-signature-edge",
-            light: "#262421 at 16%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 16%",
+            dark: "#ededed at 20%",
             children: "The hairline and the line to sign on.",
           },
           { name: "--anwyn-signature-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },

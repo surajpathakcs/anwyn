@@ -5,7 +5,7 @@ import "anwyn/copy.css";
 
 export function KeysDemo() {
   return (
-    <figure className="mt-12 flex flex-col items-center gap-4 rounded-3xl border border-current/10 px-4 py-12">
+    <figure className="mt-12 panel flex flex-col items-center gap-4 px-4 py-12">
       <Copy value="https://anwyn.surajpathak.com/copy" showValue />
       <Copy
         // Stands in for asking a server for it.

@@ -12,7 +12,7 @@ import { pieces } from "@/content/pieces";
 import { templates } from "@/content/templates";
 
 const wide = "mx-auto w-full max-w-[80rem] px-6";
-const gap = "mt-36 sm:mt-52";
+const gap = "mt-28 sm:mt-48";
 const h2 = "max-w-2xl text-4xl leading-[1.06] font-medium tracking-[-0.04em] text-balance sm:text-[3.25rem]";
 const lead = "mt-5 max-w-xl text-lg leading-8 text-pretty text-muted";
 const link = "underline decoration-rule underline-offset-4 transition-colors hover:decoration-current";
@@ -47,7 +47,7 @@ export const api: AccountApi = {
 /** What it saves you, running, and then the pieces it's made of. How to use them is on Get started. */
 export default function Home() {
   return (
-    <main className="w-full flex-1 pb-36">
+    <main className="w-full flex-1">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-16 pb-12 text-center sm:pt-20 sm:pb-14">
         <h1 className="text-5xl leading-[1.02] font-medium tracking-[-0.05em] text-balance sm:text-7xl lg:text-[5.25rem]">
           React components for real products
@@ -65,24 +65,24 @@ export default function Home() {
         <p className="mt-6 text-sm text-muted">Free under MIT. React 19, TypeScript, no other packages.</p>
       </div>
 
-      <div className="mx-auto w-full max-w-[84rem] px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[80rem] px-3 sm:px-6">
         <Wall />
         <p className="mt-6 text-center text-muted">All of these are running, so press things.</p>
       </div>
 
-      <section aria-labelledby="flow" className={gap}>
+      <section aria-labelledby="flow" data-theme="dark" className="stage mt-24 py-24 sm:mt-36 sm:py-36">
         <div className={wide}>
           <h2 id="flow" className={h2}>
             Or take whole screens
           </h2>
-          <p className={`${lead} mb-14`}>
+          <p className={`${lead} mb-12`}>
             Every product needs sign-up, a team page and billing. These are made from the same components, and the code
             goes into your project.
           </p>
         </div>
-        <div className="mx-auto max-w-[92rem] px-3 sm:px-6">
+        <div className={wide}>
           <Journey />
-          <p className="mt-6 text-center">
+          <p className="mt-6">
             <Link href="/account" className={link}>
               Add it to your project
             </Link>
@@ -94,7 +94,7 @@ export default function Home() {
         <h2 id="trouble" className={h2}>
           They’re built for the bad days too
         </h2>
-        <p className={`${lead} mb-14`}>
+        <p className={`${lead} mb-12`}>
           The happy path is the easy half. Choose something that goes wrong, and see what your customer sees.
         </p>
         <Trouble />
@@ -116,7 +116,7 @@ export default function Home() {
               </Link>
             </p>
           </div>
-          <div className="min-w-0">
+          <div data-theme="dark" className="stage min-w-0 rounded-3xl px-2 py-1 sm:px-4">
             <Code>{api}</Code>
           </div>
         </div>
@@ -136,18 +136,20 @@ export default function Home() {
         <h2 id="templates" className={h2}>
           Start from a whole page
         </h2>
-        <ul className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
+        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
           {others.map(({ slug, name, blurb }) => (
             <li key={slug} className="min-w-0">
               <Link href={`/templates/${slug}`} className="group block">
-                <Image
-                  src={`/templates/${slug}.jpg`}
-                  alt=""
-                  width={1440}
-                  height={1080}
-                  sizes="(min-width: 768px) 400px, 100vw"
-                  className="aspect-4/3 w-full rounded-xl border border-rule object-cover object-top"
-                />
+                <div className="overflow-hidden rounded-2xl bg-code px-5 pt-5 transition-[filter] duration-300 group-hover:brightness-[0.97]">
+                  <Image
+                    src={`/templates/${slug}.jpg`}
+                    alt=""
+                    width={1440}
+                    height={1080}
+                    sizes="(min-width: 768px) 360px, 90vw"
+                    className="aspect-4/3 w-full rounded-t-lg object-cover object-top"
+                  />
+                </div>
                 <h3 className="mt-5 text-xl font-medium tracking-tight decoration-rule underline-offset-4 group-hover:underline">
                   {name}
                 </h3>
@@ -174,7 +176,7 @@ export default function Home() {
         <h2 id="checks" className={h2}>
           Check it before you trust it
         </h2>
-        <dl className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-3">
+        <dl className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
           {checks.map(({ fact, about }) => (
             <div key={fact}>
               <dt className="text-3xl font-medium tracking-[-0.03em]">{fact}</dt>
@@ -189,15 +191,17 @@ export default function Home() {
         </p>
       </section>
 
-      <div className={`${wide} ${gap} flex flex-col items-center text-center`}>
-        <p className="text-5xl leading-[1.02] font-medium tracking-[-0.05em] text-balance sm:text-7xl">
-          Start with one piece
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/start" className={start}>
-            Get started
-          </Link>
-          <InstallLine />
+      <div data-theme="dark" className="stage mt-28 sm:mt-48">
+        <div className={`${wide} flex flex-col items-center py-32 text-center sm:py-48`}>
+          <p className="text-5xl leading-[1.02] font-medium tracking-[-0.05em] text-balance sm:text-7xl">
+            Start with one piece
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/start" className={start}>
+              Get started
+            </Link>
+            <InstallLine />
+          </div>
         </div>
       </div>
     </main>

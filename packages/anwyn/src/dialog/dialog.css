@@ -12,17 +12,17 @@
     --anwyn-dialog-width: 27rem;
     --anwyn-dialog-radius: calc(var(--anwyn-radius, 0.875rem) * 2);
     --anwyn-dialog-pad: 1.75rem;
-    --anwyn-dialog-paper: #fdfcfa;
-    --anwyn-dialog-ink: #1f1e1b;
-    --anwyn-dialog-quiet: #67635b;
-    --anwyn-dialog-edge: rgb(31 30 27 / 0.08);
+    --anwyn-dialog-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-dialog-ink: var(--anwyn-color, #1e1e1e);
+    --anwyn-dialog-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-dialog-edge: var(--anwyn-edge, rgb(31 30 27 / 0.08));
     --anwyn-dialog-shade: rgb(24 22 18 / 0.42);
 
     @variant anwyn-dark {
-      --anwyn-dialog-paper: #1d1d1b;
-      --anwyn-dialog-ink: #ecebe8;
-      --anwyn-dialog-quiet: #a19e96;
-      --anwyn-dialog-edge: rgb(255 255 255 / 0.09);
+      --anwyn-dialog-paper: var(--anwyn-paper, #1e1e1e);
+      --anwyn-dialog-ink: var(--anwyn-color, #ededed);
+      --anwyn-dialog-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-dialog-edge: var(--anwyn-edge, rgb(255 255 255 / 0.09));
       --anwyn-dialog-shade: rgb(0 0 0 / 0.6);
     }
   }
@@ -98,7 +98,7 @@
 }
 .anwyn-dialog-head > h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 1.5);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;

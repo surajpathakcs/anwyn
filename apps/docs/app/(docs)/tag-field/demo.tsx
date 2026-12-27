@@ -16,10 +16,7 @@ function address(text: string) {
 export function TagFieldDemo() {
   const [copied, setCopied] = useState(false);
   return (
-    <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-5 rounded-3xl border p-5 sm:p-7"
-      onSubmit={(event) => event.preventDefault()}
-    >
+    <form className="mx-auto mt-12 panel grid max-w-md gap-5 p-5 sm:p-7" onSubmit={(event) => event.preventDefault()}>
       <p className="text-foreground text-xl font-medium text-balance">Tomorrow&apos;s breakfast list</p>
       <TagField
         label="Who gets it"
@@ -36,7 +33,7 @@ export function TagFieldDemo() {
         <p className="text-muted">Copy these from the guest book, and paste them in. One of them is wrong.</p>
         <button
           type="button"
-          className="border-rule text-foreground min-h-11 cursor-pointer rounded-2xl border px-4 py-2 text-start wrap-anywhere whitespace-pre-line"
+          className="border-edge text-foreground min-h-11 cursor-pointer rounded-2xl border px-4 py-2 text-start wrap-anywhere whitespace-pre-line"
           onClick={() => {
             void navigator.clipboard.writeText(LIST).then(() => setCopied(true));
           }}

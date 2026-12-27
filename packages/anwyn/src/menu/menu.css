@@ -2,19 +2,19 @@
 
 @layer base {
   :where(.anwyn-menu) {
-    --anwyn-menu-color: #262421;
-    --anwyn-menu-quiet: #6a665e;
-    --anwyn-menu-bed: rgb(38 36 33 / 0.065);
-    --anwyn-menu-paper: #fdfcfa;
-    --anwyn-menu-danger: #a8452f;
+    --anwyn-menu-color: var(--anwyn-color, #171717);
+    --anwyn-menu-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-menu-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-menu-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-menu-danger: var(--anwyn-error, #a8452f);
     --anwyn-menu-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-menu-color: #eae7df;
-      --anwyn-menu-quiet: #a19d94;
-      --anwyn-menu-bed: rgb(234 231 223 / 0.09);
-      --anwyn-menu-paper: #2a2926;
-      --anwyn-menu-danger: #e08a72;
+      --anwyn-menu-color: var(--anwyn-color, #ededed);
+      --anwyn-menu-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-menu-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-menu-paper: var(--anwyn-paper, #262626);
+      --anwyn-menu-danger: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -27,7 +27,7 @@
     background: var(--anwyn-menu-paper);
     color: var(--anwyn-menu-color);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.5;
     box-shadow:
       0 0 0 1px var(--anwyn-menu-bed),

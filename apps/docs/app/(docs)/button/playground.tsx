@@ -55,7 +55,7 @@ export function ButtonPlayground() {
         ))}
       </div>
       <div
-        className={`relative isolate mb-4 grid min-h-80 grid-rows-[1fr_auto] place-items-center overflow-hidden rounded-3xl p-6 ${photo ? "bg-[#3b4636] text-white" : "bg-code"}`}
+        className={`relative isolate mb-4 grid min-h-80 grid-rows-[1fr_auto] place-items-center overflow-hidden panel p-6 ${photo ? "bg-[#3b4636] text-white" : ""}`}
       >
         {photo ? (
           <Image

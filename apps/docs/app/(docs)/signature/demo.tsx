@@ -11,7 +11,7 @@ export function SignatureDemo() {
   const [signature, setSignature] = useState<SignatureValue | null>(null);
   return (
     <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-4 rounded-3xl border p-5 sm:p-7"
+      className="mx-auto mt-12 panel grid max-w-md gap-4 p-5 sm:p-7"
       onSubmit={(event) => event.preventDefault()}
       onReset={() => setSignature(null)}
     >

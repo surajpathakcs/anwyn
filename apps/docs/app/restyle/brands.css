@@ -1,0 +1,70 @@
+/* Three brands for the same page. Everything here is what an app would write: the shared settings, and its own page. */
+.restyle {
+  min-height: 100dvh;
+  padding: 2.5rem max(4vw, 1rem) 5rem;
+  background: var(--page);
+  color: var(--anwyn-color);
+}
+
+/* A freight office: square, tight and blue. */
+.restyle[data-brand="harbour"] {
+  --page: #eef2f6;
+  --anwyn-brand: #0b5cad;
+  --anwyn-brand-ink: #ffffff;
+  --anwyn-radius: 3px;
+  --anwyn-color: #0d1b2a;
+  --anwyn-quiet: #4c5b6b;
+  --anwyn-paper: #ffffff;
+  --anwyn-ground: #ffffff;
+  --anwyn-bed: #e2e9f0;
+  --anwyn-edge: #c3ced9;
+  --anwyn-error: #b42318;
+  --anwyn-success: #067647;
+  font-family: var(--font-harbour), sans-serif;
+  --anwyn-size: 0.875rem;
+  font-size: 0.875rem;
+}
+
+/* The same office on the night shift. */
+.restyle[data-brand="night"] {
+  --page: #0a121b;
+  --anwyn-brand: #5cb0ff;
+  --anwyn-brand-ink: #04101c;
+  --anwyn-radius: 3px;
+  --anwyn-color: #e4ecf4;
+  --anwyn-quiet: #93a4b5;
+  --anwyn-paper: #121d29;
+  --anwyn-ground: #0d1722;
+  --anwyn-bed: #1c2a39;
+  --anwyn-edge: #2c3e50;
+  --anwyn-error: #ff9a8b;
+  --anwyn-success: #6fd3a0;
+  font-family: var(--font-harbour), sans-serif;
+  --anwyn-size: 0.875rem;
+  font-size: 0.875rem;
+}
+
+/* A toy library: round, large and plum. */
+.restyle[data-brand="pip"] {
+  --page: #ffe9d6;
+  --anwyn-brand: #6b2d75;
+  --anwyn-brand-ink: #fff4ea;
+  --anwyn-radius: 20px;
+  --anwyn-color: #40204a;
+  --anwyn-quiet: #7a5a80;
+  --anwyn-paper: #fffaf4;
+  --anwyn-ground: #fffaf4;
+  --anwyn-bed: #f8dfe4;
+  --anwyn-edge: #e6c4cf;
+  --anwyn-error: #b3261e;
+  --anwyn-success: #2c6e49;
+  font-family: var(--font-pip), sans-serif;
+  --anwyn-size: 1.0625rem;
+  font-size: 1.0625rem;
+}
+
+.restyle h2 {
+  font-size: 1.4em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

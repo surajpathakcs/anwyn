@@ -2,19 +2,19 @@
 
 @layer base {
   :where(.anwyn-markdown) {
-    --anwyn-markdown-color: #262421;
-    --anwyn-markdown-quiet: #6a665e;
-    --anwyn-markdown-line: rgb(38 36 33 / 0.14);
-    --anwyn-markdown-bed: rgb(38 36 33 / 0.055);
+    --anwyn-markdown-color: var(--anwyn-color, #171717);
+    --anwyn-markdown-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-markdown-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
+    --anwyn-markdown-bed: var(--anwyn-bed, rgb(23 23 23 / 0.055));
     --anwyn-markdown-string: #55682f;
     --anwyn-markdown-gap: 1em;
     --anwyn-markdown-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
     @variant anwyn-dark {
-      --anwyn-markdown-color: #eae7df;
-      --anwyn-markdown-quiet: #a19d94;
-      --anwyn-markdown-line: rgb(234 231 223 / 0.16);
-      --anwyn-markdown-bed: rgb(234 231 223 / 0.08);
+      --anwyn-markdown-color: var(--anwyn-color, #ededed);
+      --anwyn-markdown-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-markdown-line: var(--anwyn-edge, rgb(255 255 255 / 0.16));
+      --anwyn-markdown-bed: var(--anwyn-bed, rgb(255 255 255 / 0.08));
       --anwyn-markdown-string: #b3c48b;
     }
   }
@@ -23,7 +23,7 @@
   .anwyn-markdown {
     min-width: 0;
     color: var(--anwyn-markdown-color);
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.6;
   }
 }

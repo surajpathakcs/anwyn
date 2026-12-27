@@ -91,11 +91,11 @@ import "anwyn/approach.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-approach-ink", light: "#262421", dark: "#eae7df", children: "The title over the page." },
+          { name: "--anwyn-approach-ink", light: "#171717", dark: "#ededed", children: "The title over the page." },
           {
             name: "--anwyn-approach-light",
-            light: "#fbfaf6",
-            dark: "#fbfaf6",
+            light: "#ffffff",
+            dark: "#ffffff",
             children: "The title and words over the picture.",
           },
           { name: "--anwyn-approach-dark", light: "#14130f", dark: "#14130f", children: "The shade." },

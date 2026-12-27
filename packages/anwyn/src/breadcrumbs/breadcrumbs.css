@@ -2,16 +2,16 @@
 
 @layer base {
   :where(.anwyn-crumbs, .anwyn-crumbs-menu) {
-    --anwyn-crumbs-color: #262421;
-    --anwyn-crumbs-quiet: #6a665e;
-    --anwyn-crumbs-bed: rgb(38 36 33 / 0.065);
-    --anwyn-crumbs-paper: #fdfcfa;
+    --anwyn-crumbs-color: var(--anwyn-color, #171717);
+    --anwyn-crumbs-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-crumbs-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-crumbs-paper: var(--anwyn-paper, #ffffff);
 
     @variant anwyn-dark {
-      --anwyn-crumbs-color: #eae7df;
-      --anwyn-crumbs-quiet: #a19d94;
-      --anwyn-crumbs-bed: rgb(234 231 223 / 0.09);
-      --anwyn-crumbs-paper: #2a2926;
+      --anwyn-crumbs-color: var(--anwyn-color, #ededed);
+      --anwyn-crumbs-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-crumbs-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-crumbs-paper: var(--anwyn-paper, #262626);
     }
   }
 }
@@ -21,7 +21,7 @@
     display: grid;
     min-width: 0;
     color: var(--anwyn-crumbs-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 .anwyn-crumbs {

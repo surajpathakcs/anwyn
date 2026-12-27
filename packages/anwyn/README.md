@@ -27,15 +27,27 @@ Tailwind classes work on the outside of every component, with no `!` needed:
 
 So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid and Pour buttons take their colour from `--anwyn-button-color`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
 
-**Your colour and corners, everywhere.** Set any of these three, and every component follows:
+**Your brand, everywhere.** Set any of these, and every component follows. The first three are enough for most sites:
 
 ```css
 :root {
   --anwyn-brand: #0a7d5a; /* what is chosen, filled or pressed */
   --anwyn-brand-ink: #ffffff; /* the words on it */
   --anwyn-radius: 10px;
+
+  --anwyn-size: 0.875rem; /* the text; everything grows and shrinks with it */
+  --anwyn-color: #0d1b2a; /* words */
+  --anwyn-quiet: #4c5b6b; /* words that matter less */
+  --anwyn-paper: #ffffff; /* dialogs, lists and cards */
+  --anwyn-ground: #ffffff; /* the inside of a field */
+  --anwyn-bed: #e2e9f0; /* a soft filling, as under a chosen row */
+  --anwyn-edge: #c3ced9; /* lines and outlines */
+  --anwyn-error: #b42318;
+  --anwyn-success: #067647;
 }
 ```
+
+A colour you set is used in the light and in the dark, so set it again where your site is dark: `.dark { --anwyn-color: #e4ecf4; … }`. With shadcn's theme, point them at its names once and both follow: `--anwyn-color: var(--foreground)`, `--anwyn-paper: var(--popover)`, `--anwyn-edge: var(--border)`. One component can still differ: `--anwyn-select-paper` wins over `--anwyn-paper`. The pieces that are pictures, such as Letter and Sundial, keep colours of their own.
 
 **Not using Tailwind?** Put your page's reset in a layer, or it will also reset the components' padding and link colours:
 

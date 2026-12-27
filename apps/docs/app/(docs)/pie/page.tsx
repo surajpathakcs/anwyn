@@ -76,10 +76,10 @@ import "anwyn/pie.css";
           { name: "--anwyn-pie-4", light: "#2a9d8a", dark: "#2fa08c", children: "Fourth part." },
           { name: "--anwyn-pie-5", light: "#c0563a", dark: "#cc664a", children: "Fifth part." },
           { name: "--anwyn-pie-6", light: "#7d5aa6", dark: "#9273c4", children: "Sixth part." },
-          { name: "--anwyn-pie-other", light: "#a5a199", dark: "#77736b", children: "The rest." },
-          { name: "--anwyn-pie-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-pie-quiet", light: "#6a665e", dark: "#a19d94", children: "Percents." },
-          { name: "--anwyn-pie-line", light: "#262421 at 10%", dark: "#eae7df at 13%", children: "Lines." },
+          { name: "--anwyn-pie-other", light: "#a1a1a1", dark: "#737373", children: "The rest." },
+          { name: "--anwyn-pie-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-pie-quiet", light: "#666666", dark: "#a1a1a1", children: "Percents." },
+          { name: "--anwyn-pie-line", light: "#171717 at 10%", dark: "#ededed at 13%", children: "Lines." },
           { name: "--anwyn-pie-size", light: "13rem", dark: "13rem", children: "How wide the ring is." },
         ]}
       />

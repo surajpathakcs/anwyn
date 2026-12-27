@@ -9,26 +9,26 @@
 
 @layer base {
   :where(.anwyn-date) {
-    --anwyn-date-color: #262421;
-    --anwyn-date-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-date-quiet: #6a665e;
-    --anwyn-date-bed: rgb(38 36 33 / 0.065);
-    --anwyn-date-ground: rgb(255 255 255 / 0.9);
-    --anwyn-date-edge: rgb(38 36 33 / 0.2);
-    --anwyn-date-paper: #fdfcfa;
-    --anwyn-date-error: #a8452f;
+    --anwyn-date-color: var(--anwyn-color, #171717);
+    --anwyn-date-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-date-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-date-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-date-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-date-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-date-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-date-error: var(--anwyn-error, #a8452f);
     --anwyn-date-radius: var(--anwyn-radius, 0.875em);
     --anwyn-date-cell: 2.75em;
 
     @variant anwyn-dark {
-      --anwyn-date-color: #eae7df;
-      --anwyn-date-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-date-quiet: #a19d94;
-      --anwyn-date-bed: rgb(234 231 223 / 0.09);
-      --anwyn-date-ground: rgb(234 231 223 / 0.05);
-      --anwyn-date-edge: rgb(234 231 223 / 0.2);
-      --anwyn-date-paper: #2a2926;
-      --anwyn-date-error: #e08a72;
+      --anwyn-date-color: var(--anwyn-color, #ededed);
+      --anwyn-date-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-date-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-date-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-date-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-date-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-date-paper: var(--anwyn-paper, #262626);
+      --anwyn-date-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -41,10 +41,14 @@
   }
   .anwyn-date-picker {
     width: 20em;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
   }
   .anwyn-date.anwyn-date-calendar {
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 
@@ -64,7 +68,7 @@
   background: var(--anwyn-date-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-date-edge),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
   transition: box-shadow 200ms ease;
 }
 .anwyn-date-field:has(input:focus) {

@@ -3,14 +3,14 @@
 @layer base {
   :where(.anwyn-stack) {
     --anwyn-stack-ground: #f1eee7;
-    --anwyn-stack-color: #262421;
+    --anwyn-stack-color: var(--anwyn-color, #171717);
     --anwyn-stack-radius: 1.5rem;
     --anwyn-stack-dim: 0.07;
     --anwyn-stack-rest: 30svh;
 
     @variant anwyn-dark {
-      --anwyn-stack-ground: #262421;
-      --anwyn-stack-color: #eae7df;
+      --anwyn-stack-ground: #171717;
+      --anwyn-stack-color: var(--anwyn-color, #ededed);
       --anwyn-stack-dim: 0.16;
     }
   }

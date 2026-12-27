@@ -11,23 +11,23 @@
   :where(.anwyn-sidebar) {
     --anwyn-sidebar-width: 16em;
     --anwyn-sidebar-height: 100dvh;
-    --anwyn-sidebar-color: #262421;
-    --anwyn-sidebar-quiet: #6a665e;
-    --anwyn-sidebar-ground: #f6f4ee;
-    --anwyn-sidebar-card: #fefdfa;
-    --anwyn-sidebar-bed: rgb(38 36 33 / 0.085);
-    --anwyn-sidebar-hover: rgb(38 36 33 / 0.045);
-    --anwyn-sidebar-line: rgb(38 36 33 / 0.13);
+    --anwyn-sidebar-color: var(--anwyn-color, #171717);
+    --anwyn-sidebar-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-sidebar-ground: var(--anwyn-paper, #f6f6f6);
+    --anwyn-sidebar-card: var(--anwyn-paper, #ffffff);
+    --anwyn-sidebar-bed: var(--anwyn-bed, rgb(23 23 23 / 0.085));
+    --anwyn-sidebar-hover: var(--anwyn-bed, rgb(23 23 23 / 0.045));
+    --anwyn-sidebar-line: var(--anwyn-edge, rgb(23 23 23 / 0.13));
     --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
 
     @variant anwyn-dark {
-      --anwyn-sidebar-color: #eae7df;
-      --anwyn-sidebar-quiet: #a19d94;
-      --anwyn-sidebar-ground: #1f1e1b;
-      --anwyn-sidebar-card: #2a2925;
-      --anwyn-sidebar-bed: rgb(234 231 223 / 0.11);
-      --anwyn-sidebar-hover: rgb(234 231 223 / 0.06);
-      --anwyn-sidebar-line: rgb(234 231 223 / 0.15);
+      --anwyn-sidebar-color: var(--anwyn-color, #ededed);
+      --anwyn-sidebar-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-sidebar-ground: var(--anwyn-paper, #1e1e1e);
+      --anwyn-sidebar-card: var(--anwyn-paper, #262626);
+      --anwyn-sidebar-bed: var(--anwyn-bed, rgb(255 255 255 / 0.11));
+      --anwyn-sidebar-hover: var(--anwyn-bed, rgb(255 255 255 / 0.06));
+      --anwyn-sidebar-line: var(--anwyn-edge, rgb(255 255 255 / 0.15));
       --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
     }
   }
@@ -41,7 +41,7 @@
     align-self: flex-start;
     height: var(--anwyn-sidebar-height);
     color: var(--anwyn-sidebar-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.35;
   }
   .anwyn-sidebar[data-anwyn-contained] {

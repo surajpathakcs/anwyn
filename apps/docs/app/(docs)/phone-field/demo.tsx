@@ -13,7 +13,7 @@ export function PhoneFieldDemo() {
   const [copied, setCopied] = useState("");
   return (
     <form
-      className="border-rule mx-auto mt-12 grid max-w-md grid-cols-1 gap-5 rounded-3xl border p-[min(1.25rem,20px)] sm:p-7"
+      className="mx-auto mt-12 panel grid max-w-md grid-cols-1 gap-5 p-[min(1.25rem,20px)] sm:p-7"
       onSubmit={(event) => event.preventDefault()}
     >
       <p className="text-foreground text-xl font-medium text-balance">In case the ferry is late</p>
@@ -36,7 +36,7 @@ export function PhoneFieldDemo() {
             <li key={number}>
               <button
                 type="button"
-                className="border-rule text-foreground min-h-11 cursor-pointer rounded-full border px-3 tabular-nums"
+                className="border-edge text-foreground min-h-11 cursor-pointer rounded-full border px-3 tabular-nums"
                 onClick={() => {
                   void navigator.clipboard.writeText(number).then(() => setCopied(number));
                 }}

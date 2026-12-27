@@ -103,9 +103,9 @@ import "anwyn/embed.css";
       <VarsTable
         rows={[
           { name: "--anwyn-embed-radius", light: "0.875rem", dark: "0.875rem", children: "Its corners." },
-          { name: "--anwyn-embed-ground", light: "#dedad1", dark: "#2a2824", children: "Until the picture is there." },
-          { name: "--anwyn-embed-ink", light: "#262421", dark: "#eae7df", children: "The plain link's words." },
-          { name: "--anwyn-embed-ring", light: "#262421", dark: "#eae7df", children: "The picture's focus ring." },
+          { name: "--anwyn-embed-ground", light: "#dcdcdc", dark: "#262626", children: "Until the picture is there." },
+          { name: "--anwyn-embed-ink", light: "#171717", dark: "#ededed", children: "The plain link's words." },
+          { name: "--anwyn-embed-ring", light: "#171717", dark: "#ededed", children: "The picture's focus ring." },
           { name: "--anwyn-embed-dark", light: "#0d0c0b at 94%", dark: "#0d0c0b at 94%", children: "Over the page." },
           { name: "--anwyn-embed-light", light: "#ffffff", dark: "#ffffff", children: "The title and close button." },
         ]}

@@ -37,10 +37,10 @@ function Card({
 }) {
   return (
     <section
-      className={`flex min-w-0 flex-col rounded-[calc(var(--anwyn-radius,0.875rem)*1.5)] border border-rule bg-background ${className}`}
+      className={`flex min-w-0 flex-col rounded-[calc(var(--anwyn-radius,0.875rem)*1.5)] border border-edge bg-background shadow-[0_1px_2px_rgb(0_0_0/0.03),0_12px_32px_-20px_rgb(0_0_0/0.12)] ${className}`}
     >
       <div className="flex-1 p-5 sm:p-6">{children}</div>
-      <p className="flex flex-wrap gap-x-4 border-t border-rule px-5 text-sm sm:px-6">
+      <p className="flex flex-wrap gap-x-4 px-5 pb-2 text-sm sm:px-6">
         {slugs.map((slug) => (
           <Link
             key={slug}

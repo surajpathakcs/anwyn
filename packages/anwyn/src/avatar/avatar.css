@@ -27,16 +27,16 @@
 @layer base {
   :where(.anwyn-avatar) {
     /* Stone, for a name that isn't known. */
-    --anwyn-avatar-color: #dfdbd2;
+    --anwyn-avatar-color: #dedede;
     --anwyn-avatar-ink: #5d584e;
-    --anwyn-avatar-edge: rgb(38 36 33 / 0.1);
+    --anwyn-avatar-edge: var(--anwyn-edge, rgb(23 23 23 / 0.1));
     --anwyn-avatar-online: #4c8a60;
     --anwyn-avatar-away: #b8842a;
     --anwyn-avatar-busy: #b14c34;
     --anwyn-avatar-offline: #8b867c;
 
     @variant anwyn-dark {
-      --anwyn-avatar-color: #3d3a34;
+      --anwyn-avatar-color: #3d3d3d;
       --anwyn-avatar-ink: #c9c4b8;
       --anwyn-avatar-edge: rgb(255 255 255 / 0.12);
       --anwyn-avatar-online: #7fbd92;
@@ -277,13 +277,13 @@ svg.anwyn-avatar-initials {
 @layer base {
   /* A row of them */
   :where(.anwyn-avatar-group) {
-    --anwyn-avatar-bed: rgb(38 36 33 / 0.08);
+    --anwyn-avatar-bed: var(--anwyn-bed, rgb(23 23 23 / 0.08));
     --anwyn-avatar-quiet: #5d584e;
     --anwyn-avatar-overlap: 0.55em;
     --anwyn-avatar-gap: 0.15em;
 
     @variant anwyn-dark {
-      --anwyn-avatar-bed: rgb(234 231 223 / 0.13);
+      --anwyn-avatar-bed: var(--anwyn-bed, rgb(255 255 255 / 0.13));
       --anwyn-avatar-quiet: #c9c4b8;
     }
   }

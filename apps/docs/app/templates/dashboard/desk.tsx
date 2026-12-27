@@ -17,8 +17,8 @@ import { Switches } from "./switches";
 import { Takings } from "./takings";
 
 const palette =
-  "[--paper:light-dark(#fbfaf6,#1b1a17)] [--ink:light-dark(#262421,#eae7df)] " +
-  "[--quiet:light-dark(#6a665e,#a19d94)] [--accent:light-dark(#3f6b4f,#8fbf9c)]";
+  "[--paper:light-dark(#ffffff,#171717)] [--ink:light-dark(#171717,#ededed)] " +
+  "[--quiet:light-dark(#666666,#a1a1a1)] [--accent:light-dark(#3f6b4f,#8fbf9c)]";
 
 const sections = [
   ["tonight", "Tonight"],

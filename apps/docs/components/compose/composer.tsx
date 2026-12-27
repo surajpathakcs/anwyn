@@ -178,7 +178,7 @@ export function Composer() {
           aria-label="The site you've put together"
           onClickCapture={stay}
           style={paint(look)}
-          className="composed min-h-96 overflow-clip rounded-2xl border border-rule bg-background text-foreground max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0"
+          className="composed min-h-96 overflow-clip rounded-2xl border border-edge bg-background text-foreground max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0"
         >
           {parts.map((part, i) => {
             const Part = components[part];

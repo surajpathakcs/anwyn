@@ -111,11 +111,11 @@ import "anwyn/phone-field.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-phone-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-phone-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, code and hint." },
-          { name: "--anwyn-phone-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
-          { name: "--anwyn-phone-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },
-          { name: "--anwyn-phone-paper", light: "#fbfaf6", dark: "#262421", children: "The list." },
+          { name: "--anwyn-phone-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-phone-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, code and hint." },
+          { name: "--anwyn-phone-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
+          { name: "--anwyn-phone-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairline." },
+          { name: "--anwyn-phone-paper", light: "#ffffff", dark: "#171717", children: "The list." },
           { name: "--anwyn-phone-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },
           { name: "--anwyn-phone-radius", light: "0.875em", dark: "0.875em", children: "The corners." },
         ]}

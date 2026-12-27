@@ -76,9 +76,9 @@ import "anwyn/copy.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-copy-color", light: "#262421", dark: "#eae7df", children: "Words and sheets." },
-          { name: "--anwyn-copy-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind the value." },
-          { name: "--anwyn-copy-paper", light: "#fdfcfa", dark: "#2a2926", children: "The front sheet, and panel." },
+          { name: "--anwyn-copy-color", light: "#171717", dark: "#ededed", children: "Words and sheets." },
+          { name: "--anwyn-copy-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind the value." },
+          { name: "--anwyn-copy-paper", light: "#ffffff", dark: "#262626", children: "The front sheet, and panel." },
           { name: "--anwyn-copy-success", light: "#3f6b4f", dark: "#8fbf9c", children: "The tick." },
           { name: "--anwyn-copy-error", light: "#a8452f", dark: "#e08a72", children: "What went wrong." },
           { name: "--anwyn-copy-radius", light: "0.875em", dark: "0.875em", children: "Corners." },

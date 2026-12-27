@@ -31,7 +31,7 @@ export function SortableDemo() {
   };
 
   return (
-    <div className="mt-12 rounded-3xl bg-code px-4 pb-4 pt-8 sm:px-10 sm:pt-10">
+    <div className="mt-12 panel px-4 pb-4 pt-8 sm:px-10 sm:pt-10">
       <div className="mx-auto max-w-lg">
         <Tabs
           label="Order"

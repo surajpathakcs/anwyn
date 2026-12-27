@@ -9,15 +9,15 @@
 
 @layer base {
   :where(.anwyn-alert) {
-    --anwyn-alert-color: #262421;
-    --anwyn-alert-quiet: #57534a;
+    --anwyn-alert-color: var(--anwyn-color, #171717);
+    --anwyn-alert-quiet: #525252;
     --anwyn-alert-mark: #35526b;
     --anwyn-alert-ground: #e3e8ec;
     --anwyn-alert-line: rgb(53 82 107 / 0.16);
 
     @variant anwyn-dark {
-      --anwyn-alert-color: #eae7df;
-      --anwyn-alert-quiet: #b9b4a9;
+      --anwyn-alert-color: var(--anwyn-color, #ededed);
+      --anwyn-alert-quiet: #b5b5b5;
       --anwyn-alert-mark: #a9c6de;
       --anwyn-alert-ground: #20272d;
       --anwyn-alert-line: rgb(169 198 222 / 0.16);
@@ -67,7 +67,7 @@
     background-color: var(--anwyn-alert-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-alert-line);
     color: var(--anwyn-alert-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
   .anwyn-alert[data-anwyn-kind="banner"] {
     width: 100%;

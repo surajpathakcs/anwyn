@@ -39,8 +39,8 @@ export const looks: readonly Look[] = [
   {
     slug: "paper",
     name: "Paper",
-    light: { background: "#fbfaf8", foreground: "#1a1a19", muted: "#6b6a66", rule: "#e7e5e0", button: "#262421" },
-    dark: { background: "#0e0e0d", foreground: "#ecebe8", muted: "#9a9893", rule: "#262624", button: "#eae7df" },
+    light: { background: "#ffffff", foreground: "#171717", muted: "#6b6a66", rule: "#e7e5e0", button: "#171717" },
+    dark: { background: "#0e0e0d", foreground: "#ecebe8", muted: "#9a9893", rule: "#262624", button: "#ededed" },
   },
   {
     slug: "moss",

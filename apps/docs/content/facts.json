@@ -2,22 +2,22 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 904,
+    "logic": 907,
     "server": 166,
-    "page": 785,
+    "page": 786,
     "browser": 517
   },
   "pieces": {
     "accordion": {
-      "size": 3062,
+      "size": 3070,
       "tests": 11
     },
     "activity": {
-      "size": 9300,
+      "size": 9307,
       "tests": 21
     },
     "alert": {
-      "size": 6082,
+      "size": 6090,
       "tests": 22
     },
     "anatomy": {
@@ -25,71 +25,71 @@
       "tests": 51
     },
     "approach": {
-      "size": 3704,
+      "size": 3709,
       "tests": 15
     },
     "avatar": {
-      "size": 7161,
+      "size": 7168,
       "tests": 26
     },
     "backdrop": {
-      "size": 9642,
+      "size": 9644,
       "tests": 17
     },
     "badge": {
-      "size": 4474,
+      "size": 4472,
       "tests": 14
     },
     "bento": {
-      "size": 4030,
+      "size": 4054,
       "tests": 4
     },
     "board": {
-      "size": 9616,
+      "size": 9648,
       "tests": 21
     },
     "booking": {
-      "size": 10235,
+      "size": 10249,
       "tests": 14
     },
     "breadcrumbs": {
-      "size": 6758,
+      "size": 6776,
       "tests": 25
     },
     "button": {
-      "size": 12728,
+      "size": 12733,
       "tests": 42
     },
     "carousel": {
-      "size": 5502,
+      "size": 5513,
       "tests": 14
     },
     "chart": {
-      "size": 7820,
+      "size": 7904,
       "tests": 13
     },
     "chat": {
-      "size": 5926,
+      "size": 5937,
       "tests": 11
     },
     "choice": {
-      "size": 4766,
+      "size": 4844,
       "tests": 13
     },
     "code": {
-      "size": 12950,
+      "size": 12979,
       "tests": 23
     },
     "color-picker": {
-      "size": 14142,
+      "size": 14165,
       "tests": 38
     },
     "combobox": {
-      "size": 10456,
+      "size": 10495,
       "tests": 24
     },
     "command-menu": {
-      "size": 5037,
+      "size": 5055,
       "tests": 13
     },
     "compare": {
@@ -97,11 +97,11 @@
       "tests": 11
     },
     "confirm": {
-      "size": 5455,
+      "size": 5482,
       "tests": 17
     },
     "copy": {
-      "size": 5315,
+      "size": 5339,
       "tests": 10
     },
     "counter": {
@@ -109,27 +109,27 @@
       "tests": 10
     },
     "crop": {
-      "size": 9140,
+      "size": 9152,
       "tests": 17
     },
     "data-grid": {
-      "size": 26547,
+      "size": 26578,
       "tests": 62
     },
     "data-table": {
-      "size": 15366,
+      "size": 15391,
       "tests": 28
     },
     "date-picker": {
-      "size": 16291,
+      "size": 16319,
       "tests": 40
     },
     "develop": {
-      "size": 10259,
+      "size": 10267,
       "tests": 36
     },
     "dialog": {
-      "size": 5086,
+      "size": 5107,
       "tests": 13
     },
     "dock": {
@@ -141,55 +141,55 @@
       "tests": 20
     },
     "edge": {
-      "size": 6121,
+      "size": 6118,
       "tests": 17
     },
     "editor": {
-      "size": 26392,
+      "size": 26446,
       "tests": 70
     },
     "embed": {
-      "size": 7883,
+      "size": 7903,
       "tests": 22
     },
     "empty": {
-      "size": 2639,
+      "size": 2655,
       "tests": 5
     },
     "event-calendar": {
-      "size": 24982,
+      "size": 25005,
       "tests": 82
     },
     "fields": {
-      "size": 7835,
-      "tests": 21
+      "size": 7880,
+      "tests": 22
     },
     "filters": {
-      "size": 23707,
+      "size": 23724,
       "tests": 39
     },
     "flow": {
-      "size": 9561,
+      "size": 9597,
       "tests": 17
     },
     "form": {
-      "size": 8508,
+      "size": 8516,
       "tests": 26
     },
     "frames": {
-      "size": 6894,
+      "size": 6892,
       "tests": 13
     },
     "gallery": {
-      "size": 6778,
+      "size": 6784,
       "tests": 19
     },
     "glass-carousel": {
-      "size": 9784,
+      "size": 9787,
       "tests": 29
     },
     "globe": {
-      "size": 21555,
+      "size": 21580,
       "tests": 43
     },
     "headline": {
@@ -201,7 +201,7 @@
       "tests": 10
     },
     "input": {
-      "size": 6199,
+      "size": 6234,
       "tests": 19
     },
     "letter": {
@@ -209,11 +209,11 @@
       "tests": 25
     },
     "lightbox": {
-      "size": 7943,
+      "size": 7960,
       "tests": 11
     },
     "links": {
-      "size": 9110,
+      "size": 9123,
       "tests": 22
     },
     "liquid": {
@@ -225,59 +225,59 @@
       "tests": 19
     },
     "loader": {
-      "size": 2422,
+      "size": 2442,
       "tests": 5
     },
     "markdown": {
-      "size": 14632,
+      "size": 14649,
       "tests": 21
     },
     "marquee": {
-      "size": 4667,
+      "size": 4665,
       "tests": 9
     },
     "masked-field": {
-      "size": 7983,
+      "size": 8022,
       "tests": 38
     },
     "mention-field": {
-      "size": 13559,
+      "size": 13605,
       "tests": 41
     },
     "menu": {
-      "size": 7096,
+      "size": 7118,
       "tests": 14
     },
     "navbar": {
-      "size": 7271,
+      "size": 7368,
       "tests": 13
     },
     "notifications": {
-      "size": 10619,
+      "size": 10629,
       "tests": 35
     },
     "page-transition": {
-      "size": 3602,
+      "size": 3599,
       "tests": 10
     },
     "pagination": {
-      "size": 5566,
+      "size": 5574,
       "tests": 24
     },
     "panels": {
-      "size": 2650,
+      "size": 2657,
       "tests": 17
     },
     "peek": {
-      "size": 5346,
+      "size": 5354,
       "tests": 19
     },
     "phone-field": {
-      "size": 23445,
+      "size": 23487,
       "tests": 45
     },
     "pie": {
-      "size": 4400,
+      "size": 4423,
       "tests": 10
     },
     "pond": {
@@ -285,23 +285,23 @@
       "tests": 26
     },
     "popover": {
-      "size": 5553,
+      "size": 5568,
       "tests": 16
     },
     "progress": {
-      "size": 4850,
+      "size": 4881,
       "tests": 10
     },
     "qr": {
-      "size": 6636,
+      "size": 6638,
       "tests": 18
     },
     "questions": {
-      "size": 6289,
+      "size": 6302,
       "tests": 17
     },
     "rating": {
-      "size": 4759,
+      "size": 4765,
       "tests": 22
     },
     "reading-line": {
@@ -309,7 +309,7 @@
       "tests": 13
     },
     "resizable": {
-      "size": 7462,
+      "size": 7475,
       "tests": 30
     },
     "rose": {
@@ -321,123 +321,123 @@
       "tests": 26
     },
     "scroll-area": {
-      "size": 4500,
+      "size": 4506,
       "tests": 19
     },
     "select": {
-      "size": 6732,
+      "size": 6765,
       "tests": 18
     },
     "selection": {
-      "size": 6195,
+      "size": 6207,
       "tests": 10
     },
     "sheet-import": {
-      "size": 11649,
+      "size": 11687,
       "tests": 21
     },
     "sidebar": {
-      "size": 9195,
+      "size": 9234,
       "tests": 17
     },
     "sideways": {
-      "size": 4965,
+      "size": 4970,
       "tests": 16
     },
     "signature": {
-      "size": 8266,
+      "size": 8280,
       "tests": 18
     },
     "skeleton": {
-      "size": 4914,
+      "size": 4909,
       "tests": 14
     },
     "slider": {
-      "size": 5356,
+      "size": 5368,
       "tests": 12
     },
     "sortable": {
-      "size": 5657,
+      "size": 5681,
       "tests": 10
     },
     "sources": {
-      "size": 7671,
+      "size": 7685,
       "tests": 17
     },
     "stack": {
-      "size": 3621,
+      "size": 3622,
       "tests": 12
     },
     "stat": {
-      "size": 3238,
+      "size": 3271,
       "tests": 10
     },
     "sundial": {
-      "size": 8254,
+      "size": 8286,
       "tests": 43
     },
     "swipe-row": {
-      "size": 5617,
+      "size": 5619,
       "tests": 15
     },
     "table": {
-      "size": 6907,
+      "size": 6939,
       "tests": 15
     },
     "tabs": {
-      "size": 3388,
+      "size": 3395,
       "tests": 6
     },
     "tag-field": {
-      "size": 14260,
+      "size": 14305,
       "tests": 37
     },
     "terminal": {
-      "size": 4843,
+      "size": 4857,
       "tests": 15
     },
     "theme-switch": {
-      "size": 2323,
+      "size": 2330,
       "tests": 9
     },
     "time-picker": {
-      "size": 10785,
+      "size": 10826,
       "tests": 19
     },
     "timeline": {
-      "size": 4660,
+      "size": 4667,
       "tests": 16
     },
     "toast": {
-      "size": 5845,
+      "size": 5881,
       "tests": 14
     },
     "toggle-group": {
-      "size": 7355,
+      "size": 7383,
       "tests": 26
     },
     "tooltip": {
-      "size": 4283,
+      "size": 4295,
       "tests": 12
     },
     "tour": {
-      "size": 7707,
+      "size": 7720,
       "tests": 16
     },
     "trace": {
-      "size": 6770,
+      "size": 6797,
       "tests": 24
     },
     "tree": {
-      "size": 9419,
+      "size": 9444,
       "tests": 18
     },
     "upload": {
-      "size": 7178,
+      "size": 7216,
       "tests": 17
     },
     "video": {
-      "size": 12490,
+      "size": 12506,
       "tests": 21
     },
     "words": {

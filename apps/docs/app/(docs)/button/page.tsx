@@ -261,11 +261,11 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
         rows={[
           {
             name: "--anwyn-button-color",
-            light: "#262421",
-            dark: "#eae7df",
+            light: "#171717",
+            dark: "#ededed",
             children: "Its face. For soft and plain, also its words.",
           },
-          { name: "--anwyn-button-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The words on a solid button." },
+          { name: "--anwyn-button-ink", light: "#ffffff", dark: "#171717", children: "The words on a solid button." },
           { name: "--anwyn-button-height", light: "2.75em", dark: "2.75em", children: "Its least height." },
           { name: "--anwyn-button-pad", light: "1.2em", dark: "1.2em", children: "The space beside the words." },
           { name: "--anwyn-button-fill", light: "#a8452f", dark: "#a8452f", children: "What fills a Hold button." },

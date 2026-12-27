@@ -73,17 +73,17 @@ import "anwyn/accordion.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-accordion-color", light: "#262421", dark: "#eae7df", children: "Open and hovered titles." },
+          { name: "--anwyn-accordion-color", light: "#171717", dark: "#ededed", children: "Open and hovered titles." },
           {
             name: "--anwyn-accordion-quiet",
-            light: "#6a665e",
-            dark: "#a19d94",
+            light: "#666666",
+            dark: "#a1a1a1",
             children: "Closed titles and answers.",
           },
           {
             name: "--anwyn-accordion-line",
-            light: "#262421 at 12%",
-            dark: "#eae7df at 15%",
+            light: "#171717 at 12%",
+            dark: "#ededed at 15%",
             children: "The lines between rows.",
           },
         ]}

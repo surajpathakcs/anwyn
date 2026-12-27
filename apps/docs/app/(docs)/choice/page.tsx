@@ -76,10 +76,10 @@ import "anwyn/choice.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-choice-color", light: "#262421", dark: "#eae7df", children: "Words and what is on." },
-          { name: "--anwyn-choice-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The tick and the thumb." },
-          { name: "--anwyn-choice-quiet", light: "#6a665e", dark: "#a19d94", children: "Hints." },
-          { name: "--anwyn-choice-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What is off." },
+          { name: "--anwyn-choice-color", light: "#171717", dark: "#ededed", children: "Words and what is on." },
+          { name: "--anwyn-choice-ink", light: "#ffffff", dark: "#171717", children: "The tick and the thumb." },
+          { name: "--anwyn-choice-quiet", light: "#666666", dark: "#a1a1a1", children: "Hints." },
+          { name: "--anwyn-choice-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What is off." },
           { name: "--anwyn-choice-error", light: "#a8452f", dark: "#e08a72", children: "An invalid field." },
           { name: "--anwyn-choice-radius", light: "1em", dark: "1em", children: "The cards' corners." },
         ]}

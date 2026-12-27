@@ -12,13 +12,13 @@ const late = [
 export function WaitDemo() {
   const [round, setRound] = useState(0);
   return (
-    <div className="mt-12 grid justify-items-center gap-7 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-12 panel grid justify-items-center gap-7 p-7 sm:p-9">
       <div key={round} className="grid min-h-32 place-items-center">
         <Loader kind="leaf" size={56} label="Looking for free nights" late={late} />
       </div>
       <button
         type="button"
-        className="min-h-11 rounded-full border border-rule px-5 text-sm font-medium"
+        className="min-h-11 rounded-full border border-edge px-5 text-sm font-medium"
         onClick={() => setRound(round + 1)}
       >
         Wait again
@@ -29,7 +29,7 @@ export function WaitDemo() {
 
 export function KindsDemo() {
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-around gap-10 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel flex flex-wrap items-center justify-around gap-10 p-7 sm:p-9">
       {(["ring", "dots", "leaf", "line"] as const).map((kind) => (
         <Loader key={kind} kind={kind} after={0} size={40} />
       ))}

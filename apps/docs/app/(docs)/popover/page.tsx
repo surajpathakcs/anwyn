@@ -129,12 +129,12 @@ import "anwyn/popover.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-popover-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-popover-paper", light: "#fdfcfa", dark: "#2a2926", children: "The panel." },
+          { name: "--anwyn-popover-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-popover-paper", light: "#ffffff", dark: "#262626", children: "The panel." },
           {
             name: "--anwyn-popover-edge",
-            light: "#262421 at 9%",
-            dark: "#eae7df at 13%",
+            light: "#171717 at 9%",
+            dark: "#ededed at 13%",
             children: "The hairline around it.",
           },
           {

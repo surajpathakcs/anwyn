@@ -91,6 +91,8 @@ Set these once, from the colours the project already has:
 }
 ```
 
+If the project's text or greys aren't Anwyn's warm ones, set these there too: `--anwyn-size` (the text, everything scales with it), `--anwyn-color` (words), `--anwyn-quiet` (lesser words), `--anwyn-paper` (dialogs, lists, cards), `--anwyn-ground` (inside a field), `--anwyn-bed` (soft filling), `--anwyn-edge` (lines), `--anwyn-error` and `--anwyn-success`. With shadcn: `--anwyn-color: var(--foreground)`, `--anwyn-paper: var(--popover)`, `--anwyn-edge: var(--border)`. Colours that don't change by themselves need a second value where the site is dark.
+
 - `Sidebar` and the page's `<main>` go side by side in a flex row. Make that a column below 768 px, where the sidebar becomes a menu button.
 - The outside of a component takes `className`, Tailwind or not, with no `!important`.
 - The parts inside take CSS variables, `--anwyn-<component>-*`. Find them with `grep -o "\-\-anwyn-select-[a-z-]*" node_modules/anwyn/dist/select.css | sort -u`. Don't style by the inner class names: they may change.

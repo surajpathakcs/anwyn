@@ -105,7 +105,7 @@ export function FiltersDemo() {
   const found = bookings.filter((booking) => matches(booking, filters));
   const address = toSearchParams(filters).toString();
   return (
-    <div className="border-rule mt-12 rounded-3xl border p-4 sm:p-7">
+    <div className="mt-12 panel p-4 sm:p-7">
       <Filters search fields={fields} value={filters} onValueChange={setFilters} />
       <ul className="border-rule mt-5 min-h-[36.5rem] border-t sm:min-h-[35rem]">
         {found.map(({ guest, room, arrives, price, paid }) => (

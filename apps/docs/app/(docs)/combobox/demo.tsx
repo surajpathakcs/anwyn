@@ -126,7 +126,7 @@ function PlaceSearch() {
 
 export function ComboboxDemo() {
   return (
-    <div className="mt-12 grid gap-8 rounded-3xl border border-rule p-5 sm:p-9">
+    <div className="mt-12 panel grid gap-8 p-5 sm:p-9">
       <MultiCombobox
         label="What do you need?"
         placeholder="Boots, a cot, breakfast…"

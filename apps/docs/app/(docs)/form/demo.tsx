@@ -16,9 +16,9 @@ async function send(data: FormData) {
   if (data.get("email") === "full@example.com") return { email: "That inbox is full. Is there another?" };
 }
 
-const card = "mx-auto mt-12 max-w-md rounded-3xl border border-rule p-6 sm:p-8";
+const card = "mx-auto mt-12 panel max-w-md p-6 sm:p-8";
 const title = "text-2xl font-medium tracking-[-0.02em] text-balance";
-const plain = "block w-full rounded-2xl border border-rule bg-transparent p-4 font-[inherit]";
+const plain = "block w-full rounded-2xl border border-edge bg-transparent p-4 font-[inherit]";
 const again = "mt-4 cursor-pointer underline underline-offset-4";
 
 export function AskDemo() {

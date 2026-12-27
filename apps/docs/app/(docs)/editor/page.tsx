@@ -141,17 +141,17 @@ import "anwyn/editor.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-editor-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-editor-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and quotes." },
-          { name: "--anwyn-editor-paper", light: "#fbfaf6", dark: "#262421", children: "Beneath it all." },
-          { name: "--anwyn-editor-bed", light: "#262421 at 4%", dark: "#eae7df at 5%", children: "The field." },
+          { name: "--anwyn-editor-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-editor-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, hint and quotes." },
+          { name: "--anwyn-editor-paper", light: "#ffffff", dark: "#171717", children: "Beneath it all." },
+          { name: "--anwyn-editor-bed", light: "#171717 at 4%", dark: "#ededed at 5%", children: "The field." },
           {
             name: "--anwyn-editor-fill",
-            light: "#262421 at 10%",
-            dark: "#eae7df at 15%",
+            light: "#171717 at 10%",
+            dark: "#ededed at 15%",
             children: "Code, and a tool that's on.",
           },
-          { name: "--anwyn-editor-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairlines." },
+          { name: "--anwyn-editor-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairlines." },
           {
             name: "--anwyn-editor-accent",
             light: "#4a6b52",

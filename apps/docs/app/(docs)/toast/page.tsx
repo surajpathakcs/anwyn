@@ -125,9 +125,9 @@ toast.failed("Couldn't save", { text: "You're offline." });`}</Code>
             children: "How far from the window's edge.",
           },
           { name: "--anwyn-toast-radius", light: "1.25rem", dark: "1.25rem", children: "Their corners." },
-          { name: "--anwyn-toast-paper", light: "#fdfcfa", dark: "#232321", children: "Their face." },
-          { name: "--anwyn-toast-ink", light: "#1f1e1b", dark: "#ecebe8", children: "The message." },
-          { name: "--anwyn-toast-quiet", light: "#67635b", dark: "#a7a49c", children: "The line under it." },
+          { name: "--anwyn-toast-paper", light: "#ffffff", dark: "#232321", children: "Their face." },
+          { name: "--anwyn-toast-ink", light: "#1e1e1e", dark: "#ededed", children: "The message." },
+          { name: "--anwyn-toast-quiet", light: "#666666", dark: "#a1a1a1", children: "The line under it." },
           { name: "--anwyn-toast-done", light: "#2f7a50", dark: "#7cc99a", children: "The tick." },
           { name: "--anwyn-toast-failed", light: "#b5402f", dark: "#f0917f", children: "The mark when it failed." },
         ]}

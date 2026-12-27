@@ -5,8 +5,8 @@ import { Edge } from "anwyn/edge";
 import "anwyn/edge.css";
 
 const steps = ["Reading eleven bookings", "Matching beds to guests", "Writing to the ferry", "Laying it out"];
-const button = "min-h-11 rounded-full border border-rule px-5 text-sm aria-disabled:text-muted";
-const card = "rounded-3xl border border-rule bg-background";
+const button = "min-h-11 rounded-full border border-edge px-5 text-sm aria-disabled:text-muted";
+const card = "rounded-3xl border border-edge bg-background";
 
 export function EdgeWork() {
   // -1 before it has begun; as many as there are steps when it's done.
@@ -124,7 +124,7 @@ export function EdgeField() {
             readOnly={busy}
             aria-busy={busy}
             onChange={(event) => setText(event.target.value)}
-            className="h-12 w-full rounded-xl border border-rule bg-background px-4 text-base"
+            className="h-12 w-full rounded-xl border border-edge bg-background px-4 text-base"
           />
         </Edge>
       </label>

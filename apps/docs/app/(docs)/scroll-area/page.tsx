@@ -97,15 +97,15 @@ import "anwyn/scroll-area.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-scroll-bar", light: "#262421 at 50%", dark: "#eae7df at 45%", children: "The bar." },
+          { name: "--anwyn-scroll-bar", light: "#171717 at 50%", dark: "#ededed at 45%", children: "The bar." },
           {
             name: "--anwyn-scroll-bar-held",
-            light: "#262421 at 75%",
-            dark: "#eae7df at 75%",
+            light: "#171717 at 75%",
+            dark: "#ededed at 75%",
             children: "The bar under the mouse, or held.",
           },
           { name: "--anwyn-scroll-fade", light: "2rem", dark: "2rem", children: "How far an edge fades." },
-          { name: "--anwyn-scroll-ring", light: "#262421", dark: "#eae7df", children: "The focus ring." },
+          { name: "--anwyn-scroll-ring", light: "#171717", dark: "#ededed", children: "The focus ring." },
         ]}
       />
 

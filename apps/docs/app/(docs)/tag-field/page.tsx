@@ -119,12 +119,12 @@ import "anwyn/tag-field.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tag-color", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-tag-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, crosses and hint." },
-          { name: "--anwyn-tag-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
-          { name: "--anwyn-tag-fill", light: "#262421 at 10%", dark: "#eae7df at 14%", children: "The tags." },
-          { name: "--anwyn-tag-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },
-          { name: "--anwyn-tag-paper", light: "#fbfaf6", dark: "#262421", children: "The list." },
+          { name: "--anwyn-tag-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-tag-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, crosses and hint." },
+          { name: "--anwyn-tag-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
+          { name: "--anwyn-tag-fill", light: "#171717 at 10%", dark: "#ededed at 14%", children: "The tags." },
+          { name: "--anwyn-tag-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairline." },
+          { name: "--anwyn-tag-paper", light: "#ffffff", dark: "#171717", children: "The list." },
           { name: "--anwyn-tag-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },
           { name: "--anwyn-tag-radius", light: "0.875em", dark: "0.875em", children: "Field and list." },
         ]}

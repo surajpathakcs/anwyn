@@ -56,7 +56,7 @@ export function DataTableDemo(): ReactElement {
       actions={(keys, clear) => (
         <button
           type="button"
-          className="min-h-10 cursor-pointer rounded-full border border-rule px-4"
+          className="min-h-10 cursor-pointer rounded-full border border-edge px-4"
           onClick={() => {
             const chosen = new Set(keys);
             setStays(stays.map((stay) => (chosen.has(stay.id) ? { ...stay, status: "Paid" } : stay)));
@@ -79,7 +79,7 @@ export function ManyDemo(): ReactElement {
   return (
     <button
       type="button"
-      className="min-h-11 cursor-pointer rounded-full border border-rule px-5 transition-colors hover:bg-code"
+      className="min-h-11 cursor-pointer rounded-full border border-edge px-5 transition-colors hover:bg-code"
       onClick={() => setStays(makeStays(MANY))}
     >
       Fill a table with 100,000 rows

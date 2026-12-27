@@ -97,7 +97,7 @@ import "anwyn/badge.css";
           { name: "--anwyn-badge-color", light: "by tone", dark: "by tone", children: "Words and dot; solid ground." },
           { name: "--anwyn-badge-bed", light: "by tone", dark: "by tone", children: "The soft ground." },
           { name: "--anwyn-badge-line", light: "by tone", dark: "by tone", children: "The outline." },
-          { name: "--anwyn-badge-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on solid." },
+          { name: "--anwyn-badge-ink", light: "#ffffff", dark: "#171717", children: "Words on solid." },
           { name: "--anwyn-badge-max", light: "20em", dark: "20em", children: "The widest its words get, then “…”." },
         ]}
       />

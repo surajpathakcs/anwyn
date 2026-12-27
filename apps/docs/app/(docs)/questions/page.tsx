@@ -80,14 +80,14 @@ import "anwyn/questions.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-questions-color", light: "#262421", dark: "#eae7df", children: "Words and the button." },
-          { name: "--anwyn-questions-quiet", light: "#6a665e", dark: "#a19d94", children: "Lines under a title." },
-          { name: "--anwyn-questions-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
-          { name: "--anwyn-questions-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "A row chosen." },
+          { name: "--anwyn-questions-color", light: "#171717", dark: "#ededed", children: "Words and the button." },
+          { name: "--anwyn-questions-quiet", light: "#666666", dark: "#a1a1a1", children: "Lines under a title." },
+          { name: "--anwyn-questions-ink", light: "#ffffff", dark: "#171717", children: "Words on the button." },
+          { name: "--anwyn-questions-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "A row chosen." },
           {
             name: "--anwyn-questions-edge",
-            light: "#262421 at 16%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 16%",
+            dark: "#ededed at 20%",
             children: "The card's edge.",
           },
           { name: "--anwyn-questions-accent", light: "#587050", dark: "#9fb993", children: "The number chosen." },

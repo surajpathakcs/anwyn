@@ -101,7 +101,7 @@ export function Trouble() {
             key={round}
             src={path}
             title={`${name}, running`}
-            className="rounded-2xl border border-rule sm:rounded-[1.75rem]"
+            className="rounded-2xl border border-edge sm:rounded-[2rem]"
           />
         ) : null}
       </div>

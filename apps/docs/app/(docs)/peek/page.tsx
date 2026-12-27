@@ -108,11 +108,11 @@ import "anwyn/peek.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-peek-color", light: "#262421", dark: "#eae7df", children: "Titles and focus ring." },
-          { name: "--anwyn-peek-quiet", light: "#6a665e", dark: "#a19d94", children: "Notes, meta and other rows." },
-          { name: "--anwyn-peek-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "The hairlines." },
-          { name: "--anwyn-peek-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind a picture." },
-          { name: "--anwyn-peek-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Under the floating picture." },
+          { name: "--anwyn-peek-color", light: "#171717", dark: "#ededed", children: "Titles and focus ring." },
+          { name: "--anwyn-peek-quiet", light: "#666666", dark: "#a1a1a1", children: "Notes, meta and other rows." },
+          { name: "--anwyn-peek-line", light: "#171717 at 14%", dark: "#ededed at 16%", children: "The hairlines." },
+          { name: "--anwyn-peek-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind a picture." },
+          { name: "--anwyn-peek-paper", light: "#ffffff", dark: "#171717", children: "Under the floating picture." },
           { name: "--anwyn-peek-size", light: "18em", dark: "18em", children: "The floating picture's width." },
         ]}
       />

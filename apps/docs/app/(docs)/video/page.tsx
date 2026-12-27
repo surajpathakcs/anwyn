@@ -141,8 +141,8 @@ import "anwyn/video.css";
       <VarsTable
         rows={[
           { name: "--anwyn-video-radius", light: "0.875rem", dark: "0.875rem", children: "Its corners." },
-          { name: "--anwyn-video-ground", light: "#dedad1", dark: "#2a2824", children: "Until the picture is there." },
-          { name: "--anwyn-video-ring", light: "#262421", dark: "#eae7df", children: "The picture's focus ring." },
+          { name: "--anwyn-video-ground", light: "#dcdcdc", dark: "#262626", children: "Until the picture is there." },
+          { name: "--anwyn-video-ring", light: "#171717", dark: "#ededed", children: "The picture's focus ring." },
           { name: "--anwyn-video-dark", light: "#0d0c0b at 94%", dark: "#0d0c0b at 94%", children: "Over the page." },
           { name: "--anwyn-video-light", light: "#ffffff", dark: "#ffffff", children: "The controls." },
         ]}

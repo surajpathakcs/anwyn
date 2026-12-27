@@ -113,16 +113,16 @@ import "anwyn/pagination.css";
         rows={[
           {
             name: "--anwyn-pages-color",
-            light: "#262421",
-            dark: "#eae7df",
+            light: "#171717",
+            dark: "#ededed",
             children: "The mark, the arrows, and whatever is pointed at.",
           },
-          { name: "--anwyn-pages-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The number on the mark." },
-          { name: "--anwyn-pages-quiet", light: "#6a665e", dark: "#a19d94", children: "The other numbers." },
+          { name: "--anwyn-pages-ink", light: "#ffffff", dark: "#171717", children: "The number on the mark." },
+          { name: "--anwyn-pages-quiet", light: "#666666", dark: "#a1a1a1", children: "The other numbers." },
           {
             name: "--anwyn-pages-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind a number that's pointed at, and a field.",
           },
           { name: "--anwyn-pages-radius", light: "0.72em", dark: "0.72em", children: "The corners of a cell." },

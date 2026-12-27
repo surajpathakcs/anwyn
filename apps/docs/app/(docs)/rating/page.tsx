@@ -112,9 +112,9 @@ import "anwyn/rating.css";
       <VarsTable
         rows={[
           { name: "--anwyn-rating-fill", light: "#b07a2c", dark: "#d9ab62", children: "Stars that are given." },
-          { name: "--anwyn-rating-edge", light: "#8c867b", dark: "#7f7a70", children: "The outline of the others." },
-          { name: "--anwyn-rating-color", light: "#262421", dark: "#eae7df", children: "The label and the ring." },
-          { name: "--anwyn-rating-quiet", light: "#6a665e", dark: "#a19d94", children: "The words." },
+          { name: "--anwyn-rating-edge", light: "#878787", dark: "#7a7a7a", children: "The outline of the others." },
+          { name: "--anwyn-rating-color", light: "#171717", dark: "#ededed", children: "The label and the ring." },
+          { name: "--anwyn-rating-quiet", light: "#666666", dark: "#a1a1a1", children: "The words." },
           {
             name: "--anwyn-rating-error",
             light: "#a8452f",

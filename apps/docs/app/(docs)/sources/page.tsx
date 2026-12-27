@@ -79,18 +79,18 @@ import "anwyn/sources.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-sources-color", light: "#262421", dark: "#eae7df", children: "Titles." },
-          { name: "--anwyn-sources-quiet", light: "#6a665e", dark: "#a19d94", children: "Numbers, sites and quotes." },
+          { name: "--anwyn-sources-color", light: "#171717", dark: "#ededed", children: "Titles." },
+          { name: "--anwyn-sources-quiet", light: "#666666", dark: "#a1a1a1", children: "Numbers, sites and quotes." },
           {
             name: "--anwyn-sources-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 11%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 11%",
             children: "Under a number.",
           },
           { name: "--anwyn-sources-lit", light: "#587050", dark: "#9fb993", children: "A number pointed at." },
-          { name: "--anwyn-sources-lit-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Its figure." },
-          { name: "--anwyn-sources-paper", light: "#fdfcfa", dark: "#2a2926", children: "The panel." },
-          { name: "--anwyn-sources-edge", light: "#262421 at 9%", dark: "#eae7df at 13%", children: "Its edge." },
+          { name: "--anwyn-sources-lit-ink", light: "#ffffff", dark: "#171717", children: "Its figure." },
+          { name: "--anwyn-sources-paper", light: "#ffffff", dark: "#262626", children: "The panel." },
+          { name: "--anwyn-sources-edge", light: "#171717 at 9%", dark: "#ededed at 13%", children: "Its edge." },
           { name: "--anwyn-sources-width", light: "21rem", dark: "21rem", children: "Its width." },
         ]}
       />

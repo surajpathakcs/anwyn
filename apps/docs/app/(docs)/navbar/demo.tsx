@@ -71,7 +71,7 @@ export function NavbarDemo() {
         ]}
       />
       <div
-        className="mx-auto mt-4 h-[32rem] overflow-y-auto overscroll-contain rounded-3xl border border-rule bg-background"
+        className="mx-auto mt-4 h-[32rem] overflow-y-auto overscroll-contain rounded-3xl border border-edge bg-background"
         style={{ maxWidth: width === "phone" ? "23rem" : "100%" }}
       >
         <Navbar

@@ -54,7 +54,7 @@ export function SourcesDemo() {
   }, [isGoing]);
 
   return (
-    <div className="mt-12 rounded-3xl border border-rule p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
+    <div className="mt-12 panel p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
       <Sources items={items} className="min-h-[24rem] leading-relaxed">
         <p>{read(answer.slice(0, length))}</p>
         <SourceList />

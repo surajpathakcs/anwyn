@@ -11,7 +11,7 @@
     --anwyn-develop-gap: 1rem;
     --anwyn-develop-pad: 1.5rem;
     --anwyn-develop-table: transparent;
-    --anwyn-develop-paper: #fbfaf6;
+    --anwyn-develop-paper: var(--anwyn-paper, #fbfaf6);
     --anwyn-develop-latent: rgb(48 64 66);
     --anwyn-develop-ink: #3b3a36;
     --anwyn-develop-caption-font: inherit;

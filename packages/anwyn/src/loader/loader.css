@@ -4,11 +4,11 @@
   :where(.anwyn-loader) {
     --anwyn-loader-size: 32px;
     --anwyn-loader-color: currentColor;
-    --anwyn-loader-muted: #67635a;
+    --anwyn-loader-muted: var(--anwyn-quiet, #666666);
     --anwyn-loader-time: 1.4s;
 
     @variant anwyn-dark {
-      --anwyn-loader-muted: #a7a296;
+      --anwyn-loader-muted: var(--anwyn-quiet, #a1a1a1);
     }
   }
   :where(.anwyn-loader[data-anwyn-kind="leaf"]) {
@@ -43,7 +43,7 @@
 }
 .anwyn-loader-says {
   color: var(--anwyn-loader-muted);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.45;
   text-align: center;
 }

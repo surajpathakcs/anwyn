@@ -132,14 +132,14 @@ import "anwyn/resizable.css";
         rows={[
           {
             name: "--anwyn-resize-line",
-            light: "#262421 at 14%",
-            dark: "#eae7df at 16%",
+            light: "#171717 at 14%",
+            dark: "#ededed at 16%",
             children: "The hairline.",
           },
           {
             name: "--anwyn-resize-color",
-            light: "#262421",
-            dark: "#eae7df",
+            light: "#171717",
+            dark: "#ededed",
             children: "The handle, and the edge that's held.",
           },
         ]}

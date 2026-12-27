@@ -198,7 +198,7 @@
 .anwyn-sundial-caption {
   margin-top: 1rem;
   color: var(--anwyn-sundial-caption);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
   text-align: center;

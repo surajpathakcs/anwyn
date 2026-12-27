@@ -22,7 +22,7 @@ function useResult(): [string | undefined, (blob: Blob) => void] {
   return [url, (blob) => setUrl(URL.createObjectURL(blob))];
 }
 
-const quiet = "cursor-pointer rounded-full border border-rule px-4 py-2 text-sm font-medium";
+const quiet = "cursor-pointer rounded-full border border-edge px-4 py-2 text-sm font-medium";
 
 function Chooser({ onChoose }: { onChoose: (photo: string | Blob) => void }): ReactNode {
   return (
@@ -65,7 +65,7 @@ export function AvatarDemo() {
           ref={place}
           role="img"
           aria-label={avatar ? "Your new portrait" : "No portrait yet"}
-          className="size-20 shrink-0 rounded-full border border-rule bg-code bg-cover"
+          className="size-20 shrink-0 rounded-full border border-edge bg-code bg-cover"
           style={avatar ? { backgroundImage: `url(${avatar})` } : undefined}
         />
         <div>
@@ -99,7 +99,7 @@ export function CoverDemo() {
         ref={place}
         role="img"
         aria-label={cover ? "The new cover of room two" : "No cover yet"}
-        className="grid aspect-video w-full max-w-sm place-items-center rounded-2xl border border-rule bg-code bg-cover text-sm text-muted"
+        className="grid aspect-video w-full max-w-sm place-items-center rounded-2xl border border-edge bg-code bg-cover text-sm text-muted"
         style={cover ? { backgroundImage: `url(${cover})` } : undefined}
       >
         {cover ? null : "Room two has no cover"}

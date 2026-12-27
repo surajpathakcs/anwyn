@@ -28,7 +28,7 @@ export function RoomsDemo() {
   };
 
   return (
-    <figure className="mt-12 flex flex-col items-center gap-3 rounded-3xl border border-current/10 px-4 py-12">
+    <figure className="mt-12 panel flex flex-col items-center gap-3 px-4 py-12">
       <ul aria-label="Rooms" className="w-full max-w-xs">
         {rooms.map((room) => (
           <li key={room} className="flex items-center justify-between gap-4 border-b border-current/10 py-2">

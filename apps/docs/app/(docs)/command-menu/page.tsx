@@ -109,10 +109,10 @@ const [open, setOpen] = useState(false);
           { name: "--anwyn-command-width", light: "36rem", dark: "36rem", children: "How wide it is at most." },
           { name: "--anwyn-command-height", light: "23rem", dark: "23rem", children: "How tall the list gets." },
           { name: "--anwyn-command-radius", light: "1.5rem", dark: "1.5rem", children: "Its corners." },
-          { name: "--anwyn-command-paper", light: "#fdfcfa at 94%", dark: "#20201e at 92%", children: "Its face." },
-          { name: "--anwyn-command-ink", light: "#1f1e1b", dark: "#ecebe8", children: "Its words." },
-          { name: "--anwyn-command-quiet", light: "#67635b", dark: "#a7a49c", children: "Headings and hints." },
-          { name: "--anwyn-command-mark", light: "#1f1e1b at 7%", dark: "#fff at 9%", children: "The highlight." },
+          { name: "--anwyn-command-paper", light: "#ffffff at 94%", dark: "#202020 at 92%", children: "Its face." },
+          { name: "--anwyn-command-ink", light: "#1e1e1e", dark: "#ededed", children: "Its words." },
+          { name: "--anwyn-command-quiet", light: "#666666", dark: "#a1a1a1", children: "Headings and hints." },
+          { name: "--anwyn-command-mark", light: "#1e1e1e at 7%", dark: "#fff at 9%", children: "The highlight." },
         ]}
       />
 

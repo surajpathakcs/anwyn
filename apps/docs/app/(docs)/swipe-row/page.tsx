@@ -89,12 +89,12 @@ import "anwyn/swipe-row.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-swipe-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-swipe-paper", light: "#fdfcfa", dark: "#2a2926", children: "The row." },
-          { name: "--anwyn-swipe-neutral", light: "#6a665e", dark: "#a19d94", children: "A neutral action." },
+          { name: "--anwyn-swipe-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-swipe-paper", light: "#ffffff", dark: "#262626", children: "The row." },
+          { name: "--anwyn-swipe-neutral", light: "#666666", dark: "#a1a1a1", children: "A neutral action." },
           { name: "--anwyn-swipe-good", light: "#3f6b4f", dark: "#8fbf9c", children: "A good action." },
           { name: "--anwyn-swipe-danger", light: "#a8452f", dark: "#e08a72", children: "A dangerous one." },
-          { name: "--anwyn-swipe-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on actions." },
+          { name: "--anwyn-swipe-ink", light: "#ffffff", dark: "#171717", children: "Words on actions." },
           { name: "--anwyn-swipe-action", light: "4.75em", dark: "4.75em", children: "An action's width." },
         ]}
       />

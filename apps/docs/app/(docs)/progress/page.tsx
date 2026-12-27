@@ -105,9 +105,9 @@ import "anwyn/progress.css";
       <p className={p}>Both take the same variables. Sizes follow the font size.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-progress-color", light: "#262421", dark: "#eae7df", children: "Words, bar and lines." },
-          { name: "--anwyn-progress-quiet", light: "#6a665e", dark: "#a19d94", children: "Figures and details." },
-          { name: "--anwyn-progress-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Tracks." },
+          { name: "--anwyn-progress-color", light: "#171717", dark: "#ededed", children: "Words, bar and lines." },
+          { name: "--anwyn-progress-quiet", light: "#666666", dark: "#a1a1a1", children: "Figures and details." },
+          { name: "--anwyn-progress-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Tracks." },
           { name: "--anwyn-progress-light", light: "white at 30%", dark: "white at 70%", children: "The leading end." },
           { name: "--anwyn-progress-good", light: "#3f6b4f", dark: "#8fbf9c", children: "The tick." },
           { name: "--anwyn-progress-error", light: "#a8452f", dark: "#e08a72", children: "Failed." },

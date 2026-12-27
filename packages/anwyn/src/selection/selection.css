@@ -3,11 +3,11 @@
 /* All in the base layer, so a class can set the columns for each screen size. */
 @layer base {
   :where(.anwyn-selection) {
-    --anwyn-selection-color: #262421;
-    --anwyn-selection-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-selection-quiet: rgb(251 250 246 / 0.12);
-    --anwyn-selection-danger: #e08a72;
-    --anwyn-selection-shadow: rgb(38 36 33 / 0.28);
+    --anwyn-selection-color: var(--anwyn-color, #171717);
+    --anwyn-selection-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-selection-quiet: rgb(255 255 255 / 0.12);
+    --anwyn-selection-danger: var(--anwyn-error, #e08a72);
+    --anwyn-selection-shadow: rgb(23 23 23 / 0.28);
     --anwyn-selection-empty: #fff;
     --anwyn-selection-shade: rgb(27 26 23 / 0.3);
     --anwyn-selection-radius: var(--anwyn-radius, 1rem);
@@ -15,17 +15,17 @@
     --anwyn-selection-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 
     @variant anwyn-dark {
-      --anwyn-selection-color: #eae7df;
-      --anwyn-selection-ink: var(--anwyn-brand-ink, #1b1a17);
+      --anwyn-selection-color: var(--anwyn-color, #ededed);
+      --anwyn-selection-ink: var(--anwyn-brand-ink, #171717);
       --anwyn-selection-quiet: rgb(27 26 23 / 0.1);
-      --anwyn-selection-danger: #a8452f;
+      --anwyn-selection-danger: var(--anwyn-error, #a8452f);
       --anwyn-selection-shadow: rgb(0 0 0 / 0.5);
     }
   }
   .anwyn-selection {
     position: relative;
     min-width: 0;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 .anwyn-selection {

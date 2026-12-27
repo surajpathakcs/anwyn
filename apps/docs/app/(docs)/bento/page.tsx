@@ -102,9 +102,9 @@ import "anwyn/bento.css";
           { name: "--anwyn-bento-row", light: "12.5rem", dark: "12.5rem", children: "The height of a row." },
           { name: "--anwyn-bento-gap", light: "0.75rem", dark: "0.75rem", children: "The space between cards." },
           { name: "--anwyn-bento-radius", light: "1.5rem", dark: "1.5rem", children: "Their corners." },
-          { name: "--anwyn-bento-card", light: "#f1efeb", dark: "#1a1a18", children: "A card." },
-          { name: "--anwyn-bento-ink", light: "#1f1e1b", dark: "#ecebe8", children: "Its heading." },
-          { name: "--anwyn-bento-quiet", light: "#67635b", dark: "#a19e96", children: "Its other words." },
+          { name: "--anwyn-bento-card", light: "#f4f4f4", dark: "#1a1a18", children: "A card." },
+          { name: "--anwyn-bento-ink", light: "#1c1c1c", dark: "#ededed", children: "Its heading." },
+          { name: "--anwyn-bento-quiet", light: "#666666", dark: "#a1a1a1", children: "Its other words." },
           { name: "--anwyn-bento-light", light: "#3c321e at 50%", dark: "#fff8e6 at 75%", children: "The light." },
         ]}
       />

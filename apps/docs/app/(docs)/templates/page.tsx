@@ -28,7 +28,7 @@ export default function TemplatesPage() {
                 width={1440}
                 height={1080}
                 sizes="(min-width: 768px) 540px, 100vw"
-                className="aspect-4/3 w-full rounded-xl border border-rule object-cover object-top"
+                className="aspect-4/3 w-full rounded-xl border border-edge object-cover object-top"
               />
             </Link>
             <h2 className="mt-6 text-xl font-medium tracking-tight">{name}</h2>

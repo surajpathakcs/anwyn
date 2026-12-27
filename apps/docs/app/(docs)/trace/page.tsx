@@ -104,11 +104,11 @@ import "anwyn/trace.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-trace-color", light: "#262421", dark: "#eae7df", children: "Words, and the Allow button." },
-          { name: "--anwyn-trace-quiet", light: "#6a665e", dark: "#a19d94", children: "The line at rest, and times." },
-          { name: "--anwyn-trace-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The word Allow." },
-          { name: "--anwyn-trace-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Under the input." },
-          { name: "--anwyn-trace-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The thread." },
+          { name: "--anwyn-trace-color", light: "#171717", dark: "#ededed", children: "Words, and the Allow button." },
+          { name: "--anwyn-trace-quiet", light: "#666666", dark: "#a1a1a1", children: "The line at rest, and times." },
+          { name: "--anwyn-trace-ink", light: "#ffffff", dark: "#171717", children: "The word Allow." },
+          { name: "--anwyn-trace-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Under the input." },
+          { name: "--anwyn-trace-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The thread." },
           { name: "--anwyn-trace-accent", light: "#587050", dark: "#9fb993", children: "A step that asks." },
           { name: "--anwyn-trace-error", light: "#a8452f", dark: "#e08a72", children: "A step that failed." },
         ]}

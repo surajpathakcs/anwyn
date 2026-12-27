@@ -80,7 +80,7 @@ describe("qr in a real browser", () => {
     await eventually(
       async () =>
         (await page.locator(".anwyn-qr").evaluate((el) => getComputedStyle(el).backgroundColor)) ===
-        "rgb(253, 252, 249)",
+        "rgb(255, 255, 255)",
       "the ground stays",
     );
     assert.deepEqual(errors(), []);

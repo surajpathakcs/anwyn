@@ -9,12 +9,12 @@
 
 @layer base {
   :where(.anwyn-approach) {
-    --anwyn-approach-ink: #262421;
-    --anwyn-approach-light: #fbfaf6;
+    --anwyn-approach-ink: var(--anwyn-color, #171717);
+    --anwyn-approach-light: #ffffff;
     --anwyn-approach-dark: #14130f;
 
     @variant anwyn-dark {
-      --anwyn-approach-ink: #eae7df;
+      --anwyn-approach-ink: var(--anwyn-color, #ededed);
     }
   }
 }

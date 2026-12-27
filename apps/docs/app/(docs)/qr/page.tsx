@@ -69,8 +69,8 @@ const file = toSVG({ value: link, shape: "round" });`}</Code>
       <VarsTable
         rows={[
           { name: "--anwyn-qr-size", light: "12rem", dark: "12rem", children: "Its width and height." },
-          { name: "--anwyn-qr-color", light: "#1b1a17", dark: "#1b1a17", children: "The code." },
-          { name: "--anwyn-qr-ground", light: "#fdfcf9", dark: "#e4e1d8", children: "The paper." },
+          { name: "--anwyn-qr-color", light: "#171717", dark: "#171717", children: "The code." },
+          { name: "--anwyn-qr-ground", light: "#ffffff", dark: "#e4e4e4", children: "The paper." },
           { name: "--anwyn-qr-edge", light: "faint", dark: "none", children: "A hairline round the paper." },
         ]}
       />

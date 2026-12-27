@@ -16,29 +16,32 @@
 
 @layer base {
   :where(.anwyn-masked) {
-    --anwyn-masked-color: #262421;
-    --anwyn-masked-quiet: #6a665e;
-    --anwyn-masked-bed: rgb(38 36 33 / 0.065);
-    --anwyn-masked-ground: rgb(255 255 255 / 0.9);
-    --anwyn-masked-edge: rgb(38 36 33 / 0.2);
-    --anwyn-masked-error: #a8452f;
+    --anwyn-masked-color: var(--anwyn-color, #171717);
+    --anwyn-masked-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-masked-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-masked-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-masked-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-masked-error: var(--anwyn-error, #a8452f);
     --anwyn-masked-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-masked-color: #eae7df;
-      --anwyn-masked-quiet: #a19d94;
-      --anwyn-masked-bed: rgb(234 231 223 / 0.09);
-      --anwyn-masked-ground: rgb(234 231 223 / 0.05);
-      --anwyn-masked-edge: rgb(234 231 223 / 0.2);
-      --anwyn-masked-error: #e08a72;
+      --anwyn-masked-color: var(--anwyn-color, #ededed);
+      --anwyn-masked-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-masked-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-masked-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-masked-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-masked-error: var(--anwyn-error, #e08a72);
     }
   }
 }
 @layer base {
   .anwyn-masked {
     min-width: 0;
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
     color: var(--anwyn-masked-color);
   }
@@ -53,7 +56,7 @@
   background: var(--anwyn-masked-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-masked-edge),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
 }
 .anwyn-masked-field:has(> input:disabled) {
   opacity: 0.5;

@@ -59,7 +59,7 @@ describe("button in a real browser", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { dark: true });
     await mount(page, "button", { children: "Save changes" });
-    assert.equal(await page.locator(".anwyn-button").evaluate((el) => getComputedStyle(el).color), "rgb(27, 26, 23)");
+    assert.equal(await page.locator(".anwyn-button").evaluate((el) => getComputedStyle(el).color), "rgb(23, 23, 23)");
     await page.close();
   });
 

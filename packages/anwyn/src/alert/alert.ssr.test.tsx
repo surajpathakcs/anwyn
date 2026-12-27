@@ -43,7 +43,7 @@ it("Alert can be read in every tone, light and dark", () => {
   const tones = [...css.matchAll(/--anwyn-alert-mark: (#\w{6});\s+--anwyn-alert-ground: (#\w{6});/g)];
   assert.equal(tones.length, 8);
   tones.forEach(([, mark, ground], i) => {
-    for (const ink of i % 2 ? ["#eae7df", "#b9b4a9", mark] : ["#262421", "#57534a", mark])
+    for (const ink of i % 2 ? ["#ededed", "#b5b5b5", mark] : ["#171717", "#525252", mark])
       assert.ok(contrast(ink, ground) >= 4.5, `${ink} on ${ground}`);
   });
 });

@@ -27,7 +27,9 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to the page
       </a>
       <header className={`${whole ? "" : "sticky top-0"} z-30 border-b border-rule bg-background`}>
-        <div className="mx-auto flex h-14 w-full max-w-[88rem] items-center gap-4 px-6 text-sm sm:gap-6">
+        <div
+          className={`mx-auto flex h-14 w-full items-center gap-4 px-6 text-sm sm:gap-6 ${path === "/" ? "max-w-[80rem]" : "max-w-[88rem]"}`}
+        >
           <Drawer
             className={`-ml-1 cursor-pointer py-2 text-muted ${link} ${beside ? "lg:hidden" : whole ? "" : "sm:hidden"}`}
           />
@@ -49,7 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </Link>
           </nav>
           <div className="ml-auto flex items-center gap-4 text-muted sm:gap-6">
-            <SearchButton className="flex cursor-pointer items-center justify-between gap-6 rounded-lg border border-rule py-1.5 pr-2 pl-3 transition-colors hover:border-foreground/25 hover:text-foreground md:w-56">
+            <SearchButton className="flex cursor-pointer items-center justify-between gap-6 rounded-lg border border-edge py-1.5 pr-2 pl-3 transition-colors hover:border-foreground/25 hover:text-foreground md:w-56">
               Search
               <kbd className="rounded bg-code px-1.5 py-0.5 font-sans text-xs max-md:hidden">Ctrl K</kbd>
             </SearchButton>

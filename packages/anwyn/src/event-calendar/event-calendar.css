@@ -24,17 +24,17 @@
     --anwyn-cal-hour: 4em;
     --anwyn-cal-height: min(42em, 78svh);
     --anwyn-cal-day: 5.5em;
-    --anwyn-cal-paper: #fdfcfa;
-    --anwyn-cal-ink: #262421;
-    --anwyn-cal-quiet: #6a665e;
-    --anwyn-cal-bed: rgb(38 36 33 / 0.065);
-    --anwyn-cal-line: rgb(38 36 33 / 0.1);
+    --anwyn-cal-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-cal-ink: var(--anwyn-color, #171717);
+    --anwyn-cal-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-cal-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-cal-line: var(--anwyn-edge, rgb(23 23 23 / 0.1));
     --anwyn-cal-shade: rgb(40 32 20 / 0.28);
     --anwyn-cal-now: #a8452f;
 
-    --anwyn-cal-neutral: #eceae4;
-    --anwyn-cal-neutral-ink: #35322d;
-    --anwyn-cal-neutral-line: #8a857b;
+    --anwyn-cal-neutral: #ededed;
+    --anwyn-cal-neutral-ink: #333333;
+    --anwyn-cal-neutral-line: #858585;
     --anwyn-cal-moss: #dfe8dd;
     --anwyn-cal-moss-ink: #2b4534;
     --anwyn-cal-moss-line: #5d8468;
@@ -52,17 +52,17 @@
     --anwyn-cal-heather-line: #8d7099;
 
     @variant anwyn-dark {
-      --anwyn-cal-paper: #1f1e1c;
-      --anwyn-cal-ink: #eae7df;
-      --anwyn-cal-quiet: #a19d94;
-      --anwyn-cal-bed: rgb(234 231 223 / 0.09);
-      --anwyn-cal-line: rgb(234 231 223 / 0.11);
+      --anwyn-cal-paper: var(--anwyn-paper, #1e1e1e);
+      --anwyn-cal-ink: var(--anwyn-color, #ededed);
+      --anwyn-cal-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-cal-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-cal-line: var(--anwyn-edge, rgb(255 255 255 / 0.11));
       --anwyn-cal-shade: rgb(0 0 0 / 0.7);
       --anwyn-cal-now: #e08a72;
 
-      --anwyn-cal-neutral: #3a3834;
-      --anwyn-cal-neutral-ink: #e6e2d9;
-      --anwyn-cal-neutral-line: #8f8a80;
+      --anwyn-cal-neutral: #383838;
+      --anwyn-cal-neutral-ink: #e2e2e2;
+      --anwyn-cal-neutral-line: #8a8a8a;
       --anwyn-cal-moss: #2a3a2f;
       --anwyn-cal-moss-ink: #c5dcc9;
       --anwyn-cal-moss-line: #6f9a7b;
@@ -92,7 +92,7 @@
     background: var(--anwyn-cal-paper);
     box-shadow: 0 0 0 1px var(--anwyn-cal-line);
     color: var(--anwyn-cal-ink);
-    font-size: 0.875rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
     line-height: 1.4;
   }
 }

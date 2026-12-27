@@ -38,7 +38,7 @@ export function ToggleDemo() {
   const [span, setSpan] = useState("week");
   const [on, setOn] = useState<string[]>(["bold", "italic"]);
   return (
-    <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-rule bg-rule sm:grid-cols-2">
+    <div className="mt-12 panel grid gap-px overflow-hidden bg-rule sm:grid-cols-2">
       <div className="flex flex-col items-start justify-between gap-10 bg-background p-6 sm:p-9">
         <ToggleGroup label="Arrivals by" options={spans} value={span} onValueChange={setSpan} />
         <p className="min-h-14 text-lg leading-7 text-balance" aria-live="polite">

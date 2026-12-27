@@ -11,28 +11,28 @@
   :where(.anwyn-flow) {
     --anwyn-flow-height: 26rem;
     --anwyn-flow-width: 13rem;
-    --anwyn-flow-color: #262421;
-    --anwyn-flow-quiet: #6a665e;
-    --anwyn-flow-ground: #f6f4ee;
-    --anwyn-flow-dot: rgb(38 36 33 / 0.13);
-    --anwyn-flow-card: #fefdfa;
-    --anwyn-flow-edge: rgb(38 36 33 / 0.16);
-    --anwyn-flow-line: #a19c91;
+    --anwyn-flow-color: var(--anwyn-color, #171717);
+    --anwyn-flow-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-flow-ground: var(--anwyn-paper, #f6f6f6);
+    --anwyn-flow-dot: rgb(23 23 23 / 0.13);
+    --anwyn-flow-card: var(--anwyn-paper, #ffffff);
+    --anwyn-flow-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-flow-line: #9c9c9c;
     --anwyn-flow-active: #3f6b4f;
-    --anwyn-flow-done: #3f6b4f;
-    --anwyn-flow-failed: #a8452f;
+    --anwyn-flow-done: var(--anwyn-success, #3f6b4f);
+    --anwyn-flow-failed: var(--anwyn-error, #a8452f);
 
     @variant anwyn-dark {
-      --anwyn-flow-color: #eae7df;
-      --anwyn-flow-quiet: #a19d94;
-      --anwyn-flow-ground: #171613;
-      --anwyn-flow-dot: rgb(234 231 223 / 0.12);
-      --anwyn-flow-card: #262521;
-      --anwyn-flow-edge: rgb(234 231 223 / 0.17);
-      --anwyn-flow-line: #7b776e;
+      --anwyn-flow-color: var(--anwyn-color, #ededed);
+      --anwyn-flow-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-flow-ground: var(--anwyn-paper, #141414);
+      --anwyn-flow-dot: rgb(255 255 255 / 0.12);
+      --anwyn-flow-card: var(--anwyn-paper, #242424);
+      --anwyn-flow-edge: var(--anwyn-edge, rgb(255 255 255 / 0.17));
+      --anwyn-flow-line: #767676;
       --anwyn-flow-active: #8fbf9c;
-      --anwyn-flow-done: #8fbf9c;
-      --anwyn-flow-failed: #e08a72;
+      --anwyn-flow-done: var(--anwyn-success, #8fbf9c);
+      --anwyn-flow-failed: var(--anwyn-error, #e08a72);
     }
   }
   :where(.anwyn-flow[data-anwyn-narrow]) {
@@ -49,7 +49,7 @@
     background: var(--anwyn-flow-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
     color: var(--anwyn-flow-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.35;
   }
 }

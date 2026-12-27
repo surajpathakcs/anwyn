@@ -82,13 +82,13 @@ import "anwyn/navbar.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-navbar-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-navbar-quiet", light: "#6a665e", dark: "#a19d94", children: "Links at rest." },
-          { name: "--anwyn-navbar-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The mark." },
-          { name: "--anwyn-navbar-line", light: "#262421 at 10%", dark: "#eae7df at 12%", children: "Hairlines." },
-          { name: "--anwyn-navbar-frost", light: "#fbfaf6 at 76%", dark: "#1b1a17 at 76%", children: "Once scrolled." },
-          { name: "--anwyn-navbar-ground", light: "#fbfaf6", dark: "#1b1a17", children: "The phone menu." },
-          { name: "--anwyn-navbar-sheet", light: "#fefdfa", dark: "#25241f", children: "The sheet." },
+          { name: "--anwyn-navbar-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-navbar-quiet", light: "#666666", dark: "#a1a1a1", children: "Links at rest." },
+          { name: "--anwyn-navbar-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The mark." },
+          { name: "--anwyn-navbar-line", light: "#171717 at 10%", dark: "#ededed at 12%", children: "Hairlines." },
+          { name: "--anwyn-navbar-frost", light: "#ffffff at 76%", dark: "#171717 at 76%", children: "Once scrolled." },
+          { name: "--anwyn-navbar-ground", light: "#ffffff", dark: "#171717", children: "The phone menu." },
+          { name: "--anwyn-navbar-sheet", light: "#ffffff", dark: "#242424", children: "The sheet." },
         ]}
       />
 

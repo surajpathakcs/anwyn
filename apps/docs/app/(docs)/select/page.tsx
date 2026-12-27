@@ -118,15 +118,15 @@ import "anwyn/select.css";
       <p className={p}>Set these on the button. The list takes them, and the font, from there.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-select-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-select-quiet", light: "#6a665e", dark: "#a19d94", children: "Details and headings." },
+          { name: "--anwyn-select-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-select-quiet", light: "#666666", dark: "#a1a1a1", children: "Details and headings." },
           {
             name: "--anwyn-select-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "The button, and the highlight in the list.",
           },
-          { name: "--anwyn-select-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list." },
+          { name: "--anwyn-select-paper", light: "#ffffff", dark: "#262626", children: "The list." },
           { name: "--anwyn-select-error", light: "#a8452f", dark: "#e08a72", children: "Required, but not chosen." },
           { name: "--anwyn-select-radius", light: "0.875em", dark: "0.875em", children: "Corners." },
         ]}

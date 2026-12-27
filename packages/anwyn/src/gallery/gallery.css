@@ -14,16 +14,16 @@
 
 @layer base {
   :where(.anwyn-gallery) {
-    --anwyn-gallery-color: #262421;
-    --anwyn-gallery-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-gallery-quiet: #6a665e;
-    --anwyn-gallery-bed: rgb(38 36 33 / 0.065);
+    --anwyn-gallery-color: var(--anwyn-color, #171717);
+    --anwyn-gallery-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-gallery-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-gallery-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
 
     @variant anwyn-dark {
-      --anwyn-gallery-color: #eae7df;
-      --anwyn-gallery-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-gallery-quiet: #a19d94;
-      --anwyn-gallery-bed: rgb(234 231 223 / 0.09);
+      --anwyn-gallery-color: var(--anwyn-color, #ededed);
+      --anwyn-gallery-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-gallery-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-gallery-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
     }
   }
 }
@@ -31,7 +31,7 @@
   .anwyn-gallery {
     --anwyn-gallery-radius: 0.75em;
     min-width: 0;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
   .anwyn-gallery-chips {
     margin-bottom: 1.25em;

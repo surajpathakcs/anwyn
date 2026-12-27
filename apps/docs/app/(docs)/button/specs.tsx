@@ -50,8 +50,8 @@ const looks = (values: {
 });
 
 const colours = {
-  "--anwyn-button-color": { label: "Colour", default: "#262421" },
-  "--anwyn-button-ink": { label: "Ink", default: "#fbfaf6" },
+  "--anwyn-button-color": { label: "Colour", default: "#171717" },
+  "--anwyn-button-ink": { label: "Ink", default: "#ffffff" },
 } as const;
 const pair = (name: string, colour: string, ink: string): Palette => ({
   name,

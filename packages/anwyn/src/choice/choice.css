@@ -9,21 +9,21 @@
 
 @layer base {
   :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
-    --anwyn-choice-color: #262421;
-    --anwyn-choice-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-choice-quiet: #6a665e;
-    --anwyn-choice-bed: rgb(38 36 33 / 0.065);
-    --anwyn-choice-edge: rgb(38 36 33 / 0.22);
-    --anwyn-choice-error: #a8452f;
+    --anwyn-choice-color: var(--anwyn-color, #171717);
+    --anwyn-choice-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-choice-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-choice-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-choice-edge: color-mix(in srgb, var(--anwyn-choice-color) 55%, transparent);
+    --anwyn-choice-error: var(--anwyn-error, #a8452f);
     --anwyn-choice-radius: var(--anwyn-radius, 1em);
 
     @variant anwyn-dark {
-      --anwyn-choice-color: #eae7df;
-      --anwyn-choice-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-choice-quiet: #a19d94;
-      --anwyn-choice-bed: rgb(234 231 223 / 0.09);
-      --anwyn-choice-edge: rgb(234 231 223 / 0.26);
-      --anwyn-choice-error: #e08a72;
+      --anwyn-choice-color: var(--anwyn-color, #ededed);
+      --anwyn-choice-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-choice-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-choice-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-choice-edge: color-mix(in srgb, var(--anwyn-choice-color) 55%, transparent);
+      --anwyn-choice-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -32,7 +32,7 @@
   .anwyn-checkbox,
   .anwyn-radio-cards {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.4;
     color: var(--anwyn-choice-color);
   }
@@ -128,7 +128,7 @@
   inset-block: 0.1875em;
   inset-inline: 0.1875em 1.3125em;
   border-radius: 100vmax;
-  background: #fbfaf6;
+  background: #ffffff;
   box-shadow:
     0 0.06em 0.2em rgb(20 18 15 / 0.3),
     0 0 0 1px rgb(20 18 15 / 0.06);

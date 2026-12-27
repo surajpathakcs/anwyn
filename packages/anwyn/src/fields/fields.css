@@ -18,29 +18,32 @@
 
 @layer base {
   :where(.anwyn-field) {
-    --anwyn-field-color: #262421;
-    --anwyn-field-quiet: #6a665e;
-    --anwyn-field-bed: rgb(38 36 33 / 0.065);
-    --anwyn-field-ground: rgb(255 255 255 / 0.9);
-    --anwyn-field-edge: rgb(38 36 33 / 0.2);
-    --anwyn-field-error: #a8452f;
+    --anwyn-field-color: var(--anwyn-color, #171717);
+    --anwyn-field-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-field-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-field-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-field-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-field-error: var(--anwyn-error, #a8452f);
     --anwyn-field-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-field-color: #eae7df;
-      --anwyn-field-quiet: #a19d94;
-      --anwyn-field-bed: rgb(234 231 223 / 0.09);
-      --anwyn-field-ground: rgb(234 231 223 / 0.05);
-      --anwyn-field-edge: rgb(234 231 223 / 0.2);
-      --anwyn-field-error: #e08a72;
+      --anwyn-field-color: var(--anwyn-color, #ededed);
+      --anwyn-field-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-field-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-field-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-field-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-field-error: var(--anwyn-error, #e08a72);
     }
   }
 }
 @layer base {
   .anwyn-field {
     min-width: 0;
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
     color: var(--anwyn-field-color);
   }
@@ -52,7 +55,7 @@
   background: var(--anwyn-field-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-field-edge),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
 }
 .anwyn-field-box:has(:is(textarea, input):disabled) {
   opacity: 0.5;

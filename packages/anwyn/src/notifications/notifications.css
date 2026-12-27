@@ -11,23 +11,23 @@
 
 @layer base {
   :where(.anwyn-notifications, .anwyn-bell) {
-    --anwyn-notifications-color: #262421;
-    --anwyn-notifications-muted: #66625a;
-    --anwyn-notifications-paper: #fdfcfa;
+    --anwyn-notifications-color: var(--anwyn-color, #171717);
+    --anwyn-notifications-muted: var(--anwyn-quiet, #666666);
+    --anwyn-notifications-paper: var(--anwyn-paper, #ffffff);
     --anwyn-notifications-rule: #2624211c;
     --anwyn-notifications-accent: #3f6b4f;
-    --anwyn-notifications-accent-ink: #fbfaf6;
-    --anwyn-notifications-danger: #a8452f;
+    --anwyn-notifications-accent-ink: #ffffff;
+    --anwyn-notifications-danger: var(--anwyn-error, #a8452f);
     --anwyn-notifications-height: 30em;
 
     @variant anwyn-dark {
-      --anwyn-notifications-color: #eae7df;
-      --anwyn-notifications-muted: #a19d94;
-      --anwyn-notifications-paper: #2a2926;
+      --anwyn-notifications-color: var(--anwyn-color, #ededed);
+      --anwyn-notifications-muted: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-notifications-paper: var(--anwyn-paper, #262626);
       --anwyn-notifications-rule: #eae7df1f;
       --anwyn-notifications-accent: #8fbf9c;
-      --anwyn-notifications-accent-ink: #1b1a17;
-      --anwyn-notifications-danger: #e08a72;
+      --anwyn-notifications-accent-ink: #171717;
+      --anwyn-notifications-danger: var(--anwyn-error, #e08a72);
     }
   }
 }

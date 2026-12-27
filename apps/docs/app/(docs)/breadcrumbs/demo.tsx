@@ -83,7 +83,7 @@ export function BreadcrumbsDemo(): ReactElement {
   return (
     <div className="mt-12">
       <div
-        className="max-w-full rounded-2xl border border-rule p-5 transition-[width] duration-700 ease-out motion-reduce:transition-none sm:p-7"
+        className="max-w-full rounded-2xl border border-edge p-5 transition-[width] duration-700 ease-out motion-reduce:transition-none sm:p-7"
         style={{ width }}
       >
         <Breadcrumbs

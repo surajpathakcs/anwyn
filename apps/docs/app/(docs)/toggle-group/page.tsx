@@ -174,14 +174,14 @@ import "anwyn/toggle-group.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-toggle-color", light: "#262421", dark: "#eae7df", children: "What marks an option." },
-          { name: "--anwyn-toggle-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
-          { name: "--anwyn-toggle-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
-          { name: "--anwyn-toggle-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
+          { name: "--anwyn-toggle-color", light: "#171717", dark: "#ededed", children: "What marks an option." },
+          { name: "--anwyn-toggle-ink", light: "#ffffff", dark: "#171717", children: "Words on the mark." },
+          { name: "--anwyn-toggle-quiet", light: "#666666", dark: "#a1a1a1", children: "Words off it." },
+          { name: "--anwyn-toggle-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
           {
             name: "--anwyn-toggle-edge",
-            light: "#262421 at 16%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 16%",
+            dark: "#ededed at 20%",
             children: "The line around it as a field.",
           },
           { name: "--anwyn-toggle-error", light: "#a8452f", dark: "#e08a72", children: "The edge when it's wrong." },

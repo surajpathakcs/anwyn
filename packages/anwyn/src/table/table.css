@@ -9,19 +9,22 @@
 
 @layer base {
   :where(.anwyn-table) {
-    --anwyn-table-color: #262421;
-    --anwyn-table-ink: #fbfaf6;
-    --anwyn-table-paper: #fbfaf6;
-    --anwyn-table-quiet: #6a665e;
-    --anwyn-table-bed: rgb(38 36 33 / 0.065);
+    /* For what the browser draws itself: checkboxes, lists and scrollbars. */
+    color-scheme: light;
+    --anwyn-table-color: var(--anwyn-color, #171717);
+    --anwyn-table-ink: #ffffff;
+    --anwyn-table-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-table-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-table-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     --anwyn-table-height: 24em;
 
     @variant anwyn-dark {
-      --anwyn-table-color: #eae7df;
-      --anwyn-table-ink: #1b1a17;
-      --anwyn-table-paper: #1b1a17;
-      --anwyn-table-quiet: #a19d94;
-      --anwyn-table-bed: rgb(234 231 223 / 0.09);
+      color-scheme: dark;
+      --anwyn-table-color: var(--anwyn-color, #ededed);
+      --anwyn-table-ink: #171717;
+      --anwyn-table-paper: var(--anwyn-paper, #171717);
+      --anwyn-table-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-table-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
     }
   }
 }
@@ -30,7 +33,7 @@
     min-width: 0;
     width: 100%;
     color: var(--anwyn-table-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 

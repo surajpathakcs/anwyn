@@ -28,7 +28,7 @@ export default function AccountPage() {
           height={1080}
           sizes="(min-width: 1024px) 52rem, 100vw"
           priority
-          className="rounded-xl border border-rule transition-colors group-hover:border-foreground/25"
+          className="rounded-xl border border-edge transition-colors group-hover:border-foreground/25"
         />
         <span className={`mt-4 inline-block ${link}`}>Try it from the start</span>
       </Link>

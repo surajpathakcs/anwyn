@@ -6,8 +6,8 @@
  */
 @layer base {
   .anwyn-button {
-    --anwyn-button-color: #262421;
-    --anwyn-button-ink: var(--anwyn-brand-ink, #fbfaf6);
+    --anwyn-button-color: var(--anwyn-color, #171717);
+    --anwyn-button-ink: var(--anwyn-brand-ink, #ffffff);
     --anwyn-button-height: 2.75em;
     --anwyn-button-pad: 1.2em;
     --anwyn-button-ring: var(--anwyn-button-color);
@@ -28,12 +28,12 @@
     text-decoration: none;
 
     border-radius: var(--anwyn-radius, 0.72em);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     font-weight: 500;
 
     @variant anwyn-dark {
-      --anwyn-button-color: #eae7df;
-      --anwyn-button-ink: var(--anwyn-brand-ink, #1b1a17);
+      --anwyn-button-color: var(--anwyn-color, #ededed);
+      --anwyn-button-ink: var(--anwyn-brand-ink, #171717);
       --anwyn-button-glint: rgb(255 255 255 / 0.95);
       --anwyn-button-top: 35%;
       --anwyn-button-under: 23%;

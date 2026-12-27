@@ -18,33 +18,36 @@
 
 @layer base {
   :where(.anwyn-tag) {
-    --anwyn-tag-color: #262421;
-    --anwyn-tag-quiet: #6a665e;
-    --anwyn-tag-bed: rgb(38 36 33 / 0.065);
-    --anwyn-tag-ground: rgb(255 255 255 / 0.9);
-    --anwyn-tag-fill: rgb(38 36 33 / 0.1);
-    --anwyn-tag-edge: rgb(38 36 33 / 0.2);
-    --anwyn-tag-paper: #fbfaf6;
-    --anwyn-tag-error: #a8452f;
+    --anwyn-tag-color: var(--anwyn-color, #171717);
+    --anwyn-tag-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-tag-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-tag-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-tag-fill: rgb(23 23 23 / 0.1);
+    --anwyn-tag-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-tag-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-tag-error: var(--anwyn-error, #a8452f);
     --anwyn-tag-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-tag-color: #eae7df;
-      --anwyn-tag-quiet: #a19d94;
-      --anwyn-tag-bed: rgb(234 231 223 / 0.09);
-      --anwyn-tag-ground: rgb(234 231 223 / 0.05);
-      --anwyn-tag-fill: rgb(234 231 223 / 0.14);
-      --anwyn-tag-edge: rgb(234 231 223 / 0.2);
-      --anwyn-tag-paper: #262421;
-      --anwyn-tag-error: #e08a72;
+      --anwyn-tag-color: var(--anwyn-color, #ededed);
+      --anwyn-tag-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-tag-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-tag-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-tag-fill: rgb(255 255 255 / 0.14);
+      --anwyn-tag-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-tag-paper: var(--anwyn-paper, #171717);
+      --anwyn-tag-error: var(--anwyn-error, #e08a72);
     }
   }
 }
 @layer base {
   .anwyn-tag {
     min-width: 0;
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
     color: var(--anwyn-tag-color);
   }
@@ -65,7 +68,7 @@
   background: var(--anwyn-tag-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-tag-edge),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
   cursor: text;
 }
 .anwyn-tag-box:has(input:disabled) {

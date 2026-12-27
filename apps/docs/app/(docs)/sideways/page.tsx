@@ -92,11 +92,11 @@ import "anwyn/sideways.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-sideways-color", light: "#262421", dark: "#eae7df", children: "Words, hairline and ring." },
+          { name: "--anwyn-sideways-color", light: "#171717", dark: "#ededed", children: "Words, hairline and ring." },
           {
             name: "--anwyn-sideways-line",
-            light: "#262421 at 14%",
-            dark: "#eae7df at 18%",
+            light: "#171717 at 14%",
+            dark: "#ededed at 18%",
             children: "The hairline not yet filled.",
           },
           { name: "--anwyn-sideways-gap", light: "1.5rem", dark: "1.5rem", children: "Between stops. The gap prop." },

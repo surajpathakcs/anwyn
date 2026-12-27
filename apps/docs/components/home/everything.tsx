@@ -37,7 +37,7 @@ export function Everything() {
       {/* The names say it all already, so this is only for the eyes. */}
       <div aria-hidden="true" className="max-lg:hidden">
         <div className="sticky top-28">
-          <PiecePicture key={at} slug={at} sizes="480px" />
+          <PiecePicture key={at} slug={at} sizes="480px" className="rounded-[1.25rem] border border-edge" />
           <p className="mt-5 text-xl font-medium tracking-tight">{name}</p>
           <p className="mt-1 leading-7 text-pretty text-muted">{blurb}</p>
         </div>

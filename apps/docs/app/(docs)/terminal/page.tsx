@@ -10,8 +10,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Terminal">
-        A command that types itself, on paper by day and on slate by night. Press it to see the rest at once, and copy
-        only what is to be typed.
+        A command that types itself, light by day and dark by night. Press it to see the rest at once, and copy only
+        what is to be typed.
       </DocHeader>
 
       <HouseDemo />
@@ -103,9 +103,9 @@ import "anwyn/terminal.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-terminal-ground", light: "#f8f4ea", dark: "#2b3032", children: <>Paper, and slate.</> },
-          { name: "--anwyn-terminal-color", light: "#2b2822", dark: "#ecebe4", children: <>What is typed.</> },
-          { name: "--anwyn-terminal-quiet", light: "#6b6557", dark: "#a9b0ae", children: <>What is printed.</> },
+          { name: "--anwyn-terminal-ground", light: "#ffffff", dark: "#1e1e1e", children: <>Paper, and slate.</> },
+          { name: "--anwyn-terminal-color", light: "#171717", dark: "#ededed", children: <>What is typed.</> },
+          { name: "--anwyn-terminal-quiet", light: "#666666", dark: "#a1a1a1", children: <>What is printed.</> },
           {
             name: "--anwyn-terminal-accent",
             light: "#5a6d31",

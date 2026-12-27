@@ -2,15 +2,15 @@
 
 @layer base {
   :where(.anwyn-sideways) {
-    --anwyn-sideways-color: #262421;
-    --anwyn-sideways-line: rgb(38 36 33 / 0.14);
+    --anwyn-sideways-color: var(--anwyn-color, #171717);
+    --anwyn-sideways-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
     --anwyn-sideways-gap: 1.5rem;
     --anwyn-sideways-pad: max(1.5rem, (100vw - 72rem) / 2);
     --dir: 1;
 
     @variant anwyn-dark {
-      --anwyn-sideways-color: #eae7df;
-      --anwyn-sideways-line: rgb(234 231 223 / 0.18);
+      --anwyn-sideways-color: var(--anwyn-color, #ededed);
+      --anwyn-sideways-line: rgb(255 255 255 / 0.18);
     }
   }
   :where(.anwyn-sideways:dir(rtl)) {

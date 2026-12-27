@@ -2,22 +2,25 @@
 
 @layer base {
   :where(.anwyn-sheet-import) {
-    --anwyn-sheet-import-color: #262421;
-    --anwyn-sheet-import-quiet: #6a665e;
-    --anwyn-sheet-import-paper: #fbfaf6;
-    --anwyn-sheet-import-ground: rgb(255 255 255 / 0.9);
-    --anwyn-sheet-import-line: rgb(38 36 33 / 0.14);
-    --anwyn-sheet-import-bed: rgb(38 36 33 / 0.055);
+    /* For what the browser draws itself: checkboxes, lists and scrollbars. */
+    color-scheme: light;
+    --anwyn-sheet-import-color: var(--anwyn-color, #171717);
+    --anwyn-sheet-import-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-sheet-import-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-sheet-import-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-sheet-import-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
+    --anwyn-sheet-import-bed: var(--anwyn-bed, rgb(23 23 23 / 0.055));
     --anwyn-sheet-import-wrong: #a03f29;
     --anwyn-sheet-import-wrong-bed: rgb(168 69 47 / 0.09);
 
     @variant anwyn-dark {
-      --anwyn-sheet-import-color: #eae7df;
-      --anwyn-sheet-import-quiet: #a19d94;
-      --anwyn-sheet-import-paper: #1b1a17;
-      --anwyn-sheet-import-ground: rgb(234 231 223 / 0.05);
-      --anwyn-sheet-import-line: rgb(234 231 223 / 0.17);
-      --anwyn-sheet-import-bed: rgb(234 231 223 / 0.08);
+      color-scheme: dark;
+      --anwyn-sheet-import-color: var(--anwyn-color, #ededed);
+      --anwyn-sheet-import-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-sheet-import-paper: var(--anwyn-paper, #171717);
+      --anwyn-sheet-import-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-sheet-import-line: rgb(255 255 255 / 0.17);
+      --anwyn-sheet-import-bed: var(--anwyn-bed, rgb(255 255 255 / 0.08));
       --anwyn-sheet-import-wrong: #eb9d86;
       --anwyn-sheet-import-wrong-bed: rgb(224 138 114 / 0.14);
     }
@@ -26,7 +29,7 @@
     min-width: 0;
     width: 100%;
     color: var(--anwyn-sheet-import-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.4;
   }
 }
@@ -74,7 +77,7 @@
   background: var(--anwyn-sheet-import-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-sheet-import-line),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
   text-align: center;
   cursor: pointer;
   transition: background-color 200ms ease;
@@ -181,7 +184,7 @@
   background: var(--anwyn-sheet-import-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-sheet-import-line),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
   list-style: none;
 }
 .anwyn-sheet-import-matches > li {

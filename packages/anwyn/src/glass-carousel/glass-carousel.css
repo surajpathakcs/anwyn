@@ -5,12 +5,12 @@
     --anwyn-glass-height: clamp(17rem, 34vw, 30rem);
     --anwyn-glass-gap: 1rem;
     --anwyn-glass-radius: 0.75rem;
-    --anwyn-glass-color: #262421;
-    --anwyn-glass-bed: rgb(38 36 33 / 0.065);
+    --anwyn-glass-color: var(--anwyn-color, #171717);
+    --anwyn-glass-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
 
     @variant anwyn-dark {
-      --anwyn-glass-color: #eae7df;
-      --anwyn-glass-bed: rgb(234 231 223 / 0.09);
+      --anwyn-glass-color: var(--anwyn-color, #ededed);
+      --anwyn-glass-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
     }
   }
   .anwyn-glass {

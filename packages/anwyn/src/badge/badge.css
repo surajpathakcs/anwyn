@@ -2,16 +2,16 @@
 
 @layer base {
   :where(.anwyn-badge) {
-    --anwyn-badge-color: #57534a;
-    --anwyn-badge-ink: #fbfaf6;
-    --anwyn-badge-bed: rgb(38 36 33 / 0.075);
-    --anwyn-badge-line: rgb(38 36 33 / 0.24);
+    --anwyn-badge-color: #525252;
+    --anwyn-badge-ink: #ffffff;
+    --anwyn-badge-bed: var(--anwyn-bed, rgb(23 23 23 / 0.075));
+    --anwyn-badge-line: rgb(23 23 23 / 0.24);
 
     @variant anwyn-dark {
-      --anwyn-badge-color: #cfcabe;
-      --anwyn-badge-ink: #1b1a17;
-      --anwyn-badge-bed: rgb(234 231 223 / 0.11);
-      --anwyn-badge-line: rgb(234 231 223 / 0.28);
+      --anwyn-badge-color: #cfcfcf;
+      --anwyn-badge-ink: #171717;
+      --anwyn-badge-bed: var(--anwyn-bed, rgb(255 255 255 / 0.11));
+      --anwyn-badge-line: rgb(255 255 255 / 0.28);
     }
   }
   :where(.anwyn-badge[data-anwyn-tone="good"]) {

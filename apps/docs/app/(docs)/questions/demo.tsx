@@ -43,7 +43,7 @@ const items: Question[] = [
 export function QuestionsDemo() {
   const [round, setRound] = useState(0);
   return (
-    <div className="mt-12 rounded-3xl border border-rule p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
+    <div className="mt-12 panel p-5 sm:p-9 [&>*]:mx-auto [&>*]:max-w-md">
       <div className="min-h-[27rem]">
         <Questions
           key={round}
@@ -55,6 +55,7 @@ export function QuestionsDemo() {
       </div>
       <button
         type="button"
+        data-page-only=""
         onClick={() => setRound(round + 1)}
         className="mt-3 block min-h-11 w-full cursor-pointer text-start text-sm text-muted underline-offset-4 hover:underline"
       >

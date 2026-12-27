@@ -36,7 +36,7 @@ npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
 - **It works with your backend.** Forms and tables take plain functions, so any API, validation or database will do.
 - **No dependencies.** It brings no other package, and only what you import reaches your visitors.
 - **For everyone.** Components work by keyboard, have names for screen readers, and keep still for people who ask for less motion.
-- **It looks like yours.** Three lines set your colour and corners everywhere. Tailwind classes work too.
+- **It looks like yours.** Three lines set your colour and corners everywhere, and a few more the greys, text size and paper. Tailwind classes work too.
 
 ```css
 :root {

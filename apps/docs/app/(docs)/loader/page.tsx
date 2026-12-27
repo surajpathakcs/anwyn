@@ -74,7 +74,7 @@ import "anwyn/loader.css";
             dark: "currentColor",
             children: "The mark. A leaf is green.",
           },
-          { name: "--anwyn-loader-muted", light: "#67635a", dark: "#a7a296", children: "The words." },
+          { name: "--anwyn-loader-muted", light: "#666666", dark: "#a1a1a1", children: "The words." },
           { name: "--anwyn-loader-size", light: "32px", dark: "32px", children: "As the size prop." },
           { name: "--anwyn-loader-time", light: "1.4s", dark: "1.4s", children: "One round. A leaf takes 1.8s." },
         ]}

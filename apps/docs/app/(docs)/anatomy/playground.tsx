@@ -24,7 +24,7 @@ const spec: PlaygroundSpec<typeof controls> = {
   render: ({ outlines, ...values }, style) => (
     <div className="px-4 pb-10">
       <Anatomy {...values} depth={outlines ? 1 : 0} name="card" style={style}>
-        <article className="mx-auto mt-16 flex w-full max-w-[18rem] flex-col gap-4 rounded-xl border border-rule bg-background p-5">
+        <article className="mx-auto mt-16 flex w-full max-w-[18rem] flex-col gap-4 rounded-xl border border-edge bg-background p-5">
           {/* eslint-disable-next-line @next/next/no-img-element -- a fixed sample photo; the page measures the element, not the loader */}
           <img
             src="/samples/p1050.jpg"

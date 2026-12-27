@@ -79,8 +79,8 @@ import "anwyn/stack.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-stack-ground", light: "#f1eee7", dark: "#262421", children: "Behind a card's content." },
-          { name: "--anwyn-stack-color", light: "#262421", dark: "#eae7df", children: "Its words." },
+          { name: "--anwyn-stack-ground", light: "#f1eee7", dark: "#171717", children: "Behind a card's content." },
+          { name: "--anwyn-stack-color", light: "#171717", dark: "#ededed", children: "Its words." },
           { name: "--anwyn-stack-radius", light: "1.5rem", dark: "1.5rem", children: "The corners." },
           { name: "--anwyn-stack-dim", light: "0.07", dark: "0.16", children: "How much darker at each card." },
           { name: "--anwyn-stack-rest", light: "30svh", dark: "30svh", children: "Scrolling the last card rests for." },

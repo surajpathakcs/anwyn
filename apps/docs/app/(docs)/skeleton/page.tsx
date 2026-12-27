@@ -82,7 +82,7 @@ import "anwyn/skeleton.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-skeleton-bar", light: "#262421 at 9%", dark: "#eae7df at 12%", children: "The bars." },
+          { name: "--anwyn-skeleton-bar", light: "#171717 at 9%", dark: "#ededed at 12%", children: "The bars." },
           { name: "--anwyn-skeleton-light", light: "white at 50%", dark: "white at 7%", children: "What passes over." },
         ]}
       />

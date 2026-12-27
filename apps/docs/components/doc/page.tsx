@@ -50,7 +50,7 @@ export function DocHeader({ name, children }: { name: string; children: ReactNod
       </p>
       <h1 className="mt-2 text-4xl font-medium tracking-tight">{name}</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">{children}</p>
-      <dl className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-rule py-4 text-sm">
+      <dl className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
         <Fact name="Size">
           <Link href="/quality#size" className="underline decoration-rule underline-offset-4 hover:decoration-current">
             {kB(size)}

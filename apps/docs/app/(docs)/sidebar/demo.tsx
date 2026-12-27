@@ -57,7 +57,7 @@ export function SidebarDemo() {
 
   return (
     // The frame is the container the drawer's rule measures, and what it stays within.
-    <div className="@container relative mt-12 flex h-[34rem] overflow-hidden rounded-3xl border border-rule bg-background">
+    <div className="@container relative mt-12 panel flex h-[34rem] overflow-hidden">
       <Sidebar
         data-anwyn-contained=""
         label="Back office"
@@ -78,7 +78,7 @@ export function SidebarDemo() {
       <div className="min-w-0 flex-1 p-5">
         <button
           type="button"
-          className="hidden min-h-10 rounded-full border border-rule px-4 @3xl:inline-block"
+          className="hidden min-h-10 rounded-full border border-edge px-4 @3xl:inline-block"
           aria-pressed={folded}
           onClick={() => setFolded(!folded)}
         >

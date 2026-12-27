@@ -2,20 +2,20 @@
 
 @layer base {
   :where(.anwyn-activity) {
-    --anwyn-activity-color: #262421;
-    --anwyn-activity-ink: #fbfaf6;
-    --anwyn-activity-quiet: #6a665e;
-    --anwyn-activity-bed: rgb(38 36 33 / 0.065);
+    --anwyn-activity-color: var(--anwyn-color, #171717);
+    --anwyn-activity-ink: #ffffff;
+    --anwyn-activity-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-activity-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     --anwyn-activity-shade-1: #cfd8c8;
     --anwyn-activity-shade-2: #a3b79c;
     --anwyn-activity-shade-3: #6f8f6e;
     --anwyn-activity-shade-4: #3f6b4f;
 
     @variant anwyn-dark {
-      --anwyn-activity-color: #eae7df;
-      --anwyn-activity-ink: #1b1a17;
-      --anwyn-activity-quiet: #a19d94;
-      --anwyn-activity-bed: rgb(234 231 223 / 0.09);
+      --anwyn-activity-color: var(--anwyn-color, #ededed);
+      --anwyn-activity-ink: #171717;
+      --anwyn-activity-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-activity-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
       --anwyn-activity-shade-1: #2b3a2f;
       --anwyn-activity-shade-2: #3f5a46;
       --anwyn-activity-shade-3: #5f8568;

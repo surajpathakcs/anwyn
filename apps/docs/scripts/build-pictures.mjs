@@ -103,9 +103,10 @@ async function photograph(slug) {
         body :has(main) { display: block !important; max-width: none !important }
         * { scrollbar-width: none !important; caret-color: transparent !important }
         ::backdrop { background: none !important; backdrop-filter: none !important }
+        [data-pictured]:is(.panel, .border) { background: none !important; border-color: transparent !important; box-shadow: none !important }
         main { visibility: hidden }
         [data-pictured] { visibility: visible }
-        ${whole ? "" : `main { width: ${wide + 48}px !important; max-width: none !important; margin-inline: auto !important; padding-bottom: 1000px !important }`}
+        ${whole ? "" : `main { width: ${wide + 48}px !important; max-width: none !important; margin-inline: auto !important; padding-block: 400px 1000px !important }`}
         ${bare ? "[data-pictured] { background: none !important; border-color: transparent !important }" : ""}
         ${css}`,
     });

@@ -22,7 +22,7 @@ export function InstallLine() {
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(() => setCopied(false), 1600);
       }}
-      className="flex min-h-12 cursor-pointer items-center gap-6 rounded-(--anwyn-radius,100vmax) border border-rule px-6 font-mono text-[0.9375rem] transition-colors hover:border-foreground/30"
+      className="flex min-h-12 cursor-pointer items-center gap-6 rounded-(--anwyn-radius,100vmax) border border-edge px-6 font-mono text-[0.9375rem] transition-colors hover:border-foreground/30"
     >
       {command}
       <span aria-live="polite" className="w-14 text-right font-sans text-sm text-muted">

@@ -54,7 +54,7 @@ export function HeadlineDemo() {
         <button
           type="button"
           onClick={() => setRound(round + 1)}
-          className="min-h-11 rounded-full border border-rule px-5"
+          className="min-h-11 rounded-full border border-edge px-5"
         >
           Play again
         </button>

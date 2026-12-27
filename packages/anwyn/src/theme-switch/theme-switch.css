@@ -28,7 +28,7 @@
 @layer base {
   .anwyn-theme {
     position: relative;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
   }
 }
 

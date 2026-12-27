@@ -9,22 +9,22 @@
 
 @layer base {
   :where(.anwyn-trace) {
-    --anwyn-trace-color: #262421;
-    --anwyn-trace-quiet: #6a665e;
-    --anwyn-trace-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-trace-bed: rgb(38 36 33 / 0.065);
-    --anwyn-trace-edge: rgb(38 36 33 / 0.16);
+    --anwyn-trace-color: var(--anwyn-color, #171717);
+    --anwyn-trace-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-trace-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-trace-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-trace-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
     --anwyn-trace-accent: #587050;
-    --anwyn-trace-error: #a8452f;
+    --anwyn-trace-error: var(--anwyn-error, #a8452f);
 
     @variant anwyn-dark {
-      --anwyn-trace-color: #eae7df;
-      --anwyn-trace-quiet: #a19d94;
-      --anwyn-trace-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-trace-bed: rgb(234 231 223 / 0.09);
-      --anwyn-trace-edge: rgb(234 231 223 / 0.2);
+      --anwyn-trace-color: var(--anwyn-color, #ededed);
+      --anwyn-trace-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-trace-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-trace-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-trace-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
       --anwyn-trace-accent: #9fb993;
-      --anwyn-trace-error: #e08a72;
+      --anwyn-trace-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -33,7 +33,7 @@
     /* One width of its own, so the words in it never push it wider. */
     width: 36em;
     max-width: 100%;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.5;
     color: var(--anwyn-trace-color);
   }

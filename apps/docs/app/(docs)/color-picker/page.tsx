@@ -39,7 +39,7 @@ import "anwyn/color-picker.css";
 
 <ColorPicker
   label="Colour of the door"
-  against="#fbfaf6"
+  against="#ffffff"
   swatches={[
     { color: "#7a5a7e", label: "Heather" },
     { color: "#4c6a4e", label: "Moss" },
@@ -147,11 +147,11 @@ import "anwyn/color-picker.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-color-ink", light: "#262421", dark: "#eae7df", children: "Words and focus outlines." },
-          { name: "--anwyn-color-quiet", light: "#6a665e", dark: "#a19d94", children: "Quieter words." },
-          { name: "--anwyn-color-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The field." },
-          { name: "--anwyn-color-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Its hairline." },
-          { name: "--anwyn-color-paper", light: "#fdfcfa", dark: "#2a2926", children: "The picker beside a field." },
+          { name: "--anwyn-color-ink", light: "#171717", dark: "#ededed", children: "Words and focus outlines." },
+          { name: "--anwyn-color-quiet", light: "#666666", dark: "#a1a1a1", children: "Quieter words." },
+          { name: "--anwyn-color-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The field." },
+          { name: "--anwyn-color-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "Its hairline." },
+          { name: "--anwyn-color-paper", light: "#ffffff", dark: "#262626", children: "The picker beside a field." },
           { name: "--anwyn-color-error", light: "#a8452f", dark: "#e08a72", children: "Errors, and low contrast." },
           { name: "--anwyn-color-success", light: "#3f6b4f", dark: "#8fbf9c", children: "Contrast that passes." },
           { name: "--anwyn-color-radius", light: "0.875em", dark: "0.875em", children: "Corners." },

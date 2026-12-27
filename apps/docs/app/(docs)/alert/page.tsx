@@ -124,8 +124,8 @@ import "anwyn/alert.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-alert-color", light: "#262421", dark: "#eae7df", children: "The title." },
-          { name: "--anwyn-alert-quiet", light: "#57534a", dark: "#b9b4a9", children: "The text under it." },
+          { name: "--anwyn-alert-color", light: "#171717", dark: "#ededed", children: "The title." },
+          { name: "--anwyn-alert-quiet", light: "#525252", dark: "#b5b5b5", children: "The text under it." },
           { name: "--anwyn-alert-mark", light: "by tone", dark: "by tone", children: "The icon and the action." },
           { name: "--anwyn-alert-ground", light: "by tone", dark: "by tone", children: "What it's written on." },
           { name: "--anwyn-alert-line", light: "by tone", dark: "by tone", children: "Its edge." },

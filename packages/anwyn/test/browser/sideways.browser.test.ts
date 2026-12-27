@@ -78,7 +78,7 @@ describe("sideways in a real browser", () => {
 
   it("dark picks the dark colour", async () => {
     const page = await open({ dark: true });
-    assert.equal(await page.locator(root).evaluate((el) => getComputedStyle(el).color), "rgb(234, 231, 223)");
+    assert.equal(await page.locator(root).evaluate((el) => getComputedStyle(el).color), "rgb(237, 237, 237)");
     await page.close();
   });
 });

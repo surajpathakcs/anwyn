@@ -12,7 +12,7 @@ export function StayDemo() {
   const mean = given === null ? 4.3 : (4.3 * 41 + given) / 42;
   const count = given === null ? 41 : 42;
   return (
-    <div className="mt-12 grid gap-10 rounded-3xl border border-rule p-6 sm:grid-cols-[1fr_auto] sm:items-end sm:p-9">
+    <div className="mt-12 panel grid gap-10 p-6 sm:grid-cols-[1fr_auto] sm:items-end sm:p-9">
       <Rating
         label="How was your stay?"
         words={words}

@@ -15,7 +15,7 @@
   overflow: visible;
   background: var(--anwyn-editor-paper);
   color: var(--anwyn-editor-color);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.4;
   box-shadow:
     0 0 0 1px var(--anwyn-editor-edge),
@@ -57,7 +57,7 @@
   color: inherit;
   /* Any smaller, and iPhones zoom in on the field. */
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--anwyn-size, 1rem);
 }
 .anwyn-editor-link > input::placeholder {
   color: var(--anwyn-editor-quiet);

@@ -18,7 +18,7 @@ export function SectionGallery({ sections }: { sections: readonly Section[] }) {
               width={1280}
               height={860}
               sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
-              className="rounded-xl border border-rule transition-colors group-hover:border-foreground/25"
+              className="rounded-xl border border-edge transition-colors group-hover:border-foreground/25"
             />
             <span className="mt-3 block font-medium">{name}</span>
             <span className="mt-1 block text-sm leading-6 text-muted">{blurb}</span>

@@ -9,22 +9,22 @@
 
 @layer base {
   :where(.anwyn-book) {
-    --anwyn-book-color: #262421;
-    --anwyn-book-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-book-quiet: #6a665e;
-    --anwyn-book-bed: rgb(38 36 33 / 0.065);
-    --anwyn-book-deep: rgb(38 36 33 / 0.13);
-    --anwyn-book-error: #a8452f;
-    --anwyn-book-success: #3f6b4f;
+    --anwyn-book-color: var(--anwyn-color, #171717);
+    --anwyn-book-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-book-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-book-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-book-deep: rgb(23 23 23 / 0.13);
+    --anwyn-book-error: var(--anwyn-error, #a8452f);
+    --anwyn-book-success: var(--anwyn-success, #3f6b4f);
 
     @variant anwyn-dark {
-      --anwyn-book-color: #eae7df;
-      --anwyn-book-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-book-quiet: #a19d94;
-      --anwyn-book-bed: rgb(234 231 223 / 0.09);
-      --anwyn-book-deep: rgb(234 231 223 / 0.17);
-      --anwyn-book-error: #e08a72;
-      --anwyn-book-success: #8fbf9c;
+      --anwyn-book-color: var(--anwyn-color, #ededed);
+      --anwyn-book-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-book-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-book-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-book-deep: rgb(255 255 255 / 0.17);
+      --anwyn-book-error: var(--anwyn-error, #e08a72);
+      --anwyn-book-success: var(--anwyn-success, #8fbf9c);
     }
   }
 }

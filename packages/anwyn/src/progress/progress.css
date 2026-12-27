@@ -2,20 +2,20 @@
 
 @layer base {
   :where(.anwyn-progress, .anwyn-steps) {
-    --anwyn-progress-color: #262421;
-    --anwyn-progress-quiet: #6a665e;
-    --anwyn-progress-bed: rgb(38 36 33 / 0.065);
+    --anwyn-progress-color: var(--anwyn-color, #171717);
+    --anwyn-progress-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-progress-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     --anwyn-progress-light: rgb(255 255 255 / 0.3);
-    --anwyn-progress-good: #3f6b4f;
-    --anwyn-progress-error: #a8452f;
+    --anwyn-progress-good: var(--anwyn-success, #3f6b4f);
+    --anwyn-progress-error: var(--anwyn-error, #a8452f);
 
     @variant anwyn-dark {
-      --anwyn-progress-color: #eae7df;
-      --anwyn-progress-quiet: #a19d94;
-      --anwyn-progress-bed: rgb(234 231 223 / 0.09);
+      --anwyn-progress-color: var(--anwyn-color, #ededed);
+      --anwyn-progress-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-progress-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
       --anwyn-progress-light: rgb(255 255 255 / 0.7);
-      --anwyn-progress-good: #8fbf9c;
-      --anwyn-progress-error: #e08a72;
+      --anwyn-progress-good: var(--anwyn-success, #8fbf9c);
+      --anwyn-progress-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -25,7 +25,7 @@
     margin: 0;
     width: 100%;
     color: var(--anwyn-progress-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.5;
     text-align: start;
   }

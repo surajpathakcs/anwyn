@@ -177,12 +177,12 @@ import "anwyn/date-picker.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-date-color", light: "#262421", dark: "#eae7df", children: "Words and the mark." },
-          { name: "--anwyn-date-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
-          { name: "--anwyn-date-quiet", light: "#6a665e", dark: "#a19d94", children: "Weekdays, notes, taken days." },
-          { name: "--anwyn-date-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and band." },
-          { name: "--anwyn-date-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Outlines." },
-          { name: "--anwyn-date-paper", light: "#fdfcfa", dark: "#2a2926", children: "What the calendar opens on." },
+          { name: "--anwyn-date-color", light: "#171717", dark: "#ededed", children: "Words and the mark." },
+          { name: "--anwyn-date-ink", light: "#ffffff", dark: "#171717", children: "Words on the mark." },
+          { name: "--anwyn-date-quiet", light: "#666666", dark: "#a1a1a1", children: "Weekdays, notes, taken days." },
+          { name: "--anwyn-date-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Field and band." },
+          { name: "--anwyn-date-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "Outlines." },
+          { name: "--anwyn-date-paper", light: "#ffffff", dark: "#262626", children: "What the calendar opens on." },
           { name: "--anwyn-date-error", light: "#a8452f", dark: "#e08a72", children: "What is wrong." },
           { name: "--anwyn-date-radius", light: "0.875em", dark: "0.875em", children: "Corners." },
           { name: "--anwyn-date-cell", light: "2.75em", dark: "2.75em", children: "The width of a day." },

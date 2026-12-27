@@ -15,7 +15,7 @@ function Opener({ onClick, children }: { onClick: () => void; children: ReactNod
     <button
       type="button"
       onClick={onClick}
-      className="h-12 cursor-pointer rounded-full bg-[#fdfcfa] px-6 font-medium text-[#1f1e1b] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+      className="h-12 cursor-pointer rounded-full bg-[#ffffff] px-6 font-medium text-[#1e1e1e] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
     >
       {children}
     </button>

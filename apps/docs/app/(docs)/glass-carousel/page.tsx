@@ -137,14 +137,14 @@ import "anwyn/glass-carousel.css";
           { name: "--anwyn-glass-radius", light: "0.75rem", dark: "0.75rem", children: "Their corners." },
           {
             name: "--anwyn-glass-color",
-            light: "#262421",
-            dark: "#eae7df",
+            light: "#171717",
+            dark: "#ededed",
             children: "The name, the arrows and the focus ring.",
           },
           {
             name: "--anwyn-glass-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind the arrows, and a picture that hasn't loaded.",
           },
         ]}

@@ -107,13 +107,13 @@ import "anwyn/sidebar.css";
         rows={[
           { name: "--anwyn-sidebar-width", light: "16em", dark: "16em", children: "The open column." },
           { name: "--anwyn-sidebar-height", light: "100dvh", dark: "100dvh", children: "Its height in the window." },
-          { name: "--anwyn-sidebar-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-sidebar-quiet", light: "#6a665e", dark: "#a19d94", children: "Items at rest." },
-          { name: "--anwyn-sidebar-ground", light: "#f6f4ee", dark: "#1f1e1b", children: "The column." },
-          { name: "--anwyn-sidebar-card", light: "#fefdfa", dark: "#2a2925", children: "The card." },
-          { name: "--anwyn-sidebar-bed", light: "#262421 at 8.5%", dark: "#eae7df at 11%", children: "Current item." },
-          { name: "--anwyn-sidebar-hover", light: "#262421 at 4.5%", dark: "#eae7df at 6%", children: "Under mouse." },
-          { name: "--anwyn-sidebar-line", light: "#262421 at 13%", dark: "#eae7df at 15%", children: "Hairlines." },
+          { name: "--anwyn-sidebar-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-sidebar-quiet", light: "#666666", dark: "#a1a1a1", children: "Items at rest." },
+          { name: "--anwyn-sidebar-ground", light: "#f6f6f6", dark: "#1e1e1e", children: "The column." },
+          { name: "--anwyn-sidebar-card", light: "#ffffff", dark: "#262626", children: "The card." },
+          { name: "--anwyn-sidebar-bed", light: "#171717 at 8.5%", dark: "#ededed at 11%", children: "Current item." },
+          { name: "--anwyn-sidebar-hover", light: "#171717 at 4.5%", dark: "#ededed at 6%", children: "Under mouse." },
+          { name: "--anwyn-sidebar-line", light: "#171717 at 13%", dark: "#ededed at 15%", children: "Hairlines." },
           { name: "--anwyn-sidebar-scrim", light: "#14120f at 40%", dark: "#000000 at 55%", children: "Behind it." },
         ]}
       />

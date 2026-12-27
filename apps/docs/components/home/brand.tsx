@@ -20,7 +20,7 @@ import { brandOf, cssOf, hueColour, inkOn, paint, type Brand as Look } from "./b
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const used = [12, 15, 14, 19, 23, 21, 26, 24, 31, 34, 33, 41];
 const data = months.map((month, i) => ({ month, used: used[i] }));
-const card = "min-w-0 rounded-[calc(var(--anwyn-radius,0.875rem)*1.5)] bg-background p-6 sm:p-8";
+const card = "min-w-0 rounded-[calc(var(--anwyn-radius,0.875rem)*1.5)] bg-raised p-6 sm:p-8";
 
 /** One colour and one corner size, set by hand, for everything on this page. */
 export function Brand() {
@@ -40,7 +40,7 @@ export function Brand() {
   };
 
   return (
-    <div className="grid gap-4 rounded-[2rem] bg-foreground/[0.045] p-3 sm:gap-6 sm:p-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
+    <div className="grid gap-3 rounded-[2rem] bg-code p-3 sm:gap-4 sm:p-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <div className={`${card} flex flex-col gap-7`}>
         <div>
           <label htmlFor="home-hue" className="font-medium">
@@ -97,7 +97,7 @@ export function Brand() {
         </div>
       </div>
 
-      <div className="grid min-w-0 gap-4 sm:gap-6">
+      <div className="grid min-w-0 gap-3 sm:gap-4">
         <div className={`${card} grid gap-7`}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h3 className="text-2xl font-medium tracking-[-0.02em]">Your plan</h3>

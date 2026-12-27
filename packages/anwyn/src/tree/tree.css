@@ -2,21 +2,21 @@
 
 @layer base {
   :where(.anwyn-tree) {
-    --anwyn-tree-color: #262421;
-    --anwyn-tree-quiet: #6a665e;
-    --anwyn-tree-bed: rgb(38 36 33 / 0.085);
-    --anwyn-tree-hover: rgb(38 36 33 / 0.045);
-    --anwyn-tree-line: rgb(38 36 33 / 0.14);
+    --anwyn-tree-color: var(--anwyn-color, #171717);
+    --anwyn-tree-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-tree-bed: var(--anwyn-bed, rgb(23 23 23 / 0.085));
+    --anwyn-tree-hover: var(--anwyn-bed, rgb(23 23 23 / 0.045));
+    --anwyn-tree-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
     --anwyn-tree-row: 2em;
     /* Shrinks in a narrow place, so that deep trees still fit. */
     --anwyn-tree-indent: clamp(0.6em, 4cqi, 1.25em);
 
     @variant anwyn-dark {
-      --anwyn-tree-color: #eae7df;
-      --anwyn-tree-quiet: #a19d94;
-      --anwyn-tree-bed: rgb(234 231 223 / 0.11);
-      --anwyn-tree-hover: rgb(234 231 223 / 0.06);
-      --anwyn-tree-line: rgb(234 231 223 / 0.16);
+      --anwyn-tree-color: var(--anwyn-color, #ededed);
+      --anwyn-tree-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-tree-bed: var(--anwyn-bed, rgb(255 255 255 / 0.11));
+      --anwyn-tree-hover: var(--anwyn-bed, rgb(255 255 255 / 0.06));
+      --anwyn-tree-line: var(--anwyn-edge, rgb(255 255 255 / 0.16));
     }
   }
 }
@@ -25,7 +25,7 @@
     position: relative;
     width: 100%;
     color: var(--anwyn-tree-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.35;
   }
 }

@@ -11,7 +11,7 @@ function Thing({ id, title, children }: { id: string; title: string; children: R
   return (
     <Node id={id} name={title} pull className={`${card} px-3 py-2.5 sm:px-4 sm:py-3`}>
       <p className="text-[0.8125rem] leading-snug font-medium sm:text-sm">{title}</p>
-      <p className="mt-0.5 text-xs leading-snug text-[#6a665e] dark:text-[#a19d94]">{children}</p>
+      <p className="mt-0.5 text-xs leading-snug text-[#666666] dark:text-[#a1a1a1]">{children}</p>
     </Node>
   );
 }
@@ -62,7 +62,7 @@ export function BookingDemo(): ReactElement {
           />
           <div className="px-2.5 pt-3 pb-2">
             <p className="font-medium">The guest house</p>
-            <p className="mt-0.5 text-xs text-[#6a665e] dark:text-[#a19d94]">Garden Room, two nights in May</p>
+            <p className="mt-0.5 text-xs text-[#666666] dark:text-[#a1a1a1]">Garden Room, two nights in May</p>
           </div>
         </Node>
         <div className="col-span-3 grid grid-cols-3 items-start gap-3 sm:col-span-1 sm:flex sm:flex-col sm:items-stretch sm:justify-between sm:gap-6">
@@ -81,7 +81,7 @@ export function BookingDemo(): ReactElement {
         <button type="button" className={button} aria-pressed={cut} onClick={() => setCut(!cut)}>
           {cut ? "Tie it again" : "Cut a thread"}
         </button>
-        <p className="text-sm text-[#6a665e] dark:text-[#a19d94]">Or pull at a card and let go.</p>
+        <p className="text-sm text-[#666666] dark:text-[#a1a1a1]">Or pull at a card and let go.</p>
       </div>
     </div>
   );

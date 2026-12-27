@@ -2,25 +2,25 @@
 
 @layer base {
   :where(.anwyn-combobox) {
-    --anwyn-combobox-color: #262421;
-    --anwyn-combobox-quiet: #6a665e;
-    --anwyn-combobox-bed: rgb(38 36 33 / 0.065);
-    --anwyn-combobox-ground: rgb(255 255 255 / 0.9);
-    --anwyn-combobox-tag: rgb(38 36 33 / 0.13);
-    --anwyn-combobox-edge: rgb(38 36 33 / 0.2);
-    --anwyn-combobox-paper: #fdfcfa;
-    --anwyn-combobox-error: #a8452f;
+    --anwyn-combobox-color: var(--anwyn-color, #171717);
+    --anwyn-combobox-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-combobox-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-combobox-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-combobox-tag: rgb(23 23 23 / 0.13);
+    --anwyn-combobox-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-combobox-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-combobox-error: var(--anwyn-error, #a8452f);
     --anwyn-combobox-radius: var(--anwyn-radius, 0.875em);
 
     @variant anwyn-dark {
-      --anwyn-combobox-color: #eae7df;
-      --anwyn-combobox-quiet: #a19d94;
-      --anwyn-combobox-bed: rgb(234 231 223 / 0.09);
-      --anwyn-combobox-ground: rgb(234 231 223 / 0.05);
-      --anwyn-combobox-tag: rgb(234 231 223 / 0.18);
-      --anwyn-combobox-edge: rgb(234 231 223 / 0.2);
-      --anwyn-combobox-paper: #2a2926;
-      --anwyn-combobox-error: #e08a72;
+      --anwyn-combobox-color: var(--anwyn-color, #ededed);
+      --anwyn-combobox-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-combobox-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-combobox-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-combobox-tag: rgb(255 255 255 / 0.18);
+      --anwyn-combobox-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-combobox-paper: var(--anwyn-paper, #262626);
+      --anwyn-combobox-error: var(--anwyn-error, #e08a72);
     }
   }
 }
@@ -30,8 +30,11 @@
     min-width: 0;
     max-width: 100%;
     color: var(--anwyn-combobox-color);
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
     text-align: start;
   }
@@ -64,7 +67,7 @@
   background: var(--anwyn-combobox-ground);
   box-shadow:
     inset 0 0 0 1px var(--anwyn-combobox-edge),
-    0 1px 2px rgb(38 36 33 / 0.05);
+    0 1px 2px rgb(23 23 23 / 0.05);
   cursor: text;
   transition: box-shadow 200ms ease;
 }

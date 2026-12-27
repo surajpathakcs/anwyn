@@ -33,7 +33,7 @@ export function Views({ slug, children }: { slug: Roomy; children: ReactNode }) 
         <iframe
           src={src}
           title="The same component on a phone"
-          className="mx-auto my-6 block h-[46rem] w-full max-w-[390px] rounded-[2rem] border border-rule bg-background"
+          className="mx-auto my-6 block h-[46rem] w-full max-w-[390px] rounded-[2rem] border border-edge bg-background"
         />
       ) : (
         children

@@ -4,13 +4,13 @@ import { useState } from "react";
 import { Alert, Banner, type AlertTone } from "anwyn/alert";
 import "anwyn/alert.css";
 
-const soft = "min-h-11 rounded-full border border-rule px-5 text-sm font-medium";
+const soft = "min-h-11 rounded-full border border-edge px-5 text-sm font-medium";
 
 export function StormDemo() {
   const [storm, setStorm] = useState(true);
   const [booked, setBooked] = useState(false);
   return (
-    <div className="mt-12 rounded-3xl bg-code p-5 sm:p-9">
+    <div className="mt-12 panel p-5 sm:p-9">
       <h3 className="text-2xl font-medium tracking-tight">Your stay</h3>
       <Alert
         className="mt-5"
@@ -82,7 +82,7 @@ export function TonesDemo() {
 export function BannerDemo() {
   const [open, setOpen] = useState(true);
   return (
-    <div className="mt-6 overflow-hidden rounded-3xl bg-code">
+    <div className="mt-6 panel overflow-hidden">
       <div className="h-80 overflow-y-auto" tabIndex={0} role="region" aria-label="The guest house's page">
         <Banner
           sticky

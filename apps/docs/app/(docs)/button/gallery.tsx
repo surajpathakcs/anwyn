@@ -59,7 +59,7 @@ function Tile({
 }) {
   return (
     <li
-      className={`relative isolate flex min-h-72 flex-col overflow-hidden rounded-3xl p-6 ${wide ? "sm:col-span-2" : ""} ${photo ? "bg-[#3b4636] text-white" : "bg-code"}`}
+      className={`relative isolate flex min-h-72 flex-col overflow-hidden panel p-6 ${wide ? "sm:col-span-2" : ""} ${photo ? "bg-[#3b4636] text-white" : ""}`}
     >
       {photo ? (
         <Image
@@ -80,7 +80,7 @@ function Tile({
   );
 }
 
-function Morphs() {
+export function Morphs() {
   const [on, setOn] = useState({ menu: false, play: false, copy: false, plus: false });
   const labels = { menu: "Menu", play: "Play", copy: "Copy", plus: "Add" };
   return (Object.keys(labels) as (keyof typeof labels)[]).map((icon) => (
@@ -95,7 +95,7 @@ function Morphs() {
   ));
 }
 
-function Likes() {
+export function Likes() {
   const [liked, setLiked] = useState(false);
   return <LikeButton className="text-xl" liked={liked} onLikedChange={setLiked} count={liked ? 129 : 128} />;
 }

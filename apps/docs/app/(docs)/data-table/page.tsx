@@ -174,12 +174,12 @@ import "anwyn/data-table.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-data-table-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-data-table-quiet", light: "#6a665e", dark: "#a19d94", children: "Headers and labels." },
-          { name: "--anwyn-data-table-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Behind pinned cells." },
-          { name: "--anwyn-data-table-raised", light: "#fdfcfa", dark: "#2a2926", children: "What opens." },
-          { name: "--anwyn-data-table-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Outlines." },
-          { name: "--anwyn-data-table-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Fills." },
+          { name: "--anwyn-data-table-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-data-table-quiet", light: "#666666", dark: "#a1a1a1", children: "Headers and labels." },
+          { name: "--anwyn-data-table-paper", light: "#ffffff", dark: "#171717", children: "Behind pinned cells." },
+          { name: "--anwyn-data-table-raised", light: "#ffffff", dark: "#262626", children: "What opens." },
+          { name: "--anwyn-data-table-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "Outlines." },
+          { name: "--anwyn-data-table-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Fills." },
           { name: "--anwyn-data-table-danger", light: "#a8452f", dark: "#e08a72", children: "What went wrong." },
           { name: "--anwyn-data-table-row", light: "3em", dark: "3em", children: "A row's height." },
           { name: "--anwyn-data-table-height", light: "32em", dark: "32em", children: "A long list's height." },

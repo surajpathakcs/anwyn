@@ -60,7 +60,7 @@ describe("signature in a real browser", () => {
     assert.match(await page.locator('select[name="signature"]').inputValue(), /<text [^>]*>W{60}<\/text>/);
     assert.equal(await page.locator("form").evaluate((el) => el.scrollWidth <= el.clientWidth), true);
     const colour = await page.locator(".anwyn-signature").evaluate((el) => getComputedStyle(el).color);
-    assert.equal(colour, "rgb(234, 231, 223)");
+    assert.equal(colour, "rgb(237, 237, 237)");
     assert.deepEqual(errors(), []);
     await page.close();
   });

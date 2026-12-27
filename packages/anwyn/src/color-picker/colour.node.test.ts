@@ -85,7 +85,7 @@ describe("a colour", () => {
   it("has the contrast WCAG 2 gives it", () => {
     assert.equal(contrast(read("#fff"), read("#000")), 21);
     assert.equal(contrast(read("#777"), read("#fff")).toFixed(2), "4.48");
-    assert.equal(contrast(read("#a8452f"), read("#fbfaf6")).toFixed(2), "5.65");
+    assert.equal(contrast(read("#a8452f"), read("#ffffff")).toFixed(2), "5.90");
     assert.deepEqual([7, 6.99, 4.5, 4.49, 3, 2.99].map(gradeOf), ["AAA", "AA", "AA", "large", "large", "low"]);
   });
   it("answers for the worst ground when that shows through", () => {

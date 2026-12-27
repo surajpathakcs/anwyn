@@ -22,7 +22,7 @@
 @layer base {
   .anwyn-panels {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
   }
 }
 /* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */

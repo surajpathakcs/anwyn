@@ -22,10 +22,10 @@
 @layer base {
   :where(.anwyn-code) {
     --anwyn-code-ground: transparent;
-    --anwyn-code-color: #262421;
-    --anwyn-code-quiet: #6a665e;
-    --anwyn-code-line: rgb(38 36 33 / 0.12);
-    --anwyn-code-bed: rgb(38 36 33 / 0.065);
+    --anwyn-code-color: var(--anwyn-color, #171717);
+    --anwyn-code-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-code-line: var(--anwyn-edge, rgb(23 23 23 / 0.12));
+    --anwyn-code-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     /* The one accent. Give the others below a colour of their own for more. */
     --anwyn-code-string: #55682f;
     --anwyn-code-removed: #9a4a36;
@@ -43,10 +43,10 @@
     --anwyn-code-tab: 2;
 
     @variant anwyn-dark {
-      --anwyn-code-color: #eae7df;
-      --anwyn-code-quiet: #a19d94;
-      --anwyn-code-line: rgb(234 231 223 / 0.14);
-      --anwyn-code-bed: rgb(234 231 223 / 0.09);
+      --anwyn-code-color: var(--anwyn-color, #ededed);
+      --anwyn-code-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-code-line: var(--anwyn-edge, rgb(255 255 255 / 0.14));
+      --anwyn-code-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
       --anwyn-code-string: #b3c48b;
       --anwyn-code-removed: #e0a08c;
     }
@@ -62,7 +62,7 @@
     background: var(--anwyn-code-ground);
     color: var(--anwyn-code-color);
     margin: 0;
-    font-size: 0.8125rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   }
 }
 

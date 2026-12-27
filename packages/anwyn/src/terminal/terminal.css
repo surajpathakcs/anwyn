@@ -2,22 +2,22 @@
 
 @layer base {
   :where(.anwyn-terminal) {
-    --anwyn-terminal-ground: #f8f4ea;
-    --anwyn-terminal-color: #2b2822;
-    --anwyn-terminal-quiet: #6b6557;
+    --anwyn-terminal-ground: var(--anwyn-paper, #ffffff);
+    --anwyn-terminal-color: var(--anwyn-color, #171717);
+    --anwyn-terminal-quiet: var(--anwyn-quiet, #666666);
     --anwyn-terminal-accent: #5a6d31;
-    --anwyn-terminal-line: rgb(74 60 32 / 0.16);
-    --anwyn-terminal-shade: rgb(74 60 32 / 0.16);
+    --anwyn-terminal-line: rgb(23 23 23 / 0.14);
+    --anwyn-terminal-shade: rgb(23 23 23 / 0.12);
     --anwyn-terminal-light: rgb(255 255 255 / 0.9);
     --anwyn-terminal-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --anwyn-terminal-radius: var(--anwyn-radius, 0.75rem);
 
     @variant anwyn-dark {
-      --anwyn-terminal-ground: #2b3032;
-      --anwyn-terminal-color: #ecebe4;
-      --anwyn-terminal-quiet: #a9b0ae;
+      --anwyn-terminal-ground: var(--anwyn-paper, #1e1e1e);
+      --anwyn-terminal-color: var(--anwyn-color, #ededed);
+      --anwyn-terminal-quiet: var(--anwyn-quiet, #a1a1a1);
       --anwyn-terminal-accent: #bccb95;
-      --anwyn-terminal-line: rgb(226 236 236 / 0.11);
+      --anwyn-terminal-line: rgb(255 255 255 / 0.12);
       --anwyn-terminal-shade: rgb(0 0 0 / 0.5);
       --anwyn-terminal-light: rgb(255 255 255 / 0.1);
     }
@@ -32,14 +32,14 @@
     border-radius: var(--anwyn-terminal-radius);
     background-color: var(--anwyn-terminal-ground);
     color: var(--anwyn-terminal-color);
-    font: 0.875rem / 1.75 var(--anwyn-terminal-font);
+    font: calc(var(--anwyn-size, 1rem) * 0.875) / 1.75 var(--anwyn-terminal-font);
   }
 }
 .anwyn-terminal {
   --inset: 1.375rem;
   box-sizing: border-box;
   /* The fibres of paper, or the grain of slate: too faint to see, and missed when it's gone. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .42 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E");
   box-shadow:
     inset 0 1px 0 var(--anwyn-terminal-light),
     0 0 0 1px var(--anwyn-terminal-line),
@@ -59,7 +59,7 @@
   min-width: 0;
   overflow: hidden;
   color: var(--anwyn-terminal-quiet);
-  font-size: 0.8125rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

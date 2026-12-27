@@ -23,21 +23,21 @@
 
 @layer base {
   :where(.anwyn-toggles, .anwyn-toggle) {
-    --anwyn-toggle-color: #262421;
-    --anwyn-toggle-ink: var(--anwyn-brand-ink, #fbfaf6);
-    --anwyn-toggle-quiet: #6a665e;
-    --anwyn-toggle-bed: rgb(38 36 33 / 0.065);
-    --anwyn-toggle-edge: rgb(38 36 33 / 0.16);
-    --anwyn-toggle-error: #a8452f;
+    --anwyn-toggle-color: var(--anwyn-color, #171717);
+    --anwyn-toggle-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-toggle-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-toggle-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-toggle-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-toggle-error: var(--anwyn-error, #a8452f);
     --anwyn-toggle-radius: var(--anwyn-radius, 0.5625em);
 
     @variant anwyn-dark {
-      --anwyn-toggle-color: #eae7df;
-      --anwyn-toggle-ink: var(--anwyn-brand-ink, #1b1a17);
-      --anwyn-toggle-quiet: #a19d94;
-      --anwyn-toggle-bed: rgb(234 231 223 / 0.09);
-      --anwyn-toggle-edge: rgb(234 231 223 / 0.2);
-      --anwyn-toggle-error: #e08a72;
+      --anwyn-toggle-color: var(--anwyn-color, #ededed);
+      --anwyn-toggle-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-toggle-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-toggle-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-toggle-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-toggle-error: var(--anwyn-error, #e08a72);
     }
   }
   /* The corners of Input, in the smaller words of the options. */
@@ -52,7 +52,7 @@
     box-sizing: border-box;
     border-radius: calc(var(--anwyn-toggle-radius) + 3px);
     background: var(--anwyn-toggle-bed);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.25;
   }
   .anwyn-toggles {
@@ -66,7 +66,7 @@
     color: var(--anwyn-toggle-quiet);
   }
   .anwyn-toggles[data-anwyn-kind="bed"][data-anwyn-size="small"] {
-    font-size: 0.8125rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   }
   .anwyn-toggles[data-anwyn-kind="bed"][data-anwyn-fill] {
     width: 100%;

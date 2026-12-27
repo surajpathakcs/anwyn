@@ -26,7 +26,7 @@ export function Journey() {
 
   return (
     <div>
-      <ol className="mx-auto mb-6 grid max-w-3xl grid-cols-5 gap-2 px-3 sm:mb-8 sm:gap-4">
+      <ol className="mb-6 grid grid-cols-5 gap-2 sm:gap-4">
         {steps.map(({ name, path, scene }, i) => (
           <li key={name}>
             <button
@@ -52,7 +52,7 @@ export function Journey() {
           </li>
         ))}
       </ol>
-      <p className="mx-auto mb-3 max-w-3xl px-3 text-center text-sm text-muted">
+      <p className="mb-6 text-sm text-muted">
         Farland is made up, and stands where your product goes. Go through it, or press a step.
       </p>
       <Live
@@ -60,7 +60,7 @@ export function Journey() {
         src={opened.path}
         title={`${steps[at].name}, running`}
         onPath={follow}
-        className="rounded-2xl border border-rule shadow-[0_40px_90px_-40px_rgb(0_0_0/0.35)] sm:rounded-[1.75rem]"
+        className="rounded-2xl sm:rounded-[1.75rem]"
       />
     </div>
   );

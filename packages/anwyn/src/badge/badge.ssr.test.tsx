@@ -19,7 +19,7 @@ it("Badge on the server says its words once", () => {
 
 /** What a clear colour looks like over a page's own. */
 const over = (clear: string, ground: number[]): number[] => {
-  const [r, g, b, a] = (/rgb\((.+)\)/.exec(clear)?.[1] ?? "").split(/[\s/]+/).map(Number);
+  const [r, g, b, a] = (/rgb\(([^)]+)\)/.exec(clear)?.[1] ?? "").split(/[\s/]+/).map(Number);
   return [r, g, b].map((channel, i) => channel * a + ground[i] * (1 - a));
 };
 const hex = (colour: string): number[] => [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
@@ -42,7 +42,7 @@ it("Badge can be read in every tone and look, light and dark", () => {
   ];
   assert.equal(tones.length, 10);
   tones.forEach(([, colour, bed], i) => {
-    const [page, ink] = i % 2 ? ["#1a1a18", "#1b1a17"] : ["#f1efeb", "#fbfaf6"];
+    const [page, ink] = i % 2 ? ["#1a1a18", "#171717"] : ["#f6f6f6", "#ffffff"];
     for (const [ground, words] of [
       [over(bed, hex(page)), hex(colour)],
       [hex(page), hex(colour)],

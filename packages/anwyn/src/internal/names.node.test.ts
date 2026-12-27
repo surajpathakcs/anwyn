@@ -23,3 +23,15 @@ test("what one piece calls a thing, the others do too", () => {
   const old = /^\s+(?:onValueCommitted|many|folded|hourCycle|hrefFor|onStepSelect)\??:/gm;
   assert.deepEqual(found(/[\\/]types\.ts$/, old), []);
 });
+
+test("the usual greys, reds and text sizes can be set once for every piece", () => {
+  // Written bare, a piece would keep them in an app that has set --anwyn-color and the others.
+  const usual = "#171717|#ededed|#666666|#a1a1a1|#a8452f|#e08a72|#ffffff";
+  const bare = new RegExp(`--anwyn-[a-z0-9-]+-(?:color|quiet|error|danger|paper|raised): (?:${usual});`, "g");
+  // A QR code stays dark on light whatever the brand, or cameras can't read it.
+  assert.deepEqual(
+    found(/\.css$/, bare).filter((line) => !line.startsWith("qr")),
+    [],
+  );
+  assert.deepEqual(found(/\.css$/, /font-size: [\d.]+rem;/g), []);
+});

@@ -98,7 +98,7 @@ describe("sidebar in a real browser", () => {
   it("takes the dark palette", async () => {
     const { page } = await open(900, {}, true);
     const ground = await page.locator(".anwyn-sidebar-column").evaluate((el) => getComputedStyle(el).backgroundColor);
-    assert.equal(ground, "rgb(31, 30, 27)");
+    assert.equal(ground, "rgb(30, 30, 30)");
     await page.close();
   });
 });

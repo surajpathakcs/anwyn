@@ -4,6 +4,8 @@ import { pieces } from "../../packages/anwyn/scripts/pieces.mjs";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The pictures are retaken under the same names, so a browser asks again before long instead of mixing old and new.
+  images: { minimumCacheTTL: 60 },
   // To try the dev server on a phone: DEV_HOST=<this computer's address on the Wi-Fi> npm run dev
   allowedDevOrigins: process.env.DEV_HOST ? [process.env.DEV_HOST] : [],
   turbopack: {

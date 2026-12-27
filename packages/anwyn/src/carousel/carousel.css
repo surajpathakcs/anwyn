@@ -2,16 +2,16 @@
 
 @layer base {
   :where(.anwyn-carousel) {
-    --anwyn-carousel-color: #262421;
-    --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
+    --anwyn-carousel-color: var(--anwyn-color, #171717);
+    --anwyn-carousel-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     --anwyn-carousel-size: min(78%, 28rem);
     --anwyn-carousel-gap: 1rem;
     --anwyn-carousel-fade: 1.5rem;
     --dir: 1;
 
     @variant anwyn-dark {
-      --anwyn-carousel-color: #eae7df;
-      --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
+      --anwyn-carousel-color: var(--anwyn-color, #ededed);
+      --anwyn-carousel-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
     }
   }
   :where(.anwyn-carousel:dir(rtl)) {

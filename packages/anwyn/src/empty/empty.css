@@ -2,17 +2,17 @@
 
 @layer base {
   :where(.anwyn-empty) {
-    --anwyn-empty-color: #262421;
-    --anwyn-empty-muted: #67635a;
-    --anwyn-empty-ink: #8d887c;
-    --anwyn-empty-card: #fbfaf6;
+    --anwyn-empty-color: var(--anwyn-color, #171717);
+    --anwyn-empty-muted: var(--anwyn-quiet, #666666);
+    --anwyn-empty-ink: #888888;
+    --anwyn-empty-card: var(--anwyn-paper, #ffffff);
     --anwyn-empty-accent: #5d8a69;
 
     @variant anwyn-dark {
-      --anwyn-empty-color: #eae7df;
-      --anwyn-empty-muted: #a7a296;
-      --anwyn-empty-ink: #827e73;
-      --anwyn-empty-card: #252421;
+      --anwyn-empty-color: var(--anwyn-color, #ededed);
+      --anwyn-empty-muted: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-empty-ink: #7d7d7d;
+      --anwyn-empty-card: var(--anwyn-paper, #242424);
       --anwyn-empty-accent: #8fbf9c;
     }
   }
@@ -42,7 +42,7 @@
     background: var(--anwyn-empty-fill, var(--anwyn-brand, var(--anwyn-empty-color)));
     color: var(--anwyn-brand-ink, var(--anwyn-empty-card));
     font: inherit;
-    font-size: 0.875rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
     font-weight: 550;
     text-decoration: none;
     cursor: pointer;
@@ -77,13 +77,13 @@
   text-wrap: balance;
 }
 .anwyn-empty-title {
-  font-size: 1.0625rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 1.0625);
   font-weight: 600;
   line-height: 1.35;
 }
 .anwyn-empty-text {
   color: var(--anwyn-empty-muted);
-  font-size: 0.9375rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   line-height: 1.5;
 }
 

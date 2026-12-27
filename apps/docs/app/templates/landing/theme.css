@@ -7,7 +7,7 @@
   --quiet: light-dark(#66635a, #a3a097);
   --line: light-dark(#dedace, #2e2d29);
   --moss: light-dark(#46582f, #bccb98);
-  --on-moss: light-dark(#fbfaf6, #171a10);
+  --on-moss: light-dark(#ffffff, #171a10);
   background: var(--paper);
   color: var(--ink);
 }

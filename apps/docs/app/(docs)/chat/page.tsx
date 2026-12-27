@@ -76,10 +76,10 @@ import "anwyn/chat.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-chat-color", light: "#262421", dark: "#eae7df", children: "Words and buttons." },
-          { name: "--anwyn-chat-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Icons on buttons." },
-          { name: "--anwyn-chat-quiet", light: "#6a665e", dark: "#a19d94", children: "Placeholder and dots." },
-          { name: "--anwyn-chat-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and bubble." },
+          { name: "--anwyn-chat-color", light: "#171717", dark: "#ededed", children: "Words and buttons." },
+          { name: "--anwyn-chat-ink", light: "#ffffff", dark: "#171717", children: "Icons on buttons." },
+          { name: "--anwyn-chat-quiet", light: "#666666", dark: "#a1a1a1", children: "Placeholder and dots." },
+          { name: "--anwyn-chat-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Field and bubble." },
           { name: "--anwyn-chat-error", light: "#a8452f", dark: "#e08a72", children: "A failed message." },
           { name: "--anwyn-chat-radius", light: "1.5em", dark: "1.5em", children: "The field's corners." },
         ]}

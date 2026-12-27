@@ -2,24 +2,24 @@
 
 @layer base {
   :where(.anwyn-navbar) {
-    --anwyn-navbar-color: #262421;
-    --anwyn-navbar-ink: #fbfaf6;
-    --anwyn-navbar-quiet: #6a665e;
-    --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
-    --anwyn-navbar-line: rgb(38 36 33 / 0.1);
-    --anwyn-navbar-ground: #fbfaf6;
-    --anwyn-navbar-frost: rgb(251 250 246 / 0.76);
-    --anwyn-navbar-sheet: #fefdfa;
+    --anwyn-navbar-color: var(--anwyn-color, #171717);
+    --anwyn-navbar-ink: #ffffff;
+    --anwyn-navbar-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-navbar-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-navbar-line: var(--anwyn-edge, rgb(23 23 23 / 0.1));
+    --anwyn-navbar-ground: var(--anwyn-paper, #ffffff);
+    --anwyn-navbar-frost: color-mix(in srgb, var(--anwyn-navbar-ground) 76%, transparent);
+    --anwyn-navbar-sheet: var(--anwyn-paper, #ffffff);
 
     @variant anwyn-dark {
-      --anwyn-navbar-color: #eae7df;
-      --anwyn-navbar-ink: #1b1a17;
-      --anwyn-navbar-quiet: #a19d94;
-      --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
-      --anwyn-navbar-line: rgb(234 231 223 / 0.12);
-      --anwyn-navbar-ground: #1b1a17;
-      --anwyn-navbar-frost: rgb(27 26 23 / 0.76);
-      --anwyn-navbar-sheet: #25241f;
+      --anwyn-navbar-color: var(--anwyn-color, #ededed);
+      --anwyn-navbar-ink: #171717;
+      --anwyn-navbar-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-navbar-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-navbar-line: var(--anwyn-edge, rgb(255 255 255 / 0.12));
+      --anwyn-navbar-ground: var(--anwyn-paper, #171717);
+      --anwyn-navbar-frost: color-mix(in srgb, var(--anwyn-navbar-ground) 76%, transparent);
+      --anwyn-navbar-sheet: var(--anwyn-paper, #242424);
     }
   }
 }
@@ -29,7 +29,7 @@
     z-index: 20;
     margin: 0;
     color: var(--anwyn-navbar-color);
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
   .anwyn-navbar[data-anwyn-sticky] {
     position: sticky;

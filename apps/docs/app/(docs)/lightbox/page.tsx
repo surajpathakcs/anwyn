@@ -117,8 +117,8 @@ import "anwyn/lightbox.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-lightbox-color", light: "#262421", dark: "#eae7df", children: "Words and icons." },
-          { name: "--anwyn-lightbox-quiet", light: "#6a665e", dark: "#a19d94", children: "The count." },
+          { name: "--anwyn-lightbox-color", light: "#171717", dark: "#ededed", children: "Words and icons." },
+          { name: "--anwyn-lightbox-quiet", light: "#666666", dark: "#a1a1a1", children: "The count." },
           {
             name: "--anwyn-lightbox-paper",
             light: "#f6f4ef at 97%",
@@ -127,8 +127,8 @@ import "anwyn/lightbox.css";
           },
           {
             name: "--anwyn-lightbox-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind buttons.",
           },
           { name: "--anwyn-lightbox-gap", light: "0.5em", dark: "0.5em", children: "Between thumbnails." },

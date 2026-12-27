@@ -9,17 +9,17 @@
 
 @layer base {
   :where(.anwyn-timeline) {
-    --anwyn-timeline-color: #262421;
-    --anwyn-timeline-quiet: #6a665e;
-    --anwyn-timeline-line: rgb(38 36 33 / 0.18);
-    --anwyn-timeline-paper: #fbfaf6;
+    --anwyn-timeline-color: var(--anwyn-color, #171717);
+    --anwyn-timeline-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-timeline-line: rgb(23 23 23 / 0.18);
+    --anwyn-timeline-paper: var(--anwyn-paper, #ffffff);
     --anwyn-timeline-top: 6rem;
 
     @variant anwyn-dark {
-      --anwyn-timeline-color: #eae7df;
-      --anwyn-timeline-quiet: #a19d94;
-      --anwyn-timeline-line: rgb(234 231 223 / 0.2);
-      --anwyn-timeline-paper: #1b1a17;
+      --anwyn-timeline-color: var(--anwyn-color, #ededed);
+      --anwyn-timeline-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-timeline-line: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-timeline-paper: var(--anwyn-paper, #171717);
     }
   }
 }

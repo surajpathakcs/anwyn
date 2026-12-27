@@ -37,7 +37,7 @@ export function PaginationDemo(): ReactElement {
   const first = (page - 1) * PER_PAGE;
 
   return (
-    <div className="mt-12 rounded-2xl border border-rule p-5 sm:p-7">
+    <div className="mt-12 panel p-5 sm:p-7">
       <ul>
         {guests.slice(first, first + PER_PAGE).map((guest, i) => (
           <li

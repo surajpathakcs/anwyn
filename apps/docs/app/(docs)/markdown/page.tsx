@@ -133,10 +133,10 @@ const renderLink = ({ href, children }) =>
       <p className={p}>It takes the size of the text around it, and has no space of its own on the outside.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-markdown-color", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-markdown-quiet", light: "#6a665e", dark: "#a19d94", children: "Quotes and comments." },
-          { name: "--anwyn-markdown-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "Lines." },
-          { name: "--anwyn-markdown-bed", light: "#262421 at 5.5%", dark: "#eae7df at 8%", children: "Behind code." },
+          { name: "--anwyn-markdown-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-markdown-quiet", light: "#666666", dark: "#a1a1a1", children: "Quotes and comments." },
+          { name: "--anwyn-markdown-line", light: "#171717 at 14%", dark: "#ededed at 16%", children: "Lines." },
+          { name: "--anwyn-markdown-bed", light: "#171717 at 5.5%", dark: "#ededed at 8%", children: "Behind code." },
           { name: "--anwyn-markdown-string", light: "#55682f", dark: "#b3c48b", children: "Strings and numbers." },
           { name: "--anwyn-markdown-gap", light: "1em", dark: "1em", children: "Between paragraphs." },
           { name: "--anwyn-markdown-font", light: "ui-monospace", dark: "ui-monospace", children: "The code's type." },

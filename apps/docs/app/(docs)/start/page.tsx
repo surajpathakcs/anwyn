@@ -43,6 +43,12 @@ export function Save() {
   --anwyn-brand-ink: #ffffff; /* the words on it */
   --anwyn-radius: 10px;
 }`}</Code>
+      <p className={p}>
+        To go further, <C>--anwyn-size</C> sets the text, <C>--anwyn-color</C> and <C>--anwyn-quiet</C> the words,{" "}
+        <C>--anwyn-paper</C>, <C>--anwyn-ground</C> and <C>--anwyn-bed</C> what&apos;s behind them, <C>--anwyn-edge</C>{" "}
+        the lines, and <C>--anwyn-error</C> and <C>--anwyn-success</C> the news. Set the colours again where your site
+        is dark.
+      </p>
       <p className={p}>Tailwind classes work on the outside of every component, and so does your own CSS.</p>
       <Code>{`<Button className="rounded-full bg-red-600 px-8 text-white">Delete</Button>`}</Code>
       <p className={p}>

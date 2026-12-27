@@ -29,7 +29,7 @@ function warnOfColours(colour: string, ground: string): void {
  * `RangeError` when the value is too long for any code.
  */
 export function toSVG(options: QRSVGOptions): string {
-  const { color = "#1b1a17", ground = "#ffffff", picture, value, label = `QR code: ${value}` } = options;
+  const { color = "#171717", ground = "#ffffff", picture, value, label = `QR code: ${value}` } = options;
   const code = codeOf(options);
   if (!code) throw new RangeError("anwyn: the value is too long for a QR code.");
   warnOfColours(color, ground);
