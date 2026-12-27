@@ -55,9 +55,12 @@ describe("frames in a real browser", () => {
     await page.getByRole("button", { name: "Pressed 0" }).first().click();
     await page.getByRole("button", { name: "Pressed 1" }).first().waitFor();
     const inside = page.locator(".anwyn-frames-inside").first();
-    await inside.focus();
-    await page.keyboard.press("End");
-    await eventually(() => inside.evaluate((el) => el.scrollTop > 1000), "it scrolled");
+    await eventually(async () => {
+      // It takes the focus once it has been measured, and a key pressed before that goes to the page.
+      await inside.focus();
+      await page.keyboard.press("End");
+      return inside.evaluate((el) => el.scrollTop > 1000);
+    }, "it scrolled");
     await page.close();
   });
 
