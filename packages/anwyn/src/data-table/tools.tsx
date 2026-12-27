@@ -34,7 +34,7 @@ export function Tools<Row>(props: ToolsProps<Row>): ReactElement | null {
 
   const filterable = columns.filter((column) => column.filter);
   const hideable = columns.filter((column, i) => column.hideable ?? i > 0);
-  const sortable = columns.filter((column) => column.sortable !== false);
+  const sortable = columns.filter((column) => column.sortable ?? !column.headerHidden);
   const edited = open?.on === "filter" ? columns.find(({ id }) => id === open.column) : undefined;
   // One that's being emptied stays until its panel has closed: it's what the panel stands beside.
   const chips = filterable.filter(

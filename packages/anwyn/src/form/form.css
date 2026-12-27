@@ -53,6 +53,10 @@
   .anwyn-form-button {
     align-self: flex-start;
   }
+  /* As wide as the fields around them. */
+  .anwyn-form :is(.anwyn-date-picker, .anwyn-time) {
+    width: 100%;
+  }
 }
 /* Focus is brought here to be read out; there is nothing to press. */
 .anwyn-form-step:focus,

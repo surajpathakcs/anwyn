@@ -39,6 +39,20 @@ function placeOf(group: readonly HTMLElement[]): Element {
   return at;
 }
 
+/** Past the notes of the fields before this one, where several share a box: a first day's comes above a last day's. */
+function afterEarlier(place: Element, field: HTMLElement, notes: Notes): Element {
+  const isEarlier = (el: Element | null): el is Element => {
+    const other = [...notes.values()]
+      .find((note) => note.el === el)
+      ?.fields.keys()
+      .next().value;
+    return other !== undefined && Boolean(other.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING);
+  };
+  let at = place;
+  for (let next = at.nextElementSibling; isEarlier(next); next = at.nextElementSibling) at = next;
+  return at;
+}
+
 function drop(note: Note): void {
   for (const [field, before] of note.fields) {
     describe(field, note.el.id, false);
@@ -70,7 +84,7 @@ export function syncNotes(form: HTMLFormElement, errors: Errors, notes: Notes, p
       const el = form.ownerDocument.createElement("p");
       el.className = "anwyn-form-note";
       el.id = `${prefix}-note-${name.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
-      placeOf(group).after(el);
+      afterEarlier(placeOf(group), group[0], notes).after(el);
       note = { el, fields: new Map(group.map((field) => [field, field.getAttribute("aria-invalid")])) };
       notes.set(name, note);
     }

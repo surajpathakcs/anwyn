@@ -125,7 +125,7 @@
   margin: 0;
   padding: 0.5em 1.25em;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--anwyn-radius, 999px);
   background: var(--anwyn-confirm-bed);
   color: inherit;
   font: inherit;

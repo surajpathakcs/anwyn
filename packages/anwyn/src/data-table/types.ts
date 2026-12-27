@@ -17,13 +17,15 @@ export interface DataTableColumn<Row> {
   id: string;
   /** What heads it, and labels the value on a narrow screen. */
   header: string;
+  /** Keeps `header` for screen readers and the list of columns only. For a column of buttons. */
+  headerHidden?: boolean;
   /** What a cell shows, on one line. Default: the value. */
   cell?: (row: Row) => ReactNode;
   /** What it's ordered, searched and filtered by. Default: `row[id]`, if it is a string or a number. */
   value?: (row: Row) => DataTableValue;
   /** Default "start". Use "end" for numbers. */
   align?: "start" | "center" | "end";
-  /** Default true. */
+  /** Default true, except with `headerHidden`. */
   sortable?: boolean;
   /** Lets it be filtered: by some of its values, by words in it, or from one number or day to another. */
   filter?: "choice" | "text" | "number" | "date";

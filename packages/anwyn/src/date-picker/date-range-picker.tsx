@@ -151,7 +151,7 @@ export function DateRangePicker({
             }}
             onShut={pop.shut}
             asked={pop.isOpen && asked === end}
-            missing={tongue.labels.missing}
+            missing={end === "from" ? tongue.labels.askFrom : tongue.labels.askTo}
           />
           {name === undefined ? null : <FormValue {...values[end].held} name={`${name}.${end}`} disabled={disabled} />}
         </span>

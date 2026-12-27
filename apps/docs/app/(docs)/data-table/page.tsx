@@ -159,6 +159,12 @@ import "anwyn/data-table.css";
           },
           { name: "options", type: "{ value, label? }[]", optional: true, children: "The choices. Needed with load." },
           { name: "sortable", type: "boolean", default: "true", children: "Whether its header orders the rows." },
+          {
+            name: "headerHidden",
+            type: "boolean",
+            optional: true,
+            children: "Keeps the header for screen readers only. For a column of buttons.",
+          },
           { name: "hideable", type: "boolean", optional: true, children: "Default true, except for the first." },
           { name: "align", type: '"start" | "center" | "end"', default: '"start"', children: "Use end for numbers." },
           { name: "width", type: "number", default: "160", children: "The width to start with, in pixels." },

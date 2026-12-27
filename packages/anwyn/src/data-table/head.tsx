@@ -45,7 +45,7 @@ export function Head<Row>({ columns, sort, onSort, picked, widths, onWidths, lab
             )}
           </th>
         ) : null}
-        {columns.map(({ id, header, align, sortable = true, width = WIDTH }) => {
+        {columns.map(({ id, header, align, headerHidden = false, sortable = !headerHidden, width = WIDTH }) => {
           const direction = sort?.column === id ? sort.direction : undefined;
           return (
             <th
@@ -63,7 +63,7 @@ export function Head<Row>({ columns, sort, onSort, picked, widths, onWidths, lab
                   <Sign of="up" />
                 </button>
               ) : (
-                <span>{header}</span>
+                <span style={headerHidden ? srOnly : undefined}>{header}</span>
               )}
               <Edge
                 label={labels.width(header)}

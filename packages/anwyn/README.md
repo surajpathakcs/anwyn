@@ -25,7 +25,7 @@ Tailwind classes work on the outside of every component, with no `!` needed:
 <Select className="hidden md:inline-flex" />
 ```
 
-So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid button takes its colour from `--anwyn-button-colour`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
+So does any CSS of your own. The parts inside a component, such as the rows of a list, take their colours and sizes from CSS variables named `--anwyn-<component>-*`; each component's page lists them. Three exceptions on the outside: the Liquid and Pour buttons take their colour from `--anwyn-button-colour`, the Slide button its height from `--anwyn-button-height`, and the theme switch its size from its font size.
 
 **Your colour and corners, everywhere.** Set any of these three, and every component follows:
 
@@ -912,6 +912,19 @@ import "anwyn/data-table.css";
   search
   pageSize={25}
 />;
+```
+
+For buttons in every row, add a column with `headerHidden`:
+
+```tsx
+{
+  id: "delete",
+  header: "Delete",
+  headerHidden: true,
+  hideable: false,
+  width: 110,
+  cell: (booking) => <Button tone="plain" onClick={() => remove(booking)}>Delete</Button>,
+}
 ```
 
 With the rows on your server, give it `load` in place of `rows`.

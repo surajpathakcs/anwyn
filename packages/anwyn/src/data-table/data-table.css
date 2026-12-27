@@ -611,7 +611,15 @@
     box-shadow: none;
     text-align: start !important;
   }
-  .anwyn-data-table tbody > tr > td::before {
+  /* A button keeps its whole height, and the ring around it. */
+  .anwyn-data-table tbody > tr > td:has(> div :is(button, input, select)) {
+    height: auto;
+  }
+  .anwyn-data-table td > div:has(:is(button, input, select)) {
+    max-height: none;
+    overflow: visible;
+  }
+  .anwyn-data-table tbody > tr > td[data-label]::before {
     content: attr(data-label);
     display: block;
     color: var(--anwyn-data-table-quiet);

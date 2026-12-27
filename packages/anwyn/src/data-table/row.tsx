@@ -49,7 +49,12 @@ function BodyRow<Row>(props: RowProps<Row>): ReactElement {
       {columns.map((column, at) => {
         const content = column.cell ? column.cell(row) : valueIn(column, row);
         return (
-          <td key={column.id} role="cell" data-label={column.header} data-align={column.align}>
+          <td
+            key={column.id}
+            role="cell"
+            data-label={column.headerHidden ? undefined : column.header}
+            data-align={column.align}
+          >
             {at === 0 && onPress ? (
               <button type="button" className="anwyn-data-table-press" onClick={() => onPress(row)}>
                 {content}

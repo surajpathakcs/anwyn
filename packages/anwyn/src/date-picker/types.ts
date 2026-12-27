@@ -54,7 +54,10 @@ export interface DateLabels {
   tooShort: (nights: number, least: number) => string;
   /** Or too long. Default such as "That's 20 nights. The most is 14". */
   tooLong: (nights: number, most: number) => string;
-  /** Shown when a required date is missing as the form is sent. Default "Please choose a date". */
+  /**
+   * Shown when a required date is missing as the form is sent. Default "Please choose a date". For a range, `askFrom`
+   * and `askTo` say it instead.
+   */
   missing: string;
 }
 

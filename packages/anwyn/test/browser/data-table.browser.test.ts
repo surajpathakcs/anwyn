@@ -134,6 +134,17 @@ describe("data table in a real browser", () => {
     await done();
   });
 
+  it("shows the whole of a button in a card, once", async () => {
+    const { page, done } = await open({ count: 20, isRemovable: true }, { width: 390, touch: true });
+    const cell = page.locator("tr[data-key]").first().locator("td").last();
+    const [outer, inner] = await Promise.all([cell.boundingBox(), cell.getByRole("button").boundingBox()]);
+    assert.ok(outer && inner);
+    assert.ok(inner.height >= 44 && outer.y <= inner.y && outer.y + outer.height >= inner.y + inner.height);
+    assert.equal(await cell.evaluate((el) => getComputedStyle(el, "::before").content), "none");
+    assert.equal(await cell.locator("div").evaluate((el) => el.scrollHeight - el.clientHeight), 0);
+    await done();
+  });
+
   it("is cards on a phone, all as tall, with room for a finger", async () => {
     const { page, box, done } = await open({ selectable: true }, { width: 360, touch: true, dark: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);

@@ -158,6 +158,12 @@ describe("date picker", () => {
     assert.ok(screen.getByRole("grid", { name: "May 2027" }));
   });
 
+  it("says which end of a required range is missing", () => {
+    render(<DateRangePicker label="Stay" required />);
+    assert.equal(input("From").validationMessage, "Choose the first day");
+    assert.equal(input("To").validationMessage, "Choose the last day");
+  });
+
   it("tells its form of a new day once it holds it, and not of a reset", () => {
     render(
       <StrictMode>

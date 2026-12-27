@@ -40,6 +40,11 @@ test("every piece's page is headed by the name it has in the menu", () => {
   }
 });
 
+test("the skill for AI agents says when to use every piece", () => {
+  const skill = readFileSync(new URL("../../../skills/anwyn/SKILL.md", import.meta.url), "utf8");
+  for (const slug of slugs) assert.ok(skill.includes(`(\`${slug}\``) || skill.includes(`\`${slug}\`)`), slug);
+});
+
 test("the README on GitHub lists every piece, by the name it has here", () => {
   const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8");
   for (const { slug, name } of pieces)

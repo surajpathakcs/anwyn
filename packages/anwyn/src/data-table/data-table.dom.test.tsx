@@ -97,6 +97,22 @@ describe("DataTable with rows", () => {
     assert.equal(head().getAttribute("aria-sort"), null);
   });
 
+  it("keeps the heading of a column of buttons for screen readers only", () => {
+    const remove = {
+      id: "delete",
+      header: "Delete",
+      headerHidden: true,
+      cell: () => <button type="button">Delete</button>,
+    };
+    render(<DataTable {...shared} columns={[...columns, remove]} rows={stays.slice(0, 1)} />);
+    const head = screen.getByRole("columnheader", { name: /Delete/ });
+    assert.equal(head.querySelector("span")?.style.position, "absolute");
+    assert.equal(within(head).queryByRole("button"), null);
+    const cells = document.querySelectorAll("tr[data-key] td");
+    assert.equal(cells[1].getAttribute("data-label"), "Room");
+    assert.equal(cells[3].hasAttribute("data-label"), false);
+  });
+
   it("puts columns away, but not the one that names the row", () => {
     render(<DataTable {...shared} rows={stays} />);
     press("Columns");

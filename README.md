@@ -72,7 +72,13 @@ npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
 
 ## Using an AI assistant?
 
-Point it at [llms.txt](https://anwyn.surajpathak.com/llms.txt), a plain list of every component and how to use it.
+Give it the Anwyn skill, which teaches it which component to choose and how to use it:
+
+```sh
+npx skills add surajpathakcs/anwyn --skill anwyn
+```
+
+Or point it at [llms.txt](https://anwyn.surajpathak.com/llms.txt), a plain list of every component.
 
 ## Before you rely on it
 

@@ -23,6 +23,8 @@ interface StageProps {
   dir?: "ltr" | "rtl";
   /** In a centred column that is only as wide as what's in it asks for, as on a new Next.js page. */
   isCentred?: boolean;
+  /** With a button in every row. */
+  isRemovable?: boolean;
 }
 
 const columns: DataTableColumn<Stay>[] = [
@@ -30,9 +32,27 @@ const columns: DataTableColumn<Stay>[] = [
   { id: "room", header: "Room", filter: "choice", options: [{ value: "Loft" }, { value: "Byre" }] },
   { id: "total", header: "Total", align: "end", filter: "number" },
 ];
+const remove: DataTableColumn<Stay> = {
+  id: "delete",
+  header: "Delete",
+  headerHidden: true,
+  cell: () => (
+    <button type="button" style={{ height: 44 }}>
+      Delete
+    </button>
+  ),
+};
 const keyOf = (row: Stay): string => row.id;
 
-export function Stage({ count = 100_000, pageSize, isRemote = false, selectable, dir, isCentred }: StageProps) {
+export function Stage({
+  count = 100_000,
+  pageSize,
+  isRemote = false,
+  selectable,
+  dir,
+  isCentred,
+  isRemovable,
+}: StageProps) {
   const rows = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
@@ -54,7 +74,7 @@ export function Stage({ count = 100_000, pageSize, isRemote = false, selectable,
       <div style={isCentred ? { maxWidth: 640, marginInline: "auto" } : undefined}>
         <DataTable
           caption="Stays"
-          columns={columns}
+          columns={isRemovable ? [...columns, remove] : columns}
           keyOf={keyOf}
           {...(isRemote ? { load } : { rows })}
           search
