@@ -639,6 +639,9 @@
   font-weight: 500;
   line-height: 1.3;
 }
+.anwyn-date-ask > p[data-anwyn-refused] {
+  font-size: 0.875em;
+}
 .anwyn-date-ask span {
   display: block;
   color: var(--anwyn-date-quiet);

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { srOnly } from "../internal/sr-only";
 import { monthGrid, partsOf, type Day, type Month } from "../internal/days";
-import { bandOf, canPress, inBounds, isTaken, stretchOf, type DateRange, type End, type Rules } from "./range";
+import { bandOf, canStart, inBounds, isTaken, pick, stretchOf, type DateRange, type Rules } from "./range";
 import type { Tongue } from "./use-context";
 
 interface MonthProps {
@@ -13,8 +13,6 @@ interface MonthProps {
   rules: Rules;
   chosen: DateRange;
   isRange: boolean;
-  /** Which day of a range is asked for. */
-  asked: End;
   pointed: Day;
   today: Day;
   /** The one day the Tab key reaches. */
@@ -29,7 +27,7 @@ const vars = (values: Record<string, number>): CSSProperties =>
 
 /** One month. Its neighbours wait at either side, out of reach, until it's their turn. */
 export function MonthPane(props: MonthProps): ReactElement {
-  const { id, month, side, tongue, rules, chosen, isRange, asked, pointed, today, roving, noteOf } = props;
+  const { id, month, side, tongue, rules, chosen, isRange, pointed, today, roving, noteOf } = props;
   const { onPress, onPoint } = props;
   const { words, weekStart, labels } = tongue;
   const weeks = monthGrid(month, weekStart);
@@ -83,7 +81,7 @@ export function MonthPane(props: MonthProps): ReactElement {
               const noteId = note === null || note === undefined ? undefined : `${id}-${day}`;
               const end = day === chosen.from || day === chosen.to;
               const within = band !== null && day >= band.from && day <= band.to;
-              const off = !canPress(isRange ? chosen : null, day, rules, asked);
+              const off = isRange ? !pick(chosen, day, rules) : !canStart(day, rules);
               // The day somebody else arrives can still be the one you leave on.
               const taken = off && isTaken(day, rules);
               return (

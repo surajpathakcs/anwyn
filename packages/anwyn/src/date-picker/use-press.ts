@@ -1,6 +1,6 @@
-// Pressing days. The browser's own click does most of it; this adds what a click loses: a hand that slips onto the
-// next day, a press while the month is still sliding in, and a stay drawn from its first day to its last. With a
-// finger, sliding sideways changes the month; moving up or down still scrolls the page.
+// Pressing days: the day you press is the day you get. The browser's own click does most of it; this adds what a click
+// loses, a hand still moving when it presses, and a press while the month is still sliding in. With a finger, sliding
+// sideways changes the month; moving up or down still scrolls the page.
 import { useRef, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import type { Day } from "../internal/days";
 import { useLatest } from "../internal/ref";
@@ -9,8 +9,6 @@ import { useFollow } from "../internal/use-follow";
 
 /** Movement before a finger is sliding the month, in px. */
 const SLOP = 10;
-/** How far a mouse may slip off a day and still mean it, in px. */
-const SLIP = 12;
 
 interface Press {
   id: number;
@@ -22,17 +20,12 @@ interface Press {
   /** How far the month has been slid. */
   by: number;
   sliding: boolean;
-  /** A stay is being drawn from `day`. */
-  drawing: boolean;
   trail: Trail;
 }
 
 interface Presses {
   go: (by: -1 | 1) => boolean;
   choose: (day: Day) => void;
-  /** Whether a stay is being chosen, and if its first day already is. */
-  isRange: boolean;
-  isHalf: boolean;
 }
 
 const dayOf = (el: Element | null): Day => el?.closest<HTMLElement>("[data-anwyn-day]")?.dataset.anwynDay ?? "";
@@ -42,7 +35,10 @@ const dayAt = ({ clientX, clientY }: { clientX: number; clientY: number }): Day 
 /** Ends the month's slide at once, so what is under the pointer is what was meant. Returns whether it was moving. */
 function settle(el: HTMLElement): boolean {
   if (!("getAnimations" in el)) return false;
-  const moves = el.getAnimations({ subtree: true }).filter((move) => move.playState === "running");
+  const moves = el.getAnimations({ subtree: true }).filter(({ playState, effect }) => {
+    const target = effect instanceof KeyframeEffect ? effect.target : null;
+    return playState === "running" && target?.classList.contains("anwyn-date-month");
+  });
   for (const move of moves) move.finish();
   return moves.length > 0;
 }
@@ -59,24 +55,13 @@ export function usePress(ref: RefObject<HTMLElement | null>, presses: Presses) {
     if (day) now.current.choose(day);
   };
 
-  const mouseMove = (event: PointerEvent): void => {
-    const held = press.current;
-    if (!held?.day || held.drawing || !now.current.isRange || now.current.isHalf) return;
-    if (Math.hypot(event.clientX - held.x, event.clientY - held.y) <= SLIP) return;
-    const day = dayAt(event);
-    if (!day || day === held.day) return;
-    held.drawing = true;
-    now.current.choose(held.day);
-  };
   const mouseEnd = (event: PointerEvent, cancelled: boolean): void => {
     const held = press.current;
     press.current = null;
     if (!held?.day || cancelled) return;
-    const day = dayAt(event);
-    if (day === held.day) {
-      if (!held.seen) choose(day);
-    } else if (Math.hypot(event.clientX - held.x, event.clientY - held.y) <= SLIP) choose(held.day);
-    else if (day && (held.drawing || now.current.isHalf)) choose(day);
+    if (held.seen && dayAt(event) === held.day) return; // the click does it
+    // Let go on another day: still the one that was pressed. Let go off the calendar: none.
+    if (ref.current?.contains(document.elementFromPoint(event.clientX, event.clientY))) choose(held.day);
   };
 
   const slide = (event: PointerEvent): void => {
@@ -134,10 +119,9 @@ export function usePress(ref: RefObject<HTMLElement | null>, presses: Presses) {
         seen: day === pressed,
         by: 0,
         sliding: false,
-        drawing: false,
         trail: createTrail(timeStamp),
       };
-      if (event.pointerType === "mouse") follow(id, mouseMove, mouseEnd);
+      if (event.pointerType === "mouse") follow(id, () => undefined, mouseEnd);
       else follow(id, slide, slideEnd);
     },
     onClickCapture: (event: { stopPropagation: () => void; detail: number }): void => {

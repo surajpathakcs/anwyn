@@ -38,6 +38,22 @@ export interface DateLabels {
   invalid: string;
   /** Shown when a typed date can't be chosen. Default "That date can't be chosen". */
   refused: string;
+  /** Why a day of a range can't be chosen: it's before `min`. Default such as "Choose 1 Apr 2027 or later". */
+  tooEarly: (first: string) => string;
+  /** It's after `max`. Default such as "Choose 31 Oct 2027 or earlier". */
+  tooLate: (last: string) => string;
+  /** It's taken. Default "That day is unavailable". */
+  taken: string;
+  /** A taken day comes before it. Default such as "18 May 2027 is unavailable, so end by then". */
+  blocked: (day: string) => string;
+  /** The shortest stay doesn't fit after it. Default such as "Fewer than 2 nights are free from that day". */
+  noRoom: (least: number) => string;
+  /** It's the first day again. Default "Choose a day after the first". */
+  sameDay: string;
+  /** The stay would be too short. Default such as "That's 1 night. The least is 2". */
+  tooShort: (nights: number, least: number) => string;
+  /** Or too long. Default such as "That's 20 nights. The most is 14". */
+  tooLong: (nights: number, most: number) => string;
   /** Shown when a required date is missing as the form is sent. Default "Please choose a date". */
   missing: string;
 }
