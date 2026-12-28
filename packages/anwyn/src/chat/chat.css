@@ -15,7 +15,8 @@
     --anwyn-chat-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
     --anwyn-chat-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
     --anwyn-chat-error: var(--anwyn-error, #a8452f);
-    --anwyn-chat-radius: calc(var(--anwyn-radius, 0.75em) * 2);
+    /* Fully round on one line, and the same corners when it grows. */
+    --anwyn-chat-radius: calc(var(--anwyn-radius, 0.9375em) * 2);
 
     @variant anwyn-dark {
       --anwyn-chat-color: var(--anwyn-color, #ededed);
@@ -213,6 +214,9 @@
   cursor: default;
 }
 .anwyn-chat-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25em;
   padding: 0.5em;
   border-radius: var(--anwyn-chat-radius);
   background: var(--anwyn-chat-bed);
@@ -223,12 +227,13 @@
   box-shadow: inset 0 0 0 2px var(--anwyn-chat-color);
 }
 .anwyn-chat-box > textarea {
-  display: block;
+  flex: 1;
+  align-self: center;
   box-sizing: border-box;
-  width: 100%;
-  max-height: calc(var(--anwyn-chat-rows) * 1.5em + 1em);
+  min-width: 0;
+  max-height: calc(var(--anwyn-chat-rows) * 1.5em + 0.75em);
   margin: 0;
-  padding: 0.5em;
+  padding: 0.375em 0.25em 0.375em 0.75em;
   overflow-y: auto;
   resize: none;
   border: 0;
@@ -244,15 +249,15 @@
 }
 .anwyn-chat-bar {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.5em;
+  align-items: center;
+  gap: 0.25em;
 }
 .anwyn-chat-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.25em;
-  min-width: 0;
+}
+.anwyn-chat-actions:empty {
+  display: none;
 }
 .anwyn-chat-send {
   display: grid;

@@ -64,7 +64,7 @@ import "anwyn/chat.css";
           { name: "busy", type: "boolean", default: "false", children: "Turns the send button into stop." },
           { name: "onStop", type: "() => void", optional: true, children: "Called by the stop button." },
           { name: "placeholder", type: "string", optional: true, children: "Words in the empty field." },
-          { name: "actions", type: "ReactNode", optional: true, children: "Your own buttons." },
+          { name: "actions", type: "ReactNode", optional: true, children: "Your own buttons, beside send." },
           { name: "maxRows", type: "number", default: "8", children: "Lines before it scrolls." },
           { name: "suggestions", type: "string[]", optional: true, children: "Ready-made messages." },
           { name: "sendLabel", type: "string", default: '"Send"', children: "The send button's name." },
@@ -81,7 +81,7 @@ import "anwyn/chat.css";
           { name: "--anwyn-chat-quiet", light: "#666666", dark: "#a1a1a1", children: "Placeholder and dots." },
           { name: "--anwyn-chat-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Field and bubble." },
           { name: "--anwyn-chat-error", light: "#a8452f", dark: "#e08a72", children: "A failed message." },
-          { name: "--anwyn-chat-radius", light: "1.5em", dark: "1.5em", children: "The field's corners." },
+          { name: "--anwyn-chat-radius", light: "1.875em", dark: "1.875em", children: "The field's corners." },
         ]}
       />
 

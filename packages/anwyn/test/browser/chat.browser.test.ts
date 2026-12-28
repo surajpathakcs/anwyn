@@ -76,6 +76,33 @@ describe("chat in a real browser", () => {
     await page.close();
   });
 
+  it("keeps the button even in its corner, on one line and on three", async () => {
+    const { page, errors } = await open();
+    const field = page.getByRole("textbox", { name: "Message" });
+    const gaps = () =>
+      field.evaluate((el: HTMLElement) => {
+        const box = (el.parentElement as HTMLElement).getBoundingClientRect();
+        const send = (el.parentElement?.querySelector(".anwyn-chat-send") as HTMLElement).getBoundingClientRect();
+        const words = el.getBoundingClientRect();
+        return {
+          top: send.top - box.top,
+          right: box.right - send.right,
+          bottom: box.bottom - send.bottom,
+          middle: words.top + words.height / 2 - (box.top + box.height / 2),
+        };
+      });
+    const one = await gaps();
+    assert.ok(Math.abs(one.top - one.bottom) < 1 && Math.abs(one.right - one.bottom) < 1, JSON.stringify(one));
+    assert.ok(Math.abs(one.middle) < 1, JSON.stringify(one));
+    await field.fill("One\nTwo\nThree");
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    const three = await gaps();
+    assert.ok(three.top > one.top + 30, JSON.stringify(three));
+    assert.ok(Math.abs(three.right - three.bottom) < 1, JSON.stringify(three));
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("lets go when the reader scrolls up, and goes back to the end", async () => {
     const { page, errors } = await open();
     assert.ok((await page.evaluate(gap)) <= 1);
