@@ -11,7 +11,7 @@ import { facts, kB } from "@/content/facts";
 import { pieces } from "@/content/pieces";
 import { templates } from "@/content/templates";
 
-const wide = "mx-auto w-full max-w-[80rem] px-6";
+const wide = "mx-auto w-full max-w-[88rem] px-6";
 const gap = "mt-28 sm:mt-48";
 const h2 = "max-w-2xl text-4xl leading-[1.06] font-medium tracking-[-0.04em] text-balance sm:text-[3.25rem]";
 const lead = "mt-5 max-w-xl text-lg leading-8 text-pretty text-muted";
@@ -65,7 +65,7 @@ export default function Home() {
         <p className="mt-6 text-sm text-muted">Free under MIT. React 19, TypeScript, no other packages.</p>
       </div>
 
-      <div className="mx-auto w-full max-w-[80rem] px-3 sm:px-6">
+      <div className="mx-auto w-full max-w-[88rem] px-3 sm:px-6">
         <Wall />
         <p className="mt-6 text-center text-muted">All of these are running, so press things.</p>
       </div>

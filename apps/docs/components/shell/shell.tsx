@@ -27,9 +27,7 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to the page
       </a>
       <header className={`${whole ? "" : "sticky top-0"} z-30 border-b border-rule bg-background`}>
-        <div
-          className={`mx-auto flex h-14 w-full items-center gap-4 px-6 text-sm sm:gap-6 ${path === "/" ? "max-w-[80rem]" : "max-w-[88rem]"}`}
-        >
+        <div className="mx-auto flex h-14 w-full max-w-[88rem] items-center gap-4 px-6 text-sm sm:gap-6">
           <Drawer
             className={`-ml-1 cursor-pointer py-2 text-muted ${link} ${beside ? "lg:hidden" : whole ? "" : "sm:hidden"}`}
           />

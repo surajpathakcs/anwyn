@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SectionsPage() {
   return (
-    <main data-wide className="mx-auto w-full max-w-6xl flex-1 px-6 pt-16 pb-32">
+    <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <h1 className="text-4xl font-medium tracking-tight">Sections</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
         Whole parts of a page. One command puts the file in your project, with your words at the top of it to change.

@@ -28,7 +28,7 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
     files: { path: string; content: string }[];
   };
   return (
-    <main data-wide className="mx-auto w-full max-w-6xl flex-1 px-6 pt-16 pb-32">
+    <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <Link href="/sections" className="text-sm text-muted transition-colors hover:text-foreground">
         All sections
       </Link>

@@ -13,7 +13,7 @@ const link = "underline decoration-rule underline-offset-4 hover:decoration-curr
 
 export default function TemplatesPage() {
   return (
-    <main data-wide className="mx-auto w-full max-w-6xl flex-1 px-6 pt-16 pb-32">
+    <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <h1 className="text-4xl font-medium tracking-tight">Templates</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
         Whole pages to start from. The code goes into your project, so everything in it is yours to change.
