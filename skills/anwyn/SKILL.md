@@ -115,6 +115,24 @@ With a shadcn theme, use this instead, and make sure `<html>` has a `light` or `
 - Dark mode follows a `dark` or `light` class or `data-theme` on a parent, and otherwise the visitor's system. **If the site is only ever light, put `class="light"` on `<html>`**, or the components turn dark for some visitors while the page doesn't.
 - Without Tailwind, put the project's reset in `@layer base { … }`. Outside a layer it also removes the components' padding.
 
+### When the wish is vague
+
+People say "make it pop" or "more premium". Turn that into settings, say in a line what you changed, and change one or two things at a time. Set them on `:root`, or on one part of the page.
+
+| They say                    | Try                                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Softer, friendlier          | `--anwyn-radius` 14px to 18px, and a warmer `--anwyn-brand`                                                                     |
+| Sharper, more serious       | `--anwyn-radius` 4px to 6px, and a dark, quiet `--anwyn-brand`                                                                  |
+| More premium, cleaner       | More space around things, fewer borders and colours, one brand colour used only for the main action, and no more than two sizes of text in a section |
+| It should pop               | One solid `Button` in the brand colour and the rest `variant="soft"` or `"plain"`. More contrast on one thing, not more effects  |
+| Too busy, cluttered         | Lighter `--anwyn-edge`, `--anwyn-quiet` for what matters less, and details moved into an Accordion or a Popover                 |
+| Too flat, no depth          | `--anwyn-paper` lighter than the page behind it, so cards and lists stand off it                                                |
+| Bigger, easier to read      | `--anwyn-size` 1.0625rem to 1.125rem, and a darker `--anwyn-quiet`                                                              |
+| Frosted glass               | `GlassButton`, over a photograph only                                                                                           |
+| More alive                  | One moving thing at most: Headline when the page opens, or a `LiquidButton` as the main action                                   |
+
+Check that words can still be read after a colour change: 4.5 to 1 for text.
+
 ## Let the components do the waiting and the failing
 
 This is what the library is best at. Don't add your own spinners, disabled states or `isLoading` flags beside it.
