@@ -63,6 +63,8 @@
   min-height: 100%;
   box-sizing: border-box;
   padding: 1em 0.25em;
+  /* What is on its way up from below must not make the conversation longer. */
+  overflow-y: clip;
 }
 /* A short conversation sits by the composer. */
 .anwyn-chat-list > :first-child {

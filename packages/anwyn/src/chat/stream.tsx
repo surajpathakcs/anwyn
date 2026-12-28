@@ -8,14 +8,16 @@ const Word = memo(function Word({ text }: { text: string }): ReactElement {
   return <span className="anwyn-chat-word">{text}</span>;
 });
 
-/** Text that lets itself out word by word, however unevenly it arrives. */
-export function Stream({ text, done }: { text: string; done: boolean }): ReactElement {
+/** Text that lets itself out word by word, however unevenly it arrives. `wait` is there until the first one. */
+export function Stream({ text, done, wait }: { text: string; done: boolean; wait: ReactElement }): ReactElement {
   const list = words(text);
   const available = ready(list, done);
   const [shown, setShown] = useState(0);
   // Under reduced motion words are shown as they come, with no frames.
   const still = useReducedMotion();
   if (still && shown !== available) setShown(available);
+  // Asked again: it starts over.
+  else if (shown > list.length) setShown(list.length);
   const state = useRef({ shown: 0, available, carry: 0 });
   const loop = useRef<Loop | null>(null);
 
@@ -41,10 +43,12 @@ export function Stream({ text, done }: { text: string; done: boolean }): ReactEl
 
   useEffect(() => {
     state.current.available = available;
-    if (still) state.current.shown = available;
-    else if (state.current.shown < available) loop.current?.wake();
-  }, [available, still]);
+    state.current.shown = still ? available : Math.min(state.current.shown, list.length);
+    if (!still && state.current.shown < available) loop.current?.wake();
+  }, [available, still, list.length]);
 
+  // Until there is a whole word to show: an empty line would drop the conversation for a moment.
+  if (shown === 0 && (!done || list.length > 0)) return wait;
   return (
     <>
       {list.slice(0, shown).map((word, i) => (

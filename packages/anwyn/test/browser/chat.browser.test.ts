@@ -46,6 +46,36 @@ describe("chat in a real browser", () => {
     await page.close();
   });
 
+  it("glides the older messages up when one is sent, and keeps its length", async () => {
+    const { page, errors } = await open();
+    await page.getByRole("textbox", { name: "Message" }).fill("Any ferries?");
+    // Read in the moment it's added, before anything has been drawn.
+    const seen = await page.evaluate(
+      () =>
+        new Promise<{ before: number; after: number; longer: number }>((resolve) => {
+          const box = document.querySelector(".anwyn-chat-scroller") as HTMLElement;
+          const old = box.querySelector('[data-id="11"]') as HTMLElement;
+          const before = old.getBoundingClientRect().top;
+          new MutationObserver((_, watch) => {
+            watch.disconnect();
+            const list = box.firstElementChild as HTMLElement;
+            resolve({
+              before,
+              after: old.getBoundingClientRect().top,
+              longer: box.scrollHeight - list.offsetHeight,
+            });
+          }).observe(box, { childList: true, subtree: true });
+          (document.querySelector(".anwyn-chat-send") as HTMLElement).click();
+        }),
+    );
+    assert.ok(Math.abs(seen.after - seen.before) < 2, `it jumped: ${JSON.stringify(seen)}`);
+    assert.ok(seen.longer <= 1, `the conversation got longer: ${JSON.stringify(seen)}`);
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    assert.ok((await page.evaluate(gap)) <= 1);
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("lets go when the reader scrolls up, and goes back to the end", async () => {
     const { page, errors } = await open();
     assert.ok((await page.evaluate(gap)) <= 1);

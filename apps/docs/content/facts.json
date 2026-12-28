@@ -4,8 +4,8 @@
   "tests": {
     "logic": 907,
     "server": 166,
-    "page": 786,
-    "browser": 517
+    "page": 787,
+    "browser": 518
   },
   "pieces": {
     "accordion": {
@@ -69,8 +69,8 @@
       "tests": 13
     },
     "chat": {
-      "size": 5937,
-      "tests": 11
+      "size": 6328,
+      "tests": 13
     },
     "choice": {
       "size": 4844,
