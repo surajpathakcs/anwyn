@@ -116,7 +116,7 @@ put("low", 4.95, warmth(73.42, 3.6, 1.1, 2.3), 1.0)
 
 # ---- One small thing at each stop, never the same one. The chart has none.
 put("near", 7.92, tap(560), 0.95, 0.35)
-put("note", 9.15, bar(440, 1.6), 0.13)
+put("note", 8.5, bar(440, 1.6), 0.13)
 put("near", 10.95, tap(390, 0.005), 1.0, -0.3)
 put("near", 11.6, tap(470, 0.005), 0.6, -0.25)
 put("near", 15.75, struck([(610, 0.4, 150), (1240, 0.14, 240)], 0.08, 0.22, 0.004), 0.8, -0.4)

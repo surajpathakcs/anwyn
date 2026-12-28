@@ -34,7 +34,7 @@ const keys: Key[] = [
 /** [from, to, where, the words]. A lighter second line follows after a "/". */
 const words: [number, number, "over" | "left" | "right" | "low", string][] = [
   [1, 2.4, "over", "This save just failed."],
-  [2.5, 4.4, "over", "Most buttons wouldn't tell you."],
+  [2.5, 4.4, "over", "A plain button wouldn't show you."],
   [5.6, 7.4, "low", "That was one button./There are 108 more components."],
   [7.8, 10.2, "left", "Answer/your customers"],
   [10.7, 12.4, "right", "Take/the booking"],

@@ -30,7 +30,8 @@ function slowTime() {
   performance.now = () => slow(now());
   Date.now = () => Math.round(ahead + slow(now()));
   const frame = window.requestAnimationFrame.bind(window);
-  window.requestAnimationFrame = (call) => frame((t) => call(slow(t)));
+  // Not the time a frame comes with: slowing CSS slows that as well, and it would be slowed twice.
+  window.requestAnimationFrame = (call) => frame(() => call(performance.now()));
   for (const name of ["setTimeout", "setInterval"]) {
     const real = window[name].bind(window);
     window[name] = (call, ms = 0, ...rest) => real(call, ms / speed, ...rest);
