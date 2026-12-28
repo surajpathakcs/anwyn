@@ -20,7 +20,6 @@ html:has(.film) {
   top: 50%;
   width: 0;
   height: 0;
-  transform-style: preserve-3d;
 }
 .film-wall {
   position: absolute;

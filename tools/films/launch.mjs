@@ -1,16 +1,17 @@
 // Films the launch film: node tools/films/launch.mjs <file.mp4> [speed] [from second] [to second]
 // The page is /frames/launch in the docs, served at FILM_URL. Needs ffmpeg and Microsoft Edge.
 //
+// Every picture is taken at half as big again and scaled down, so that small words stay sharp.
 // The page plays at a twentieth of its speed while it's filmed. Eight pictures are taken for each one in the film, and
 // six of them are laid over each other, so what moves fast is blurred as a real camera would blur it.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { chromium } from "playwright-core";
 
-const [file, speed = "0.05", first = "0", last = "28.5"] = process.argv.slice(2);
+const [file, speed = "0.03", first = "0", last = "28.5"] = process.argv.slice(2);
 if (!file) throw new Error("Say which file the film goes in.");
 const [SPEED, FROM, TO] = [Number(speed), Number(first), Number(last)];
-const RATE = 480;
+const RATE = SPEED > 0.04 ? 240 : 480; // pictures a second handed to ffmpeg: more than it can take, and it stops
 const url = process.env.FILM_URL ?? "http://localhost:3201/frames/launch";
 
 /** Everything a page can tell the time by, slowed from the moment it's told to. CSS is slowed by the browser, below. */
@@ -59,7 +60,16 @@ function drawHand() {
   addEventListener("pointerup", () => ((scale = 1), put()), true);
 }
 
-const browser = await chromium.launch({ channel: "msedge", args: ["--use-angle=d3d11", "--enable-gpu"] });
+const browser = await chromium.launch({
+  channel: "msedge",
+  args: [
+    "--use-angle=d3d11",
+    "--enable-gpu",
+    "--force-device-scale-factor=1.5",
+    "--force-gpu-mem-available-mb=3000",
+    "--num-raster-threads=4",
+  ],
+});
 const context = await browser.newContext({ viewport: null });
 const page = await context.newPage();
 page.on("pageerror", (error) => console.error(error.message));
@@ -68,7 +78,7 @@ const devtools = await context.newCDPSession(page);
 await devtools.send("Emulation.setDeviceMetricsOverride", {
   width: 1920,
   height: 1080,
-  deviceScaleFactor: 1,
+  deviceScaleFactor: 0,
   mobile: false,
 });
 await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -89,7 +99,7 @@ const ffmpeg = spawn(
   "ffmpeg",
   // prettier-ignore
   ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(RATE), "-i", "-",
-    "-vf", "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,tmix=frames=6,fps=60",
+    "-vf", `scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,tmix=frames=${RATE / 80},fps=60`,
     "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709",
     "-color_trc", "bt709", "-movflags", "+faststart", file],
   { stdio: ["pipe", "inherit", "inherit"] },
@@ -111,13 +121,15 @@ devtools.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
   taken += 1;
   void devtools.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
 });
-await devtools.send("Page.startScreencast", { format: "jpeg", quality: 94, maxWidth: 1920, maxHeight: 1080 });
+await devtools.send("Page.startScreencast", { format: "jpeg", quality: 94, maxWidth: 2880, maxHeight: 1620 });
 
 const box = await page.locator("#film-hero").getByRole("button").boundingBox();
 let hand = { x: box.x + box.width * 0.78, y: box.y + box.height * 0.72 }; // it opens with the hand already there
 await page.mouse.move(hand.x, hand.y);
-began = Date.now() / 1000;
-await page.evaluate(() => window.action());
+// TRY=1 starts at the first second asked for, to look at a part. What the hand did before then isn't there.
+const skip = process.env.TRY ? FROM : 0;
+began = Date.now() / 1000 - skip / SPEED;
+await page.evaluate((from) => window.action(from), skip);
 const time = () => (Date.now() / 1000 - began) * SPEED;
 const until = (t) => page.waitForTimeout(Math.max(0, ((t - time()) / SPEED) * 1000));
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -214,6 +226,7 @@ const scenes = [
 ];
 for (const [ends, play] of scenes) {
   if (ends > TO) break;
+  if (ends < skip) continue;
   await play().catch((error) => console.error(`${ends}: ${error.message.slice(0, 300)}`));
 }
 await until(TO + 0.1);

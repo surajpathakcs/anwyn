@@ -19,10 +19,11 @@ One shot of 28 seconds over a wall of live components. The scene, camera and wor
 All three share the same times, so a change to one means a change to the others.
 
 ```sh
-npm run dev -w docs -- -p 3201
-node tools/films/launch.mjs film.mp4
+npm run build -w docs
+npx -w docs next start -p 3200 # leave it running, and use a second terminal for the rest
+FILM_URL=http://localhost:3200/frames/launch node tools/films/launch.mjs film.mp4
 python tools/films/sound.py sound.wav
 ffmpeg -i film.mp4 -i sound.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart launch.mp4
 ```
 
-Filming takes about eight minutes. For a quick look, give a speed after the file name: `film.mp4 0.25`.
+Filming takes about sixteen minutes. It is filmed at 2880 by 1620 and scaled down, which keeps small text sharp. For a quick look, give a speed after the file name: `film.mp4 0.25`.

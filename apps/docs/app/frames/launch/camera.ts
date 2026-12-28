@@ -177,7 +177,7 @@ export function direct(setCode: (text: string) => void): () => void {
   show(0);
   run();
   Object.assign(window, {
-    action: () => (began = performance.now()),
+    action: (from = 0) => (began = performance.now() - from * 1000),
     showAt: (t: number) => ((began = null), show(t)),
     filmTime: () => (began === null ? -1 : (performance.now() - began) / 1000),
   });
