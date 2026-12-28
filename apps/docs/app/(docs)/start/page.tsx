@@ -92,6 +92,22 @@ export function Save() {
         does. To fix one, give it <C>{`theme="dark"`}</C>.
       </p>
 
+      <h2 className={h2} id="ai">
+        Using an AI agent?
+      </h2>
+      <p className={p}>
+        Give it the Anwyn skill. It tells Claude Code, Cursor and others which component to pick, how to use it and what
+        to check at the end, so they guess less.
+      </p>
+      <Code>npx skills add surajpathakcs/anwyn --skill anwyn</Code>
+      <p className={p}>
+        If yours doesn&apos;t take skills, point it at{" "}
+        <a href="/llms.txt" className={link}>
+          llms.txt
+        </a>
+        , a plain list of every component.
+      </p>
+
       <h2 className={h2}>Own the code instead</h2>
       <p className={p}>
         You can copy a component&apos;s source into your project and change anything. It won&apos;t get our fixes after
