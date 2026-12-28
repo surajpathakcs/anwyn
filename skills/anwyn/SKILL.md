@@ -23,7 +23,7 @@ grep -n -A 25 "^### Data table" node_modules/anwyn/README.md   # its example
 cat node_modules/anwyn/dist/data-table.d.ts                    # every prop, each explained
 ```
 
-Not installed yet? The same is at `https://anwyn.surajpathak.com/llms-full.txt`. It's long, so search it for `## Data table` instead of reading it all.
+Not installed yet? The same is at `https://anwyn.surajpathak.com/data-table.md`, and so for every component: its import name with `.md` after it.
 
 **Import two things**, the component and its stylesheet. Without the second it has no looks:
 

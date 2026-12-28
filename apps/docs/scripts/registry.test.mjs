@@ -15,6 +15,7 @@ import {
   propsOf,
   readable,
   readmeSection,
+  settingsOf,
   withoutOurNotes,
 } from "./registry.mjs";
 
@@ -241,4 +242,12 @@ test("a copied piece leaves our own linter's notes behind, and keeps the ones ot
     withoutOurNotes(code),
     "  clip: 0,\n  // eslint-disable-next-line react-hooks/exhaustive-deps -- once\n}, []);",
   );
+});
+
+test("lists a stylesheet's own settings once, and nobody else's", () => {
+  const css = ".a{color:var(--anwyn-tab-ink,var(--anwyn-color));gap:var(--anwyn-tab-gap);fill:var(--anwyn-tab-ink)}";
+  assert.deepEqual(settingsOf(css + ".b{--anwyn-tab-set:1;gap:var(--anwyn-table-gap)}", "tab"), [
+    "--anwyn-tab-gap",
+    "--anwyn-tab-ink",
+  ]);
 });

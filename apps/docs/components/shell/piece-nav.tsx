@@ -10,6 +10,7 @@ const guides = [
     name: "Start here",
     pages: [
       { href: "/start", name: "Get started" },
+      { href: "/start#ai", name: "AI skill" },
       { href: "/connect", name: "Connect it" },
       { href: "/quality", name: "How it's checked" },
     ],

@@ -273,6 +273,12 @@ export function readmeSection(readme, slug) {
     .trim();
 }
 
+/** The settings a stylesheet offers under its own name, such as --anwyn-select-radius, each once. */
+export function settingsOf(css, slug) {
+  const names = css.match(new RegExp(`(?<=var\\()--anwyn-${slug}-[a-z0-9-]+`, "g")) ?? [];
+  return [...new Set(names)].sort();
+}
+
 /** types.ts without its imports, doc comments and all. */
 export function propsOf(types) {
   return types

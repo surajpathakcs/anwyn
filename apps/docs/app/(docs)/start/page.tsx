@@ -105,7 +105,8 @@ export function Save() {
         <a href="/llms.txt" className={link}>
           llms.txt
         </a>
-        , a plain list of every component.
+        , a plain list of every component. For one component, press &ldquo;Copy for AI&rdquo; at the top of its page and
+        paste.
       </p>
 
       <h2 className={h2}>Own the code instead</h2>

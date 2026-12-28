@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The pictures are retaken under the same names, so a browser asks again before long instead of mixing old and new.
   images: { minimumCacheTTL: 60 },
+  // Every component's page as plain text, for AI agents: /select.md.
+  rewrites: async () => [{ source: "/:slug([a-z-]+).md", destination: "/md/:slug.md" }],
   // To try the dev server on a phone: DEV_HOST=<this computer's address on the Wi-Fi> npm run dev
   allowedDevOrigins: process.env.DEV_HOST ? [process.env.DEV_HOST] : [],
   turbopack: {

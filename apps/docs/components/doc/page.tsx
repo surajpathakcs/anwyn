@@ -7,6 +7,7 @@ import { Outline } from "@/components/shell";
 import { facts, factsOf, kB } from "@/content/facts";
 import { groupOf, neighboursOf, pieceOf } from "@/content/groups";
 import { pieces, type Slug } from "@/content/pieces";
+import { CopyPage } from "./copy-page";
 import { withHeadings } from "./headings";
 
 /** A piece by the name its page is headed with. */
@@ -66,8 +67,9 @@ export function DocHeader({ name, children }: { name: string; children: ReactNod
           </Link>
         </Fact>
         <div className="sm:ml-auto">
-          <dt className="sr-only">Import</dt>
-          <dd>
+          <dt className="sr-only">Copy</dt>
+          <dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <CopyPage slug={slug} />
             <Copy className="text-xs" value={`anwyn/${slug}`} showValue labels={{ copy: "Copy the import path" }} />
           </dd>
         </div>

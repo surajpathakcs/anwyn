@@ -1,4 +1,4 @@
-// Writes the shadcn registry (public/r/) and public/llms.txt and llms-full.txt from the library's source.
+// Writes the shadcn registry (public/r/) public/md/, and public/llms.txt and llms-full.txt from the library's source.
 // Needs the library built first, for its compiled stylesheets.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,7 @@ import {
   makeSection,
   propsOf,
   readmeSection,
+  settingsOf,
   SITE,
 } from "./registry.mjs";
 
@@ -173,7 +174,7 @@ Tailwind classes and your own CSS work on the outside of a component through \`c
 const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): ${item.description}`).join("\n");
 writeFileSync(
   `${docs}public/llms.txt`,
-  `${intro}\n## Components\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
+  `${intro}\n## Components\n\nEach has a plain text page too, with its example and every prop: add .md to its address, such as ${SITE}/select.md.\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${[
     ...apps,
@@ -185,18 +186,49 @@ writeFileSync(
 );
 
 const readme = read(`${lib}README.md`);
+const paragraphs = (...parts) => parts.filter(Boolean).join("\n\n");
 const full = built.map(({ slug, item }) => {
   const types = source(`${slug}/types.ts`);
-  return [
-    `## ${item.title}`,
-    item.description,
-    `${SITE}/${slug}`,
-    readmeSection(readme, slug),
-    types && `Props:\n\n\`\`\`ts\n${propsOf(types)}\n\`\`\``,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  const usage = readmeSection(readme, slug);
+  const props = types && `\`\`\`ts\n${propsOf(types)}\n\`\`\``;
+  return {
+    slug,
+    title: item.title,
+    description: item.description,
+    usage,
+    props,
+    settings: settingsOf(read(`${lib}dist/${slug}.css`) ?? "", slug),
+  };
 });
-writeFileSync(`${docs}public/llms-full.txt`, `${intro}\n${full.join("\n\n")}\n`);
 
-console.log(`registry: ${built.length} pieces, ${blocks.length} sections, llms.txt and llms-full.txt`);
+// One text page for each component, at its own address with .md after it. next.config.ts sends /select.md here.
+const pages = `${docs}public/md/`;
+rmSync(pages, { recursive: true, force: true });
+mkdirSync(pages, { recursive: true });
+for (const { slug, title, description, usage, props, settings } of full) {
+  const page = paragraphs(
+    `# ${title}`,
+    description,
+    `From Anwyn, a React component library: ${SITE}/${slug}`,
+    `## Install\n\nIt needs React 19 or later.\n\n\`\`\`sh\nnpm i anwyn\n\`\`\``,
+    `Or copy its source into the project:\n\n\`\`\`sh\nnpx shadcn@latest add ${SITE}/r/${slug}.json\n\`\`\``,
+    usage && `## Usage\n\n${usage}`,
+    props && `## Props\n\n${props}`,
+    settings.length &&
+      `## Styling\n\n\`className\` styles the outside. The parts inside take these CSS variables:\n\n${settings.map((name) => `- \`${name}\``).join("\n")}`,
+    `How to set the brand colour, the corners and dark mode for every component: ${SITE}/llms.txt`,
+  );
+  writeFileSync(`${pages}${slug}.md`, `${page}\n`);
+}
+writeFileSync(
+  `${docs}public/llms-full.txt`,
+  `${intro}\n${full
+    .map(({ slug, title, description, usage, props }) =>
+      paragraphs(`## ${title}`, description, `${SITE}/${slug}`, usage, props && `Props:\n\n${props}`),
+    )
+    .join("\n\n")}\n`,
+);
+
+console.log(
+  `registry: ${built.length} pieces, ${blocks.length} sections, ${full.length} text pages, llms.txt and llms-full.txt`,
+);
