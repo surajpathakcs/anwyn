@@ -97,7 +97,11 @@ export function Save() {
       </h2>
       <p className={p}>
         Give it the Anwyn skill. It tells Claude Code, Cursor and others which component to pick, how to use it and what
-        to check at the end, so they guess less.
+        to check at the end, so they guess less. There are{" "}
+        <Link href="/skills" className={link}>
+          more skills
+        </Link>{" "}
+        for motion and for finishing what you build.
       </p>
       <Code>npx skills add surajpathakcs/anwyn --skill anwyn</Code>
       <p className={p}>

@@ -47,8 +47,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/templates" className={link}>
               Templates
             </Link>
-            <Link href="/start#ai" className={`max-lg:hidden ${link}`}>
-              AI skill
+            <Link href="/skills" className={`max-lg:hidden ${link}`}>
+              AI skills
             </Link>
           </nav>
           <div className="ml-auto flex items-center gap-4 text-muted sm:gap-6">

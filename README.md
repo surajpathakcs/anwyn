@@ -68,6 +68,8 @@ npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
 
 **Showpieces:** [Anatomy](https://anwyn.surajpathak.com/anatomy), [Dust](https://anwyn.surajpathak.com/dust), [Globe](https://anwyn.surajpathak.com/globe), [Holo card](https://anwyn.surajpathak.com/holo-card), [Letter](https://anwyn.surajpathak.com/letter), [Liquid](https://anwyn.surajpathak.com/liquid), [Pond](https://anwyn.surajpathak.com/pond), [Rose](https://anwyn.surajpathak.com/rose), [Sundial](https://anwyn.surajpathak.com/sundial)
 
+**Working parts:** [Help](https://anwyn.surajpathak.com/sections/help) that answers with AI, [Share](https://anwyn.surajpathak.com/sections/share), [API keys](https://anwyn.surajpathak.com/sections/api-keys), [Getting started](https://anwyn.surajpathak.com/sections/getting-started), [Feedback](https://anwyn.surajpathak.com/sections/feedback) and [Cookie consent](https://anwyn.surajpathak.com/sections/cookies). One command each, then give them your functions.
+
 **Whole screens:** a [sign-up to paid flow](https://anwyn.surajpathak.com/templates) with its backend, a dashboard, portfolios and a landing page. Copy one and change it.
 
 ## Using an AI assistant?
@@ -77,6 +79,12 @@ Give it the Anwyn skill, which teaches it which component to choose and how to u
 ```sh
 npx skills add surajpathakcs/anwyn --skill anwyn
 ```
+
+Three more work in any web project, with or without Anwyn:
+
+- `smooth-size`: cards, dialogs and lists that glide to a new size, only where it's needed
+- `check-motion`: looks at a movement frame by frame, and finds what feels wrong
+- `finished-states`: waiting, failing, being empty and changing your mind
 
 Or point it at [llms.txt](https://anwyn.surajpathak.com/llms.txt), a plain list of every component.
 
