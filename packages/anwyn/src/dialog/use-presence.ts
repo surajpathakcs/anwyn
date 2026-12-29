@@ -8,13 +8,14 @@ import type { DialogSide } from "./types";
 interface Presence {
   open: boolean;
   side: DialogSide;
+  hasBody: boolean;
   lastPress: () => HTMLElement | null;
   onGone: () => void;
 }
 
 export function usePresence(
   dialog: RefObject<HTMLDialogElement | null>,
-  { open, side, lastPress, onGone }: Presence,
+  { open, side, hasBody, lastPress, onGone }: Presence,
 ): void {
   const motion = useRef<Motion | null>(null);
   const gone = useLatest(onGone);
@@ -42,4 +43,7 @@ export function usePresence(
         if (finished) gone.current();
       });
   }, [open, at, gone]);
+
+  // Again if it gains or loses its body, which is what is watched.
+  useIsoLayoutEffect(() => motion.current?.followSize(), [hasBody]);
 }

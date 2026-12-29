@@ -1,18 +1,30 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { prefersReducedMotion } from "../internal/media";
+import { createFold, type Fold } from "./fold";
 import type { Point } from "./use-drop";
 
 const CURVE = "cubic-bezier(0.2, 0.9, 0.2, 1)";
 
-/** New tiles rise from where the files were let go; the others glide to close or open gaps. */
-export function useGlide(list: RefObject<HTMLUListElement | null>, from: RefObject<Point | null>, ids: string): void {
+/**
+ * New tiles rise from where the files were let go; the others glide to close or open gaps, and the sheet and the list
+ * change size with them. Call what it returns before the files change.
+ */
+export function useGlide(
+  list: RefObject<HTMLUListElement | null>,
+  from: RefObject<Point | null>,
+  ids: string,
+): () => void {
   const places = useRef(new Map<string, Point>());
+  const fold = useRef<Fold | null>(null);
   useLayoutEffect(() => {
     const el = list.current;
     if (!el) return;
     const before = places.current;
     const after = new Map<string, Point>();
     const still = prefersReducedMotion() || !("animate" in el);
+    fold.current ??= createFold(el);
+    // First, so that new tiles are measured from where the list still is.
+    const glide = fold.current.settle();
     let order = 0;
     for (const tile of Array.from(el.children) as HTMLElement[]) {
       const id = tile.dataset.id ?? "";
@@ -23,7 +35,8 @@ export function useGlide(list: RefObject<HTMLUListElement | null>, from: RefObje
       if (was) {
         const x = was.x - at.x;
         const y = was.y - at.y;
-        if (x || y) tile.animate({ translate: [`${x}px ${y}px`, "0px 0px"] }, { duration: 460, easing: CURVE });
+        // Added to a glide that's still going on, so none starts with a jump.
+        if (x || y) tile.animate({ translate: [`${x}px ${y}px`, "0px 0px"] }, { ...glide, composite: "add" });
         continue;
       }
       const box = tile.getBoundingClientRect();
@@ -45,4 +58,5 @@ export function useGlide(list: RefObject<HTMLUListElement | null>, from: RefObje
     }
     places.current = after;
   }, [list, from, ids]);
+  return () => fold.current?.note();
 }

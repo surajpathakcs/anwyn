@@ -196,10 +196,11 @@
   width: 1.0667em;
   height: 1.0667em;
   color: var(--anwyn-trace-quiet);
-  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: rotate 270ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 [aria-expanded="true"] > .anwyn-trace-chevron {
   rotate: 180deg;
+  transition-duration: 360ms;
 }
 
 /* The story. Closing is the quicker of the two. */
@@ -209,15 +210,15 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    grid-template-rows 270ms cubic-bezier(0.4, 0, 0.1, 1),
     opacity 160ms ease,
-    visibility 240ms;
+    visibility 270ms;
 }
 .anwyn-trace-story[data-open] {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  transition-duration: 340ms, 260ms, 0ms;
+  transition-duration: 360ms, 260ms, 0ms;
 }
 .anwyn-trace-story > ol {
   min-width: 0;
@@ -324,6 +325,22 @@
 }
 .anwyn-trace-input[open] > summary > .anwyn-trace-chevron {
   rotate: 0deg;
+}
+/* Where the browser can't glide to a height it doesn't know, it opens at once. */
+@supports (interpolate-size: allow-keywords) {
+  .anwyn-trace-input {
+    interpolate-size: allow-keywords;
+  }
+  .anwyn-trace-input::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 270ms cubic-bezier(0.4, 0, 0.1, 1),
+      content-visibility 270ms allow-discrete;
+  }
+  .anwyn-trace-input[open]::details-content {
+    height: auto;
+  }
 }
 .anwyn-trace-input > dl {
   margin: 0.25em 0;

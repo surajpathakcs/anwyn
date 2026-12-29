@@ -56,7 +56,7 @@ export function Sortable<T>({
   const missing = removed && !items.some((item) => keyOf(item) === keyOf(removed.item)) ? removed : null;
   const { measure, settle } = useGlide(list, JSON.stringify(items.map(keyOf)));
 
-  useStage(stage, items.length === 0);
+  useStage(stage, items.length);
 
   const change = (next: T[]): void => {
     measure();

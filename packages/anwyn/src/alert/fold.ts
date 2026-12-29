@@ -60,7 +60,7 @@ export function createFold(root: HTMLElement): Fold {
   };
   /** From where it is to where it belongs, and then it's the page's own again. */
   const settle = (from: Shape, duration: number): Animation => {
-    const going = go(from, shape(), { duration, easing: "cubic-bezier(0.2, 0.9, 0.2, 1)" });
+    const going = go(from, shape(), { duration, easing: "cubic-bezier(0.4, 0, 0.1, 1)" });
     going.finished.then(
       () => {
         if (move === going) rest();
@@ -95,7 +95,7 @@ export function createFold(root: HTMLElement): Fold {
         rest();
         return;
       }
-      along(settle(from, 420), part, 1);
+      along(settle(from, 360), part, 1);
     },
     drawn() {
       if (move) {

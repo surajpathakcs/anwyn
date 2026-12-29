@@ -31,6 +31,9 @@ const choices = [
 
 export function Team({ people, onChange, onInvited }: TeamProps) {
   const [round, setRound] = useState(0);
+  const [first] = useState(() => new Set(people.map(({ id }) => id)));
+  /** Who is leaving, and who stays once their row has folded. */
+  const [leaving, setLeaving] = useState<{ id: string; left: Person[] } | null>(null);
 
   async function setRole(person: Person, role: Role) {
     onChange(people.map((each) => (each === person ? { ...each, role } : each)));
@@ -53,38 +56,53 @@ export function Team({ people, onChange, onInvited }: TeamProps) {
         left = await removePerson(person.id);
       },
     });
-    if (yes) onChange(left);
+    if (yes) setLeaving({ id: person.id, left });
   }
 
   return (
     <>
       <ul className="divide-y divide-border border-b border-border">
         {people.map((person) => (
-          <li key={person.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 first:pt-0">
-            <Avatar name={person.name} />
-            <div className="min-w-40 flex-1">
-              <p className="break-words">{person.name}</p>
-              {person.invited ? (
-                <Badge className="mt-1">Invited</Badge>
-              ) : (
-                <p className="text-sm break-words text-muted-foreground">{person.email}</p>
-              )}
-            </div>
-            {person.role === "Owner" ? (
-              <p className="text-muted-foreground">Owner</p>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Select
-                  label={`Role of ${person.name}`}
-                  value={person.role}
-                  options={choices}
-                  onValueChange={(role) => void setRole(person, role as Role)}
-                />
-                <Button variant="plain" onClick={() => void remove(person)}>
-                  Remove<span className="sr-only"> {person.name}</span>
-                </Button>
+          <li
+            key={person.id}
+            inert={leaving?.id === person.id}
+            onTransitionEnd={(event) => {
+              if (leaving?.id !== person.id || event.target !== event.currentTarget) return;
+              setLeaving(null);
+              onChange(leaving.left);
+            }}
+            className={`group grid transition-[grid-template-rows,opacity] duration-380 ease-[cubic-bezier(0.4,0,0.1,1)] motion-reduce:duration-1 ${
+              leaving?.id === person.id ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
+            } ${first.has(person.id) ? "" : "starting:grid-rows-[0fr] starting:opacity-0"}`}
+          >
+            <div className="min-h-0 overflow-clip [overflow-clip-margin:4px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 group-first:pt-0">
+                <Avatar name={person.name} />
+                <div className="min-w-40 flex-1">
+                  <p className="break-words">{person.name}</p>
+                  {person.invited ? (
+                    <Badge className="mt-1">Invited</Badge>
+                  ) : (
+                    <p className="text-sm break-words text-muted-foreground">{person.email}</p>
+                  )}
+                </div>
+                {person.role === "Owner" ? (
+                  <p className="text-muted-foreground">Owner</p>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Select
+                      label={`Role of ${person.name}`}
+                      value={person.role}
+                      options={choices}
+                      onValueChange={(role) => void setRole(person, role as Role)}
+                    />
+                    <Button variant="plain" onClick={() => void remove(person)}>
+                      Remove<span className="sr-only"> {person.name}</span>
+                    </Button>
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </li>
         ))}
       </ul>

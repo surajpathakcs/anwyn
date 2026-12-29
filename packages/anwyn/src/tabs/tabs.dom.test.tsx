@@ -71,6 +71,23 @@ describe("Tabs", () => {
     assert.deepEqual(sides(), [false, false]);
   });
 
+  it("glides from the height it was seen at to the new one", () => {
+    render(<Tabs label="Numbers" tabs={tabs} />);
+    const box = document.querySelector<HTMLElement>(".anwyn-tabs-panels");
+    assert.ok(box);
+    let height = 40;
+    Object.defineProperty(box, "offsetHeight", { configurable: true, get: () => height });
+    const glides: unknown[] = [];
+    box.animate = (frames) => {
+      glides.push((frames as { height: string[] }).height);
+      return { cancel: () => undefined } as Animation;
+    };
+    act(() => resize(box, 300, 40));
+    height = 90; // the new panel's, as soon as it's in the page
+    fireEvent.click(screen.getByRole("tab", { name: "Two" }));
+    assert.deepEqual(glides, [["40px", "90px"]]);
+  });
+
   it("is a plain switch without contents, and leaves nothing behind", () => {
     const { unmount } = render(<Tabs label="Numbers" tabs={tabs.map(({ id, label }) => ({ id, label }))} />);
     assert.equal(document.querySelector('[role="tabpanel"]'), null);

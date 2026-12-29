@@ -190,7 +190,7 @@ export function SoftList<T>({
             if (isGone && event.target === event.currentTarget && event.propertyName === "grid-template-rows")
               drop(key);
           }}
-          className={`group grid transition-[grid-template-rows,opacity] duration-600 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:duration-1 ${
+          className={`group grid transition-[grid-template-rows,opacity] duration-380 ease-[cubic-bezier(0.4,0,0.1,1)] motion-reduce:duration-1 ${
             isGone ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
           } ${isNew ? "starting:grid-rows-[0fr] starting:opacity-0" : ""}`}
         >

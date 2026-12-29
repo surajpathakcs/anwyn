@@ -2,7 +2,8 @@
 import { prefersReducedMotion } from "../internal/media";
 
 const ID = "anwyn-code";
-const HOUSE = "cubic-bezier(0.2, 0.9, 0.2, 1)";
+/** Gathers speed: the block is being read when it changes. */
+const EASE = "cubic-bezier(0.4, 0, 0.1, 1)";
 const LINES = "code > .anwyn-code-line:not([hidden])";
 
 interface Place {
@@ -79,7 +80,7 @@ export function createMoves(scroller: HTMLElement, ghosts: HTMLElement): Moves {
 
     const { top: edge } = scroller.getBoundingClientRect();
     const inView = (top: number): boolean => edge + top > -200 && edge + top < window.innerHeight + 100;
-    const move = { id: ID, duration: 420, easing: HOUSE };
+    const move = { id: ID, duration: 420, easing: EASE };
     if (tall !== height) scroller.animate({ height: [`${tall}px`, `${height}px`] }, move);
     if (how === "fold") return;
     if (how === "swap") {

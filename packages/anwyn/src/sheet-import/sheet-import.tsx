@@ -6,6 +6,7 @@ import { labelsOf } from "./labels";
 import { MatchStep } from "./match-step";
 import { Pick } from "./pick";
 import type { SheetImportProps } from "./types";
+import { useGlide } from "./use-glide";
 import { useSheet } from "./use-sheet";
 
 /** Takes a spreadsheet and gives you clean rows: the columns are matched, and what's wrong is corrected on the spot. */
@@ -24,12 +25,15 @@ export function SheetImport({
 }: SheetImportProps): ReactElement {
   const root = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(root, ref);
+  const inner = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const labels = labelsOf(own);
   const format = new Intl.NumberFormat(locale);
   const number = (value: number): string => format.format(value);
   const sheet = useSheet({ columns, onImport, maxRows, dayFirst: dates === "day-first", labels, number });
   const { step, problem, imported } = sheet;
+  // What's left after an import is another list.
+  useGlide(inner, `${step} ${String(imported)}`, problem);
 
   // Each step starts at its title, for the keyboard and for screen readers.
   const before = useRef(step);
@@ -48,7 +52,7 @@ export function SheetImport({
       data-anwyn-theme={theme}
       data-anwyn-step={step}
     >
-      <div className="anwyn-sheet-import-in">
+      <div ref={inner} className="anwyn-sheet-import-in">
         {step === "file" ? null : (
           <div className="anwyn-sheet-import-way" aria-hidden="true">
             {["match", "check", "done"].map((each, i, all) => (

@@ -69,7 +69,7 @@
   width: 4em;
 }
 .anwyn-sidebar[data-anwyn-ready] .anwyn-sidebar-column {
-  transition: width 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: width 360ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-toggle,
 .anwyn-sidebar-drawer {
@@ -280,7 +280,7 @@
   flex: none;
   width: 1em;
   height: 1em;
-  transition: rotate 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: rotate 300ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-chevron:dir(rtl) {
   scale: -1 1;
@@ -315,7 +315,7 @@
   position: relative;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-fold[data-anwyn-open] {
   grid-template-rows: 1fr;

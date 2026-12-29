@@ -73,8 +73,11 @@ export function Upload({
     { onUpload, onItemsChange, accept, maxSize, maxFiles, multiple },
     say,
   );
+  const ids = entries.map((entry) => entry.id).join();
+  const note = useGlide(list, from, ids);
   const take = (files: File[], point: Point | null): void => {
     from.current = point;
+    note();
     const { taken, refused } = add(files);
     setSaid(
       [taken.length ? text.added(taken.length) : "", ...refused.map(({ file, why }) => `${file.name}: ${text[why]}`)]
@@ -83,8 +86,6 @@ export function Upload({
     );
   };
   const { over, handlers } = useDrop(root, accept, take);
-  const ids = entries.map((entry) => entry.id).join();
-  useGlide(list, from, ids);
 
   /** Set while the input is telling the form of files we put in it. */
   const telling = useRef(false);
@@ -140,6 +141,7 @@ export function Upload({
   const drop = (gonner: string): void => {
     gone.current = entries.findIndex((entry) => entry.id === gonner);
     from.current = null;
+    note();
     remove(gonner);
   };
 

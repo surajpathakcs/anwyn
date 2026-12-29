@@ -1,7 +1,8 @@
 // Grows a sheet out of a card and back into it. No React.
 import { prefersReducedMotion } from "../internal/media";
 
-const EASE = "cubic-bezier(0.3, 0.95, 0.2, 1)";
+/** Gathers speed, so the way is seen, and lands softly. */
+const EASE = "cubic-bezier(0.4, 0, 0.1, 1)";
 type Box = Pick<DOMRect, "left" | "top" | "width" | "height">;
 
 const frame = (box: Box, radius: string): Keyframe => ({

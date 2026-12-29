@@ -36,7 +36,7 @@ export function Panel({
   const merged = useMergedRefs(dialog, ref);
   const id = useDomId("anwyn-dialog");
   const pressedOutside = useRef(false);
-  usePresence(dialog, { open, side, lastPress, onGone });
+  usePresence(dialog, { open, side, hasBody: children !== undefined, lastPress, onGone });
   const pull = usePull(dialog, side, onClose);
 
   // The dialog itself is only hit beside its contents: on the backdrop. A press that began

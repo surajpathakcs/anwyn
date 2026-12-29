@@ -14,6 +14,6 @@ export function growCard(card: HTMLElement, start: DOMRect): void {
       },
       { translate: "0px 0px", clipPath: "inset(0 0 0 0 round 1em)" },
     ],
-    { duration: 420, easing: "cubic-bezier(0.2, 0.9, 0.2, 1)" },
+    { duration: 420, easing: "cubic-bezier(0.4, 0, 0.1, 1)" },
   );
 }

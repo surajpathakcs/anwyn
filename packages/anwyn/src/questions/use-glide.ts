@@ -26,7 +26,7 @@ export function useGlide(el: RefObject<HTMLElement | null>): Glide {
         if (Math.abs(end - start) < 1) return;
         moving.current = card.animate(
           { height: [`${start}px`, `${end}px`] },
-          { duration: 340, easing: "cubic-bezier(0.2, 0.9, 0.2, 1)" },
+          { duration: 340, easing: "cubic-bezier(0.4, 0, 0.1, 1)" },
         );
       },
     }),

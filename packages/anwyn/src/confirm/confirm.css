@@ -49,11 +49,30 @@
 }
 .anwyn-confirm::backdrop {
   background: var(--anwyn-confirm-shade);
-  transition: opacity 260ms ease;
+  transition: opacity 560ms cubic-bezier(0.4, 0, 0.1, 1);
 
   @starting-style {
     opacity: 0;
   }
+}
+.anwyn-confirm[data-leaving]::backdrop {
+  opacity: 0;
+  transition-duration: 420ms;
+}
+/* On its way, the paper and its shadow are drawn apart, so they can be cut to the button's size. */
+.anwyn-confirm[data-moving] {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.anwyn-confirm[data-moving]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+/* It all fits once it's still, so no scrollbar on the way there. */
+.anwyn-confirm[data-gliding] {
+  overflow: clip;
 }
 .anwyn-confirm h2 {
   margin: 0;
@@ -102,6 +121,12 @@
 .anwyn-confirm-error:not(:empty),
 .anwyn-confirm-slow:not(:empty):not(:has(> span)) {
   margin-block-start: 0.75rem;
+  animation: anwyn-confirm-say 260ms ease 100ms backwards;
+}
+@keyframes anwyn-confirm-say {
+  from {
+    opacity: 0;
+  }
 }
 /* "Working" is said, and shown by the button. */
 .anwyn-confirm-slow > span {
@@ -196,6 +221,10 @@
   .anwyn-confirm *,
   .anwyn-confirm::backdrop {
     transition: none !important;
+  }
+  .anwyn-confirm-error,
+  .anwyn-confirm-slow {
+    animation: none !important;
   }
   /* Something still has to say it's working. */
   .anwyn-confirm-action > i {

@@ -3,7 +3,8 @@ import { cut, onto, type Box } from "./box";
 import { prefersReducedMotion } from "./media";
 
 const ID = "anwyn-grow";
-const EASE = "cubic-bezier(0.3, 0.95, 0.2, 1)";
+/** Gathers speed, so the way is seen, and lands softly. */
+const EASE = "cubic-bezier(0.4, 0, 0.1, 1)";
 
 export interface Grow {
   /** Called halfway through the other way, it turns round from there. Resolves true if it got to the end. */
