@@ -140,8 +140,8 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
           {tools}
         </Tools>
         {selectable && actions ? (
-          <div className="anwyn-data-table-bar" data-open={isChosen || undefined}>
-            <span role="status">{isChosen ? labels.selected(picked.keys.length.toLocaleString(locale)) : ""}</span>
+          <div className="anwyn-data-table-bar">
+            <span role="status">{labels.selected(picked.keys.length.toLocaleString(locale))}</span>
             {isChosen ? actions(picked.keys, picked.clear) : null}
           </div>
         ) : null}

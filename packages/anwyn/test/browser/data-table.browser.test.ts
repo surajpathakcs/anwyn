@@ -117,6 +117,32 @@ describe("data table in a real browser", () => {
     }
   });
 
+  it("keeps the rows where they are when the first is chosen", async () => {
+    const { page, box, done } = await open({ count: 20, pageSize: 10, selectable: true });
+    const was = (await box.boundingBox())?.y;
+    await page.locator("tr[data-key] input").first().click();
+    await page.getByText("1 selected").waitFor();
+    await page.getByRole("button", { name: "Export 1" }).waitFor();
+    assert.equal((await box.boundingBox())?.y, was);
+    await done();
+  });
+
+  it("chooses a card on a phone by its box, and presses its button, without opening it", async () => {
+    const { page, done } = await open(
+      { count: 20, pageSize: 5, selectable: true, isRemovable: true },
+      { width: 390, touch: true },
+    );
+    const card = page.locator("tr[data-key]").first();
+    await card.getByRole("checkbox").tap();
+    await page.getByText("1 selected").waitFor();
+    await card.getByRole("button", { name: "Delete" }).tap();
+    assert.equal(await page.locator("[data-pressed]").textContent(), "");
+    // What takes the press there is the one that covers the card.
+    await card.getByText("Loft").tap({ force: true });
+    assert.equal(await page.locator("[data-pressed]").textContent(), "Guest 1");
+    await done();
+  });
+
   it("filters by keyboard alone, and Tab goes on from the button", async () => {
     const { page, done } = await open({ count: 40 });
     const filter = page.getByRole("button", { name: "Filter", exact: true });

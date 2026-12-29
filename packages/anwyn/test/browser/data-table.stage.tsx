@@ -80,6 +80,7 @@ export function Stage({
           search
           pageSize={pageSize}
           selectable={selectable}
+          actions={selectable ? (keys) => <button style={{ height: 44 }}>Export {keys.length}</button> : undefined}
           onRowPress={(row) => setPressed(row.guest)}
         />
       </div>

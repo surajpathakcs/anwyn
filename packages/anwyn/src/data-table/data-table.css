@@ -260,15 +260,13 @@
   padding-inline-start: 0;
 }
 
-/* What can be done with the chosen rows */
+/* What can be done with the chosen rows. Its room is there before any are, or the first tick would push them away. */
 .anwyn-data-table-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75em;
-}
-.anwyn-data-table-bar[data-open] {
-  min-height: 2.75em;
+  min-height: max(2.75em, 44px);
   padding-bottom: 0.85em;
 }
 .anwyn-data-table-bar > [role="status"] {
@@ -642,6 +640,7 @@
   .anwyn-data-table tbody > tr > td.anwyn-data-table-check {
     position: absolute !important;
     inset: 0.2em auto auto 0;
+    z-index: 2;
     width: 44px;
   }
   .anwyn-data-table tbody > tr > td.anwyn-data-table-check:dir(rtl) {
@@ -654,6 +653,11 @@
     content: "";
     position: absolute;
     inset: 0;
+  }
+  /* The press covers the whole card, and what has a press of its own lies above it. */
+  .anwyn-data-table td > div :is(a, button, input, select, textarea, label) {
+    position: relative;
+    z-index: 2;
   }
   .anwyn-data-table tbody > tr.anwyn-data-table-gap {
     display: block;

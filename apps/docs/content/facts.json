@@ -5,7 +5,7 @@
     "logic": 909,
     "server": 166,
     "page": 788,
-    "browser": 520
+    "browser": 523
   },
   "pieces": {
     "accordion": {
@@ -73,7 +73,7 @@
       "tests": 14
     },
     "choice": {
-      "size": 6514,
+      "size": 6537,
       "tests": 15
     },
     "code": {
@@ -117,8 +117,8 @@
       "tests": 62
     },
     "data-table": {
-      "size": 15391,
-      "tests": 28
+      "size": 15408,
+      "tests": 30
     },
     "date-picker": {
       "size": 16319,
@@ -253,8 +253,8 @@
       "tests": 13
     },
     "notifications": {
-      "size": 10629,
-      "tests": 35
+      "size": 11201,
+      "tests": 36
     },
     "page-transition": {
       "size": 3599,

@@ -222,6 +222,61 @@ describe("notification centre in a real browser", () => {
     await page.close();
   });
 
+  it("unfolds the earlier ones of a thread, and folds them back, also halfway", async () => {
+    const page = await start({ count: 6 });
+    const errors = watchErrors(page);
+    await add(page, "one", { group: "g", at: new Date(Date.now() - 2000).toISOString() });
+    await add(page, "two", { group: "g", at: new Date(Date.now() - 1000).toISOString() });
+    await row(page, "two").getByRole("button", { name: "1 earlier" }).waitFor();
+    const height = (id: string) => row(page, id).evaluate((el) => el.getBoundingClientRect().height);
+    /** Presses, and gives the row's height as it starts and halfway. Then it goes on. */
+    const press = () =>
+      row(page, "two").evaluate(async (head) => {
+        head.querySelector<HTMLButtonElement>("[aria-expanded]")?.click();
+        await Promise.resolve();
+        const earlier = head.nextElementSibling as HTMLElement;
+        const [move] = earlier.getAnimations();
+        move.pause();
+        return [0, 140].map((at) => {
+          move.currentTime = at;
+          return earlier.getBoundingClientRect().height;
+        });
+      });
+    const go = () => row(page, "one").evaluate((el) => el.getAnimations().forEach((move) => move.play()));
+
+    const [begins, halfway] = await press();
+    await go();
+    await pause(page, 500);
+    const whole = await height("one");
+    assert.ok(begins < 2 && halfway > 5 && halfway < whole - 5, `${begins} ${halfway} ${whole}`);
+
+    const [from, folding] = await press();
+    assert.ok(Math.abs(from - whole) < 2 && folding < whole - 5, `${from} ${folding}`);
+    // Changed its mind: it opens again from there.
+    const [again] = await press();
+    assert.ok(Math.abs(again - folding) < 2, `${again} ${folding}`);
+    await go();
+    await pause(page, 500);
+    assert.equal(await height("one"), whole);
+
+    await press();
+    await go();
+    await eventually(async () => (await row(page, "one").count()) === 0, "the thread is folded");
+
+    // Removed while it folds: the whole thread goes.
+    await press();
+    await go();
+    await pause(page, 500);
+    await press();
+    await row(page, "two")
+      .getByRole("button", { name: "Remove" })
+      .evaluate((el: HTMLElement) => el.click());
+    await row(page, "two").getByRole("button", { name: "Undo" }).waitFor();
+    await eventually(async () => (await row(page, "one").count()) === 0, "the earlier one goes too");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
   it("takes three hundred, and holds its place there too", async () => {
     const page = await start({ count: 300 });
     await scroller(page).evaluate((el) => (el.scrollTop = 9000));

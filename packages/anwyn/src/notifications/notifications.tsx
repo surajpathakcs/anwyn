@@ -14,6 +14,7 @@ import { useDealt } from "./use-dealt";
 import { useFocus } from "./use-focus";
 import { useArrivals, useNews } from "./use-news";
 import { useNow } from "./use-now";
+import { useSpread } from "./use-spread";
 import { WORDS } from "./words";
 
 /** A list of what has happened, where new things wait and the row being read stays put. */
@@ -42,10 +43,10 @@ export function Notifications({
   const [pointed, setPointed] = useState(false);
   const [focused, setFocused] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   /** While only the unread are asked for: what was unread then, or has come since. It stays when read. */
   const [only, setOnly] = useState<ReadonlySet<string> | null>(null);
   const [trouble, setTrouble] = useState("");
+  const { open, spread, toggle } = useSpread(root);
   const seen = useInView(root);
   const now = useNow(seen);
 
@@ -73,7 +74,7 @@ export function Notifications({
   const latest = useLatest({ list, pointed, focused });
 
   const idsOf = ({ notice, stack }: Entry): string[] =>
-    notice.group !== undefined && open.has(notice.group) ? [notice.id] : [notice.id, ...stack.map((n) => n.id)];
+    notice.group !== undefined && spread.has(notice.group) ? [notice.id] : [notice.id, ...stack.map((n) => n.id)];
   const readIds = (entry: Entry): string[] => {
     const all = new Set(idsOf(entry));
     return unread.filter((n) => all.has(n.id)).map((n) => n.id);
@@ -181,7 +182,7 @@ export function Notifications({
             list={list}
             id={id}
             more={more}
-            open={open}
+            spread={spread}
             pending={dealt.pending}
             current={focus.current}
             now={now}
@@ -193,11 +194,7 @@ export function Notifications({
             onRemove={remove}
             onUndo={dealt.undo}
             onHold={dealt.hold}
-            onSpread={(group) => {
-              const next = new Set(open);
-              if (!next.delete(group)) next.add(group);
-              setOpen(next);
-            }}
+            onSpread={toggle}
           />
           {list.length === 0 ? <div className="anwyn-notifications-empty">{empty}</div> : null}
           {more && onMore ? <Older onMore={() => (focus.older(), onMore())} labels={words} /> : null}
