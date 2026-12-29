@@ -363,6 +363,33 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
 [data-anwyn-jumps] > .anwyn-radio-cards-frame {
   transition: none;
 }
+/* On its way to another card it's drawn as lines, and lies there as a frame again once it has arrived. */
+.anwyn-radio-cards-ink {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+.anwyn-radio-cards-ink path {
+  /* All of it, and then a gap that's longer than it is. */
+  stroke-dasharray: 1 2;
+}
+.anwyn-radio-cards-ink circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-anwyn-draws] > .anwyn-radio-cards-ink {
+  display: block;
+}
+[data-anwyn-draws] > .anwyn-radio-cards-frame {
+  visibility: hidden;
+}
 
 @media (pointer: coarse) {
   .anwyn-switch-control > input ~ .anwyn-switch-face::before {
