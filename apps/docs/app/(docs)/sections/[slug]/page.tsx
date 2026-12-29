@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Fragment } from "react";
 import type { Metadata } from "next";
@@ -8,7 +8,8 @@ import { Code as CodeFiles } from "anwyn/code";
 import { C, Code, h2, p } from "@/components/doc";
 import { SectionPreview } from "@/components/sections/preview";
 import { waysOf } from "@/content/connect";
-import { emailSettings, sections } from "@/content/sections";
+import { emailSettings, routes, sections } from "@/content/sections";
+import { componentOf } from "@/content/sites";
 
 export const generateStaticParams = () => sections.map(({ slug }) => ({ slug }));
 
@@ -22,11 +23,17 @@ export async function generateMetadata({ params }: PageProps<"/sections/[slug]">
 export default async function SectionPage({ params }: PageProps<"/sections/[slug]">) {
   const section = find((await params).slug);
   if (!section) notFound();
-  const { slug, name, blurb, connect } = section;
+  const { slug, name, blurb, connect, goes } = section;
+  const route = routes.find((each) => each.for === slug);
   // What the command gives, so that the code here is the code you get.
   const item = JSON.parse(readFileSync(join(process.cwd(), "public/r", `section-${slug}.json`), "utf8")) as {
     files: { path: string; content: string }[];
   };
+  // The working parts have an example, the very one that runs above. The others need no more than their tag.
+  const example = join(process.cwd(), "sections/examples", `${slug}.tsx`);
+  const usage = existsSync(example)
+    ? readFileSync(example, "utf8").replaceAll('"@/sections/', '"@/components/sections/').trim()
+    : `import { ${componentOf(slug)} } from "@/components/sections/${slug}";\n\nexport default function Page() {\n  return <${componentOf(slug)} />;\n}`;
   return (
     <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <Link href="/sections" className="text-sm text-muted transition-colors hover:text-foreground">
@@ -39,9 +46,32 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
         <h2 className={h2}>Put it in your project</h2>
         <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/section-${slug}.json`}</Code>
         <p className={p}>
-          It arrives as a file or two, along with any pieces it uses. Change the words at the top of it, and the
-          photographs for your own. It needs Tailwind, and takes its colours from your shadcn theme.
+          It arrives as a file or two, along with any pieces it uses. The words are at the top of it, yours to change,
+          and any photographs are there to be replaced. It needs Tailwind, and takes its colours from your shadcn theme.
         </p>
+        {connect && !goes ? null : (
+          <>
+            <h2 className={h2}>Use it</h2>
+            <p className={p}>{goes ?? "On any page:"}</p>
+            <Code>{usage}</Code>
+          </>
+        )}
+        {route ? (
+          <>
+            <h2 className={h2}>{route.name}</h2>
+            <p className={p}>
+              For Next.js, this adds the route it calls, <C>{route.path}</C>. Write what it should know at the top of
+              that file, and leave out <C>ask</C>.
+            </p>
+            <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/connect-${route.slug}.json`}</Code>
+            <p className={p}>It needs a key, on your computer and wherever you host the site.</p>
+            <Code lang="bash">{route.env.map((setting) => `${setting}=`).join("\n")}</Code>
+            <p className={p}>
+              Every answer costs a little and the address is public, so limit how often one visitor can call it before
+              you launch. Any other model will do too: <C>ask</C> takes a function that yields text.
+            </p>
+          </>
+        ) : null}
         {connect ? (
           <>
             <h2 className={h2}>Connect it</h2>

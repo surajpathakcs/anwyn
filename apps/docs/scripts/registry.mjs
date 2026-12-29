@@ -186,13 +186,14 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
 
 /**
  * The registry item of a connector: a server function for a section, and the files beside it that it imports. It brings
- * the section, whose types it uses. `env` are left as empty lines in the project's .env.local, to fill in.
+ * the section, whose types it uses. One that opens with a path in a comment, `// app/api/x/route.ts`, goes there. `env` are left as empty lines in the project's .env.local, to fill in.
  */
-export function makeConnector({ slug, title, section, env, source }) {
+export function makeConnector({ slug, title, section, env, dependencies = [], source }) {
   const file = (name) => {
     const path = `connectors/${name}.ts`;
     const content = source(`${name}.ts`).replaceAll('"@/sections/', '"@/components/sections/');
-    return { path, content, type: "registry:lib", target: path };
+    const route = /^\/\/ (app\/\S+)\n/.exec(content)?.[1];
+    return { path, content, type: route ? "registry:file" : "registry:lib", target: route ?? path };
   };
   const main = file(slug);
   const beside = [...main.content.matchAll(/from "\.\/([\w-]+)"/g)].map(([, name]) => file(name));
@@ -202,6 +203,7 @@ export function makeConnector({ slug, title, section, env, source }) {
     type: "registry:block",
     title,
     description: "",
+    dependencies,
     registryDependencies: [`${SITE}/r/section-${section}.json`],
     files: [main, ...beside],
     envVars: Object.fromEntries(env.map((name) => [name, ""])),

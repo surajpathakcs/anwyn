@@ -2,14 +2,14 @@
   "version": "0.1.0",
   "dependencies": 0,
   "tests": {
-    "logic": 907,
+    "logic": 909,
     "server": 166,
-    "page": 787,
-    "browser": 519
+    "page": 788,
+    "browser": 520
   },
   "pieces": {
     "accordion": {
-      "size": 3070,
+      "size": 3050,
       "tests": 11
     },
     "activity": {
@@ -17,7 +17,7 @@
       "tests": 21
     },
     "alert": {
-      "size": 6090,
+      "size": 6088,
       "tests": 22
     },
     "anatomy": {
@@ -41,7 +41,7 @@
       "tests": 14
     },
     "bento": {
-      "size": 4054,
+      "size": 4051,
       "tests": 4
     },
     "board": {
@@ -49,7 +49,7 @@
       "tests": 21
     },
     "booking": {
-      "size": 10249,
+      "size": 10262,
       "tests": 14
     },
     "breadcrumbs": {
@@ -73,11 +73,11 @@
       "tests": 14
     },
     "choice": {
-      "size": 4844,
-      "tests": 13
+      "size": 6514,
+      "tests": 15
     },
     "code": {
-      "size": 12979,
+      "size": 12978,
       "tests": 23
     },
     "color-picker": {
@@ -85,7 +85,7 @@
       "tests": 38
     },
     "combobox": {
-      "size": 10495,
+      "size": 10740,
       "tests": 24
     },
     "command-menu": {
@@ -97,7 +97,7 @@
       "tests": 11
     },
     "confirm": {
-      "size": 5482,
+      "size": 6582,
       "tests": 17
     },
     "copy": {
@@ -129,8 +129,8 @@
       "tests": 36
     },
     "dialog": {
-      "size": 5107,
-      "tests": 13
+      "size": 5865,
+      "tests": 14
     },
     "dock": {
       "size": 6854,
@@ -145,7 +145,7 @@
       "tests": 17
     },
     "editor": {
-      "size": 26446,
+      "size": 26449,
       "tests": 70
     },
     "embed": {
@@ -173,7 +173,7 @@
       "tests": 17
     },
     "form": {
-      "size": 8516,
+      "size": 8649,
       "tests": 26
     },
     "frames": {
@@ -181,7 +181,7 @@
       "tests": 13
     },
     "gallery": {
-      "size": 6784,
+      "size": 6791,
       "tests": 19
     },
     "glass-carousel": {
@@ -209,7 +209,7 @@
       "tests": 25
     },
     "lightbox": {
-      "size": 7960,
+      "size": 7958,
       "tests": 11
     },
     "links": {
@@ -237,11 +237,11 @@
       "tests": 9
     },
     "masked-field": {
-      "size": 8022,
+      "size": 8024,
       "tests": 38
     },
     "mention-field": {
-      "size": 13605,
+      "size": 13603,
       "tests": 41
     },
     "menu": {
@@ -249,7 +249,7 @@
       "tests": 14
     },
     "navbar": {
-      "size": 7368,
+      "size": 7378,
       "tests": 13
     },
     "notifications": {
@@ -273,7 +273,7 @@
       "tests": 19
     },
     "phone-field": {
-      "size": 23487,
+      "size": 23491,
       "tests": 45
     },
     "pie": {
@@ -333,11 +333,11 @@
       "tests": 10
     },
     "sheet-import": {
-      "size": 11687,
+      "size": 12102,
       "tests": 21
     },
     "sidebar": {
-      "size": 9234,
+      "size": 9240,
       "tests": 17
     },
     "sideways": {
@@ -357,7 +357,7 @@
       "tests": 12
     },
     "sortable": {
-      "size": 5681,
+      "size": 5674,
       "tests": 10
     },
     "sources": {
@@ -377,7 +377,7 @@
       "tests": 43
     },
     "swipe-row": {
-      "size": 5619,
+      "size": 5623,
       "tests": 15
     },
     "table": {
@@ -385,11 +385,11 @@
       "tests": 15
     },
     "tabs": {
-      "size": 3395,
-      "tests": 6
+      "size": 3452,
+      "tests": 7
     },
     "tag-field": {
-      "size": 14305,
+      "size": 14296,
       "tests": 37
     },
     "terminal": {
@@ -405,7 +405,7 @@
       "tests": 19
     },
     "timeline": {
-      "size": 4667,
+      "size": 4677,
       "tests": 16
     },
     "toast": {
@@ -425,7 +425,7 @@
       "tests": 16
     },
     "trace": {
-      "size": 6797,
+      "size": 6894,
       "tests": 24
     },
     "tree": {
@@ -433,11 +433,11 @@
       "tests": 18
     },
     "upload": {
-      "size": 7216,
+      "size": 7808,
       "tests": 17
     },
     "video": {
-      "size": 12506,
+      "size": 12502,
       "tests": 21
     },
     "words": {

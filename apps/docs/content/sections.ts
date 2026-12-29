@@ -1,4 +1,6 @@
-export type SectionSlug =
+/** Parts that follow one another down a page. */
+export type PartSlug =
+  | "header"
   | "checkout"
   | "hero-name"
   | "hero-product"
@@ -18,10 +20,20 @@ export type SectionSlug =
   | "stay-booking"
   | "stay-questions";
 
+/** Things that do a job, wherever they're put: in a layout, a toolbar or a settings page. */
+export type ToolSlug = "help" | "share" | "api-keys" | "getting-started" | "feedback" | "cookies";
+
+export type SectionSlug = PartSlug | ToolSlug;
+
 /** Sections whose words and pictures belong together. */
-export type Family = "person" | "product" | "stay";
+export type Family = "tool" | "person" | "product" | "stay";
 
 export const families: readonly { slug: Family; name: string; blurb: string }[] = [
+  {
+    slug: "tool",
+    name: "Working parts",
+    blurb: "What every product needs and nobody wants to build again. Give each your functions, and it does the rest.",
+  },
   {
     slug: "stay",
     name: "A place to stay",
@@ -31,7 +43,7 @@ export const families: readonly { slug: Family; name: string; blurb: string }[] 
   { slug: "product", name: "A product", blurb: "For something people sign up to and pay for." },
 ];
 
-export type ConnectorSlug = "stay-request" | "contact-message";
+export type ConnectorSlug = "stay-request" | "contact-message" | "feedback-note";
 
 /**
  * Ready answers to "where does it go?", in `connectors/<slug>.ts`. A section never needs one: it takes any function.
@@ -40,9 +52,30 @@ export type ConnectorSlug = "stay-request" | "contact-message";
 export const connectors: readonly { slug: ConnectorSlug; name: string; function: string; for: SectionSlug }[] = [
   { slug: "stay-request", name: "Stays to your inbox", function: "requestStay", for: "stay-booking" },
   { slug: "contact-message", name: "Messages to your inbox", function: "sendMessage", for: "contact" },
+  { slug: "feedback-note", name: "Feedback to your inbox", function: "sendFeedback", for: "feedback" },
 ];
 /** The settings they need. */
 export const emailSettings = ["RESEND_API_KEY", "EMAIL_TO", "EMAIL_FROM"] as const;
+
+/** A connector that is a route of its own in Next.js. The section calls it without being told to. */
+export interface Route {
+  slug: string;
+  name: string;
+  for: SectionSlug;
+  path: string;
+  dependencies: readonly string[];
+  env: readonly string[];
+}
+export const routes: readonly Route[] = [
+  {
+    slug: "help-answers",
+    name: "Answers from Claude",
+    for: "help",
+    path: "/api/help",
+    dependencies: ["@anthropic-ai/sdk"],
+    env: ["ANTHROPIC_API_KEY"],
+  },
+];
 
 export interface Section {
   slug: SectionSlug;
@@ -51,6 +84,8 @@ export interface Section {
   family: Family;
   /** The prop that takes your function, and the connector of ours that can fill it. */
   connect?: { prop: string; connector: ConnectorSlug };
+  /** Where it goes, if that isn't a page. */
+  goes?: string;
 }
 
 /**
@@ -58,6 +93,57 @@ export interface Section {
  * The registry script reads this file, so it holds only data and types.
  */
 export const sections: readonly Section[] = [
+  {
+    slug: "help",
+    name: "Help",
+    family: "tool",
+    blurb:
+      "A button in the corner that answers questions with AI, as it thinks of them. It can be stopped and retried.",
+    goes: "In your layout, so it stays open from page to page:",
+  },
+  {
+    slug: "share",
+    name: "Share",
+    family: "tool",
+    blurb: "Invite people by email, choose what each can do, and copy a link.",
+    goes: "Beside the title of whatever is shared:",
+  },
+  {
+    slug: "api-keys",
+    name: "API keys",
+    family: "tool",
+    blurb: "Make a key, see it once, copy it, and revoke it later. It won’t let you lose one by accident.",
+    goes: "On a settings page:",
+  },
+  {
+    slug: "getting-started",
+    name: "Getting started",
+    family: "tool",
+    blurb: "The first few things to do in a new account. It opens the next as each is done.",
+    goes: "At the top of the first page people see when they sign in:",
+  },
+  {
+    slug: "feedback",
+    name: "Feedback",
+    family: "tool",
+    blurb: "A small button and a ten-second note, sent to you with the page it was written on.",
+    connect: { prop: "onSend", connector: "feedback-note" },
+    goes: "In your header or sidebar:",
+  },
+  {
+    slug: "cookies",
+    name: "Cookie consent",
+    family: "tool",
+    blurb: "Holds your scripts back until people say yes, and makes no as easy.",
+    goes: "At the end of your layout, inside the body. For a Cookies link in your footer, call openCookies.",
+  },
+  {
+    slug: "header",
+    name: "Header",
+    family: "product",
+    blurb: "Menus that open into links and a story, and a page of their own on a phone.",
+    goes: "At the top of your layout, inside the body:",
+  },
   {
     slug: "checkout",
     name: "Checkout",
@@ -129,3 +215,8 @@ export const sections: readonly Section[] = [
     blurb: "What people ask first, and an address for the rest.",
   },
 ];
+
+/** Those that can follow one another down a page. */
+export const pageParts = sections.filter(
+  (section): section is Section & { slug: PartSlug } => section.family !== "tool",
+);

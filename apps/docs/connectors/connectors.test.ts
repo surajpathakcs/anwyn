@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import { sendMessage } from "./contact-message";
+import { sendFeedback } from "./feedback-note";
 import { requestStay } from "./stay-request";
 
 const day = (from: number): string => new Date(Date.now() + from * 86_400_000).toISOString().slice(0, 10);
@@ -90,4 +91,18 @@ test("a message is emailed too, once it's whole", async () => {
   assert.equal(sent.length, 1);
   assert.equal(sent[0].body.subject, "Bea: Prints");
   assert.equal(sent[0].body.reply_to, "bea@example.com");
+});
+
+test("feedback is emailed with its page, and can only be answered if there's an address", async () => {
+  const note = { kind: "Idea", message: "A darker dark\nplease", email: "", page: "/settings" };
+  assert.equal(await sendFeedback(note), undefined);
+  assert.equal(await sendFeedback({ ...note, email: "bea@example.com" }), undefined);
+  assert.equal(sent[0].body.subject, "Idea: A darker dark");
+  assert.equal(sent[0].body.reply_to, undefined);
+  assert.match(String(sent[0].body.text), /Page: \/settings/);
+  assert.equal(sent[1].body.reply_to, "bea@example.com");
+  assert.deepEqual(Object.keys((await sendFeedback({ ...note, message: " ", email: "bea" }))?.errors ?? {}), [
+    "message",
+    "email",
+  ]);
 });

@@ -2,14 +2,15 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { sendMessage } from "@/connectors/contact-message";
 import { requestStay } from "@/connectors/stay-request";
-import type { SectionSlug } from "@/content/sections";
+import type { PartSlug } from "@/content/sections";
 
 // These two take a function. Ours has no key here, so it says that nothing was sent.
 const Contact = dynamic(() => import("@/sections/contact").then((file) => file.Contact));
 const StayBooking = dynamic(() => import("@/sections/stay-booking").then((file) => file.StayBooking));
 
 /** The sections, each fetched only once it's on the page. */
-export const parts: Record<SectionSlug, ComponentType> = {
+export const parts: Record<PartSlug, ComponentType> = {
+  header: dynamic(() => import("@/sections/header").then((file) => file.Header)),
   checkout: dynamic(() => import("@/sections/checkout").then((file) => file.Checkout)),
   "hero-name": dynamic(() => import("@/sections/hero-name").then((file) => file.HeroName)),
   "hero-product": dynamic(() => import("@/sections/hero-product").then((file) => file.HeroProduct)),

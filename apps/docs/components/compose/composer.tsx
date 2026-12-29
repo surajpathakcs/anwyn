@@ -9,13 +9,13 @@ import { Menu } from "anwyn/menu";
 import "anwyn/menu.css";
 import { Sortable } from "anwyn/sortable";
 import "anwyn/sortable.css";
-import { families, sections, type SectionSlug } from "@/content/sections";
+import { families, pageParts, type PartSlug } from "@/content/sections";
 import { codeOf, looks, nameOf, sites, type Look } from "@/content/sites";
 import { parts as components } from "./parts";
 
 const title = "text-sm text-muted";
 const pace = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
-const partId = (part: SectionSlug): string => `part-${part}`;
+const partId = (part: PartSlug): string => `part-${part}`;
 
 const paint = ({ light, dark, serif }: Look): CSSProperties =>
   ({
@@ -37,22 +37,23 @@ function stay(event: MouseEvent<HTMLElement>): void {
 
 /** A site put together from the sections: choose the parts and the look, and take the code. */
 export function Composer() {
-  const [parts, setParts] = useState<readonly SectionSlug[]>(sites[0].parts);
+  const [parts, setParts] = useState<readonly PartSlug[]>(sites[0].parts);
   const [look, setLook] = useState(looks[0]);
   const [arranging, setArranging] = useState(false); // on a phone the list waits behind a button
-  const added = useRef<SectionSlug>(undefined);
-  const rest = sections.filter(({ slug }) => !parts.includes(slug));
+  const added = useRef<PartSlug>(undefined);
+  const rest = pageParts.filter(({ slug }) => !parts.includes(slug));
   const site = sites.find((each) => each.parts.join() === parts.join());
 
-  const goTo = (part: SectionSlug): void =>
+  const goTo = (part: PartSlug): void =>
     document.getElementById(partId(part))?.scrollIntoView({
       behavior: pace(),
     });
 
-  const add = (part: SectionSlug): void => {
+  const add = (part: PartSlug): void => {
     added.current = part;
-    // A footer stays last.
-    setParts(parts.at(-1) === "footer" ? [...parts.slice(0, -1), part, "footer"] : [...parts, part]);
+    // A header goes first, and a footer stays last.
+    if (part === "header") setParts([part, ...parts]);
+    else setParts(parts.at(-1) === "footer" ? [...parts.slice(0, -1), part, "footer"] : [...parts, part]);
   };
 
   useEffect(() => {

@@ -1,10 +1,10 @@
-import { connectors, emailSettings, sections, type SectionSlug } from "./sections";
+import { connectors, emailSettings, sections, type PartSlug, type SectionSlug } from "./sections";
 
 export interface Site {
   slug: string;
   name: string;
   /** From the top of the page to the bottom. */
-  parts: readonly SectionSlug[];
+  parts: readonly PartSlug[];
 }
 
 /** Places to start from on the home page: sections whose words belong together. */
@@ -15,7 +15,7 @@ export const sites: readonly Site[] = [
     parts: ["stay-hero", "stay-rooms", "stay-notes", "stay-booking", "stay-questions"],
   },
   { slug: "photographer", name: "A photographer", parts: ["hero-name", "project-list", "experience", "contact"] },
-  { slug: "product", name: "A product", parts: ["hero-product", "pricing", "quotes", "questions", "footer"] },
+  { slug: "product", name: "A product", parts: ["header", "hero-product", "pricing", "quotes", "questions", "footer"] },
 ];
 
 export interface Palette {

@@ -94,8 +94,9 @@ export async function requestStay(request: StayRequest) {
         ))}
       </ul>
       <p className={p}>
-        Sign in, Checkout and the Footer&apos;s letter still have a stand-in function at the top of their file, for you
-        to replace.
+        Share, API keys and Getting started take functions of their own, shown on their pages. Help calls a route, and
+        ours answers with Claude. Sign in, Checkout and the Footer&apos;s letter still have a stand-in function at the
+        top of their file, for you to replace.
       </p>
     </DocPage>
   );

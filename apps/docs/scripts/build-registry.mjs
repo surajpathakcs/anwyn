@@ -31,7 +31,7 @@ const contentOf = (name) => {
 };
 const { pieces } = await contentOf("pieces");
 const { templates } = await contentOf("templates");
-const { connectors, emailSettings, sections } = await contentOf("sections");
+const { connectors, emailSettings, routes, sections } = await contentOf("sections");
 
 const slugs = Object.keys(JSON.parse(read(`${lib}package.json`)).exports)
   .filter((key) => !key.endsWith(".css") && key !== "./package.json")
@@ -85,6 +85,16 @@ const connects = connectors.map((connector) =>
     source: (name) => read(`${docs}connectors/${name}`),
   }),
 );
+const calls = routes.map((route) =>
+  makeConnector({
+    slug: route.slug,
+    title: route.name,
+    section: route.for,
+    env: route.env,
+    dependencies: route.dependencies,
+    source: (name) => read(`${docs}connectors/${name}`),
+  }),
+);
 /** The templates that are whole apps: their pages are in app/templates, and the rest in a folder of their own. */
 const apps = templates
   .filter(({ app }) => app)
@@ -128,7 +138,7 @@ const accountBackend = makeBackend({
   files: readdirSync(`${docs}connectors/account`).sort(),
   file: (name) => read(`${docs}connectors/account/${name}`),
 });
-const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...apps, accountBackend, ...whole];
+const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...calls, ...apps, accountBackend, ...whole];
 for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",

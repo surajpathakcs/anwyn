@@ -24,5 +24,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],
-  "exclude": ["node_modules", "connectors/account"]
+  "exclude": ["node_modules", "connectors/account", "connectors/help-answers.ts"]
 }

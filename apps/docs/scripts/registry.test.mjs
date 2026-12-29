@@ -126,6 +126,20 @@ test("a section brings the files beside it", () => {
   );
 });
 
+test("a connector that opens with a path in app/ is put there, with the packages it needs", () => {
+  const code = '// app/api/x/route.ts\nimport X from "x";\n';
+  const item = makeConnector({
+    slug: "x",
+    title: "",
+    section: "x",
+    env: ["KEY"],
+    dependencies: ["x"],
+    source: () => code,
+  });
+  assert.equal(item.files[0].target, "app/api/x/route.ts");
+  assert.deepEqual(item.dependencies, ["x"]);
+});
+
 test("a connector brings its section and its helper, and leaves its settings to be filled in", () => {
   const files = {
     "send.ts": '"use server";\nimport type { A } from "@/sections/answer";\nimport { mail } from "./mail";',

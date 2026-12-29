@@ -9,7 +9,7 @@ import type { Answer } from "@/sections/answer";
  *   EMAIL_TO        where the emails go
  *   EMAIL_FROM      an address on a domain you've verified there. Without it, only your own Resend address gets mail.
  */
-export async function sendEmail(mail: { replyTo: string; subject: string; text: string }): Promise<Answer | void> {
+export async function sendEmail(mail: { replyTo?: string; subject: string; text: string }): Promise<Answer | void> {
   const { RESEND_API_KEY: key, EMAIL_TO: to, EMAIL_FROM: from } = process.env;
   if (!key || !to) {
     console.warn(`Not sent: "${mail.subject}". Set RESEND_API_KEY and EMAIL_TO.`);
