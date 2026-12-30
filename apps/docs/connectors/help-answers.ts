@@ -17,12 +17,44 @@ Answer in the language you were asked in, in one to three short sentences, or a 
 
 const MOST_TURNS = 30;
 const MOST_LETTERS = 2000;
+/** In the whole conversation. The oldest are left out first. */
+const MOST_IN_ALL = 20_000;
+
+// How many questions are answered in WINDOW ms: for one visitor, and for everyone together.
+const WINDOW = 10 * 60_000;
+const EACH = 20;
+const ALL = 300;
+let began = 0;
+let total = 0;
+const asked = new Map<string, number>();
+
+/** Counts one more question. True if it's one too many. */
+function isTooMany(request: Request): boolean {
+  if (Date.now() - began >= WINDOW) {
+    began = Date.now();
+    total = 0;
+    asked.clear();
+  }
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0].trim();
+  const visitor = request.headers.get("x-real-ip") ?? forwarded ?? "";
+  const count = asked.get(visitor) ?? 0;
+  // Where the host doesn't say who asks, only the limit for everyone holds.
+  if (total >= ALL || (visitor && count >= EACH)) return true;
+  total += 1;
+  if (visitor) asked.set(visitor, count + 1);
+  return false;
+}
+
+interface Turn {
+  role: "user" | "assistant";
+  content: string;
+}
 
 /** The conversation as it came, or null if it's not one. Anyone can send anything here. */
-function read(body: unknown): Anthropic.Beta.BetaMessageParam[] | null {
+function read(body: unknown): Turn[] | null {
   const turns = (body as { turns?: unknown } | null)?.turns;
   if (!Array.isArray(turns) || turns.length === 0) return null;
-  const messages: Anthropic.Beta.BetaMessageParam[] = [];
+  const messages: Turn[] = [];
   for (const turn of turns.slice(-MOST_TURNS) as { role?: unknown; content?: unknown }[]) {
     if (typeof turn?.content !== "string" || !turn.content.trim()) return null;
     if (turn.role === "assistant") messages.push({ role: "assistant", content: turn.content.slice(0, 8000) });
@@ -30,21 +62,25 @@ function read(body: unknown): Anthropic.Beta.BetaMessageParam[] | null {
       messages.push({ role: "user", content: turn.content });
     else return null;
   }
-  while (messages[0]?.role === "assistant") messages.shift();
+  let letters = messages.reduce((sum, { content }) => sum + content.length, 0);
+  while (messages[0]?.role === "assistant" || letters > MOST_IN_ALL) letters -= messages.shift()?.content.length ?? 0;
   return messages.at(-1)?.role === "user" ? messages : null;
 }
 
 /**
  * Answers the Help window with Claude, as plain text that arrives a little at a time. It needs ANTHROPIC_API_KEY.
  *
- * Every answer costs you a little, and this address is public. Before you launch, limit how often one visitor can call
- * it, in your host's firewall or with a rate limiter, and set a monthly limit in the Claude Console.
+ * Every answer costs you a little, and this address is public, so there are limits above. Each server counts for
+ * itself, and a host that runs many at once lets more through. Before you launch, set a monthly limit in the Claude
+ * Console too, and on a busy site a rule in your host's firewall.
  */
 export async function POST(request: Request): Promise<Response> {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return new Response("Not from here", { status: 403 });
   const messages = read(await request.json().catch(() => null));
   if (!messages) return new Response("That isn't a question", { status: 400 });
+  if (isTooMany(request))
+    return new Response("Too many questions", { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
 
   try {
     const stream = new Anthropic().beta.messages.stream(
