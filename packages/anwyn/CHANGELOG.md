@@ -2,7 +2,7 @@
 
 What changed in each version, newest first. Anwyn follows [semantic versioning](https://semver.org). Until 1.0, a minor version (0.1 to 0.2) may change or remove something you use. When it does, it's listed first, under **Breaking**, with what to write instead. A patch version (0.1.0 to 0.1.1) never does.
 
-## Unreleased
+## 0.1.0
 
 The first version for general use: 109 components for React 19.
 
