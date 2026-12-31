@@ -1,8 +1,8 @@
 # Anwyn
 
-React components for real products. Over 100 of them, from a button to a data table to AI chat, and whole screens made with them.
+React components for real products. Over 100 of them, from a button to a data table to AI chat, with loading, errors and empty states already designed. And the sections, templates and SaaS starter made with them.
 
-[**See them all**](https://anwyn.surajpathak.com/components) · [Get started](https://anwyn.surajpathak.com/start) · [Sections](https://anwyn.surajpathak.com/sections) · [Templates](https://anwyn.surajpathak.com/templates)
+[**See them all**](https://anwyn.surajpathak.com/components) · [Get started](https://anwyn.surajpathak.com/start) · [Sections](https://anwyn.surajpathak.com/sections) · [Templates](https://anwyn.surajpathak.com/templates) · [Composer](https://anwyn.surajpathak.com/composer)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/components-dark.png">
@@ -38,6 +38,8 @@ The larger and rarer ones, such as Chat, Video and Globe, need one more line for
 ```sh
 npx shadcn@latest add https://anwyn.surajpathak.com/r/section-pricing.json
 ```
+
+**Want a whole site?** In the [composer](https://anwyn.surajpathak.com/composer) you put sections in order, choose a look, and take the code.
 
 ## Why use it
 

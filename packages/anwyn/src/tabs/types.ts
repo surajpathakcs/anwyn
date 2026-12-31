@@ -22,7 +22,7 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<"div">, "children"
   onValueChange?: (id: string) => void;
   /**
    * What marks the chosen tab: a "pill" behind it or a "line" under it. Default "pill".
-   * Exception to CONVENTIONS §4.8: the two are different shapes of control, for a few choices and for a page's sections.
+   * The two are different shapes of control, for a few choices and for a page's sections.
    */
   mark?: "pill" | "line";
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

@@ -68,6 +68,8 @@ export interface Feature {
   name: string;
   text: string;
   picture: ReactNode;
+  /** Goes behind the picture. Without one, it's a quiet grey. */
+  photo?: string;
 }
 
 const ours: readonly Feature[] = [
@@ -75,16 +77,19 @@ const ours: readonly Feature[] = [
     name: "It writes the reminder",
     text: "In your words, at a decent hour, and only when it’s needed. You can read it before it goes.",
     picture: <Reminder />,
+    photo: "/samples/p1050.jpg",
   },
   {
     name: "It knows who pays late",
     text: "See how long each client really takes, and ask for a deposit from the slow ones.",
     picture: <Habits />,
+    photo: "/samples/p10.jpg",
   },
   {
     name: "It takes the payment",
     text: "Clients pay from the invoice itself, straight from their bank. Nothing to type in twice.",
     picture: <Payment />,
+    photo: "/samples/p1015.jpg",
   },
 ];
 
@@ -134,13 +139,16 @@ export function FeaturesScroll({
           </ul>
         </div>
         <ol ref={pictures} className="mt-14 space-y-16 lg:mt-0 lg:space-y-6 lg:py-[12svh]">
-          {features.map(({ name, text, picture }) => (
+          {features.map(({ name, text, picture, photo }) => (
             <li key={name}>
               <div className="mb-6 lg:sr-only">
                 <h3 className="text-xl font-medium tracking-[-0.015em]">{name}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
               </div>
-              <div className="flex items-center justify-center rounded-3xl bg-foreground/5 px-5 py-14 lg:h-[76svh]">
+              <div className="relative isolate flex items-center justify-center overflow-hidden rounded-3xl bg-foreground/5 px-5 py-14 lg:h-[76svh]">
+                {photo ? (
+                  <img src={photo} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+                ) : null}
                 <div className="w-full max-w-sm rounded-2xl bg-background p-7 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_24px_48px_-24px_rgb(0_0_0/0.18)]">
                   {picture}
                 </div>

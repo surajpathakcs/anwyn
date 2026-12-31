@@ -13,11 +13,11 @@ const wholeWindow = ["/approach", "/sideways", "/reading-line"];
 
 const link = "transition-colors hover:text-foreground";
 
-/** The docs' header, and beside every page about the library, the menu of all of it. */
+/** The docs' header, and beside every page about the library, the menu of all of it. The composer needs the width. */
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const whole = wholeWindow.includes(path);
-  const beside = !whole && path !== "/";
+  const beside = !whole && path !== "/" && path !== "/composer";
   return (
     <>
       <a

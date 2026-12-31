@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
-// Exception to CONVENTIONS §4.8 (no looks by prop): a tone says how important the action is, not how it's decorated.
+// Looks aren't set by a prop elsewhere. This one says how important the action is, not how it's decorated.
 /**
  * How much a button asks to be pressed. "solid": the one main action. "soft": a tint, for the others.
  * "plain": only its words until it's pointed at.

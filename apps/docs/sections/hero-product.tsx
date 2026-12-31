@@ -17,6 +17,7 @@ const invoices = [
   { to: "Harbour Coffee", what: "Menu and signs", sum: "£1,240", state: "Paid today" },
   { to: "North Wall Climbing", what: "Website, second half", sum: "£3,600", state: "Reminder sent" },
   { to: "Fern & Daughters", what: "Packaging", sum: "£860", state: "Due Friday" },
+  { to: "Lowe Architects", what: "Drawings for print", sum: "£2,150", state: "Sent this morning" },
 ];
 
 function Example() {
@@ -84,8 +85,8 @@ export function HeroProduct({ start = "#start", tour = "#tour", children = <Exam
         </div>
       </div>
 
-      <div className="relative isolate mt-16 overflow-hidden rounded-3xl px-3 pt-10 sm:mt-20 sm:px-10 sm:pt-20">
-        <img src="/samples/p1018-wide.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div className="relative isolate mt-16 overflow-hidden rounded-3xl px-3 pt-24 sm:mt-20 sm:px-10 sm:pt-56">
+        <img src="/samples/p29-wide.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover object-top" />
         <div className="mx-auto max-w-4xl rounded-t-2xl bg-background p-5 shadow-2xl shadow-black/30 sm:p-9">
           {children}
         </div>

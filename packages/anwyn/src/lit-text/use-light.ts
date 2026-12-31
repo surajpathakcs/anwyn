@@ -44,7 +44,7 @@ export function useLight({ still, start, end, once, n }: LightOptions): {
     const write = (p: number): void => {
       if (Math.abs(p - lastP) < 0.0005) return;
       lastP = p;
-      // A CSS variable needs a string (exception to CONVENTIONS 11.5).
+      // A CSS variable needs a string.
       el.style.setProperty("--anwyn-lit-p", p.toFixed(4));
       setState((s) => (s === "idle" ? "live" : s));
       if (once && p >= 1) {

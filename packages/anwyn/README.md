@@ -1,8 +1,10 @@
 # Anwyn
 
-React components for real products. Over 100 of them, from a button to a data table to AI chat. Each is its own import, so only the code you use is in your site.
+React components for real products. Over 100 of them, from a button to a data table to AI chat, with loading, errors and empty states already designed. Each is its own import, so only the code you use is in your site.
 
 Docs and live demos: **[anwyn.surajpathak.com](https://anwyn.surajpathak.com)**
+
+![A form, a chart, a calendar, a list of people, an AI chat and a file upload, all made with Anwyn](https://raw.githubusercontent.com/surajpathakcs/anwyn/main/.github/images/components-light.png)
 
 ```sh
 npm i anwyn
@@ -37,7 +39,7 @@ import { Button } from "anwyn/button";
 
 **Always light?** Components follow a `light` or `dark` class on your `<html>`, and otherwise the visitor's system. If your site has no dark version, put `class="light"` there.
 
-**Whole sections and templates**, such as pricing or a dashboard, are copied into your project with one command and are yours to change. They're [on the site](https://anwyn.surajpathak.com/sections).
+**Whole sections and templates**, such as pricing or a dashboard, are copied into your project with one command and are yours to change. They're [on the site](https://anwyn.surajpathak.com/sections), and so is a [composer](https://anwyn.surajpathak.com/composer) that puts a whole site together from them.
 
 ## Make it yours
 
