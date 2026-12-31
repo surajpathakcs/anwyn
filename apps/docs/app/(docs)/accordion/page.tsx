@@ -22,8 +22,8 @@ export default function Page() {
         turns from where it is.
       </p>
       <p className={p}>
-        With one row open at a time, opening a lower one closes the one above. The page scrolls by the same amount, so
-        the title you pressed stays under your finger.
+        With one row open at a time, opening a lower one closes the one above. The page stays where it is, and only
+        follows the title you pressed if it would leave at the top.
       </p>
 
       <Blueprint slug="accordion">One row open, its words following the edge down.</Blueprint>
@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Accordion } from "anwyn/accordion";
-import "anwyn/accordion.css";
 
 <Accordion
   items={[
@@ -98,7 +97,7 @@ import "anwyn/accordion.css";
       </p>
 
       <h2 className={h2}>Reduced motion</h2>
-      <p className={p}>Rows open and close at once, and the pressed title still keeps its place.</p>
+      <p className={p}>Rows open and close at once, and the page still stays where it is.</p>
     </DocPage>
   );
 }

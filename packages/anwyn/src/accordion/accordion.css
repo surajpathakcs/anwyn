@@ -29,7 +29,7 @@
 }
 
 .anwyn-accordion {
-  /* We hold the pressed title in place ourselves. */
+  /* The page stays still as rows open and close: see use-still-page.ts. */
   overflow-anchor: none;
 }
 .anwyn-accordion-item + .anwyn-accordion-item {
