@@ -15,9 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anwyn.surajpathak.com"),
   title: { default: "Anwyn", template: "%s · Anwyn" },
   description:
     "React components for real products, with loading, errors and empty states already designed. By Suraj Pathak.",
+  // Each page's own title and description are filled in, and the picture is app/opengraph-image.jpg.
+  openGraph: { siteName: "Anwyn", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
