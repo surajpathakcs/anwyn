@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactElement } from "react";
 import { cx } from "../internal/cx";
+import { Linked } from "../internal/linked";
 import { clamp } from "../internal/math";
 import { useMergedRefs } from "../internal/ref";
 import { createDock } from "./engine";
@@ -10,7 +11,8 @@ import type { DockProps } from "./types";
 export function Dock({
   items,
   label,
-  as,
+  as = "a",
+  render,
   magnify = 1.6,
   reach = 2.5,
   side = "bottom",
@@ -44,13 +46,13 @@ export function Dock({
       <ul role="list" className="anwyn-dock-list">
         {items.map((item) => {
           const link = item.href !== undefined;
-          const Root: ElementType = link ? (as ?? "a") : "button";
+          const Root: ElementType = link ? Linked : "button";
           const count =
             item.badge !== undefined && item.badge > 0 ? (item.badge > 99 ? "99+" : String(item.badge)) : "";
           return (
             <li key={item.id} className="anwyn-dock-item" data-anwyn-apart={item.apart ? "" : undefined}>
               <Root
-                {...(link ? { href: item.href } : { type: "button" })}
+                {...(link ? { with: render ?? as, href: item.href } : { type: "button" })}
                 className="anwyn-dock-hit"
                 aria-label={count ? `${item.label}, ${count} new` : item.label}
                 aria-current={item.current ? (link ? "page" : "true") : undefined}

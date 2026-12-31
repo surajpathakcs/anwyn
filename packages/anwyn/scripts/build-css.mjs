@@ -6,7 +6,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
-import { pieces } from "./pieces.mjs";
+import postcss from "postcss";
+import { extras, pieces } from "./pieces.mjs";
 
 // The CLI's package doesn't export its entry, so find it by walking up to the
 // node_modules it's installed in (in a workspace, that's the repo root's).
@@ -36,6 +37,16 @@ async function work() {
 // Half the processors, to leave room for whatever else is running.
 await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 2)) }, work));
 
-// And all of them in one, for an app that uses many: import "anwyn/styles.css".
-const sheets = pieces.filter(({ css }) => css).map(({ name }) => readFileSync(join("dist", `${name}.css`), "utf8"));
-writeFileSync(join("dist", "styles.css"), sheets.join("\n"));
+// And the everyday ones in one, for an app to import once: @import "anwyn/styles.css". Properties and
+// keyframes the sheets share are said once. Everything else stays where it is, since its order counts.
+const said = new Set();
+const everyday = pieces
+  .filter(({ name, css }) => css && !extras.has(name))
+  .flatMap(({ name }) => postcss.parse(readFileSync(join("dist", `${name}.css`), "utf8")).nodes)
+  .filter((node) => {
+    if (node.type === "comment") return false;
+    if (node.type !== "atrule" || !/^(property|keyframes)$/.test(node.name)) return true;
+    const text = node.toString();
+    return !said.has(text) && said.add(text);
+  });
+writeFileSync(join("dist", "styles.css"), postcss.root({ nodes: everyday }).toString());

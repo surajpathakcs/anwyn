@@ -18,6 +18,7 @@ export function Navbar({
   end,
   label = "Main",
   as = "a",
+  render,
   sticky = true,
   hideOnScroll = false,
   labels,
@@ -47,9 +48,9 @@ export function Navbar({
         <div className="anwyn-navbar-in">
           <div className="anwyn-navbar-row">
             <div className="anwyn-navbar-brand">{brand}</div>
-            <Bar items={items} label={label} Link={as} id={`${id}-bar`} />
+            <Bar items={items} label={label} link={render ?? as} id={`${id}-bar`} />
             {end !== undefined ? <div className="anwyn-navbar-end">{end}</div> : null}
-            <Menu items={items} label={label} labels={labels} Link={as} id={id} />
+            <Menu items={items} label={label} labels={labels} link={render ?? as} id={id} />
           </div>
         </div>
       </header>

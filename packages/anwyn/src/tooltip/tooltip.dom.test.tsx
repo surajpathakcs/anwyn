@@ -105,4 +105,27 @@ describe("Preview", () => {
     assert.deepEqual(out(), ["Dunvegancastle.example"]);
     assert.equal(document.querySelector("[data-anwyn-open]")?.getAttribute("aria-hidden"), "true");
   });
+
+  it("previews a finished link, which keeps its own address in the text and on the card", () => {
+    render(
+      <Preview render={<a href="#skye" />} title="Skye">
+        the island
+      </Preview>,
+    );
+    assert.equal(screen.getByText("the island").getAttribute("href"), "#skye");
+    assert.equal(document.querySelector(".anwyn-preview-card")?.getAttribute("href"), "#skye");
+    assertClean();
+  });
+
+  it("leaves a finished link's ref and id to the link, not to its card", () => {
+    const ref = createRef<HTMLAnchorElement>();
+    render(
+      <Preview render={<a ref={ref} id="skye" href="#skye" />} title="Skye">
+        the island
+      </Preview>,
+    );
+    assert.equal(ref.current, screen.getByText("the island"));
+    assert.equal(document.querySelectorAll("#skye").length, 1);
+    assertClean();
+  });
 });

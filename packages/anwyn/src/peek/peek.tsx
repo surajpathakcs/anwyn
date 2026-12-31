@@ -12,6 +12,7 @@ export function Peek({
   items,
   label,
   as = "a",
+  render,
   size,
   theme = "auto",
   className,
@@ -36,7 +37,7 @@ export function Peek({
           <Row
             key={item.id}
             item={item}
-            as={as}
+            link={render ?? as}
             on={peek.on?.id === item.id}
             thumbs={thumbs}
             picture={hasPicture(item, peek.failed)}

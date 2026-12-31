@@ -1,5 +1,6 @@
 // A small field to type a page in: the gap between two numbers, or the page itself where there's little room.
-import { useRef, useState, type ElementType, type MouseEvent, type ReactElement } from "react";
+import { useRef, useState, type MouseEvent, type ReactElement } from "react";
+import { Linked, type LinkWith } from "../internal/linked";
 import { prefersReducedMotion } from "../internal/media";
 import { selectOnPress } from "../internal/select-on-press";
 import { srOnly } from "../internal/sr-only";
@@ -11,7 +12,7 @@ interface FieldProps {
   pages: number;
   /** What it shows while nobody types in it. A gap shows dots. */
   page?: number;
-  as: ElementType;
+  link: LinkWith;
   hrefOf?: (page: number) => string;
   /** A press on the link to that page. */
   onLink: (event: MouseEvent, page: number) => void;
@@ -19,7 +20,7 @@ interface FieldProps {
   onGo: (page: number, field: HTMLInputElement) => void;
 }
 
-export function Field({ className, label, pages, page, as: Link, hrefOf, onLink, onGo }: FieldProps): ReactElement {
+export function Field({ className, label, pages, page, link: made, hrefOf, onLink, onGo }: FieldProps): ReactElement {
   const link = useRef<HTMLSpanElement>(null);
   const [typed, setTyped] = useState<string | null>(null);
   const to = read(typed ?? "", pages);
@@ -68,7 +69,7 @@ export function Field({ className, label, pages, page, as: Link, hrefOf, onLink,
       />
       {hrefOf && to !== null ? (
         <span ref={link} style={srOnly} aria-hidden="true">
-          <Link href={hrefOf(to)} tabIndex={-1} onClick={(event: MouseEvent) => onLink(event, to)} />
+          <Linked with={made} href={hrefOf(to)} tabIndex={-1} onClick={(event: MouseEvent) => onLink(event, to)} />
         </span>
       ) : null}
     </>

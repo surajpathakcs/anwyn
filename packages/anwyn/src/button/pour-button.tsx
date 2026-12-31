@@ -4,9 +4,11 @@ import { useReducedMotion } from "../internal/media";
 import { useMergedRefs } from "../internal/ref";
 import { createPour } from "./pour";
 import { Shell } from "./shell";
-import type { Action, PourButtonProps } from "./types";
+import type { Action, PourButtonProps, WithRender } from "./types";
 
 /** An outline that fills with ink from where you point, turning its words as it passes, and runs out where you leave. */
+export function PourButton(props: WithRender<PourButtonProps>): ReactElement;
+export function PourButton(props: PourButtonProps): ReactElement;
 export function PourButton({ children, ref, className, ...rest }: PourButtonProps): ReactElement {
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs<HTMLElement>(root, ref);

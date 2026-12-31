@@ -1,6 +1,6 @@
 # Anwyn
 
-React components for real products. Over 100 of them, from a button to a data table to AI chat. Each is its own import, so you only ship what you use.
+React components for real products. Over 100 of them, from a button to a data table to AI chat. Each is its own import, so only the code you use is in your site.
 
 Docs and live demos: **[anwyn.surajpathak.com](https://anwyn.surajpathak.com)**
 
@@ -10,11 +10,34 @@ npm i anwyn
 
 Anwyn needs React 19 or later.
 
-Each component has its own small stylesheet, so you only ship what you use. If you use many, import them all at once, in one place:
+Then add the styles once, at the top of your global stylesheet. If you use Tailwind, put it straight after that:
+
+```css
+@import "tailwindcss";
+@import "anwyn/styles.css";
+```
+
+Now every component is one import:
 
 ```tsx
-import "anwyn/styles.css";
+import { Button } from "anwyn/button";
 ```
+
+The larger and rarer ones, for AI, film, page effects, show and the text editor, aren't in that file. Their examples below have a second line with their own stylesheet.
+
+**Links.** Give a button an `href` and it's a real link. To use your framework's own link, hand it over finished. That works in a server component too:
+
+```tsx
+import Link from "next/link";
+import { Button } from "anwyn/button";
+
+<Button href="/pricing">See pricing</Button>
+<Button render={<Link href="/pricing" />}>See pricing</Button>
+```
+
+**Always light?** Components follow a `light` or `dark` class on your `<html>`, and otherwise the visitor's system. If your site has no dark version, put `class="light"` there.
+
+**Whole sections and templates**, such as pricing or a dashboard, are copied into your project with one command and are yours to change. They're [on the site](https://anwyn.surajpathak.com/sections).
 
 ## Make it yours
 
@@ -86,7 +109,6 @@ Eleven buttons with one body: an edge that catches the light, a press you can fe
 
 ```tsx
 import { Button, HoldButton, RollButton } from "anwyn/button";
-import "anwyn/button.css";
 
 <RollButton href="/contact">Start a project</RollButton>
 <Button onClick={() => saveProfile()}>Save changes</Button>
@@ -126,7 +148,6 @@ The mark stretches as it travels, turning each word's ink exactly where it passe
 
 ```tsx
 import { Tabs } from "anwyn/tabs";
-import "anwyn/tabs.css";
 
 <Tabs
   label="Plan"
@@ -171,7 +192,6 @@ A field you type in to find one thing, or several. What you pick lifts out of th
 
 ```tsx
 import { Combobox, MultiCombobox } from "anwyn/combobox";
-import "anwyn/combobox.css";
 
 <MultiCombobox label="What do you need?" name="kit" options={options} />;
 ```
@@ -184,7 +204,6 @@ Years of work, or a changelog, down a line that is inked as you read. The year s
 
 ```tsx
 import { Timeline } from "anwyn/timeline";
-import "anwyn/timeline.css";
 
 <Timeline label="Work" items={[{ id: "own", year: "2023", title: "Went out on my own" }]} />;
 ```
@@ -197,7 +216,6 @@ A day, then a time, then a summary to confirm. The month folds to your week and 
 
 ```tsx
 import { Booking } from "anwyn/booking";
-import "anwyn/booking.css";
 
 <Booking title="Introductory call" duration={30} slots={slots} onBook={book}>
   <input name="email" type="email" aria-label="E-mail" required />
@@ -212,7 +230,6 @@ Fits a photo into its frame. The photo has weight: throw it and it glides on, pu
 
 ```tsx
 import { Crop } from "anwyn/crop";
-import "anwyn/crop.css";
 
 <Crop src={file} alt="Your portrait" into={avatar} onDone={(blob) => upload(blob)} />;
 ```
@@ -225,7 +242,6 @@ The two fields a browser does worst. A text area that is always as tall as its w
 
 ```tsx
 import { NumberField, TextArea } from "anwyn/fields";
-import "anwyn/fields.css";
 
 <NumberField label="Nights" name="nights" defaultValue={3} min={1} max={28} />
 <TextArea label="Anything we should know?" name="note" maxLength={300} count />;
@@ -239,7 +255,6 @@ Takes a mistake to its field, and shows the sending: the button says what is goi
 
 ```tsx
 import { Form, FormButton } from "anwyn/form";
-import "anwyn/form.css";
 
 <Form onSubmit={send} sent={<p>Thank you.</p>}>
   <Input label="Email" name="email" type="email" required />
@@ -296,7 +311,6 @@ Cards in columns. Carry one by mouse, finger or keys, and the board makes room f
 
 ```tsx
 import { Board } from "anwyn/board";
-import "anwyn/board.css";
 
 <Board label="Jobs" columns={columns} onColumnsChange={setColumns} keyOf={(job) => job.id} nameOf={(job) => job.title}>
   {(job) => job.title}
@@ -313,7 +327,6 @@ Shows someone round your app, a step at a time. One light moves through the page
 
 ```tsx
 import { Tour } from "anwyn/tour";
-import "anwyn/tour.css";
 
 <Tour
   open={open}
@@ -330,7 +343,6 @@ A place to sign. The line is thin when the hand is quick and swells when it's sl
 
 ```tsx
 import { Signature } from "anwyn/signature";
-import "anwyn/signature.css";
 
 <Signature label="Sign here" name="signature" required />;
 ```
@@ -343,7 +355,6 @@ The menu at the side of an app. It folds to its icons without the icons moving, 
 
 ```tsx
 import { Sidebar } from "anwyn/sidebar";
-import "anwyn/sidebar.css";
 
 <Sidebar brand="Ashgrove" groups={[{ items: [{ id: "today", label: "Today", href: "/", icon, current: true }] }]} />;
 ```
@@ -387,7 +398,6 @@ A year of days in small squares: commits, runs, words written. The year comes in
 
 ```tsx
 import { Activity } from "anwyn/activity";
-import "anwyn/activity.css";
 
 <Activity label="Walks in 2026" days={[{ date: "2026-03-04", count: 3 }]} />;
 ```
@@ -400,7 +410,6 @@ Files and folders. A folder opens like a drawer, and with `onMove` anything can 
 
 ```tsx
 import { Tree } from "anwyn/tree";
-import "anwyn/tree.css";
 
 <Tree label="Files" items={files} onSelect={(file) => show(file.id)} onMove={setFiles} />;
 ```
@@ -413,7 +422,6 @@ Anything you like beside the button that opened it. It grows from the button's e
 
 ```tsx
 import { Popover } from "anwyn/popover";
-import "anwyn/popover.css";
 
 <Popover label="Rates" content={(close) => <Rates onDone={close} />}>
   <button>Rates</button>
@@ -428,7 +436,6 @@ The colour under your finger, with its name, its swatches, and whether words can
 
 ```tsx
 import { ColorPicker, ColorField } from "anwyn/color-picker";
-import "anwyn/color-picker.css";
 
 <ColorPicker label="Colour of the door" against="#fbfaf6" onValueChange={setColour} />
 <ColorField label="The sign" name="sign" defaultValue="#48596a" />
@@ -442,7 +449,6 @@ There is always someone there: initials first, then the photo. A row of them spr
 
 ```tsx
 import { Avatar, AvatarGroup } from "anwyn/avatar";
-import "anwyn/avatar.css";
 
 <AvatarGroup label="Who works here" max={4} onMore={showEveryone}>
   {staff.map((person) => (
@@ -459,7 +465,6 @@ A small word of status. When it changes, its words roll and its width follows.
 
 ```tsx
 import { Badge } from "anwyn/badge";
-import "anwyn/badge.css";
 
 <h2>
   The Heather room{" "}
@@ -477,7 +482,6 @@ A message that stays in the page, or across the top of it. It makes room for its
 
 ```tsx
 import { Alert } from "anwyn/alert";
-import "anwyn/alert.css";
 
 <Alert tone="warn" title="No ferry on Thursday afternoon" open={storm} onOpenChange={setStorm}>
   A gale is forecast from noon.
@@ -492,7 +496,6 @@ The way back up, always on one line. When there's no room, the middle folds into
 
 ```tsx
 import { Breadcrumbs } from "anwyn/breadcrumbs";
-import "anwyn/breadcrumbs.css";
 
 <Breadcrumbs
   items={[{ label: "Ashgrove", href: "/" }, { label: "Guests", href: "/guests" }, { label: "Morag Sinclair" }]}
@@ -507,7 +510,6 @@ Pages of a long list. The row never changes width, so Next stays under your fing
 
 ```tsx
 import { Pagination } from "anwyn/pagination";
-import "anwyn/pagination.css";
 
 <Pagination label="Guests" pages={40} onPageChange={(page) => load(page)} />;
 ```
@@ -520,7 +522,6 @@ Panes with an edge you can pull. It holds a little at the sizes that matter, and
 
 ```tsx
 import { Resizable, ResizablePanel } from "anwyn/resizable";
-import "anwyn/resizable.css";
 
 <Resizable remember="letters">
   <ResizablePanel label="Folders" defaultSize={25} min="8rem" collapsible>
@@ -540,7 +541,6 @@ A week, a day or a month of events you can pick up, stretch, and draw on empty s
 
 ```tsx
 import { EventCalendar } from "anwyn/event-calendar";
-import "anwyn/event-calendar.css";
 
 <EventCalendar
   label="The guest house"
@@ -678,7 +678,6 @@ One question at a time, answered by a press or a number key. Go back without los
 
 ```tsx
 import { Questions } from "anwyn/questions";
-import "anwyn/questions.css";
 
 <Questions
   items={[
@@ -711,7 +710,6 @@ A time of day: typed any way (`2.30pm`, `1430`, `noon`), picked from a list, or 
 
 ```tsx
 import { TimePicker } from "anwyn/time-picker";
-import "anwyn/time-picker.css";
 
 <TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />;
 ```
@@ -724,7 +722,6 @@ Ask before something that can't be undone, in one line. Put `<Confirmer />` in t
 
 ```tsx
 import { confirm, Confirmer } from "anwyn/confirm";
-import "anwyn/confirm.css";
 
 if (await confirm({ title: "Delete the loft?", action: "Delete", danger: true })) remove();
 ```
@@ -737,7 +734,6 @@ A button that copies, and shows that it has: two sheets become a tick, without c
 
 ```tsx
 import { Copy } from "anwyn/copy";
-import "anwyn/copy.css";
 
 <Copy value="https://house.example/loft" showValue />;
 ```
@@ -750,7 +746,6 @@ An empty place that shows what will be there.
 
 ```tsx
 import { Empty } from "anwyn/empty";
-import "anwyn/empty.css";
 
 <Empty picture="photos" title="No photographs yet" text="The garden in June is a good start." />;
 ```
@@ -763,7 +758,6 @@ Waiting that knows how long it has been, and says so.
 
 ```tsx
 import { Loader } from "anwyn/loader";
-import "anwyn/loader.css";
 
 <Loader label="Finding rooms" late={[{ after: 5000, text: "Still looking…" }]} />;
 ```
@@ -776,7 +770,6 @@ A figure with its story: what it was, which way it went, and whether that's good
 
 ```tsx
 import { Stat, StatGroup } from "anwyn/stat";
-import "anwyn/stat.css";
 
 <StatGroup>
   <Stat label="Taken in April" value={8960} was={7640} format={{ style: "currency", currency: "EUR" }} />
@@ -792,7 +785,6 @@ A code that can be read, whatever you do to its looks.
 
 ```tsx
 import { QR } from "anwyn/qr";
-import "anwyn/qr.css";
 
 <QR value="https://example.com/rooms/heather" shape="round" label="The Heather room, online" />;
 ```
@@ -842,7 +834,6 @@ A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and 
 
 ```tsx
 import { DataGrid } from "anwyn/data-grid";
-import "anwyn/data-grid.css";
 
 <DataGrid
   label="Rates"
@@ -868,7 +859,6 @@ An Excel or CSV file, or cells pasted from one, become clean rows. People match 
 
 ```tsx
 import { SheetImport } from "anwyn/sheet-import";
-import "anwyn/sheet-import.css";
 
 <SheetImport
   label="Import guests"
@@ -889,7 +879,6 @@ Steps joined by lines: a workflow, an agent's run, an approval. It lays itself o
 
 ```tsx
 import { Flow } from "anwyn/flow";
-import "anwyn/flow.css";
 
 <Flow
   label="Refund request"
@@ -926,7 +915,6 @@ Search, filters, order, pages and columns that can be put away, in one component
 
 ```tsx
 import { DataTable } from "anwyn/data-table";
-import "anwyn/data-table.css";
 
 <DataTable
   caption="Bookings"
@@ -965,7 +953,6 @@ A filter reads as a sentence: Room is Loft or Garden. Press any word of it to ch
 
 ```tsx
 import { Filters, matches } from "anwyn/filters";
-import "anwyn/filters.css";
 
 <Filters
   search
@@ -988,7 +975,6 @@ New things wait for you. What you're reading never moves, and what's dealt with 
 
 ```tsx
 import { Bell, Notifications } from "anwyn/notifications";
-import "anwyn/notifications.css";
 
 <Notifications items={notices} filter onRead={markRead} onRemove={remove} />;
 <Bell count={unread} />;
@@ -1002,7 +988,6 @@ Tags in the line of your typing. The caret walks through them, and a pasted list
 
 ```tsx
 import { TagField } from "anwyn/tag-field";
-import "anwyn/tag-field.css";
 
 <TagField
   label="Who gets it"
@@ -1019,7 +1004,6 @@ Type @ and the list opens where you're typing. A name goes in as one thing, and 
 
 ```tsx
 import { MentionField } from "anwyn/mention-field";
-import "anwyn/mention-field.css";
 
 const people = [{ id: "hana", name: "Hana Sato", detail: "Room 3" }];
 
@@ -1034,7 +1018,6 @@ Type or paste a number any way you like. It's written as its country writes it, 
 
 ```tsx
 import { PhoneField } from "anwyn/phone-field";
-import "anwyn/phone-field.css";
 
 <PhoneField label="Your phone number" name="phone" country="GB" favorites={["GB", "IE"]} />;
 ```
@@ -1047,7 +1030,6 @@ The shape of what's wanted, there to be filled in: a sort code, a reference, a d
 
 ```tsx
 import { MaskedField } from "anwyn/masked-field";
-import "anwyn/masked-field.css";
 
 <MaskedField label="Sort code" name="sort" mask="99-99-99" hint="Six digits" />;
 ```
@@ -1060,7 +1042,6 @@ Slide along the stars and they fill beneath your finger. Let go, and it's given.
 
 ```tsx
 import { Rating } from "anwyn/rating";
-import "anwyn/rating.css";
 
 <Rating label="How was your stay?" name="stay" words={["Poor", "Fair", "Good", "Lovely", "Wonderful"]} />;
 <Rating readOnly label="Harbour House" value={4.3} />;
@@ -1074,7 +1055,6 @@ The mark slides to what you chose. Where several can be on, neighbours join into
 
 ```tsx
 import { Toggle, ToggleGroup } from "anwyn/toggle-group";
-import "anwyn/toggle-group.css";
 
 <ToggleGroup
   label="Show"
@@ -1096,7 +1076,6 @@ The browser's own scrolling, with a thin bar when you want one, and edges that s
 
 ```tsx
 import { ScrollArea } from "anwyn/scroll-area";
-import "anwyn/scroll-area.css";
 
 <ScrollArea label="Guests" style={{ maxHeight: 320 }}>
   <GuestList />
@@ -1127,7 +1106,6 @@ Digits that roll like the wheels of a counter, up as the number grows and down a
 
 ```tsx
 import { Counter } from "anwyn/counter";
-import "anwyn/counter.css";
 
 <Counter value={total} format={{ style: "currency", currency: "USD" }} />;
 ```
@@ -1155,7 +1133,6 @@ A modal dialog that opens out of the button you pressed and folds back into it. 
 
 ```tsx
 import { Dialog } from "anwyn/dialog";
-import "anwyn/dialog.css";
 
 <button onClick={() => setOpen(true)}>Stay here</button>
 <Dialog open={open} onClose={() => setOpen(false)} title="How long will you stay?">
@@ -1171,7 +1148,6 @@ A switch for dark mode. Night spreads over the page from where it stands, and go
 
 ```tsx
 import { ThemeSwitch } from "anwyn/theme-switch";
-import "anwyn/theme-switch.css";
 
 <ThemeSwitch dark={dark} onDarkChange={setDark} />;
 ```
@@ -1184,7 +1160,6 @@ A text field whose label steps out of the way, with hints, errors that unfold, a
 
 ```tsx
 import { CodeInput, Input } from "anwyn/input";
-import "anwyn/input.css";
 
 <Input label="Email" type="email" error={error} />
 <CodeInput label="Your code" onComplete={check} />
@@ -1198,7 +1173,6 @@ A select that opens with the chosen row exactly over the button. Press, slide an
 
 ```tsx
 import { Select } from "anwyn/select";
-import "anwyn/select.css";
 
 <Select showLabel label="Room" options={rooms} value={room} onValueChange={setRoom} />;
 ```
@@ -1211,7 +1185,6 @@ Wrap your own component. While it waits, its words and pictures are quiet bars i
 
 ```tsx
 import { Skeleton } from "anwyn/skeleton";
-import "anwyn/skeleton.css";
 
 <Skeleton loading={!guest} label="Loading guest">
   <GuestCard guest={guest ?? example} />
@@ -1226,7 +1199,6 @@ Pick several things. Each one leaves a small copy on a pile, on a toolbar with w
 
 ```tsx
 import { Selection } from "anwyn/selection";
-import "anwyn/selection.css";
 
 <Selection label="Photos" items={photos} keyOf={(p) => p.id} nameOf={(p) => p.title} actions={actions}>
   {(photo) => <img src={photo.src} alt="" />}
@@ -1338,7 +1310,6 @@ A bar that never jumps or goes back, and `Steps` for things done in order.
 
 ```tsx
 import { Progress, Steps } from "anwyn/progress";
-import "anwyn/progress.css";
 
 <Progress label="Sending photos" value={sent} />
 <Steps steps={steps} current={1} />
@@ -1352,7 +1323,6 @@ Wrap a row of a list, and pull it aside to find what can be done with it. Pull i
 
 ```tsx
 import { SwipeRow } from "anwyn/swipe-row";
-import "anwyn/swipe-row.css";
 
 <SwipeRow end={[{ id: "delete", label: "Delete", color: "danger", onSelect: remove }]}>
   <Message message={message} />
@@ -1367,7 +1337,6 @@ A site's header, with panels that glide from link to link and a menu for phones.
 
 ```tsx
 import { Navbar } from "anwyn/navbar";
-import "anwyn/navbar.css";
 
 <Navbar
   brand={<a href="/">Taigh Beag</a>}
@@ -1387,7 +1356,6 @@ Questions that open to their answers.
 
 ```tsx
 import { Accordion } from "anwyn/accordion";
-import "anwyn/accordion.css";
 
 <Accordion items={[{ id: "dogs", title: "Can I bring my dog?", content: "Yes, and there's a towel by the door." }]} />;
 ```
@@ -1413,7 +1381,6 @@ A word of help beside what you point at. `Preview` shows a card for a link.
 
 ```tsx
 import { Tooltip } from "anwyn/tooltip";
-import "anwyn/tooltip.css";
 
 <Tooltip content="Copy link">
   <button aria-label="Copy link">…</button>
@@ -1428,7 +1395,6 @@ A day, or a first and a last, picked or typed.
 
 ```tsx
 import { DatePicker, DateRangePicker } from "anwyn/date-picker";
-import "anwyn/date-picker.css";
 
 <DatePicker label="Arriving" onValueChange={setDay} />
 <DateRangePicker label="Your stay" onValueChange={setStay} />
@@ -1442,7 +1408,6 @@ A menu from a button. `ContextMenu` opens one from a right click or a long press
 
 ```tsx
 import { Menu, ContextMenu } from "anwyn/menu";
-import "anwyn/menu.css";
 
 <Menu
   label="Photo"
@@ -1462,7 +1427,6 @@ A real table that sorts, selects and stays readable on a phone.
 
 ```tsx
 import { Table } from "anwyn/table";
-import "anwyn/table.css";
 
 <Table
   caption="Bookings"
@@ -1483,7 +1447,6 @@ Line, area and bar charts you can run a finger along.
 
 ```tsx
 import { Chart } from "anwyn/chart";
-import "anwyn/chart.css";
 
 <Chart label="Nights sold" data={rows} x="month" series={[{ id: "now", name: "This year" }]} />;
 ```
@@ -1496,7 +1459,6 @@ Parts of a whole, as a ring, a pie or one bar, with every number written beside 
 
 ```tsx
 import { Pie } from "anwyn/pie";
-import "anwyn/pie.css";
 
 <Pie
   label="Guests by country"
@@ -1515,7 +1477,6 @@ Drop files in, and see each one land and fill as it goes up.
 
 ```tsx
 import { Upload } from "anwyn/upload";
-import "anwyn/upload.css";
 
 <Upload label="Your photos" accept="image/*" multiple onUpload={send} />;
 ```
@@ -1555,7 +1516,6 @@ One value, or a range with a histogram behind it.
 
 ```tsx
 import { Slider, RangeSlider } from "anwyn/slider";
-import "anwyn/slider.css";
 
 <Slider label="Warmth" defaultValue={18} min={10} max={25} />
 <RangeSlider label="Price" defaultValue={[80, 160]} min={40} max={240} />
@@ -1569,7 +1529,6 @@ Switches, checkboxes and radio cards on real inputs.
 
 ```tsx
 import { Switch, Checkbox, RadioCards } from "anwyn/choice";
-import "anwyn/choice.css";
 
 <Switch label="Porch light" defaultChecked />
 <Checkbox label="Pack boots" />
@@ -1584,7 +1543,6 @@ A row of icons that swell towards the mouse.
 
 ```tsx
 import { Dock } from "anwyn/dock";
-import "anwyn/dock.css";
 
 <Dock label="Main" items={[{ id: "home", label: "Home", icon: <HomeIcon />, href: "/" }]} />;
 ```
@@ -1631,7 +1589,6 @@ Short messages that stack at the edge of the window, spread out when you point a
 
 ```tsx
 import { toast, Toaster } from "anwyn/toast";
-import "anwyn/toast.css";
 
 <Toaster />;
 
@@ -1647,7 +1604,6 @@ Everything your site can do, a few letters away. It opens with Ctrl K or ⌘ K, 
 
 ```tsx
 import { CommandMenu } from "anwyn/command-menu";
-import "anwyn/command-menu.css";
 
 <CommandMenu
   open={open}
@@ -1685,7 +1641,6 @@ A list to put in order by hand, by finger or by key. Rows step aside for the one
 
 ```tsx
 import { Sortable } from "anwyn/sortable";
-import "anwyn/sortable.css";
 
 <Sortable
   label="Places to visit"
@@ -1869,7 +1824,7 @@ import "anwyn/anatomy.css";
 
 ## Styles
 
-Each component ships its own small stylesheet, except the rose, which needs none. It never resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.
+`anwyn/styles.css` has the everyday components, and each component also has a small stylesheet of its own, except the rose, which needs none. None of them resets your page's styles, and every class is prefixed `anwyn-`, so nothing clashes with yours. Restyle a component by setting its CSS variables.
 
 ## License
 

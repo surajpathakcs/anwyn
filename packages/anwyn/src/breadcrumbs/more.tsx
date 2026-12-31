@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ElementType, type KeyboardEvent, type ReactElement } from "react";
 import { useClickType } from "../internal/click-type";
 import { useHighlight } from "../internal/highlight";
+import { Linked, type LinkWith } from "../internal/linked";
 import type { Theme } from "../internal/media";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { moveTo } from "../internal/tab-keys";
@@ -17,11 +18,11 @@ interface MoreProps {
   items: readonly BreadcrumbsItem[];
   id: string;
   label: string;
-  as: ElementType;
+  link: LinkWith;
   theme: Theme;
 }
 
-export function More({ items, id, label, as: Link, theme }: MoreProps): ReactElement {
+export function More({ items, id, label, link, theme }: MoreProps): ReactElement {
   const dots = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const press = useRef<{ x: number; y: number } | null>(null);
@@ -169,10 +170,11 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         <span className="anwyn-crumbs-mark" aria-hidden="true" />
         {items.map((item, i) => {
           const still = item.href === undefined && !item.onSelect;
-          const Row = still ? "span" : item.href === undefined ? "button" : Link;
+          const Row = (still ? "span" : item.href === undefined ? "button" : Linked) as ElementType;
           return (
             <Row
               key={i}
+              {...(Row === Linked ? { with: link } : null)}
               id={`${id}-${i}`}
               role="menuitem"
               tabIndex={-1}

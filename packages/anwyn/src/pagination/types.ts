@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement } from "react";
 import type { Theme } from "../internal/media";
 
 /** The words the pagination says or shows by itself. */
@@ -38,6 +38,11 @@ export interface PaginationProps extends Omit<ComponentPropsWithRef<"nav">, "chi
    * `onPageChange`, if there is one, instead of leaving the page.
    */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** How many pages show on each side of the current one. Default 1. */
   around?: number;
   /** "3 of 40" in place of the numbers: always, never, or "auto", when they don't fit. Default "auto". */

@@ -23,6 +23,7 @@ export function Tree(props: TreeProps): ReactElement {
     onMove,
     onLoad,
     as = "a",
+    render,
     labels,
     theme = "auto",
     className,
@@ -43,7 +44,7 @@ export function Tree(props: TreeProps): ReactElement {
   const hover = useMarks(root, tree.chosenShows ? `${id}-row-${tree.chosen ?? ""}` : undefined, tree.shape);
   const view: View = {
     id,
-    Link: as,
+    link: render ?? as,
     open: tree.open,
     selected: tree.chosen,
     path: tree.path,

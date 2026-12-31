@@ -1,5 +1,6 @@
 // The groups, their rows, and the folders that open in place.
-import type { ElementType, MouseEvent, ReactElement } from "react";
+import type { MouseEvent, ReactElement } from "react";
+import type { LinkWith } from "../internal/linked";
 import { Row } from "./row";
 import { holdsCurrent, isFolder } from "./tree";
 import type { SidebarGroup, SidebarItem } from "./types";
@@ -8,7 +9,7 @@ import type { Folders } from "./use-folders";
 
 interface ListProps {
   groups: readonly SidebarGroup[];
-  Link: ElementType;
+  link: LinkWith;
   id: string;
   collapsed: boolean;
   folders: Folders;
@@ -18,13 +19,13 @@ interface ListProps {
 }
 
 export function List(props: ListProps): ReactElement {
-  const { groups, Link, id, collapsed, folders, card, holds, onChoose } = props;
+  const { groups, link, id, collapsed, folders, card, holds, onChoose } = props;
 
   const entry = (item: SidebarItem, key: string): ReactElement => {
     if (!isFolder(item)) {
       return (
         <li key={item.id}>
-          <Row item={item} Link={Link} onPress={() => onChoose(item)} />
+          <Row item={item} link={link} onPress={() => onChoose(item)} />
         </li>
       );
     }
@@ -39,7 +40,7 @@ export function List(props: ListProps): ReactElement {
       <li key={item.id}>
         <Row
           item={item}
-          Link={Link}
+          link={link}
           onPress={press}
           folder={{
             expanded: collapsed ? carded : open,
@@ -56,7 +57,7 @@ export function List(props: ListProps): ReactElement {
           <ul role="list">
             {item.items?.map((one) => (
               <li key={one.id}>
-                <Row item={one} Link={Link} sub onPress={() => onChoose(one)} />
+                <Row item={one} link={link} sub onPress={() => onChoose(one)} />
               </li>
             ))}
           </ul>

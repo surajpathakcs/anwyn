@@ -4,6 +4,7 @@ import { createRef, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, setMedia } from "../../test/stubs";
 import {
+  Button,
   ExpandButton,
   GlassButton,
   HoldButton,
@@ -194,5 +195,34 @@ describe("the animated buttons", () => {
     assert.equal(at(), "0.0000");
     fireEvent.click(button(), { detail: 0 });
     assert.equal(confirmed, 2);
+  });
+
+  it("roll and liquid can be a finished link", () => {
+    for (const Piece of [RollButton, LiquidButton]) {
+      render(<Piece render={<a href="#tour" />}>Take the tour</Piece>);
+      assert.equal(screen.getByRole("link").getAttribute("href"), "#tour");
+      cleanup();
+    }
+  });
+
+  it("tell TypeScript what a finished link's onClick is given", () => {
+    const heard: string[] = [];
+    const link = <a href="#tour" />;
+    render(
+      <>
+        <Button render={<a href="#tour" />} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          One
+        </Button>
+        <LiquidButton render={<a href="#tour" />} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          Two
+        </LiquidButton>
+        <PourButton render={link} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          Three
+        </PourButton>
+        <MagneticButton onClick={(event) => heard.push(event.currentTarget.type)}>Four</MagneticButton>
+      </>,
+    );
+    for (const el of [...screen.getAllByRole("link"), button()]) fireEvent.click(el);
+    assert.deepEqual(heard, ["#tour", "#tour", "#tour", "button"]);
   });
 });

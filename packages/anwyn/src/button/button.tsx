@@ -3,7 +3,7 @@ import { useFormStatus } from "react-dom";
 import { Announce } from "./announce";
 import { Mark } from "./mark";
 import { Shell } from "./shell";
-import type { ButtonProps, PressButtonProps } from "./types";
+import type { ButtonProps, PressButtonProps, WithRender } from "./types";
 import { isPromise, useWork } from "./use-work";
 
 function PressButton({ children, status, labels, onClick, ...rest }: PressButtonProps): ReactElement {
@@ -37,8 +37,10 @@ function PressButton({ children, status, labels, onClick, ...rest }: PressButton
  * A button with a soft edge that catches the light, and a press you can feel. Return a promise from `onClick` and it
  * shows the work without changing size. Give it an `href` and it's a link.
  */
+export function Button(props: WithRender<ButtonProps>): ReactElement;
+export function Button(props: ButtonProps): ReactElement;
 export function Button(props: ButtonProps): ReactElement {
-  if (props.href === undefined) return <PressButton {...props} />;
+  if (props.href === undefined && props.render === undefined) return <PressButton {...props} />;
   const { children, ...link } = props;
   return (
     <Shell {...link}>

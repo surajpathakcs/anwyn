@@ -6,8 +6,8 @@ What changed in each version, newest first. Anwyn follows [semantic versioning](
 
 The first version for general use: 109 components for React 19.
 
-- Every component is its own import, `anwyn/button`, with its own stylesheet, `anwyn/button.css`. You ship only what you use.
+- Every component is its own import, such as `anwyn/button`. The everyday ones share one stylesheet, `anwyn/styles.css`, and the larger and rarer ones bring their own.
 - Set a brand once, from its colours to its text size, and every component follows.
 - Light and dark, right to left, reduced motion and touch are built in.
 - Tested in Chromium, Firefox and WebKit.
-- Can also be copied into your project with the shadcn command.
+- Sections and templates made with them can be copied into your project with the shadcn command.

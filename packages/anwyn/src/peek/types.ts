@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 export interface PeekImage {
@@ -41,6 +41,11 @@ export interface PeekProps extends Omit<ComponentPropsWithRef<"div">, "children"
   label?: string;
   /** Your link component, used for rows with an href. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** The floating picture's width, as a CSS length. Default "18em". */
   size?: string;
   /** Which palette it uses. Default "auto". */

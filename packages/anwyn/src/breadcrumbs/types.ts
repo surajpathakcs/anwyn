@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 export interface BreadcrumbsItem {
@@ -27,6 +27,11 @@ export interface BreadcrumbsProps extends Omit<ComponentPropsWithRef<"nav">, "ch
   separator?: ReactNode;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** Adds the path for search engines, as BreadcrumbList JSON-LD. Default false. */
   structured?: boolean;
   /** Your site's address, such as "https://ashgrove.example", which makes the links in `structured` whole. */

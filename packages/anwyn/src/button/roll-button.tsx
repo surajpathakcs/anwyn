@@ -4,9 +4,11 @@ import { srOnly } from "../internal/sr-only";
 import { Disc } from "./arrow";
 import { toLetters } from "./letters";
 import { Shell } from "./shell";
-import type { RollButtonProps } from "./types";
+import type { RollButtonProps, WithRender } from "./types";
 
 /** Its letters roll, its arrow flies through, and the disc behind the arrow floods the whole button. */
+export function RollButton(props: WithRender<RollButtonProps>): ReactElement;
+export function RollButton(props: RollButtonProps): ReactElement;
 export function RollButton({ children, icon, className, ...rest }: RollButtonProps): ReactElement {
   return (
     <Shell {...rest} className={cx("anwyn-button-roll", className)}>

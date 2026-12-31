@@ -1,5 +1,6 @@
 import { useRef, type CSSProperties, type MouseEvent, type ReactElement, type ReactNode } from "react";
 import { cx } from "../internal/cx";
+import { Linked } from "../internal/linked";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
 import { Field } from "./field";
@@ -27,6 +28,7 @@ export function Pagination({
   onPageChange,
   hrefOf,
   as,
+  render,
   around = 1,
   compact = "auto",
   label = "Pagination",
@@ -46,12 +48,12 @@ export function Pagination({
   const row = cells(shown, pages, around);
   const { follow, onFocus, onBlur } = useSlide(list, row.join(), shown);
   useRoom(root);
-  const Link = as ?? "a";
+  const link = render ?? as;
 
   const onLink = (event: MouseEvent, to: number): void => {
     // Asked for in a new tab or window: that's the browser's.
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (to === shown || (!as && onPageChange)) event.preventDefault();
+    if (to === shown || (!link && onPageChange)) event.preventDefault();
     go(to);
   };
   /** A page, or a way to one. At the ends it stays where it is and can keep the focus, but does nothing. */
@@ -64,9 +66,9 @@ export function Pagination({
     };
     if (hrefOf)
       return (
-        <Link {...shared} href={hrefOf(to)} onClick={(event: MouseEvent) => onLink(event, to)}>
+        <Linked {...shared} with={link ?? "a"} href={hrefOf(to)} onClick={(event: MouseEvent) => onLink(event, to)}>
           {inside}
-        </Link>
+        </Linked>
       );
     return (
       <button {...shared} type="button" onClick={() => go(to)}>
@@ -74,7 +76,7 @@ export function Pagination({
       </button>
     );
   };
-  const field = { pages, as: Link, hrefOf, onLink };
+  const field = { pages, link: link ?? "a", hrefOf, onLink };
   const jump = (to: number): void => {
     if (!hrefOf) go(to);
   };

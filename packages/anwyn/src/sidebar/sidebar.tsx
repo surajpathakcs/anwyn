@@ -31,6 +31,7 @@ export function Sidebar({
   open,
   onOpenChange,
   as = "a",
+  render,
   labels,
   theme = "auto",
   className,
@@ -54,7 +55,7 @@ export function Sidebar({
     brand,
     brandSmall,
     end,
-    Link: as,
+    link: render ?? as,
     holds: words.holds,
     folders,
   };

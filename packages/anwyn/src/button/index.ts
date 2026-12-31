@@ -26,6 +26,7 @@ export type {
   MorphButtonProps,
   PourButtonProps,
   PressButtonProps,
+  RenderButtonProps,
   RollButtonProps,
   SlideButtonProps,
 } from "./types";

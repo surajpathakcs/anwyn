@@ -1,5 +1,6 @@
 // What the column holds, wide or in the drawer: the brand, the scrolling list, the foot.
-import { useRef, type ElementType, type FocusEvent, type ReactElement, type ReactNode } from "react";
+import { useRef, type FocusEvent, type ReactElement, type ReactNode } from "react";
+import type { LinkWith } from "../internal/linked";
 import { useDomId } from "../internal/dom-id";
 import { Card } from "./card";
 import { List } from "./list";
@@ -16,7 +17,7 @@ export interface ColumnProps {
   brand: ReactNode;
   brandSmall: ReactNode;
   end: ReactNode;
-  Link: ElementType;
+  link: LinkWith;
   holds: string;
   folders: Folders;
   collapsed: boolean;
@@ -37,7 +38,7 @@ function wants(row: HTMLElement, folded: boolean): boolean {
 }
 
 export function Column(props: ColumnProps): ReactElement {
-  const { groups, label, brand, brandSmall, end, Link, holds, folders, collapsed, early, onPick } = props;
+  const { groups, label, brand, brandSmall, end, link, holds, folders, collapsed, early, onPick } = props;
   const id = useDomId("anwyn-sidebar");
   const nav = useRef<HTMLElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -101,7 +102,7 @@ export function Column(props: ColumnProps): ReactElement {
           <span className="anwyn-sidebar-bed" data-anwyn-bed="current" aria-hidden="true" />
           <List
             groups={groups}
-            Link={Link}
+            link={link}
             id={id}
             collapsed={collapsed}
             folders={folders}
@@ -113,7 +114,7 @@ export function Column(props: ColumnProps): ReactElement {
       </div>
       {end !== undefined ? <div className="anwyn-sidebar-end">{end}</div> : null}
       {card.shown && about ? (
-        <Card item={about} shown={card.shown} card={card} collapsed={collapsed} Link={Link} id={id} onChoose={choose} />
+        <Card item={about} shown={card.shown} card={card} collapsed={collapsed} link={link} id={id} onChoose={choose} />
       ) : null}
     </div>
   );

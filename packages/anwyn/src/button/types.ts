@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 // Exception to CONVENTIONS §4.8 (no looks by prop): a tone says how important the action is, not how it's decorated.
@@ -43,6 +43,7 @@ export interface PressButtonProps extends SharedProps, Omit<ComponentPropsWithRe
   labels?: ButtonLabels;
   href?: undefined;
   as?: undefined;
+  render?: undefined;
 }
 
 /** A link that looks like a button. */
@@ -51,19 +52,41 @@ export interface LinkButtonProps extends SharedProps, Omit<ComponentPropsWithRef
   href: string;
   /** The component to render the link with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  render?: undefined;
 }
 
-export type ButtonProps = PressButtonProps | LinkButtonProps;
+/** A button that looks like itself and is the link you give it. */
+export interface RenderButtonProps extends SharedProps, Omit<ComponentPropsWithRef<"a">, "children" | "href"> {
+  /**
+   * The finished link, such as `<Link href="/pricing" />`. The address is its own. Unlike `as`, it can be given from a
+   * server component.
+   */
+  render: ReactElement;
+  href?: undefined;
+  as?: undefined;
+}
+
+export type ButtonProps = PressButtonProps | LinkButtonProps | RenderButtonProps;
 
 /** What an animated button does when it's pressed: something, or go somewhere. */
 export type Action =
-  | (Omit<ComponentPropsWithRef<"button">, "children"> & { href?: undefined; as?: undefined })
+  | (Omit<ComponentPropsWithRef<"button">, "children"> & { href?: undefined; as?: undefined; render?: undefined })
   | (Omit<ComponentPropsWithRef<"a">, "children" | "href"> & {
       /** Where it goes. Giving it makes the button a real link. */
       href: string;
       /** The component to render the link with, such as Next.js's `Link`. Default "a". */
       as?: ElementType;
+      render?: undefined;
+    })
+  | (Omit<ComponentPropsWithRef<"a">, "children" | "href"> & {
+      /** The finished link, such as `<Link href="/pricing" />`. It can be given from a server component. */
+      render: ReactElement;
+      href?: undefined;
+      as?: undefined;
     });
+
+/** The same props when the link is a finished element. Said apart, so TypeScript knows what `onClick` is given. */
+export type WithRender<Props> = Extract<Props, { render: ReactElement }>;
 
 interface Themed {
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

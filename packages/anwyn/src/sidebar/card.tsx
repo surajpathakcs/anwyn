@@ -1,5 +1,6 @@
 // The card beside a row, in the top layer: a folder's items, or else the full name.
-import { useRef, type ElementType, type KeyboardEvent, type ReactElement } from "react";
+import { useRef, type KeyboardEvent, type ReactElement } from "react";
+import type { LinkWith } from "../internal/linked";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { Row } from "./row";
 import { isFolder } from "./tree";
@@ -15,12 +16,12 @@ interface CardProps {
   card: Held;
   /** Whether a folder's items go in it. */
   collapsed: boolean;
-  Link: ElementType;
+  link: LinkWith;
   id: string;
   onChoose: (item: SidebarItem) => void;
 }
 
-export function Card({ item, shown, card, collapsed, Link, id, onChoose }: CardProps): ReactElement {
+export function Card({ item, shown, card, collapsed, link, id, onChoose }: CardProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
   const folder = collapsed && isFolder(item);
 
@@ -70,7 +71,7 @@ export function Card({ item, shown, card, collapsed, Link, id, onChoose }: CardP
         <ul role="list">
           {item.items?.map((one) => (
             <li key={one.id}>
-              <Row item={one} Link={Link} sub onPress={() => onChoose(one)} />
+              <Row item={one} link={link} sub onPress={() => onChoose(one)} />
             </li>
           ))}
         </ul>
