@@ -11,6 +11,8 @@ import {
   makeConnector,
   makeTemplate,
   makeSection,
+  makeStarter,
+  makeStarterBackend,
   propsOf,
   readmeSection,
   settingsOf,
@@ -96,23 +98,34 @@ const calls = routes.map((route) =>
   }),
 );
 /** The templates that are whole apps: their pages are in app/templates, and the rest in a folder of their own. */
+const pathsIn = (folder) =>
+  readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .map((path) => path.replaceAll("\\", "/"))
+    .filter((path) => path.endsWith(".tsx"))
+    .sort();
+const partsIn = (folder) =>
+  readdirSync(folder)
+    .filter((file) => /\.tsx?$/.test(file) && !file.includes(".test."))
+    .sort();
+/** What `makeApp` takes of one: its pages, its other files, and how to read them. */
+const appIn = (slug, app) => ({
+  slug: app,
+  pages: pathsIn(`${docs}app/templates/${slug}/`),
+  files: partsIn(`${docs}${app}`),
+  page: (path) => read(`${docs}app/templates/${slug}/${path}`),
+  file: (path) => read(`${docs}${app}/${path}`),
+});
 const apps = templates
-  .filter(({ app }) => app)
-  .map(({ slug, name, blurb, app }) => {
-    const pages = `${docs}app/templates/${slug}/`;
-    const paths = readdirSync(pages, { recursive: true, encoding: "utf8" }).map((path) => path.replaceAll("\\", "/"));
-    return makeApp({
-      slug: app,
-      title: name,
-      description: blurb,
-      pages: paths.filter((path) => path.endsWith(".tsx")).sort(),
-      files: readdirSync(`${docs}${app}`)
-        .filter((file) => !file.includes(".test."))
-        .sort(),
-      page: (path) => read(`${pages}${path}`),
-      file: (path) => read(`${docs}${app}/${path}`),
-    });
-  });
+  .filter(({ slug, app }) => app && slug !== "starter")
+  .map(({ slug, name, blurb, app }) => makeApp({ ...appIn(slug, app), title: name, description: blurb }));
+const { name: starterName, blurb: starterBlurb } = templates.find(({ slug }) => slug === "starter");
+const starter = makeStarter({
+  ...appIn("starter", "starter"),
+  account: appIn("account", "account"),
+  title: starterName,
+  description: starterBlurb,
+  docs: `Run your project and open /. Sign up with any address: the code is shown on the page. Your name and photograph are in components/account/base.ts, your plans in components/account/plans.ts, and the guide is at ${SITE}/starter.`,
+});
 const whole = templates
   .filter(({ copies }) => copies)
   .map(({ slug, name, blurb }) => {
@@ -124,7 +137,8 @@ const accountPlans = ["SOLO", "TEAM", "STUDIO"].flatMap((plan) => [`${plan}_MONT
 const accountBackend = makeBackend({
   app: "account",
   title: "Sign-up to paid, on Better Auth and Stripe",
-  description: "The real backend for the account pages: codes by email, companies, invites and payments.",
+  description:
+    "The real backend for the account pages: codes by email, passwords, changing the email, companies, invites and payments.",
   dependencies: ["better-auth", "@better-auth/passkey", "stripe"],
   env: [
     "BETTER_AUTH_SECRET",
@@ -138,7 +152,13 @@ const accountBackend = makeBackend({
   files: readdirSync(`${docs}connectors/account`).sort(),
   file: (name) => read(`${docs}connectors/account/${name}`),
 });
-const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...calls, ...apps, accountBackend, ...whole];
+const starterBackend = makeStarterBackend(accountBackend, {
+  session: read(`${docs}starter/server/session.txt`),
+  proxy: read(`${docs}starter/server/proxy.txt`),
+  who: read(`${docs}starter/server/who.txt`),
+});
+const ready = [starter, starterBackend, ...apps, accountBackend, ...whole];
+const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...calls, ...ready];
 for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -157,7 +177,7 @@ json("registry", {
 
 const intro = `# Anwyn
 
-> Everyday UI for React that holds up when things go wrong: waiting, failure and another try, by touch and by keyboard. Each component is its own import, so you only ship what you use.
+> React components for real products. Loading, errors, trying again and empty states are already designed, by touch and by keyboard. Each component is its own import, so you only ship what you use.
 
 Anwyn needs React 19 or later.
 
@@ -186,11 +206,7 @@ writeFileSync(
   `${docs}public/llms.txt`,
   `${intro}\n## Components\n\nEach has a plain text page too, with its example and every prop: add .md to its address, such as ${SITE}/select.md.\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
-    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${[
-    ...apps,
-    accountBackend,
-    ...whole,
-  ]
+    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${ready
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n`,
 );

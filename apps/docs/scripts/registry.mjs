@@ -146,6 +146,9 @@ export function ownSwitch(css) {
 /** The same, for what is drawn by a script. */
 export const ownSwitchCode = (code) => code.replace('"(prefers-color-scheme: dark)"', '"not all"');
 
+/** Where people go once they've signed in. */
+const INSIDE = /(export const inside = )[^;]+;/;
+
 /**
  * The registry item of a whole app: `pages`, by their paths in the app's folder, become routes under app/<slug>, and
  * `files` go beside them in components/<slug>.
@@ -159,8 +162,11 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
         pieces.add(piece);
         return `"@/components/anwyn/${piece}"`;
       })
+      .replaceAll('"/samples/', `"${SITE}/samples/`)
       .replaceAll(`"@/${slug}/`, `"@/components/${slug}/`)
-      .replace(/(export const base = )"[^"]*"/, `$1"/${slug}"`);
+      .replace(/(export const base = )"[^"]*"/, `$1"/${slug}"`)
+      // By itself, the account flow leads to its own settings. The starter has an app to lead to.
+      .replace(INSIDE, "$1`${base}/settings`;");
   const routes = pages.map((path) => ({
     path: `app/${slug}/${path}`,
     content: turn(page(path)),
@@ -181,6 +187,57 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
     description,
     registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
     files: [...routes, ...parts],
+  };
+}
+
+/**
+ * The registry item of the starter: a site, sign-up and the app behind it, joined up. Its `pages` go to the top of
+ * app/, so the site is the front page, and /templates/starter goes from every address. `account` is the account flow, as
+ * `makeApp` takes it. It comes whole, except that its settings are in the starter's app and lead there.
+ */
+export function makeStarter({ title, description, docs, pages, files, page, file, account }) {
+  const flow = makeApp({ ...account, slug: "account", title, description });
+  const needs = new Set(flow.registryDependencies);
+  const need = (name) => needs.add(`${SITE}/r/${name}.json`);
+  const turn = (code) =>
+    code
+      .replace(OWN_STYLES, "")
+      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
+        need(piece);
+        return `"@/components/anwyn/${piece}"`;
+      })
+      .replace(/"@\/sections\/([\w-]+)"/g, (_, section) => {
+        need(`section-${section}`);
+        return `"@/components/sections/${section}"`;
+      })
+      .replace(/"@\/(starter|account)\//g, '"@/components/$1/')
+      .replace(/"\/templates\/starter([^"]*)"/g, (_, rest) => `"${rest || "/"}"`);
+  const routes = pages.map((path) => ({
+    path: `app/${path}`,
+    content: turn(page(path)),
+    type: "registry:page",
+    target: `app/${path}`,
+  }));
+  const parts = files.map((name) => ({
+    path: `components/starter/${name}`,
+    content: turn(file(name)),
+    type: "registry:component",
+    target: `components/starter/${name}`,
+  }));
+  const kept = flow.files
+    .filter(({ target }) => !target.startsWith("app/account/settings/"))
+    .map((one) =>
+      one.target === "components/account/base.ts" ? { ...one, content: one.content.replace(INSIDE, '$1"/app";') } : one,
+    );
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "app-starter",
+    type: "registry:block",
+    title,
+    description,
+    docs,
+    registryDependencies: [...needs].sort(),
+    files: [...routes, ...parts, ...kept],
   };
 }
 
@@ -259,6 +316,35 @@ export function makeBackend({ app, title, description, dependencies, env, files,
       return { path: `${folder}/${name}`, content, type: "registry:file", target };
     }),
     envVars: Object.fromEntries(env.map((name) => [name, ""])),
+  };
+}
+
+/**
+ * The same backend for the starter. It brings no pages, since the starter has them, and adds what an app needs on the
+ * server: who is asking, and a proxy that sends strangers to sign in. `who` gives the pretend invoices to whoever is
+ * signed in for real, until those are connected too.
+ */
+export function makeStarterBackend(backend, { session, proxy, who }) {
+  const add = (target, content) => ({ path: target, content, type: "registry:file", target });
+  return {
+    ...backend,
+    name: "connect-starter",
+    title: "The starter, on Better Auth and Stripe",
+    description:
+      "The real backend for sign-up, passwords, team and billing in the starter, and the check of who is asking.",
+    registryDependencies: [],
+    files: [
+      ...backend.files.map((one) => ({
+        ...one,
+        content: one.content
+          .replaceAll("connect-account", "connect-starter")
+          .replace("brings the pages, these files", "brings these files")
+          .replace("the pages' `layout.tsx`", "`app/account/layout.tsx` and `app/app/layout.tsx`"),
+      })),
+      add("connectors/account/session.ts", session),
+      add("proxy.ts", proxy),
+      add("components/starter/who.ts", who),
+    ],
   };
 }
 

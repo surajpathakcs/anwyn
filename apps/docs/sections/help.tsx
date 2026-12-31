@@ -9,9 +9,9 @@ import "anwyn/chat.css";
 import "anwyn/markdown.css";
 
 const name = "Help";
-const hello = "Ask about invoices, reminders or your plan.";
-const suggestions = ["How do I change a reminder?", "Can my accountant see everything?"];
-const email = "help@example.com";
+const ourHello = "Ask about invoices, reminders or your plan.";
+const ourSuggestions = ["How do I change a reminder?", "Can my accountant see everything?"];
+const ourEmail = "help@example.com";
 
 export interface HelpTurn {
   role: "user" | "assistant";
@@ -54,11 +54,21 @@ function Answer({ text, status }: Pick<Line, "text" | "status">) {
   return status ? null : "Stopped.";
 }
 
+export interface HelpProps {
+  ask?: HelpAsk;
+  /** What it can be asked about. */
+  hello?: string;
+  /** Questions to start with. */
+  suggestions?: string[];
+  /** Where a person reads. */
+  email?: string;
+}
+
 /**
  * A button in the corner that opens a conversation. Put it in your layout, and it stays open and remembers while
  * people move from page to page. `ask` is where the answers come from: /api/help unless you say otherwise.
  */
-export function Help({ ask = askOurApi }: { ask?: HelpAsk }) {
+export function Help({ ask = askOurApi, hello = ourHello, suggestions = ourSuggestions, email = ourEmail }: HelpProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const [isBusy, setIsBusy] = useState(false);

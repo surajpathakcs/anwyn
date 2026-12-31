@@ -7,7 +7,7 @@ import { after, before, describe, it } from "node:test";
 import type { Browser, BrowserContext, Page } from "playwright-core";
 import { launch } from "../../../packages/anwyn/test/browser/helpers";
 
-const PORT = 3471;
+const PORT = 3474;
 const site = process.env.DOCS_URL ?? `http://localhost:${PORT}`;
 
 describe("the working parts", () => {

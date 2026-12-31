@@ -23,7 +23,8 @@ const keys: ApiKey[] = [
 // Yours: make the secret on your server, and save only a hash of it.
 async function create(name: string) {
   await new Promise((resolve) => setTimeout(resolve, 900));
-  const secret = `sk_live_${crypto.randomUUID().replaceAll("-", "")}`;
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const secret = `sk_live_${[...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("")}`;
   const key = { id: secret, name, hint: `sk_live_…${secret.slice(-4)}`, created: new Date().toISOString() };
   return { key, secret };
 }

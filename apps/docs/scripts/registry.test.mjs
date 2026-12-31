@@ -5,6 +5,8 @@ import {
   follow,
   makeApp,
   makeBackend,
+  makeStarter,
+  makeStarterBackend,
   makeTemplate,
   makeConnector,
   makeItem,
@@ -179,6 +181,95 @@ test("an app brings its routes and its parts, and links to where it will be", ()
   assert.match(item.files[2].content, /"@\/components\/anwyn\/button"/);
   assert.doesNotMatch(item.files[2].content, /\.css/);
   assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/button.json"]);
+});
+
+const starterCode = {
+  "page.tsx": 'import { Site } from "@/starter/site";',
+  "app/page.tsx": 'import { Footer } from "@/sections/footer";',
+  "base.ts": 'export const home = "/templates/starter";\nexport const app = "/templates/starter/app";',
+  "site.tsx":
+    'import { base } from "@/account/base";\nimport { Button } from "anwyn/button";\nimport "anwyn/button.css";',
+};
+const accountCode = {
+  "page.tsx": 'import { Start } from "@/account/start";',
+  "settings/page.tsx": "export default 1;",
+  "base.ts": 'export const base = "/templates/account";\nexport const inside = "/templates/starter/app";',
+};
+const account = {
+  slug: "account",
+  pages: ["page.tsx", "settings/page.tsx"],
+  files: ["base.ts"],
+  page: (path) => accountCode[path],
+  file: (path) => accountCode[path],
+};
+
+test("the starter puts the site at the front, and brings sign-up that leads into its app", () => {
+  const item = makeStarter({
+    title: "",
+    description: "",
+    docs: "",
+    pages: ["page.tsx", "app/page.tsx"],
+    files: ["base.ts", "site.tsx"],
+    page: (path) => starterCode[path],
+    file: (path) => starterCode[path],
+    account,
+  });
+  const files = Object.fromEntries(item.files.map(({ target, content }) => [target, content]));
+  assert.deepEqual(Object.keys(files), [
+    "app/page.tsx",
+    "app/app/page.tsx",
+    "components/starter/base.ts",
+    "components/starter/site.tsx",
+    "app/account/page.tsx",
+    "components/account/base.ts",
+  ]);
+  assert.match(files["app/page.tsx"], /"@\/components\/starter\/site"/);
+  assert.equal(files["components/starter/base.ts"], 'export const home = "/";\nexport const app = "/app";');
+  assert.match(files["components/starter/site.tsx"], /"@\/components\/account\/base"/);
+  assert.equal(files["components/account/base.ts"], 'export const base = "/account";\nexport const inside = "/app";');
+  assert.deepEqual(item.registryDependencies, [
+    "https://anwyn.surajpathak.com/r/button.json",
+    "https://anwyn.surajpathak.com/r/section-footer.json",
+  ]);
+});
+
+test("the account flow by itself still leads to its own settings", () => {
+  const item = makeApp({ ...account, title: "", description: "" });
+  const base = item.files.find(({ target }) => target === "components/account/base.ts");
+  assert.match(base.content, /inside = `\$\{base\}\/settings`;/);
+});
+
+test("the starter's backend leaves its pages alone, and adds the check of who is asking", () => {
+  const backend = {
+    name: "connect-account",
+    registryDependencies: ["app-account"],
+    files: [{ target: "connectors/account/README.md", content: "add connect-account" }],
+  };
+  const item = makeStarterBackend(backend, { session: "session", proxy: "door", who: "who" });
+  assert.deepEqual(item.registryDependencies, []);
+  assert.deepEqual(
+    item.files.map(({ target, content }) => [target, content]),
+    [
+      ["connectors/account/README.md", "add connect-starter"],
+      ["connectors/account/session.ts", "session"],
+      ["proxy.ts", "door"],
+      ["components/starter/who.ts", "who"],
+    ],
+  );
+});
+
+test("the built starter asks for nothing that isn't there, and has no address of ours left in it", () => {
+  const folder = new URL("../public/r/", import.meta.url);
+  const item = JSON.parse(readFileSync(new URL("app-starter.json", folder), "utf8"));
+  const there = new Set(item.files.map(({ target }) => target.replace(/\.tsx?$/, "")));
+  const built = new Set(readdirSync(folder));
+  for (const address of item.registryDependencies) assert.ok(built.has(address.split("/").at(-1)), address);
+  for (const { target, content } of item.files) {
+    assert.doesNotMatch(content, /\/templates\/|"anwyn\/|"@\/(?!components\/)/, target);
+    for (const [, path] of content.matchAll(/"@\/(components\/(?:starter|account)\/[\w-]+)"/g)) {
+      assert.ok(there.has(path), `${target} needs ${path}`);
+    }
+  }
 });
 
 test("a copied piece goes dark by the project's own class, and not by the visitor's system", () => {

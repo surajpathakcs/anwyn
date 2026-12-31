@@ -8,7 +8,7 @@ import "anwyn/choice.css";
 
 const title = "Cookies";
 const text = "We’d like to use a few, to see what works and what doesn’t. Until you say yes, none are set.";
-const policy = "/privacy";
+const ourPolicy = "/privacy";
 const needed = "The ones that keep you signed in are always on.";
 
 // What can be said yes or no to. Change the words, or add your own.
@@ -67,7 +67,7 @@ export function openCookies(): void {
 }
 
 /** Asks once, with yes and no as easy as each other. Put it at the end of your layout. */
-export function Cookies() {
+export function Cookies({ policy = ourPolicy }: { policy?: string }) {
   const choice = useChoice();
   const reopened = useSyncExternalStore(
     subscribe,

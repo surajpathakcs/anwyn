@@ -1,0 +1,28 @@
+// Who the pretend books belong to: whoever is signed in to your account. Delete it with pretend.ts.
+import { api } from "@/components/account/api";
+import type { Role } from "@/components/account/types";
+import type { Standing } from "./rules";
+
+export interface Who {
+  /** The name their books are kept under. */
+  shelf: string;
+  role: Role;
+  standing: Standing;
+}
+
+/** Null when nobody is signed in, or they have no company yet. */
+export async function who(signal?: AbortSignal): Promise<Who | null> {
+  const session = await api.getSession();
+  signal?.throwIfAborted();
+  if (!session?.company) return null;
+  const billing = await api.getBilling();
+  signal?.throwIfAborted();
+  if (!billing.ok) {
+    if (billing.reason === "signed-out") return null;
+    throw new Error(billing.message ?? "No answer about the plan");
+  }
+  return { shelf: `account ${session.user.id} ${session.company.id}`, role: session.role, standing: billing.data };
+}
+
+/** What isn't kept anywhere yet has nowhere to go. */
+export const travel = (): Promise<void> => Promise.resolve();

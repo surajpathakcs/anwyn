@@ -1,7 +1,8 @@
 "use client";
 
+import type { ElementType } from "react";
 import { Button } from "anwyn/button";
-import { Navbar } from "anwyn/navbar";
+import { Navbar, type NavbarItem } from "anwyn/navbar";
 import "anwyn/button.css";
 import "anwyn/navbar.css";
 
@@ -40,46 +41,69 @@ function Links({ links, className = "" }: { links: typeof product; className?: s
   );
 }
 
+const menu: readonly NavbarItem[] = [
+  {
+    id: "product",
+    label: "Product",
+    panel: (
+      <div className="grid w-168 max-w-full gap-3 md:grid-cols-[1fr_14rem]">
+        <Links links={product} className="grid content-start gap-1 sm:grid-cols-2" />
+        <a
+          href={story.href}
+          className="relative isolate flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl p-4 text-white"
+        >
+          <img src={story.photo} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+          <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 to-black/5" />
+          <span className="font-medium text-balance">{story.title}</span>
+          <span className="mt-1 text-white/85">{story.text}</span>
+        </a>
+      </div>
+    ),
+  },
+  { id: "company", label: "Company", panel: <Links links={company} className="w-72 max-w-full" /> },
+  { id: "pricing", label: "Pricing", href: "#pricing" },
+  { id: "docs", label: "Docs", href: "#docs" },
+];
+
+export interface HeaderProps {
+  name?: string;
+  /** Where the name leads: your front page. */
+  home?: string;
+  items?: readonly NavbarItem[];
+  signIn?: string;
+  start?: string;
+  /** What the links are made with, such as Next.js's `Link`. */
+  as?: ElementType;
+}
+
 /** Your name, where things are, and the one thing to press. On a phone the links open as a page of their own. */
-export function Header() {
+export function Header({
+  name = brand.name,
+  home = brand.href,
+  items = menu,
+  signIn = "#sign-in",
+  start = "#start",
+  as: Link = "a",
+}: HeaderProps) {
   return (
     <Navbar
-      label={brand.name}
+      as={Link}
+      label={name}
       labels={{ open: "Open menu", close: "Close menu" }}
       brand={
-        <a href={brand.href} className="text-xl font-medium tracking-[-0.03em]">
-          {brand.name}
-        </a>
+        <Link href={home} className="text-xl font-medium tracking-[-0.03em]">
+          {name}
+        </Link>
       }
-      items={[
-        {
-          id: "product",
-          label: "Product",
-          panel: (
-            <div className="grid w-168 max-w-full gap-3 md:grid-cols-[1fr_14rem]">
-              <Links links={product} className="grid content-start gap-1 sm:grid-cols-2" />
-              <a
-                href={story.href}
-                className="relative isolate flex min-h-40 flex-col justify-end overflow-hidden rounded-2xl p-4 text-white"
-              >
-                <img src={story.photo} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
-                <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 to-black/5" />
-                <span className="font-medium text-balance">{story.title}</span>
-                <span className="mt-1 text-white/85">{story.text}</span>
-              </a>
-            </div>
-          ),
-        },
-        { id: "company", label: "Company", panel: <Links links={company} className="w-72 max-w-full" /> },
-        { id: "pricing", label: "Pricing", href: "#pricing" },
-        { id: "docs", label: "Docs", href: "#docs" },
-      ]}
+      items={items}
       end={
         <div className="flex items-center gap-1">
-          <Button href="#sign-in" variant="plain" className="max-sm:hidden">
+          <Button as={Link} href={signIn} variant="plain" className="max-sm:hidden">
             Sign in
           </Button>
-          <Button href="#start">Start for free</Button>
+          <Button as={Link} href={start}>
+            Start for free
+          </Button>
         </div>
       }
     />

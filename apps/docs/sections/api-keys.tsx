@@ -32,6 +32,8 @@ export interface ApiKeysProps {
   onCreate: (name: string) => Promise<{ key: ApiKey; secret: string } | Answer>;
   /** Stops a key from working. Throw if it couldn't be. */
   onRevoke: (id: string) => Promise<unknown>;
+  /** When it is the whole page, so that its title is the page's. */
+  isPage?: boolean;
 }
 
 // One place and one time zone, so the server and the browser write the same date.
@@ -58,7 +60,7 @@ function Notice({ isShown, className, children }: { isShown: boolean; className:
 }
 
 /** Keys for your API: made, shown once, copied, and stopped. */
-export function ApiKeys({ onCreate, onRevoke, ...given }: ApiKeysProps) {
+export function ApiKeys({ onCreate, onRevoke, isPage = false, ...given }: ApiKeysProps) {
   const [keys, setKeys] = useGiven<(ApiKey & { isGone?: boolean })[]>(given.keys);
   const left = keys.filter(({ isGone }) => !isGone);
   const [isMaking, setIsMaking] = useState(false);
@@ -72,6 +74,7 @@ export function ApiKeys({ onCreate, onRevoke, ...given }: ApiKeysProps) {
   const [stopFailed, setStopFailed] = useState(false);
   const shown = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
+  const Title = isPage ? "h1" : "h2";
 
   // The form that had the focus has gone.
   useEffect(() => {
@@ -132,9 +135,13 @@ export function ApiKeys({ onCreate, onRevoke, ...given }: ApiKeysProps) {
       <div className="mx-auto max-w-3xl">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>
-            <h2 ref={title} tabIndex={-1} className="text-2xl font-medium tracking-[-0.025em] outline-none">
+            <Title
+              ref={title}
+              tabIndex={-1}
+              className={`font-medium outline-none ${isPage ? "text-3xl tracking-[-0.035em]" : "text-2xl tracking-[-0.025em]"}`}
+            >
               API keys
-            </h2>
+            </Title>
             <p className="mt-1.5 text-pretty text-muted-foreground">
               Each can do whatever you can, so give every service its own.
             </p>

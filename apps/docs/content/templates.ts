@@ -11,6 +11,12 @@ export interface Template {
 /** Whole pages made from the pieces. Each lives in `app/templates/<slug>`, with a picture in `public/templates`. */
 export const templates: readonly Template[] = [
   {
+    slug: "starter",
+    name: "SaaS starter",
+    blurb: "A site, sign-up and the app behind it, already joined up. One command, and it’s yours to change.",
+    app: "starter",
+  },
+  {
     slug: "admin",
     name: "Dashboard",
     blurb: "For a product of your own: numbers, customers, team and plan. One file connects it to your API.",
