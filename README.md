@@ -105,4 +105,8 @@ This is an early version, so a prop may still change its name before 1.0. It has
 
 Something broken or missing? [Open an issue](https://github.com/surajpathakcs/anwyn/issues). To work on Anwyn itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[MIT](LICENSE) © Suraj Pathak
+## Licence
+
+Free to use in anything you make, paid work included. The one thing you may not do is publish Anwyn, or a changed version of it, as a component library of your own. The terms are in [LICENSE](LICENSE): MIT + Commons Clause, with a condition on republishing.
+
+© Suraj Pathak

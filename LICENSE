@@ -1,16 +1,39 @@
-MIT License
+MIT + Commons Clause, with a condition on republishing
 
 Copyright (c) 2026 Suraj Pathak
+
+In short: use Anwyn in anything you make, paid work included. Don't publish it
+again as a component library of your own. The terms are these:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+to use, copy, modify, merge, publish, and distribute the Software as part of an
+application, website, or product, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Notice. The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+2. Commons Clause. You may use the Software for any purpose, including
+   commercial ones, but you may not sell the Software itself.
+
+3. No republishing. You may not sell, sublicense, or redistribute the
+   Software's components, sections, or templates themselves, changed or
+   unchanged, for payment or for free, whether alone, in a bundle, as a ported
+   version, or as part of another component library, template collection, or
+   similar product.
+
+These conditions do not limit:
+
+   - selling or publishing an application, website, or product, or making one
+     for a client, that uses the Software as a part of it;
+   - changing the Software for use in your own work;
+   - copying the repository, publicly too, in order to prepare and propose
+     changes to the Software.
+
+Unless you say otherwise, a change you propose to the Software is offered under
+these same terms. Parts made by others stay under their own terms, which are in
+THIRD-PARTY.txt in the anwyn package.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

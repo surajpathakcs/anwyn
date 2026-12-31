@@ -1828,4 +1828,6 @@ import "anwyn/anatomy.css";
 
 ## License
 
-MIT © Suraj Pathak
+Free to use in anything you make, paid work included. The one thing you may not do is publish Anwyn, or a changed version of it, as a component library of your own. The terms are in the LICENSE file: MIT + Commons Clause, with a condition on republishing.
+
+© Suraj Pathak

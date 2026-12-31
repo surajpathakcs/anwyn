@@ -13,6 +13,20 @@ const places = (page: Page) =>
     }),
   );
 
+/** Notes in every frame whether a strip stands between two digits: one look from here can come too soon or too late. */
+const watchRolling = (page: Page) =>
+  page.evaluate(() => {
+    const look = (): void => {
+      for (const strip of document.querySelectorAll(".anwyn-stat:first-child .anwyn-stat-digit > span")) {
+        const { top, height } = strip.getBoundingClientRect();
+        const at = ((top - (strip.parentElement?.getBoundingClientRect().top ?? 0)) / height) * 10;
+        if (Math.abs(at - Math.round(at)) > 0.05) document.body.dataset.rolled = "";
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+
 describe("stat in a real browser", () => {
   let browser: Browser;
   let server: Awaited<ReturnType<typeof startServer>>;
@@ -40,16 +54,14 @@ describe("stat in a real browser", () => {
       (await places(page)).map((at) => Math.round(at) || 0),
       [8, 9, 6, 0],
     );
+    await watchRolling(page);
+    assert.equal(await page.locator("body[data-rolled]").count(), 0, "still before it changes");
     await page.locator("button").click();
-    await page.waitForTimeout(120);
-    assert.ok(
-      (await places(page)).some((at) => Math.abs(at - Math.round(at)) > 0.05),
-      "on the way",
-    );
     await eventually(
       async () => (await places(page)).map((at) => Math.round(at) || 0).join("") === "12480",
       "it arrives",
     );
+    assert.equal(await page.locator("body[data-rolled]").count(), 1, "it rolled on the way");
     assert.equal(await below(), top);
     assert.deepEqual(errors(), []);
     await page.close();

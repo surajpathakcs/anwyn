@@ -104,7 +104,7 @@ function SiteFooter() {
           <a href="https://www.surajpathak.com" className={`text-foreground ${link}`}>
             Suraj Pathak
           </a>
-          . Free to use, under the MIT licence.
+          . Free to use, in paid work too.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <Link href="/quality" className={link}>

@@ -56,7 +56,7 @@ export function Hero() {
           <div ref={words} className="max-w-sm xl:pb-9 xl:[@media(max-height:46rem)]:max-w-[27rem]">
             <p className="text-lg leading-7 text-pretty text-white">
               100+ components, the sections of a site, and a SaaS starter. Loading, errors and empty states are already
-              designed. Free under MIT.
+              designed. Free in any project.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link

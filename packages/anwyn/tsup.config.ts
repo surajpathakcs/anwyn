@@ -4,9 +4,9 @@ import pkg from "./package.json" with { type: "json" };
 import { pieces } from "./scripts/pieces.mjs";
 import { writeTypeEntries } from "./scripts/type-entries.mjs";
 
-// Kept by the minifier (it starts with /*!), so the copyright notice the MIT
+// Kept by the minifier (it starts with /*!), so the copyright notice our
 // licence requires travels with every copy of the built code.
-const notice = `/*! anwyn v${pkg.version} | MIT License | (c) Suraj Pathak | https://github.com/surajpathakcs/anwyn */`;
+const notice = `/*! anwyn v${pkg.version} | MIT + Commons Clause, see LICENSE | (c) Suraj Pathak | https://github.com/surajpathakcs/anwyn */`;
 
 // One entry per component, so importing one never pulls in the others. Small private helpers
 // shared by several (src/internal) are split into dist/_chunks and loaded only by the entries
