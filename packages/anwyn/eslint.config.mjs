@@ -7,11 +7,11 @@ import tseslint from "typescript-eslint";
 // Colour literals belong in the stylesheets (or a colours.ts of documented defaults), never in components.
 const colourLiteral = {
   selector: "Literal[value=/^(#[0-9a-fA-F]{3,8}|rgba?\\(|hsla?\\(|oklch\\(|oklab\\()/]",
-  message: "Colours live in CSS variables (CONVENTIONS §6). Use a --anwyn-* variable, or a colours.ts default.",
+  message: "Colours live in CSS variables. Use a --anwyn-* variable, or a colours.ts default.",
 };
 const colourTemplate = {
   selector: "TemplateElement[value.raw=/(^|[^\\w-])(#[0-9a-fA-F]{6}|rgba?\\()/]",
-  message: "Colours live in CSS variables (CONVENTIONS §6).",
+  message: "Colours live in CSS variables.",
 };
 
 export default defineConfig([

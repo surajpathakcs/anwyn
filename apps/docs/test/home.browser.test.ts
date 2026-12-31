@@ -175,25 +175,26 @@ describe("the landing page", () => {
         `${part} is in sight`,
       );
 
-    await becomes("stay-hero,stay-rooms,stay-notes,stay-booking,stay-questions");
-    await list.getByRole("button", { name: "Move Guest book", exact: true }).focus();
+    await becomes("header,hero-product,features-scroll,pricing,quotes,questions,footer");
+    await list.getByRole("button", { name: "Move Features", exact: true }).focus();
     for (const key of ["Space", "ArrowUp", "ArrowUp", "Space"]) await page.keyboard.press(key);
-    await becomes("stay-notes,stay-hero,stay-rooms,stay-booking,stay-questions");
-    await showing("stay-notes");
+    await becomes("features-scroll,header,hero-product,pricing,quotes,questions,footer");
+    await showing("features-scroll");
 
-    await list.getByRole("button", { name: "Remove Rooms" }).click();
-    await becomes("stay-notes,stay-hero,stay-booking,stay-questions");
+    await list.getByRole("button", { name: "Remove Pricing" }).click();
+    await becomes("features-scroll,header,hero-product,quotes,questions,footer");
     await page.getByRole("button", { name: "Undo" }).click();
-    await becomes("stay-notes,stay-hero,stay-rooms,stay-booking,stay-questions");
+    await becomes("features-scroll,header,hero-product,pricing,quotes,questions,footer");
 
     await page.getByRole("button", { name: "Add a part" }).click();
-    await page.getByRole("menuitem", { name: "Pricing" }).click();
-    await becomes("stay-notes,stay-hero,stay-rooms,stay-booking,stay-questions,pricing");
-    await showing("pricing");
+    await page.getByRole("menuitem", { name: "Contact" }).click();
+    // The footer stays last.
+    await becomes("features-scroll,header,hero-product,pricing,quotes,questions,contact,footer");
+    await showing("contact");
 
     await page.getByRole("button", { name: "Get the code" }).click();
     const code = page.getByRole("region", { name: "The code of this site" });
-    await code.getByText("section-pricing.json").first().waitFor();
+    await code.getByText("section-contact.json").first().waitFor();
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -211,35 +212,35 @@ describe("the landing page", () => {
     const moss = page.getByRole("button", { name: "Moss" });
     const full = page.getByRole("link", { name: "Use it full size" });
     await moss.click();
-    await list.getByRole("button", { name: "Remove Rooms" }).click();
-    const made = "?parts=stay-hero.stay-notes.stay-booking.stay-questions&look=moss";
+    await list.getByRole("button", { name: "Remove Features" }).click();
+    const made = "?parts=header.hero-product.pricing.quotes.questions.footer&look=moss";
     await settlesOn(async () => (await full.getAttribute("href")) ?? "", `/composer${made}`);
     await full.click();
     await page.waitForURL("**/composer?*");
     await page.getByRole("heading", { level: 1, name: "Composer" }).waitFor();
-    await becomes("Welcome,Guest book,Request a stay,Before you come");
+    await becomes("Header,Hero, your product,Pricing,Quotes,Questions,Footer");
     await addressIs(made);
     assert.equal(await moss.getAttribute("aria-pressed"), "true");
 
     const removed = async () => {
-      await list.getByRole("button", { name: "Remove Guest book" }).click();
-      await addressIs("?parts=stay-hero.stay-booking.stay-questions&look=moss");
+      await list.getByRole("button", { name: "Remove Pricing" }).click();
+      await addressIs("?parts=header.hero-product.quotes.questions.footer&look=moss");
     };
     await removed();
     // Out and in again: Next has kept the page as it was left, but the link is what counts.
     await page.goBack();
     await full.click();
     await page.waitForURL("**/composer?*");
-    await becomes("Welcome,Guest book,Request a stay,Before you come");
+    await becomes("Header,Hero, your product,Pricing,Quotes,Questions,Footer");
 
     await removed();
     await page.reload();
-    await becomes("Welcome,Request a stay,Before you come");
+    await becomes("Header,Hero, your product,Quotes,Questions,Footer");
 
     // What an address gets wrong is left out, and nothing jumps: the page arrives with the right parts in it.
     const html = await (await page.request.get(`${site}/composer?parts=pricing.nonsense.pricing.quotes`)).text();
     assert.match(html, /Move Pricing[\s\S]*Move Quotes/);
-    assert.doesNotMatch(html, /Move Welcome/);
+    assert.doesNotMatch(html, /Move Header/);
     await page.goto(`${site}/composer?parts=pricing.nonsense.pricing.quotes&look=neon`);
     await awake(page, row);
     await becomes("Pricing,Quotes");
@@ -251,7 +252,7 @@ describe("the landing page", () => {
     await becomes("Pricing,Quotes");
     await settlesOn(() => page.evaluate(() => document.activeElement?.textContent ?? ""), "Add a part");
     await page.goto(`${site}/composer`);
-    await becomes("Welcome,Rooms,Guest book,Request a stay,Before you come");
+    await becomes("Header,Hero, your product,Features,Pricing,Quotes,Questions,Footer");
     await addressIs("");
     assert.deepEqual(errors(), []);
     await page.close();

@@ -10,12 +10,16 @@ export interface Site {
 /** Places to start from on the home page: sections whose words belong together. */
 export const sites: readonly Site[] = [
   {
+    slug: "product",
+    name: "A product",
+    parts: ["header", "hero-product", "features-scroll", "pricing", "quotes", "questions", "footer"],
+  },
+  {
     slug: "stay",
     name: "A place to stay",
     parts: ["stay-hero", "stay-rooms", "stay-notes", "stay-booking", "stay-questions"],
   },
   { slug: "photographer", name: "A photographer", parts: ["hero-name", "project-list", "experience", "contact"] },
-  { slug: "product", name: "A product", parts: ["header", "hero-product", "pricing", "quotes", "questions", "footer"] },
 ];
 
 export interface Palette {

@@ -27,7 +27,7 @@ export function collect(root: HTMLElement): Parts {
 }
 
 /**
- * Writes the fold to the page: thirteen style writes. Exception to CONVENTIONS 11.5: CSS needs strings,
+ * Writes the fold to the page: thirteen style writes. CSS needs strings,
  * so the template strings are allocated here; nothing else is, and this runs only while a fold moves.
  * Element order in each list is [face, back].
  */

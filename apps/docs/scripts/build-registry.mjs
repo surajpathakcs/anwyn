@@ -176,6 +176,10 @@ const intro = `# Anwyn
 
 Anwyn needs React 19 or later.
 
+## Licence
+
+Free in any app, website or product, paid work included. It may not be published again, changed or unchanged, as another component library or template collection: https://github.com/surajpathakcs/anwyn/blob/main/LICENSE
+
 ## Install
 
 \`\`\`sh

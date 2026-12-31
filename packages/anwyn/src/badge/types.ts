@@ -8,7 +8,7 @@ export interface BadgeProps extends Omit<ComponentPropsWithRef<"span">, "childre
   tone?: "neutral" | "good" | "warn" | "bad" | "info";
   /**
    * How loud it is. Default "soft".
-   * Exception to CONVENTIONS §4.8: the three are for a list, for the one that matters, and for a busy ground.
+   * The three are for a list, for the one that matters, and for a busy ground.
    */
   variant?: "soft" | "solid" | "outline";
   /** A dot before the words. Default false. */

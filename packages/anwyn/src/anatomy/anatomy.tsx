@@ -26,14 +26,14 @@ import { usePhase } from "./use-phase";
 import { useVisibility } from "./use-visibility";
 
 /*
- * Exception to CONVENTIONS §4.2: Anatomy has no element of its own in the page, so its props don't extend an
+ * Anatomy has no element of its own in the page, so its props don't extend an
  * element's props. `className` and `style` go to the drawing's root (the overlay); there are no rest props and
  * no `ref` (the wrapped element keeps its own `ref`, merged with ours).
- * Exception to CONVENTIONS §4.9: `open` / `onOpenChange` without `defaultOpen`; `show="always"` is the
+ * `open` / `onOpenChange` come without `defaultOpen`; `show="always"` is the
  * uncontrolled "starts open".
- * Exception to CONVENTIONS §11.5: while shown, each scroll frame writes up to four strings (two `translate(...)`
+ * While shown, each scroll frame writes up to four strings (two `translate(...)`
  * transforms, a width and a height), only when the values changed. CSS needs strings.
- * No `touch` prop (CONVENTIONS §4.7): Anatomy has no gesture and never sets `touch-action`.
+ * No `touch` prop: Anatomy has no gesture and never sets `touch-action`.
  */
 
 /** Draws an element's real measurements over it: size, padding, the gaps between its children, and corner handles. */

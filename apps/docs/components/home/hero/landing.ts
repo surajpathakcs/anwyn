@@ -42,10 +42,11 @@ export function landing(room: HTMLElement, headline: HTMLElement, words: HTMLEle
       const off = (much: number) => Math.sin(attempt * 12.9 + i * 78.2 + much) * much * Math.min(1, attempt);
       const [w, h] = sizes[i];
       const a = turn + off(0.2);
-      // Clear of both sides, however it's turned.
+      // Clear of both sides, and out of sight above, however it's turned.
       const half = (Math.abs(Math.cos(a)) * w + Math.abs(Math.sin(a)) * h) / 2 + 2;
+      const tall = (Math.abs(Math.sin(a)) * w + Math.abs(Math.cos(a)) * h) / 2 + 2;
       const x = Math.max(beside + half, Math.min(room.clientWidth - half, (at + off(0.05)) * room.clientWidth));
-      return box(x, -h, w, h, a);
+      return box(x, -Math.max(h, tall), w, h, a);
     });
 
   const edges = () => {

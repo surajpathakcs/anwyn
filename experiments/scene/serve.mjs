@@ -1,3 +1,0 @@
-import{createServer}from'node:http';import{readFile}from'node:fs/promises';import{extname,join,normalize}from'node:path';import{fileURLToPath}from'node:url'
-const root=fileURLToPath(new URL('.',import.meta.url)),T={'.html':'text/html','.webp':'image/webp','.jpg':'image/jpeg','.json':'application/json'}
-createServer(async(q,r)=>{const p=normalize(join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html')));if(!p.startsWith(root))return r.writeHead(403).end();try{const b=await readFile(p);r.writeHead(200,{'content-type':T[extname(p)]??'application/octet-stream','cache-control':'no-store'}).end(b)}catch{r.writeHead(404).end()}}).listen(4417,'127.0.0.1',()=>console.log('http://127.0.0.1:4417'))
