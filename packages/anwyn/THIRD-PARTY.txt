@@ -1,4 +1,4 @@
-Anwyn is under the MIT License, in LICENSE. Two parts of it come from others:
+Anwyn is under the terms in LICENSE. Two parts of it come from others:
 
 Globe (src/globe/photo/, dist/globe.js and the files it loads) holds imagery of the Earth from NASA's Earth Observatory:
   - day and small: Blue Marble Next Generation with topography and bathymetry, August 2004. Reto Stockli, NASA Earth

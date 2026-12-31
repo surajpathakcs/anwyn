@@ -2,6 +2,8 @@
 
 Found a bug, or missing something you need? [Open an issue](https://github.com/surajpathakcs/anwyn/issues). A small example that shows the problem helps most.
 
+Pull requests are welcome, and forking the repository to prepare one is fine. Your change comes under the same [licence](LICENSE) as the rest. That licence doesn't allow a fork to be published as a library of its own.
+
 ## Layout
 
 - `packages/anwyn`: the library. One entry per component (`src/<name>/index.tsx`) with its stylesheet beside it (`src/<name>/<name>.css`).
