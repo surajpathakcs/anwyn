@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { Composer } from "@/components/compose/composer";
 
 export const metadata: Metadata = {
@@ -10,6 +12,12 @@ export const metadata: Metadata = {
 // Only for the looks with a serif, so it waits until one is chosen.
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", preload: false });
 
+/** Waits for the address, which says what is put together, so the first thing anyone sees is that. */
+async function Arranged() {
+  await connection();
+  return <Composer />;
+}
+
 export default function ComposePage() {
   return (
     <main className="mx-auto w-full max-w-[88rem] flex-1 px-6 pb-32">
@@ -18,7 +26,9 @@ export default function ComposePage() {
         Choose the sections, change the look, and take the code.
       </p>
       <div className={newsreader.variable}>
-        <Composer />
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <Arranged />
+        </Suspense>
       </div>
     </main>
   );

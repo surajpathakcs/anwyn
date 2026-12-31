@@ -34,6 +34,24 @@
   color-scheme: dark;
 }
 
+/* The docs by night: the page a little lighter than black, and what lies on it lighter still, so it's seen to lie on it.
+   The templates are sites of their own and keep the plain dark above. */
+:root:has([data-docs]) {
+  --background: light-dark(#ffffff, #131313);
+  --rule: light-dark(#e8e8e8, #2f2f2f);
+  --code: light-dark(#f6f6f6, #1b1b1b);
+  --raised: light-dark(#ffffff, #272727);
+}
+:root:has([data-docs]) :is(.panel, .live-card, .composed, .wall) {
+  --background: light-dark(#ffffff, #1e1e1e);
+  --rule: light-dark(#e8e8e8, #363636);
+  --code: light-dark(#f6f6f6, #282828);
+}
+/* Their pictures were taken on the plain dark, which this leaves out. */
+:root:has([data-docs]) .live-picture img[src*="dark"] {
+  mix-blend-mode: lighten;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

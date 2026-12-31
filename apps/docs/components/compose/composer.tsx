@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import { Button } from "anwyn/button";
 import "anwyn/button.css";
 import { Code } from "anwyn/code";
@@ -9,23 +10,16 @@ import { Menu } from "anwyn/menu";
 import "anwyn/menu.css";
 import { Sortable } from "anwyn/sortable";
 import "anwyn/sortable.css";
-import { families, pageParts, type PartSlug } from "@/content/sections";
-import { codeOf, looks, nameOf, sites, type Look } from "@/content/sites";
+import type { PartSlug } from "@/content/sections";
+import { nameOf, sites } from "@/content/sites";
+import { addressOf, filesOf, menuOf, paintOf, readSite, withPart, type Arrangement } from "./arrange";
+import { Looks } from "./looks";
 import { parts as components } from "./parts";
 
 const title = "text-sm text-muted";
 const pace = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
 const partId = (part: PartSlug): string => `part-${part}`;
-
-const paint = ({ light, dark, serif }: Look): CSSProperties =>
-  ({
-    "--background": `light-dark(${light.background}, ${dark.background})`,
-    "--foreground": `light-dark(${light.foreground}, ${dark.foreground})`,
-    "--muted": `light-dark(${light.muted}, ${dark.muted})`,
-    "--rule": `light-dark(${light.rule}, ${dark.rule})`,
-    "--site-button": `light-dark(${light.button}, ${dark.button})`,
-    fontFamily: serif ? "var(--font-newsreader), Georgia, serif" : undefined,
-  }) as CSSProperties;
+const goTo = (part: PartSlug): void => document.getElementById(partId(part))?.scrollIntoView({ behavior: pace() });
 
 /** Links stay within the site, since it isn't a real one yet. */
 function stay(event: MouseEvent<HTMLElement>): void {
@@ -37,29 +31,36 @@ function stay(event: MouseEvent<HTMLElement>): void {
 
 /** A site put together from the sections: choose the parts and the look, and take the code. */
 export function Composer() {
-  const [parts, setParts] = useState<readonly PartSlug[]>(sites[0].parts);
-  const [look, setLook] = useState(looks[0]);
+  const query = useSearchParams();
+  const [{ parts, look }, setSite] = useState(() => readSite(query));
+  /** The address follows, so that it can be sent to someone, or come back to. */
+  const arrange = (next: Arrangement): void => {
+    setSite(next);
+    history.replaceState(null, "", location.pathname + addressOf(next) + location.hash);
+  };
+  const setParts = (next: readonly PartSlug[]): void => arrange({ parts: next, look });
   const [arranging, setArranging] = useState(false); // on a phone the list waits behind a button
-  const added = useRef<PartSlug>(undefined);
-  const rest = pageParts.filter(({ slug }) => !parts.includes(slug));
   const site = sites.find((each) => each.parts.join() === parts.join());
 
-  const goTo = (part: PartSlug): void =>
-    document.getElementById(partId(part))?.scrollIntoView({
-      behavior: pace(),
-    });
-
-  const add = (part: PartSlug): void => {
-    added.current = part;
-    // A header goes first, and a footer stays last.
-    if (part === "header") setParts([part, ...parts]);
-    else setParts(parts.at(-1) === "footer" ? [...parts.slice(0, -1), part, "footer"] : [...parts, part]);
-  };
-
+  /** The part that was just added. It's gone to once it's there. */
+  const [added, setAdded] = useState<{ part: PartSlug } | null>(null);
   useEffect(() => {
-    if (added.current) goTo(added.current);
-    added.current = undefined;
-  }, [parts]);
+    if (added) goTo(added.part);
+  }, [added]);
+  const add = (part: PartSlug): void => {
+    setParts(withPart(parts, part));
+    setAdded({ part });
+  };
+  const rest = menuOf(parts, add);
+
+  // Next keeps this page as it was when someone leaves it. If they come back by another address, that is what counts.
+  useEffect(() => {
+    // One of our own changes can arrive here late, when the address is already further on.
+    if (query.toString() !== new URLSearchParams(location.search).toString()) return;
+    const asked = readSite(query);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address isn't React's, and it has changed
+    setSite((was) => (addressOf(was) === addressOf(asked) ? was : asked));
+  }, [query]);
 
   return (
     <div className="grid gap-x-10 gap-y-8 xl:grid-cols-[16rem_minmax(0,1fr)]">
@@ -69,7 +70,7 @@ export function Composer() {
             <p id="start-with" className={title}>
               Start with
             </p>
-            <div className="mt-2 flex gap-x-6 xl:flex-col">
+            <div className="mt-2 flex flex-wrap gap-x-6 xl:flex-col">
               {sites.map((each) => (
                 <button
                   key={each.slug}
@@ -88,21 +89,7 @@ export function Composer() {
               Look
             </p>
             <div className="mt-3 flex gap-3">
-              {looks.map((each) => (
-                <button
-                  key={each.slug}
-                  type="button"
-                  aria-pressed={each === look}
-                  onClick={() => setLook(each)}
-                  style={paint(each)}
-                  className="group cursor-pointer text-xs"
-                >
-                  <span className="grid size-12 place-items-center rounded-full border border-foreground/15 bg-background text-lg font-medium text-foreground outline-offset-2 outline-foreground group-aria-pressed:outline-2">
-                    Aa
-                  </span>
-                  <span className="mt-2 block text-center font-sans">{each.name}</span>
-                </button>
-              ))}
+              <Looks look={look} onLook={(next) => arrange({ parts, look: next })} />
             </div>
           </div>
         </div>
@@ -135,15 +122,7 @@ export function Composer() {
                     Add a part
                   </button>
                 }
-                items={families.flatMap((family) => {
-                  const own = rest.filter((section) => section.family === family.slug);
-                  return own.length === 0
-                    ? []
-                    : [
-                        { type: "heading" as const, label: family.name },
-                        ...own.map(({ slug, name }) => ({ id: slug, label: name, onSelect: () => add(slug) })),
-                      ];
-                })}
+                items={rest}
               />
             ) : null}
           </div>
@@ -178,7 +157,7 @@ export function Composer() {
           role="region"
           aria-label="The site you've put together"
           onClickCapture={stay}
-          style={paint(look)}
+          style={paintOf(look)}
           className="composed min-h-96 overflow-clip rounded-2xl border border-edge bg-background text-foreground max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0"
         >
           {parts.map((part, i) => {
@@ -186,7 +165,10 @@ export function Composer() {
             return (
               <div key={part} id={partId(part)} className="scroll-mt-14">
                 <div className="arrive" style={{ animationDelay: `${i * 70}ms` }}>
-                  <Part />
+                  {/* Its own, or the whole composer would go blank while a new part loads. */}
+                  <Suspense fallback={<div className="min-h-96" />}>
+                    <Part />
+                  </Suspense>
                 </div>
               </div>
             );
@@ -199,17 +181,10 @@ export function Composer() {
               One command brings the parts as files of your own, with their words and prices together at the top to
               change. Then paste the page and its colours.
             </p>
-            <Code className="mt-6" files={codeOf(parts, look).map((file) => ({ ...file, lang: langs[file.name] }))} />
+            <Code className="mt-6" files={filesOf({ parts, look })} />
           </div>
         ) : null}
       </div>
     </div>
   );
 }
-
-const langs: Record<string, "bash" | "tsx" | "css"> = {
-  Terminal: "bash",
-  "page.tsx": "tsx",
-  "globals.css": "css",
-  ".env.local": "bash",
-};

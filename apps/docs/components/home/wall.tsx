@@ -1,214 +1,90 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Avatar } from "anwyn/avatar";
-import "anwyn/avatar.css";
-import { Chart } from "anwyn/chart";
-import "anwyn/chart.css";
-import { Chat, Composer, type ChatMessage } from "anwyn/chat";
-import "anwyn/chat.css";
-import { RadioCards, Switch } from "anwyn/choice";
-import "anwyn/choice.css";
-import { Calendar } from "anwyn/date-picker";
-import "anwyn/date-picker.css";
-import { Form, FormButton } from "anwyn/form";
-import "anwyn/form.css";
-import { GlassCarousel } from "anwyn/glass-carousel";
-import "anwyn/glass-carousel.css";
-import { Input } from "anwyn/input";
-import "anwyn/input.css";
-import { Upload } from "anwyn/upload";
-import "anwyn/upload.css";
+import { useState, type ReactNode } from "react";
+import { ToggleGroup } from "anwyn/toggle-group";
+import "anwyn/toggle-group.css";
 import { pieces, type Slug } from "@/content/pieces";
-import { States } from "./states";
+import { Assistant } from "./assistant";
+import { Customer } from "./customer";
+import { Invoices } from "./invoices";
+import { Revenue } from "./revenue";
+import { modes, type Mode } from "./server";
 
-const wait = (time: number) => new Promise<void>((done) => setTimeout(done, time));
-
-/** A piece at work, and under it its name, which leads to its page. */
-function Card({
-  slugs,
-  children,
-  className = "",
-}: {
-  slugs: readonly Slug[];
-  children: ReactNode;
-  className?: string;
-}) {
+/** A part of the wall, and at its foot the pieces it's made of, which lead to their pages. */
+function Part({ slugs, className, children }: { slugs: readonly Slug[]; className: string; children: ReactNode }) {
   return (
-    <section
-      className={`flex min-w-0 flex-col rounded-[calc(var(--anwyn-radius,0.875rem)*1.5)] border border-edge bg-background shadow-[0_1px_2px_rgb(0_0_0/0.03),0_12px_32px_-20px_rgb(0_0_0/0.12)] ${className}`}
-    >
-      <div className="flex-1 p-5 sm:p-6">{children}</div>
-      <p className="flex flex-wrap gap-x-4 px-5 pb-2 text-sm sm:px-6">
+    <div className={`flex min-w-0 flex-col bg-background ${className}`}>
+      <div className="flex-1 p-5 sm:p-7">{children}</div>
+      <p className="flex flex-wrap gap-x-4 px-5 pb-2 text-sm sm:px-7">
         {slugs.map((slug) => (
           <Link
             key={slug}
             href={`/${slug}`}
-            className="group flex min-h-11 items-center gap-1.5 text-muted transition-colors hover:text-foreground"
+            className="flex min-h-11 items-center text-muted underline decoration-transparent underline-offset-4 transition-colors hover:text-foreground hover:decoration-rule"
           >
             {pieces.find((piece) => piece.slug === slug)?.name}
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
           </Link>
         ))}
       </p>
-    </section>
-  );
-}
-
-const team = [
-  { name: "Isla Reid", role: "Owner", status: "online" },
-  { name: "Tomas Berg", role: "Admin", status: "away" },
-  { name: "Ana Duarte", role: "Member", status: "online" },
-] as const;
-
-const places = [
-  { src: "/samples/p1050.jpg", alt: "Sea stacks in green water below a cliff", title: "The stacks" },
-  { src: "/samples/p1018-wide.jpg", alt: "A road winding under green cliffs", title: "The Quiraing", ratio: 1.45 },
-  { src: "/samples/p1039.jpg", alt: "A waterfall dropping into a wooded gorge", title: "The gorge" },
-  { src: "/samples/p1043-wide.jpg", alt: "Granite cliffs above a slow river", title: "The river", ratio: 1.45 },
-  { src: "/samples/p29.jpg", alt: "Snow on mountains above a dark valley", title: "The pass" },
-];
-
-const months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const revenue = [6200, 6900, 6700, 7800, 8600, 9497].map((amount, i) => ({ month: months[i], amount }));
-
-const reply = "Up 10% on November. Two clinics moved to the bigger plan, and nobody left.";
-function Assistant() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: "1", from: "me", content: "How was December?" },
-    { id: "2", from: "them", content: reply },
-  ]);
-  const [busy, setBusy] = useState(false);
-  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
-  useEffect(() => () => clearInterval(timer.current), []);
-
-  const send = (text: string): void => {
-    const id = String(messages.length + 2);
-    const answer =
-      "This one is only pretending. In your product, the answer streams in like this from your own server.";
-    let at = 0;
-    setBusy(true);
-    setMessages((was) => [
-      ...was,
-      { id: `${id}-me`, from: "me", content: text },
-      { id, from: "them", content: "", status: "waiting" },
-    ]);
-    timer.current = setInterval(() => {
-      at += 6;
-      const isDone = at >= answer.length;
-      setMessages((was) =>
-        was.map((one) =>
-          one.id === id ? { ...one, content: answer.slice(0, at), status: isDone ? undefined : "streaming" } : one,
-        ),
-      );
-      if (!isDone) return;
-      clearInterval(timer.current);
-      setBusy(false);
-    }, 90);
-  };
-  const stop = (): void => {
-    clearInterval(timer.current);
-    setBusy(false);
-    setMessages((was) => was.map((one) => (one.status ? { ...one, status: undefined } : one)));
-  };
-
-  return (
-    <div className="flex h-72 flex-col gap-3">
-      <Chat label="Questions about the month" messages={messages} className="min-h-0 flex-1" />
-      <Composer label="Your question" placeholder="Ask anything" busy={busy} onSend={send} onStop={stop} />
     </div>
   );
 }
 
-/** Real pieces, each with its name: what the library is, before a word is read. */
+/** What stands in for the table's rows takes the room that five of them have, and is in the middle of it. */
+const rows = [
+  "min-h-[23rem]",
+  "sm:[&_.anwyn-data-table-empty>td]:h-56!",
+  "sm:[&_.anwyn-data-table-foot:has(.anwyn-data-table-failed)]:h-68",
+  "sm:[&_.anwyn-data-table-foot:has(.anwyn-data-table-failed)]:gap-0!",
+  "sm:[&_.anwyn-data-table-foot:has(.anwyn-data-table-failed)]:justify-center",
+].join(" ");
+
+/** Four working parts and the server behind them, which a visitor can break. */
 export function Wall() {
+  const [mode, setMode] = useState<Mode>("working");
   return (
-    <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-      <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-        <Card slugs={["form", "input", "choice"]}>
-          <Form aria-label="Add a customer" onSubmit={() => wait(900)}>
-            {({ errors }) => (
-              <>
-                <Input label="Business" name="name" required autoComplete="off" error={errors.name} />
-                <Input label="Email" name="email" type="email" required autoComplete="off" error={errors.email} />
-                <RadioCards
-                  label="Plan"
-                  name="plan"
-                  defaultValue="team"
-                  columns={2}
-                  options={[
-                    { value: "solo", label: "Solo", detail: "£9 a month" },
-                    { value: "team", label: "Team", detail: "£29 a month" },
-                  ]}
-                />
-                <Switch label="Send a welcome email" defaultChecked />
-                <FormButton>Add customer</FormButton>
-              </>
-            )}
-          </Form>
-        </Card>
-        <Card slugs={["avatar"]} className="flex-1 max-lg:hidden">
-          <p className="mb-5 text-sm text-muted">On the team</p>
-          <ul className="grid gap-4">
-            {team.map(({ name, role, status }) => (
-              <li key={name} className="flex items-center gap-3">
-                <Avatar name={name} status={status} />
-                <span className="min-w-0 flex-1 truncate">{name}</span>
-                <span className="text-sm text-muted">{role}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-        <Card slugs={["chart"]}>
-          <p className="text-sm text-muted">Revenue this month</p>
-          <p className="mt-1 mb-5 text-3xl font-medium tracking-[-0.03em] tabular-nums">£9,497</p>
-          <Chart
-            kind="bar"
-            standout="last"
-            label="Revenue by month"
-            data={revenue}
-            x="month"
-            height={150}
-            series={[{ id: "amount", name: "Revenue" }]}
-          />
-        </Card>
-        <Card slugs={["chat"]} className="flex-1">
-          <Assistant />
-        </Card>
-      </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-        <Card slugs={["date-picker"]}>
-          <Calendar aria-label="Choose a day" className="mx-auto" />
-        </Card>
-        <Card slugs={["upload"]} className="flex-1 max-lg:hidden">
-          <Upload
-            label="Add your photos"
-            hint="Nothing leaves your computer"
-            onUpload={async (_, { progress }) => {
-              for (let i = 1; i <= 10; i++) {
-                await wait(120);
-                progress(i / 10);
-              }
-            }}
-          />
-        </Card>
-      </div>
-      <Card slugs={["glass-carousel"]} className="overflow-hidden lg:col-span-3">
-        <GlassCarousel
-          label="Places to walk"
-          items={places}
-          defaultIndex={1}
-          className="[--anwyn-glass-height:clamp(14rem,30vw,21rem)]"
+    <section
+      aria-label="Components at work"
+      className="wall overflow-clip rounded-[1.75rem] border border-edge bg-rule shadow-[0_1px_2px_rgb(0_0_0/0.03),0_24px_60px_-40px_rgb(0_0_0/0.25)]"
+    >
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 bg-code px-5 py-4 sm:px-7">
+        <p aria-hidden="true" className="text-lg font-medium tracking-[-0.02em]">
+          The server is
+        </p>
+        <ToggleGroup
+          label="The server is"
+          value={mode}
+          onValueChange={(value) => {
+            const next = modes.find((one) => one.value === value);
+            if (next) setMode(next.value);
+          }}
+          options={modes.map(({ value, label }) => ({ value, label }))}
         />
-      </Card>
-      <Card slugs={["data-table", "badge", "tabs"]} className="max-sm:hidden lg:col-span-3">
-        <States />
-      </Card>
-    </div>
+        <p aria-live="polite" className="text-muted max-sm:min-h-12 max-sm:w-full">
+          {modes.find(({ value }) => value === mode)?.about}
+        </p>
+      </div>
+      {/* The gaps are the lines between them. */}
+      <div className="mt-px grid gap-px lg:grid-cols-12">
+        {/* On a phone it would be longer than the other three together. */}
+        <Part slugs={["data-table", "badge"]} className="max-sm:hidden lg:col-span-8">
+          <div className={rows}>
+            <Invoices key={mode} mode={mode} />
+          </div>
+        </Part>
+        <Part slugs={["form", "input", "choice"]} className="max-sm:order-1 lg:col-span-4">
+          <Customer mode={mode} />
+        </Part>
+        <Part slugs={["chart", "skeleton", "alert", "empty"]} className="lg:col-span-5">
+          <div className="h-72">
+            <Revenue key={mode} mode={mode} />
+          </div>
+        </Part>
+        <Part slugs={["chat"]} className="max-sm:order-2 lg:col-span-7">
+          <Assistant key={mode} mode={mode} />
+        </Part>
+      </div>
+    </section>
   );
 }

@@ -20,6 +20,7 @@ const guides = [
     pages: [
       { href: "/sections", name: "Sections" },
       { href: "/templates", name: "Templates" },
+      { href: "/starter", name: "SaaS starter" },
       { href: "/dashboard", name: "Dashboard" },
       { href: "/account", name: "Sign-up to paid" },
     ],
