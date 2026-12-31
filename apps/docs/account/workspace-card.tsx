@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Avatar } from "anwyn/avatar";
 import "anwyn/avatar.css";
+import { money } from "./plans";
 
 export interface CardPerson {
   /** Their address, which tells them apart. */
@@ -12,7 +13,7 @@ export interface CardPerson {
 interface WorkspaceCardProps {
   company: string;
   name: string;
-  /** What it will be used for, which decides the projects shown. */
+  /** What it will be used for, which decides the invoices shown. */
   use: string;
   people: readonly CardPerson[];
   /** Such as "Team, free for 14 days". */
@@ -21,40 +22,54 @@ interface WorkspaceCardProps {
   isReady: boolean;
 }
 
-const work: Record<string, [string, string, number][]> = {
+interface Sent {
+  client: string;
+  what: string;
+  /** In pence. */
+  amount: number;
+  state: string;
+}
+const work: Record<string, Sent[]> = {
   design: [
-    ["Harbour identity", "First ideas", 0.35],
-    ["Menu for Anchor", "With the client", 0.7],
-    ["Spring posters", "At the printer", 0.9],
+    { client: "Harbour Hotel", what: "Signs for the front", amount: 184_000, state: "Paid" },
+    { client: "Anchor Café", what: "New menu", amount: 42_000, state: "Due Friday" },
+    { client: "Skye Pottery", what: "Spring posters", amount: 65_000, state: "Late" },
   ],
   software: [
-    ["Mobile app", "In review", 0.65],
-    ["New search", "Building", 0.4],
-    ["Faster sign-in", "Shipping", 0.9],
+    { client: "Moor & Sons", what: "Booking page", amount: 320_000, state: "Paid" },
+    { client: "Harbour Hotel", what: "Room search", amount: 145_000, state: "Due Friday" },
+    { client: "Skye Pottery", what: "Online shop", amount: 98_000, state: "Late" },
   ],
-  clients: [
-    ["Anchor Café", "Waiting on photos", 0.5],
-    ["Moor & Sons", "Starts Monday", 0.15],
-    ["Skye Pottery", "Last changes", 0.85],
+  advice: [
+    { client: "Anchor Café", what: "Two days' planning", amount: 90_000, state: "Paid" },
+    { client: "Moor & Sons", what: "Staff training", amount: 56_000, state: "Due Friday" },
+    { client: "Tern Books", what: "Yearly review", amount: 38_000, state: "Late" },
   ],
   other: [
-    ["Move the studio", "Finding a van", 0.3],
-    ["Summer open day", "Invites out", 0.6],
-    ["New price list", "Nearly there", 0.9],
+    { client: "Tern Books", what: "New shelves", amount: 74_000, state: "Paid" },
+    { client: "Harbour Hotel", what: "Summer garden", amount: 126_000, state: "Due Friday" },
+    { client: "Anchor Café", what: "Oven repair", amount: 21_500, state: "Late" },
   ],
 };
 
 const ease = "duration-600 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none";
 
+interface WordsProps {
+  children: ReactNode;
+  bar: string;
+  wait?: number;
+  /** At the end of its line. */
+  isEnd?: boolean;
+}
 /** A soft bar until there are words for it. The bar draws back as the words come in. */
-function Words({ children, bar, wait = 0 }: { children: ReactNode; bar: string; wait?: number }) {
+function Words({ children, bar, wait = 0, isEnd = false }: WordsProps) {
   const has = Boolean(children);
   const style = { transitionDelay: `${String(wait)}ms` };
   return (
     <span className="relative block min-w-0">
       <span
         style={style}
-        className={`absolute inset-y-[0.3em] left-0 max-w-full origin-left rounded-full bg-foreground/8 transition-[scale,opacity] ${ease} ${bar} ${has ? "scale-x-50 opacity-0" : ""}`}
+        className={`absolute inset-y-[0.3em] max-w-full rounded-full bg-foreground/8 transition-[scale,opacity] ${ease} ${isEnd ? "right-0 origin-right" : "left-0 origin-left"} ${bar} ${has ? "scale-x-50 opacity-0" : ""}`}
       />
       <span
         style={style}
@@ -86,7 +101,7 @@ function Tick({ shown }: { shown: boolean }) {
 export function WorkspaceCard({ company, name, use, people, plan, isReady }: WorkspaceCardProps) {
   const first = name.trim().split(/\s+/)[0] ?? "";
   const mark = company.trim().charAt(0).toUpperCase();
-  const projects = work[use] as (typeof work)[string] | undefined;
+  const invoices = work[use] as Sent[] | undefined;
   return (
     <div
       aria-hidden="true"
@@ -126,26 +141,32 @@ export function WorkspaceCard({ company, name, use, people, plan, isReady }: Wor
 
         <div className="mt-5 grid">
           {[0, 1, 2].map((row) => {
-            const project = projects?.[row];
+            const invoice = invoices?.[row];
             return (
               <div key={row} className="flex items-center gap-4 border-t border-border py-3.5 text-sm">
                 <span className="min-w-0 flex-1">
                   <span key={use} className="block font-medium">
                     <Words bar={["w-28", "w-36", "w-24"][row]} wait={row * 90}>
-                      {project?.[0]}
+                      {invoice?.client}
                     </Words>
                   </span>
                   <span className="block text-muted-foreground">
                     <Words bar={["w-20", "w-16", "w-24"][row]} wait={row * 90 + 40}>
-                      {project?.[1]}
+                      {invoice?.what}
                     </Words>
                   </span>
                 </span>
-                <span className="h-1.5 w-20 flex-none overflow-hidden rounded-full bg-foreground/8">
-                  <span
-                    className={`block h-full origin-left rounded-full bg-foreground/70 transition-[scale] ${ease}`}
-                    style={{ scale: `${String(project?.[2] ?? 0)} 1`, transitionDelay: `${String(row * 90)}ms` }}
-                  />
+                <span className="w-24 flex-none text-end tabular-nums">
+                  <span key={use} className="block font-medium">
+                    <Words isEnd bar={["w-16", "w-12", "w-14"][row]} wait={row * 90 + 60}>
+                      {invoice ? money(invoice.amount) : null}
+                    </Words>
+                  </span>
+                  <span className="block text-muted-foreground">
+                    <Words isEnd bar={["w-10", "w-16", "w-10"][row]} wait={row * 90 + 100}>
+                      {invoice?.state}
+                    </Words>
+                  </span>
                 </span>
               </div>
             );

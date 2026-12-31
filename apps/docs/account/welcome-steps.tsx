@@ -38,8 +38,8 @@ export interface StepProps {
 
 export const uses = [
   { value: "design", label: "Design work" },
-  { value: "software", label: "Building software" },
-  { value: "clients", label: "Work for clients" },
+  { value: "software", label: "Software" },
+  { value: "advice", label: "Advice and training" },
   { value: "other", label: "Something else" },
 ];
 
@@ -157,10 +157,10 @@ export function CompanyStep({ draft, change, next }: StepProps) {
             ]}
           />
           <div>
-            <p className="mb-2.5 font-medium">What will you use it for?</p>
+            <p className="mb-2.5 font-medium">What do you send invoices for?</p>
             <Select
               className="w-full"
-              label="What you'll use it for"
+              label="What you send invoices for"
               value={draft.use}
               onValueChange={(use) => change({ use })}
               options={uses}
@@ -231,7 +231,7 @@ export function InviteStep({ draft, change, next }: StepProps) {
             value={draft.role}
             onValueChange={(role) => change({ role: role as Role })}
             options={[
-              { value: "member", label: roleName("member"), hint: "Works on projects" },
+              { value: "member", label: roleName("member"), hint: "Works on invoices" },
               { value: "admin", label: roleName("admin"), hint: "Can invite people too" },
             ]}
           />

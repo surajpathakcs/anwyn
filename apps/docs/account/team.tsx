@@ -24,7 +24,10 @@ import { useAccount } from "./session";
 import { Failed, fromNow, PageTitle, Part, SoftList, Waiting } from "./settings-frame";
 import type { Invite, Member, Result, Role, Team as TeamData } from "./types";
 
-const choices = roles.filter(({ id }) => id !== "owner").map(({ id, name }) => ({ value: id, label: name }));
+const choices = roles.map(({ id, name }) => ({ value: id, label: name }));
+/** What an admin can choose from. Only an owner can make another. */
+const fewer = choices.filter(({ value }) => value !== "owner");
+const nowAs: Record<Role, string> = { owner: "an owner", admin: "an admin", member: "a member" };
 
 export function Team() {
   const { session, ask } = useAccount();
@@ -48,6 +51,7 @@ export function Team() {
   if (!session) return null;
   if (!team) return failed ? <Failed again={again} /> : <Waiting />;
   const isLead = session.role !== "member";
+  const isOwner = session.role === "owner";
   const taken = team.members.length + team.invites.length;
   const isFull = taken >= team.seats;
 
@@ -66,10 +70,19 @@ export function Team() {
     );
     const saved = await change(
       () => api.changeRole({ id: member.id, role }),
-      `${member.name} is ${role === "admin" ? "an admin" : "a member"} now`,
+      `${member.name} is ${nowAs[role]} now`,
       `${member.name} is still ${roleName(member.role).toLowerCase()}`,
     );
     if (!saved) setTeam(before);
+  }
+  /** Asked first, because the other could then take your own place away. */
+  async function makeOwner(member: Member) {
+    const yes = await confirm({
+      title: `Make ${member.name || member.email} an owner?`,
+      text: "They can do all you can: change the plan, see the invoices, and remove people, you included. You stay an owner too.",
+      action: "Make them an owner",
+    });
+    if (yes) await setRole(member, "owner");
   }
   async function remove(member: Member) {
     let left: TeamData | null = null;
@@ -102,13 +115,13 @@ export function Team() {
             {isYou ? "" : `, here ${fromNow(member.seen)}`}
           </p>
         </div>
-        {isLead && !isYou && member.role !== "owner" ? (
+        {isLead && !isYou && (isOwner || member.role !== "owner") ? (
           <div className="flex items-center gap-1 max-sm:w-full max-sm:ps-14">
             <Select
               label={`Role of ${member.name}`}
               value={member.role}
-              options={choices}
-              onValueChange={(role) => void setRole(member, role as Role)}
+              options={isOwner ? choices : fewer}
+              onValueChange={(role) => void (role === "owner" ? makeOwner(member) : setRole(member, role as Role))}
             />
             <Button variant="plain" onClick={() => void remove(member)}>
               Remove<span className="sr-only"> {member.name}</span>
@@ -176,7 +189,7 @@ export function Team() {
           value={Math.min(100, Math.round((taken / team.seats) * 100))}
           format={() => `${String(taken)} of ${String(team.seats)}`}
         />
-        {isLead ? (
+        {isOwner ? (
           <Button as={Link} href={`${base}/plans`} variant={isFull ? "solid" : "soft"}>
             {isFull ? "Get more seats" : "See bigger plans"}
           </Button>

@@ -1,17 +1,18 @@
 // app/api/help/route.ts
 import Anthropic from "@anthropic-ai/sdk";
 
-// Everything it may tell people. Write it as you would for someone's first day on your help desk.
+// Where people can reach you, for whatever it can't answer.
+const email = "help@example.com";
+
+// WRITE YOUR OWN HERE, as you would for someone's first day on your help desk: what you make, how each thing is done and
+// where to find it, and what it costs. It's everything the window may tell people. Until then it says it doesn't know.
 const about = `
-Farland sends invoices, and polite reminders when they are late.
-- To change a reminder, open Settings, then Reminders. Every word can be edited.
-- An accountant can be invited for free. They see everything and change nothing.
-- Plans: Alone is free, Studio is £18 a month, Company is £54 a month.
-For anything about one person's own account, they should write to help@example.com.
+Nothing has been written here yet.
 `;
 
 const rules = `You answer questions on our website, in a small chat window.
-Use only what is written between the about tags. If the answer isn't there, say you don't know and give the email address. Never guess at prices, dates or promises.
+Use only what is written between the about tags. If the answer isn't there, say you don't know and that they can write to ${email}. Never guess at what the product does, prices, dates or promises.
+For anything about one person's own account, they should write to ${email} too.
 Answer in the language you were asked in, in one to three short sentences, or a short list of steps.
 <about>${about}</about>`;
 

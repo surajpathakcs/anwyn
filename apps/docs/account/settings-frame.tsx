@@ -17,8 +17,11 @@ import "anwyn/skeleton.css";
 import "anwyn/toast.css";
 import { api } from "./api";
 import { base, product } from "./base";
+import { signInFor } from "./next";
 import { useAccount } from "./session";
 import { rise } from "./stage";
+
+export { SoftList } from "./soft-list";
 
 const pages = [
   { label: "Profile", href: `${base}/settings` },
@@ -31,7 +34,9 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
   const { session, failed, again, put, ask } = useAccount();
   const path = usePathname();
   const router = useRouter();
-  const elsewhere = session === null ? base : session && !session.company ? `${base}/welcome` : null;
+  const [isLeaving, setLeaving] = useState(false);
+  const elsewhere =
+    session === null ? (isLeaving ? base : signInFor(path)) : session && !session.company ? `${base}/welcome` : null;
 
   useEffect(() => {
     if (elsewhere) router.replace(elsewhere);
@@ -39,8 +44,10 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
 
   async function leave() {
     const answer = await ask(() => api.signOut());
-    if (answer.ok || answer.reason === "signed-out") put(null);
-    else toast.failed("You're still signed in", { text: answer.message });
+    if (answer.ok || answer.reason === "signed-out") {
+      setLeaving(true);
+      put(null);
+    } else toast.failed("You're still signed in", { text: answer.message });
   }
 
   return (
@@ -143,65 +150,6 @@ export function Part({ title, text, children }: { title: string; text?: ReactNod
       {text ? <p className="mt-1.5 max-w-prose leading-7 text-pretty text-muted-foreground">{text}</p> : null}
       <div className="mt-6">{children}</div>
     </section>
-  );
-}
-
-interface Row<T> {
-  item: T;
-  key: string;
-  isNew: boolean;
-  isGone: boolean;
-}
-
-/** A list whose rows open when they arrive and fold when they leave, so nothing jumps. */
-export function SoftList<T>({
-  items,
-  idOf,
-  children,
-}: {
-  items: readonly T[];
-  idOf: (item: T) => string;
-  children: (item: T) => ReactNode;
-}) {
-  const [seen, setSeen] = useState(items);
-  const [rows, setRows] = useState<Row<T>[]>(() =>
-    items.map((item) => ({ item, key: idOf(item), isNew: false, isGone: false })),
-  );
-  if (seen !== items) {
-    setSeen(items);
-    const now = new Map(items.map((item) => [idOf(item), item]));
-    const kept = rows.map((row): Row<T> => {
-      if (!now.has(row.key)) return { ...row, isGone: true };
-      const item = now.get(row.key) as T;
-      now.delete(row.key);
-      return { ...row, item, isGone: false };
-    });
-    setRows([...kept, ...[...now].map(([key, item]): Row<T> => ({ item, key, isNew: true, isGone: false }))]);
-  }
-  const drop = (key: string) => setRows((old) => old.filter((row) => row.key !== key || !row.isGone));
-
-  return (
-    <ul>
-      {rows.map(({ item, key, isNew, isGone }) => (
-        <li
-          key={key}
-          inert={isGone}
-          onTransitionEnd={(event) => {
-            if (isGone && event.target === event.currentTarget && event.propertyName === "grid-template-rows")
-              drop(key);
-          }}
-          className={`group grid transition-[grid-template-rows,opacity] duration-380 ease-[cubic-bezier(0.4,0,0.1,1)] motion-reduce:duration-1 ${
-            isGone ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
-          } ${isNew ? "starting:grid-rows-[0fr] starting:opacity-0" : ""}`}
-        >
-          <div className="min-h-0 min-w-0 overflow-clip [overflow-clip-margin:4px]">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-border py-4">
-              {children(item)}
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
 

@@ -36,31 +36,31 @@ export default function AccountPage() {
       <h2 className={h2}>What&apos;s in it</h2>
       <ul className={list}>
         <li>
-          <strong className="font-medium">Sign in:</strong> a code by email, Google or a passkey. There are no passwords
-          to forget or to leak.
+          <strong className="font-medium">Sign in:</strong> a code by email, Google or a passkey. Nobody has to have a
+          password. Those who want one can choose it, change it, and get back in when they&apos;ve forgotten it.
         </li>
         <li>
           <strong className="font-medium">First steps:</strong> their name, their company, their team and a plan.
         </li>
         <li>
-          <strong className="font-medium">Team:</strong> roles, invites that run out, and the page where one is
-          accepted.
+          <strong className="font-medium">Team:</strong> roles, more than one owner if they like, invites that run out,
+          and the page where one is accepted.
         </li>
         <li>
           <strong className="font-medium">Plans and billing:</strong> a trial, a change of plan, invoices, a missed
           payment, and stopping without a fight.
         </li>
         <li>
-          <strong className="font-medium">Their account:</strong> their name, where they&apos;re signed in, and deleting
-          it.
+          <strong className="font-medium">Their account:</strong> their name, their email address, how and where
+          they&apos;re signed in, their passkeys, and deleting it.
         </li>
       </ul>
 
       <h2 className={h2}>When things go wrong</h2>
       <p className={p}>
-        Press “Try what goes wrong” in the corner of the demo. A code runs out, a card is declined, an invite was meant
-        for someone else, the connection drops. If the session ends while someone is typing, they sign in on the spot
-        and what they typed is still there.
+        Press “Try what goes wrong” in the corner of the demo. A code or a reset link runs out, a password is wrong, a
+        card is declined, an invite was meant for someone else, the connection drops. If the session ends while someone
+        is typing, they sign in on the spot and what they typed is still there.
       </p>
 
       <h2 className={h2}>Put it in your project</h2>
@@ -69,6 +69,23 @@ export default function AccountPage() {
         It needs Next.js with Tailwind and shadcn. The pages arrive in <C>app/account</C>, and everything they&apos;re
         made of in <C>components/account</C>. Open <C>/account</C> and it runs, with a pretend backend. It takes its
         colours from your theme.
+      </p>
+
+      <h2 className={h2}>Choose the ways in</h2>
+      <p className={p}>
+        A code by email is always there. The others are one line in <C>components/account/base.ts</C>. Set one to{" "}
+        <C>false</C>, and no screen mentions it:
+      </p>
+      <Code>{`export const ways = { password: true, google: true, passkey: true };`}</Code>
+      <p className={p}>
+        A password needs 15 characters or more, and that&apos;s the only rule about its shape. Spaces are fine, capitals
+        and symbols are up to them, and the ones a stranger would try first are refused, with the reason beside the
+        field. It&apos;s what NIST and OWASP advise where a password is enough to get in. The number is in{" "}
+        <C>password.ts</C>.
+      </p>
+      <p className={p}>
+        To change a password you need the one you have. To choose a first one, or to move to another address, you need
+        to have signed in within the last 15 minutes. If it was longer ago, the page asks once more and then carries on.
       </p>
 
       <h2 className={h2}>Connect it</h2>
@@ -85,20 +102,40 @@ export default function AccountPage() {
 };`}</Code>
       <p className={p}>
         For something a person can put right, answer with <C>{`{ ok: false, errors: { code: "…" } }`}</C>, and it&apos;s
-        shown beside that field. Answer with the reason <C>signed-out</C> and they&apos;re asked to sign in again. Then
-        delete <C>demo.ts</C>, <C>demo-panel.tsx</C> and the <C>pay</C> page.
+        shown beside that field. Answer with the reason <C>signed-out</C> and they&apos;re asked to sign in again, or
+        with <C>stale</C> if they signed in too long ago for what they want to change. Then delete the <C>pay</C> page
+        and the files whose names begin with <C>demo</C>.
+      </p>
+
+      <p className={p}>
+        A link into your product can survive signing in. Send people to the sign-in page with the path they were after,
+        with <C>signInFor(path)</C> from <C>next.ts</C>, and they go there once they&apos;re in. Only pages under{" "}
+        <C>inside</C> in <C>base.ts</C> count, so nobody can write a link that signs people in and sends them to another
+        site.
       </p>
 
       <h2 className={h2}>Or take a backend that&apos;s ready</h2>
       <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/connect-account.json`}</Code>
       <p className={p}>
-        This one runs on Better Auth and Stripe, in your own project and database. Codes are kept scrambled, every call
-        checks who is asking, and prices come from your Stripe account. <C>connectors/account/README.md</C> lists the
-        keys it needs.
+        This one runs on Better Auth and Stripe, in your own project and database. Codes, reset links and passwords are
+        kept scrambled, every call checks who is asking, and prices come from your Stripe account.{" "}
+        <C>connectors/account/README.md</C> lists the keys it needs.
       </p>
       <p className={p}>
-        It has been tested against a real database: codes, companies, invites, roles, devices and deletion. Payments,
-        Google and passkeys have not been tried with real accounts yet, so try them in test mode first.
+        An account is only made once its address is proved, so nobody can wait in one made in someone else&apos;s name.
+        The sign-in and reset pages say the same whether or not an address has an account. Codes, wrong codes and wrong
+        passwords are counted for each address, ten an hour, wherever they come from. A browser that has signed in
+        before has a count of its own, so a stranger who uses up the tries can&apos;t lock the person out of it.
+      </p>
+      <p className={p}>
+        A reset signs out every other device, tells the person by email, and shows them their passkeys, in case one
+        isn&apos;t theirs. A bigger plan is paid for at once, or it stays as it was. The bill is for owners only. When a
+        plan isn&apos;t paid for, whoever is there stays and nobody new gets in.
+      </p>
+      <p className={p}>
+        The sign-in, team and account calls have been tested against a real database. Payments have only met a stand-in
+        that answers the way Stripe&apos;s guides say, and Google and passkeys have not been tried with real accounts,
+        so try all three in test mode first.
       </p>
 
       <h2 className={h2}>What it leaves to you</h2>

@@ -11,14 +11,21 @@ export interface Plan {
 }
 
 export const plans: readonly Plan[] = [
-  { id: "solo", name: "Solo", blurb: "For working alone", price: 900, seats: 1, points: ["3 projects", "Email help"] },
+  {
+    id: "solo",
+    name: "Solo",
+    blurb: "For working alone",
+    price: 900,
+    seats: 1,
+    points: ["3 invoices a month", "Email help"],
+  },
   {
     id: "team",
     name: "Team",
     blurb: "For a small team",
     price: 2900,
     seats: 10,
-    points: ["As many projects as you like", "Roles for each person", "Help the same day"],
+    points: ["As many invoices as you like", "Roles for each person", "Help the same day"],
   },
   {
     id: "studio",
@@ -26,7 +33,7 @@ export const plans: readonly Plan[] = [
     blurb: "For several teams",
     price: 7900,
     seats: 50,
-    points: ["Everything in Team", "Your own domain", "A person to call"],
+    points: ["Everything in Team", "A person to call"],
   },
 ];
 export const trialDays = 14;
@@ -48,6 +55,6 @@ export const dayText = (iso: string): string =>
 export const roles: readonly { id: Role; name: string; can: string }[] = [
   { id: "owner", name: "Owner", can: "Everything, and the bill" },
   { id: "admin", name: "Admin", can: "Invites people and changes settings" },
-  { id: "member", name: "Member", can: "Works on projects" },
+  { id: "member", name: "Member", can: "Works on invoices" },
 ];
 export const roleName = (role: Role): string => roles.find(({ id }) => id === role)?.name ?? role;

@@ -8,6 +8,7 @@ import { base, inside } from "./base";
 import { planOf, trialDays } from "./plans";
 import { useAccount } from "./session";
 import { rise, Stage, Title } from "./stage";
+import { StartsFresh } from "./starts-fresh";
 import type { Session } from "./types";
 import { CompanyStep, InviteStep, NameStep, PlanStep, type Draft } from "./welcome-steps";
 import { WorkspaceCard } from "./workspace-card";
@@ -47,6 +48,14 @@ const nameOf = (email: string): string =>
 
 /** The first steps: who you are, where you work, who's joining and what it costs. */
 export function Welcome() {
+  return (
+    <StartsFresh>
+      <Guide />
+    </StartsFresh>
+  );
+}
+
+function Guide() {
   const { session, failed, again } = useAccount();
   const router = useRouter();
   useEffect(() => {

@@ -49,8 +49,12 @@ export function CancelPlan({ billing, open, onClose, onDone }: CancelPlanProps) 
   return (
     <Dialog open={open} onClose={onClose} title={`Cancel ${name}?`} text={`It works as now until ${until}.`}>
       <ul className="grid list-disc gap-2 ps-5 leading-6 marker:text-muted-foreground">
-        <li>You won&apos;t be charged again.</li>
-        <li>Your projects are kept for 90 days after that, and you can download them.</li>
+        <li>
+          {billing.status === "past-due"
+            ? "The payment you missed may still be tried until then. Nothing is charged after that."
+            : "You won't be charged again."}
+        </li>
+        <li>Your invoices are kept for 90 days after that, and you can download them.</li>
         <li>You can change your mind until then, with one press.</li>
       </ul>
       <RadioCards

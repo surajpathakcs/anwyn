@@ -8,7 +8,7 @@ import { Switch } from "anwyn/choice";
 import { Popover } from "anwyn/popover";
 import "anwyn/choice.css";
 import "anwyn/popover.css";
-import { base } from "./base";
+import { base, ways } from "./base";
 import { failRenewal, mishaps, read, readOnServer, reset, setMishap, subscribe, type Mail, type Mishap } from "./demo";
 
 const words =
@@ -25,7 +25,12 @@ function typeCode(code: string): void {
   field.focus();
 }
 
-function MailNote({ mail, onClose }: { mail: Mail; onClose: () => void }) {
+/** What can go wrong with the ways in that are switched on. */
+const passwordOnly: readonly Mishap[] = ["password", "tries", "reset"];
+const offered = (Object.keys(mishaps) as Mishap[]).filter((name) => ways.password || !passwordOnly.includes(name));
+
+function MailNote({ mail, onClose, onOpen }: { mail: Mail; onClose: () => void; onOpen: (link: string) => void }) {
+  const { code, link } = mail;
   return (
     <div
       role="status"
@@ -34,15 +39,18 @@ function MailNote({ mail, onClose }: { mail: Mail; onClose: () => void }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs text-muted-foreground">Pretend email to {mail.to}</p>
         <p className="mt-0.5 text-sm font-medium text-pretty">{mail.subject}</p>
-        {mail.code ? <p className="mt-1 font-mono text-xl tracking-[0.18em] tabular-nums">{mail.code}</p> : null}
+        {code ? <p className="mt-1 font-mono text-xl tracking-[0.18em] tabular-nums">{code}</p> : null}
       </div>
-      {mail.code ? (
+      {code || link ? (
         <button
           type="button"
           className="min-h-10 rounded-full bg-foreground px-4 text-sm text-background transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          onClick={() => typeCode(mail.code ?? "")}
+          onClick={() => {
+            if (code) typeCode(code);
+            else if (link) onOpen(link);
+          }}
         >
-          Use it
+          {code ? "Use it" : "Open it"}
         </button>
       ) : (
         <button type="button" className={words} onClick={onClose}>
@@ -61,26 +69,38 @@ export function DemoPanel() {
   const { mail } = store;
   const id = mail?.id ?? 0;
 
-  // Over a dialog that's open, or it couldn't be pressed.
+  // Over the dialog in front, if there is one, or it couldn't be pressed. When that closes, the note moves on.
   useEffect(() => {
-    const timer = setTimeout(() => setHome(document.querySelector("dialog[open]") ?? document.body), 0);
-    return () => clearTimeout(timer);
+    const find = () => setHome([...document.querySelectorAll("dialog[open]")].at(-1) ?? document.body);
+    const timer = setTimeout(find, 0);
+    document.addEventListener("close", find, true);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("close", find, true);
+    };
   }, [id]);
-  // One without a code has been read in a moment, and doesn't come back with the next page.
-  const hasCode = mail?.code !== undefined;
+  // One with nothing to press has been read in a moment, and doesn't come back with the next page.
+  const isKept = Boolean(mail?.code ?? mail?.link);
   useEffect(() => {
-    if (hasCode || id === 0) return;
+    if (isKept || id === 0) return;
     const timer = setTimeout(() => setClosed(id), Math.max(0, id + 7000 - Date.now()));
     return () => clearTimeout(timer);
-  }, [id, hasCode]);
+  }, [id, isKept]);
 
   const isShown = mail !== null && mail.id !== closed && (!mail.code || store.code?.value === mail.code);
   const go = (to: string): void => router.push(`${base}${to}`);
+  const openMail = (link: string): void => {
+    setClosed(id);
+    router.push(link);
+  };
 
   return (
     <>
       {isShown && home
-        ? createPortal(<MailNote key={mail.id} mail={mail} onClose={() => setClosed(mail.id)} />, home)
+        ? createPortal(
+            <MailNote key={mail.id} mail={mail} onClose={() => setClosed(mail.id)} onOpen={openMail} />,
+            home,
+          )
         : null}
       <div className="fixed right-4 bottom-4 z-40 sm:right-auto sm:left-4 print:hidden">
         <Popover
@@ -91,7 +111,7 @@ export function DemoPanel() {
             <div className="w-72 max-w-full space-y-4 text-sm">
               <p className="text-muted-foreground">Switch one on, then carry on as usual.</p>
               <div className="grid gap-2">
-                {(Object.keys(mishaps) as Mishap[]).map((name) => (
+                {offered.map((name) => (
                   <Switch
                     key={name}
                     label={mishaps[name]}
@@ -110,6 +130,16 @@ export function DemoPanel() {
                 <button type="button" className={words} onClick={() => go("/join?invite=someone")}>
                   Open one meant for someone else
                 </button>
+                {ways.password ? (
+                  <>
+                    <button type="button" className={words} onClick={() => go("/reset?token=expired")}>
+                      Open a reset link that has run out
+                    </button>
+                    <button type="button" className={words} onClick={() => go("/reset?token=used")}>
+                      Open one that has been used
+                    </button>
+                  </>
+                ) : null}
                 {store.session?.company ? (
                   <button
                     type="button"

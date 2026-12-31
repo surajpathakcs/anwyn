@@ -1,16 +1,17 @@
 // Who people are, on your server. The database is a local file: change that one line for your own.
 import { DatabaseSync } from "node:sqlite";
 import { passkey } from "@better-auth/passkey";
-import { betterAuth } from "better-auth";
+import { betterAuth, getCurrentAdapter } from "better-auth";
 import { APIError } from "better-auth/api";
 import { emailOTP, organization } from "better-auth/plugins";
-import { base, product } from "@/account/base";
-import { planOf } from "@/account/plans";
-import type { PlanId } from "@/account/types";
+import { base, product, ways } from "@/account/base";
 import { stopNow } from "./billing";
-import { sendEmail } from "./email";
+import { companyOf, leaveCompanies, seatsOf, takenIn } from "./company";
+import { sendEmail, sendLater, site } from "./email";
+import { after, before, tidyAfter } from "./guards";
+import { emailAndPassword, freshAge } from "./passwords";
+import { closeSmallPages } from "./stripe";
 
-const site = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = process.env;
 
 /** Kept by the server alone: `input: false` means no request can set these. */
@@ -23,16 +24,45 @@ export const auth = betterAuth({
   // In the database, so the limits hold when your server runs in several places.
   rateLimit: { storage: "database" },
   socialProviders:
-    GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET
-      ? { google: { clientId: GOOGLE_CLIENT_ID, clientSecret: GOOGLE_CLIENT_SECRET } }
+    ways.google && GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET
+      ? {
+          // Not for an address Google hasn't checked, or someone could sign up with yours.
+          google: { clientId: GOOGLE_CLIENT_ID, clientSecret: GOOGLE_CLIENT_SECRET, requireEmailVerification: true },
+        }
       : {},
-  user: { deleteUser: { enabled: true, beforeDelete: ({ id }) => leaveCompanies(id) } },
+  emailAndPassword,
+  hooks: { before, after },
+  session: { freshAge },
+  // A link to choose a password is kept scrambled, so a stolen copy of the database opens nothing.
+  verification: { storeIdentifier: { default: "plain", overrides: { "reset-password:": "hashed" } } },
+  // Better Auth's other ways to do what these pages do. Nothing here uses them, so they're shut.
+  disabledPaths: [
+    "/sign-up/email",
+    // It says whether a password is right, to anyone at an open page, as often as they ask.
+    "/verify-password",
+    "/delete-user/callback",
+    "/link-social",
+    "/unlink-account",
+    "/passkey/update-passkey",
+    "/forget-password/email-otp",
+    "/email-otp/request-password-reset",
+    "/email-otp/reset-password",
+    "/email-otp/check-verification-otp",
+    "/email-otp/verify-email",
+  ],
+  user: {
+    deleteUser: {
+      enabled: true,
+      beforeDelete: async ({ id }): Promise<void> => leaveCompanies((await auth.$context).adapter, id, stopNow),
+    },
+  },
   databaseHooks: {
     session: {
       create: {
         // Back to the company they belong to.
-        before: async (session) => {
-          const { adapter } = await auth.$context;
+        before: async (session): Promise<{ data: Record<string, unknown> }> => {
+          // Through the transaction this may be part of. Going around it would wait for ever.
+          const adapter = await getCurrentAdapter((await auth.$context).adapter);
           const member = await adapter.findOne<{ organizationId: string }>({
             model: "member",
             where: [{ field: "userId", value: session.userId }],
@@ -47,26 +77,30 @@ export const auth = betterAuth({
       expiresIn: 600,
       allowedAttempts: 5,
       storeOTP: "hashed",
+      changeEmail: { enabled: true },
       sendVerificationOTP: async ({ email, otp, type }) => {
-        if (type !== "sign-in") return;
-        await sendEmail({
-          to: email,
-          subject: `Your code for ${product.name}: ${otp}`,
-          text: `${otp}\n\nIt works for ten minutes. If you didn't ask for it, you can ignore this.`,
-        });
+        const text = `${otp}\n\nIt works for ten minutes. If you didn't ask for it, you can ignore this.`;
+        if (type === "sign-in") {
+          await sendEmail({ to: email, subject: `Your code for ${product.name}: ${otp}`, text });
+        } else if (type === "change-email") {
+          sendLater({ to: email, subject: `Your code to use this address for ${product.name}: ${otp}`, text });
+        }
       },
     }),
     organization({
       // Only by deleting the account, which stops the payments first.
       disableOrganizationDeletion: true,
       invitationExpiresIn: 7 * 24 * 60 * 60,
-      membershipLimit: (_, { id }) => seatsOf(id),
+      requireEmailVerificationOnInvitation: true,
+      membershipLimit: async (_, { id }): Promise<number> =>
+        seatsOf(await companyOf((await auth.$context).adapter, id)),
       schema: {
         organization: {
           additionalFields: {
             plan: own,
             every: own,
             billing: own,
+            ending: { ...own, type: "boolean" },
             until: own,
             customer: own,
             subscription: own,
@@ -76,21 +110,16 @@ export const auth = betterAuth({
         },
       },
       organizationHooks: {
-        beforeCreateInvitation: async ({ organization }) => {
+        beforeCreateInvitation: async ({ organization }): Promise<void> => {
           const { adapter } = await auth.$context;
-          const where = [{ field: "organizationId", value: organization.id }];
-          const members = await adapter.count({ model: "member", where });
-          const invites = await adapter.count({
-            model: "invitation",
-            where: [
-              ...where,
-              { field: "status", value: "pending" },
-              { field: "expiresAt", operator: "gt", value: new Date() },
-            ],
-          });
-          if (members + invites >= (await seatsOf(organization.id))) {
+          const seats = seatsOf(await companyOf(adapter, organization.id));
+          if (seats === 0) throw new APIError("FORBIDDEN", { code: "NOT_PAID", message: "The plan isn't paid for" });
+          const taken = await takenIn(adapter, organization.id);
+          if (taken >= seats) {
             throw new APIError("FORBIDDEN", { code: "NO_ROOM", message: "The plan has no room for more people" });
           }
+          // A payment page that's open was checked for fewer people than this.
+          await closeSmallPages(organization.id, taken + 1);
         },
       },
       sendInvitationEmail: ({ id, email, organization, inviter }) =>
@@ -100,44 +129,9 @@ export const auth = betterAuth({
           text: `Join them here, within a week:\n${site}${base}/join?invite=${id}`,
         }),
     }),
-    passkey({ rpName: product.name }),
+    ...(ways.passkey ? [passkey({ rpName: product.name })] : []),
   ],
 });
 
-async function seatsOf(company: string): Promise<number> {
-  const { adapter } = await auth.$context;
-  const found = await adapter.findOne<{ plan: PlanId | null }>({
-    model: "organization",
-    where: [{ field: "id", value: company }],
-  });
-  return planOf(found?.plan ?? "team").seats;
-}
-
-/** Before an account goes: ends what they alone own, and refuses if that would leave others without an owner. */
-async function leaveCompanies(userId: string): Promise<void> {
-  const { adapter } = await auth.$context;
-  const mine = await adapter.findMany<{ organizationId: string; role: string }>({
-    model: "member",
-    where: [{ field: "userId", value: userId }],
-  });
-  const ending: string[] = [];
-  for (const { organizationId, role } of mine) {
-    if (role !== "owner") continue;
-    const all = await adapter.findMany<{ role: string }>({
-      model: "member",
-      where: [{ field: "organizationId", value: organizationId }],
-    });
-    if (all.length === 1) ending.push(organizationId);
-    else if (all.filter((member) => member.role === "owner").length === 1) {
-      throw new APIError("BAD_REQUEST", { code: "NEEDS_OWNER", message: "Others are still in the company" });
-    }
-  }
-  for (const id of ending) {
-    await stopNow(id);
-    const where = [{ field: "organizationId", value: id }];
-    await adapter.deleteMany({ model: "invitation", where });
-    await adapter.deleteMany({ model: "member", where });
-    await adapter.delete({ model: "organization", where: [{ field: "id", value: id }] });
-  }
-  await adapter.deleteMany({ model: "member", where: [{ field: "userId", value: userId }] });
-}
+// Every request to Better Auth comes through here, from its own route and from `visit.ts`.
+auth.handler = tidyAfter(auth.handler);

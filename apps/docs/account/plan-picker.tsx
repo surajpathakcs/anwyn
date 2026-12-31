@@ -15,8 +15,8 @@ import "anwyn/counter.css";
 import "anwyn/toggle-group.css";
 import { api } from "./api";
 import { base, product } from "./base";
-import { money, plans, priceOf, trialDays, type Plan } from "./plans";
-import { useAccount } from "./session";
+import { dayText, money, plans, priceOf, trialDays, type Plan } from "./plans";
+import { isLost, useAccount } from "./session";
 import { rise } from "./stage";
 import type { Billing, Every, PlanId, Team } from "./types";
 
@@ -45,10 +45,12 @@ interface CardProps {
   /** How often it's paid for now. */
   paysEvery: Every | undefined;
   busy: PlanId | null;
+  /** Whether they may change it. Someone who isn't signed in yet may look and choose. */
+  canChoose: boolean;
   onChoose: () => void;
 }
 
-function PlanCard({ plan, every, taken, isCurrent, isTrial, paysEvery, busy, onChoose }: CardProps) {
+function PlanCard({ plan, every, taken, isCurrent, isTrial, paysEvery, busy, canChoose, onChoose }: CardProps) {
   const isSmall = plan.seats < taken;
   const isPaid = isCurrent && !isTrial && paysEvery === every;
   return (
@@ -88,7 +90,7 @@ function PlanCard({ plan, every, taken, isCurrent, isTrial, paysEvery, busy, onC
         <Button
           className="w-full"
           variant={isSmall || isPaid || (!isCurrent && plan.id !== "team") ? "soft" : "solid"}
-          disabled={isSmall || isPaid || (busy !== null && busy !== plan.id)}
+          disabled={!canChoose || isSmall || isPaid || (busy !== null && busy !== plan.id)}
           status={busy === plan.id ? "busy" : "idle"}
           onClick={onChoose}
         >
@@ -117,6 +119,8 @@ export function PlanPicker() {
   const [picked, setPicked] = useState<Every | null>(null);
   const [busy, setBusy] = useState<PlanId | null>(null);
   const [problem, setProblem] = useState("");
+  /** No answer came to a change that's paid for at once, so it may have been. */
+  const [isUnsure, setUnsure] = useState(false);
   const isIn = Boolean(session);
 
   useEffect(() => {
@@ -133,6 +137,7 @@ export function PlanPicker() {
     };
   }, [ask, isIn]);
 
+  const canChoose = !session?.company || session.role === "owner";
   const every = picked ?? billing?.every ?? "month";
   const taken = team ? team.members.length + team.invites.length : 1;
 
@@ -143,10 +148,14 @@ export function PlanPicker() {
     }
     setBusy(plan);
     setProblem("");
+    setUnsure(false);
     const answer = await ask(() => api.changePlan({ plan, every }));
     if (!answer.ok) {
       setBusy(null);
-      setProblem(answer.message ?? "That plan couldn't be chosen. Nothing has changed.");
+      // A trial or an ended plan only leads to a page to pay on, so nothing can have been taken.
+      const paysNow = billing?.status !== "trial" && billing?.status !== "ended";
+      if (isLost(answer) && paysNow) setUnsure(true);
+      else setProblem(answer.message ?? "That plan couldn't be chosen.");
       return;
     }
     const { to } = answer.data;
@@ -171,7 +180,11 @@ export function PlanPicker() {
             <div className="max-w-md">
               <h1 className="text-4xl font-medium tracking-[-0.04em] text-balance sm:text-5xl">Choose your plan</h1>
               <p className="mt-4 leading-7 text-pretty text-muted-foreground">
-                Every plan starts with {trialDays} days free. Change or stop whenever you like.
+                {!session?.company
+                  ? `Every plan starts with ${String(trialDays)} days free. Change or stop whenever you like.`
+                  : billing?.status === "trial"
+                    ? `You have until ${dayText(billing.until)} for free. You pay from the day you choose.`
+                    : "Change or stop whenever you like."}
               </p>
             </div>
             <div className="grid gap-2">
@@ -187,9 +200,24 @@ export function PlanPicker() {
               <p className="text-sm text-muted-foreground">A year costs ten months</p>
             </div>
           </header>
-          {problem ? (
-            <Alert className="mt-10" tone="bad" title={problem}>
-              Nothing has been charged.
+          {canChoose ? null : (
+            <Alert className="mt-10" title="Only an owner can change the plan">
+              You can look at them all here, then ask your owner.
+            </Alert>
+          )}
+          {problem ? <Alert className="mt-10" tone="bad" title={problem} /> : null}
+          {isUnsure ? (
+            <Alert
+              className="mt-10"
+              tone="warn"
+              title="We didn't hear back"
+              action={
+                <Button as={Link} href={`${base}/settings/billing`} variant="soft">
+                  Look at billing
+                </Button>
+              }
+            >
+              Your plan may have changed, and been paid for. See how it stands before you choose again.
             </Alert>
           ) : null}
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
@@ -203,6 +231,7 @@ export function PlanPicker() {
                 isTrial={billing?.status === "trial"}
                 paysEvery={billing?.every}
                 busy={busy}
+                canChoose={canChoose}
                 onChoose={() => void choose(plan.id)}
               />
             ))}

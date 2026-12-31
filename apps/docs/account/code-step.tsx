@@ -7,20 +7,32 @@ import "anwyn/button.css";
 import "anwyn/input.css";
 import { api } from "./api";
 import { useAccount } from "./session";
-import type { Session } from "./types";
+import type { Result, Session } from "./types";
 
 interface CodeStepProps {
   /** Where the code was sent. */
   email: string;
   /** Seconds until another can be sent. */
   again: number;
+  /** No more can be sent for now, so none is offered. The newest may still work. */
+  isLast?: boolean;
   onDone: (session: Session) => void;
+  /** What the code is for, if it isn't to sign in: how it's checked, and how another is sent. */
+  check?: (code: string) => Promise<Result<Session>>;
+  send?: () => Promise<Result<{ again: number }>>;
 }
 
 type Stage = "typing" | "checking" | "in";
 
 /** Takes the code from the email. It checks itself on the last digit, so there's no button to look for. */
-export function CodeStep({ email, again, onDone }: CodeStepProps) {
+export function CodeStep({
+  email,
+  again,
+  isLast = false,
+  onDone,
+  check: checkCode = (code) => api.checkCode({ email, code }),
+  send: sendCode = () => api.sendCode({ email }),
+}: CodeStepProps) {
   const { ask } = useAccount();
   const input = useRef<HTMLInputElement>(null);
   const [code, setCode] = useState("");
@@ -28,6 +40,8 @@ export function CodeStep({ email, again, onDone }: CodeStepProps) {
   const [error, setError] = useState<string | null>(null);
   /** The code can't be used any more, however it's typed. */
   const [isSpent, setSpent] = useState(false);
+  /** Too many were sent, or too many tried, for another to help. */
+  const [isFull, setFull] = useState(isLast);
   const [left, setLeft] = useState(again);
   const [isSending, setSending] = useState(false);
   const [isFresh, setFresh] = useState(false);
@@ -46,15 +60,23 @@ export function CodeStep({ email, again, onDone }: CodeStepProps) {
     if (stage !== "typing" || isSpent) return;
     setStage("checking");
     setError(null);
-    const answer = await ask(() => api.checkCode({ email, code: whole }));
+    const answer = await ask(() => checkCode(whole));
     if (answer.ok) {
       setStage("in");
       onDone(answer.data);
       return;
     }
     setStage("typing");
-    setError(answer.errors?.code ?? answer.message ?? "That didn't work. Try the code again.");
-    setSpent(answer.reason === "expired" || answer.reason === "too-many");
+    const spent = answer.reason === "expired" || answer.reason === "too-many";
+    // One with words of its own is about every code, not the one that was typed.
+    const isLocked = answer.reason === "too-many" && !answer.errors?.code;
+    setSpent(spent);
+    if (isLocked) setFull(true);
+    setError(
+      spent && isFull && !isLocked
+        ? "That code can't be used any more. Wait an hour, then ask for a new one."
+        : (answer.errors?.code ?? answer.message ?? "That didn't work. Try the code again."),
+    );
     // A lost connection keeps the digits. A wrong code makes room for the right one.
     if (answer.errors) setCode("");
     setFresh(false);
@@ -62,9 +84,10 @@ export function CodeStep({ email, again, onDone }: CodeStepProps) {
 
   const send = async () => {
     setSending(true);
-    const answer = await ask(() => api.sendCode({ email }));
+    const answer = await ask(sendCode);
     setSending(false);
     if (!answer.ok) {
+      if (answer.reason === "too-many") setFull(true);
       setError(answer.message ?? answer.errors?.email ?? "The code couldn't be sent. Try again.");
       return;
     }
@@ -95,16 +118,16 @@ export function CodeStep({ email, again, onDone }: CodeStepProps) {
         error={error}
         aria-busy={stage === "checking" || undefined}
       />
-      {isSpent ? (
+      {isSpent && isFull ? null : isSpent ? (
         <Button className="mt-5 w-full" status={isSending ? "busy" : "idle"} onClick={() => void send()}>
           Send a new code
         </Button>
       ) : (
         <div className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4 text-sm text-muted-foreground">
           <p aria-live={note ? "polite" : "off"}>
-            {note || (isWaiting ? `Send another in ${String(left)}s` : "Nothing yet? Look in spam too.")}
+            {note || (isFull ? "" : isWaiting ? `Send another in ${String(left)}s` : "Nothing yet? Look in spam too.")}
           </p>
-          {stage === "in" || isWaiting ? null : (
+          {stage === "in" || isWaiting || isFull ? null : (
             <button
               type="button"
               disabled={isSending || stage === "checking"}

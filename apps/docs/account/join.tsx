@@ -13,6 +13,7 @@ import { base, inside, product } from "./base";
 import { roleName, roles } from "./plans";
 import { useAccount } from "./session";
 import { rise, Stage, Title } from "./stage";
+import { StartsFresh } from "./starts-fresh";
 import type { Invitation } from "./types";
 
 /** The invitation itself, lying on the photograph, or over the words on a phone. */
@@ -48,6 +49,14 @@ function Say({ title, text, children }: { title: ReactNode; text: ReactNode; chi
 
 /** What an invite's link opens. */
 export function Join() {
+  return (
+    <StartsFresh>
+      <Opened />
+    </StartsFresh>
+  );
+}
+
+function Opened() {
   const router = useRouter();
   const token = useSearchParams().get("invite") ?? "";
   const { session, failed, again, put, ask } = useAccount();
@@ -186,7 +195,7 @@ export function Join() {
         <div className="mb-10 lg:hidden">
           <Card invitation={found} name={session?.user.name ?? found.email} />
         </div>
-        <Title text="You'll share their projects and their team. Your own account stays yours.">
+        <Title text="You'll share their invoices and their team. Your own account stays yours.">
           {found.by} invited you to {found.company}
         </Title>
         <dl className="mt-8 border-y border-border py-4">

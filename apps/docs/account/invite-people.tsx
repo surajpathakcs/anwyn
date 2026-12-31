@@ -13,7 +13,7 @@ import "anwyn/tag-field.css";
 import "anwyn/toast.css";
 import { api } from "./api";
 import { roles } from "./plans";
-import { useAccount } from "./session";
+import { isLost, useAccount } from "./session";
 import type { Role } from "./types";
 
 const choices = roles
@@ -44,7 +44,10 @@ export function InvitePeople({ onSent }: { onSent: () => void }) {
     setIsBusy(false);
     const wrong = answer.ok ? {} : (answer.errors ?? {});
     if (!answer.ok && !answer.errors) {
-      setMessage(answer.message ?? "Nobody was invited. Try again.");
+      const unsure = "We didn't hear back, so some may have been sent. The list shows who has one.";
+      setMessage(isLost(answer) ? unsure : (answer.message ?? "That didn't work. Try again."));
+      // Some may have gone before it went wrong.
+      onSent();
       return;
     }
     const bad = emails.filter((email) => wrong[email.toLowerCase()]);

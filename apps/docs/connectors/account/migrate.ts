@@ -2,5 +2,4 @@
 import { getMigrations } from "better-auth/db/migration";
 import { auth } from "./auth";
 
-const { runMigrations } = await getMigrations(auth.options);
-await runMigrations();
+void getMigrations(auth.options).then(({ runMigrations }) => runMigrations());
