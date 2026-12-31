@@ -23,7 +23,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { RangeSlider, Slider } from "anwyn/slider";
-import "anwyn/slider.css";
 
 <Slider label="The stove" min={10} max={26} step={0.5} marks={[12, 18, 23]} />
 <RangeSlider label="A night" min={60} max={220} minGap={10} histogram={spread} />`}</Code>
@@ -71,11 +70,11 @@ import "anwyn/slider.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-slider-colour", light: "#262421", dark: "#eae7df", children: "The filled track and pill." },
-          { name: "--anwyn-slider-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the pill." },
-          { name: "--anwyn-slider-quiet", light: "#6a665e", dark: "#a19d94", children: "Value and mark labels." },
-          { name: "--anwyn-slider-bed", light: "#262421 at 12%", dark: "#eae7df at 16%", children: "The empty track." },
-          { name: "--anwyn-slider-thumb", light: "#fbfaf6", dark: "#eae7df", children: "The thumb." },
+          { name: "--anwyn-slider-color", light: "#171717", dark: "#ededed", children: "The filled track and pill." },
+          { name: "--anwyn-slider-ink", light: "#ffffff", dark: "#171717", children: "Words on the pill." },
+          { name: "--anwyn-slider-quiet", light: "#666666", dark: "#a1a1a1", children: "Value and mark labels." },
+          { name: "--anwyn-slider-bed", light: "#171717 at 12%", dark: "#ededed at 16%", children: "The empty track." },
+          { name: "--anwyn-slider-thumb", light: "#ffffff", dark: "#ededed", children: "The thumb." },
         ]}
       />
 

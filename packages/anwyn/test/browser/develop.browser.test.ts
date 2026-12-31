@@ -8,6 +8,7 @@ import {
   launch,
   mount,
   openHarness,
+  pause,
   screenshotBytes,
   untilAsleep,
   untilThrown,
@@ -105,9 +106,9 @@ describe("develop in a real browser", () => {
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     await page.mouse.move(1270, from.y, { steps: 20 });
-    await page.waitForTimeout(100);
+    await pause(page, 100);
     await page.mouse.up();
-    await page.waitForTimeout(1000);
+    await pause(page, 1000);
     const to = await centre(page, 0);
     const width = await page
       .locator(PHOTO)
@@ -128,7 +129,7 @@ describe("develop in a real browser", () => {
     await mount(page, "develop");
     await page.waitForTimeout(1500);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -139,8 +140,7 @@ describe("develop in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { reducedMotion: true });
     await mount(page, "develop");
-    await page.waitForTimeout(800);
-    assert.equal(await state(page), "still");
+    await eventually(async () => (await state(page)) === "still", "it's still");
     const films = await page.locator(PHOTO).evaluateAll((els) => els.map((el) => el.getAttribute("data-anwyn-film")));
     assert.deepEqual(films, ["developed", "developed", "developed", "developed", "developed"]);
     const opacities = await page

@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Select } from "anwyn/select";
-import "anwyn/select.css";
 
 <Select
   label="Room"
@@ -80,7 +79,13 @@ import "anwyn/select.css";
             type: "{ value, label, detail?, icon?, group?, disabled? }[]",
             children: "The rows, in order.",
           },
-          { name: "label", type: "string", children: "Its name for screen readers." },
+          { name: "label", type: "string", children: "Its name. Screen readers always say it." },
+          {
+            name: "showLabel",
+            type: "boolean",
+            default: "false",
+            children: "Puts the label above it, as the other fields in a form do.",
+          },
           { name: "defaultValue", type: "string", optional: true, children: "The option to start with." },
           {
             name: "value",
@@ -112,15 +117,15 @@ import "anwyn/select.css";
       <p className={p}>Set these on the button. The list takes them, and the font, from there.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-select-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-select-quiet", light: "#6a665e", dark: "#a19d94", children: "Details and headings." },
+          { name: "--anwyn-select-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-select-quiet", light: "#666666", dark: "#a1a1a1", children: "Details and headings." },
           {
             name: "--anwyn-select-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "The button, and the highlight in the list.",
           },
-          { name: "--anwyn-select-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list." },
+          { name: "--anwyn-select-paper", light: "#ffffff", dark: "#262626", children: "The list." },
           { name: "--anwyn-select-error", light: "#a8452f", dark: "#e08a72", children: "Required, but not chosen." },
           { name: "--anwyn-select-radius", light: "0.875em", dark: "0.875em", children: "Corners." },
         ]}

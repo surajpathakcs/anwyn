@@ -1,31 +1,33 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-questions) {
-  --anwyn-questions-colour: #262421;
-  --anwyn-questions-quiet: #6a665e;
-  --anwyn-questions-ink: #fbfaf6;
-  --anwyn-questions-bed: rgb(38 36 33 / 0.065);
-  --anwyn-questions-edge: rgb(38 36 33 / 0.16);
-  --anwyn-questions-accent: #587050;
-  --anwyn-questions-error: #a8452f;
+@layer base {
+  :where(.anwyn-questions) {
+    --anwyn-questions-color: var(--anwyn-color, #171717);
+    --anwyn-questions-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-questions-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-questions-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-questions-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-questions-accent: #587050;
+    --anwyn-questions-error: var(--anwyn-error, #a8452f);
 
-  @variant anwyn-dark {
-    --anwyn-questions-colour: #eae7df;
-    --anwyn-questions-quiet: #a19d94;
-    --anwyn-questions-ink: #1b1a17;
-    --anwyn-questions-bed: rgb(234 231 223 / 0.09);
-    --anwyn-questions-edge: rgb(234 231 223 / 0.2);
-    --anwyn-questions-accent: #9fb993;
-    --anwyn-questions-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-questions-color: var(--anwyn-color, #ededed);
+      --anwyn-questions-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-questions-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-questions-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-questions-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-questions-accent: #9fb993;
+      --anwyn-questions-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
   .anwyn-questions {
     width: 32em;
     max-width: 100%;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.5;
-    color: var(--anwyn-questions-colour);
+    color: var(--anwyn-questions-color);
   }
 }
 .anwyn-questions {
@@ -39,7 +41,7 @@
   padding: 0.75em;
   /* While it glides, what's too tall waits below its edge. */
   overflow: clip;
-  border-radius: 1.5em;
+  border-radius: var(--anwyn-radius, 1.5em);
   box-shadow: inset 0 0 0 1px var(--anwyn-questions-edge);
 }
 .anwyn-questions button {
@@ -56,7 +58,7 @@
   cursor: default;
 }
 .anwyn-questions button:focus-visible {
-  outline: 2px solid var(--anwyn-questions-colour);
+  outline: 2px solid var(--anwyn-questions-color);
   outline-offset: 2px;
 }
 .anwyn-questions-top {
@@ -102,7 +104,7 @@
 }
 @media (hover: hover) {
   .anwyn-questions-top > button:hover {
-    color: var(--anwyn-questions-colour);
+    color: var(--anwyn-questions-color);
   }
 }
 
@@ -110,7 +112,7 @@
 .anwyn-questions-view {
   transition:
     opacity 240ms ease,
-    translate 340ms cubic-bezier(0.2, 0.9, 0.2, 1);
+    translate 340ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-questions-view[data-anwyn-way="on"] {
   @starting-style {
@@ -161,7 +163,7 @@
   min-height: 2.75rem;
   box-sizing: border-box;
   padding: 0.5em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -186,7 +188,7 @@
   }
 }
 .anwyn-questions-option:has(> input:focus-visible) {
-  outline: 2px solid var(--anwyn-questions-colour);
+  outline: 2px solid var(--anwyn-questions-color);
   outline-offset: -2px;
 }
 .anwyn-questions-key {
@@ -275,7 +277,7 @@
   width: 100%;
   padding: 0.5em;
   padding-inline-end: 2.5em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   text-align: start;
   transition: background-color 160ms ease;
 }
@@ -314,8 +316,8 @@
   min-height: 2.5em;
   padding: 0.25em 1.25em;
   /* The card's radius less its padding. */
-  border-radius: 0.8em;
-  background: var(--anwyn-questions-colour);
+  border-radius: var(--anwyn-radius, 0.8em);
+  background: var(--anwyn-questions-fill, var(--anwyn-brand, var(--anwyn-questions-color)));
   color: var(--anwyn-questions-ink);
   transition: opacity 180ms ease;
 }

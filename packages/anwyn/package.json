@@ -1,37 +1,32 @@
 {
   "name": "anwyn",
   "version": "0.1.0",
-  "description": "A tiny UI library of quiet, crafted effects for React: one import per component.",
+  "description": "React components for real products: forms, data tables, charts, AI chat and more, with no dependencies.",
   "keywords": [
     "react",
+    "react components",
     "ui",
-    "components",
-    "canvas",
-    "webgl",
-    "animation",
-    "scroll",
-    "reading progress",
-    "table of contents",
-    "rose",
-    "holographic",
-    "card",
-    "pixel",
-    "mosaic",
-    "dust",
-    "polaroid",
-    "instant photo",
-    "ripple",
-    "water",
-    "letter",
-    "wax seal",
-    "sundial",
-    "sun position",
-    "scroll text",
-    "anatomy",
-    "measurements",
-    "spacing",
-    "redline",
-    "overlay"
+    "ui library",
+    "component library",
+    "design system",
+    "typescript",
+    "nextjs",
+    "shadcn",
+    "tailwind",
+    "accessible",
+    "forms",
+    "date picker",
+    "date range picker",
+    "data table",
+    "data grid",
+    "charts",
+    "dialog",
+    "combobox",
+    "command menu",
+    "file upload",
+    "ai chat",
+    "event calendar",
+    "animation"
   ],
   "author": {
     "name": "Suraj Pathak",
@@ -105,6 +100,11 @@
       "import": "./dist/carousel.js"
     },
     "./carousel.css": "./dist/carousel.css",
+    "./glass-carousel": {
+      "types": "./dist/glass-carousel.d.ts",
+      "import": "./dist/glass-carousel.js"
+    },
+    "./glass-carousel.css": "./dist/glass-carousel.css",
     "./progress": {
       "types": "./dist/progress.d.ts",
       "import": "./dist/progress.js"
@@ -150,6 +150,11 @@
       "import": "./dist/chart.js"
     },
     "./chart.css": "./dist/chart.css",
+    "./pie": {
+      "types": "./dist/pie.d.ts",
+      "import": "./dist/pie.js"
+    },
+    "./pie.css": "./dist/pie.css",
     "./upload": {
       "types": "./dist/upload.d.ts",
       "import": "./dist/upload.js"
@@ -160,6 +165,11 @@
       "import": "./dist/chat.js"
     },
     "./chat.css": "./dist/chat.css",
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./markdown.css": "./dist/markdown.css",
     "./slider": {
       "types": "./dist/slider.d.ts",
       "import": "./dist/slider.js"
@@ -514,11 +524,26 @@
       "import": "./dist/data-grid.js"
     },
     "./data-grid.css": "./dist/data-grid.css",
+    "./sheet-import": {
+      "types": "./dist/sheet-import.d.ts",
+      "import": "./dist/sheet-import.js"
+    },
+    "./sheet-import.css": "./dist/sheet-import.css",
+    "./flow": {
+      "types": "./dist/flow.d.ts",
+      "import": "./dist/flow.js"
+    },
+    "./flow.css": "./dist/flow.css",
     "./editor": {
       "types": "./dist/editor.d.ts",
       "import": "./dist/editor.js"
     },
     "./editor.css": "./dist/editor.css",
+    "./data-table": {
+      "types": "./dist/data-table.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./data-table.css": "./dist/data-table.css",
     "./filters": {
       "types": "./dist/filters.d.ts",
       "import": "./dist/filters.js"
@@ -604,6 +629,7 @@
     "global-jsdom": "^31.0.0",
     "jsdom": "^31.3.0",
     "playwright-core": "^1.66.1",
+    "postcss": "^8.5.23",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rollup": "npm:@rollup/wasm-node@^4",

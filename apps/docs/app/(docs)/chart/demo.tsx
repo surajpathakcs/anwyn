@@ -75,3 +75,21 @@ export function GuestsDemo() {
     </div>
   );
 }
+
+export function MixedDemo() {
+  return (
+    <div className="my-8">
+      <Chart
+        kind="bar"
+        label="Nights sold and nights hoped for, by month"
+        data={nights.slice(3, 10).map((row) => ({ ...row, hoped: Math.round(row.before * 1.15) }))}
+        x="month"
+        series={[
+          { id: "hoped", name: "Hoped for", kind: "line" },
+          { id: "now", name: "Sold", color: "var(--anwyn-chart-2)" },
+        ]}
+        height={200}
+      />
+    </div>
+  );
+}

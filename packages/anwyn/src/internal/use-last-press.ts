@@ -17,3 +17,12 @@ export function useLastPress(): () => HTMLElement | null {
   }, []);
   return useCallback(() => (last.current && performance.now() - last.current.at < RECENT ? last.current.el : null), []);
 }
+
+/**
+ * Call it before showModal(). The browser gives the focus back to whatever had it, and after a click in Safari that's
+ * nothing: a closed dialog would leave people who use keys or VoiceOver at the top of the page.
+ */
+export function focusPressed(pressed: HTMLElement | null): void {
+  const now = document.activeElement;
+  if (pressed && now !== pressed && now?.contains(pressed)) pressed.focus({ preventScroll: true });
+}

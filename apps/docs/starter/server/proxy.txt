@@ -1,0 +1,16 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { getSessionCookie } from "better-auth/cookies";
+import { signInFor } from "@/components/account/next";
+
+/**
+ * Sends whoever has no session cookie to sign in, before the app loads, and then back to the page they were after. It's
+ * a quick look and not the lock: a cookie can be old or made up, so everything that gives out data asks `whoAsks` in
+ * connectors/account/session.ts.
+ */
+export function proxy(request: NextRequest): NextResponse {
+  if (getSessionCookie(request)) return NextResponse.next();
+  const { pathname, search } = request.nextUrl;
+  return NextResponse.redirect(new URL(signInFor(pathname + search), request.url));
+}
+
+export const config = { matcher: ["/app/:path*"] };

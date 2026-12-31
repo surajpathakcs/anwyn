@@ -1,0 +1,373 @@
+@import "../internal/theme.css";
+
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-flow {
+    text-align: start;
+  }
+}
+
+@layer base {
+  :where(.anwyn-flow) {
+    --anwyn-flow-height: 26rem;
+    --anwyn-flow-width: 13rem;
+    --anwyn-flow-color: var(--anwyn-color, #171717);
+    --anwyn-flow-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-flow-ground: var(--anwyn-paper, #f6f6f6);
+    --anwyn-flow-dot: rgb(23 23 23 / 0.13);
+    --anwyn-flow-card: var(--anwyn-paper, #ffffff);
+    --anwyn-flow-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-flow-line: #9c9c9c;
+    --anwyn-flow-active: #3f6b4f;
+    --anwyn-flow-done: var(--anwyn-success, #3f6b4f);
+    --anwyn-flow-failed: var(--anwyn-error, #a8452f);
+
+    @variant anwyn-dark {
+      --anwyn-flow-color: var(--anwyn-color, #ededed);
+      --anwyn-flow-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-flow-ground: var(--anwyn-paper, #141414);
+      --anwyn-flow-dot: rgb(255 255 255 / 0.12);
+      --anwyn-flow-card: var(--anwyn-paper, #242424);
+      --anwyn-flow-edge: var(--anwyn-edge, rgb(255 255 255 / 0.17));
+      --anwyn-flow-line: #767676;
+      --anwyn-flow-active: #8fbf9c;
+      --anwyn-flow-done: var(--anwyn-success, #8fbf9c);
+      --anwyn-flow-failed: var(--anwyn-error, #e08a72);
+    }
+  }
+  :where(.anwyn-flow[data-anwyn-narrow]) {
+    --anwyn-flow-width: 10.5rem;
+  }
+  .anwyn-flow {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--anwyn-flow-height);
+    overflow: hidden;
+    border-radius: var(--anwyn-radius, 1rem);
+    background: var(--anwyn-flow-ground);
+    box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
+    color: var(--anwyn-flow-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
+    line-height: 1.35;
+  }
+}
+
+.anwyn-flow-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--anwyn-flow-dot) 1px, transparent 1.5px) var(--anwyn-flow-at, 0 0) /
+    calc(24px * var(--anwyn-flow-scale, 1)) calc(24px * var(--anwyn-flow-scale, 1));
+  cursor: grab;
+  /* A finger that goes up or down scrolls the page. Sideways, or two of them, moves the sheet. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.anwyn-flow-stage[data-anwyn-held] {
+  cursor: grabbing;
+}
+.anwyn-flow-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.anwyn-flow-layer[data-anwyn-glide] {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anwyn-flow-lines {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.anwyn-flow-lines > path {
+  fill: none;
+  stroke: var(--anwyn-flow-line);
+  stroke-width: 1.5;
+}
+.anwyn-flow-lines > path[data-anwyn-active] {
+  stroke: var(--anwyn-flow-active);
+  stroke-dasharray: 6 5;
+  animation: anwyn-flow-along 700ms linear infinite;
+}
+.anwyn-flow-lines > .anwyn-flow-loose {
+  stroke: var(--anwyn-flow-color);
+}
+@keyframes anwyn-flow-along {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+.anwyn-flow-step {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: var(--anwyn-flow-width);
+  border-radius: var(--anwyn-radius, 0.75em);
+  background: var(--anwyn-flow-card);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-flow-edge),
+    0 1px 3px rgb(0 0 0 / 0.06);
+  cursor: default;
+}
+.anwyn-flow-step[data-anwyn-pressable] {
+  cursor: pointer;
+}
+.anwyn-flow-step[data-anwyn-movable] {
+  cursor: grab;
+}
+.anwyn-flow-step[data-anwyn-carried] {
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-flow-edge),
+    0 8px 22px rgb(0 0 0 / 0.16);
+  cursor: grabbing;
+}
+.anwyn-flow-step:focus-within {
+  z-index: 1;
+}
+.anwyn-flow :is(.anwyn-flow-step, button):focus-visible {
+  outline: 2px solid var(--anwyn-flow-color);
+  outline-offset: 2px;
+}
+.anwyn-flow[data-anwyn-joining] .anwyn-flow-step:not([data-anwyn-target]) {
+  opacity: 0.45;
+}
+.anwyn-flow-step[data-anwyn-target] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .anwyn-flow-step[data-anwyn-target]:hover {
+    box-shadow: inset 0 0 0 1.5px var(--anwyn-flow-color);
+  }
+}
+
+.anwyn-flow-body {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.75em 0.95em;
+}
+.anwyn-flow-icon {
+  flex: none;
+  display: grid;
+  width: 1.25em;
+  color: var(--anwyn-flow-quiet);
+}
+.anwyn-flow-icon > svg {
+  width: 100%;
+}
+.anwyn-flow-words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.anwyn-flow-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.anwyn-flow-text {
+  color: var(--anwyn-flow-quiet);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+/* Each status has a shape of its own as well as a colour. */
+.anwyn-flow-mark {
+  flex: none;
+  box-sizing: border-box;
+  width: 0.95em;
+  height: 0.95em;
+  border: 1.5px solid var(--anwyn-flow-line);
+  border-radius: 50%;
+}
+[data-anwyn-status="waiting"] .anwyn-flow-mark {
+  border-style: dashed;
+}
+[data-anwyn-status="running"] .anwyn-flow-mark {
+  border-color: var(--anwyn-flow-active) var(--anwyn-flow-active) transparent;
+  animation: anwyn-flow-turn 900ms linear infinite;
+}
+[data-anwyn-status="done"] .anwyn-flow-mark {
+  border: 0;
+  border-radius: 0;
+  background: var(--anwyn-flow-done);
+  clip-path: polygon(12% 48%, 0 61%, 37% 92%, 100% 22%, 87% 10%, 36% 68%);
+}
+[data-anwyn-status="failed"] .anwyn-flow-mark {
+  border: 0;
+  border-radius: 0;
+  background: var(--anwyn-flow-failed);
+  clip-path: polygon(
+    20% 6%,
+    50% 36%,
+    80% 6%,
+    94% 20%,
+    64% 50%,
+    94% 80%,
+    80% 94%,
+    50% 64%,
+    20% 94%,
+    6% 80%,
+    36% 50%,
+    6% 20%
+  );
+}
+@keyframes anwyn-flow-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.anwyn-flow button {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+/* A small dot, in a place large enough for a finger. */
+.anwyn-flow .anwyn-flow-handle {
+  position: absolute;
+  inset: 50% -1em auto auto;
+  width: 2em;
+  height: 2em;
+  margin-block-start: -1em;
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.anwyn-flow[data-anwyn-direction="down"] .anwyn-flow-handle {
+  inset: auto auto -1em 50%;
+  margin: 0 0 0 -1em;
+}
+.anwyn-flow-handle::before {
+  content: "";
+  box-sizing: border-box;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1.5px solid var(--anwyn-flow-line);
+  border-radius: 50%;
+  background: var(--anwyn-flow-card);
+  transition: scale 140ms ease;
+}
+.anwyn-flow .anwyn-flow-cross,
+.anwyn-flow .anwyn-flow-cut {
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--anwyn-flow-card);
+  box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
+  color: var(--anwyn-flow-quiet);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.anwyn-flow .anwyn-flow-cross {
+  position: absolute;
+  inset: -0.8em -0.6em auto auto;
+}
+.anwyn-flow :is(.anwyn-flow-cross, .anwyn-flow-cut) > svg {
+  width: 0.85em;
+}
+.anwyn-flow-step:focus-within .anwyn-flow-cross,
+.anwyn-flow :is(.anwyn-flow-cross, .anwyn-flow-cut):focus-visible {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .anwyn-flow-handle:hover::before {
+    border-color: var(--anwyn-flow-color);
+    scale: 1.35;
+  }
+  .anwyn-flow-step:hover .anwyn-flow-cross,
+  .anwyn-flow-middle:hover .anwyn-flow-cut {
+    opacity: 1;
+  }
+  .anwyn-flow :is(.anwyn-flow-cross, .anwyn-flow-cut):hover {
+    color: var(--anwyn-flow-color);
+  }
+}
+/* Without a mouse there's nothing to hover with, so a line's cross is always there. A step's comes with the focus, and
+   until then a finger can't press what it can't see. */
+@media (hover: none) {
+  .anwyn-flow-step:not(:focus-within) .anwyn-flow-cross {
+    pointer-events: none;
+  }
+  .anwyn-flow .anwyn-flow-cut {
+    opacity: 0.85;
+  }
+}
+.anwyn-flow-middle {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  transform: translate(-50%, -50%);
+}
+.anwyn-flow-label {
+  padding: 0.1em 0.55em;
+  border-radius: var(--anwyn-radius, 1em);
+  background: var(--anwyn-flow-ground);
+  color: var(--anwyn-flow-quiet);
+  font-size: 0.8125em;
+  white-space: nowrap;
+}
+
+.anwyn-flow-tools {
+  position: absolute;
+  inset: auto auto 0.75rem 0.75rem;
+  display: flex;
+  border-radius: var(--anwyn-radius, 0.7em);
+  background: var(--anwyn-flow-card);
+  box-shadow: inset 0 0 0 1px var(--anwyn-flow-edge);
+}
+.anwyn-flow-tools > button {
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: var(--anwyn-radius, 0.7em);
+}
+.anwyn-flow-tools > button > svg {
+  width: 1.05em;
+}
+@media (pointer: coarse) {
+  .anwyn-flow-tools > button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (hover: hover) {
+  .anwyn-flow-tools > button:hover {
+    background: var(--anwyn-flow-dot);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-flow :is(path, .anwyn-flow-mark) {
+    animation: none;
+  }
+  .anwyn-flow * {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .anwyn-flow-step,
+  .anwyn-flow-tools {
+    border: 1px solid CanvasText;
+  }
+  .anwyn-flow-lines > path {
+    stroke: CanvasText;
+  }
+  .anwyn-flow-mark {
+    forced-color-adjust: none;
+  }
+}

@@ -11,13 +11,13 @@ export function Stage(): ReactNode {
         <SwipeRow
           key={name}
           data-testid={name}
-          start={[{ id: "keep", label: "Keep", colour: "good", onSelect: () => setDone(`Kept ${name}`) }]}
+          start={[{ id: "keep", label: "Keep", color: "good", onSelect: () => setDone(`Kept ${name}`) }]}
           end={[
             { id: "later", label: "Later", onSelect: () => setDone(`Later ${name}`) },
             {
               id: "delete",
               label: "Delete",
-              colour: "danger",
+              color: "danger",
               onSelect: () => {
                 setRows((all) => all.filter((one) => one !== name));
                 setDone(`Deleted ${name}`);

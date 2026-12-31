@@ -44,7 +44,7 @@ export function SectionPreview({ slug, name }: { slug: string; name: string }) {
       </div>
       <div ref={box} className="mt-4">
         <div
-          className="mx-auto overflow-hidden rounded-2xl border border-rule"
+          className="mx-auto overflow-hidden rounded-2xl border border-edge"
           style={{ width: width * scale, height: height * scale }}
         >
           <iframe

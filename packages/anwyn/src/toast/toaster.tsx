@@ -11,6 +11,7 @@ import type { Message } from "./store";
 import { store } from "./toast";
 import type { ToasterProps } from "./types";
 import { useSpread } from "./use-spread";
+import { useWayBack } from "./use-way-back";
 
 const NONE: readonly Message[] = [];
 
@@ -41,6 +42,7 @@ export function Toaster({
     return () => el.remove();
   }, []);
   const spread = useSpread(root, host !== null && staying.length > 0);
+  const wayBack = useWayBack(root, host !== null && messages.length > 0);
   const lies = arrange(
     staying.map(({ id }) => heights[id] ?? 0),
     spread,
@@ -91,7 +93,7 @@ export function Toaster({
               data-spread={spread || undefined}
               hidden={!any}
             >
-              <ol style={{ height: last ? last.away + last.height : 0 }}>
+              <ol role="list" style={{ height: last ? last.away + last.height : 0 }}>
                 {messages.map((message, i) => (
                   <Card
                     key={message.id}
@@ -101,6 +103,7 @@ export function Toaster({
                     waiting={!spread}
                     closeLabel={closeLabel}
                     onHeight={measured}
+                    onLeave={wayBack}
                   />
                 ))}
               </ol>

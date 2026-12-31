@@ -1,26 +1,44 @@
-:where(.anwyn-panels) {
-  --anwyn-panels-height: 30rem;
-  --anwyn-panels-closed: 5rem;
-  --anwyn-panels-open: 20rem;
-  --anwyn-panels-row: 3.75rem;
-  --anwyn-panels-gap: 0.5rem;
-  --anwyn-panels-radius: 1.25rem;
-  --anwyn-panels-ink: #fbfaf6;
-  --anwyn-panels-shade: #14130f;
-  --anwyn-panels-ring: currentColor;
-  --anwyn-panels-time: 700ms;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-panels {
+    text-align: start;
+  }
+}
+
+@layer base {
+  :where(.anwyn-panels) {
+    --anwyn-panels-height: 30rem;
+    --anwyn-panels-closed: 5rem;
+    --anwyn-panels-open: 20rem;
+    --anwyn-panels-row: 3.75rem;
+    --anwyn-panels-gap: 0.5rem;
+    --anwyn-panels-radius: calc(var(--anwyn-radius, 0.625rem) * 2);
+    --anwyn-panels-ink: #fbfaf6;
+    --anwyn-panels-shade: #14130f;
+    --anwyn-panels-ring: currentColor;
+    --anwyn-panels-time: 700ms;
+  }
 }
 @layer base {
   .anwyn-panels {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
   }
 }
-.anwyn-panels {
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-panels::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-panels-in {
   container-type: inline-size;
 }
 
-.anwyn-panels > ul {
+.anwyn-panels-in > ul {
   /* The size of the open panel. Every photo is this big all the time, so opening one never scales or reflows it. */
   --wide: calc(100cqi - var(--anwyn-panels-others) * (var(--anwyn-panels-closed) + var(--anwyn-panels-gap)));
   --tall: var(--anwyn-panels-height);
@@ -175,7 +193,7 @@
 
 /* On a phone they lie one above the other and open downwards. */
 @container (width < 40em) {
-  .anwyn-panels > ul {
+  .anwyn-panels-in > ul {
     --wide: 100cqi;
     --tall: var(--anwyn-panels-open);
     flex-direction: column;

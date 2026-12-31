@@ -1,4 +1,4 @@
-# Type-checks, lints, tests and builds on every push to master and every pull request.
+# Type-checks, lints, tests and builds on every push to main and every pull request.
 name: CI
 
 on:
@@ -14,8 +14,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Each part has a machine of its own, so the whole takes as long as the slowest of them.
 jobs:
-  check:
+  code:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -29,17 +30,73 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
-      - run: npm run build -w anwyn
 
-      # GitHub's Ubuntu image has Google Chrome installed; the tests never download a browser.
-      - run: npm run test:browser
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+
+  # GitHub's Ubuntu image has Google Chrome installed; the tests never download a browser.
+  components:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: packages/anwyn
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+        working-directory: .
+      - run: npm run build
+      - run: node scripts/build-harness.mjs
+      # One file at a time, as in `npm run test:browser`: some of them measure how smooth a movement is.
+      - run: node --import tsx --test --test-concurrency=1 --test-shard=${{ matrix.part }}/4 "test/browser/*.browser.test.ts"
         env:
           CHROME_PATH: /usr/bin/google-chrome
 
-      - run: node --test apps/docs/scripts/*.test.mjs
-      - run: npm run build -w docs
-      - run: npm run test:browser -w docs
+  site:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    defaults:
+      run:
+        working-directory: apps/docs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+        working-directory: .
+      - run: npm run build -w anwyn
+        working-directory: .
+      # The build makes the registry, which these tests read.
+      - run: npm run build
+      - run: node --test scripts/*.test.mjs
+        if: matrix.part == 1
+      - run: node --import tsx --test --test-shard=${{ matrix.part }}/2 "test/*.browser.test.ts"
         env:
           CHROME_PATH: /usr/bin/google-chrome
 

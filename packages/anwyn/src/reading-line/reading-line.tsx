@@ -126,7 +126,7 @@ export function ReadingLine({
                 <div ref={fill} className="anwyn-rl-fill" />
               </div>
               <div ref={head} className="anwyn-rl-head" aria-hidden />
-              <ol className="anwyn-rl-list">
+              <ol role="list" className="anwyn-rl-list">
                 {sections.map((sec, i) => (
                   <li
                     key={sec.id}
@@ -136,7 +136,7 @@ export function ReadingLine({
                     {link(sec, false)}
                     {sec.subs.length > 0 && (
                       <div className="anwyn-rl-subs" inert={i !== open}>
-                        <ol>
+                        <ol role="list">
                           {sec.subs.map((sub) => (
                             <li key={sub.id}>{link(sub, true)}</li>
                           ))}

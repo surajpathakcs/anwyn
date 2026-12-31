@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { TextArea, NumberField } from "anwyn/fields";
-import "anwyn/fields.css";
 
 <TextArea label="Anything we should know?" name="note" count maxLength={300} />
 <NumberField label="Guests" name="guests" defaultValue={2} min={1} max={6} />
@@ -119,10 +118,10 @@ import "anwyn/fields.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-field-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-field-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and count." },
-          { name: "--anwyn-field-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
-          { name: "--anwyn-field-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },
+          { name: "--anwyn-field-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-field-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, hint and count." },
+          { name: "--anwyn-field-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
+          { name: "--anwyn-field-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairline." },
           { name: "--anwyn-field-error", light: "#a8452f", dark: "#e08a72", children: "Errors, and no room left." },
           { name: "--anwyn-field-radius", light: "0.875em", dark: "0.875em", children: "The corners." },
         ]}

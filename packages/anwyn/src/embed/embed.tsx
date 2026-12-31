@@ -17,7 +17,7 @@ export function Embed({
   poster,
   duration = 0,
   ratio,
-  open = "grow",
+  opens = "grow",
   start,
   params,
   labels,
@@ -31,7 +31,7 @@ export function Embed({
   const film = readAddress(src);
   const shape = ratio ?? (film?.tall ? "9 / 16" : "16 / 9");
   const picture = poster ?? (film ? theirPoster(film) : undefined);
-  const inline = open === "inline";
+  const inline = opens === "inline";
   const root = useRef<HTMLElement>(null);
   const still = useRef<HTMLButtonElement>(null);
   const merged = useMergedRefs<HTMLElement>(ref, root);

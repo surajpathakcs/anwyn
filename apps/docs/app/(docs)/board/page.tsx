@@ -13,6 +13,7 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { BoardDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "board") ?? pieces[0];
@@ -25,7 +26,9 @@ export default function Page() {
         You carry a card, and the board makes room. Take one across to another column, or lift it with the space bar.
       </DocHeader>
 
-      <BoardDemo />
+      <Views slug="board">
+        <BoardDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -50,21 +53,21 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Board } from "anwyn/board";
-import "anwyn/board.css";
 
 const [columns, setColumns] = useState(spring);
 
 <Board
   label="Getting ready for spring"
   columns={columns}
-  onChange={setColumns}
+  onColumnsChange={setColumns}
   keyOf={(job) => job.id}
   nameOf={(job) => job.title}
 >
   {(job) => <p>{job.title}</p>}
 </Board>`}</Code>
       <p className={p}>
-        <C>onChange</C> gets the new columns and what moved. Leave <C>columns</C> as they were and the card goes back.
+        <C>onColumnsChange</C> gets the new columns and what moved. Leave <C>columns</C> as they were and the card goes
+        back.
       </p>
 
       <h2 className={h2}>Saving it</h2>
@@ -91,7 +94,7 @@ async function move(next, change) {
   }
 }
 
-<Board {...props} columns={columns} onChange={move} />
+<Board {...props} columns={columns} onColumnsChange={move} />
 <p role="alert">{error}</p>`}</Code>
       <p className={p}>In a database, keep a column id and a position for each card.</p>
       <p className={p}>
@@ -103,11 +106,11 @@ async function move(next, change) {
         rows={[
           { name: "columns", type: "{ id, title, cards, limit? }[]", children: "The columns and their cards." },
           {
-            name: "onChange",
+            name: "onColumnsChange",
             type: "(columns, { card, from, to, index }) => void",
             children: "Called when a card is moved.",
           },
-          { name: "keyOf", type: "(card) => string", children: "A key, unique across the board." },
+          { name: "keyOf", type: "(card) => string | number", children: "A key, unique across the board." },
           { name: "nameOf", type: "(card) => string", children: "The card's name for screen readers." },
           { name: "children", type: "(card) => ReactNode", children: "Draws what's on a card." },
           { name: "label", type: "string", children: "The board's name for screen readers." },
@@ -130,7 +133,7 @@ async function move(next, change) {
             children: "Called on a press or Enter on a card.",
           },
           { name: "empty", type: "ReactNode", default: '"Nothing here"', children: "Shown in an empty column." },
-          { name: "words", type: "BoardWords", optional: true, children: "What it says, for translating." },
+          { name: "labels", type: "BoardLabels", optional: true, children: "What it says, for translating." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -148,10 +151,10 @@ async function move(next, change) {
           },
           { name: "--anwyn-board-pad", light: "0.25em", dark: "0.25em", children: "Around the cards in a column." },
           { name: "--anwyn-board-paper", light: "#ffffff", dark: "#262523", children: "A card." },
-          { name: "--anwyn-board-ink", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-board-quiet", light: "#6a665e", dark: "#a19d94", children: "Counts and Add." },
-          { name: "--anwyn-board-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "A column." },
-          { name: "--anwyn-board-edge", light: "#262421 at 10%", dark: "#eae7df at 10%", children: "A card's edge." },
+          { name: "--anwyn-board-ink", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-board-quiet", light: "#666666", dark: "#a1a1a1", children: "Counts and Add." },
+          { name: "--anwyn-board-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "A column." },
+          { name: "--anwyn-board-edge", light: "#171717 at 10%", dark: "#ededed at 10%", children: "A card's edge." },
           {
             name: "--anwyn-board-shade",
             light: "#282014 at 26%",

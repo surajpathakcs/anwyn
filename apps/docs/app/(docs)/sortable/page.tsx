@@ -53,14 +53,13 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Sortable } from "anwyn/sortable";
-import "anwyn/sortable.css";
 
 const [places, setPlaces] = useState(trip);
 
 <Sortable
   label="Places to visit"
   items={places}
-  onChange={setPlaces}
+  onItemsChange={setPlaces}
   keyOf={(place) => place.id}
   nameOf={(place) => place.name}
   removable
@@ -74,7 +73,7 @@ const [places, setPlaces] = useState(trip);
 
       <h3 className={h3}>Another language</h3>
       <Code>{`<Sortable
-  words={{
+  labels={{
     move: (name) => \`\${name} verschieben\`,
     remove: (name) => \`\${name} entfernen\`,
     removed: (name) => \`\${name} entfernt\`,
@@ -87,7 +86,7 @@ const [places, setPlaces] = useState(trip);
       <PropsTable
         rows={[
           { name: "items", type: "T[]", children: "The items, in order." },
-          { name: "onChange", type: "(items: T[]) => void", children: "Called with the new list." },
+          { name: "onItemsChange", type: "(items: T[]) => void", children: "Called with the new list." },
           { name: "keyOf", type: "(item: T) => string", children: "A stable, unique key for an item." },
           {
             name: "nameOf",
@@ -98,7 +97,7 @@ const [places, setPlaces] = useState(trip);
           { name: "label", type: "string", children: "The list's name for screen readers." },
           { name: "removable", type: "boolean", default: "false", children: "Let items be removed, and brought back." },
           { name: "empty", type: "ReactNode", optional: true, children: "Shown when nothing is left." },
-          { name: "words", type: "SortableWords", optional: true, children: "What it says, for translating." },
+          { name: "labels", type: "SortableLabels", optional: true, children: "What it says, for translating." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -109,14 +108,14 @@ const [places, setPlaces] = useState(trip);
         rows={[
           { name: "--anwyn-sortable-gap", light: "0.5rem", dark: "0.5rem", children: "The space between rows." },
           { name: "--anwyn-sortable-radius", light: "1.1rem", dark: "1.1rem", children: "Their corners." },
-          { name: "--anwyn-sortable-card", light: "#ffffff", dark: "#1d1d1b", children: "A row." },
+          { name: "--anwyn-sortable-card", light: "#ffffff", dark: "#1e1e1e", children: "A row." },
           {
             name: "--anwyn-sortable-ink",
-            light: "#1f1e1b",
-            dark: "#ecebe8",
+            light: "#1e1e1e",
+            dark: "#ededed",
             children: "Its words, and the undo message.",
           },
-          { name: "--anwyn-sortable-quiet", light: "#7d786f", dark: "#98948b", children: "The handle and the cross." },
+          { name: "--anwyn-sortable-quiet", light: "#737373", dark: "#949494", children: "The handle and the cross." },
         ]}
       />
 

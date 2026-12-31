@@ -87,7 +87,11 @@ describe("embed in a real browser", () => {
     await gone(page);
     await press(page);
     assert.match((await page.locator("iframe").getAttribute("src")) ?? "", /#t=40s$/);
-    await page.frameLocator("iframe").getByRole("button", { name: "end" }).click();
+    // Not a click of the mouse: the frame can be gone before Playwright has seen the end of one, and it waits for that.
+    await page
+      .frameLocator("iframe")
+      .getByRole("button", { name: "end" })
+      .evaluate((el: HTMLElement) => el.click());
     await gone(page);
     await page.getByRole("button", { name: "Play Bunny again" }).waitFor();
     await page.close();
@@ -119,7 +123,7 @@ describe("embed in a real browser", () => {
   });
 
   it("plays in its place when asked to", async () => {
-    const { page, errors } = await open({ open: "inline" });
+    const { page, errors } = await open({ opens: "inline" });
     const home = await page.locator(".anwyn-embed").boundingBox();
     await press(page);
     assert.equal(await page.locator("dialog").count(), 0);

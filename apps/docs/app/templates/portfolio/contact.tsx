@@ -9,7 +9,7 @@ export function Contact() {
     <footer id="contact" className="scroll-mt-20 px-5 pt-28 pb-10 sm:px-10 sm:pt-44">
       <SectionTitle>{contact.title}</SectionTitle>
       <p className="mt-6 max-w-lg text-lg leading-relaxed text-(--quiet)">{contact.lede}</p>
-      <div className="mt-10 flex flex-wrap items-center gap-3 text-lg [--anwyn-button-colour:var(--accent)] [--anwyn-button-ink:var(--paper)]">
+      <div className="mt-10 flex flex-wrap items-center gap-3 text-lg [--anwyn-button-color:var(--accent)] [--anwyn-button-ink:var(--paper)]">
         <Button href={`mailto:${person.email}`}>Email Ailsa</Button>
         <CopyEmail email={person.email} />
       </div>

@@ -1,11 +1,13 @@
-/*
+@layer base {
+  /*
  * The pictures of the two pages belong to the document, not to any element, so the colours and timing are set on :root.
  */
-:where(:root) {
-  --anwyn-page-colour: #22332a;
-  --anwyn-page-ink: #f4f0e4;
-  --anwyn-page-time: 950ms;
-  --anwyn-page-ease: cubic-bezier(0.76, 0, 0.16, 1);
+  :where(:root) {
+    --anwyn-page-color: #22332a;
+    --anwyn-page-ink: #f4f0e4;
+    --anwyn-page-time: 950ms;
+    --anwyn-page-ease: cubic-bezier(0.76, 0, 0.16, 1);
+  }
 }
 .anwyn-page {
   display: contents;
@@ -159,7 +161,7 @@
   inset: -14vh 0;
   display: grid;
   place-items: center;
-  background: var(--anwyn-page-colour);
+  background: var(--anwyn-page-color);
   animation: var(--anwyn-page-time) var(--anwyn-page-ease) both;
 }
 [data-phase="in"] > .anwyn-page-sheet {
@@ -222,7 +224,7 @@
 }
 .anwyn-page-cover path {
   fill: none;
-  stroke: var(--anwyn-page-colour);
+  stroke: var(--anwyn-page-color);
   stroke-width: 44;
   stroke-linecap: round;
   stroke-linejoin: round;

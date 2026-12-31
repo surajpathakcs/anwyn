@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 /** One entry of the bar. */
@@ -33,6 +33,11 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
   label?: string;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** Whether it stays at the top while the page scrolls. Default true. */
   sticky?: boolean;
   /** Whether it slides away while going down the page, and back going up. Default false. */

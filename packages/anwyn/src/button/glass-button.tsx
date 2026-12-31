@@ -4,7 +4,7 @@ import { Dispersion } from "../internal/dispersion";
 import { useDomId } from "../internal/dom-id";
 import { useMergedRefs } from "../internal/ref";
 import { Shell } from "./shell";
-import type { Action, GlassButtonProps } from "./types";
+import type { Action, GlassButtonProps, WithRender } from "./types";
 import { useLens, type Lens } from "./use-lens";
 
 function LensFilter({ id, lens: { width, height, href } }: { id: string; lens: Lens }): ReactElement {
@@ -20,6 +20,8 @@ function LensFilter({ id, lens: { width, height, href } }: { id: string; lens: L
 }
 
 /** A thick pane of clear glass, for a button that sits on a photograph or a video. Its rim bends what's behind it. */
+export function GlassButton(props: WithRender<GlassButtonProps>): ReactElement;
+export function GlassButton(props: GlassButtonProps): ReactElement;
 export function GlassButton({ children, ref, className, style, ...rest }: GlassButtonProps): ReactElement {
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs<HTMLElement>(root, ref);

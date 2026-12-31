@@ -64,10 +64,11 @@ import "anwyn/peek.css";
 
       <h3 className={h3}>Your own link, or something that moves</h3>
       <p className={p}>
-        Pass your router&apos;s link as <C>as</C>. A row can show <C>media</C> instead of an image, in a 4:3 frame.
+        Hand your router&apos;s own link to <C>render</C>. A row can show <C>media</C> instead of an image, in a 4:3
+        frame.
       </p>
       <Code>{`<Peek
-  as={Link}
+  render={<Link href="/" />}
   items={[{ id: "film", title: "The crossing", href: "/film", media: <video src="/film.mp4" muted autoPlay loop /> }]}
 />`}</Code>
 
@@ -76,7 +77,19 @@ import "anwyn/peek.css";
         rows={[
           { name: "items", type: "PeekItem[]", children: "The rows, in order." },
           { name: "label", type: "string", optional: true, children: "The list's name for screen readers." },
-          { name: "as", type: "ElementType", default: '"a"', children: "Your link component, for rows with an href." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "size", type: "string", default: '"18em"', children: "The floating picture's width." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
@@ -108,11 +121,11 @@ import "anwyn/peek.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-peek-colour", light: "#262421", dark: "#eae7df", children: "Titles and focus ring." },
-          { name: "--anwyn-peek-quiet", light: "#6a665e", dark: "#a19d94", children: "Notes, meta and other rows." },
-          { name: "--anwyn-peek-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "The hairlines." },
-          { name: "--anwyn-peek-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind a picture." },
-          { name: "--anwyn-peek-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Under the floating picture." },
+          { name: "--anwyn-peek-color", light: "#171717", dark: "#ededed", children: "Titles and focus ring." },
+          { name: "--anwyn-peek-quiet", light: "#666666", dark: "#a1a1a1", children: "Notes, meta and other rows." },
+          { name: "--anwyn-peek-line", light: "#171717 at 14%", dark: "#ededed at 16%", children: "The hairlines." },
+          { name: "--anwyn-peek-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind a picture." },
+          { name: "--anwyn-peek-paper", light: "#ffffff", dark: "#171717", children: "Under the floating picture." },
           { name: "--anwyn-peek-size", light: "18em", dark: "18em", children: "The floating picture's width." },
         ]}
       />

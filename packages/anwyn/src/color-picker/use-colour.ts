@@ -36,7 +36,7 @@ export interface ColourState {
   held: Held;
 }
 
-type Options = Pick<ColorPickerProps, "value" | "defaultValue" | "onValueChange" | "onValueCommitted"> & {
+type Options = Pick<ColorPickerProps, "value" | "defaultValue" | "onValueChange" | "onValueCommit"> & {
   format: ColorFormat;
   alpha: boolean;
   /** Whether it may be empty. */
@@ -107,7 +107,7 @@ export function useColour(options: Options): ColourState {
     letGo();
     tellForm();
     if (from.text === live.current.text) return;
-    latest.current.onValueCommitted?.(live.current.text);
+    latest.current.onValueCommit?.(live.current.text);
   };
   const begin = (): void => {
     before.current ??= live.current;

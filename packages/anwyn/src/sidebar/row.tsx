@@ -1,11 +1,12 @@
 // One row: a link or a button, with its icon's place and its words.
 import type { ElementType, MouseEvent, ReactElement } from "react";
+import { Linked, type LinkWith } from "../internal/linked";
 import { initial } from "./tree";
 import type { SidebarItem } from "./types";
 
 interface RowProps {
   item: SidebarItem;
-  Link: ElementType;
+  link: LinkWith;
   /** Inside a folder or the card: no place for an icon of its own. */
   sub?: boolean;
   /** Given to a folder. */
@@ -13,13 +14,13 @@ interface RowProps {
   onPress: (event: MouseEvent<HTMLElement>) => void;
 }
 
-export function Row({ item, Link, sub, folder, onPress }: RowProps): ReactElement {
+export function Row({ item, link: made, sub, folder, onPress }: RowProps): ReactElement {
   const link = folder === undefined && item.href !== undefined;
-  const Tag: ElementType = link ? Link : "button";
+  const Tag: ElementType = link ? Linked : "button";
   return (
     <Tag
       className="anwyn-sidebar-row"
-      {...(link ? { href: item.href, draggable: false } : { type: "button" })}
+      {...(link ? { with: made, href: item.href, draggable: false } : { type: "button" })}
       data-anwyn-item={item.id}
       data-anwyn-sub={sub ? "" : undefined}
       data-anwyn-holds={folder?.holds !== undefined ? "" : undefined}

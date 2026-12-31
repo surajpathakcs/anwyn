@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, screenshotBytes, watchErrors } from "./helpers";
+import {
+  eventually,
+  framesDuring,
+  launch,
+  mount,
+  openHarness,
+  pause,
+  screenshotBytes,
+  untilAsleep,
+  watchErrors,
+} from "./helpers";
 import { startServer } from "./server";
 
 const ROOT = "#stage .anwyn-pond";
@@ -29,8 +39,8 @@ describe("pond in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url);
     await mount(page, "pond", { src: "$photo:1", alt: "Fixture" });
-    await page.waitForTimeout(1000);
-    assert.equal(await state(page), "ready");
+    await eventually(async () => (await state(page)) === "ready", "it's ready");
+    await pause(page, 1000);
     assert.ok((await screenshotBytes(page, ROOT)) > 20000);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -42,6 +52,7 @@ describe("pond in a real browser", () => {
     await openHarness(page, server.url);
     await mount(page, "pond", { src: "$photo:1", alt: "Fixture", ambient: false });
     await page.waitForTimeout(4000);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     const box = await page.locator(ROOT).boundingBox();
     assert.ok(box);
@@ -49,6 +60,7 @@ describe("pond in a real browser", () => {
     assert.ok((await framesDuring(page, 500)) > 0);
     // A stone's ring takes about 11 seconds to fall under the calm threshold with the spec's constants.
     await page.waitForTimeout(12000);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     assert.deepEqual(errors(), []);
     await page.close();
@@ -60,7 +72,7 @@ describe("pond in a real browser", () => {
     await mount(page, "pond", { src: "$photo:1", alt: "Fixture" });
     await page.waitForTimeout(1000);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(300);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     await page.close();
   });
@@ -70,8 +82,8 @@ describe("pond in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { reducedMotion: true });
     await mount(page, "pond", { src: "$photo:1", alt: "Fixture" });
-    await page.waitForTimeout(1000);
-    assert.equal(await state(page), "still");
+    await eventually(async () => (await state(page)) === "still", "it's still");
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 1000), 0);
     const withWater = await screenshotBytes(page, ROOT);
     await page.evaluate(() => {
@@ -113,8 +125,7 @@ describe("pond in a real browser", () => {
         handle.restoreContext();
       }, 100);
     });
-    await page.waitForTimeout(100);
-    await page.waitForTimeout(500);
+    await pause(page, 600);
     await page.evaluate(() => window.__anwyn.resetFrames());
     const box = await page.locator(ROOT).boundingBox();
     assert.ok(box);
@@ -129,8 +140,8 @@ describe("pond in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url);
     await mount(page, "pond", { children: "$text:2" });
-    await page.waitForTimeout(1000);
-    assert.equal(await state(page), "ready");
+    await eventually(async () => (await state(page)) === "ready", "it's ready");
+    await pause(page, 1000);
     await page.evaluate(() => {
       window.__anwyn.unmount();
     });

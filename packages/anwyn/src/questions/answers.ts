@@ -15,22 +15,22 @@ export const givenOf = (book: Book, id: string): Given => (Object.hasOwn(book, i
 const put = (book: Book, id: string, given: Given): Book => ({ ...book, [id]: given });
 
 /** Chooses one, or with `many` adds it or takes it away. */
-export function pick(book: Book, { id, many }: Question, value: string): Book {
+export function pick(book: Book, { id, multiple }: Question, value: string): Book {
   const given = givenOf(book, id);
-  if (!many) return put(book, id, { ...given, values: [value], own: false });
+  if (!multiple) return put(book, id, { ...given, values: [value], own: false });
   const values = given.values.includes(value) ? given.values.filter((v) => v !== value) : [...given.values, value];
   return put(book, id, { ...given, values });
 }
 
 /** Own words are chosen, or with `many` put aside. */
-export function pickOwn(book: Book, { id, many }: Question, own = true): Book {
+export function pickOwn(book: Book, { id, multiple }: Question, own = true): Book {
   const given = givenOf(book, id);
-  return put(book, id, { ...given, values: many ? given.values : [], own });
+  return put(book, id, { ...given, values: multiple ? given.values : [], own });
 }
 
 /** Writing chooses them. With `many`, an empty field is no answer. */
 export function write(book: Book, item: Question, words: string): Book {
-  const next = pickOwn(book, item, !item.many || words.trim() !== "");
+  const next = pickOwn(book, item, !item.multiple || words.trim() !== "");
   return put(next, item.id, { ...givenOf(next, item.id), words });
 }
 

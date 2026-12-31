@@ -12,28 +12,40 @@
   initial-value: 0px;
 }
 
-:where(.anwyn-gallery) {
-  --anwyn-gallery-colour: #262421;
-  --anwyn-gallery-ink: #fbfaf6;
-  --anwyn-gallery-quiet: #6a665e;
-  --anwyn-gallery-bed: rgb(38 36 33 / 0.065);
+@layer base {
+  :where(.anwyn-gallery) {
+    --anwyn-gallery-color: var(--anwyn-color, #171717);
+    --anwyn-gallery-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-gallery-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-gallery-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
 
-  @variant anwyn-dark {
-    --anwyn-gallery-colour: #eae7df;
-    --anwyn-gallery-ink: #1b1a17;
-    --anwyn-gallery-quiet: #a19d94;
-    --anwyn-gallery-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-gallery-color: var(--anwyn-color, #ededed);
+      --anwyn-gallery-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-gallery-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-gallery-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+    }
   }
 }
 @layer base {
   .anwyn-gallery {
     --anwyn-gallery-radius: 0.75em;
     min-width: 0;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
   .anwyn-gallery-chips {
     margin-bottom: 1.25em;
   }
+}
+
+/* Its photos are laid out in the width it is given. These two words, a wide space apart, ask a page for one. */
+.anwyn-gallery::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
 }
 
 .anwyn-gallery-chips {
@@ -101,17 +113,17 @@
   transition: color 160ms ease;
 }
 .anwyn-gallery-chips > button:hover {
-  color: var(--anwyn-gallery-colour);
+  color: var(--anwyn-gallery-color);
 }
 .anwyn-gallery-chips > button:focus-visible {
-  outline: 2px solid var(--anwyn-gallery-colour);
+  outline: 2px solid var(--anwyn-gallery-color);
   outline-offset: -4px;
 }
 .anwyn-gallery-chips > button[aria-checked="true"]:focus-visible {
   outline-color: var(--anwyn-gallery-ink);
 }
 .anwyn-gallery-chips:not([data-anwyn-placed]) > button[aria-checked="true"] {
-  background: var(--anwyn-gallery-colour);
+  background: var(--anwyn-gallery-fill, var(--anwyn-brand, var(--anwyn-gallery-color)));
   color: var(--anwyn-gallery-ink);
 }
 .anwyn-gallery-count {
@@ -124,7 +136,7 @@
   inset: 0 auto 0 0;
   display: none;
   width: max-content;
-  background: var(--anwyn-gallery-colour);
+  background: var(--anwyn-gallery-fill, var(--anwyn-brand, var(--anwyn-gallery-color)));
   color: var(--anwyn-gallery-ink);
   pointer-events: none;
   clip-path: inset(3px var(--anwyn-gallery-right) 3px var(--anwyn-gallery-left) round 100vmax);
@@ -168,10 +180,10 @@
   display: block;
   overflow: clip;
   overflow-clip-margin: 4px;
-  transition: height 560ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: height 560ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-gallery > .anwyn-gallery-wall[data-anwyn-placed] > .anwyn-gallery-tile {
-  --move: 560ms cubic-bezier(0.2, 0.9, 0.2, 1) var(--anwyn-gallery-wait, 0ms);
+  --move: 560ms cubic-bezier(0.4, 0, 0.1, 1) var(--anwyn-gallery-wait, 0ms);
   position: absolute;
   top: 0;
   inset-inline-start: 0;
@@ -234,7 +246,7 @@ button.anwyn-gallery-frame {
   -webkit-tap-highlight-color: transparent;
 }
 button.anwyn-gallery-frame:focus-visible {
-  outline: 2px solid var(--anwyn-gallery-colour);
+  outline: 2px solid var(--anwyn-gallery-color);
   outline-offset: 2px;
 }
 .anwyn-gallery-img {

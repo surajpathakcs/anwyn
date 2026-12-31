@@ -1,21 +1,30 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
-  --anwyn-choice-colour: #262421;
-  --anwyn-choice-ink: #fbfaf6;
-  --anwyn-choice-quiet: #6a665e;
-  --anwyn-choice-bed: rgb(38 36 33 / 0.065);
-  --anwyn-choice-edge: rgb(38 36 33 / 0.22);
-  --anwyn-choice-error: #a8452f;
-  --anwyn-choice-radius: 1em;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-choice-colour: #eae7df;
-    --anwyn-choice-ink: #1b1a17;
-    --anwyn-choice-quiet: #a19d94;
-    --anwyn-choice-bed: rgb(234 231 223 / 0.09);
-    --anwyn-choice-edge: rgb(234 231 223 / 0.26);
-    --anwyn-choice-error: #e08a72;
+@layer base {
+  :where(.anwyn-switch, .anwyn-checkbox, .anwyn-radio-cards) {
+    --anwyn-choice-color: var(--anwyn-color, #171717);
+    --anwyn-choice-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-choice-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-choice-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-choice-edge: color-mix(in srgb, var(--anwyn-choice-color) 55%, transparent);
+    --anwyn-choice-error: var(--anwyn-error, #a8452f);
+    --anwyn-choice-radius: var(--anwyn-radius, 1em);
+
+    @variant anwyn-dark {
+      --anwyn-choice-color: var(--anwyn-color, #ededed);
+      --anwyn-choice-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-choice-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-choice-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-choice-edge: color-mix(in srgb, var(--anwyn-choice-color) 55%, transparent);
+      --anwyn-choice-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -23,9 +32,9 @@
   .anwyn-checkbox,
   .anwyn-radio-cards {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.4;
-    color: var(--anwyn-choice-colour);
+    color: var(--anwyn-choice-color);
   }
   .anwyn-switch,
   .anwyn-checkbox {
@@ -107,7 +116,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--anwyn-choice-colour);
+  background: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
   clip-path: circle(0 at 0.8125em 50%);
   transition: clip-path 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
@@ -119,7 +128,7 @@
   inset-block: 0.1875em;
   inset-inline: 0.1875em 1.3125em;
   border-radius: 100vmax;
-  background: #fbfaf6;
+  background: #ffffff;
   box-shadow:
     0 0.06em 0.2em rgb(20 18 15 / 0.3),
     0 0 0 1px rgb(20 18 15 / 0.06);
@@ -164,7 +173,7 @@ input:checked ~ .anwyn-switch-face:active > .anwyn-switch-thumb {
   clip-path: circle(calc(var(--anwyn-switch-at) * 3em) at calc(1.9375em - var(--anwyn-switch-at) * 1.125em) 50%);
 }
 input:focus-visible ~ .anwyn-switch-face {
-  outline: 2px solid var(--anwyn-choice-colour);
+  outline: 2px solid var(--anwyn-choice-color);
   outline-offset: 2px;
 }
 
@@ -217,8 +226,8 @@ input:active ~ .anwyn-checkbox-box {
 }
 input:checked ~ .anwyn-checkbox-box,
 [data-anwyn-mixed] .anwyn-checkbox-box {
-  background: var(--anwyn-choice-colour);
-  box-shadow: inset 0 0 0 1px var(--anwyn-choice-colour);
+  background: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
+  box-shadow: inset 0 0 0 1px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
 }
 input:checked ~ .anwyn-checkbox-box > path,
 [data-anwyn-mixed] .anwyn-checkbox-box > path {
@@ -233,7 +242,7 @@ input:checked ~ .anwyn-checkbox-box > path,
   d: path("M5.5 10 L9 10 L14.5 10");
 }
 input:focus-visible ~ .anwyn-checkbox-box {
-  outline: 2px solid var(--anwyn-choice-colour);
+  outline: 2px solid var(--anwyn-choice-color);
   outline-offset: 2px;
 }
 
@@ -306,10 +315,10 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
 }
 /* Each card's own mark, for before the gliding one is there. */
 .anwyn-radio-card:has(> input:checked) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
 }
 .anwyn-radio-card > input:checked ~ .anwyn-radio-card-dot {
-  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
 }
 [data-anwyn-framed] > .anwyn-radio-card:has(> input:checked) {
   box-shadow: none;
@@ -318,7 +327,7 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
   box-shadow: inset 0 0 0 1px var(--anwyn-choice-edge);
 }
 .anwyn-radio-card:has(> input:focus-visible) {
-  outline: 2px solid var(--anwyn-choice-colour);
+  outline: 2px solid var(--anwyn-choice-color);
   outline-offset: 2px;
 }
 .anwyn-radio-card:has(> input[aria-invalid="true"], > input:user-invalid) {
@@ -335,7 +344,7 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
   width: var(--anwyn-choice-w);
   height: var(--anwyn-choice-h);
   border-radius: var(--anwyn-choice-radius);
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
   translate: var(--anwyn-choice-x) var(--anwyn-choice-y);
   pointer-events: none;
   transition:
@@ -346,13 +355,40 @@ input:user-invalid ~ :is(.anwyn-switch-face, .anwyn-checkbox-box) {
 /* It takes the direction of the grid, so the dot keeps to the same corner as the rings. */
 .anwyn-radio-cards-frame::after {
   content: "";
-  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-colour);
+  box-shadow: inset 0 0 0 0.375em var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
 }
 [data-anwyn-framed] > .anwyn-radio-cards-frame {
   display: block;
 }
 [data-anwyn-jumps] > .anwyn-radio-cards-frame {
   transition: none;
+}
+/* On its way to another card it's drawn as lines, and lies there as a frame again once it has arrived. */
+.anwyn-radio-cards-ink {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--anwyn-choice-fill, var(--anwyn-brand, var(--anwyn-choice-color)));
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+.anwyn-radio-cards-ink path {
+  /* All of it, and then a gap that's longer than it is. */
+  stroke-dasharray: 1 2;
+}
+.anwyn-radio-cards-ink circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-anwyn-draws] > .anwyn-radio-cards-ink {
+  display: block;
+}
+[data-anwyn-draws] > .anwyn-radio-cards-frame {
+  visibility: hidden;
 }
 
 @media (pointer: coarse) {

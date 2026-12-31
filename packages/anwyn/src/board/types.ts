@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 /** One column and what's in it. */
 export interface BoardColumn<T> {
@@ -26,7 +27,7 @@ export interface BoardMove {
 }
 
 /** What it says, for translating. Each one you leave out keeps its default. */
-export interface BoardWords {
+export interface BoardLabels {
   /** How a card is described to screen readers. Default "card". */
   card?: string;
   /** How to move a card, read with it. */
@@ -63,9 +64,9 @@ export interface BoardProps<T> extends Omit<ComponentPropsWithRef<"div">, "child
   /** The columns, in order, each with its cards. */
   columns: readonly BoardColumn<T>[];
   /** Called with the new columns when a card is moved. Leave `columns` as they were and the card goes home. */
-  onChange: (columns: BoardColumn<T>[], move: BoardMove) => void;
-  /** A stable key for a card, unique across the whole board. */
-  keyOf: (card: T) => string;
+  onColumnsChange: (columns: BoardColumn<T>[], move: BoardMove) => void;
+  /** A stable key for a card, unique across the whole board. Text or a number; it comes back as text. */
+  keyOf: (card: T) => Key;
   /** A card's name, for screen readers. */
   nameOf: (card: T) => string;
   /** Draws what's on a card. */
@@ -83,7 +84,7 @@ export interface BoardProps<T> extends Omit<ComponentPropsWithRef<"div">, "child
   onOpen?: (card: T) => void;
   /** Shown in a column with no cards. Default: `words.empty`. */
   empty?: ReactNode;
-  words?: BoardWords;
+  labels?: BoardLabels;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }

@@ -43,7 +43,7 @@ interface Shared extends Omit<ComponentPropsWithRef<"div">, "children" | "defaul
 
 export interface OneProps extends Shared {
   /** Lets several be on at once. Default false. */
-  many?: false;
+  multiple?: false;
   /** The chosen value, if you keep track of it yourself. "" is none. */
   value?: string;
   /** The value to start with. Default none. */
@@ -54,7 +54,7 @@ export interface OneProps extends Shared {
 
 export interface ManyProps extends Shared {
   /** Lets several be on at once. Default false. */
-  many: true;
+  multiple: true;
   /** The words it says by itself, if not the English. */
   labels?: Partial<ToggleGroupLabels>;
   /** The values that are on, if you keep track of them yourself. */

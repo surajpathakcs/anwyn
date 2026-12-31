@@ -1,22 +1,31 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-book) {
-  --anwyn-book-colour: #262421;
-  --anwyn-book-ink: #fbfaf6;
-  --anwyn-book-quiet: #6a665e;
-  --anwyn-book-bed: rgb(38 36 33 / 0.065);
-  --anwyn-book-deep: rgb(38 36 33 / 0.13);
-  --anwyn-book-error: #a8452f;
-  --anwyn-book-success: #3f6b4f;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-book {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-book-colour: #eae7df;
-    --anwyn-book-ink: #1b1a17;
-    --anwyn-book-quiet: #a19d94;
-    --anwyn-book-bed: rgb(234 231 223 / 0.09);
-    --anwyn-book-deep: rgb(234 231 223 / 0.17);
-    --anwyn-book-error: #e08a72;
-    --anwyn-book-success: #8fbf9c;
+@layer base {
+  :where(.anwyn-book) {
+    --anwyn-book-color: var(--anwyn-color, #171717);
+    --anwyn-book-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-book-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-book-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-book-deep: rgb(23 23 23 / 0.13);
+    --anwyn-book-error: var(--anwyn-error, #a8452f);
+    --anwyn-book-success: var(--anwyn-success, #3f6b4f);
+
+    @variant anwyn-dark {
+      --anwyn-book-color: var(--anwyn-color, #ededed);
+      --anwyn-book-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-book-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-book-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-book-deep: rgb(255 255 255 / 0.17);
+      --anwyn-book-error: var(--anwyn-error, #e08a72);
+      --anwyn-book-success: var(--anwyn-success, #8fbf9c);
+    }
   }
 }
 @layer base {
@@ -25,7 +34,7 @@
     width: 100%;
     min-width: 0;
     max-width: 24em;
-    color: var(--anwyn-book-colour);
+    color: var(--anwyn-book-color);
     line-height: 1.4;
     text-align: start;
   }
@@ -55,7 +64,7 @@
 }
 .anwyn-book :is(button, h3):focus-visible,
 .anwyn-book-zone:has(select:focus-visible) {
-  outline: 2px solid var(--anwyn-book-colour);
+  outline: 2px solid var(--anwyn-book-color);
   outline-offset: 2px;
 }
 /* We move the focus by script, which browsers may take for the keyboard. */
@@ -79,7 +88,7 @@
 .anwyn-book-body {
   overflow: clip;
   overflow-clip-margin: 0.375em;
-  transition: height 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: height 420ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-book-content {
   display: flow-root;
@@ -154,7 +163,7 @@
   display: grid;
   grid-template-rows: 1fr;
   transition:
-    grid-template-rows 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    grid-template-rows 420ms cubic-bezier(0.4, 0, 0.1, 1),
     opacity 280ms ease,
     visibility 0s;
 }
@@ -167,11 +176,12 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 420ms cubic-bezier(0.2, 0.9, 0.2, 1),
-    opacity 140ms ease,
+    grid-template-rows 420ms cubic-bezier(0.4, 0, 0.1, 1),
+    opacity 220ms ease,
     visibility 0s 420ms;
 }
-.anwyn-book-panel:not([data-anwyn-folded]) {
+/* Not on the way back from the summary: the card is as tall as that already, and would shrink before it grew. */
+.anwyn-book-panel:not([data-anwyn-folded], :has(~ form)) {
   @starting-style {
     grid-template-rows: 0fr;
     opacity: 0;
@@ -193,14 +203,14 @@
 }
 .anwyn-book-day[data-anwyn-free] {
   background: var(--anwyn-book-bed);
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
   font-weight: 500;
 }
 .anwyn-book-day[data-anwyn-free]:hover {
   background: var(--anwyn-book-deep);
 }
 .anwyn-book-day[data-anwyn-chosen] {
-  background: var(--anwyn-book-colour);
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-color)));
   color: var(--anwyn-book-ink);
 }
 /* Inside the day: a fold clips at its edges. */
@@ -250,7 +260,7 @@
 .anwyn-book-time {
   min-width: 0;
   min-height: 2.75em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-book-bed);
   font-variant-numeric: tabular-nums;
   transition:
@@ -278,7 +288,7 @@
   padding-inline: 1em;
   border-radius: 0.625em;
   background: var(--anwyn-book-bed);
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
 }
 .anwyn-book-note > button {
   margin-block-start: 0.5em;
@@ -289,7 +299,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 1.125em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-book-bed);
   font-variant-numeric: tabular-nums;
 }
@@ -331,7 +341,7 @@
   gap: 0.75em;
   min-width: 0;
   padding: 0.75em 0 0.1875em;
-  transition: opacity 280ms ease 120ms;
+  transition: opacity 280ms ease 200ms;
 
   @starting-style {
     opacity: 0;
@@ -339,8 +349,8 @@
 }
 .anwyn-book-confirm {
   min-height: 3em;
-  border-radius: 0.75em;
-  background: var(--anwyn-book-colour);
+  border-radius: var(--anwyn-radius, 0.75em);
+  background: var(--anwyn-book-fill, var(--anwyn-brand, var(--anwyn-book-color)));
   color: var(--anwyn-book-ink);
   font-weight: 500;
 }
@@ -365,7 +375,7 @@
   overflow-wrap: anywhere;
 }
 .anwyn-book-zone:hover {
-  color: var(--anwyn-book-colour);
+  color: var(--anwyn-book-color);
 }
 .anwyn-book-zone > select {
   position: absolute;

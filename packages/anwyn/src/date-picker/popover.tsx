@@ -12,6 +12,8 @@ interface PopoverProps {
   /** The button that opened it, which gets the focus back. */
   opener: RefObject<HTMLElement | null>;
   leaving: boolean;
+  /** The caret is in the field, and stays there. */
+  typing: boolean;
   /** Asked to close. `refocus` when the focus should go back to the button. */
   onClose: (refocus: boolean) => void;
   /** Called when it has finished leaving. */
@@ -39,7 +41,7 @@ function swallowClick(): void {
 }
 
 export function Popover(props: PopoverProps): ReactElement {
-  const { id, label, closeLabel, anchor, opener, leaving, onClose, onGone, children } = props;
+  const { id, label, closeLabel, anchor, opener, leaving, typing, onClose, onGone, children } = props;
   const ref = useRef<HTMLDivElement>(null);
   const close = useLatest(onClose);
   const gone = useLatest(onGone);
@@ -64,7 +66,7 @@ export function Popover(props: PopoverProps): ReactElement {
 
     const outside = (event: PointerEvent): void => {
       const { target, clientX: x, clientY: y } = event;
-      if (!(target instanceof Node) || opener.current?.contains(target)) return;
+      if (!(target instanceof Node) || opener.current?.contains(target) || field.contains(target)) return;
       // A press on the backdrop is reported as one on the popover itself.
       const box = el.getBoundingClientRect();
       const beside = target === el && (x < box.left || x > box.right || y < box.top || y > box.bottom);
@@ -73,11 +75,17 @@ export function Popover(props: PopoverProps): ReactElement {
       if (matchMedia(SHEET).matches) swallowClick();
       close.current(false);
     };
+    // The Tab key can walk out of the field and past the calendar.
+    const left = ({ target }: FocusEvent): void => {
+      if (target instanceof Node && !el.contains(target) && !field.contains(target)) close.current(false);
+    };
     document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", left);
     window.addEventListener("scroll", lay, true);
     window.addEventListener("resize", lay);
     return () => {
       document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", left);
       window.removeEventListener("scroll", lay, true);
       window.removeEventListener("resize", lay);
       if ("hidePopover" in el) el.hidePopover();
@@ -86,8 +94,9 @@ export function Popover(props: PopoverProps): ReactElement {
 
   // On opening, and on being opened again on its way out.
   useIsoLayoutEffect(() => {
-    if (!leaving) ref.current?.querySelector<HTMLElement>("[data-anwyn-roving]")?.focus({ preventScroll: true });
-  }, [leaving]);
+    if (!leaving && !typing)
+      ref.current?.querySelector<HTMLElement>("[data-anwyn-roving]")?.focus({ preventScroll: true });
+  }, [leaving, typing]);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;

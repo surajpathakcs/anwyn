@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-tour) {
-  --anwyn-tour-width: 20em;
-  --anwyn-tour-radius: 1em;
-  --anwyn-tour-paper: #fdfcfa;
-  --anwyn-tour-ink: #1f1e1b;
-  --anwyn-tour-quiet: #67635b;
-  --anwyn-tour-edge: rgb(31 30 27 / 0.12);
-  --anwyn-tour-shade: rgb(20 18 15 / 0.55);
-  /* A hairline round the opening, for pages too dark to show the dimness. */
-  --anwyn-tour-rim: transparent;
+@layer base {
+  :where(.anwyn-tour) {
+    --anwyn-tour-width: 20em;
+    --anwyn-tour-radius: var(--anwyn-radius, 1em);
+    --anwyn-tour-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-tour-ink: var(--anwyn-color, #1e1e1e);
+    --anwyn-tour-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-tour-edge: var(--anwyn-edge, rgb(31 30 27 / 0.12));
+    --anwyn-tour-shade: rgb(20 18 15 / 0.55);
+    /* A hairline round the opening, for pages too dark to show the dimness. */
+    --anwyn-tour-rim: transparent;
 
-  @variant anwyn-dark {
-    --anwyn-tour-paper: #232320;
-    --anwyn-tour-ink: #ecebe8;
-    --anwyn-tour-quiet: #a19e96;
-    --anwyn-tour-edge: rgb(255 255 255 / 0.12);
-    --anwyn-tour-shade: rgb(8 8 7 / 0.72);
-    --anwyn-tour-rim: rgb(255 255 255 / 0.22);
+    @variant anwyn-dark {
+      --anwyn-tour-paper: var(--anwyn-paper, #232320);
+      --anwyn-tour-ink: var(--anwyn-color, #ededed);
+      --anwyn-tour-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-tour-edge: var(--anwyn-edge, rgb(255 255 255 / 0.12));
+      --anwyn-tour-shade: rgb(8 8 7 / 0.72);
+      --anwyn-tour-rim: rgb(255 255 255 / 0.22);
+    }
   }
 }
 

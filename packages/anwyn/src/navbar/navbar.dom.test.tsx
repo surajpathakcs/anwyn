@@ -108,4 +108,30 @@ describe("Navbar", () => {
     assert.equal(document.documentElement.style.overflow, "");
     assert.ok(document.activeElement === toggle);
   });
+
+  it("makes every link from the one it's given, each with its own address", () => {
+    let pressed = 0;
+    const more: NavbarItem[] = [...items, { id: "find", label: "Find us", href: "#find" }];
+    render(
+      <Navbar
+        brand="Ashgrove"
+        items={more}
+        labels={labels}
+        render={<a href="#" rel="x" onClick={() => pressed++} />}
+      />,
+    );
+    const links = [...bar().querySelectorAll<HTMLAnchorElement>("a.anwyn-navbar-entry")];
+    assert.deepEqual(
+      links.map((link) => [link.getAttribute("href"), link.rel]),
+      [
+        ["#journal", "x"],
+        ["#find", "x"],
+      ],
+    );
+    assert.equal(links[0].getAttribute("aria-current"), "page");
+    fireEvent.click(links[1]);
+    assert.equal(pressed, 1);
+    cleanup();
+    assertClean();
+  });
 });

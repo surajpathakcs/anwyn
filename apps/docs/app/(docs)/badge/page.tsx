@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Badge } from "anwyn/badge";
-import "anwyn/badge.css";
 
 <h2>
   The Heather room <Badge tone="good" dot>Confirmed</Badge>
@@ -47,7 +46,7 @@ import "anwyn/badge.css";
       </p>
       <Code>{`<Badge tone="info" pulse>Here now</Badge>
 <Badge count={notes}>Notes</Badge>
-<Badge tone="bad" look="solid" count={3} />`}</Code>
+<Badge tone="bad" variant="solid" count={3} />`}</Code>
 
       <h3 className={h3}>A chip</h3>
       <p className={p}>
@@ -69,7 +68,7 @@ import "anwyn/badge.css";
             default: '"neutral"',
             children: "What kind of news it is.",
           },
-          { name: "look", type: '"soft" | "solid" | "outline"', default: '"soft"', children: "How loud it is." },
+          { name: "variant", type: '"soft" | "solid" | "outline"', default: '"soft"', children: "How loud it is." },
           { name: "dot", type: "boolean", default: "false", children: "A dot before the words." },
           { name: "pulse", type: "boolean", default: "false", children: "The dot breathes." },
           { name: "count", type: "number", optional: true, children: "A number after the words, or alone." },
@@ -94,10 +93,10 @@ import "anwyn/badge.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-badge-colour", light: "by tone", dark: "by tone", children: "Words and dot; solid ground." },
+          { name: "--anwyn-badge-color", light: "by tone", dark: "by tone", children: "Words and dot; solid ground." },
           { name: "--anwyn-badge-bed", light: "by tone", dark: "by tone", children: "The soft ground." },
           { name: "--anwyn-badge-line", light: "by tone", dark: "by tone", children: "The outline." },
-          { name: "--anwyn-badge-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on solid." },
+          { name: "--anwyn-badge-ink", light: "#ffffff", dark: "#171717", children: "Words on solid." },
           { name: "--anwyn-badge-max", light: "20em", dark: "20em", children: "The widest its words get, then “…”." },
         ]}
       />

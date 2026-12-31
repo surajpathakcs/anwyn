@@ -40,7 +40,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { MaskedField } from "anwyn/masked-field";
-import "anwyn/masked-field.css";
 
 <MaskedField label="Sort code" name="sort" mask="99-99-99" hint="Six digits" />`}</Code>
       <p className={p}>
@@ -150,10 +149,10 @@ import "anwyn/masked-field.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-masked-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-masked-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and guide." },
-          { name: "--anwyn-masked-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
-          { name: "--anwyn-masked-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },
+          { name: "--anwyn-masked-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-masked-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, hint and guide." },
+          { name: "--anwyn-masked-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
+          { name: "--anwyn-masked-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairline." },
           { name: "--anwyn-masked-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },
           { name: "--anwyn-masked-radius", light: "0.875em", dark: "0.875em", children: "The corners." },
         ]}

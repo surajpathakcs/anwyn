@@ -35,7 +35,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { ThemeSwitch } from "anwyn/theme-switch";
-import "anwyn/theme-switch.css";
 
 <ThemeSwitch
   dark={dark}

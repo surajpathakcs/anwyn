@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-embed, .anwyn-embed-cinema) {
-  /* Behind the picture until it's there. */
-  --anwyn-embed-ground: #dedad1;
-  --anwyn-embed-ink: #262421;
-  --anwyn-embed-ring: #262421;
-  --anwyn-embed-radius: 0.875rem;
-  /* Over the page while a film is open. */
-  --anwyn-embed-dark: rgb(13 12 11 / 0.94);
-  /* The title and the close button. */
-  --anwyn-embed-light: #fff;
+@layer base {
+  :where(.anwyn-embed, .anwyn-embed-cinema) {
+    /* Behind the picture until it's there. */
+    --anwyn-embed-ground: #dcdcdc;
+    --anwyn-embed-ink: var(--anwyn-color, #171717);
+    --anwyn-embed-ring: var(--anwyn-color, #171717);
+    --anwyn-embed-radius: var(--anwyn-radius, 0.875rem);
+    /* Over the page while a film is open. */
+    --anwyn-embed-dark: rgb(13 12 11 / 0.94);
+    /* The title and the close button. */
+    --anwyn-embed-light: #fff;
 
-  @variant anwyn-dark {
-    --anwyn-embed-ground: #2a2824;
-    --anwyn-embed-ink: #eae7df;
-    --anwyn-embed-ring: #eae7df;
+    @variant anwyn-dark {
+      --anwyn-embed-ground: #262626;
+      --anwyn-embed-ink: var(--anwyn-color, #ededed);
+      --anwyn-embed-ring: var(--anwyn-color, #ededed);
+    }
   }
 }
 @layer base {
@@ -27,6 +29,15 @@
 
 .anwyn-embed {
   box-sizing: border-box;
+}
+/* Nothing in it has a width of its own. These two words, a wide space apart, ask a page for one. */
+.anwyn-embed::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
 }
 
 /* At rest */
@@ -116,7 +127,7 @@
   scale: 0.96;
 }
 .anwyn-embed-length {
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 0.6em rgb(0 0 0 / 0.5);
@@ -221,7 +232,7 @@
   gap: 1rem;
   height: var(--head);
   color: var(--anwyn-embed-light);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   transition: opacity 260ms ease;
 }
 .anwyn-embed-head > p {

@@ -6,7 +6,7 @@ import { makeZone } from "./zone";
 
 const zone = makeZone("Asia/Kathmandu", 85.324);
 const NOON_UTC = Date.UTC(2026, 11, 21, 12, 0); // 17:45 in Kathmandu
-const fmt = makeFormats("en-GB", "h23");
+const fmt = makeFormats("en-GB", false);
 const time = (ms: number): string => clock(fmt.time, zone, ms);
 const moment: SundialMoment = {
   time: NOON_UTC,

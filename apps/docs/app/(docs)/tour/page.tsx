@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tour } from "anwyn/tour";
-import "anwyn/tour.css";
 
 const [open, setOpen] = useState(false);
 
@@ -93,10 +92,10 @@ const [open, setOpen] = useState(false);
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tour-paper", light: "#fdfcfa", dark: "#232320", children: "The card." },
-          { name: "--anwyn-tour-ink", light: "#1f1e1b", dark: "#ecebe8", children: "Words and the Next button." },
-          { name: "--anwyn-tour-quiet", light: "#67635b", dark: "#a19e96", children: "The step's text." },
-          { name: "--anwyn-tour-edge", light: "#1f1e1b at 12%", dark: "#fff at 12%", children: "Hairlines." },
+          { name: "--anwyn-tour-paper", light: "#ffffff", dark: "#232320", children: "The card." },
+          { name: "--anwyn-tour-ink", light: "#1e1e1e", dark: "#ededed", children: "Words and the Next button." },
+          { name: "--anwyn-tour-quiet", light: "#666666", dark: "#a1a1a1", children: "The step's text." },
+          { name: "--anwyn-tour-edge", light: "#1e1e1e at 12%", dark: "#fff at 12%", children: "Hairlines." },
           { name: "--anwyn-tour-shade", light: "#14120f at 55%", dark: "#14120f at 66%", children: "The dimness." },
           { name: "--anwyn-tour-width", light: "20em", dark: "20em", children: "The card's width." },
           { name: "--anwyn-tour-radius", light: "1em", dark: "1em", children: "The card's corners." },

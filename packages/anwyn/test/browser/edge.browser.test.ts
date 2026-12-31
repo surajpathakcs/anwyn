@@ -66,7 +66,7 @@ describe("edge in a real browser", () => {
     await mount(page, "edge", {});
     await eventually(async () => (await level(page)) > 0.9, "lit");
     await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(200);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 300), 0);
     await mount(page, "edge", { when: "once", pace: 4 });
     await eventually(async () => (await level(page)) > 0.9, "lit");

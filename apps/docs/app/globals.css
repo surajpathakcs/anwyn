@@ -1,13 +1,31 @@
 @import "tailwindcss";
 
+/* `dark:` follows the theme switch, and the system only until someone has pressed it. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Light and dark follow the system, unless a page sets data-theme on <html>, as the theme switch's does. */
 :root {
   color-scheme: light dark;
-  --background: light-dark(#fbfaf8, #0e0e0d);
-  --foreground: light-dark(#1a1a19, #ecebe8);
-  --muted: light-dark(#6b6a66, #9a9893);
-  --rule: light-dark(#e7e5e0, #262624);
-  --code: light-dark(#f1efeb, #1a1a18);
+  --background: light-dark(#ffffff, #0f0f0f);
+  --foreground: light-dark(#171717, #ededed);
+  --muted: light-dark(#666666, #a1a1a1);
+  --rule: light-dark(#e8e8e8, #2a2a2a);
+  /* Round anything that is a thing: panels, cards, fields, buttons. --rule only divides. */
+  --edge: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --code: light-dark(#f6f6f6, #191919);
+  /* What stands on the soft ground of --code: white by day, a step lighter than it by night. */
+  --raised: light-dark(#ffffff, #232323);
+  /* Moss: where you are, and nothing else. */
+  --accent: light-dark(#5d7050, #9db08e);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -16,12 +34,33 @@
   color-scheme: dark;
 }
 
+/* The docs by night: the page a little lighter than black, and what lies on it lighter still, so it's seen to lie on it.
+   The templates are sites of their own and keep the plain dark above. */
+:root:has([data-docs]) {
+  --background: light-dark(#ffffff, #131313);
+  --rule: light-dark(#e8e8e8, #2f2f2f);
+  --code: light-dark(#f6f6f6, #1b1b1b);
+  --raised: light-dark(#ffffff, #272727);
+}
+:root:has([data-docs]) :is(.panel, .live-card, .composed, .wall) {
+  --background: light-dark(#ffffff, #1e1e1e);
+  --rule: light-dark(#e8e8e8, #363636);
+  --code: light-dark(#f6f6f6, #282828);
+}
+/* Their pictures were taken on the plain dark, which this leaves out. */
+:root:has([data-docs]) .live-picture img[src*="dark"] {
+  mix-blend-mode: lighten;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
+  --color-edge: var(--edge);
   --color-code: var(--code);
+  --color-raised: var(--raised);
+  --color-accent: var(--accent);
   /* The names shadcn themes use, for the sections. */
   --color-muted-foreground: var(--muted);
   --color-border: var(--rule);
@@ -42,4 +81,203 @@ body {
 .anwyn-rl {
   --anwyn-rl-bg: var(--background);
   --anwyn-rl-font: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Two pictures of the same thing, of which the page's theme shows one. A hidden lazy picture is never fetched. */
+.dark-only {
+  display: none;
+}
+:root[data-theme="dark"] .dark-only {
+  display: block;
+}
+:root[data-theme="dark"] .light-only {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dark-only {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .light-only {
+    display: none;
+  }
+}
+
+.site-drawer::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-drawer {
+    transition:
+      translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+    translate: -100% 0;
+  }
+  .site-drawer[open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    .site-drawer[open] {
+      translate: -100% 0;
+    }
+  }
+}
+
+/* What takes the stage after another thing left it. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* The site on the home page: its buttons take the colour of its look. */
+.composed :is(.anwyn-button, .anwyn-form-button) {
+  --anwyn-button-color: var(--site-button);
+  --anwyn-form-color: var(--site-button);
+}
+
+/* The home page's colour strip: every hue, at the one lightness it uses. */
+.home-hue {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  cursor: pointer;
+  background: none;
+}
+.home-hue::-webkit-slider-runnable-track {
+  height: 1.25rem;
+  border-radius: 100vmax;
+  background: linear-gradient(to right in oklch longer hue, oklch(0.55 0.15 0), oklch(0.55 0.15 359));
+}
+.home-hue::-moz-range-track {
+  height: 1.25rem;
+  border-radius: 100vmax;
+  background: linear-gradient(to right in oklch longer hue, oklch(0.55 0.15 0), oklch(0.55 0.15 359));
+}
+.home-hue::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.375rem;
+  width: 0.75rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 100vmax;
+  background: #171717;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.home-hue::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 100vmax;
+  background: #171717;
+}
+
+/* Samples lie on the same soft ground as the demos, with nothing drawn round them. */
+main .anwyn-code {
+  --anwyn-code-ground: var(--code);
+  --anwyn-code-line: transparent;
+}
+
+/* Black from edge to edge, by day as well: where the page wants you to stop and look. Goes with data-theme="dark",
+   which the pieces inside follow. */
+.stage {
+  color-scheme: dark;
+  --background: #0d0d0d;
+  --foreground: #ededed;
+  --muted: #a1a1a1;
+  --rule: #2a2a2a;
+  --code: #191919;
+  --raised: #232323;
+  --accent: #9db08e;
+  background: var(--background);
+  color: var(--foreground);
+}
+.stage .anwyn-code {
+  --anwyn-code-ground: transparent;
+}
+
+/* A piece at work in its card. Its picture is there first, and goes when the piece is ready. */
+/* What a component stands in, here and on its page. Its utilities can still change it. */
+@layer components {
+  .panel,
+  .live-card {
+    border: 1px solid var(--edge);
+    border-radius: 1.25rem;
+    background-color: var(--background);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 14px 32px -22px rgb(0 0 0 / 0.16);
+  }
+}
+.live-card {
+  position: relative;
+  overflow: clip;
+  height: 100%;
+}
+.live-picture {
+  display: grid;
+  height: 100%;
+  align-items: center;
+  transition: opacity 250ms ease;
+}
+.live-card[data-ready] .live-picture {
+  opacity: 0;
+}
+.live-stand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.live-card[data-ready] .live-stand {
+  opacity: 1;
+}
+.live-card[data-tall] .live-stand {
+  top: 1rem;
+  translate: -50% 0;
+  transform-origin: top;
+}
+.live-card[data-tall]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: linear-gradient(transparent, var(--background));
+  pointer-events: none;
+}
+/* A playground brings only its piece, not the settings under it. */
+.live-stand > section > :not(:first-child) {
+  display: none;
+}
+.live-stand > * {
+  margin-block: 0 !important;
+}
+/* The card is the panel, so a demo's own is left out. */
+.live-stand > :is(.panel, .border) {
+  padding: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* Settings and second tries, which only the piece's own page has room for. */
+.live-stand [data-page-only] {
+  display: none;
+}
+/* Too wide to be read whole: it starts at the card's corner and runs out past its far side. */
+.live-card[data-wide] .live-stand {
+  top: 0;
+  left: 0;
+  translate: none;
+  transform-origin: top left;
 }

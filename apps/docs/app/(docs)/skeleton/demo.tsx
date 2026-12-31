@@ -51,7 +51,7 @@ const example: Guest = {
 
 function GuestCard({ guest }: { guest: Guest }) {
   return (
-    <article className="overflow-hidden rounded-3xl border border-rule bg-background">
+    <article className="overflow-hidden rounded-3xl border border-edge bg-background">
       <div className="relative aspect-[16/9]">
         <Image
           src={`/samples/${guest.photo}`}

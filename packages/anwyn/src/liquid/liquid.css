@@ -17,12 +17,25 @@
 }
 
 .anwyn-liquid {
-  container-type: inline-size;
   isolation: isolate;
   flex-direction: column;
   box-sizing: border-box;
   overflow: clip;
   touch-action: pan-y;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-liquid::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-liquid-room {
+  flex: none;
+  align-self: stretch;
+  container-type: inline-size;
 }
 .anwyn-liquid > canvas,
 .anwyn-liquid-image {
@@ -52,7 +65,7 @@
 .anwyn-liquid[data-liquid] > canvas {
   visibility: visible;
 }
-.anwyn-liquid[data-liquid] > .anwyn-liquid-words {
+.anwyn-liquid[data-liquid] .anwyn-liquid-words {
   color: transparent;
 }
 .anwyn-liquid-words ::selection {
@@ -70,7 +83,7 @@
   .anwyn-liquid > canvas {
     display: none;
   }
-  .anwyn-liquid[data-liquid] > .anwyn-liquid-words {
+  .anwyn-liquid[data-liquid] .anwyn-liquid-words {
     color: CanvasText;
   }
 }

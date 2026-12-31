@@ -13,7 +13,7 @@
   border: 0;
   border-radius: var(--anwyn-field-radius);
   background: none;
-  color: var(--anwyn-field-colour);
+  color: var(--anwyn-field-color);
   font: inherit;
   cursor: pointer;
   user-select: none;

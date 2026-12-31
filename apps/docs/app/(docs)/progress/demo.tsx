@@ -6,7 +6,7 @@ import "anwyn/progress.css";
 
 const button = "min-h-11 rounded-full px-5 text-sm font-medium disabled:opacity-40";
 const solid = `${button} bg-foreground text-background`;
-const soft = `${button} border border-rule`;
+const soft = `${button} border border-edge`;
 
 /** How long each photo takes on the island's connection, in milliseconds. */
 const WAITS = [500, 1300, 350, 300, 1800, 600, 400, 2200, 500, 900, 300, 1100];
@@ -29,7 +29,7 @@ export function SendDemo() {
     setSent(0);
   };
   return (
-    <div className="mt-12 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-12 panel p-7 sm:p-9">
       <Progress
         label="Sending photos home"
         value={sent === null ? 0 : sent === 0 ? undefined : (sent / WAITS.length) * 100}
@@ -66,8 +66,8 @@ const steps = [
 export function BookingDemo() {
   const [current, setCurrent] = useState(1);
   return (
-    <div className="mt-6 rounded-3xl bg-code p-7 sm:p-9">
-      <Steps steps={steps} current={current} onStepSelect={setCurrent} />
+    <div className="mt-6 panel p-7 sm:p-9">
+      <Steps steps={steps} current={current} onStepPress={setCurrent} />
       <div className="mt-8 flex justify-between gap-2">
         <button type="button" className={soft} onClick={() => setCurrent(current - 1)} disabled={current === 0}>
           Back

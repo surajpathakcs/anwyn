@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ElementType, type KeyboardEvent, type ReactElement } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import { Linked, type LinkWith } from "../internal/linked";
 import { focusable } from "./focusable";
 import type { NavbarItem } from "./types";
 import { useMark } from "./use-mark";
@@ -9,7 +10,7 @@ import { useSheet } from "./use-sheet";
 interface BarProps {
   items: readonly NavbarItem[];
   label: string;
-  Link: ElementType;
+  link: LinkWith;
   id: string;
 }
 
@@ -17,7 +18,7 @@ const entryOf = (target: EventTarget): HTMLElement | null =>
   (target as Element).closest<HTMLElement>(".anwyn-navbar-entry");
 
 /** The wide form: a row of links, and one sheet for every panel. */
-export function Bar({ items, label, Link, id }: BarProps): ReactElement {
+export function Bar({ items, label, link, id }: BarProps): ReactElement {
   const nav = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const sheet = useSheet(nav);
@@ -113,6 +114,7 @@ export function Bar({ items, label, Link, id }: BarProps): ReactElement {
       }}
     >
       <ul
+        role="list"
         ref={list}
         className="anwyn-navbar-list"
         onPointerOver={(event) => {
@@ -149,7 +151,8 @@ export function Bar({ items, label, Link, id }: BarProps): ReactElement {
                 </svg>
               </button>
             ) : item.href !== undefined ? (
-              <Link
+              <Linked
+                with={link}
                 className="anwyn-navbar-entry"
                 href={item.href}
                 data-anwyn-item={item.id}
@@ -157,7 +160,7 @@ export function Bar({ items, label, Link, id }: BarProps): ReactElement {
                 onClick={() => set(null)}
               >
                 {item.label}
-              </Link>
+              </Linked>
             ) : (
               <button
                 type="button"

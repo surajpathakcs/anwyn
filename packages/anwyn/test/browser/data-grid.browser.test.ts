@@ -201,7 +201,7 @@ describe("data grid in a real browser", () => {
     assert.equal(await picked(page), 6);
     await cell(page, 1, 1).tap();
     await cell(page, 1, 1).tap();
-    assert.equal(await mode(), "decimal");
+    assert.equal(await mode(), "numeric", "keys with a minus among them");
     await page.keyboard.type("1");
     await page.keyboard.press("Enter");
     assert.equal(await acts(page), "Room 1.m0=201");

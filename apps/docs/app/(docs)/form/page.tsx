@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Form, FormButton } from "anwyn/form";
-import "anwyn/form.css";
 
 <Form
   onSubmit={async (data) => {
@@ -121,13 +120,13 @@ import "anwyn/form.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-form-colour", light: "#262421", dark: "#eae7df", children: "Words and the button." },
-          { name: "--anwyn-form-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
-          { name: "--anwyn-form-quiet", light: "#6a665e", dark: "#a19d94", children: "The step count." },
+          { name: "--anwyn-form-color", light: "#171717", dark: "#ededed", children: "Words and the button." },
+          { name: "--anwyn-form-ink", light: "#ffffff", dark: "#171717", children: "Words on the button." },
+          { name: "--anwyn-form-quiet", light: "#666666", dark: "#a1a1a1", children: "The step count." },
           {
             name: "--anwyn-form-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "The Back button and the step line.",
           },
           { name: "--anwyn-form-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },

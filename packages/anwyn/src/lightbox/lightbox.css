@@ -1,23 +1,24 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-lightbox, .anwyn-lightbox-viewer) {
-  --anwyn-lightbox-colour: #262421;
-  --anwyn-lightbox-quiet: #6a665e;
-  --anwyn-lightbox-paper: rgb(246 244 239 / 0.97);
-  --anwyn-lightbox-bed: rgb(38 36 33 / 0.065);
-  --anwyn-lightbox-gap: 0.5em;
-  --anwyn-lightbox-radius: 0.625em;
+@layer base {
+  :where(.anwyn-lightbox, .anwyn-lightbox-viewer) {
+    --anwyn-lightbox-color: var(--anwyn-color, #171717);
+    --anwyn-lightbox-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-lightbox-paper: rgb(246 244 239 / 0.97);
+    --anwyn-lightbox-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-lightbox-gap: 0.5em;
+    --anwyn-lightbox-radius: 0.625em;
 
-  @variant anwyn-dark {
-    --anwyn-lightbox-colour: #eae7df;
-    --anwyn-lightbox-quiet: #a19d94;
-    --anwyn-lightbox-paper: rgb(17 16 14 / 0.97);
-    --anwyn-lightbox-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-lightbox-color: var(--anwyn-color, #ededed);
+      --anwyn-lightbox-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-lightbox-paper: rgb(17 16 14 / 0.97);
+      --anwyn-lightbox-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+    }
   }
 }
 @layer base {
   .anwyn-lightbox:not([data-anwyn-own]) {
-    container-type: inline-size;
     min-width: 0;
     width: 100%;
   }
@@ -26,6 +27,19 @@
     flex-direction: column;
     gap: var(--anwyn-lightbox-gap);
   }
+}
+
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-lightbox:not([data-anwyn-own])::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-lightbox-in {
+  container-type: inline-size;
 }
 
 /* Your own layout: the slots that mark your thumbnails take no part in it. */
@@ -68,7 +82,7 @@
   filter: brightness(1.07);
 }
 .anwyn-lightbox-thumb:focus-visible {
-  outline: 2px solid var(--anwyn-lightbox-colour);
+  outline: 2px solid var(--anwyn-lightbox-color);
   outline-offset: 2px;
 }
 .anwyn-lightbox [data-anwyn-pointed]:focus-visible {
@@ -104,8 +118,8 @@
   border: 0;
   outline: none;
   background: none;
-  color: var(--anwyn-lightbox-colour);
-  font-size: 0.9375rem;
+  color: var(--anwyn-lightbox-color);
+  font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   text-align: start;
   overscroll-behavior: contain;
 }
@@ -221,7 +235,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-lightbox-viewer > button:focus-visible {
-  outline: 2px solid var(--anwyn-lightbox-colour);
+  outline: 2px solid var(--anwyn-lightbox-color);
   outline-offset: 2px;
 }
 .anwyn-lightbox-viewer > button[aria-disabled="true"] {

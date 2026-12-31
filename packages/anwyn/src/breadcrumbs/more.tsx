@@ -1,7 +1,10 @@
 // The dots, and the small menu of the crumbs they hold.
 import { useEffect, useRef, useState, type ElementType, type KeyboardEvent, type ReactElement } from "react";
+import { useClickType } from "../internal/click-type";
 import { useHighlight } from "../internal/highlight";
+import { Linked, type LinkWith } from "../internal/linked";
 import type { Theme } from "../internal/media";
+import { watchPlace } from "../internal/moved";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { moveTo } from "../internal/tab-keys";
 import { find, isTyping, type } from "../internal/typeahead";
@@ -16,15 +19,16 @@ interface MoreProps {
   items: readonly BreadcrumbsItem[];
   id: string;
   label: string;
-  as: ElementType;
+  link: LinkWith;
   theme: Theme;
 }
 
-export function More({ items, id, label, as: Link, theme }: MoreProps): ReactElement {
+export function More({ items, id, label, link, theme }: MoreProps): ReactElement {
   const dots = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const press = useRef<{ x: number; y: number } | null>(null);
   const typed = useRef({ text: "", time: 0 });
+  const click = useClickType();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const shown = open && items.length > 0;
@@ -64,7 +68,8 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
   }, [shown, active, id]);
 
   useEffect(() => {
-    if (!shown) return;
+    if (!shown || !dots.current) return;
+    const hasMoved = watchPlace(dots.current);
     const inside = (event: Event): boolean => event.target instanceof Node && !!menu.current?.contains(event.target);
     const leave = (): void => {
       if (menu.current?.contains(document.activeElement)) dots.current?.focus({ preventScroll: true });
@@ -79,8 +84,9 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
       if (!from || Math.hypot(event.clientX - from.x, event.clientY - from.y) < DRAG || !inside(event)) return;
       if (event.target instanceof Element) event.target.closest<HTMLElement>('[role="menuitem"]')?.click();
     };
-    const onScroll = (event: Event): void => {
-      if (!inside(event)) leave();
+    // Only when the dots moved: something elsewhere may scroll too.
+    const onScroll = (): void => {
+      if (hasMoved()) leave();
     };
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("pointerup", onUp);
@@ -128,6 +134,7 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         aria-expanded={shown}
         aria-controls={shown ? id : undefined}
         onPointerDown={(event) => {
+          click.onPointerDown(event);
           if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
           // Keeps the focus where the menu puts it.
           event.preventDefault();
@@ -137,8 +144,7 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         }}
         onClick={(event) => {
           // A mouse was answered on the way down. A click with no count is the keyboard's.
-          const native = event.nativeEvent as Partial<PointerEvent>;
-          if (native.pointerType === "mouse" && event.detail > 0) return;
+          if (click.typeOf(event) === "mouse" && event.detail > 0) return;
           if (shown) close();
           else show(event.detail === 0 ? 0 : null);
         }}
@@ -167,10 +173,11 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         <span className="anwyn-crumbs-mark" aria-hidden="true" />
         {items.map((item, i) => {
           const still = item.href === undefined && !item.onSelect;
-          const Row = still ? "span" : item.href === undefined ? "button" : Link;
+          const Row = (still ? "span" : item.href === undefined ? "button" : Linked) as ElementType;
           return (
             <Row
               key={i}
+              {...(Row === Linked ? { with: link } : null)}
               id={`${id}-${i}`}
               role="menuitem"
               tabIndex={-1}

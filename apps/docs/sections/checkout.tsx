@@ -233,7 +233,7 @@ function Purchase({ again, onAgain }: { again: boolean; onAgain: () => void }) {
                 {/* There while it's asked again too, or the focus would have nowhere to be. */}
                 {unsure ? (
                   <Button
-                    tone="plain"
+                    variant="plain"
                     className="mt-2 w-full aria-disabled:opacity-50"
                     status={leaving === "asking" ? "busy" : "idle"}
                     aria-disabled={status === "sending" || leaving === "asking"}
@@ -283,7 +283,7 @@ function Details({ errors }: { errors: Errors }) {
             {customer?.name}
             <span className="block text-muted-foreground">{customer?.address}</span>
           </p>
-          <Button tone="soft" className="text-sm" onClick={() => setChanging(true)}>
+          <Button variant="soft" className="text-sm" onClick={() => setChanging(true)}>
             Change
           </Button>
         </div>
@@ -397,7 +397,7 @@ function Receipt({ number, to, way, total, onAgain }: ReceiptProps) {
       <div className="mt-6 border-t border-border pt-4">
         <Facts facts={{ Order: number, Paid: write(total), Delivery: way, To: to }} />
       </div>
-      <Button tone="soft" className="mt-6" onClick={onAgain}>
+      <Button variant="soft" className="mt-6" onClick={onAgain}>
         Buy another
       </Button>
     </>

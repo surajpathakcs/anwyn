@@ -1,13 +1,13 @@
 /* Blueprint drawings: a spec-sheet language for the docs. Light and dark follow the page. */
 .blueprint {
-  --blueprint-paper: light-dark(#f6f4ee, #171715);
-  --blueprint-line: light-dark(#5f5c55, #b4b0a7);
-  --blueprint-ink: light-dark(#9a968d, #625f58);
-  --blueprint-faint: light-dark(#d9d5cb, #2c2b28);
-  --blueprint-label: light-dark(#6b675f, #8f8b83);
+  --blueprint-paper: var(--code);
+  --blueprint-line: light-dark(#5c5c5c, #b3b3b3);
+  --blueprint-ink: light-dark(#969696, #606060);
+  --blueprint-faint: light-dark(#d8d8d8, #323232);
+  --blueprint-label: light-dark(#666666, #a1a1a1);
   --blueprint-accent: light-dark(#6d8fb3, #8eabc9);
   --blueprint-accent-soft: light-dark(rgb(109 143 179 / 0.12), rgb(142 171 201 / 0.14));
-  --blueprint-handle: light-dark(#ffffff, #171715);
+  --blueprint-handle: light-dark(#ffffff, #171717);
   display: block;
   width: 100%;
   height: auto;
@@ -16,14 +16,14 @@
 
 .blueprint-frame {
   aspect-ratio: 320 / 200;
-  border-radius: 0.6rem;
-  background: light-dark(#f6f4ee, #171715);
+  border-radius: 1rem;
+  background: var(--code);
   overflow: hidden;
 }
 .blueprint-frame-page {
   max-width: 36rem;
   margin-inline: auto;
-  border: 1px solid var(--color-rule, #e7e5e0);
+  border: 0;
 }
 
 .blueprint :is(.bp-obj, .bp-key, .bp-keydash, .bp-dim, .bp-con, .bp-pad, .bp-grid) {

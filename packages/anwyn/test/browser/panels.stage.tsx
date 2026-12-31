@@ -16,6 +16,6 @@ const items = ["One", "Two", "Three", "Four", "Five"].map((title, i) => ({
 }));
 
 /** Five photos, each with a link in its words. */
-export function Stage({ openOn }: { openOn?: "point" | "press" }): ReactElement {
+export function Stage({ openOn }: { openOn?: "hover" | "press" }): ReactElement {
   return <Panels label="Rooms" items={items} openOn={openOn} />;
 }

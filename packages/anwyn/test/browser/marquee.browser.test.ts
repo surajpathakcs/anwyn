@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const offset = (page: Page): Promise<number> =>
@@ -36,8 +36,7 @@ describe("marquee in a real browser", () => {
     const page = await open();
     const errors = watchErrors(page);
     const first = await offset(page);
-    await page.waitForTimeout(300);
-    assert.notEqual(await offset(page), first);
+    await eventually(async () => (await offset(page)) !== first, "it goes");
     const at = await middle(page);
     await page.mouse.move(at.x, at.y, { steps: 4 });
     await untilAsleep(page);

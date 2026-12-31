@@ -1,26 +1,28 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-links) {
-  /* Undyed linen, and the light that runs along it. */
-  --anwyn-links-thread: #9b8c71;
-  --anwyn-links-twist: #c9bb9f;
-  --anwyn-links-light: #c4841d;
-  --anwyn-links-failed: #a9563e;
-  --anwyn-links-width: 2.5px;
-  --anwyn-links-tag: #fffefb;
-  --anwyn-links-tag-colour: #5c574e;
-  --anwyn-links-tag-line: rgb(38 36 33 / 0.12);
-  --anwyn-links-shade: rgb(60 48 30 / 0.07);
+@layer base {
+  :where(.anwyn-links) {
+    /* Undyed linen, and the light that runs along it. */
+    --anwyn-links-thread: #9b8c71;
+    --anwyn-links-twist: #c9bb9f;
+    --anwyn-links-light: #c4841d;
+    --anwyn-links-failed: var(--anwyn-error, #a9563e);
+    --anwyn-links-width: 2.5px;
+    --anwyn-links-tag: #fffefb;
+    --anwyn-links-tag-color: #5c574e;
+    --anwyn-links-tag-line: var(--anwyn-edge, rgb(23 23 23 / 0.12));
+    --anwyn-links-shade: rgb(60 48 30 / 0.07);
 
-  @variant anwyn-dark {
-    --anwyn-links-thread: #6f6656;
-    --anwyn-links-twist: #a89c85;
-    --anwyn-links-light: #f3cd85;
-    --anwyn-links-failed: #cf8168;
-    --anwyn-links-tag: #2a2926;
-    --anwyn-links-tag-colour: #c9c4b8;
-    --anwyn-links-tag-line: rgb(234 231 223 / 0.14);
-    --anwyn-links-shade: rgb(0 0 0 / 0.3);
+    @variant anwyn-dark {
+      --anwyn-links-thread: #6f6656;
+      --anwyn-links-twist: #a89c85;
+      --anwyn-links-light: #f3cd85;
+      --anwyn-links-failed: var(--anwyn-error, #cf8168);
+      --anwyn-links-tag: #262626;
+      --anwyn-links-tag-color: #c9c4b8;
+      --anwyn-links-tag-line: var(--anwyn-edge, rgb(255 255 255 / 0.14));
+      --anwyn-links-shade: rgb(0 0 0 / 0.3);
+    }
   }
 }
 @layer base {
@@ -142,10 +144,10 @@
   max-width: 11rem;
   padding: 0.2em 0.7em;
   border: 1px solid var(--anwyn-links-tag-line);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-links-tag);
-  color: var(--anwyn-links-tag-colour);
-  font-size: 0.75rem;
+  color: var(--anwyn-links-tag-color);
+  font-size: calc(var(--anwyn-size, 1rem) * 0.75);
   line-height: 1.4;
   text-align: center;
   opacity: 0;

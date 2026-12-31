@@ -7,28 +7,30 @@
   initial-value: 0;
 }
 
-:where(.anwyn-rating) {
-  --anwyn-rating-colour: #262421;
-  --anwyn-rating-quiet: #6a665e;
-  --anwyn-rating-edge: #8c867b;
-  --anwyn-rating-fill: #b07a2c;
-  --anwyn-rating-error: #a8452f;
-  --anwyn-rating-size: 1.75em;
+@layer base {
+  :where(.anwyn-rating) {
+    --anwyn-rating-color: var(--anwyn-color, #171717);
+    --anwyn-rating-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-rating-edge: #878787;
+    --anwyn-rating-fill: #b07a2c;
+    --anwyn-rating-error: var(--anwyn-error, #a8452f);
+    --anwyn-rating-size: 1.75em;
 
-  @variant anwyn-dark {
-    --anwyn-rating-colour: #eae7df;
-    --anwyn-rating-quiet: #a19d94;
-    --anwyn-rating-edge: #7f7a70;
-    --anwyn-rating-fill: #d9ab62;
-    --anwyn-rating-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-rating-color: var(--anwyn-color, #ededed);
+      --anwyn-rating-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-rating-edge: #7a7a7a;
+      --anwyn-rating-fill: #d9ab62;
+      --anwyn-rating-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
   .anwyn-rating {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.4;
-    color: var(--anwyn-rating-colour);
+    color: var(--anwyn-rating-color);
   }
   /* It sits in a line of words. */
   .anwyn-rating[data-anwyn-shown] {
@@ -151,7 +153,7 @@
 }
 .anwyn-rating-star:has(> input:focus-visible) {
   border-radius: 0.5em;
-  outline: 2px solid var(--anwyn-rating-colour);
+  outline: 2px solid var(--anwyn-rating-color);
   outline-offset: 1px;
 }
 

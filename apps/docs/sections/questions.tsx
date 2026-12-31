@@ -1,9 +1,14 @@
 import { Accordion } from "anwyn/accordion";
 import "anwyn/accordion.css";
 
-const email = "help@example.com";
+const ourEmail = "help@example.com";
 
-const questions = [
+export interface Question {
+  id: string;
+  title: string;
+  content: string;
+}
+const ours: Question[] = [
   {
     id: "late",
     title: "What if a client still doesn’t pay?",
@@ -32,7 +37,7 @@ const questions = [
 ];
 
 /** Common questions, with a person to ask if yours isn't there. */
-export function Questions() {
+export function Questions({ questions = ours, email = ourEmail }: { questions?: Question[]; email?: string }) {
   return (
     <section className="bg-background px-5 py-20 text-foreground sm:px-8 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
@@ -51,7 +56,7 @@ export function Questions() {
             and a person will answer.
           </p>
         </div>
-        <Accordion items={questions} defaultValue={["late"]} className="text-lg" />
+        <Accordion items={questions} defaultValue={questions.slice(0, 1).map(({ id }) => id)} className="text-lg" />
       </div>
     </section>
   );

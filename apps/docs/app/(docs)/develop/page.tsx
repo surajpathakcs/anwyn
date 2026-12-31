@@ -74,12 +74,10 @@ export default function DevelopPage() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="develop" />
-      <Code>{`import "anwyn/develop.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Develop } from "anwyn/develop";
+      <Code>{`import { Develop } from "anwyn/develop";
 import "anwyn/develop.css";
 
 export default function Table() {

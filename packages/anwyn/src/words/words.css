@@ -4,23 +4,25 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-words) {
-  /* The station board. */
-  --anwyn-words-flap: #2c2a27;
-  --anwyn-words-letter: #f4efe4;
-  --anwyn-words-board: #171614;
-  /* The marker: a rust red pen, and a yellow one that goes over the words. */
-  --anwyn-words-pen: #b9502f;
-  --anwyn-words-highlighter: #ffdf6e;
-  --anwyn-words-sand: #c2a068;
-  --anwyn-words-caret: #b9502f;
-  @variant anwyn-dark {
-    --anwyn-words-flap: #34312d;
-    --anwyn-words-board: #050505;
-    --anwyn-words-pen: #e07f58;
-    --anwyn-words-highlighter: #8a6f1f;
-    --anwyn-words-sand: #d8b981;
-    --anwyn-words-caret: #e07f58;
+@layer base {
+  :where(.anwyn-words) {
+    /* The station board. */
+    --anwyn-words-flap: #2c2a27;
+    --anwyn-words-letter: #f4efe4;
+    --anwyn-words-board: #171614;
+    /* The marker: a rust red pen, and a yellow one that goes over the words. */
+    --anwyn-words-pen: #b9502f;
+    --anwyn-words-highlighter: #ffdf6e;
+    --anwyn-words-sand: #c2a068;
+    --anwyn-words-caret: #b9502f;
+    @variant anwyn-dark {
+      --anwyn-words-flap: #34312d;
+      --anwyn-words-board: #050505;
+      --anwyn-words-pen: #e07f58;
+      --anwyn-words-highlighter: #8a6f1f;
+      --anwyn-words-sand: #d8b981;
+      --anwyn-words-caret: #e07f58;
+    }
   }
 }
 
@@ -279,7 +281,7 @@
   position: absolute;
   inset-block: 0.2em 0.14em;
   width: max(2px, 0.045em);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-words-caret);
 }
 .anwyn-words-caret {

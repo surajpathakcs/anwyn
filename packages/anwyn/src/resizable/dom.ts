@@ -76,7 +76,7 @@ export function say(
     now,
     min: limits[edge].folds ? 0 : Math.min(now, Math.round(pull(sizes, limits, edge, -100, false)[edge])),
     max: Math.max(now, Math.round(pull(sizes, limits, edge, 100, false)[edge])),
-    text: sizes[edge] === 0 ? labels.folded(label) : labels.size(label, now),
+    text: sizes[edge] === 0 ? labels.collapsed(label) : labels.size(label, now),
   };
 }
 

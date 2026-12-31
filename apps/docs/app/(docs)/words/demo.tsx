@@ -107,7 +107,7 @@ export function WordsStatus() {
       <button
         type="button"
         onClick={() => setAt((at + 1) % states.length)}
-        className="min-h-11 rounded-full border border-rule px-5 text-sm"
+        className="min-h-11 rounded-full border border-edge px-5 text-sm"
       >
         Next state
       </button>

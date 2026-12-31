@@ -12,7 +12,7 @@ export function Edge({
   children,
   kind = "glint",
   when = "always",
-  colour,
+  color,
   width = 2,
   pace = 1,
   theme = "auto",
@@ -35,7 +35,7 @@ export function Edge({
   const own: Record<string, string> = {
     "--anwyn-edge-width": `${String(Math.max(1, Math.round(number(width, 2))))}px`,
   };
-  if (colour) own["--anwyn-edge-light"] = colour;
+  if (color) own["--anwyn-edge-light"] = color;
   return (
     <div
       {...rest}

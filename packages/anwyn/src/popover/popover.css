@@ -1,16 +1,18 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-popover-shell, .anwyn-popover) {
-  --anwyn-popover-colour: #262421;
-  --anwyn-popover-paper: #fdfcfa;
-  --anwyn-popover-edge: rgb(38 36 33 / 0.09);
-  --anwyn-popover-width: 24rem;
-  --anwyn-popover-ring: var(--anwyn-popover-colour);
+@layer base {
+  :where(.anwyn-popover-shell, .anwyn-popover) {
+    --anwyn-popover-color: var(--anwyn-color, #171717);
+    --anwyn-popover-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-popover-edge: var(--anwyn-edge, rgb(23 23 23 / 0.09));
+    --anwyn-popover-width: 24rem;
+    --anwyn-popover-ring: var(--anwyn-popover-color);
 
-  @variant anwyn-dark {
-    --anwyn-popover-colour: #eae7df;
-    --anwyn-popover-paper: #2a2926;
-    --anwyn-popover-edge: rgb(234 231 223 / 0.13);
+    @variant anwyn-dark {
+      --anwyn-popover-color: var(--anwyn-color, #ededed);
+      --anwyn-popover-paper: var(--anwyn-paper, #262626);
+      --anwyn-popover-edge: var(--anwyn-edge, rgb(255 255 255 / 0.13));
+    }
   }
 }
 @layer base {
@@ -18,10 +20,10 @@
     max-width: var(--anwyn-popover-width);
     padding: 1em;
     border: 0;
-    border-radius: 1em;
+    border-radius: var(--anwyn-radius, 1em);
     background: var(--anwyn-popover-paper);
-    color: var(--anwyn-popover-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-popover-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     font-weight: 400;
     line-height: 1.5;
     box-shadow:
@@ -126,7 +128,7 @@
   height: 8px;
   margin: -0.5px 0 0 -8px;
   overflow: visible;
-  fill: var(--anwyn-popover-arrow-colour, var(--anwyn-popover-paper));
+  fill: var(--anwyn-popover-arrow-color, var(--anwyn-popover-paper));
   filter: drop-shadow(0 1px 0 var(--anwyn-popover-edge));
   pointer-events: none;
 }

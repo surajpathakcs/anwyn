@@ -55,7 +55,7 @@ export default function Page() {
 import "anwyn/embed.css";
 
 <Embed src="https://youtu.be/aqz-KE-bpKQ" title="Big Buck Bunny" poster="/bunny.jpg" />
-<Embed src="https://vimeo.com/76979871" title="A short film" poster="/film.jpg" open="inline" />`}</Code>
+<Embed src="https://vimeo.com/76979871" title="A short film" poster="/film.jpg" opens="inline" />`}</Code>
 
       <h2 className={h2}>Props</h2>
       <PropsTable
@@ -76,7 +76,7 @@ import "anwyn/embed.css";
             children: "The shape of its place. A YouTube Short is 9 / 16.",
           },
           {
-            name: "open",
+            name: "opens",
             type: '"grow" | "inline"',
             default: '"grow"',
             children: "Opens into the middle of the screen, or plays where it is.",
@@ -103,9 +103,9 @@ import "anwyn/embed.css";
       <VarsTable
         rows={[
           { name: "--anwyn-embed-radius", light: "0.875rem", dark: "0.875rem", children: "Its corners." },
-          { name: "--anwyn-embed-ground", light: "#dedad1", dark: "#2a2824", children: "Until the picture is there." },
-          { name: "--anwyn-embed-ink", light: "#262421", dark: "#eae7df", children: "The plain link's words." },
-          { name: "--anwyn-embed-ring", light: "#262421", dark: "#eae7df", children: "The picture's focus ring." },
+          { name: "--anwyn-embed-ground", light: "#dcdcdc", dark: "#262626", children: "Until the picture is there." },
+          { name: "--anwyn-embed-ink", light: "#171717", dark: "#ededed", children: "The plain link's words." },
+          { name: "--anwyn-embed-ring", light: "#171717", dark: "#ededed", children: "The picture's focus ring." },
           { name: "--anwyn-embed-dark", light: "#0d0c0b at 94%", dark: "#0d0c0b at 94%", children: "Over the page." },
           { name: "--anwyn-embed-light", light: "#ffffff", dark: "#ffffff", children: "The title and close button." },
         ]}

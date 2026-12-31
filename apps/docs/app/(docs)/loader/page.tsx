@@ -28,7 +28,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Loader } from "anwyn/loader";
-import "anwyn/loader.css";
 
 {busy ? (
   <Loader kind="leaf" label="Looking for free nights"
@@ -69,12 +68,12 @@ import "anwyn/loader.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-loader-colour",
+            name: "--anwyn-loader-color",
             light: "currentColor",
             dark: "currentColor",
             children: "The mark. A leaf is green.",
           },
-          { name: "--anwyn-loader-muted", light: "#67635a", dark: "#a7a296", children: "The words." },
+          { name: "--anwyn-loader-muted", light: "#666666", dark: "#a1a1a1", children: "The words." },
           { name: "--anwyn-loader-size", light: "32px", dark: "32px", children: "As the size prop." },
           { name: "--anwyn-loader-time", light: "1.4s", dark: "1.4s", children: "One round. A leaf takes 1.8s." },
         ]}

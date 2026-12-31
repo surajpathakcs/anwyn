@@ -1,32 +1,44 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-carousel) {
-  --anwyn-carousel-colour: #262421;
-  --anwyn-carousel-bed: rgb(38 36 33 / 0.065);
-  --anwyn-carousel-size: min(78%, 28rem);
-  --anwyn-carousel-gap: 1rem;
-  --anwyn-carousel-fade: 1.5rem;
-  --dir: 1;
+@layer base {
+  :where(.anwyn-carousel) {
+    --anwyn-carousel-color: var(--anwyn-color, #171717);
+    --anwyn-carousel-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-carousel-size: min(78%, 28rem);
+    --anwyn-carousel-gap: 1rem;
+    --anwyn-carousel-fade: 1.5rem;
+    --dir: 1;
 
-  @variant anwyn-dark {
-    --anwyn-carousel-colour: #eae7df;
-    --anwyn-carousel-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      --anwyn-carousel-color: var(--anwyn-color, #ededed);
+      --anwyn-carousel-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+    }
   }
-}
-:where(.anwyn-carousel:dir(rtl)) {
-  --dir: -1;
+  :where(.anwyn-carousel:dir(rtl)) {
+    --dir: -1;
+  }
 }
 @layer base {
   .anwyn-carousel {
     margin: 0;
-    color: var(--anwyn-carousel-colour);
+    color: var(--anwyn-carousel-color);
   }
 }
 
 .anwyn-carousel {
   min-width: 0;
 }
+/* Its row is far wider than a page, so the row asks for no width. These two words, a wide space apart, ask instead. */
+.anwyn-carousel::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
 .anwyn-carousel-rail {
+  contain: inline-size;
   display: flex;
   align-items: flex-start;
   gap: var(--anwyn-carousel-gap);
@@ -47,7 +59,7 @@
 }
 .anwyn-carousel:has(> .anwyn-carousel-rail:focus-visible:not([data-anwyn-pointed])) {
   border-radius: 0.5em;
-  outline: 2px solid var(--anwyn-carousel-colour);
+  outline: 2px solid var(--anwyn-carousel-color);
   outline-offset: 4px;
 }
 /* A slide at the middle never reaches the ends, so only its neighbours fade. */
@@ -153,13 +165,13 @@
 .anwyn-carousel-mark {
   width: calc(max(24px, 1.5em) + var(--on) * 0.875em);
   height: max(24px, 1.5em);
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
 }
 .anwyn-carousel-mark::before {
   content: "";
   width: calc(0.375em + var(--on) * 0.875em);
   height: 0.375em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: currentColor;
   opacity: calc(0.22 + var(--on) * 0.78);
 }
@@ -200,7 +212,7 @@
 }
 .anwyn-carousel-mark:focus-visible,
 .anwyn-carousel-arrow:focus-visible {
-  outline: 2px solid var(--anwyn-carousel-colour);
+  outline: 2px solid var(--anwyn-carousel-color);
   outline-offset: 2px;
 }
 

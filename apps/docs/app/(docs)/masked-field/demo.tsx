@@ -14,10 +14,7 @@ export function MaskedFieldDemo() {
   const [reference, setReference] = useState("");
   const [error, setError] = useState<string | null>(null);
   return (
-    <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-4 rounded-3xl border p-5 sm:p-7"
-      onSubmit={(event) => event.preventDefault()}
-    >
+    <form className="mx-auto mt-12 panel grid max-w-md gap-4 p-5 sm:p-7" onSubmit={(event) => event.preventDefault()}>
       <p className="text-foreground text-xl font-medium text-balance">Your stay, and the deposit</p>
       <MaskedField
         label="Booking reference"

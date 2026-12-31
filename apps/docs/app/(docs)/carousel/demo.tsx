@@ -49,7 +49,7 @@ const walks = [
 
 export function WalksDemo() {
   return (
-    <div className="mt-6 rounded-3xl bg-code p-6 sm:p-8">
+    <div className="mt-6 panel p-6 sm:p-8">
       <p className="mb-2 text-lg">Walks from the house</p>
       <Carousel label="Walks" align="start" size="11rem" gap="0.75rem">
         {walks.map(({ name, detail }) => (

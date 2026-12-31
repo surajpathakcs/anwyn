@@ -1,17 +1,19 @@
-:where(.anwyn-compare) {
-  --anwyn-compare-line: #fffdf8;
-  --anwyn-compare-glass: rgb(255 253 248 / 0.74);
-  --anwyn-compare-ink: #262421;
-  --anwyn-compare-label: #fbfaf6;
-  --anwyn-compare-label-bed: rgb(28 27 24 / 0.66);
-  --anwyn-compare-ring: currentColor;
+@layer base {
+  :where(.anwyn-compare) {
+    --anwyn-compare-line: #fffdf8;
+    --anwyn-compare-glass: rgb(255 253 248 / 0.74);
+    --anwyn-compare-ink: #262421;
+    --anwyn-compare-label: #fbfaf6;
+    --anwyn-compare-label-bed: rgb(28 27 24 / 0.66);
+    --anwyn-compare-ring: currentColor;
+  }
 }
 @layer base {
   .anwyn-compare {
     position: relative;
     display: grid;
     margin: 0;
-    border-radius: 0.875em;
+    border-radius: var(--anwyn-radius, 0.875em);
     background: rgb(128 125 118 / 0.12);
   }
 }
@@ -23,6 +25,16 @@
   cursor: ew-resize;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
+}
+/* Nothing in it has a width of its own. These two words, a wide space apart, ask a page for one. */
+.anwyn-compare::before {
+  content: ". .";
+  display: block;
+  grid-area: 1 / 1;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
 }
 .anwyn-compare[data-anwyn-held] {
   user-select: none;

@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Booking } from "anwyn/booking";
-import "anwyn/booking.css";
 
 <Booking
   title="Introductory call"
@@ -92,11 +91,11 @@ import "anwyn/booking.css";
       </p>
       <VarsTable
         rows={[
-          { name: "--anwyn-book-colour", light: "#262421", dark: "#eae7df", children: "Words and the chosen day." },
-          { name: "--anwyn-book-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on it." },
-          { name: "--anwyn-book-quiet", light: "#6a665e", dark: "#a19d94", children: "Quiet words." },
-          { name: "--anwyn-book-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Under free days." },
-          { name: "--anwyn-book-deep", light: "#262421 at 13%", dark: "#eae7df at 17%", children: "Under the mouse." },
+          { name: "--anwyn-book-color", light: "#171717", dark: "#ededed", children: "Words and the chosen day." },
+          { name: "--anwyn-book-ink", light: "#ffffff", dark: "#171717", children: "Words on it." },
+          { name: "--anwyn-book-quiet", light: "#666666", dark: "#a1a1a1", children: "Quiet words." },
+          { name: "--anwyn-book-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Under free days." },
+          { name: "--anwyn-book-deep", light: "#171717 at 13%", dark: "#ededed at 17%", children: "Under the mouse." },
           { name: "--anwyn-book-error", light: "#a8452f", dark: "#e08a72", children: "A time that has gone." },
           { name: "--anwyn-book-success", light: "#3f6b4f", dark: "#8fbf9c", children: "Booked." },
         ]}

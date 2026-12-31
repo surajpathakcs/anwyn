@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-navbar) {
-  --anwyn-navbar-colour: #262421;
-  --anwyn-navbar-ink: #fbfaf6;
-  --anwyn-navbar-quiet: #6a665e;
-  --anwyn-navbar-bed: rgb(38 36 33 / 0.065);
-  --anwyn-navbar-line: rgb(38 36 33 / 0.1);
-  --anwyn-navbar-ground: #fbfaf6;
-  --anwyn-navbar-frost: rgb(251 250 246 / 0.76);
-  --anwyn-navbar-sheet: #fefdfa;
+@layer base {
+  :where(.anwyn-navbar) {
+    --anwyn-navbar-color: var(--anwyn-color, #171717);
+    --anwyn-navbar-ink: #ffffff;
+    --anwyn-navbar-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-navbar-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-navbar-line: var(--anwyn-edge, rgb(23 23 23 / 0.1));
+    --anwyn-navbar-ground: var(--anwyn-paper, #ffffff);
+    --anwyn-navbar-frost: color-mix(in srgb, var(--anwyn-navbar-ground) 76%, transparent);
+    --anwyn-navbar-sheet: var(--anwyn-paper, #ffffff);
 
-  @variant anwyn-dark {
-    --anwyn-navbar-colour: #eae7df;
-    --anwyn-navbar-ink: #1b1a17;
-    --anwyn-navbar-quiet: #a19d94;
-    --anwyn-navbar-bed: rgb(234 231 223 / 0.09);
-    --anwyn-navbar-line: rgb(234 231 223 / 0.12);
-    --anwyn-navbar-ground: #1b1a17;
-    --anwyn-navbar-frost: rgb(27 26 23 / 0.76);
-    --anwyn-navbar-sheet: #25241f;
+    @variant anwyn-dark {
+      --anwyn-navbar-color: var(--anwyn-color, #ededed);
+      --anwyn-navbar-ink: #171717;
+      --anwyn-navbar-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-navbar-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-navbar-line: var(--anwyn-edge, rgb(255 255 255 / 0.12));
+      --anwyn-navbar-ground: var(--anwyn-paper, #171717);
+      --anwyn-navbar-frost: color-mix(in srgb, var(--anwyn-navbar-ground) 76%, transparent);
+      --anwyn-navbar-sheet: var(--anwyn-paper, #242424);
+    }
   }
 }
 @layer base {
@@ -26,8 +28,8 @@
     position: relative;
     z-index: 20;
     margin: 0;
-    color: var(--anwyn-navbar-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-navbar-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
   .anwyn-navbar[data-anwyn-sticky] {
     position: sticky;
@@ -42,7 +44,6 @@
   pointer-events: none;
 }
 .anwyn-navbar {
-  container: anwyn-navbar / inline-size;
   transition: translate 360ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 .anwyn-navbar[data-anwyn-hidden]:not([data-anwyn-menu], :has([aria-expanded="true"], :focus-visible)) {
@@ -50,6 +51,19 @@
   transition-duration: 220ms;
 }
 /* The frost is a layer of its own, so it doesn't trap what's positioned inside the bar. */
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-navbar::after {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-navbar-in {
+  container: anwyn-navbar / inline-size;
+}
+
 .anwyn-navbar::before {
   content: "";
   position: absolute;
@@ -129,10 +143,10 @@
   transition: color 160ms ease;
 }
 .anwyn-navbar-entry:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"]) {
-  color: var(--anwyn-navbar-colour);
+  color: var(--anwyn-navbar-color);
 }
 .anwyn-navbar :is(a, button):focus-visible {
-  outline: 2px solid var(--anwyn-navbar-colour);
+  outline: 2px solid var(--anwyn-navbar-color);
   outline-offset: -2px;
 }
 .anwyn-navbar[data-anwyn-pointed] :is(a, button):focus {
@@ -380,11 +394,11 @@
 .anwyn-navbar-fold {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: grid-template-rows 270ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 [aria-expanded="true"] + .anwyn-navbar-fold {
   grid-template-rows: 1fr;
-  transition-duration: 420ms;
+  transition-duration: 360ms;
 }
 .anwyn-navbar-fold > div {
   min-height: 0;
@@ -450,6 +464,6 @@
   }
   .anwyn-navbar-panel {
     border: 1px solid CanvasText;
-    border-radius: 1.25em;
+    border-radius: var(--anwyn-radius, 1.25em);
   }
 }

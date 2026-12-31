@@ -46,7 +46,6 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <p className={p}>It fills the box it&apos;s in, so give that a height.</p>
       <Code>{`import { Resizable, ResizablePanel } from "anwyn/resizable";
-import "anwyn/resizable.css";
 
 <div style={{ height: 480 }}>
   <Resizable remember="letters">
@@ -93,7 +92,7 @@ import "anwyn/resizable.css";
             optional: true,
             children: "Called with every size in percent once an edge comes to rest. 0 is folded away.",
           },
-          { name: "labels", type: "{ edge, size, folded }", optional: true, children: "What the edges say." },
+          { name: "labels", type: "{ edge, size, collapsed }", optional: true, children: "What the edges say." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
       />
@@ -132,14 +131,14 @@ import "anwyn/resizable.css";
         rows={[
           {
             name: "--anwyn-resize-line",
-            light: "#262421 at 14%",
-            dark: "#eae7df at 16%",
+            light: "#171717 at 14%",
+            dark: "#ededed at 16%",
             children: "The hairline.",
           },
           {
-            name: "--anwyn-resize-colour",
-            light: "#262421",
-            dark: "#eae7df",
+            name: "--anwyn-resize-color",
+            light: "#171717",
+            dark: "#ededed",
             children: "The handle, and the edge that's held.",
           },
         ]}

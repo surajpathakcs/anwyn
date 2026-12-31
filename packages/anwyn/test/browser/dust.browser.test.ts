@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { engine, framesDuring, launch, mount, openHarness, screenshotBytes, untilAsleep, watchErrors } from "./helpers";
+import {
+  engine,
+  eventually,
+  framesDuring,
+  launch,
+  mount,
+  openHarness,
+  screenshotBytes,
+  untilAsleep,
+  watchErrors,
+} from "./helpers";
 import { startServer } from "./server";
 
 describe("dust in a real browser", () => {
@@ -29,13 +39,15 @@ describe("dust in a real browser", () => {
   }
   const stateOf = (page: Awaited<ReturnType<typeof open>>["page"]) =>
     page.locator(root).getAttribute("data-anwyn-state");
+  const ready = async (page: Awaited<ReturnType<typeof open>>["page"]): Promise<void> => {
+    await eventually(async () => (await stateOf(page)) === "ready", "it's ready");
+    await untilAsleep(page);
+  };
 
   it("gathers in, then sleeps; a pointer gust wakes it and it sleeps again", async () => {
     const { page, errors } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(500);
-    await untilAsleep(page);
-    assert.equal(await stateOf(page), "ready");
+    await ready(page);
     assert.ok((await screenshotBytes(page, root)) > 6_000);
     assert.equal(await framesDuring(page, 500), 0);
     const box = await page.locator(root).boundingBox();
@@ -54,14 +66,12 @@ describe("dust in a real browser", () => {
   it("scatters on click and gathers back", async () => {
     const { page, errors } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(500);
-    await untilAsleep(page);
+    await ready(page);
     const box = await page.locator(root).boundingBox();
     assert.ok(box);
     await page.evaluate(() => window.__anwyn.resetFrames());
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(300);
-    assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
+    await eventually(async () => (await page.evaluate(() => window.__anwyn.frames())) > 0, "it moves");
     await page.mouse.move(box.x - 40, box.y - 40);
     await untilAsleep(page);
     assert.equal(await framesDuring(page, 500), 0);
@@ -72,21 +82,18 @@ describe("dust in a real browser", () => {
   it("scatters from the keyboard", async () => {
     const { page } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(500);
-    await untilAsleep(page);
+    await ready(page);
     await page.keyboard.press("Tab");
     await page.evaluate(() => window.__anwyn.resetFrames());
     await page.keyboard.press("Enter");
-    await page.waitForTimeout(300);
-    assert.ok((await page.evaluate(() => window.__anwyn.frames())) > 0);
+    await eventually(async () => (await page.evaluate(() => window.__anwyn.frames())) > 0, "it moves");
     await page.close();
   });
 
   it("with reduced motion shows the still mosaic and runs nothing", async () => {
     const { page, errors } = await open({ reducedMotion: true });
     await mount(page, "dust");
-    await page.waitForTimeout(1500);
-    assert.equal(await stateOf(page), "still");
+    await eventually(async () => (await stateOf(page)) === "still", "it's still");
     assert.equal(await page.locator(`${root} button`).count(), 0);
     assert.equal(await framesDuring(page, 1000), 0);
     assert.ok((await screenshotBytes(page, root)) > 6_000);
@@ -105,8 +112,7 @@ describe("dust in a real browser", () => {
       if (m.type() === "error" && !own) errors.push(m.text());
     });
     await mount(page, "dust", { src: `${other.url}/fixture.svg`, alt: "Fixture", loading: "eager" });
-    await page.waitForTimeout(1500);
-    assert.equal(await stateOf(page), "fallback");
+    await eventually(async () => (await stateOf(page)) === "fallback", "it falls back");
     assert.equal(await page.locator(`${root} button`).count(), 0);
     assert.equal(await page.locator(`${root} img`).evaluate((el) => getComputedStyle(el).opacity), "1");
     assert.equal(warnings.length, 1);
@@ -117,8 +123,7 @@ describe("dust in a real browser", () => {
   it("runs nothing after unmount", async () => {
     const { page } = await open();
     await mount(page, "dust");
-    await page.waitForTimeout(500);
-    await untilAsleep(page);
+    await ready(page);
     await page.evaluate(() => {
       window.__anwyn.unmount();
     });

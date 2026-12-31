@@ -1,23 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-toaster) {
-  --anwyn-toast-width: 23rem;
-  --anwyn-toast-edge: 1.25rem;
-  --anwyn-toast-radius: 1.25rem;
-  --anwyn-toast-paper: #fdfcfa;
-  --anwyn-toast-ink: #1f1e1b;
-  --anwyn-toast-quiet: #67635b;
-  --anwyn-toast-line: rgb(31 30 27 / 0.1);
-  --anwyn-toast-done: #2f7a50;
-  --anwyn-toast-failed: #b5402f;
+@layer base {
+  :where(.anwyn-toaster) {
+    --anwyn-toast-width: 23rem;
+    --anwyn-toast-edge: 1.25rem;
+    --anwyn-toast-radius: calc(var(--anwyn-radius, 0.625rem) * 2);
+    --anwyn-toast-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-toast-ink: var(--anwyn-color, #1e1e1e);
+    --anwyn-toast-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-toast-line: var(--anwyn-edge, rgb(31 30 27 / 0.1));
+    --anwyn-toast-done: var(--anwyn-success, #2f7a50);
+    --anwyn-toast-failed: var(--anwyn-error, #b5402f);
 
-  @variant anwyn-dark {
-    --anwyn-toast-paper: #232321;
-    --anwyn-toast-ink: #ecebe8;
-    --anwyn-toast-quiet: #a7a49c;
-    --anwyn-toast-line: rgb(255 255 255 / 0.11);
-    --anwyn-toast-done: #7cc99a;
-    --anwyn-toast-failed: #f0917f;
+    @variant anwyn-dark {
+      --anwyn-toast-paper: var(--anwyn-paper, #232321);
+      --anwyn-toast-ink: var(--anwyn-color, #ededed);
+      --anwyn-toast-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-toast-line: var(--anwyn-edge, rgb(255 255 255 / 0.11));
+      --anwyn-toast-done: var(--anwyn-success, #7cc99a);
+      --anwyn-toast-failed: var(--anwyn-error, #f0917f);
+    }
   }
 }
 
@@ -37,7 +39,7 @@
   overflow: visible;
   background: none;
   color: var(--anwyn-toast-ink);
-  font-size: 0.9375rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   text-align: start;
   /* A dialog on its way out takes no presses, and its messages still should. */
   pointer-events: auto;
@@ -181,7 +183,7 @@
   position: relative;
   flex: none;
   padding: 0.375rem 0.875rem;
-  border-radius: 1rem;
+  border-radius: var(--anwyn-radius, 1rem);
   background: var(--anwyn-toast-line);
   font-weight: 500 !important;
   transition: background-color 160ms ease;

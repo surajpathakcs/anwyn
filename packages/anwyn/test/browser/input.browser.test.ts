@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("input in a real browser", () => {
@@ -35,7 +35,7 @@ describe("input in a real browser", () => {
       .first()
       .evaluate((el: HTMLElement) => parseFloat(el.style.getPropertyValue("--anwyn-input-x")));
     assert.ok(Math.abs(x - 40) < 1.5, `outline from ${x}`);
-    await page.waitForTimeout(400);
+    await pause(page, 400);
     const aside = await label.boundingBox();
     assert.ok(resting && aside && aside.y < resting.y && Math.abs(aside.height / resting.height - 0.75) < 0.01);
 
@@ -43,8 +43,7 @@ describe("input in a real browser", () => {
     await page.keyboard.press("Tab");
     const error = page.getByText("An address has an @ in it.");
     await error.waitFor({ state: "visible" });
-    await page.waitForTimeout(400);
-    assert.ok(((await error.boundingBox())?.height ?? 0) > 16);
+    await eventually(async () => ((await error.boundingBox())?.height ?? 0) > 16, "it has its height");
     assert.deepEqual(errors(), []);
     await page.close();
   });
@@ -98,7 +97,7 @@ describe("input in a real browser", () => {
     await code.click();
     await page.keyboard.press("ControlOrMeta+v");
     assert.equal(await code.inputValue(), "482913");
-    await page.waitForTimeout(700);
+    await pause(page, 700);
     assert.equal(
       await page
         .locator(".anwyn-input-cells")

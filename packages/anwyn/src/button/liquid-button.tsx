@@ -5,9 +5,11 @@ import { useMergedRefs } from "../internal/ref";
 import { Disc } from "./arrow";
 import { createDrop } from "./drop";
 import { Shell } from "./shell";
-import type { Action, LiquidButtonProps } from "./types";
+import type { Action, LiquidButtonProps, WithRender } from "./types";
 
 /** Its arrow draws away in a drop, on a neck that thins and snaps, and flows back when you leave. */
+export function LiquidButton(props: WithRender<LiquidButtonProps>): ReactElement;
+export function LiquidButton(props: LiquidButtonProps): ReactElement;
 export function LiquidButton({ children, icon, ref, className, ...rest }: LiquidButtonProps): ReactElement {
   const root = useRef<HTMLElement>(null);
   const merged = useMergedRefs<HTMLElement>(root, ref);

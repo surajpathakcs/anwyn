@@ -76,6 +76,26 @@ describe("Chat", () => {
     assert.equal(frames.pending(), 0);
   });
 
+  it("keeps the dots until there is a word to show, and again after a retry", () => {
+    resetStubs();
+    const view = render(<Chat label="Desk" messages={[{ id: "1", from: "them", content: "", status: "waiting" }]} />);
+    const show = (content: string, status?: "waiting" | "streaming"): void => {
+      view.rerender(<Chat label="Desk" messages={[{ id: "1", from: "them", content, ...(status && { status }) }]} />);
+    };
+    const dots = (): Element | null => view.container.querySelector(".anwyn-chat-dots");
+    const first = dots();
+    assert.ok(first);
+    show("Do", "streaming");
+    assert.ok(dots() === first, "the same dots, so that they don't start over");
+    setMedia("(prefers-reduced-motion: reduce)", true);
+    show("Dogs are ", "streaming");
+    assert.equal(dots(), null);
+    show("Dogs are ", "waiting");
+    assert.ok(dots());
+    show("");
+    assert.equal(dots(), null);
+  });
+
   it("offers to try a failed message again", () => {
     const tried: string[] = [];
     const view = render(

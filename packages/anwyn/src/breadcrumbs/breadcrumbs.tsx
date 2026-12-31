@@ -2,6 +2,7 @@ import { Fragment, useRef, type ReactElement, type ReactNode } from "react";
 import { cx } from "../internal/cx";
 import { warnOnce } from "../internal/dev";
 import { useDomId } from "../internal/dom-id";
+import { Linked } from "../internal/linked";
 import { LABELS } from "./labels";
 import { More } from "./more";
 import { structured as listOf } from "./structured";
@@ -22,7 +23,8 @@ export function Breadcrumbs({
   items,
   label = "Breadcrumbs",
   separator = chevron,
-  as: Link = "a",
+  as = "a",
+  render,
   structured = false,
   base,
   labels,
@@ -30,6 +32,7 @@ export function Breadcrumbs({
   className,
   ...rest
 }: BreadcrumbsProps): ReactElement {
+  const link = render ?? as;
   const id = useDomId("anwyn-crumbs");
   const list = useRef<HTMLOListElement>(null);
   // A number, so that a label can't pass for two.
@@ -57,9 +60,9 @@ export function Breadcrumbs({
     const shared = { className: "anwyn-crumbs-crumb", "aria-current": last ? ("page" as const) : undefined };
     if (item.href !== undefined)
       return (
-        <Link {...shared} href={item.href} onClick={item.onSelect && (() => item.onSelect?.())}>
+        <Linked {...shared} with={link} href={item.href} onClick={item.onSelect && (() => item.onSelect?.())}>
           {inside(item)}
-        </Link>
+        </Linked>
       );
     if (item.onSelect)
       return (
@@ -97,7 +100,7 @@ export function Breadcrumbs({
                     items={items.slice(1, folded + 1)}
                     id={`${id}-menu`}
                     label={said.more(folded)}
-                    as={Link}
+                    link={link}
                     theme={theme}
                   />
                   {between}

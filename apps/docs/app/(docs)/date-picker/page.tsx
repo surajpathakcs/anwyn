@@ -14,7 +14,7 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
-import { CalendarDemo, FerryDemo, StayDemo } from "./demo";
+import { CalendarDemo, FerryDemo, RulesDemo, StayDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "date-picker") ?? pieces[0];
 export const metadata: Metadata = { title: piece.name, description: piece.blurb };
@@ -35,9 +35,13 @@ export default function Page() {
         calendar opens under it, or from the bottom of a phone.
       </p>
       <p className={p}>
-        Months slide the way you go, by the arrows, by dragging or by the keys. A range is one band that stretches to
-        where you point, and choosing an earlier day turns it round. Press the month&apos;s name to jump to another
-        month or year.
+        Months slide the way you go, by the arrows, with a finger or by the keys. Press the month&apos;s name to jump to
+        another month or year.
+      </p>
+      <p className={p}>
+        In a range, the first press is the first day and the next is the last. Between them the band only shows where
+        you point. An earlier day becomes the new first day, and a press on a finished range starts another. A range can
+        be any length unless you set a limit.
       </p>
       <p className={p}>
         Days are plain strings like <C>2027-05-13</C>, never <C>Date</C>, so a time zone can&apos;t move them. In a
@@ -53,21 +57,33 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DatePicker } from "anwyn/date-picker";
-import "anwyn/date-picker.css";
 
 <DatePicker label="Ferry from Mallaig" name="ferry" min="2027-04-01" />`}</Code>
       <FerryDemo />
 
-      <h3 className={h3}>A range, with prices and taken nights</h3>
+      <h3 className={h3}>A range</h3>
       <Code>{`import { DateRangePicker } from "anwyn/date-picker";
 
 <DateRangePicker
   label="Your stay"
   name="stay" // sent as stay.from and stay.to
-  minNights={2}
-  isUnavailable={(day) => taken.has(day)}
   noteOf={(day) => prices[day]}
 />`}</Code>
+
+      <h3 className={h3}>A range with limits</h3>
+      <p className={p}>
+        This one is limited on purpose: 2 to 14 nights, from April to October, around nights that are taken. Press a day
+        that can&apos;t be had and the calendar says why.
+      </p>
+      <Code>{`<DateRangePicker
+  label="A stay of 2 to 14 nights"
+  min="2027-04-01"
+  max="2027-10-31"
+  minNights={2}
+  maxNights={14}
+  isUnavailable={(day) => taken.has(day)}
+/>`}</Code>
+      <RulesDemo />
 
       <h3 className={h3}>The calendar on its own</h3>
       <Code>{`import { Calendar } from "anwyn/date-picker";
@@ -110,7 +126,7 @@ import "anwyn/date-picker.css";
             type: "Partial<DateLabels>",
             optional: true,
             children:
-              "The words it says: open, close, previous, next, months, earlier, later, unavailable, from, to, invalid, refused, missing.",
+              "The words it says: open, close, previous, next, months, earlier, later, unavailable, from, to, askFrom, askTo, clear, nights, invalid, refused, missing. And why a day of a range can't be had: tooEarly, tooLate, taken, blocked, noRoom, sameDay, tooShort, tooLong.",
           },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
@@ -160,12 +176,12 @@ import "anwyn/date-picker.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-date-colour", light: "#262421", dark: "#eae7df", children: "Words and the mark." },
-          { name: "--anwyn-date-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
-          { name: "--anwyn-date-quiet", light: "#6a665e", dark: "#a19d94", children: "Weekdays, notes, taken days." },
-          { name: "--anwyn-date-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and band." },
-          { name: "--anwyn-date-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Outlines." },
-          { name: "--anwyn-date-paper", light: "#fdfcfa", dark: "#2a2926", children: "What the calendar opens on." },
+          { name: "--anwyn-date-color", light: "#171717", dark: "#ededed", children: "Words and the mark." },
+          { name: "--anwyn-date-ink", light: "#ffffff", dark: "#171717", children: "Words on the mark." },
+          { name: "--anwyn-date-quiet", light: "#666666", dark: "#a1a1a1", children: "Weekdays, notes, taken days." },
+          { name: "--anwyn-date-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Field and band." },
+          { name: "--anwyn-date-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "Outlines." },
+          { name: "--anwyn-date-paper", light: "#ffffff", dark: "#262626", children: "What the calendar opens on." },
           { name: "--anwyn-date-error", light: "#a8452f", dark: "#e08a72", children: "What is wrong." },
           { name: "--anwyn-date-radius", light: "0.875em", dark: "0.875em", children: "Corners." },
           { name: "--anwyn-date-cell", light: "2.75em", dark: "2.75em", children: "The width of a day." },

@@ -10,11 +10,11 @@ const d = (el: Element) => el.querySelector("path")?.getAttribute("d");
 
 it("gives its root the ref, the class and the label, and follows the value", () => {
   const ref = createRef<HTMLDivElement>();
-  const view = render(<QR ref={ref} className="x" value="one" label="Wi-Fi" colour="#000" />);
+  const view = render(<QR ref={ref} className="x" value="one" label="Wi-Fi" color="#000" />);
   const root = screen.getByRole("img", { name: "Wi-Fi" });
   assert.equal(ref.current, root);
   assert.equal(root.className, "anwyn-qr x");
-  assert.equal(root.style.getPropertyValue("--anwyn-qr-colour"), "#000");
+  assert.equal(root.style.getPropertyValue("--anwyn-qr-color"), "#000");
   const first = d(root);
   view.rerender(<QR value="two" />);
   assert.notEqual(d(root), first);
@@ -37,8 +37,8 @@ it("says so when the value is too long, and doesn't throw", () => {
 
 it("warns when the colours can't be told apart", () => {
   const warn = mock.method(console, "warn", () => undefined);
-  toSVG({ value: "x", colour: "#999999" });
-  toSVG({ value: "x", colour: "#ffffff", ground: "#000000" });
+  toSVG({ value: "x", color: "#999999" });
+  toSVG({ value: "x", color: "#ffffff", ground: "#000000" });
   assert.deepEqual(
     warn.mock.calls.map((call) => /alike|lighter/.exec(String(call.arguments[0]))?.[0]),
     ["alike", "lighter"],

@@ -21,7 +21,7 @@ function natural(header: HTMLElement, row: HTMLElement): number {
 export function useFit(header: RefObject<HTMLElement | null>, hasEnd: boolean): void {
   useIsoLayoutEffect(() => {
     const el = header.current;
-    const row = el?.querySelector<HTMLElement>(":scope > .anwyn-navbar-row");
+    const row = el?.querySelector<HTMLElement>(":scope > .anwyn-navbar-in > .anwyn-navbar-row");
     const nav = row?.querySelector<HTMLElement>(":scope > .anwyn-navbar-nav");
     if (!el || !row || !nav) return;
     // Kept from when the row last showed: hidden, it has no width to ask for.

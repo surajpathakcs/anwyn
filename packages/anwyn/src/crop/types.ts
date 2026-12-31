@@ -44,7 +44,7 @@ export interface CropProps extends Omit<ComponentPropsWithRef<"div">, "children"
   shape?: "round" | "rect";
   /** The result's width in px, never more than what's in the frame. Default 512. */
   size?: number;
-  /** The result's file type. A jpeg gets a white ground. Default "image/jpeg". */
+  /** The result's file type. A jpeg gets a white ground. Safari can't write webp and gives a png. Default "image/jpeg". */
   type?: "image/jpeg" | "image/webp" | "image/png";
   /** From 0 to 1, for jpeg and webp. Default 0.9. */
   quality?: number;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const field = (page: Page, name: string) => page.getByRole("textbox", { name });
@@ -144,7 +144,7 @@ describe("time picker in a real browser", () => {
     // At this size the page behind is wider than the phone, so no finger is aimed at it.
     await opener(page, "Breakfast").evaluate((el: HTMLElement) => el.click());
     await page.getByRole("button", { name: "Done" }).waitFor();
-    await page.waitForTimeout(600);
+    await pause(page, 600);
     const out = await page.locator(".anwyn-time-sheet").evaluate((sheet) =>
       [...sheet.querySelectorAll("button, [role=listbox]")]
         .map((el) => [el.textContent?.slice(0, 8), el.getBoundingClientRect()] as const)

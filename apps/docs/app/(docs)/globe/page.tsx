@@ -53,12 +53,10 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="globe" />
-      <Code>{`import "anwyn/globe.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Globe } from "anwyn/globe";
+      <Code>{`import { Globe } from "anwyn/globe";
 import "anwyn/globe.css";
 
 const places = [
@@ -160,7 +158,7 @@ const places = [
           { name: "--anwyn-globe-pin", light: "#fffdf8", children: "A place by day." },
           { name: "--anwyn-globe-lamp", light: "#ffdfae", children: "A place by night." },
           { name: "--anwyn-globe-route", light: "#fffaf0", children: "Routes, and the ring round the chosen place." },
-          { name: "--anwyn-globe-surface", light: "#fbfaf7", dark: "#23221f", children: "Behind the names." },
+          { name: "--anwyn-globe-surface", light: "#ffffff", dark: "#23221f", children: "Behind the names." },
           { name: "--anwyn-globe-ink", light: "#2b2a27", dark: "#f0eee8", children: "The names." },
           { name: "--anwyn-globe-muted", light: "#66635c", dark: "#aaa69c", children: "The list, and content." },
           {

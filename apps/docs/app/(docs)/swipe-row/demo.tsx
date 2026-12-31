@@ -35,7 +35,7 @@ export function PostDemo() {
   };
 
   return (
-    <div className="mt-12 rounded-3xl bg-code p-4 sm:p-7">
+    <div className="mt-12 panel p-4 sm:p-7">
       <p className="px-2 pb-4 text-2xl font-medium tracking-[-0.03em] text-balance">Today&apos;s post</p>
       <ul className="overflow-hidden rounded-2xl bg-background">
         {letters.map((letter) => (
@@ -47,7 +47,7 @@ export function PostDemo() {
                   id: "keep",
                   label: kept.includes(letter.id) ? "Unkeep" : "Keep",
                   icon: keepIcon,
-                  colour: "good",
+                  color: "good",
                   onSelect: () =>
                     setKept((all) =>
                       all.includes(letter.id) ? all.filter((id) => id !== letter.id) : [...all, letter.id],
@@ -60,7 +60,7 @@ export function PostDemo() {
                   id: "delete",
                   label: "Delete",
                   icon: deleteIcon,
-                  colour: "danger",
+                  color: "danger",
                   onSelect: () => remove(letter, "Deleted"),
                 },
               ]}

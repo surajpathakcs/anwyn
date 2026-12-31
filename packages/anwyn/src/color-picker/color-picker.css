@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 @import "./field.css";
 
-:where(.anwyn-color) {
-  --anwyn-color-ink: #262421;
-  --anwyn-color-quiet: #6a665e;
-  --anwyn-color-bed: rgb(38 36 33 / 0.065);
-  --anwyn-color-edge: rgb(38 36 33 / 0.16);
-  --anwyn-color-paper: #fdfcfa;
-  --anwyn-color-error: #a8452f;
-  --anwyn-color-success: #3f6b4f;
-  --anwyn-color-radius: 0.875em;
+@layer base {
+  :where(.anwyn-color) {
+    --anwyn-color-ink: var(--anwyn-color, #171717);
+    --anwyn-color-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-color-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-color-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-color-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-color-error: var(--anwyn-error, #a8452f);
+    --anwyn-color-success: var(--anwyn-success, #3f6b4f);
+    --anwyn-color-radius: var(--anwyn-radius, 0.875em);
 
-  @variant anwyn-dark {
-    --anwyn-color-ink: #eae7df;
-    --anwyn-color-quiet: #a19d94;
-    --anwyn-color-bed: rgb(234 231 223 / 0.09);
-    --anwyn-color-edge: rgb(234 231 223 / 0.2);
-    --anwyn-color-paper: #2a2926;
-    --anwyn-color-error: #e08a72;
-    --anwyn-color-success: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-color-ink: var(--anwyn-color, #ededed);
+      --anwyn-color-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-color-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-color-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-color-paper: var(--anwyn-paper, #262626);
+      --anwyn-color-error: var(--anwyn-error, #e08a72);
+      --anwyn-color-success: var(--anwyn-success, #8fbf9c);
+    }
   }
 }
 @layer base {
@@ -27,13 +29,13 @@
     width: min(17.5em, 100%);
     color: var(--anwyn-color-ink);
     /* Any smaller, and iPhones zoom in on the typed value. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.4;
   }
 }
 .anwyn-color,
 .anwyn-color-pop {
-  --checks: repeating-conic-gradient(#d9d6cf 0 25%, #fff 0 50%) 0 0 / 0.625em 0.625em;
+  --checks: repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0 / 0.625em 0.625em;
   box-sizing: border-box;
   /* It asks for 17.5em, but takes less from a grid or a flex row that has less. */
   grid-template-columns: minmax(0, 17.5em) minmax(0, 1fr);
@@ -180,7 +182,7 @@
   left: calc(var(--anwyn-color-a) * 100%);
   background:
     linear-gradient(var(--anwyn-color-now) 0 0) padding-box,
-    repeating-conic-gradient(#d9d6cf 0 25%, #fff 0 50%) 50% / 0.5em 0.5em padding-box;
+    repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 50% / 0.5em 0.5em padding-box;
 }
 
 /* What it's called, and what can be read on it */

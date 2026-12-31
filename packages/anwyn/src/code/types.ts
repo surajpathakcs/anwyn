@@ -1,27 +1,8 @@
 import type { ComponentPropsWithRef } from "react";
 import type { Theme } from "../internal/media";
+import type { CodeLang, CodeToken } from "../internal/scan/types";
 
-/** The languages it can colour by itself. For any other, pass `tokens`. */
-export type CodeLang = "tsx" | "ts" | "jsx" | "js" | "css" | "html" | "json" | "bash" | "diff" | "text";
-
-/** What a piece of code is, which decides its colour. */
-export type CodeTokenKind =
-  | "comment"
-  | "keyword"
-  | "string"
-  | "number"
-  /** The name of a function or component where it's called or made. */
-  | "function"
-  | "tag"
-  /** An attribute, a CSS property or a JSON key. */
-  | "property"
-  | "punctuation";
-
-/** A run of text on one line. Without a kind it's in the plain ink. */
-export interface CodeToken {
-  text: string;
-  kind?: CodeTokenKind;
-}
+export type { CodeLang, CodeToken, CodeTokenKind } from "../internal/scan/types";
 
 export interface CodeFile {
   /** The file's name. It is also what `file` and `onFileChange` go by. */

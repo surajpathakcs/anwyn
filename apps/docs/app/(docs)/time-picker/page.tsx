@@ -35,7 +35,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { TimePicker } from "anwyn/time-picker";
-import "anwyn/time-picker.css";
 
 <TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />`}</Code>
 
@@ -93,11 +92,11 @@ import "anwyn/time-picker.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-time-colour", light: "#262421", dark: "#eae7df", children: "Words and the chosen time." },
-          { name: "--anwyn-time-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, hint and button." },
-          { name: "--anwyn-time-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Field and band." },
-          { name: "--anwyn-time-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "Outlines." },
-          { name: "--anwyn-time-paper", light: "#fdfcfa", dark: "#2a2926", children: "What the times lie on." },
+          { name: "--anwyn-time-color", light: "#171717", dark: "#ededed", children: "Words and the chosen time." },
+          { name: "--anwyn-time-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, hint and button." },
+          { name: "--anwyn-time-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Field and band." },
+          { name: "--anwyn-time-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "Outlines." },
+          { name: "--anwyn-time-paper", light: "#ffffff", dark: "#262626", children: "What the times lie on." },
           { name: "--anwyn-time-error", light: "#a8452f", dark: "#e08a72", children: "What is wrong." },
           { name: "--anwyn-time-radius", light: "0.875em", dark: "0.875em", children: "Corners." },
         ]}

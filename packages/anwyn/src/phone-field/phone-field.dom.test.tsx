@@ -74,7 +74,7 @@ describe("PhoneField", () => {
     render(
       <StrictMode>
         <form>
-          <PhoneField label="Phone" name="phone" country="GB" favourites={["NO"]} defaultValue="+447400123456" />
+          <PhoneField label="Phone" name="phone" country="GB" favorites={["NO"]} defaultValue="+447400123456" />
         </form>
       </StrictMode>,
     );

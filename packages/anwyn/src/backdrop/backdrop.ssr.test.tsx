@@ -16,7 +16,7 @@ describe("Backdrop on the server", () => {
     }
   });
   it("puts up to four colours of its own in the variables", () => {
-    const html = renderToString(<Backdrop colours={["red", "blue", "tan", "teal", "pink"]} strength={7} />);
+    const html = renderToString(<Backdrop colors={["red", "blue", "tan", "teal", "pink"]} strength={7} />);
     assert.ok(html.includes("--anwyn-backdrop-4:teal") && !html.includes("pink"));
     assert.ok(html.includes("--anwyn-backdrop-strength:1"));
   });

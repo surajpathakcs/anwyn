@@ -1,26 +1,35 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-accordion) {
-  --anwyn-accordion-colour: #262421;
-  --anwyn-accordion-quiet: #6a665e;
-  --anwyn-accordion-line: rgb(38 36 33 / 0.12);
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-accordion {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-accordion-colour: #eae7df;
-    --anwyn-accordion-quiet: #a19d94;
-    --anwyn-accordion-line: rgb(234 231 223 / 0.15);
+@layer base {
+  :where(.anwyn-accordion) {
+    --anwyn-accordion-color: var(--anwyn-color, #171717);
+    --anwyn-accordion-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-accordion-line: var(--anwyn-edge, rgb(23 23 23 / 0.12));
+
+    @variant anwyn-dark {
+      --anwyn-accordion-color: var(--anwyn-color, #ededed);
+      --anwyn-accordion-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-accordion-line: var(--anwyn-edge, rgb(255 255 255 / 0.15));
+    }
   }
 }
 @layer base {
   .anwyn-accordion {
     min-width: 0;
-    color: var(--anwyn-accordion-colour);
+    color: var(--anwyn-accordion-color);
     text-align: start;
   }
 }
 
 .anwyn-accordion {
-  /* We hold the pressed title in place ourselves. */
+  /* The page stays still as rows open and close: see use-still-page.ts. */
   overflow-anchor: none;
 }
 .anwyn-accordion-item + .anwyn-accordion-item {
@@ -56,10 +65,10 @@
   transition: color 160ms ease;
 }
 .anwyn-accordion-title:is(:hover, :focus-visible, [aria-expanded="true"]):enabled {
-  color: var(--anwyn-accordion-colour);
+  color: var(--anwyn-accordion-color);
 }
 .anwyn-accordion-title:focus-visible {
-  outline: 2px solid var(--anwyn-accordion-colour);
+  outline: 2px solid var(--anwyn-accordion-color);
   outline-offset: 3px;
 }
 .anwyn-accordion-title:disabled {
@@ -77,7 +86,7 @@
 }
 .anwyn-accordion-sign > path {
   transform-origin: center;
-  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: rotate 320ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-accordion-sign > path + path {
   rotate: 90deg;
@@ -86,11 +95,11 @@
   rotate: 0deg;
 }
 
-/* Closing is the quicker of the two. */
+/* Opening and closing take the same time, so that one closing as another opens leaves what's below them still. */
 .anwyn-accordion-fold {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-accordion-fold > [role="region"] {
   min-height: 0;
@@ -100,8 +109,8 @@
   overflow: clip;
   /* What's hidden stays until the row has closed over it. */
   transition:
-    content-visibility 260ms allow-discrete,
-    display 260ms allow-discrete;
+    content-visibility 320ms allow-discrete,
+    display 320ms allow-discrete;
 }
 .anwyn-accordion-words {
   padding-block: 0 1.25em;
@@ -113,12 +122,11 @@
   filter: blur(4px);
   transition:
     opacity 140ms ease,
-    translate 260ms ease,
+    translate 320ms cubic-bezier(0.4, 0, 0.1, 1),
     filter 140ms ease;
 }
 [data-open] > .anwyn-accordion-fold {
   grid-template-rows: 1fr;
-  transition-duration: 380ms;
 }
 [data-open] > .anwyn-accordion-fold .anwyn-accordion-words {
   opacity: 1;
@@ -126,7 +134,7 @@
   filter: blur(0);
   transition:
     opacity 300ms ease 70ms,
-    translate 420ms cubic-bezier(0.2, 0.9, 0.2, 1) 50ms,
+    translate 320ms cubic-bezier(0.4, 0, 0.1, 1),
     filter 300ms ease 70ms;
 }
 

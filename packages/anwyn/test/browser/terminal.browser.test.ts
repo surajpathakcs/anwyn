@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, startAtTop, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, startAtTop, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const typed = (page: Page): Promise<string> =>
@@ -80,7 +80,7 @@ describe("a terminal in a real browser", () => {
     await page.evaluate(() => window.scrollTo(0, 1500));
     await eventually(async () => (await typed(page)).length > 3, "it's typing");
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(150);
+    await pause(page, 150);
     const at = await typed(page);
     await page.waitForTimeout(500);
     assert.equal(await typed(page), at);

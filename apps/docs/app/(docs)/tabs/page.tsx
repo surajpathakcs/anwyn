@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tabs } from "anwyn/tabs";
-import "anwyn/tabs.css";
 
 <Tabs
   label="Landscape"
@@ -101,10 +100,10 @@ import "anwyn/tabs.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tabs-colour", light: "#262421", dark: "#eae7df", children: "The mark." },
-          { name: "--anwyn-tabs-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
-          { name: "--anwyn-tabs-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
-          { name: "--anwyn-tabs-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What it lies in." },
+          { name: "--anwyn-tabs-color", light: "#171717", dark: "#ededed", children: "The mark." },
+          { name: "--anwyn-tabs-ink", light: "#ffffff", dark: "#171717", children: "Words on the mark." },
+          { name: "--anwyn-tabs-quiet", light: "#666666", dark: "#a1a1a1", children: "Words off it." },
+          { name: "--anwyn-tabs-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What it lies in." },
           { name: "--anwyn-tabs-gap", light: "1.5rem", dark: "1.5rem", children: "From the tabs to the panel." },
         ]}
       />

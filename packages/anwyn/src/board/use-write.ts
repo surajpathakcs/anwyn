@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { useLatest } from "../internal/ref";
-import type { BoardProps, BoardWords } from "./types";
+import type { BoardProps, BoardLabels } from "./types";
 
 export function useWrite<T>(
   props: Pick<BoardProps<T>, "columns" | "onWrite">,
-  say: Required<BoardWords>,
+  say: Required<BoardLabels>,
   announce: (words: string) => void,
 ) {
   const latest = useLatest(props);

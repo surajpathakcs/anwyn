@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactElement } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from "react";
+import { Linked, type LinkWith } from "../internal/linked";
 import { lockScroll } from "../internal/scroll-lock";
 import { focusable } from "./focusable";
 import type { NavbarItem, NavbarLabels } from "./types";
@@ -7,7 +8,7 @@ interface MenuProps {
   items: readonly NavbarItem[];
   label: string;
   labels: NavbarLabels;
-  Link: ElementType;
+  link: LinkWith;
   id: string;
 }
 
@@ -22,7 +23,7 @@ function room(header: HTMLElement): number {
 }
 
 /** The narrow form: a two line button and the menu that unfolds beneath the bar. */
-export function Menu({ items, label, labels, Link, id }: MenuProps): ReactElement {
+export function Menu({ items, label, labels, link, id }: MenuProps): ReactElement {
   const [open, setOpen] = useState(false);
   const [unfolded, setUnfolded] = useState<string | null>(null);
   // A panel is only rendered once asked for, so its content isn't on the page twice for nothing.
@@ -96,7 +97,7 @@ export function Menu({ items, label, labels, Link, id }: MenuProps): ReactElemen
         }}
       >
         <nav aria-label={label}>
-          <ul>
+          <ul role="list">
             {items.map((item, i) => (
               <li key={item.id} style={{ "--anwyn-navbar-i": i } as CSSProperties}>
                 {item.panel !== undefined ? (
@@ -119,9 +120,14 @@ export function Menu({ items, label, labels, Link, id }: MenuProps): ReactElemen
                     </div>
                   </>
                 ) : item.href !== undefined ? (
-                  <Link className="anwyn-navbar-big" href={item.href} aria-current={item.current ? "page" : undefined}>
+                  <Linked
+                    with={link}
+                    className="anwyn-navbar-big"
+                    href={item.href}
+                    aria-current={item.current ? "page" : undefined}
+                  >
                     {item.label}
-                  </Link>
+                  </Linked>
                 ) : (
                   <button type="button" className="anwyn-navbar-big" aria-current={item.current ? "true" : undefined}>
                     {item.label}

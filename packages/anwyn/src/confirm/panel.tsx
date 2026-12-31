@@ -6,7 +6,7 @@ import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { refuse } from "../internal/refuse";
 import { lockScroll } from "../internal/scroll-lock";
 import { giveBack, trailOf } from "./give-back";
-import { grow } from "./grow";
+import { createGrow, type Grow } from "./grow";
 import { store, type Request } from "./store";
 import type { ConfirmerProps, ConfirmLabels } from "./types";
 import { useAnswer } from "./use-answer";
@@ -40,6 +40,7 @@ export function Panel(props: PanelProps): ReactElement {
   const safe = useRef<HTMLButtonElement>(null);
   const action = useRef<HTMLButtonElement>(null);
   const from = useRef<{ trail: HTMLElement[]; pointed: () => boolean } | null>(null);
+  const motion = useRef<Grow | null>(null);
   const shownAt = useRef(0);
   const [typed, setTyped] = useState("");
   const matches = options.type === undefined || plain(typed) === plain(options.type);
@@ -51,8 +52,7 @@ export function Panel(props: PanelProps): ReactElement {
     if (from.current) giveBack(from.current.trail, from.current.pointed());
   };
   const answer = useAnswer(request.id, options, words.failed, (yes) => {
-    const el = dialog.current;
-    void (el ? grow(el, from.current?.trail[0] ?? null, "out") : Promise.resolve()).then(() => {
+    void (motion.current?.play("out") ?? Promise.resolve()).then(() => {
       // Closed first, so the focus is home before the app hears, and whatever it does next starts from there.
       shut();
       store.answer(request.id, yes);
@@ -77,9 +77,12 @@ export function Panel(props: PanelProps): ReactElement {
     el.showModal();
     shownAt.current = performance.now();
     (field.current ?? (options.danger ? safe : action).current)?.focus({ preventScroll: true });
-    void grow(el, asked, "in");
+    const moves = createGrow(el, asked);
+    motion.current = moves;
+    void moves.play("in");
     return () => {
       latest.current();
+      moves.dispose();
       watch.stop();
       unlock();
     };

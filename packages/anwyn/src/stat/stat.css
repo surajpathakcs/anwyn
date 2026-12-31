@@ -1,39 +1,42 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-stat, .anwyn-stat-group) {
-  --anwyn-stat-ground: #fbfaf6;
-  --anwyn-stat-edge: rgb(38 36 33 / 0.1);
-  --anwyn-stat-colour: #262421;
-  --anwyn-stat-muted: #67635a;
-  --anwyn-stat-good: #2f5a3f;
-  --anwyn-stat-bad: #943a25;
+@layer base {
+  :where(.anwyn-stat, .anwyn-stat-group) {
+    --anwyn-stat-least: 13rem;
+    --anwyn-stat-ground: var(--anwyn-paper, #ffffff);
+    --anwyn-stat-edge: var(--anwyn-edge, rgb(23 23 23 / 0.1));
+    --anwyn-stat-color: var(--anwyn-color, #171717);
+    --anwyn-stat-muted: var(--anwyn-quiet, #666666);
+    --anwyn-stat-good: var(--anwyn-success, #2f5a3f);
+    --anwyn-stat-bad: var(--anwyn-error, #943a25);
 
-  @variant anwyn-dark {
-    --anwyn-stat-ground: #232220;
-    --anwyn-stat-edge: rgb(234 231 223 / 0.1);
-    --anwyn-stat-colour: #eae7df;
-    --anwyn-stat-muted: #a7a296;
-    --anwyn-stat-good: #9accab;
-    --anwyn-stat-bad: #efa48f;
+    @variant anwyn-dark {
+      --anwyn-stat-ground: var(--anwyn-paper, #222222);
+      --anwyn-stat-edge: var(--anwyn-edge, rgb(255 255 255 / 0.1));
+      --anwyn-stat-color: var(--anwyn-color, #ededed);
+      --anwyn-stat-muted: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-stat-good: var(--anwyn-success, #9accab);
+      --anwyn-stat-bad: var(--anwyn-error, #efa48f);
+    }
   }
-}
-/* In a group, one ground and one palette: what's set on the group holds for all. */
-:where(.anwyn-stat-group .anwyn-stat[data-anwyn-theme="auto"]) {
-  --anwyn-stat-ground: inherit;
-  --anwyn-stat-edge: inherit;
-  --anwyn-stat-colour: inherit;
-  --anwyn-stat-muted: inherit;
-  --anwyn-stat-good: inherit;
-  --anwyn-stat-bad: inherit;
-}
-:where(.anwyn-stat) {
-  --anwyn-stat-tone: var(--anwyn-stat-muted);
-}
-:where(.anwyn-stat[data-anwyn-tone="good"]) {
-  --anwyn-stat-tone: var(--anwyn-stat-good);
-}
-:where(.anwyn-stat[data-anwyn-tone="bad"]) {
-  --anwyn-stat-tone: var(--anwyn-stat-bad);
+  /* In a group, one ground and one palette: what's set on the group holds for all. */
+  :where(.anwyn-stat-group .anwyn-stat[data-anwyn-theme="auto"]) {
+    --anwyn-stat-ground: inherit;
+    --anwyn-stat-edge: inherit;
+    --anwyn-stat-color: inherit;
+    --anwyn-stat-muted: inherit;
+    --anwyn-stat-good: inherit;
+    --anwyn-stat-bad: inherit;
+  }
+  :where(.anwyn-stat) {
+    --anwyn-stat-tone: var(--anwyn-stat-muted);
+  }
+  :where(.anwyn-stat[data-anwyn-tone="good"]) {
+    --anwyn-stat-tone: var(--anwyn-stat-good);
+  }
+  :where(.anwyn-stat[data-anwyn-tone="bad"]) {
+    --anwyn-stat-tone: var(--anwyn-stat-bad);
+  }
 }
 
 @layer base {
@@ -42,10 +45,10 @@
     box-sizing: border-box;
     padding: 1.25rem 1.375rem;
     overflow: hidden;
-    border-radius: 1.25rem;
+    border-radius: var(--anwyn-radius, 1.25rem);
     background-color: var(--anwyn-stat-ground);
     box-shadow: inset 0 0 0 1px var(--anwyn-stat-edge);
-    color: var(--anwyn-stat-colour);
+    color: var(--anwyn-stat-color);
     text-align: start;
   }
   .anwyn-stat[data-anwyn-line] {
@@ -53,16 +56,16 @@
   }
   .anwyn-stat-group {
     overflow: hidden;
-    border-radius: 1.25rem;
+    border-radius: var(--anwyn-radius, 1.25rem);
     background-color: var(--anwyn-stat-ground);
     box-shadow: 0 0 0 1px var(--anwyn-stat-edge);
-    color: var(--anwyn-stat-colour);
+    color: var(--anwyn-stat-color);
   }
 }
 /* Each draws a line above it and before it; the outermost are pushed out of sight. */
 .anwyn-stat-group > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--anwyn-stat-least), 100%), 1fr));
   margin-block-start: -1px;
   margin-inline-start: -1px;
 }
@@ -76,13 +79,13 @@
 
 .anwyn-stat-label {
   color: var(--anwyn-stat-muted);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.4;
 }
 .anwyn-stat-value {
   position: relative;
   margin-block: 0.25rem 0.5rem;
-  font-size: 2.25rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 2.25);
   font-weight: 560;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
@@ -106,7 +109,7 @@
   inset-block-start: 0;
   left: 0;
   width: 100%;
-  color: var(--anwyn-stat-colour);
+  color: var(--anwyn-stat-color);
   text-align: center;
   user-select: none;
   translate: 0 calc(var(--d) * -10%);
@@ -121,7 +124,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.375rem 0.625rem;
-  font-size: 0.8125rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
@@ -150,7 +153,7 @@
 }
 .anwyn-stat-note {
   margin-block-start: 0.375rem;
-  font-size: 0.8125rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
   line-height: 1.4;
 }
 

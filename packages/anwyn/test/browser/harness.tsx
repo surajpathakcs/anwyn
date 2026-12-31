@@ -8,6 +8,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "../../dist/button.js";
@@ -75,8 +76,11 @@ import { Stage as QrStage } from "./qr.stage";
 import { Stage as GlobeStage } from "./globe.stage";
 import { Stage as BackdropStage } from "./backdrop.stage";
 import { Stage as DataGridStage } from "./data-grid.stage";
+import { Stage as SheetImportStage } from "./sheet-import.stage";
+import { Stage as FlowStage } from "./flow.stage";
 import { Stage as EditorStage } from "./editor.stage";
 import { Stage as FiltersStage } from "./filters.stage";
+import { Stage as DataTableStage } from "./data-table.stage";
 import { Stage as NotificationsStage } from "./notifications.stage";
 import { Stage as TagFieldStage } from "./tag-field.stage";
 import { Stage as MentionFieldStage } from "./mention-field.stage";
@@ -93,6 +97,7 @@ import { Stage as TreeStage } from "./tree.stage";
 import { Stage as EmbedStage } from "./embed.stage";
 import { Stage as CompareStage } from "./compare.stage";
 import { Stage as CarouselStage } from "./carousel.stage";
+import { Stage as GlassCarouselStage } from "./glass-carousel.stage";
 import { Stage as ProgressStage } from "./progress.stage";
 import { Stage as NavbarStage } from "./navbar.stage";
 import { Stage as AccordionStage } from "./accordion.stage";
@@ -102,8 +107,10 @@ import { Stage as DatePickerStage } from "./date-picker.stage";
 import { Stage as MenuStage } from "./menu.stage";
 import { Stage as TableStage } from "./table.stage";
 import { Stage as ChartStage } from "./chart.stage";
+import { Stage as PieStage } from "./pie.stage";
 import { Stage as UploadStage } from "./upload.stage";
 import { Stage as ChatStage } from "./chat.stage";
+import { Stage as MarkdownStage } from "./markdown.stage";
 import { Stage as SliderStage } from "./slider.stage";
 import { Stage as ChoiceStage } from "./choice.stage";
 import { Stage as DockStage } from "./dock.stage";
@@ -196,13 +203,20 @@ const commands = Array.from({ length: 30 }, (_, i) => ({
 }));
 function Finds(): ReactNode {
   const [open, setOpen] = useState(false);
-  return <CommandMenu commands={commands} open={open} onOpenChange={setOpen} />;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Find
+      </button>
+      <CommandMenu commands={commands} open={open} onOpenChange={setOpen} />
+    </>
+  );
 }
 
 function Places(): ReactNode {
   const [items, setItems] = useState(["Skye", "Khumbu", "Yosemite"]);
   return (
-    <Sortable label="Places" items={items} onChange={setItems} keyOf={String} nameOf={String} removable>
+    <Sortable label="Places" items={items} onItemsChange={setItems} keyOf={String} nameOf={String} removable>
       {(place) => place}
     </Sortable>
   );
@@ -268,8 +282,11 @@ const pieces = {
   globe: GlobeStage,
   backdrop: BackdropStage,
   "data-grid": DataGridStage,
+  "sheet-import": SheetImportStage,
+  flow: FlowStage,
   editor: EditorStage,
   filters: FiltersStage,
+  "data-table": DataTableStage,
   notifications: NotificationsStage,
   "tag-field": TagFieldStage,
   "mention-field": MentionFieldStage,
@@ -286,6 +303,7 @@ const pieces = {
   embed: EmbedStage,
   compare: CompareStage,
   carousel: CarouselStage,
+  "glass-carousel": GlassCarouselStage,
   progress: ProgressStage,
   navbar: NavbarStage,
   accordion: AccordionStage,
@@ -295,8 +313,10 @@ const pieces = {
   menu: MenuStage,
   table: TableStage,
   chart: ChartStage,
+  pie: PieStage,
   upload: UploadStage,
   chat: ChatStage,
+  markdown: MarkdownStage,
   slider: SliderStage,
   choice: ChoiceStage,
   dock: DockStage,
@@ -324,6 +344,7 @@ const pieces = {
   "liquid-button": LiquidButton,
   "magnetic-button": MagneticButton,
   "morph-button": MorphButton,
+  "pour-button": PourButton,
   "roll-button": RollButton,
   "slide-button": SlideButton,
   "reading-line": ReadingLine,

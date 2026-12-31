@@ -217,6 +217,16 @@ describe("controls in a Form", () => {
     });
   }
 
+  it("asks for a range's first day above its last", async () => {
+    render(
+      <Ask onSubmit={() => Promise.resolve()}>
+        <DateRangePicker label="Stay" name="stay" required />
+      </Ask>,
+    );
+    await send();
+    assert.deepEqual(notes(), ["Choose the first day", "Choose the last day"]);
+  });
+
   it("calls a field in its summary what the visible control is called", async () => {
     render(
       <Ask onSubmit={() => Promise.resolve({ card: "Declined", sig: "Smudged" })}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { EventCalendarDemo } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "event-calendar") ?? pieces[0];
@@ -21,7 +22,9 @@ export default function Page() {
         empty time to make one.
       </DocHeader>
 
-      <EventCalendarDemo />
+      <Views slug="event-calendar">
+        <EventCalendarDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -49,7 +52,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { EventCalendar } from "anwyn/event-calendar";
-import "anwyn/event-calendar.css";
 
 const [events, setEvents] = useState([
   { id: "1", title: "Boiler visit", start: "2026-12-23T10:30", end: "2026-12-23T12:00", tone: "rust" },
@@ -170,11 +172,11 @@ wall("2026-07-24T08:30:00Z", "Europe/London"); // "2026-07-24T09:30"`}</Code>
             dark: "5.5em",
             children: "The slimmest a day gets in a week, before it scrolls sideways.",
           },
-          { name: "--anwyn-cal-paper", light: "#fdfcfa", dark: "#1f1e1c", children: "The ground." },
-          { name: "--anwyn-cal-ink", light: "#262421", dark: "#eae7df", children: "Words, and today." },
-          { name: "--anwyn-cal-quiet", light: "#6a665e", dark: "#a19d94", children: "Hours and weekdays." },
-          { name: "--anwyn-cal-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind the views." },
-          { name: "--anwyn-cal-line", light: "#262421 at 10%", dark: "#eae7df at 11%", children: "Lines." },
+          { name: "--anwyn-cal-paper", light: "#ffffff", dark: "#1e1e1e", children: "The ground." },
+          { name: "--anwyn-cal-ink", light: "#171717", dark: "#ededed", children: "Words, and today." },
+          { name: "--anwyn-cal-quiet", light: "#666666", dark: "#a1a1a1", children: "Hours and weekdays." },
+          { name: "--anwyn-cal-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind the views." },
+          { name: "--anwyn-cal-line", light: "#171717 at 10%", dark: "#ededed at 11%", children: "Lines." },
           {
             name: "--anwyn-cal-shade",
             light: "#282014 at 28%",
@@ -182,7 +184,7 @@ wall("2026-07-24T08:30:00Z", "Europe/London"); // "2026-07-24T09:30"`}</Code>
             children: "Under what's held.",
           },
           { name: "--anwyn-cal-now", light: "#a8452f", dark: "#e08a72", children: "The line for now." },
-          tone("neutral", "#eceae4", "#3a3834"),
+          tone("neutral", "#ededed", "#383838"),
           tone("moss", "#dfe8dd", "#2a3a2f"),
           tone("rust", "#f4e2db", "#46291f"),
           tone("slate", "#dfe7ec", "#26363f"),

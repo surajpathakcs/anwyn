@@ -18,8 +18,8 @@ export default function Page() {
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
-        With <C>shows</C> the value stands beside the button. When there isn&apos;t room, the start gives way and the
-        end stays, and what gets copied is always all of it.
+        With <C>showValue</C> the value stands beside the button. When there isn&apos;t room, the start gives way and
+        the end stays, and what gets copied is always all of it.
       </p>
       <p className={p}>
         <C>value</C> may be a function, and may return a promise: a key that is only made when asked for. It has ten
@@ -37,9 +37,8 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Copy } from "anwyn/copy";
-import "anwyn/copy.css";
 
-<Copy value="https://house.example/loft" shows />
+<Copy value="https://house.example/loft" showValue />
 <Copy value={async () => (await createInvite()).url}>Copy invitation</Copy>`}</Code>
 
       <h2 className={h2}>Props</h2>
@@ -57,7 +56,7 @@ import "anwyn/copy.css";
             children: "The button's words. Without them, the picture alone.",
           },
           {
-            name: "shows",
+            name: "showValue",
             type: "boolean",
             default: "false",
             children: "Shows the value beside the button, if it is a string.",
@@ -76,9 +75,9 @@ import "anwyn/copy.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-copy-colour", light: "#262421", dark: "#eae7df", children: "Words and sheets." },
-          { name: "--anwyn-copy-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind the value." },
-          { name: "--anwyn-copy-paper", light: "#fdfcfa", dark: "#2a2926", children: "The front sheet, and panel." },
+          { name: "--anwyn-copy-color", light: "#171717", dark: "#ededed", children: "Words and sheets." },
+          { name: "--anwyn-copy-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind the value." },
+          { name: "--anwyn-copy-paper", light: "#ffffff", dark: "#262626", children: "The front sheet, and panel." },
           { name: "--anwyn-copy-success", light: "#3f6b4f", dark: "#8fbf9c", children: "The tick." },
           { name: "--anwyn-copy-error", light: "#a8452f", dark: "#e08a72", children: "What went wrong." },
           { name: "--anwyn-copy-radius", light: "0.875em", dark: "0.875em", children: "Corners." },

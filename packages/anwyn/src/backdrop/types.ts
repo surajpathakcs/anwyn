@@ -12,7 +12,7 @@ export interface BackdropProps extends HTMLAttributes<HTMLDivElement> {
   /** Default "dawn". */
   kind?: BackdropKind;
   /** Up to four CSS colours, in place of the kind's own. */
-  colours?: readonly string[];
+  colors?: readonly string[];
   /** How fast it goes: 1 is its own slow pace, 0 stands still. Default 1. */
   pace?: number;
   /** How much of it there is, from 0 (a plain ground) to 1. Default 1. */

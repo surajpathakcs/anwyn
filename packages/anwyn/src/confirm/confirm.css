@@ -1,30 +1,32 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-confirm) {
-  --anwyn-confirm-width: 24rem;
-  --anwyn-confirm-radius: 1.5rem;
-  --anwyn-confirm-paper: #fdfcfa;
-  --anwyn-confirm-ink: #1f1e1b;
-  --anwyn-confirm-quiet: #67635b;
-  --anwyn-confirm-bed: rgb(31 30 27 / 0.065);
-  --anwyn-confirm-danger: #a8452f;
-  --anwyn-confirm-on-danger: #fff;
-  --anwyn-confirm-shade: rgb(24 22 18 / 0.42);
+@layer base {
+  :where(.anwyn-confirm) {
+    --anwyn-confirm-width: 24rem;
+    --anwyn-confirm-radius: calc(var(--anwyn-radius, 0.75rem) * 2);
+    --anwyn-confirm-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-confirm-ink: var(--anwyn-color, #1e1e1e);
+    --anwyn-confirm-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-confirm-bed: var(--anwyn-bed, rgb(31 30 27 / 0.065));
+    --anwyn-confirm-danger: var(--anwyn-error, #a8452f);
+    --anwyn-confirm-on-danger: #fff;
+    --anwyn-confirm-shade: rgb(24 22 18 / 0.42);
 
-  @variant anwyn-dark {
-    --anwyn-confirm-paper: #222220;
-    --anwyn-confirm-ink: #ecebe8;
-    --anwyn-confirm-quiet: #a19e96;
-    --anwyn-confirm-bed: rgb(236 235 232 / 0.09);
-    --anwyn-confirm-danger: #e08a72;
-    --anwyn-confirm-on-danger: #1f1e1b;
-    --anwyn-confirm-shade: rgb(0 0 0 / 0.6);
+    @variant anwyn-dark {
+      --anwyn-confirm-paper: var(--anwyn-paper, #222222);
+      --anwyn-confirm-ink: var(--anwyn-color, #ededed);
+      --anwyn-confirm-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-confirm-bed: var(--anwyn-bed, rgb(236 235 232 / 0.09));
+      --anwyn-confirm-danger: var(--anwyn-error, #e08a72);
+      --anwyn-confirm-on-danger: #1e1e1e;
+      --anwyn-confirm-shade: rgb(0 0 0 / 0.6);
+    }
   }
 }
 @layer base {
   .anwyn-confirm {
     width: min(100vw - 1.5rem, var(--anwyn-confirm-width));
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
   }
 }
 .anwyn-confirm {
@@ -47,11 +49,30 @@
 }
 .anwyn-confirm::backdrop {
   background: var(--anwyn-confirm-shade);
-  transition: opacity 260ms ease;
+  transition: opacity 560ms cubic-bezier(0.4, 0, 0.1, 1);
 
   @starting-style {
     opacity: 0;
   }
+}
+.anwyn-confirm[data-leaving]::backdrop {
+  opacity: 0;
+  transition-duration: 420ms;
+}
+/* On its way, the paper and its shadow are drawn apart, so they can be cut to the button's size. */
+.anwyn-confirm[data-moving] {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.anwyn-confirm[data-moving]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+/* It all fits once it's still, so no scrollbar on the way there. */
+.anwyn-confirm[data-gliding] {
+  overflow: clip;
 }
 .anwyn-confirm h2 {
   margin: 0;
@@ -84,7 +105,7 @@
   margin: 0;
   padding: 0.5em 0.875em;
   border: 0;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: var(--anwyn-confirm-bed);
   color: inherit;
   font: inherit;
@@ -100,6 +121,12 @@
 .anwyn-confirm-error:not(:empty),
 .anwyn-confirm-slow:not(:empty):not(:has(> span)) {
   margin-block-start: 0.75rem;
+  animation: anwyn-confirm-say 260ms ease 100ms backwards;
+}
+@keyframes anwyn-confirm-say {
+  from {
+    opacity: 0;
+  }
 }
 /* "Working" is said, and shown by the button. */
 .anwyn-confirm-slow > span {
@@ -123,7 +150,7 @@
   margin: 0;
   padding: 0.5em 1.25em;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--anwyn-radius, 999px);
   background: var(--anwyn-confirm-bed);
   color: inherit;
   font: inherit;
@@ -194,6 +221,10 @@
   .anwyn-confirm *,
   .anwyn-confirm::backdrop {
     transition: none !important;
+  }
+  .anwyn-confirm-error,
+  .anwyn-confirm-slow {
+    animation: none !important;
   }
   /* Something still has to say it's working. */
   .anwyn-confirm-action > i {

@@ -5,25 +5,27 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-an) {
-  --anwyn-an-accent: #6d8fb3;
-  --anwyn-an-soft: rgb(109 143 179 / 0.12);
-  --anwyn-an-line: #9a968d;
-  --anwyn-an-hatch: rgb(154 150 141 / 0.7);
-  --anwyn-an-label: #6b675f;
-  --anwyn-an-paper: #f6f4ee;
-  --anwyn-an-handle: #ffffff;
-  --anwyn-an-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --anwyn-an-font-size: 10px;
-  --anwyn-an-z: 1000;
-  @variant anwyn-dark {
-    --anwyn-an-accent: #8eabc9;
-    --anwyn-an-soft: rgb(142 171 201 / 0.14);
-    --anwyn-an-line: #625f58;
-    --anwyn-an-hatch: rgb(98 95 88 / 0.8);
-    --anwyn-an-label: #8f8b83;
-    --anwyn-an-paper: #171715;
-    --anwyn-an-handle: #171715;
+@layer base {
+  :where(.anwyn-an) {
+    --anwyn-an-accent: #6d8fb3;
+    --anwyn-an-soft: rgb(109 143 179 / 0.12);
+    --anwyn-an-line: #9a968d;
+    --anwyn-an-hatch: rgb(154 150 141 / 0.7);
+    --anwyn-an-label: #6b675f;
+    --anwyn-an-paper: #f6f4ee;
+    --anwyn-an-handle: #ffffff;
+    --anwyn-an-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --anwyn-an-font-size: 10px;
+    --anwyn-an-z: 1000;
+    @variant anwyn-dark {
+      --anwyn-an-accent: #8eabc9;
+      --anwyn-an-soft: rgb(142 171 201 / 0.14);
+      --anwyn-an-line: #625f58;
+      --anwyn-an-hatch: rgb(98 95 88 / 0.8);
+      --anwyn-an-label: #8f8b83;
+      --anwyn-an-paper: #171715;
+      --anwyn-an-handle: #171715;
+    }
   }
 }
 

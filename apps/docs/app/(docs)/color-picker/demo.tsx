@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ColorField, ColorPicker } from "anwyn/color-picker";
 import "anwyn/color-picker.css";
 
-const LETTERING = "#fbfaf6";
+const LETTERING = "#ffffff";
 const paints = [
   { color: "#a8452f", label: "Rust" },
   { color: "#7a5a7e", label: "Heather" },
@@ -44,7 +44,7 @@ function Door({ colour }: { colour: string }) {
 export function DoorDemo() {
   const [colour, setColour] = useState("#a8452f");
   return (
-    <div className="mt-12 grid items-center gap-10 rounded-3xl bg-code p-7 sm:grid-cols-2 sm:p-10">
+    <div className="mt-12 panel grid items-center gap-10 p-7 sm:grid-cols-2 sm:p-10">
       <div className="flex justify-center self-end">
         <Door colour={colour} />
       </div>
@@ -62,7 +62,7 @@ export function DoorDemo() {
 
 export function SignDemo() {
   return (
-    <div className="mt-6 grid gap-4 rounded-3xl bg-code p-7 sm:grid-cols-2 sm:p-10">
+    <div className="mt-6 panel grid gap-4 p-7 sm:grid-cols-2 sm:p-10">
       <ColorField label="The sign by the road" defaultValue="#48596a" against="#ffffff" swatches={paints} />
       <ColorField label="Shade over the photo" defaultValue="rgb(44 52 59 / 0.6)" format="rgb" alpha />
     </div>

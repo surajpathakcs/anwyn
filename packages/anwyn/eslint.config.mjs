@@ -51,6 +51,12 @@ export default defineConfig([
     rules: { "no-restricted-syntax": ["error", colourLiteral, colourTemplate] },
   },
   {
+    // A finished link has a signature of its own. Merged with the others, as this rule asks, TypeScript can't tell
+    // what `onClick` is given beside `render`, and every `(event) =>` there is an error in a strict app.
+    files: ["src/button/*.tsx"],
+    rules: { "@typescript-eslint/unified-signatures": "off" },
+  },
+  {
     files: ["**/*.test.ts", "**/*.test.tsx", "test/**"],
     rules: {
       "no-restricted-syntax": "off",

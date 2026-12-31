@@ -15,8 +15,8 @@ const useIsMac = () =>
 export function CommandMenuDemo() {
   const mac = useIsMac();
   return (
-    <div className="mt-12 grid h-80 place-items-center rounded-3xl bg-code px-5">
-      <SearchButton className="flex h-14 w-full max-w-sm cursor-pointer items-center justify-between rounded-2xl border border-rule bg-background pr-3 pl-5 text-left text-muted focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground">
+    <div className="mt-12 panel grid h-80 place-items-center px-5">
+      <SearchButton className="flex h-14 w-full max-w-sm cursor-pointer items-center justify-between rounded-2xl border border-edge bg-background pr-3 pl-5 text-left text-muted focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground">
         Search Anwyn
         <kbd className="rounded-lg bg-code px-2.5 py-1.5 font-sans text-sm">{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </SearchButton>

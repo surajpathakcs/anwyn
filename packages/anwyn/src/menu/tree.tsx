@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { useDomId } from "../internal/dom-id";
 import { prefersReducedMotion, type Theme } from "../internal/media";
+import { watchPlace } from "../internal/moved";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { isAction, search, step } from "./keys";
 import { Panel, rowId } from "./panel";
@@ -212,6 +213,7 @@ export function Tree({
   useEffect(() => {
     if (!opening) return;
     let press = opening.press;
+    const hasMoved = watchPlace(opening.from);
     const within = (target: EventTarget | null): boolean =>
       target instanceof Node && panels.current.some((el) => el?.contains(target));
     const onDown = (event: globalThis.PointerEvent): void => {
@@ -240,8 +242,9 @@ export function Tree({
       if (within(document.activeElement)) opening.from.focus({ preventScroll: true });
       latest.current.onClose();
     };
-    const onScroll = (event: Event): void => {
-      if (!within(event.target)) dismiss();
+    // Only when what it hangs from moved: something elsewhere may scroll too.
+    const onScroll = (): void => {
+      if (hasMoved()) dismiss();
     };
     const onResize = (): void => dismiss();
     document.addEventListener("pointerdown", onDown, true);

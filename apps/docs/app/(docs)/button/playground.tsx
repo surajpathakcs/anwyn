@@ -24,6 +24,7 @@ const kinds: readonly Kind[] = [
   kind("Button", "Press it, then change how long the request takes", specs.button),
   kind("Roll", "Point at it", specs.roll),
   kind("Liquid", "Point at it, then leave", specs.liquid),
+  kind("Pour", "Point at it from any side", specs.pour),
   kind("Magnetic", "Come near it", specs.magnetic),
   kind("Hold", "Tap it, then hold it", specs.hold),
   kind("Slide", "Drag it across", specs.slide),
@@ -54,7 +55,7 @@ export function ButtonPlayground() {
         ))}
       </div>
       <div
-        className={`relative isolate mb-4 grid min-h-80 grid-rows-[1fr_auto] place-items-center overflow-hidden rounded-3xl p-6 ${photo ? "bg-[#3b4636] text-white" : "bg-code"}`}
+        className={`relative isolate mb-4 grid min-h-80 grid-rows-[1fr_auto] place-items-center overflow-hidden panel p-6 ${photo ? "bg-[#3b4636] text-white" : ""}`}
       >
         {photo ? (
           <Image

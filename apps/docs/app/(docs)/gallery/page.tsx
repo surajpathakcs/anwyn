@@ -115,10 +115,10 @@ import "anwyn/gallery.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-gallery-colour", light: "#262421", dark: "#eae7df", children: "The chips' mark." },
-          { name: "--anwyn-gallery-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the mark." },
-          { name: "--anwyn-gallery-quiet", light: "#6a665e", dark: "#a19d94", children: "Words off it." },
-          { name: "--anwyn-gallery-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Behind a photo." },
+          { name: "--anwyn-gallery-color", light: "#171717", dark: "#ededed", children: "The chips' mark." },
+          { name: "--anwyn-gallery-ink", light: "#ffffff", dark: "#171717", children: "Words on the mark." },
+          { name: "--anwyn-gallery-quiet", light: "#666666", dark: "#a1a1a1", children: "Words off it." },
+          { name: "--anwyn-gallery-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Behind a photo." },
           { name: "--anwyn-gallery-radius", light: "0.75em", dark: "0.75em", children: "The photos' corners." },
         ]}
       />

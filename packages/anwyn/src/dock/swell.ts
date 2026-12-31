@@ -37,7 +37,7 @@ export function ease(amount: Amount, to: number, dt: number): boolean {
   // Two short steps are steadier than one long one when frames are slow.
   const h = dt / 2;
   for (let i = 0; i < 2; i++) {
-    amount.speed += (380 * (to - amount.value) - 36 * amount.speed) * h;
+    amount.speed += (190 * (to - amount.value) - 27 * amount.speed) * h;
     amount.value += amount.speed * h;
   }
   if (Math.abs(to - amount.value) > 0.002 || Math.abs(amount.speed) > 0.02) return true;

@@ -8,6 +8,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "anwyn/button";
@@ -36,7 +37,7 @@ const say = (value: string) => text(value, 28, { label: "Words", prop: false });
 const size = choice(["small", "medium", "large", "huge"], { label: "Size", prop: false, initial: "large" });
 const corners = choice(["soft", "round", "square"], { label: "Corners", prop: false });
 const took = range(600, 0, 4000, 100, { label: "Request", prop: false, unit: " ms" });
-const tone = choice(["solid", "soft", "plain"], { label: "Tone" });
+const variant = choice(["solid", "soft", "plain"], { label: "Variant" });
 
 const SIZES = { small: "text-sm", medium: "", large: "text-lg", huge: "text-2xl" };
 const CORNERS = { soft: "", round: "rounded-full", square: "rounded-none" };
@@ -49,12 +50,12 @@ const looks = (values: {
 });
 
 const colours = {
-  "--anwyn-button-colour": { label: "Colour", default: "#262421" },
-  "--anwyn-button-ink": { label: "Ink", default: "#fbfaf6" },
+  "--anwyn-button-color": { label: "Colour", default: "#171717" },
+  "--anwyn-button-ink": { label: "Ink", default: "#ffffff" },
 } as const;
 const pair = (name: string, colour: string, ink: string): Palette => ({
   name,
-  colours: { "--anwyn-button-colour": colour, "--anwyn-button-ink": ink },
+  colours: { "--anwyn-button-color": colour, "--anwyn-button-ink": ink },
 });
 const palettes = [
   pair("Pine", "#2f4a3c", "#f6f2e7"),
@@ -69,7 +70,7 @@ export const button = define({
   component: "Button",
   controls: {
     words: say("Save changes"),
-    tone,
+    variant,
     size,
     corners,
     took,
@@ -80,7 +81,7 @@ export const button = define({
   render: (values, style) => (
     <Button
       {...looks(values)}
-      tone={values.tone}
+      variant={values.variant}
       style={style}
       onClick={() => request(values.took, values.ends === "badly")}
     >
@@ -115,12 +116,25 @@ export const liquid = define({
   ),
 });
 
+export const pour = define({
+  ...coloured,
+  component: "PourButton",
+  controls: { words: say("Start a project"), size },
+  fixed: looks,
+  children: (values) => words(values.words),
+  render: (values, style) => (
+    <PourButton {...looks(values)} style={style}>
+      {values.words}
+    </PourButton>
+  ),
+});
+
 export const magnetic = define({
   ...coloured,
   component: "MagneticButton",
   controls: {
     words: say("Get in touch"),
-    tone,
+    variant,
     size,
     corners,
     strength: range(0.25, 0, 1, 0.05, { label: "Strength" }),
@@ -129,7 +143,7 @@ export const magnetic = define({
   fixed: looks,
   children: (values) => words(values.words),
   render: ({ strength, reach, ...values }, style) => (
-    <MagneticButton {...looks(values)} tone={values.tone} strength={strength} reach={reach} style={style}>
+    <MagneticButton {...looks(values)} variant={values.variant} strength={strength} reach={reach} style={style}>
       {values.words}
     </MagneticButton>
   ),
@@ -197,7 +211,7 @@ export const morph = define({
   component: "MorphButton",
   controls: {
     icon: choice(["menu", "play", "copy", "plus"], { label: "Icon", prop: false }),
-    tone: choice(["soft", "solid", "plain"], { label: "Tone" }),
+    variant: choice(["soft", "solid", "plain"], { label: "Variant" }),
     size,
   },
   fixed: (values) => ({
@@ -207,7 +221,7 @@ export const morph = define({
     onClick: source("() => setOn(!on)"),
     ...looks(values),
   }),
-  render: (values, style) => <LiveMorph {...looks(values)} icon={values.icon} tone={values.tone} style={style} />,
+  render: (values, style) => <LiveMorph {...looks(values)} icon={values.icon} variant={values.variant} style={style} />,
 });
 
 function LiveLike({
@@ -223,7 +237,7 @@ export const like = define({
   entry: "button",
   colours: { "--anwyn-button-like": { label: "Heart", default: "#cf4a36" } },
   controls: {
-    tone: choice(["soft", "solid", "plain"], { label: "Tone" }),
+    variant: choice(["soft", "solid", "plain"], { label: "Variant" }),
     size,
     count: range(128, 0, 999, 1, { label: "Count", prop: false }),
   },
@@ -233,7 +247,9 @@ export const like = define({
     count: source(`liked ? ${values.count + 1} : ${values.count}`),
     ...looks(values),
   }),
-  render: (values, style) => <LiveLike {...looks(values)} tone={values.tone} count={values.count} style={style} />,
+  render: (values, style) => (
+    <LiveLike {...looks(values)} variant={values.variant} count={values.count} style={style} />
+  ),
 });
 
 const Bookmark = () => (
@@ -245,11 +261,11 @@ const Bookmark = () => (
 export const expand = define({
   ...coloured,
   component: "ExpandButton",
-  controls: { words: say("Save for later"), tone, size },
+  controls: { words: say("Save for later"), variant, size },
   fixed: (values) => ({ icon: source("<BookmarkIcon />"), ...looks(values) }),
   children: (values) => words(values.words),
   render: (values, style) => (
-    <ExpandButton {...looks(values)} tone={values.tone} icon={<Bookmark />} style={style}>
+    <ExpandButton {...looks(values)} variant={values.variant} icon={<Bookmark />} style={style}>
       {values.words}
     </ExpandButton>
   ),

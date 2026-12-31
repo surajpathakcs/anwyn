@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Theme } from "../internal/media";
+import type { Key } from "../internal/key";
 
 export interface SelectionAction {
   /** Names the action among the others. */
@@ -17,8 +18,8 @@ export interface SelectionAction {
 export interface SelectionProps<T> extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** The things to pick from, in order. */
   items: readonly T[];
-  /** A key of its own for each item. */
-  keyOf: (item: T) => string;
+  /** A key of its own for each item. Text or a number; it comes back as text. */
+  keyOf: (item: T) => Key;
   /** An item's name for screen readers. */
   nameOf: (item: T) => string;
   /** The group's name for screen readers, such as "Photos". */

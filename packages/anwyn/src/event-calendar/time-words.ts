@@ -33,6 +33,11 @@ export function timeWordsOf(locale: string, labels: EventCalendarLabels): TimeWo
     new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC", calendar: "gregory" });
   // Node and the browsers differ in which narrow space they put before "AM".
   const tidy = (text: string): string => text.replace(/[\u2009\u202f]/g, " ");
+  // Nor do they agree on spaces around the dash: "21–27 December", but "24 Dec – 2 Jan".
+  const range = (as: Intl.DateTimeFormat, from: number, to: number): string =>
+    tidy(as.formatRange(from, to)).replace(/^([^–]*?) *– */, (_, start: string) =>
+      /^[\d.]+$/.test(start) ? `${start}–` : `${start} – `,
+    );
   const ms = (stamp: number): number => stamp * 60_000;
   const clock = format({ hour: "numeric", minute: "2-digit" });
   const hours = format({ hour: "numeric" });
@@ -67,19 +72,19 @@ export function timeWordsOf(locale: string, labels: EventCalendarLabels): TimeWo
       if (first === last) return tidy(whole.format(first));
       // The months' names are cut where there are two of them, so that it stays a title.
       const oneMonth = months.format(first) === months.format(last);
-      return tidy((oneMonth ? stretch : cut).formatRange(first, last));
+      return range(oneMonth ? stretch : cut, first, last);
     },
     brief: (span, allDay) => {
       if (!allDay) return `${time(span.start)}–${time(span.end)}`;
-      return tidy(short.formatRange(ms(span.start), ms(span.end - DAY)));
+      return range(short, ms(span.start), ms(span.end - DAY));
     },
     held: (span, allDay) => {
       const last = allDay ? span.end - DAY : Math.max(span.start, span.end - 1);
-      const days = tidy(short.formatRange(ms(span.start), ms(last)));
+      const days = range(short, ms(span.start), ms(last));
       return allDay ? days : `${days}, ${time(span.start)}`;
     },
     stay: ({ start, end }, allDay) => {
-      if (allDay) return tidy(short.formatRange(ms(start), ms(end - DAY)));
+      if (allDay) return range(short, ms(start), ms(end - DAY));
       return [start, end].map((stamp) => `${tidy(short.format(ms(stamp)))}, ${time(stamp)}`).join(" – ");
     },
     when,

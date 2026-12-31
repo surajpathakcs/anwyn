@@ -19,7 +19,7 @@ function Jobs({ seen, refuse = false }: { seen?: BoardMove[]; refuse?: boolean }
       columns={columns}
       keyOf={String}
       nameOf={String}
-      onChange={(next, move) => {
+      onColumnsChange={(next, move) => {
         seen?.push(move);
         if (!refuse) setColumns(next);
       }}

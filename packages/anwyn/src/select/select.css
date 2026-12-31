@@ -1,19 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-select, .anwyn-select-pop) {
-  --anwyn-select-colour: #262421;
-  --anwyn-select-quiet: #6a665e;
-  --anwyn-select-bed: rgb(38 36 33 / 0.065);
-  --anwyn-select-paper: #fdfcfa;
-  --anwyn-select-error: #a8452f;
-  --anwyn-select-radius: 0.875em;
+@layer base {
+  :where(.anwyn-select, .anwyn-select-pop, .anwyn-select-set) {
+    --anwyn-select-color: var(--anwyn-color, #171717);
+    --anwyn-select-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-select-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-select-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-select-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-select-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-select-error: var(--anwyn-error, #a8452f);
+    --anwyn-select-radius: var(--anwyn-radius, 0.875em);
 
-  @variant anwyn-dark {
-    --anwyn-select-colour: #eae7df;
-    --anwyn-select-quiet: #a19d94;
-    --anwyn-select-bed: rgb(234 231 223 / 0.09);
-    --anwyn-select-paper: #2a2926;
-    --anwyn-select-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-select-color: var(--anwyn-color, #ededed);
+      --anwyn-select-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-select-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-select-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-select-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-select-paper: var(--anwyn-paper, #262626);
+      --anwyn-select-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -25,10 +31,13 @@
     min-height: 2.75em;
     padding-inline: 1em 0.75em;
     border-radius: var(--anwyn-select-radius);
-    background: var(--anwyn-select-bed);
-    color: var(--anwyn-select-colour);
+    background: var(--anwyn-select-ground);
+    box-shadow:
+      inset 0 0 0 1px var(--anwyn-select-edge),
+      0 1px 2px rgb(23 23 23 / 0.05);
+    color: var(--anwyn-select-color);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     font-weight: 500;
     letter-spacing: -0.006em;
   }
@@ -46,7 +55,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-select:focus-visible {
-  outline: 2px solid var(--anwyn-select-colour);
+  outline: 2px solid var(--anwyn-select-color);
   outline-offset: 3px;
 }
 /* We move the focus by script, which browsers take for the keyboard. And the open list shows where you are by itself. */
@@ -125,7 +134,7 @@
   overflow: visible;
   border-radius: var(--anwyn-select-radius);
   background: var(--anwyn-select-paper);
-  color: var(--anwyn-select-colour);
+  color: var(--anwyn-select-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-select-bed),
@@ -242,4 +251,18 @@
     opacity: 1;
     color: GrayText;
   }
+}
+
+/* With its label above it. */
+.anwyn-select-set {
+  display: grid;
+  justify-items: stretch;
+  gap: 0.5em;
+  text-align: start;
+}
+.anwyn-select-name {
+  justify-self: start;
+  color: var(--anwyn-select-color);
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
+  font-weight: 500;
 }

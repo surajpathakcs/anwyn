@@ -47,7 +47,7 @@ export function ToastDemo() {
       .catch(() => undefined);
 
   return (
-    <div className="mt-12 rounded-3xl bg-code p-5 sm:p-8">
+    <div className="mt-12 panel p-5 sm:p-8">
       <ul className="grid grid-cols-3 gap-3 sm:gap-4">
         {album.map((photo) => (
           <li key={photo.name}>
@@ -86,7 +86,7 @@ export function ToastDemo() {
           Any news?
         </button>
       </div>
-      <div className="mt-8 border-t border-rule pt-6">
+      <div data-page-only="" className="mt-8 border-t border-rule pt-6">
         <Tabs
           label="Where messages show"
           tabs={places}

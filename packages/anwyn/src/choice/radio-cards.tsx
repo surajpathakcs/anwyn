@@ -4,7 +4,7 @@ import { useDomId } from "../internal/dom-id";
 import type { RadioCardsProps } from "./types";
 import { useFrame } from "./use-frame";
 
-/** A few choices as cards, over real radios. One frame and its dot glide to the chosen one. */
+/** A few choices as cards, over real radios. The border runs off the one and draws itself round the next. */
 export function RadioCards({
   options,
   label,
@@ -79,6 +79,8 @@ export function RadioCards({
           );
         })}
         <span className="anwyn-radio-cards-frame" aria-hidden="true" />
+        {/* The border is drawn in here on its way to another card. */}
+        <svg className="anwyn-radio-cards-ink" aria-hidden="true" focusable="false" />
       </div>
     </fieldset>
   );

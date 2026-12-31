@@ -1,21 +1,25 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-time) {
-  --anwyn-time-colour: #262421;
-  --anwyn-time-quiet: #6a665e;
-  --anwyn-time-bed: rgb(38 36 33 / 0.065);
-  --anwyn-time-edge: rgb(38 36 33 / 0.16);
-  --anwyn-time-paper: #fdfcfa;
-  --anwyn-time-error: #a8452f;
-  --anwyn-time-radius: 0.875em;
+@layer base {
+  :where(.anwyn-time) {
+    --anwyn-time-color: var(--anwyn-color, #171717);
+    --anwyn-time-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-time-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-time-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-time-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-time-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-time-error: var(--anwyn-error, #a8452f);
+    --anwyn-time-radius: var(--anwyn-radius, 0.875em);
 
-  @variant anwyn-dark {
-    --anwyn-time-colour: #eae7df;
-    --anwyn-time-quiet: #a19d94;
-    --anwyn-time-bed: rgb(234 231 223 / 0.09);
-    --anwyn-time-edge: rgb(234 231 223 / 0.2);
-    --anwyn-time-paper: #2a2926;
-    --anwyn-time-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-time-color: var(--anwyn-color, #ededed);
+      --anwyn-time-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-time-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-time-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-time-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-time-paper: var(--anwyn-paper, #262626);
+      --anwyn-time-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -23,14 +27,17 @@
     width: 16em;
     min-width: 0;
     max-width: 100%;
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
-    color: var(--anwyn-time-colour);
+    color: var(--anwyn-time-color);
   }
 }
 .anwyn-time:focus-visible {
-  outline: 2px solid var(--anwyn-time-colour);
+  outline: 2px solid var(--anwyn-time-color);
   outline-offset: 2px;
 }
 
@@ -39,12 +46,14 @@
   position: relative;
   height: 3.5em;
   border-radius: var(--anwyn-time-radius);
-  background: var(--anwyn-time-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-time-edge);
+  background: var(--anwyn-time-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-time-edge),
+    0 1px 2px rgb(23 23 23 / 0.05);
   transition: box-shadow 200ms ease;
 }
 .anwyn-time-field:has(> input:focus) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-time-color);
 }
 .anwyn-time-field:is([data-anwyn-invalid], :has(> input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-time-error);
@@ -123,7 +132,7 @@
 }
 .anwyn-time-open:hover {
   background: var(--anwyn-time-bed);
-  color: var(--anwyn-time-colour);
+  color: var(--anwyn-time-color);
 }
 .anwyn-time-open:disabled {
   background: none;
@@ -139,7 +148,7 @@
   stroke-linejoin: round;
 }
 .anwyn-time :is(button, .anwyn-time-wheel):focus-visible {
-  outline: 2px solid var(--anwyn-time-colour);
+  outline: 2px solid var(--anwyn-time-color);
   outline-offset: -2px;
 }
 
@@ -203,7 +212,7 @@
   outline: none;
   border-radius: calc(var(--anwyn-time-radius) + 0.25em);
   background: var(--anwyn-time-paper);
-  color: var(--anwyn-time-colour);
+  color: var(--anwyn-time-color);
   font-size: 1em;
   text-align: center;
   box-shadow:
@@ -249,8 +258,8 @@
 .anwyn-time-list > button[aria-selected="true"],
 .anwyn-time-periods > button[aria-pressed="true"],
 .anwyn-time-done {
-  background: var(--anwyn-time-colour);
-  color: var(--anwyn-time-paper);
+  background: var(--anwyn-time-fill, var(--anwyn-brand, var(--anwyn-time-color)));
+  color: var(--anwyn-brand-ink, var(--anwyn-time-paper));
 }
 .anwyn-time-list > button:focus-visible {
   outline-color: var(--anwyn-time-quiet);
@@ -310,7 +319,7 @@
   justify-content: center;
   align-items: center;
   gap: 0.5em;
-  font-size: 1.375rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 1.375);
   font-variant-numeric: tabular-nums;
 }
 /* The band the chosen time stands in. */

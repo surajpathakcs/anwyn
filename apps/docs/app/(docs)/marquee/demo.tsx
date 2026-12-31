@@ -47,7 +47,7 @@ export function NotesDemo() {
       {notes.map((row, i) => (
         <Marquee key={i} label={`Notes from guests, row ${i + 1}`} speed={i ? -18 : 18} gap="0.75rem" lean={false}>
           {row.map(([words, who]) => (
-            <figure key={who} className="w-64 self-stretch rounded-2xl border border-rule p-5">
+            <figure key={who} className="w-64 self-stretch rounded-2xl border border-edge p-5">
               <blockquote className="text-lg leading-7 text-balance">{words}</blockquote>
               <figcaption className="mt-3 text-sm text-muted">{who}</figcaption>
             </figure>

@@ -1,36 +1,38 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-tooltip) {
-  --anwyn-tooltip-colour: #262421;
-  --anwyn-tooltip-ink: #fbfaf6;
+@layer base {
+  :where(.anwyn-tooltip) {
+    --anwyn-tooltip-color: var(--anwyn-color, #171717);
+    --anwyn-tooltip-ink: #ffffff;
 
-  @variant anwyn-dark {
-    --anwyn-tooltip-colour: #eae7df;
-    --anwyn-tooltip-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-tooltip-color: var(--anwyn-color, #ededed);
+      --anwyn-tooltip-ink: #171717;
+    }
   }
-}
-:where(.anwyn-preview) {
-  --anwyn-preview-colour: #262421;
-  --anwyn-preview-quiet: #6a665e;
-  --anwyn-preview-paper: #fdfcfa;
+  :where(.anwyn-preview) {
+    --anwyn-preview-color: var(--anwyn-color, #171717);
+    --anwyn-preview-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-preview-paper: var(--anwyn-paper, #ffffff);
 
-  @variant anwyn-dark {
-    --anwyn-preview-colour: #eae7df;
-    --anwyn-preview-quiet: #a19d94;
-    --anwyn-preview-paper: #2a2926;
+    @variant anwyn-dark {
+      --anwyn-preview-color: var(--anwyn-color, #ededed);
+      --anwyn-preview-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-preview-paper: var(--anwyn-paper, #262626);
+    }
   }
 }
 @layer base {
   .anwyn-tooltip {
     max-width: min(18em, calc(100vw - 16px));
     border-radius: 0.625em;
-    font-size: 0.8125rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.8125);
     font-weight: 500;
   }
   .anwyn-preview {
     width: min(18em, calc(100vw - 16px));
-    border-radius: 1em;
-    font-size: 0.875rem;
+    border-radius: var(--anwyn-radius, 1em);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   }
 }
 
@@ -89,7 +91,7 @@
 
 /* The pill */
 .anwyn-tooltip {
-  background: var(--anwyn-tooltip-colour);
+  background: var(--anwyn-tooltip-color);
   color: var(--anwyn-tooltip-ink);
 }
 .anwyn-tooltip::after {
@@ -148,7 +150,7 @@
 .anwyn-preview {
   --anwyn-lean: 0;
   background: var(--anwyn-preview-paper);
-  color: var(--anwyn-preview-colour);
+  color: var(--anwyn-preview-color);
   font-weight: 400;
   translate: calc(var(--anwyn-lean) * 0.75em) 0;
   rotate: calc(var(--anwyn-lean) * 1.5deg);

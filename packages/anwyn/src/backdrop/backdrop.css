@@ -4,75 +4,77 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-backdrop) {
-  --anwyn-backdrop-ink: #262a2b;
-  --anwyn-backdrop-1: #b3c8d4;
-  --anwyn-backdrop-2: #ecdfd6;
-  --anwyn-backdrop-3: #f8c892;
-  --anwyn-backdrop-4: #c9a19a;
-  @variant anwyn-dark {
+@layer base {
+  :where(.anwyn-backdrop) {
+    --anwyn-backdrop-ink: #262a2b;
+    --anwyn-backdrop-1: #b3c8d4;
+    --anwyn-backdrop-2: #ecdfd6;
+    --anwyn-backdrop-3: #f8c892;
+    --anwyn-backdrop-4: #c9a19a;
+    @variant anwyn-dark {
+      --anwyn-backdrop-ink: #f3f0ea;
+      --anwyn-backdrop-1: #121b28;
+      --anwyn-backdrop-2: #323a4d;
+      --anwyn-backdrop-3: #c0744a;
+      --anwyn-backdrop-4: #43384a;
+    }
+  }
+  :where(.anwyn-backdrop[data-anwyn-kind="mist"]) {
+    --anwyn-backdrop-1: #e3e9e8;
+    --anwyn-backdrop-2: #e9eceb;
+    --anwyn-backdrop-3: #5d7672;
+    --anwyn-backdrop-4: #fbeeda;
+    @variant anwyn-dark {
+      --anwyn-backdrop-1: #1f2a2e;
+      --anwyn-backdrop-2: #38474b;
+      --anwyn-backdrop-3: #0b1214;
+      --anwyn-backdrop-4: #75706a;
+    }
+  }
+  :where(.anwyn-backdrop[data-anwyn-kind="leaves"]) {
+    --anwyn-backdrop-1: #fbf5e9;
+    --anwyn-backdrop-2: #a5a59c;
+    --anwyn-backdrop-3: #f9d9a6;
+    --anwyn-backdrop-4: #b9bd9f;
+    @variant anwyn-dark {
+      --anwyn-backdrop-1: #6b573f;
+      --anwyn-backdrop-2: #161817;
+      --anwyn-backdrop-3: #a97c4c;
+      --anwyn-backdrop-4: #2d3329;
+    }
+  }
+  :where(.anwyn-backdrop[data-anwyn-kind="water"]) {
+    --anwyn-backdrop-1: #bfdbd6;
+    --anwyn-backdrop-2: #7fb0b2;
+    --anwyn-backdrop-3: #fcfdf2;
+    --anwyn-backdrop-4: #e4dfc6;
+    @variant anwyn-dark {
+      --anwyn-backdrop-1: #1d4a50;
+      --anwyn-backdrop-2: #0d262e;
+      --anwyn-backdrop-3: #8fbfb4;
+      --anwyn-backdrop-4: #34534d;
+    }
+  }
+  :where(.anwyn-backdrop[data-anwyn-kind="paper"]) {
+    --anwyn-backdrop-1: #f1ebdf;
+    --anwyn-backdrop-2: #aea28d;
+    --anwyn-backdrop-3: #fffdf8;
+    --anwyn-backdrop-4: #b9a77f;
+    @variant anwyn-dark {
+      --anwyn-backdrop-1: #302d29;
+      --anwyn-backdrop-2: #0c0b0a;
+      --anwyn-backdrop-3: #57524a;
+      --anwyn-backdrop-4: #6b5f49;
+    }
+  }
+  /* Night is night in either theme. */
+  :where(.anwyn-backdrop[data-anwyn-kind="stars"]) {
     --anwyn-backdrop-ink: #f3f0ea;
-    --anwyn-backdrop-1: #121b28;
-    --anwyn-backdrop-2: #323a4d;
-    --anwyn-backdrop-3: #c0744a;
-    --anwyn-backdrop-4: #43384a;
+    --anwyn-backdrop-1: #0c1520;
+    --anwyn-backdrop-2: #2f4654;
+    --anwyn-backdrop-3: #fff4e0;
+    --anwyn-backdrop-4: #7d8a92;
   }
-}
-:where(.anwyn-backdrop[data-anwyn-kind="mist"]) {
-  --anwyn-backdrop-1: #e3e9e8;
-  --anwyn-backdrop-2: #e9eceb;
-  --anwyn-backdrop-3: #5d7672;
-  --anwyn-backdrop-4: #fbeeda;
-  @variant anwyn-dark {
-    --anwyn-backdrop-1: #1f2a2e;
-    --anwyn-backdrop-2: #38474b;
-    --anwyn-backdrop-3: #0b1214;
-    --anwyn-backdrop-4: #75706a;
-  }
-}
-:where(.anwyn-backdrop[data-anwyn-kind="leaves"]) {
-  --anwyn-backdrop-1: #fbf5e9;
-  --anwyn-backdrop-2: #a5a59c;
-  --anwyn-backdrop-3: #f9d9a6;
-  --anwyn-backdrop-4: #b9bd9f;
-  @variant anwyn-dark {
-    --anwyn-backdrop-1: #6b573f;
-    --anwyn-backdrop-2: #161817;
-    --anwyn-backdrop-3: #a97c4c;
-    --anwyn-backdrop-4: #2d3329;
-  }
-}
-:where(.anwyn-backdrop[data-anwyn-kind="water"]) {
-  --anwyn-backdrop-1: #bfdbd6;
-  --anwyn-backdrop-2: #7fb0b2;
-  --anwyn-backdrop-3: #fcfdf2;
-  --anwyn-backdrop-4: #e4dfc6;
-  @variant anwyn-dark {
-    --anwyn-backdrop-1: #1d4a50;
-    --anwyn-backdrop-2: #0d262e;
-    --anwyn-backdrop-3: #8fbfb4;
-    --anwyn-backdrop-4: #34534d;
-  }
-}
-:where(.anwyn-backdrop[data-anwyn-kind="paper"]) {
-  --anwyn-backdrop-1: #f1ebdf;
-  --anwyn-backdrop-2: #aea28d;
-  --anwyn-backdrop-3: #fffdf8;
-  --anwyn-backdrop-4: #b9a77f;
-  @variant anwyn-dark {
-    --anwyn-backdrop-1: #302d29;
-    --anwyn-backdrop-2: #0c0b0a;
-    --anwyn-backdrop-3: #57524a;
-    --anwyn-backdrop-4: #6b5f49;
-  }
-}
-/* Night is night in either theme. */
-:where(.anwyn-backdrop[data-anwyn-kind="stars"]) {
-  --anwyn-backdrop-ink: #f3f0ea;
-  --anwyn-backdrop-1: #0c1520;
-  --anwyn-backdrop-2: #2f4654;
-  --anwyn-backdrop-3: #fff4e0;
-  --anwyn-backdrop-4: #7d8a92;
 }
 
 @layer base {

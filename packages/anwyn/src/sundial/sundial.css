@@ -5,30 +5,32 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-sundial) {
-  --anwyn-sundial-size: 22rem;
-  --anwyn-sundial-rim: #f1ede5;
-  --anwyn-sundial-face-hi: #fbf9f4;
-  --anwyn-sundial-face-lo: #ebe6dc;
-  --anwyn-sundial-line: #a89f8e;
-  --anwyn-sundial-font: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  --anwyn-sundial-ink: #5f5748;
-  --anwyn-sundial-shadow: rgb(40 34 26 / 0.42);
-  --anwyn-sundial-pin: #8a6a3c;
-  --anwyn-sundial-pin-hi: #e0c38f;
-  --anwyn-sundial-night: rgb(20 24 40 / 0.35);
-  --anwyn-sundial-caption: currentColor;
-  --anwyn-sundial-ring-focus: currentColor;
-  @variant anwyn-dark {
-    --anwyn-sundial-rim: #1f1e1b;
-    --anwyn-sundial-face-hi: #34322d;
-    --anwyn-sundial-face-lo: #262521;
-    --anwyn-sundial-line: #6a6458;
-    --anwyn-sundial-ink: #b8af9d;
-    --anwyn-sundial-shadow: rgb(0 0 0 / 0.55);
-    --anwyn-sundial-pin: #9a7a48;
-    --anwyn-sundial-pin-hi: #d8bd8c;
-    --anwyn-sundial-night: rgb(5 8 20 / 0.45);
+@layer base {
+  :where(.anwyn-sundial) {
+    --anwyn-sundial-size: 22rem;
+    --anwyn-sundial-rim: #f1ede5;
+    --anwyn-sundial-face-hi: #fbf9f4;
+    --anwyn-sundial-face-lo: #ebe6dc;
+    --anwyn-sundial-line: #a89f8e;
+    --anwyn-sundial-font: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --anwyn-sundial-ink: #5f5748;
+    --anwyn-sundial-shadow: rgb(40 34 26 / 0.42);
+    --anwyn-sundial-pin: #8a6a3c;
+    --anwyn-sundial-pin-hi: #e0c38f;
+    --anwyn-sundial-night: rgb(20 24 40 / 0.35);
+    --anwyn-sundial-caption: currentColor;
+    --anwyn-sundial-ring-focus: currentColor;
+    @variant anwyn-dark {
+      --anwyn-sundial-rim: #1f1e1b;
+      --anwyn-sundial-face-hi: #34322d;
+      --anwyn-sundial-face-lo: #262521;
+      --anwyn-sundial-line: #6a6458;
+      --anwyn-sundial-ink: #b8af9d;
+      --anwyn-sundial-shadow: rgb(0 0 0 / 0.55);
+      --anwyn-sundial-pin: #9a7a48;
+      --anwyn-sundial-pin-hi: #d8bd8c;
+      --anwyn-sundial-night: rgb(5 8 20 / 0.45);
+    }
   }
 }
 
@@ -45,6 +47,18 @@
 .anwyn-sundial {
   flex-direction: column;
   align-items: center;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-sundial::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-sundial-in {
+  width: 100%;
   container-type: inline-size;
 }
 
@@ -184,7 +198,7 @@
 .anwyn-sundial-caption {
   margin-top: 1rem;
   color: var(--anwyn-sundial-caption);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
   text-align: center;

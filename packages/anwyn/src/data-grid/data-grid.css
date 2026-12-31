@@ -1,34 +1,36 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-grid) {
-  --anwyn-grid-row: 2.5em;
-  --anwyn-grid-height: min(34em, 72svh);
-  --anwyn-grid-paper: #fdfcfa;
-  --anwyn-grid-ink: #262421;
-  --anwyn-grid-quiet: #6a665e;
-  --anwyn-grid-head: #f5f3ee;
-  --anwyn-grid-line: rgb(38 36 33 / 0.1);
-  --anwyn-grid-shade: rgb(40 32 20 / 0.22);
-  --anwyn-grid-mark: #3f6b4f;
-  --anwyn-grid-tint: rgb(63 107 79 / 0.1);
-  --anwyn-grid-news: rgb(214 170 74 / 0.32);
-  --anwyn-grid-bad: #a8452f;
+@layer base {
+  :where(.anwyn-grid) {
+    --anwyn-grid-row: 2.5em;
+    --anwyn-grid-height: min(34em, 72svh);
+    --anwyn-grid-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-grid-ink: var(--anwyn-color, #171717);
+    --anwyn-grid-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-grid-head: #f4f4f4;
+    --anwyn-grid-line: var(--anwyn-edge, rgb(23 23 23 / 0.1));
+    --anwyn-grid-shade: rgb(40 32 20 / 0.22);
+    --anwyn-grid-mark: #3f6b4f;
+    --anwyn-grid-tint: rgb(63 107 79 / 0.1);
+    --anwyn-grid-news: rgb(214 170 74 / 0.32);
+    --anwyn-grid-bad: var(--anwyn-error, #a8452f);
 
-  @media (pointer: coarse) {
-    --anwyn-grid-row: max(2.75em, 44px);
-  }
+    @media (pointer: coarse) {
+      --anwyn-grid-row: max(2.75em, 44px);
+    }
 
-  @variant anwyn-dark {
-    --anwyn-grid-paper: #1f1e1c;
-    --anwyn-grid-ink: #eae7df;
-    --anwyn-grid-quiet: #a19d94;
-    --anwyn-grid-head: #282623;
-    --anwyn-grid-line: rgb(234 231 223 / 0.11);
-    --anwyn-grid-shade: rgb(0 0 0 / 0.6);
-    --anwyn-grid-mark: #8fbf9c;
-    --anwyn-grid-tint: rgb(143 191 156 / 0.13);
-    --anwyn-grid-news: rgb(224 184 100 / 0.26);
-    --anwyn-grid-bad: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-grid-paper: var(--anwyn-paper, #1e1e1e);
+      --anwyn-grid-ink: var(--anwyn-color, #ededed);
+      --anwyn-grid-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-grid-head: #262626;
+      --anwyn-grid-line: var(--anwyn-edge, rgb(255 255 255 / 0.11));
+      --anwyn-grid-shade: rgb(0 0 0 / 0.6);
+      --anwyn-grid-mark: #8fbf9c;
+      --anwyn-grid-tint: rgb(143 191 156 / 0.13);
+      --anwyn-grid-news: rgb(224 184 100 / 0.26);
+      --anwyn-grid-bad: var(--anwyn-error, #e08a72);
+    }
   }
 }
 
@@ -42,16 +44,30 @@
     max-width: 100%;
     max-height: var(--anwyn-grid-height);
     overflow: clip;
-    border-radius: 0.875em;
+    border-radius: var(--anwyn-radius, 0.875em);
     background: var(--anwyn-grid-paper);
     box-shadow: 0 0 0 1px var(--anwyn-grid-line);
     color: var(--anwyn-grid-ink);
-    font-size: 0.875rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.875);
     line-height: 1.4;
   }
 }
 .anwyn-grid {
   box-sizing: border-box;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-grid::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-grid-in {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   container: anwyn-grid / inline-size;
 }
 .anwyn-grid :where(div, span, button, input, textarea) {

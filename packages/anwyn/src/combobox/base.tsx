@@ -2,6 +2,7 @@
 import type { ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
+import { FieldMessage } from "../internal/field-message";
 import { FormValue } from "../internal/form-value";
 import { selectOnPress } from "../internal/select-on-press";
 import { useMergedRefs } from "../internal/ref";
@@ -108,7 +109,7 @@ export function Base(props: BaseProps): ReactElement {
           data-anwyn-field={name}
           aria-required={required || undefined}
           aria-invalid={message ? true : undefined}
-          aria-describedby={message ? `${id}-message` : undefined}
+          aria-describedby={message ? `${id}-error` : undefined}
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -140,11 +141,7 @@ export function Base(props: BaseProps): ReactElement {
           }}
         />
       </div>
-      {message ? (
-        <div id={`${id}-message`} className="anwyn-combobox-message">
-          {message}
-        </div>
-      ) : null}
+      <FieldMessage prefix="anwyn-combobox" id={id} error={message} />
       <div aria-live="polite" style={srOnly}>
         {said}
       </div>

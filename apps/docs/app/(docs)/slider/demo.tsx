@@ -16,7 +16,7 @@ export function PriceDemo() {
   const [[low, high], setPrice] = useState<[number, number]>([90, 150]);
   const count = rooms.filter((price) => price >= low && price <= high).length;
   return (
-    <div className="border-rule mx-auto my-8 max-w-sm rounded-2xl border p-6">
+    <div className="mx-auto my-8 panel max-w-sm p-6">
       <RangeSlider
         label="A night"
         min={60}
@@ -37,7 +37,7 @@ export function PriceDemo() {
 
 export function StoveDemo() {
   return (
-    <div className="border-rule mx-auto my-8 max-w-sm rounded-2xl border p-6">
+    <div className="mx-auto my-8 panel max-w-sm p-6">
       <Slider
         label="The stove"
         min={10}

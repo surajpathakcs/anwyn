@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   display: flex;
-  background: var(--anwyn-toggle-colour);
+  background: var(--anwyn-toggle-fill, var(--anwyn-brand, var(--anwyn-toggle-color)));
   color: var(--anwyn-toggle-ink);
   clip-path: inset(0 var(--anwyn-toggle-right) 0 var(--anwyn-toggle-left) round var(--anwyn-toggle-radius));
   pointer-events: none;
@@ -30,7 +30,7 @@
 }
 /* Before its place is known (and without scripts), the chosen one marks itself. */
 .anwyn-toggle-track:not([data-anwyn-placed]) > .anwyn-toggle-cell:has(> input:checked) {
-  background: var(--anwyn-toggle-colour);
+  background: var(--anwyn-toggle-fill, var(--anwyn-brand, var(--anwyn-toggle-color)));
   color: var(--anwyn-toggle-ink);
 }
 
@@ -49,7 +49,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--anwyn-toggle-colour);
+  background: var(--anwyn-toggle-fill, var(--anwyn-brand, var(--anwyn-toggle-color)));
   clip-path: inset(0 var(--after) 0 var(--before) round var(--at-start) var(--at-end) var(--at-end) var(--at-start));
   opacity: 0;
   transition:
@@ -99,7 +99,7 @@ button.anwyn-toggle-cell[aria-pressed="true"] + button:has(+ button[aria-pressed
   position: absolute;
   inset: 3px;
   z-index: 1;
-  border: 2px solid var(--anwyn-toggle-colour);
+  border: 2px solid var(--anwyn-toggle-color);
   border-radius: calc(var(--anwyn-toggle-radius) - 2px);
   pointer-events: none;
 }

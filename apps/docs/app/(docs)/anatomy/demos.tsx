@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { Anatomy } from "anwyn/anatomy";
 
-const button = "rounded-full border border-rule px-4 py-2 text-sm";
+const button = "rounded-full border border-edge px-4 py-2 text-sm";
 
 /** Three buttons in a row; hover the row to see its measurements. */
 export function RowDemo() {
@@ -41,7 +41,7 @@ export function ControlledDemo() {
           <input
             id={`${id}-email`}
             type="email"
-            className="rounded-md border border-rule bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-edge bg-background px-3 py-2 text-sm"
           />
           <button type="button" className={button}>
             Subscribe

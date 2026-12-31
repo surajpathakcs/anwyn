@@ -34,7 +34,7 @@ export function EditorDemo() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="button"
-          className="border-rule text-foreground min-h-11 rounded-full border px-5 text-sm font-medium"
+          className="border-edge text-foreground min-h-11 rounded-full border px-5 text-sm font-medium"
           onClick={() => {
             const item = new ClipboardItem({
               "text/html": new Blob([WORD], { type: "text/html" }),
@@ -54,7 +54,7 @@ export function EditorDemo() {
       </div>
       <figure className="grid min-w-0 gap-2">
         <figcaption className="text-muted text-sm">What you keep</figcaption>
-        <pre className="border-rule text-muted max-h-56 overflow-auto rounded-2xl border p-4 font-mono text-xs leading-relaxed wrap-anywhere whitespace-pre-wrap">
+        <pre className="border-edge text-muted max-h-56 overflow-auto rounded-2xl border p-4 font-mono text-xs leading-relaxed wrap-anywhere whitespace-pre-wrap">
           {letter.replace(/(<\/(?:p|h2|h3|ul|ol|li|pre|blockquote)>|<[uo]l>)(?=<)/g, "$1\n") || "Nothing yet"}
         </pre>
       </figure>

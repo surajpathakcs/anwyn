@@ -1,4 +1,5 @@
 import { useMemo, useRef, type FocusEvent, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useLatest, useMergedRefs } from "../internal/ref";
@@ -25,7 +26,7 @@ export function DataGrid<Row>({
   label,
   columns: asked,
   rows: given,
-  keyOf,
+  keyOf: keyGiven,
   onChange,
   onWidthsChange,
   empty,
@@ -36,6 +37,7 @@ export function DataGrid<Row>({
   ref,
   ...rest
 }: DataGridProps<Row>): ReactElement {
+  const keyOf = useMemo(() => asText(keyGiven), [keyGiven]);
   const id = useDomId("anwyn-grid");
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -98,122 +100,124 @@ export function DataGrid<Row>({
   const drawn = view.rows([at.row, range?.row.head ?? 0]);
   return (
     <div {...rest} ref={setRoot} className={cx("anwyn-grid", className)} data-anwyn-theme={theme}>
-      <div
-        ref={scroller}
-        role="grid"
-        aria-label={label}
-        aria-describedby={`${id}-help`}
-        aria-rowcount={rows.length + 1}
-        aria-colcount={columns.length}
-        aria-multiselectable="true"
-        aria-readonly={!editable}
-        className="anwyn-grid-scroll"
-        tabIndex={rows.length === 0 || columns.length === 0 ? 0 : -1}
-        style={tracksOf(columns, widths.widths)}
-        onKeyDown={keys.onKeyDown}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        {...clipboard.on}
-        onPointerDown={pointer.onPointerDown}
-        onMouseDown={pointer.onMouseDown}
-        onClick={pointer.onClick}
-        onDoubleClick={pointer.onDoubleClick}
-      >
-        <Head columns={columns} rect={rect} />
-        {rows.length === 0 ? (
-          <div role="row" className="anwyn-grid-empty">
-            <div role="gridcell" aria-colspan={Math.max(1, columns.length)}>
-              {empty ?? say.empty}
+      <div className="anwyn-grid-in">
+        <div
+          ref={scroller}
+          role="grid"
+          aria-label={label}
+          aria-describedby={`${id}-help`}
+          aria-rowcount={rows.length + 1}
+          aria-colcount={columns.length}
+          aria-multiselectable="true"
+          aria-readonly={!editable}
+          className="anwyn-grid-scroll"
+          tabIndex={rows.length === 0 || columns.length === 0 ? 0 : -1}
+          style={tracksOf(columns, widths.widths)}
+          onKeyDown={keys.onKeyDown}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          {...clipboard.on}
+          onPointerDown={pointer.onPointerDown}
+          onMouseDown={pointer.onMouseDown}
+          onClick={pointer.onClick}
+          onDoubleClick={pointer.onDoubleClick}
+        >
+          <Head columns={columns} rect={rect} />
+          {rows.length === 0 ? (
+            <div role="row" className="anwyn-grid-empty">
+              <div role="gridcell" aria-colspan={Math.max(1, columns.length)}>
+                {empty ?? say.empty}
+              </div>
             </div>
-          </div>
-        ) : (
-          <div
-            role="rowgroup"
-            data-body=""
-            className="anwyn-grid-body"
-            style={{ height: `calc(var(--anwyn-grid-row) * ${rows.length})` }}
-          >
-            {drawn.map((index) => {
-              const name = places.keys[index];
-              const [from, to, first, last] = edgesIn(index, rect);
-              const [dashFrom, dashTo, dashFirst, dashLast] = edgesIn(index, dash);
-              return (
-                <GridRow
-                  key={places.index.get(name) === index ? name : `${name} ${index}`}
-                  {...{ name, index, look, from, to, first, last, dashFrom, dashTo, dashFirst, dashLast }}
-                  row={rows[index]}
-                  doubled={places.doubled.has(name)}
-                  marks={places.doubled.has(name) ? undefined : marks.get(name)}
-                  at={index === at.row ? at.col : -1}
-                  editing={own?.key === name ? own : null}
-                />
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {said.loud && said.text ? (
-        <div className="anwyn-grid-said" aria-hidden="true">
-          <span>{said.text}</span>
+          ) : (
+            <div
+              role="rowgroup"
+              data-body=""
+              className="anwyn-grid-body"
+              style={{ height: `calc(var(--anwyn-grid-row) * ${rows.length})` }}
+            >
+              {drawn.map((index) => {
+                const name = places.keys[index];
+                const [from, to, first, last] = edgesIn(index, rect);
+                const [dashFrom, dashTo, dashFirst, dashLast] = edgesIn(index, dash);
+                return (
+                  <GridRow
+                    key={places.index.get(name) === index ? name : `${name} ${index}`}
+                    {...{ name, index, look, from, to, first, last, dashFrom, dashTo, dashFirst, dashLast }}
+                    row={rows[index]}
+                    doubled={places.doubled.has(name)}
+                    marks={places.doubled.has(name) ? undefined : marks.get(name)}
+                    at={index === at.row ? at.col : -1}
+                    editing={own?.key === name ? own : null}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
-      ) : elsewhere && next && !own ? (
-        <Refused
-          say={say}
-          count={refused.length}
-          onShow={() => {
-            backTo();
-            grid.select(cellAt(next.row, next.col));
-          }}
-          onDismiss={() => {
-            backTo();
-            saves.forget(refused.map(({ row, col }) => verbs.nameOf(row, col)));
-          }}
-        />
-      ) : null}
-      {reason ? (
-        <Note
-          id={`${id}-note`}
-          {...{ cell, scroller, reason }}
-          again={say.again}
-          onAgain={
-            act === undefined
-              ? undefined
-              : () => {
-                  backTo();
-                  saves.again(act);
-                }
-          }
-        />
-      ) : null}
-      {own && options && options.length > 0 && column && !reason ? (
-        <Choices
-          id={`${id}-field`}
-          {...{ cell, scroller, options }}
-          label={column.header}
-          pick={own.pick}
-          onPick={(index) => editor.finish(false, index)}
-        />
-      ) : null}
-      {editable && rows.length > 0 ? (
-        <Tools
-          say={say}
-          acts={{
-            edit: pointer.edit,
-            copy: clipboard.copy,
-            paste: clipboard.paste,
-            clear: verbs.clear,
-            undo: () => verbs.travel("undo"),
-            redo: () => verbs.travel("redo"),
-          }}
-        />
-      ) : null}
-      <span id={`${id}-help`} hidden>
-        {say.help}
-      </span>
-      <span role="status" style={srOnly}>
-        {said.text}
-      </span>
+
+        {said.loud && said.text ? (
+          <div className="anwyn-grid-said" aria-hidden="true">
+            <span>{said.text}</span>
+          </div>
+        ) : elsewhere && next && !own ? (
+          <Refused
+            say={say}
+            count={refused.length}
+            onShow={() => {
+              backTo();
+              grid.select(cellAt(next.row, next.col));
+            }}
+            onDismiss={() => {
+              backTo();
+              saves.forget(refused.map(({ row, col }) => verbs.nameOf(row, col)));
+            }}
+          />
+        ) : null}
+        {reason ? (
+          <Note
+            id={`${id}-note`}
+            {...{ cell, scroller, reason }}
+            again={say.again}
+            onAgain={
+              act === undefined
+                ? undefined
+                : () => {
+                    backTo();
+                    saves.again(act);
+                  }
+            }
+          />
+        ) : null}
+        {own && options && options.length > 0 && column && !reason ? (
+          <Choices
+            id={`${id}-field`}
+            {...{ cell, scroller, options }}
+            label={column.header}
+            pick={own.pick}
+            onPick={(index) => editor.finish(false, index)}
+          />
+        ) : null}
+        {editable && rows.length > 0 ? (
+          <Tools
+            say={say}
+            acts={{
+              edit: pointer.edit,
+              copy: clipboard.copy,
+              paste: clipboard.paste,
+              clear: verbs.clear,
+              undo: () => verbs.travel("undo"),
+              redo: () => verbs.travel("redo"),
+            }}
+          />
+        ) : null}
+        <span id={`${id}-help`} hidden>
+          {say.help}
+        </span>
+        <span role="status" style={srOnly}>
+          {said.text}
+        </span>
+      </div>
     </div>
   );
 }

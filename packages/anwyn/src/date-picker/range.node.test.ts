@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { monthGrid } from "../internal/days";
 import { moveCell, moveDay } from "../internal/day-keys";
 import { place } from "./place";
-import { bandOf, canPress, canSpan, NONE, pick, stretchOf, type Rules } from "./range";
+import { bandOf, canOpen, canSpan, NONE, pick, refusalOf, stretchOf, type Rules } from "./range";
 
 const taken = new Set(["2027-01-10", "2027-01-11"]);
 const rules: Rules = { isUnavailable: (day) => taken.has(day), minNights: 2, maxNights: 7 };
@@ -19,31 +19,56 @@ describe("choosing a range", () => {
     assert.equal(canSpan(day(12), day(19), rules), true);
   });
 
-  it("starts, finishes, and turns round for an earlier day", () => {
-    assert.deepEqual(pick(NONE, day(3), rules), range(3));
-    assert.deepEqual(pick(range(3), day(6), rules), range(3, 6));
-    assert.deepEqual(pick(range(6), day(3), rules), range(3, 6));
-    assert.deepEqual(pick(range(3, 6), day(20), rules), range(20));
-    assert.deepEqual(pick(range(7), day(10), rules), range(7, 10));
+  const free: Rules = { minNights: 1, maxNights: Infinity };
+
+  it("asks for the first day, then the last, with no limit of its own", () => {
+    assert.deepEqual(pick(NONE, day(3), free), range(3));
+    for (const last of ["2027-01-04", "2027-01-23", "2027-02-17", "2029-06-01"]) {
+      assert.deepEqual(pick(range(3), last, free), { from: day(3), to: last });
+    }
+    assert.deepEqual(pick(range(6), day(3), free), range(3));
+    assert.equal(pick(range(3), day(3), free), null);
+    assert.deepEqual(pick(range(3), day(3), { ...free, minNights: 0 }), range(3, 3));
   });
 
-  it("starts again rather than crossing a taken night, and ignores a stay too short", () => {
-    assert.deepEqual(pick(range(7), day(14), rules), range(14));
-    const short = range(3);
-    assert.equal(pick(short, day(4), rules), short);
-    assert.equal(canPress(short, day(4), rules), false);
-    assert.equal(canPress(short, day(10), rules), true);
-    assert.equal(canPress(NONE, day(10), rules), false);
-    assert.equal(canPress(null, day(9), rules), true);
-    assert.deepEqual(pick(range(3), day(3), rules), NONE);
-    assert.deepEqual(pick(range(3), day(3), { ...rules, minNights: 0 }), range(3, 3));
-    assert.equal(pick(NONE, day(10), rules), NONE);
+  it("starts again after a finished range, wherever the press is", () => {
+    for (const date of [2, 3, 5, 6, 20]) assert.deepEqual(pick(range(3, 6), day(date), free), range(date));
   });
 
-  it("draws a band to where you point, either way", () => {
+  it("keeps a last day that was typed on its own", () => {
+    assert.deepEqual(pick({ from: "", to: day(9) }, day(4), free), range(4, 9));
+    assert.deepEqual(pick({ from: "", to: day(9) }, day(12), free), range(12));
+  });
+
+  it("never offers a first day with no last day to go with it", () => {
+    assert.equal(canOpen(day(9), rules), false);
+    assert.equal(canOpen(day(8), rules), true);
+    assert.equal(canOpen(day(31), { ...free, max: day(31) }), false);
+  });
+
+  it("says why whenever it refuses, and only then", () => {
+    const bound = { ...rules, min: day(2), max: day(28) };
+    const why = (from: typeof NONE, date: number) => refusalOf(from, day(date), bound);
+    assert.deepEqual(why(NONE, 1), { why: "early", day: day(2) });
+    assert.deepEqual(why(NONE, 29), { why: "late", day: day(28) });
+    assert.deepEqual(why(NONE, 10), { why: "taken" });
+    assert.deepEqual(why(NONE, 9), { why: "cramped", nights: 2 });
+    assert.deepEqual(why(range(5), 5), { why: "same" });
+    assert.deepEqual(why(range(5), 6), { why: "short", nights: 1 });
+    assert.deepEqual(why(range(5), 11), { why: "blocked", day: day(10) });
+    assert.deepEqual(why(range(12), 20), { why: "long", nights: 8 });
+    for (const from of [NONE, range(5), range(12), range(12, 15)]) {
+      for (let date = 1; date <= 31; date++) {
+        assert.equal(why(from, date) === null, pick(from, day(date), bound) !== null, `${from.from} ${date}`);
+      }
+    }
+  });
+
+  it("draws a band to where you point", () => {
     assert.deepEqual(bandOf(range(3), day(6), rules), range(3, 6));
-    assert.deepEqual(bandOf(range(6), day(3), rules), range(3, 6));
+    assert.equal(bandOf(range(6), day(3), rules), null);
     assert.equal(bandOf(range(7), day(14), rules), null);
+    assert.equal(bandOf(range(3), "", rules), null);
     assert.deepEqual(bandOf(range(3, 6), day(20), rules), range(3, 6));
   });
 

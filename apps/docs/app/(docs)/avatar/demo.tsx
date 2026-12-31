@@ -27,7 +27,7 @@ export function StaffDemo() {
   }, [round]);
 
   return (
-    <div className="mt-12 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-12 panel p-7 sm:p-9">
       <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         {staff.slice(0, 5).map(({ name, photo, status, does }, i) => (
           <li key={name} className="flex items-center gap-4">
@@ -46,7 +46,7 @@ export function StaffDemo() {
       </ul>
       <button
         type="button"
-        className="mt-7 min-h-11 rounded-full border border-rule px-5 text-sm font-medium"
+        className="mt-7 min-h-11 rounded-full border border-edge px-5 text-sm font-medium"
         onClick={() => {
           setHere([]);
           setRound(round + 1);
@@ -61,7 +61,7 @@ export function StaffDemo() {
 export function GroupDemo() {
   const [all, setAll] = useState(false);
   return (
-    <div className="mt-6 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel p-7 sm:p-9">
       <AvatarGroup label="Who works here" className="text-xl" max={all ? staff.length : 4} onMore={() => setAll(true)}>
         {staff.map(({ name, photo, status }) => (
           <Avatar key={name} name={name} src={`/samples/${photo}`} status={status} />
@@ -74,7 +74,7 @@ export function GroupDemo() {
 
 export function SizesDemo() {
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-5 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel flex flex-wrap items-center gap-5 p-7 sm:p-9">
       <Avatar name="Isla MacLeod" className="size-6" />
       <Avatar name="Ruaridh Beaton" className="size-9" status="online" />
       <Avatar name="Mhairi Nicolson" className="text-2xl" status="away" />

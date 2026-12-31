@@ -98,7 +98,7 @@ export function SchemeDemo() {
   const [nights, setNights] = useState(2);
   return (
     <Compare
-      className="mt-6 h-72 rounded-3xl border border-rule"
+      className="mt-6 h-72 rounded-3xl border border-edge"
       label="Compare light and dark"
       valueText={(value) => `${value}% light`}
       before={<Card nights={nights} onNights={setNights} />}

@@ -1,12 +1,13 @@
 // One line of the list: a link, a button, or plain words.
 import type { ElementType, ReactElement } from "react";
+import { Linked, type LinkWith } from "../internal/linked";
 import { srOnly } from "../internal/sr-only";
 import { Picture } from "./picture";
 import type { PeekItem } from "./types";
 
 export function Row({
   item,
-  as,
+  link: made,
   on,
   thumbs,
   picture,
@@ -14,7 +15,7 @@ export function Row({
   onFail,
 }: {
   item: PeekItem;
-  as: ElementType;
+  link: LinkWith;
   on: boolean;
   /** Whether rows keep a place for a thumb. */
   thumbs: boolean;
@@ -25,11 +26,11 @@ export function Row({
   onFail: (src: string) => void;
 }): ReactElement {
   const link = item.href !== undefined;
-  const Root: ElementType = link ? as : item.onSelect ? "button" : "div";
+  const Root: ElementType = link ? Linked : item.onSelect ? "button" : "div";
   return (
     <li className="anwyn-peek-row" data-anwyn-peek-row="" data-anwyn-on={on ? "" : undefined}>
       <Root
-        {...(link ? { href: item.href } : item.onSelect ? { type: "button" } : {})}
+        {...(link ? { with: made, href: item.href } : item.onSelect ? { type: "button" } : {})}
         className="anwyn-peek-hit"
         onClick={item.onSelect}
       >

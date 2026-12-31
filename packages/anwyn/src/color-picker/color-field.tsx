@@ -17,7 +17,7 @@ export function ColorField({
   value,
   defaultValue,
   onValueChange,
-  onValueCommitted,
+  onValueCommit,
   alpha = false,
   swatches,
   format = "hex",
@@ -40,7 +40,7 @@ export function ColorField({
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const words = { ...defaultLabels, ...labels };
-  const state = useColour({ value, defaultValue, onValueChange, onValueCommitted, alpha, format, clears: true });
+  const state = useColour({ value, defaultValue, onValueChange, onValueCommit, alpha, format, clears: true });
   const [phase, setPhase] = useState<"closed" | "open" | "leaving">("closed");
   const close = (): void => setPhase((now) => (now === "open" ? "leaving" : now));
   useNudge(box, error);

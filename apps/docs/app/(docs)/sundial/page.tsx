@@ -81,11 +81,9 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="sundial" />
-      <Code>{`import "anwyn/sundial.css";`}</Code>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Sundial } from "anwyn/sundial";
+      <Code>{`import { Sundial } from "anwyn/sundial";
 import "anwyn/sundial.css";
 
 <Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
@@ -93,7 +91,7 @@ import "anwyn/sundial.css";
       <p className={p}>Show a fixed moment instead of the live time.</p>
       <Code>{`<Sundial ... time={Date.UTC(2026, 5, 21, 6, 0)} />`}</Code>
       <p className={p}>Use 24 hour times.</p>
-      <Code>{`<Sundial ... hourCycle="h23" />`}</Code>
+      <Code>{`<Sundial ... hour12={false} />`}</Code>
       <p className={p}>Write your own caption, or leave it out.</p>
       <Code>{`
 <Sundial ... caption={(m) => (m.live ? \`\${m.formatted} now\` : m.formatted)} />
@@ -129,7 +127,7 @@ import "anwyn/sundial.css";
             default: "visitor's",
             children: "Language and region for times, such as en-GB.",
           },
-          { name: "hourCycle", type: '"h12" | "h23"', default: "locale's", children: "12 or 24 hour times." },
+          { name: "hour12", type: "boolean", default: "locale's", children: "12 or 24 hour times." },
           {
             name: "caption",
             type: "boolean | (moment) => ReactNode",
@@ -140,7 +138,8 @@ import "anwyn/sundial.css";
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette the stone uses. auto follows the system setting.",
+            children:
+              "Which palette the stone uses. Auto follows your site's own switch, or else the visitor's system.",
           },
           {
             name: "label",

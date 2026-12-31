@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Progress, Steps } from "anwyn/progress";
-import "anwyn/progress.css";
 
 <Progress label="Sending photos" value={25} note="3 of 12 photos" />`}</Code>
       <p className={p}>
@@ -46,13 +45,13 @@ import "anwyn/progress.css";
 
       <h3 className={h3}>Steps</h3>
       <p className={p}>
-        <C>current</C> is the step you&apos;re on, and the number of steps when all are done. With <C>onStepSelect</C>,
+        <C>current</C> is the step you&apos;re on, and the number of steps when all are done. With <C>onStepPress</C>,
         finished steps can be pressed. A row becomes a column where there is less than 30rem.
       </p>
       <Code>{`<Steps
   steps={[{ id: "dates", label: "Dates" }, { id: "room", label: "Room" }]}
   current={current}
-  onStepSelect={setCurrent}
+  onStepPress={setCurrent}
 />`}</Code>
       <BookingDemo />
 
@@ -84,7 +83,7 @@ import "anwyn/progress.css";
           { name: "steps", type: "{ id, label, detail? }[]", children: "The steps, in order." },
           { name: "current", type: "number", children: "The step you're on, from 0." },
           {
-            name: "onStepSelect",
+            name: "onStepPress",
             type: "(index: number) => void",
             optional: true,
             children: "Makes finished steps buttons.",
@@ -105,9 +104,9 @@ import "anwyn/progress.css";
       <p className={p}>Both take the same variables. Sizes follow the font size.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-progress-colour", light: "#262421", dark: "#eae7df", children: "Words, bar and lines." },
-          { name: "--anwyn-progress-quiet", light: "#6a665e", dark: "#a19d94", children: "Figures and details." },
-          { name: "--anwyn-progress-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Tracks." },
+          { name: "--anwyn-progress-color", light: "#171717", dark: "#ededed", children: "Words, bar and lines." },
+          { name: "--anwyn-progress-quiet", light: "#666666", dark: "#a1a1a1", children: "Figures and details." },
+          { name: "--anwyn-progress-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Tracks." },
           { name: "--anwyn-progress-light", light: "white at 30%", dark: "white at 70%", children: "The leading end." },
           { name: "--anwyn-progress-good", light: "#3f6b4f", dark: "#8fbf9c", children: "The tick." },
           { name: "--anwyn-progress-error", light: "#a8452f", dark: "#e08a72", children: "Failed." },

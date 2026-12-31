@@ -1,0 +1,262 @@
+/* Everything is laid out large, not scaled up, so a drag moves a component exactly as far as the hand goes. */
+html:has(.motion) {
+  overflow: hidden;
+  font-size: 40px;
+  background: #0b0b0c;
+}
+.motion {
+  --anwyn-brand: #e8a04a;
+  --anwyn-brand-ink: #17120b;
+  --anwyn-error: #d8692f;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  background: radial-gradient(90% 80% at 50% -12%, rgb(255 226 184 / 0.13), transparent 70%) #0b0b0c;
+  color: #f3ede3;
+}
+.motion-lens {
+  position: absolute;
+  inset: 0;
+  filter: var(--smear, none);
+}
+.motion-shot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  visibility: hidden;
+  &[data-on] {
+    visibility: visible;
+  }
+}
+.motion-word {
+  position: absolute;
+  left: 70px;
+  top: 34px;
+  margin: 0;
+  font-size: 400px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#motion-slide .anwyn-button-slide {
+  --anwyn-size: 2.9rem;
+  width: 1720px;
+}
+#motion-switch .anwyn-switch {
+  --anwyn-size: 4.2rem;
+  position: relative;
+  width: 1640px;
+  white-space: nowrap;
+}
+#motion-slider .anwyn-slider-head {
+  margin-bottom: 1.6em;
+}
+.motion-lamp,
+.motion-heat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.motion-lamp {
+  background: radial-gradient(75% 95% at 84% 50%, rgb(255 190 104 / 0.62), rgb(214 118 34 / 0.2) 48%, transparent 78%);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+  &[data-on] {
+    opacity: 1;
+  }
+}
+.motion-heat {
+  background: linear-gradient(0deg, rgb(226 106 32 / 0.6), rgb(214 118 34 / 0.12) 52%, transparent 80%);
+}
+#motion-slider .anwyn-slider {
+  --anwyn-size: 3.5rem;
+  position: relative;
+  width: 1640px;
+}
+#motion-compare .anwyn-compare {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  border-radius: 0;
+}
+.motion-photo {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  &[data-faded] {
+    filter: grayscale(1) contrast(0.92) brightness(0.62);
+  }
+}
+#motion-compare .motion-word {
+  top: auto;
+  bottom: 60px;
+}
+#motion-carousel .anwyn-carousel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 330px;
+}
+.motion-room {
+  aspect-ratio: 4 / 3;
+  border-radius: 40px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.12);
+}
+#motion-carousel .anwyn-carousel-controls {
+  display: none;
+}
+#motion-swipe ul {
+  width: 1700px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#motion-swipe li {
+  margin: 14px 0;
+  border-radius: 44px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.09);
+}
+#motion-swipe .anwyn-swipe {
+  font-size: 46px;
+  --anwyn-swipe-paper: #19191b;
+}
+.motion-letter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 40px;
+  padding: 50px 60px;
+  font-size: 52px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  b {
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  time,
+  span {
+    color: #a39c91;
+  }
+}
+#motion-sort .anwyn-sortable {
+  --anwyn-size: 1.4rem;
+  --anwyn-sortable-card: #19191b;
+  position: relative;
+  width: 860px;
+  margin: 170px 0 0 975px;
+}
+#motion-sort .motion-word {
+  top: 20px;
+}
+.motion-stop {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 14px 0;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  img {
+    width: 130px;
+    height: 130px;
+    border-radius: 28px;
+    object-fit: cover;
+  }
+  b {
+    flex: 1;
+    font-weight: 600;
+  }
+  span {
+    padding-right: 44px;
+    font-size: 42px;
+    color: #a39c91;
+  }
+}
+#motion-count {
+  justify-items: center;
+  .anwyn-counter {
+    --anwyn-counter-time: 1050ms;
+    font-size: 570px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.065em;
+  }
+}
+.motion-small {
+  margin: 10px 0 0;
+  font-size: 54px;
+  letter-spacing: -0.02em;
+  color: #a39c91;
+}
+#motion-globe .anwyn-globe {
+  --anwyn-globe-size: 1500px;
+  position: absolute;
+  left: 380px;
+  top: -110px;
+  width: 1500px;
+}
+#motion-sign {
+  .anwyn-signature {
+    --anwyn-signature-bed: transparent;
+    --anwyn-signature-edge: transparent;
+    --anwyn-signature-color: #f3ede3;
+    width: 1700px;
+    max-width: none;
+    transition: translate 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .anwyn-signature-label,
+  .anwyn-signature-below,
+  .anwyn-signature-tools,
+  .anwyn-signature-message {
+    visibility: hidden;
+  }
+}
+.motion-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  font-size: 60px;
+  letter-spacing: -0.025em;
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity 420ms ease,
+    translate 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  p {
+    margin: 0;
+  }
+  code {
+    padding: 18px 36px;
+    border-radius: 999px;
+    background: var(--anwyn-brand);
+    color: var(--anwyn-brand-ink);
+    font:
+      500 46px var(--font-geist-mono),
+      monospace;
+  }
+}
+.motion[data-end] {
+  .motion-end {
+    opacity: 1;
+    translate: none;
+  }
+  .anwyn-signature {
+    translate: 0 -70px;
+  }
+}
+nextjs-portal {
+  display: none;
+}

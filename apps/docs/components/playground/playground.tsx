@@ -48,7 +48,7 @@ export function Playground<C extends Controls>({
     <section aria-label={`${spec.component} playground`} className="mt-10">
       {frame(<Fragment key={restartKey}>{spec.render(values, colours as CSSProperties)}</Fragment>)}
 
-      <div className="overflow-hidden rounded-3xl border border-rule">
+      <div className="panel overflow-hidden">
         <div className="grid grid-cols-1 gap-x-12 gap-y-1 px-5 pt-5 sm:grid-cols-2 sm:px-7">
           {controls.map(([name, control]) => (
             <Field

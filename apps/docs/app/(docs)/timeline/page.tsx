@@ -43,7 +43,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Timeline } from "anwyn/timeline";
-import "anwyn/timeline.css";
 
 <Timeline
   label="Work"
@@ -106,19 +105,19 @@ import "anwyn/timeline.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-timeline-colour",
-            light: "#262421",
-            dark: "#eae7df",
+            name: "--anwyn-timeline-color",
+            light: "#171717",
+            dark: "#ededed",
             children: "The ink and current title.",
           },
-          { name: "--anwyn-timeline-quiet", light: "#6a665e", dark: "#a19d94", children: "Other titles, small lines." },
+          { name: "--anwyn-timeline-quiet", light: "#666666", dark: "#a1a1a1", children: "Other titles, small lines." },
           {
             name: "--anwyn-timeline-line",
-            light: "#262421 at 18%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 18%",
+            dark: "#ededed at 20%",
             children: "The bare line.",
           },
-          { name: "--anwyn-timeline-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Behind marks and years." },
+          { name: "--anwyn-timeline-paper", light: "#ffffff", dark: "#171717", children: "Behind marks and years." },
           { name: "--anwyn-timeline-top", light: "6rem", dark: "6rem", children: "Where the year stays." },
         ]}
       />

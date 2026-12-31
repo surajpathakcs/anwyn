@@ -1,11 +1,12 @@
 // The nested lists: each item, and under a folder the drawer its items slide out of.
-import { useState, type ElementType, type ReactElement } from "react";
+import { useState, type ReactElement } from "react";
+import type { LinkWith } from "../internal/linked";
 import { Row } from "./row";
 import type { TreeItem } from "./types";
 
 export interface View {
   id: string;
-  Link: ElementType;
+  link: LinkWith;
   open: ReadonlySet<string>;
   selected: string | null;
   /** The folders the chosen item is in. */
@@ -46,7 +47,7 @@ function Node({ item, level, view }: NodeProps): ReactElement {
       aria-disabled={item.disabled === true ? true : undefined}
       aria-busy={busy || undefined}
     >
-      <Row item={item} id={row} Link={view.Link} loading={busy ? view.words.loading : undefined} />
+      <Row item={item} id={row} link={view.link} loading={busy ? view.words.loading : undefined} />
       {folder ? (
         <div className="anwyn-tree-fold" data-anwyn-open={open || undefined} inert={!open}>
           <ul role="group" data-anwyn-current={view.path.has(item.id) || undefined}>

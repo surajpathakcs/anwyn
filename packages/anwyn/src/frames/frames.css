@@ -1,41 +1,43 @@
 @import "../internal/theme.css";
 
-/*
+@layer base {
+  /*
  * Everything is measured in --u: one pixel of the device's own screen, however large the frame is drawn. Container
  * units do that without a script, so the server's first picture is the last one.
  */
-:where(.anwyn-frames) {
-  /* What is behind your page. */
-  --anwyn-frames-screen: #fbfaf7;
-  --anwyn-frames-status: #262421;
-  /* How dark a shadow it throws, 0 to 1. */
-  --anwyn-frames-shadow: 0.34;
+  :where(.anwyn-frames) {
+    /* What is behind your page. */
+    --anwyn-frames-screen: #fbfaf7;
+    --anwyn-frames-status: #262421;
+    /* How dark a shadow it throws, 0 to 1. */
+    --anwyn-frames-shadow: 0.34;
 
-  --shade: #1e1810;
+    --shade: #1e1810;
 
-  @variant anwyn-dark {
-    --anwyn-frames-shadow: 0.75;
-    --shade: #000;
+    @variant anwyn-dark {
+      --anwyn-frames-shadow: 0.75;
+      --shade: #000;
+    }
   }
-}
-/* The metal: in the light, in the open, in the shade, and at its darkest edge. */
-:where(.anwyn-frames[data-anwyn-colour="graphite"]) {
-  --metal-1: #a9a8a6;
-  --metal-2: #5f5e5d;
-  --metal-3: #3a3a3a;
-  --metal-4: #1b1b1c;
-}
-:where(.anwyn-frames[data-anwyn-colour="silver"]) {
-  --metal-1: #ffffff;
-  --metal-2: #d3d3d1;
-  --metal-3: #a3a3a2;
-  --metal-4: #6f6f6f;
-}
-:where(.anwyn-frames[data-anwyn-colour="sand"]) {
-  --metal-1: #fbf0df;
-  --metal-2: #cdb89b;
-  --metal-3: #a28c6e;
-  --metal-4: #6b5a44;
+  /* The metal: in the light, in the open, in the shade, and at its darkest edge. */
+  :where(.anwyn-frames[data-anwyn-color="graphite"]) {
+    --metal-1: #a9a8a6;
+    --metal-2: #5f5e5d;
+    --metal-3: #3a3a3a;
+    --metal-4: #1b1b1c;
+  }
+  :where(.anwyn-frames[data-anwyn-color="silver"]) {
+    --metal-1: #ffffff;
+    --metal-2: #d3d3d1;
+    --metal-3: #a3a3a2;
+    --metal-4: #6f6f6f;
+  }
+  :where(.anwyn-frames[data-anwyn-color="sand"]) {
+    --metal-1: #fbf0df;
+    --metal-2: #cdb89b;
+    --metal-3: #a28c6e;
+    --metal-4: #6b5a44;
+  }
 }
 @layer base {
   .anwyn-frames {
@@ -51,8 +53,21 @@
 .anwyn-frames {
   --lean-x: 0;
   --lean-y: 0;
-  container-type: inline-size;
   aspect-ratio: var(--span) / var(--tall);
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-frames::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-frames-in {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
 }
 .anwyn-frames[data-anwyn-frame="phone"] {
   --page-w: 390;
@@ -369,13 +384,13 @@
   --bar-well: rgb(255 255 255 / 0.85);
   --bar-edge: rgb(60 52 40 / 0.2);
 }
-[data-anwyn-frame="browser"][data-anwyn-colour="sand"] {
+[data-anwyn-frame="browser"][data-anwyn-color="sand"] {
   --bar-1: #f4ebdd;
   --bar-2: #e7dac5;
   --bar-ink: #66573f;
   --bar-well: rgb(255 252 245 / 0.75);
 }
-[data-anwyn-frame="browser"][data-anwyn-colour="graphite"] {
+[data-anwyn-frame="browser"][data-anwyn-color="graphite"] {
   --bar-1: #3a3937;
   --bar-2: #2c2b2a;
   --bar-ink: #b9b5ac;
@@ -462,6 +477,8 @@
 /* At an angle: a solid thing, cut into slices from front to back. */
 .anwyn-frames[data-anwyn-tilt] {
   --turn: 31deg;
+}
+[data-anwyn-tilt] > .anwyn-frames-in {
   perspective: 450cqw;
 }
 .anwyn-frames[data-anwyn-tilt="right"] {
@@ -474,7 +491,7 @@
 .anwyn-frames:is([data-anwyn-frame="tablet"], [data-anwyn-frame="browser"])[data-anwyn-tilt="right"] {
   --turn: -21deg;
 }
-[data-anwyn-tilt] > .anwyn-frames-body {
+[data-anwyn-tilt] > .anwyn-frames-in > .anwyn-frames-body {
   --deep: calc(var(--thick, 8) * var(--u));
   transform-style: preserve-3d;
   transform: rotateX(calc(11deg - var(--lean-y) * 5deg)) rotateY(calc(var(--turn) + var(--lean-x) * 8deg))

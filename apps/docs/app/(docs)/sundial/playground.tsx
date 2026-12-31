@@ -13,7 +13,7 @@ const places = {
 
 const controls = {
   city: choice(["Kathmandu", "Reykjavik", "Nairobi", "Sydney"], { prop: false }),
-  hourCycle: choice(["h12", "h23"]),
+  hour12: toggle(false),
   caption: toggle(true),
   theme: choice(["auto", "light", "dark"]),
 };

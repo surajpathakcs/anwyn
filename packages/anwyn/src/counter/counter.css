@@ -5,8 +5,10 @@
   initial-value: 0;
 }
 
-:where(.anwyn-counter) {
-  --anwyn-counter-time: 900ms;
+@layer base {
+  :where(.anwyn-counter) {
+    --anwyn-counter-time: 900ms;
+  }
 }
 @layer base {
   .anwyn-counter {

@@ -1,12 +1,14 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-marquee) {
-  --anwyn-marquee-colour: #262421;
-  --anwyn-marquee-ink: #fbfaf6;
+@layer base {
+  :where(.anwyn-marquee) {
+    --anwyn-marquee-color: var(--anwyn-color, #171717);
+    --anwyn-marquee-ink: #ffffff;
 
-  @variant anwyn-dark {
-    --anwyn-marquee-colour: #eae7df;
-    --anwyn-marquee-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-marquee-color: var(--anwyn-color, #ededed);
+      --anwyn-marquee-ink: #171717;
+    }
   }
 }
 @layer base {
@@ -20,6 +22,18 @@
   .anwyn-marquee[data-anwyn-direction="column"] {
     height: 20em;
   }
+}
+/* Its row is far wider than a page, so the row asks for no width. These two words, a wide space apart, ask instead. */
+.anwyn-marquee:not([data-anwyn-direction="column"])::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-marquee:not([data-anwyn-direction="column"]) > .anwyn-marquee-view {
+  contain: inline-size;
 }
 .anwyn-marquee-view {
   /* Not "hidden": the browser would scroll it to whatever takes focus, on top of our own move. */
@@ -111,7 +125,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-marquee-colour);
+  background: var(--anwyn-marquee-color);
   color: var(--anwyn-marquee-ink);
   opacity: 0;
   cursor: pointer;
@@ -129,7 +143,7 @@
   transition-duration: 220ms;
 }
 .anwyn-marquee-pause:focus-visible {
-  outline: 2px solid var(--anwyn-marquee-colour);
+  outline: 2px solid var(--anwyn-marquee-color);
   outline-offset: 3px;
 }
 /* With no hover there's nothing to bring it out, so it's always there: under the band, clear of the words. */

@@ -1,4 +1,5 @@
 import { useRef, type KeyboardEvent, type ReactElement } from "react";
+import { useClickType } from "../internal/click-type";
 import { isRtl } from "./use-line";
 import type { TagFieldLabels } from "./types";
 import type { Tags } from "./use-tags";
@@ -20,6 +21,7 @@ export function Tag({ tags, index, labels, disabled, readOnly, help, onType }: T
   const tag = tags.tags[index];
   /** It had the focus before it was pressed. */
   const wasHere = useRef(false);
+  const click = useClickType();
 
   const goTo = (at: number | null): void => {
     tags.goTo(at);
@@ -96,13 +98,14 @@ export function Tag({ tags, index, labels, disabled, readOnly, help, onType }: T
             disabled={disabled}
             // The focus stays where it is, and a phone's keyboard with it.
             onMouseDown={(event) => event.preventDefault()}
+            onPointerDown={click.onPointerDown}
             onClick={(event) => {
               const field = event.currentTarget.closest(".anwyn-tag-box");
-              const { pointerType } = event.nativeEvent as Partial<PointerEvent>;
+              const isFinger = click.typeOf(event) === "touch";
               const isHere = field?.contains(document.activeElement) === true;
               const isInLine = isHere && document.activeElement?.tagName === "INPUT";
-              if (isInLine || (pointerType === "touch" && !isHere)) tags.remove(index);
-              else if (pointerType === "touch") tags.remove(index, "on");
+              if (isInLine || (isFinger && !isHere)) tags.remove(index);
+              else if (isFinger) tags.remove(index, "on");
               else {
                 onType();
                 tags.remove(index);

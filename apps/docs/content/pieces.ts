@@ -12,6 +12,7 @@ export type Slug =
   | "scene"
   | "compare"
   | "carousel"
+  | "glass-carousel"
   | "progress"
   | "swipe-row"
   | "navbar"
@@ -21,9 +22,12 @@ export type Slug =
   | "date-picker"
   | "menu"
   | "table"
+  | "data-table"
   | "chart"
+  | "pie"
   | "upload"
   | "chat"
+  | "markdown"
   | "slider"
   | "choice"
   | "dock"
@@ -92,6 +96,8 @@ export type Slug =
   | "globe"
   | "backdrop"
   | "data-grid"
+  | "sheet-import"
+  | "flow"
   | "editor"
   | "filters"
   | "notifications"
@@ -244,6 +250,16 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
       "A spreadsheet's hands on your own data. Select, type, paste, fill and undo, and each save shows where it happens.",
   },
   {
+    slug: "sheet-import",
+    name: "Spreadsheet import",
+    blurb: "An Excel or CSV file becomes clean rows: columns matched, mistakes corrected on the spot.",
+  },
+  {
+    slug: "flow",
+    name: "Flow diagram",
+    blurb: "Steps joined by lines, laid out for you. Move them, join them, and watch them run.",
+  },
+  {
     slug: "editor",
     name: "Rich text editor",
     blurb:
@@ -298,7 +314,7 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "button",
     name: "Button",
     blurb:
-      "Ten buttons worth pressing: one that rolls, one that lets go a drop, clear glass, a like that sheds petals and more.",
+      "Eleven buttons worth pressing: one that rolls, one that lets go a drop, one that fills with ink, clear glass, a like that sheds petals and more.",
   },
   {
     slug: "liquid",
@@ -366,6 +382,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     blurb: "Pictures on a rail with real weight. Throw it and it settles softly on the nearest one.",
   },
   {
+    slug: "glass-carousel",
+    name: "Glass carousel",
+    blurb: "An endless strip of photographs that bends at both sides, as if behind the rounded edge of thick glass.",
+  },
+  {
     slug: "progress",
     name: "Progress",
     blurb: "How far along it is, said honestly: a bar that never jumps, and steps that hand over to each other.",
@@ -412,10 +433,16 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     blurb: "Rows that glide to their places when you sort them, and become cards on a phone.",
   },
   {
+    slug: "data-table",
+    name: "Data table",
+    blurb: "Search, filter, order and page through any number of rows, here or on your server.",
+  },
+  {
     slug: "chart",
     name: "Chart",
     blurb: "Line, area and bar charts you can run a finger along.",
   },
+  { slug: "pie", name: "Pie", blurb: "Parts of a whole, as a ring, a pie or a bar, with every number beside it." },
   {
     slug: "upload",
     name: "Upload",
@@ -425,6 +452,11 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     slug: "chat",
     name: "Chat",
     blurb: "A conversation that writes itself in smoothly, and a box to answer from.",
+  },
+  {
+    slug: "markdown",
+    name: "Markdown",
+    blurb: "An AI's answer with its headings, lists, tables and code, while it is still being written.",
   },
   {
     slug: "slider",
@@ -621,87 +653,4 @@ export const pieces: { slug: Slug; name: string; blurb: string }[] = [
     name: "Anatomy",
     blurb: "Wrap any element and its real measurements are drawn over it: size, padding and gaps.",
   },
-];
-
-/** What nearly every app needs, in the order someone would try them. */
-const everyday: readonly Slug[] = [
-  "button",
-  "form",
-  "input",
-  "select",
-  "combobox",
-  "fields",
-  "choice",
-  "date-picker",
-  "dialog",
-  "toast",
-  "menu",
-  "tooltip",
-  "popover",
-  "alert",
-  "badge",
-  "avatar",
-  "pagination",
-  "breadcrumbs",
-  "words",
-  "edge",
-  "links",
-  "frames",
-  "terminal",
-  "trace",
-  "sources",
-  "questions",
-  "time-picker",
-  "confirm",
-  "copy",
-  "empty",
-  "loader",
-  "stat",
-  "qr",
-  "globe",
-  "backdrop",
-  "data-grid",
-  "editor",
-  "filters",
-  "notifications",
-  "tag-field",
-  "mention-field",
-  "phone-field",
-  "masked-field",
-  "rating",
-  "toggle-group",
-  "scroll-area",
-  "tabs",
-  "table",
-  "slider",
-  "upload",
-];
-
-/** Something to look at first, and to use once. */
-const showpieces: readonly Slug[] = [
-  "liquid",
-  "scene",
-  "rose",
-  "pond",
-  "dust",
-  "develop",
-  "letter",
-  "holo-card",
-  "sundial",
-  "reading-line",
-  "lit-text",
-  "anatomy",
-  "signature",
-];
-
-const those = (slugs: readonly Slug[]) => slugs.flatMap((slug) => pieces.filter((piece) => piece.slug === slug));
-
-/** Every piece once, the everyday ones first. */
-export const shelves = [
-  { name: "Every day", pieces: those(everyday) },
-  {
-    name: "Pages and apps",
-    pieces: pieces.filter(({ slug }) => !everyday.includes(slug) && !showpieces.includes(slug)),
-  },
-  { name: "Showpieces", pieces: those(showpieces) },
 ];

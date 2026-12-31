@@ -81,8 +81,8 @@ import "anwyn/marquee.css";
         rows={[
           { name: "--anwyn-marquee-gap", light: "3em", dark: "3em", children: "Between things." },
           { name: "--anwyn-marquee-fade", light: "8%", dark: "8%", children: "How long each soft end is." },
-          { name: "--anwyn-marquee-colour", light: "#262421", dark: "#eae7df", children: "The pause button." },
-          { name: "--anwyn-marquee-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The sign on it." },
+          { name: "--anwyn-marquee-color", light: "#171717", dark: "#ededed", children: "The pause button." },
+          { name: "--anwyn-marquee-ink", light: "#ffffff", dark: "#171717", children: "The sign on it." },
         ]}
       />
 

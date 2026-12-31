@@ -28,7 +28,7 @@ describe("Button", () => {
   it("passes className, style, rest props and ref to the button", () => {
     const ref = createRef<HTMLButtonElement>();
     render(
-      <Button ref={ref} className="c" style={{ color: "red" }} data-x="1" tone="plain" theme="dark">
+      <Button ref={ref} className="c" style={{ color: "red" }} data-x="1" variant="plain" theme="dark">
         Save
       </Button>,
     );
@@ -192,6 +192,32 @@ describe("Button", () => {
     unmount();
     work.resolve();
     await act(async () => work.promise);
+    assertClean();
+  });
+
+  it("is the link it's given, with its own address and handlers", () => {
+    const heard: string[] = [];
+    const ref = createRef<HTMLAnchorElement>();
+    render(
+      <Button
+        ref={ref}
+        className="mine"
+        variant="soft"
+        onClick={() => heard.push("button")}
+        render={<a href="#pricing" onClick={() => heard.push("link")} />}
+      >
+        See pricing
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "See pricing" });
+    assert.equal(link.getAttribute("href"), "#pricing");
+    assert.equal(link.getAttribute("type"), null);
+    assert.equal(link.className, "anwyn-button mine");
+    assert.equal(link.dataset.anwynTone, "soft");
+    assert.equal(ref.current, link);
+    fireEvent.click(link);
+    assert.deepEqual(heard, ["link", "button"]);
+    assert.equal(screen.queryByRole("button"), null);
     assertClean();
   });
 });

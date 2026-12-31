@@ -169,7 +169,7 @@ describe("Pagination", () => {
 
   it("is made of links, which a plain press can be kept from", () => {
     const seen: number[] = [];
-    render(<Pagination pages={40} hrefFor={(n) => `#p${n}`} onPageChange={(page) => void seen.push(page)} />);
+    render(<Pagination pages={40} hrefOf={(n) => `#p${n}`} onPageChange={(page) => void seen.push(page)} />);
     const link = (name: string): HTMLElement => screen.getByRole("link", { name });
     assert.equal(link("Page 3").getAttribute("href"), "#p3");
     assert.equal(fireEvent.click(link("Page 3")), false, "kept");

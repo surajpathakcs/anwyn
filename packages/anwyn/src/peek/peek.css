@@ -1,25 +1,27 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-peek) {
-  --anwyn-peek-colour: #262421;
-  --anwyn-peek-quiet: #6a665e;
-  --anwyn-peek-line: rgb(38 36 33 / 0.14);
-  --anwyn-peek-bed: rgb(38 36 33 / 0.065);
-  --anwyn-peek-paper: #fbfaf6;
-  --anwyn-peek-size: 18em;
+@layer base {
+  :where(.anwyn-peek) {
+    --anwyn-peek-color: var(--anwyn-color, #171717);
+    --anwyn-peek-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-peek-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
+    --anwyn-peek-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-peek-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-peek-size: 18em;
 
-  @variant anwyn-dark {
-    --anwyn-peek-colour: #eae7df;
-    --anwyn-peek-quiet: #a19d94;
-    --anwyn-peek-line: rgb(234 231 223 / 0.16);
-    --anwyn-peek-bed: rgb(234 231 223 / 0.09);
-    --anwyn-peek-paper: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-peek-color: var(--anwyn-color, #ededed);
+      --anwyn-peek-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-peek-line: var(--anwyn-edge, rgb(255 255 255 / 0.16));
+      --anwyn-peek-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-peek-paper: var(--anwyn-paper, #171717);
+    }
   }
 }
 @layer base {
   .anwyn-peek {
     min-width: 0;
-    color: var(--anwyn-peek-colour);
+    color: var(--anwyn-peek-color);
   }
 }
 
@@ -56,7 +58,7 @@
   cursor: pointer;
 }
 .anwyn-peek-hit:focus-visible {
-  outline: 2px solid var(--anwyn-peek-colour);
+  outline: 2px solid var(--anwyn-peek-color);
   outline-offset: -2px;
 }
 .anwyn-peek-words {
@@ -152,7 +154,7 @@
 }
 .anwyn-peek-card {
   height: calc(var(--anwyn-peek-width) * var(--anwyn-peek-shape));
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   overflow: hidden;
   /* Solid, so that the list doesn't show through a picture still loading. The bed is the slide's. */
   background: var(--anwyn-peek-paper);

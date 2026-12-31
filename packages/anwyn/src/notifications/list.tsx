@@ -8,7 +8,7 @@ export interface FeedProps {
   id: string;
   more: boolean;
   /** The threads that are spread. */
-  open: ReadonlySet<string>;
+  spread: ReadonlySet<string>;
   /** The rows that offer an undo. */
   pending: ReadonlyMap<string, unknown>;
   current: string | null;
@@ -21,7 +21,7 @@ export interface FeedProps {
   onRemove: (entry: Entry) => void;
   onUndo: (key: string) => void;
   onHold: (key: string, held: boolean) => void;
-  onSpread: (group: string) => void;
+  onSpread: (group: string, head: string) => void;
 }
 
 /** The rows, each day under its name. They're all siblings, so a row is never made again for moving between days. */
@@ -29,7 +29,7 @@ export function Feed({
   list,
   id,
   more,
-  open,
+  spread,
   pending,
   current,
   now,
@@ -59,7 +59,7 @@ export function Feed({
               current={current === notice.id}
               unread={props.isUnread(entry)}
               removed={pending.has(notice.id)}
-              spread={notice.group !== undefined && open.has(notice.group)}
+              spread={notice.group !== undefined && spread.has(notice.group)}
               now={now}
               locale={locale}
               labels={labels}
@@ -67,7 +67,7 @@ export function Feed({
               onRemove={() => props.onRemove(entry)}
               onUndo={() => props.onUndo(notice.id)}
               onHold={(held) => props.onHold(notice.id, held)}
-              onSpread={() => props.onSpread(notice.group ?? "")}
+              onSpread={() => props.onSpread(notice.group ?? "", notice.id)}
             />
           </Fragment>
         );

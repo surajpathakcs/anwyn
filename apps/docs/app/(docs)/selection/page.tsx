@@ -45,7 +45,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Selection } from "anwyn/selection";
-import "anwyn/selection.css";
 
 <Selection
   label="Photos of Skye"
@@ -132,26 +131,26 @@ import "anwyn/selection.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-selection-colour", light: "#262421", dark: "#eae7df", children: "Toolbar, ring and tick." },
-          { name: "--anwyn-selection-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the toolbar." },
+          { name: "--anwyn-selection-color", light: "#171717", dark: "#ededed", children: "Toolbar, ring and tick." },
+          { name: "--anwyn-selection-ink", light: "#ffffff", dark: "#171717", children: "Words on the toolbar." },
           {
             name: "--anwyn-selection-quiet",
-            light: "#fbfaf6 at 12%",
-            dark: "#1b1a17 at 10%",
+            light: "#ffffff at 12%",
+            dark: "#171717 at 10%",
             children: "Behind a button you point at.",
           },
           { name: "--anwyn-selection-danger", light: "#e08a72", dark: "#a8452f", children: "A danger action." },
           {
             name: "--anwyn-selection-shadow",
-            light: "#262421 at 28%",
+            light: "#171717 at 28%",
             dark: "black at 50%",
             children: "The toolbar's shadow.",
           },
           { name: "--anwyn-selection-empty", light: "#fff", dark: "#fff", children: "The circle before it's picked." },
           {
             name: "--anwyn-selection-shade",
-            light: "#1b1a17 at 30%",
-            dark: "#1b1a17 at 30%",
+            light: "#171717 at 30%",
+            dark: "#171717 at 30%",
             children: "Inside that circle.",
           },
           { name: "--anwyn-selection-radius", light: "1rem", dark: "1rem", children: "A tile's corners." },

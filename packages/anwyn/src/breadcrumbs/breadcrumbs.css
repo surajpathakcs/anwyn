@@ -1,16 +1,18 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-crumbs, .anwyn-crumbs-menu) {
-  --anwyn-crumbs-colour: #262421;
-  --anwyn-crumbs-quiet: #6a665e;
-  --anwyn-crumbs-bed: rgb(38 36 33 / 0.065);
-  --anwyn-crumbs-paper: #fdfcfa;
+@layer base {
+  :where(.anwyn-crumbs, .anwyn-crumbs-menu) {
+    --anwyn-crumbs-color: var(--anwyn-color, #171717);
+    --anwyn-crumbs-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-crumbs-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-crumbs-paper: var(--anwyn-paper, #ffffff);
 
-  @variant anwyn-dark {
-    --anwyn-crumbs-colour: #eae7df;
-    --anwyn-crumbs-quiet: #a19d94;
-    --anwyn-crumbs-bed: rgb(234 231 223 / 0.09);
-    --anwyn-crumbs-paper: #2a2926;
+    @variant anwyn-dark {
+      --anwyn-crumbs-color: var(--anwyn-color, #ededed);
+      --anwyn-crumbs-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-crumbs-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-crumbs-paper: var(--anwyn-paper, #262626);
+    }
   }
 }
 @layer base {
@@ -18,8 +20,8 @@
     /* In a row or a grid it gives way before what's beside it, and takes back what it's given. */
     display: grid;
     min-width: 0;
-    color: var(--anwyn-crumbs-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-crumbs-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 .anwyn-crumbs {
@@ -112,23 +114,23 @@
   touch-action: manipulation;
 }
 .anwyn-crumbs-crumb[aria-current] {
-  color: var(--anwyn-crumbs-colour);
+  color: var(--anwyn-crumbs-color);
   font-weight: 500;
 }
 @media (hover: hover) {
   :is(a, button).anwyn-crumbs-crumb:hover {
     background: var(--anwyn-crumbs-bed);
-    color: var(--anwyn-crumbs-colour);
+    color: var(--anwyn-crumbs-color);
   }
 }
 :is(a, button).anwyn-crumbs-crumb:active,
 .anwyn-crumbs-dots[aria-expanded="true"] {
   background: var(--anwyn-crumbs-bed);
-  color: var(--anwyn-crumbs-colour);
+  color: var(--anwyn-crumbs-color);
 }
 /* Inside its edge, since the line is cut at the ends. */
 .anwyn-crumbs-crumb:focus-visible {
-  outline: 2px solid var(--anwyn-crumbs-colour);
+  outline: 2px solid var(--anwyn-crumbs-color);
   outline-offset: -2px;
 }
 .anwyn-crumbs-words {
@@ -194,11 +196,11 @@
   margin: 0;
   padding: 0.3125em;
   border: 0;
-  border-radius: 0.875em;
+  border-radius: var(--anwyn-radius, 0.875em);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--anwyn-crumbs-paper);
-  color: var(--anwyn-crumbs-colour);
+  color: var(--anwyn-crumbs-color);
   font-size: 1em;
   box-shadow:
     0 0 0 1px var(--anwyn-crumbs-bed),

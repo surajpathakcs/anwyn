@@ -7,9 +7,16 @@
   --quiet: light-dark(#66635a, #a3a097);
   --line: light-dark(#dedace, #2e2d29);
   --moss: light-dark(#46582f, #bccb98);
-  --on-moss: light-dark(#fbfaf6, #171a10);
+  --on-moss: light-dark(#ffffff, #171a10);
   background: var(--paper);
   color: var(--ink);
+}
+/* Your site's own switch comes before the visitor's system. */
+.light .ashgrove {
+  color-scheme: light;
+}
+.dark .ashgrove {
+  color-scheme: dark;
 }
 .ashgrove section[id] {
   scroll-margin-top: 4.5rem;
@@ -19,18 +26,18 @@
   --anwyn-navbar-frost: color-mix(in srgb, var(--paper) 80%, transparent);
 }
 .ashgrove .anwyn-button {
-  --anwyn-button-colour: var(--moss);
+  --anwyn-button-color: var(--moss);
   --anwyn-button-ink: var(--on-moss);
 }
 .ashgrove .anwyn-date {
-  --anwyn-date-colour: var(--ink);
+  --anwyn-date-color: var(--ink);
 }
 .ashgrove .anwyn-stack {
   --anwyn-stack-ground: var(--card);
-  --anwyn-stack-colour: var(--ink);
+  --anwyn-stack-color: var(--ink);
 }
 /* On the photograph the button is paper in both light and dark. */
 .ashgrove #top .anwyn-button {
-  --anwyn-button-colour: #f8f6f0;
+  --anwyn-button-color: #f8f6f0;
   --anwyn-button-ink: #1d1c19;
 }

@@ -49,7 +49,7 @@ export function ContactDemo() {
 export function SideDemo() {
   const [chosen, setChosen] = useState("github");
   return (
-    <div className="mt-6 flex justify-start rounded-3xl border border-rule px-6 py-16">
+    <div className="mt-6 panel flex justify-start px-6 py-16">
       <Dock
         side="left"
         label="Elsewhere"

@@ -67,7 +67,7 @@ export function Stage({
         onValueChange={tell}
       />
       <ToggleGroup
-        many
+        multiple
         label="Style"
         name="style"
         required={required}

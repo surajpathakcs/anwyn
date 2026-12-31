@@ -49,7 +49,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Filters, matches, type Filter } from "anwyn/filters";
-import "anwyn/filters.css";
 
 const fields = [
   { id: "room", label: "Room", kind: "choice", options: rooms },
@@ -157,28 +156,28 @@ const change = (next: Filter[]) => {
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-filters-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-filters-quiet", light: "#6a665e", dark: "#a19d94", children: "Verbs, signs and counts." },
+          { name: "--anwyn-filters-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-filters-quiet", light: "#666666", dark: "#a1a1a1", children: "Verbs, signs and counts." },
           {
             name: "--anwyn-filters-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind a filter, and the row the keys are on.",
           },
           {
             name: "--anwyn-filters-hover",
-            light: "#262421 at 8%",
-            dark: "#eae7df at 10%",
+            light: "#171717 at 8%",
+            dark: "#ededed at 10%",
             children: "Behind the word that's pointed at.",
           },
           {
             name: "--anwyn-filters-edge",
-            light: "#262421 at 16%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 16%",
+            dark: "#ededed at 20%",
             children: "Around the search box and the button that adds.",
           },
-          { name: "--anwyn-filters-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list and that button." },
-          { name: "--anwyn-filters-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The number of a chosen day." },
+          { name: "--anwyn-filters-paper", light: "#ffffff", dark: "#262626", children: "The list and that button." },
+          { name: "--anwyn-filters-ink", light: "#ffffff", dark: "#171717", children: "The number of a chosen day." },
           { name: "--anwyn-filters-radius", light: "0.75em", dark: "0.75em", children: "The corners." },
           { name: "--anwyn-filters-ring", light: "the words", dark: "the words", children: "The focus outline." },
         ]}

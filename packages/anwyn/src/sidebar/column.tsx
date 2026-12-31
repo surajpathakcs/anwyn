@@ -1,5 +1,6 @@
 // What the column holds, wide or in the drawer: the brand, the scrolling list, the foot.
-import { useRef, type ElementType, type FocusEvent, type ReactElement, type ReactNode } from "react";
+import { useRef, type FocusEvent, type ReactElement, type ReactNode } from "react";
+import type { LinkWith } from "../internal/linked";
 import { useDomId } from "../internal/dom-id";
 import { Card } from "./card";
 import { List } from "./list";
@@ -16,10 +17,10 @@ export interface ColumnProps {
   brand: ReactNode;
   brandSmall: ReactNode;
   end: ReactNode;
-  Link: ElementType;
+  link: LinkWith;
   holds: string;
   folders: Folders;
-  folded: boolean;
+  collapsed: boolean;
   /** A script for the server's HTML, to fold it before the first paint. */
   early?: string;
   /** A link or button was chosen. */
@@ -37,7 +38,7 @@ function wants(row: HTMLElement, folded: boolean): boolean {
 }
 
 export function Column(props: ColumnProps): ReactElement {
-  const { groups, label, brand, brandSmall, end, Link, holds, folders, folded, early, onPick } = props;
+  const { groups, label, brand, brandSmall, end, link, holds, folders, collapsed, early, onPick } = props;
   const id = useDomId("anwyn-sidebar");
   const nav = useRef<HTMLElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export function Column(props: ColumnProps): ReactElement {
   const current = groups
     .flatMap((group) => group.items.flatMap((item) => [item, ...(item.items ?? [])]))
     .find((item) => item.current)?.id;
-  const point = useMark(nav, folded, folders.open, current ?? "");
+  const point = useMark(nav, collapsed, folders.open, current ?? "");
   useScrollEdges(scroller);
   const about = card.shown ? findTop(groups, card.shown.id) : undefined;
 
@@ -56,14 +57,14 @@ export function Column(props: ColumnProps): ReactElement {
   };
   const come = (row: HTMLElement | null, now: boolean): void => {
     const itemId = row?.dataset.anwynItem;
-    if (row && itemId !== undefined && wants(row, folded)) card.rest(itemId, row, now);
+    if (row && itemId !== undefined && wants(row, collapsed)) card.rest(itemId, row, now);
     else card.leave();
   };
 
   return (
     <div
       className="anwyn-sidebar-column"
-      data-anwyn-folded={folded ? "" : undefined}
+      data-anwyn-folded={collapsed ? "" : undefined}
       // The early script may have folded it already.
       suppressHydrationWarning
       onBlur={(event: FocusEvent<HTMLDivElement>) => {
@@ -101,9 +102,9 @@ export function Column(props: ColumnProps): ReactElement {
           <span className="anwyn-sidebar-bed" data-anwyn-bed="current" aria-hidden="true" />
           <List
             groups={groups}
-            Link={Link}
+            link={link}
             id={id}
-            folded={folded}
+            collapsed={collapsed}
             folders={folders}
             card={card}
             holds={holds}
@@ -113,7 +114,7 @@ export function Column(props: ColumnProps): ReactElement {
       </div>
       {end !== undefined ? <div className="anwyn-sidebar-end">{end}</div> : null}
       {card.shown && about ? (
-        <Card item={about} shown={card.shown} card={card} folded={folded} Link={Link} id={id} onChoose={choose} />
+        <Card item={about} shown={card.shown} card={card} collapsed={collapsed} link={link} id={id} onChoose={choose} />
       ) : null}
     </div>
   );

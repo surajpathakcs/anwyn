@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Breadcrumbs } from "anwyn/breadcrumbs";
-import "anwyn/breadcrumbs.css";
 
 <Breadcrumbs
   items={[
@@ -45,7 +44,7 @@ import "anwyn/breadcrumbs.css";
 />`}</Code>
 
       <h3 className={h3}>Your router&apos;s links, and your own separator</h3>
-      <Code>{`<Breadcrumbs as={Link} separator="/" items={items} />`}</Code>
+      <Code>{`<Breadcrumbs render={<Link href="/" />} separator="/" items={items} />`}</Code>
       <LinksDemo />
 
       <h3 className={h3}>For search engines</h3>
@@ -66,7 +65,19 @@ import "anwyn/breadcrumbs.css";
           },
           { name: "label", type: "string", default: '"Breadcrumbs"', children: "Its name for screen readers." },
           { name: "separator", type: "ReactNode", default: "a chevron", children: "What stands between two crumbs." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What to render links with, such as Link." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "structured", type: "boolean", default: "false", children: "Adds the path for search engines." },
           {
             name: "base",
@@ -89,19 +100,19 @@ import "anwyn/breadcrumbs.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-crumbs-colour",
-            light: "#262421",
-            dark: "#eae7df",
+            name: "--anwyn-crumbs-color",
+            light: "#171717",
+            dark: "#ededed",
             children: "The page you're on, and whatever is pointed at.",
           },
-          { name: "--anwyn-crumbs-quiet", light: "#6a665e", dark: "#a19d94", children: "The other crumbs." },
+          { name: "--anwyn-crumbs-quiet", light: "#666666", dark: "#a1a1a1", children: "The other crumbs." },
           {
             name: "--anwyn-crumbs-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind a crumb or a row that's pointed at.",
           },
-          { name: "--anwyn-crumbs-paper", light: "#fdfcfa", dark: "#2a2926", children: "The menu's ground." },
+          { name: "--anwyn-crumbs-paper", light: "#ffffff", dark: "#262626", children: "The menu's ground." },
         ]}
       />
       <p className={p}>Everything follows the font size.</p>

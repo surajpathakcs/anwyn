@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("breadcrumbs in a real browser", () => {
@@ -113,6 +113,27 @@ describe("breadcrumbs in a real browser", () => {
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Escape");
     await eventually(() => dots.evaluate((el) => document.activeElement === el), "back on the dots");
+    assert.deepEqual(errors(), []);
+    await page.close();
+  });
+
+  it("stays open while something else scrolls, and closes when the page does", async () => {
+    const { page, errors } = await open(240);
+    await page.evaluate(() => {
+      const box = document.createElement("div");
+      box.id = "elsewhere";
+      box.style.cssText = "position: fixed; inset: auto 0 0 auto; width: 50px; height: 50px; overflow: auto";
+      box.append(Object.assign(document.createElement("div"), { style: "height: 500px" }));
+      document.body.append(box);
+    });
+    await page.getByRole("button", { name: "3 more pages" }).click();
+    const list = page.getByRole("menu").first();
+    await list.waitFor();
+    await page.evaluate(() => document.querySelector("#elsewhere")?.scrollTo(0, 100));
+    await pause(page, 300);
+    assert.equal(await list.isVisible(), true);
+    await page.evaluate(() => window.scrollBy(0, 40));
+    await list.waitFor({ state: "hidden" });
     assert.deepEqual(errors(), []);
     await page.close();
   });

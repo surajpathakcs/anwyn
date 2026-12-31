@@ -49,7 +49,9 @@ function placesOf<Row>(rows: readonly Row[], keyOf: (row: Row) => string): Place
   return { keys, index, doubled: new Set(keys.filter((key, i) => index.get(key) !== i)) };
 }
 
-type Asked<Row> = Pick<DataGridProps<Row>, "columns" | "rows" | "keyOf" | "onChange" | "locale" | "labels">;
+type Asked<Row> = Pick<DataGridProps<Row>, "columns" | "rows" | "onChange" | "locale" | "labels"> & {
+  keyOf: (row: Row) => string;
+};
 export type Grid<Row> = ReturnType<typeof useGrid<Row>>;
 
 export function useGrid<Row>(props: Asked<Row>, scroller: RefObject<HTMLDivElement | null>) {

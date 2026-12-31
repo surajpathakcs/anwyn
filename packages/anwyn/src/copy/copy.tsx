@@ -23,7 +23,7 @@ type State = { is: "idle" | "busy" } | { is: "done" | "failed"; text: string | n
 export function Copy({
   value,
   children,
-  shows = false,
+  showValue = false,
   labels,
   theme = "auto",
   className,
@@ -61,7 +61,7 @@ export function Copy({
     });
   };
 
-  const shown = shows && typeof value === "string" ? cut(value) : null;
+  const shown = showValue && typeof value === "string" ? cut(value) : null;
   const failed = state.is === "failed" ? state : null;
   /** What is laid out to be copied by hand. */
   const byHand = failed?.text ?? null;

@@ -44,7 +44,7 @@ export function TreeDemo(): ReactElement {
   const found = findIn(items, chosen);
 
   return (
-    <div className="mt-12 grid overflow-hidden rounded-3xl border border-rule sm:grid-cols-[5fr_6fr]">
+    <div className="mt-12 panel grid overflow-hidden sm:grid-cols-[5fr_6fr]">
       <div className="p-3 max-sm:border-b sm:min-h-[24rem] sm:border-r border-rule">
         <Tree
           label="The guest house's website"

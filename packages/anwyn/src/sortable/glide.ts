@@ -2,7 +2,12 @@
 import { prefersReducedMotion } from "../internal/media";
 
 const GLIDE = "anwyn-sortable-glide";
-const SETTLE: KeyframeAnimationOptions = { id: GLIDE, duration: 460, easing: "cubic-bezier(0.25, 1.15, 0.35, 1)" };
+/** How rows glide home, and the list with them. */
+export const SETTLE: KeyframeAnimationOptions = {
+  id: GLIDE,
+  duration: 460,
+  easing: "cubic-bezier(0.25, 1.15, 0.35, 1)",
+};
 
 const keyOfRow = (row: HTMLElement): string => row.dataset.key ?? "";
 export const rowsOf = (list: HTMLElement): HTMLElement[] =>

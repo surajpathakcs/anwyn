@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import { useClickType } from "../internal/click-type";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 
 interface FieldProps {
@@ -14,22 +15,27 @@ interface FieldProps {
   required: boolean;
   disabled: boolean;
   invalid: boolean;
+  /** The open calendar is asking for this one. */
+  asked?: boolean;
   describedBy: string | undefined;
   /** Takes what was typed. Returns what is wrong with it, or "". */
   onType: (text: string) => string;
   /** What is wrong with what stands in the field, or "" once it's right. */
   onProblem: (problem: string) => void;
-  /** Asked to open the calendar from the keyboard. */
-  onOpen: () => void;
+  /** Asked to open the calendar. `typing` when the caret should stay in the field. */
+  onOpen: (typing: boolean) => void;
+  /** Asked to close it. Returns whether it was open. */
+  onShut: () => boolean;
   /** Said when the form is sent without it. */
   missing: string;
 }
 
 /** One typed date. It tidies itself once you leave it. */
 export function Field(props: FieldProps): ReactElement {
-  const { id, name, label, text, value, required, disabled, invalid, describedBy, missing } = props;
-  const { onType, onProblem, onOpen } = props;
+  const { id, name, label, text, value, required, disabled, invalid, asked, describedBy, missing } = props;
+  const { onType, onProblem, onOpen, onShut } = props;
   const input = useRef<HTMLInputElement>(null);
+  const click = useClickType();
   const [draft, setDraft] = useState<{ text: string; value: string } | null>(null);
   const shown = draft?.value === value ? draft.text : text;
 
@@ -61,7 +67,7 @@ export function Field(props: FieldProps): ReactElement {
   };
 
   return (
-    <div className="anwyn-date-cell">
+    <div className="anwyn-date-cell" data-anwyn-asked={asked ? "" : undefined} onPointerDown={click.onPointerDown}>
       <label htmlFor={id}>{label}</label>
       <input
         ref={input}
@@ -82,13 +88,25 @@ export function Field(props: FieldProps): ReactElement {
           setDraft({ text: event.currentTarget.value, value });
         }}
         onBlur={commit}
+        onClick={(event) => {
+          // With a finger the calendar takes over, or the keyboard would cover it.
+          if (event.detail > 0) onOpen(click.typeOf(event) === "mouse");
+        }}
         onKeyDown={(event) => {
           // Before the form it may send reads it.
-          if (event.key === "Enter") flushSync(commit);
-          else if (event.key === "ArrowDown") {
+          if (event.key === "Enter") {
+            flushSync(commit);
+            onShut();
+          } else if (event.key === "Escape") {
+            // A dialog around it stays open.
+            if (onShut()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          } else if (event.key === "ArrowDown") {
             event.preventDefault();
             commit();
-            onOpen();
+            onOpen(false);
           }
         }}
         onInvalid={(event) => {

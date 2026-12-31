@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-progress, .anwyn-steps) {
-  --anwyn-progress-colour: #262421;
-  --anwyn-progress-quiet: #6a665e;
-  --anwyn-progress-bed: rgb(38 36 33 / 0.065);
-  --anwyn-progress-light: rgb(255 255 255 / 0.3);
-  --anwyn-progress-good: #3f6b4f;
-  --anwyn-progress-error: #a8452f;
+@layer base {
+  :where(.anwyn-progress, .anwyn-steps) {
+    --anwyn-progress-color: var(--anwyn-color, #171717);
+    --anwyn-progress-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-progress-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-progress-light: rgb(255 255 255 / 0.3);
+    --anwyn-progress-good: var(--anwyn-success, #3f6b4f);
+    --anwyn-progress-error: var(--anwyn-error, #a8452f);
 
-  @variant anwyn-dark {
-    --anwyn-progress-colour: #eae7df;
-    --anwyn-progress-quiet: #a19d94;
-    --anwyn-progress-bed: rgb(234 231 223 / 0.09);
-    --anwyn-progress-light: rgb(255 255 255 / 0.7);
-    --anwyn-progress-good: #8fbf9c;
-    --anwyn-progress-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-progress-color: var(--anwyn-color, #ededed);
+      --anwyn-progress-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-progress-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-progress-light: rgb(255 255 255 / 0.7);
+      --anwyn-progress-good: var(--anwyn-success, #8fbf9c);
+      --anwyn-progress-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -22,8 +24,8 @@
   .anwyn-steps {
     margin: 0;
     width: 100%;
-    color: var(--anwyn-progress-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-progress-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.5;
     text-align: start;
   }
@@ -94,7 +96,7 @@
 .anwyn-progress-track {
   position: relative;
   height: 0.375em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-progress-bed);
   overflow: hidden;
   transition:
@@ -112,7 +114,7 @@
   inset-inline-start: var(--anwyn-progress-from);
   width: calc(var(--anwyn-progress-to) - var(--anwyn-progress-from));
   border-radius: inherit;
-  background: var(--anwyn-progress-colour);
+  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-color)));
   overflow: hidden;
   transition: background-color 200ms ease;
 }
@@ -140,7 +142,16 @@
 }
 
 /* The steps: a column, and a row where there is room */
-.anwyn-steps {
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-steps::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-steps-in {
   container-type: inline-size;
 }
 .anwyn-steps-list {
@@ -162,7 +173,7 @@
   padding-block-end: 0;
 }
 .anwyn-steps-step:focus {
-  outline: 2px solid var(--anwyn-progress-colour);
+  outline: 2px solid var(--anwyn-progress-color);
   outline-offset: 3px;
 }
 .anwyn-steps-step[data-anwyn-pointed] {
@@ -261,7 +272,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-steps-button:focus-visible {
-  outline: 2px solid var(--anwyn-progress-colour);
+  outline: 2px solid var(--anwyn-progress-color);
   outline-offset: 3px;
 }
 .anwyn-steps-step:has(> .anwyn-steps-button:hover) .anwyn-steps-label {
@@ -283,7 +294,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--anwyn-progress-colour);
+  background: var(--anwyn-progress-fill, var(--anwyn-brand, var(--anwyn-progress-color)));
   scale: 1 0;
   transform-origin: top;
   transition: scale 260ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;

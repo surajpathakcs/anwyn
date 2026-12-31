@@ -1,30 +1,40 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-chat, .anwyn-chat-composer) {
-  --anwyn-chat-colour: #262421;
-  --anwyn-chat-ink: #fbfaf6;
-  --anwyn-chat-quiet: #6a665e;
-  --anwyn-chat-bed: rgb(38 36 33 / 0.065);
-  --anwyn-chat-edge: rgb(38 36 33 / 0.16);
-  --anwyn-chat-error: #a8452f;
-  --anwyn-chat-radius: 1.5em;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-chat {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-chat-colour: #eae7df;
-    --anwyn-chat-ink: #1b1a17;
-    --anwyn-chat-quiet: #a19d94;
-    --anwyn-chat-bed: rgb(234 231 223 / 0.09);
-    --anwyn-chat-edge: rgb(234 231 223 / 0.2);
-    --anwyn-chat-error: #e08a72;
+@layer base {
+  :where(.anwyn-chat, .anwyn-chat-composer) {
+    --anwyn-chat-color: var(--anwyn-color, #171717);
+    --anwyn-chat-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-chat-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-chat-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-chat-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-chat-error: var(--anwyn-error, #a8452f);
+    /* Fully round on one line, and the same corners when it grows. */
+    --anwyn-chat-radius: calc(var(--anwyn-radius, 0.9375em) * 2);
+
+    @variant anwyn-dark {
+      --anwyn-chat-color: var(--anwyn-color, #ededed);
+      --anwyn-chat-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-chat-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-chat-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-chat-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-chat-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
   .anwyn-chat,
   .anwyn-chat-composer {
     min-width: 0;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.5;
-    color: var(--anwyn-chat-colour);
+    color: var(--anwyn-chat-color);
   }
   .anwyn-chat {
     position: relative;
@@ -54,6 +64,8 @@
   min-height: 100%;
   box-sizing: border-box;
   padding: 1em 0.25em;
+  /* What is on its way up from below must not make the conversation longer. */
+  overflow-y: clip;
 }
 /* A short conversation sits by the composer. */
 .anwyn-chat-list > :first-child {
@@ -146,7 +158,7 @@
   border: 0;
   border-radius: 99em;
   background: var(--anwyn-chat-bed);
-  color: var(--anwyn-chat-colour);
+  color: var(--anwyn-chat-color);
   font: inherit;
   cursor: pointer;
 }
@@ -162,7 +174,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-chat-colour);
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-color)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;
@@ -202,6 +214,9 @@
   cursor: default;
 }
 .anwyn-chat-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25em;
   padding: 0.5em;
   border-radius: var(--anwyn-chat-radius);
   background: var(--anwyn-chat-bed);
@@ -209,15 +224,16 @@
   transition: box-shadow 200ms ease;
 }
 .anwyn-chat-box:has(> textarea:focus-visible) {
-  box-shadow: inset 0 0 0 2px var(--anwyn-chat-colour);
+  box-shadow: inset 0 0 0 2px var(--anwyn-chat-color);
 }
 .anwyn-chat-box > textarea {
-  display: block;
+  flex: 1;
+  align-self: center;
   box-sizing: border-box;
-  width: 100%;
-  max-height: calc(var(--anwyn-chat-rows) * 1.5em + 1em);
+  min-width: 0;
+  max-height: calc(var(--anwyn-chat-rows) * 1.5em + 0.75em);
   margin: 0;
-  padding: 0.5em;
+  padding: 0.375em 0.25em 0.375em 0.75em;
   overflow-y: auto;
   resize: none;
   border: 0;
@@ -233,15 +249,15 @@
 }
 .anwyn-chat-bar {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.5em;
+  align-items: center;
+  gap: 0.25em;
 }
 .anwyn-chat-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.25em;
-  min-width: 0;
+}
+.anwyn-chat-actions:empty {
+  display: none;
 }
 .anwyn-chat-send {
   display: grid;
@@ -253,7 +269,7 @@
   border: 0;
   /* The box's radius less its padding. */
   border-radius: calc(var(--anwyn-chat-radius) - 0.5em);
-  background: var(--anwyn-chat-colour);
+  background: var(--anwyn-chat-fill, var(--anwyn-brand, var(--anwyn-chat-color)));
   color: var(--anwyn-chat-ink);
   font: inherit;
   cursor: pointer;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, Table, VarsTable, h2, p } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { Views } from "@/components/doc/views";
 import { DataGridDemo, ManyRows } from "./demo";
 
 const piece = pieces.find((x) => x.slug === "data-grid") ?? pieces[0];
@@ -14,7 +15,9 @@ export default function Page() {
         fill, and undo it all. Each save shows where it happens.
       </DocHeader>
 
-      <DataGridDemo />
+      <Views slug="data-grid">
+        <DataGridDemo />
+      </Views>
 
       <h2 className={h2}>What it does</h2>
       <p className={p}>
@@ -43,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DataGrid } from "anwyn/data-grid";
-import "anwyn/data-grid.css";
 
 const columns = [
   { id: "name", header: "Room" },
@@ -127,7 +129,7 @@ const columns = [
           { name: "rows", type: "Row[]", children: "Your rows, in the order you want them." },
           {
             name: "keyOf",
-            type: "(row) => string",
+            type: "(row) => string | number",
             children: "A key for each row that stays the same. Rows that share one can't be edited.",
           },
           {
@@ -190,16 +192,16 @@ const columns = [
             dark: "min(34em, 72svh)",
             children: "The tallest it gets before it scrolls. Any height you set on it works too.",
           },
-          { name: "--anwyn-grid-paper", light: "#fdfcfa", dark: "#1f1e1c", children: "The ground." },
-          { name: "--anwyn-grid-ink", light: "#262421", dark: "#eae7df", children: "Words." },
+          { name: "--anwyn-grid-paper", light: "#ffffff", dark: "#1e1e1e", children: "The ground." },
+          { name: "--anwyn-grid-ink", light: "#171717", dark: "#ededed", children: "Words." },
           {
             name: "--anwyn-grid-quiet",
-            light: "#6a665e",
-            dark: "#a19d94",
+            light: "#666666",
+            dark: "#a1a1a1",
             children: "Headers, and what can't be changed.",
           },
-          { name: "--anwyn-grid-head", light: "#f5f3ee", dark: "#282623", children: "Behind the headers." },
-          { name: "--anwyn-grid-line", light: "#262421 at 10%", dark: "#eae7df at 11%", children: "Lines." },
+          { name: "--anwyn-grid-head", light: "#f4f4f4", dark: "#262626", children: "Behind the headers." },
+          { name: "--anwyn-grid-line", light: "#171717 at 10%", dark: "#ededed at 11%", children: "Lines." },
           {
             name: "--anwyn-grid-shade",
             light: "#282014 at 22%",

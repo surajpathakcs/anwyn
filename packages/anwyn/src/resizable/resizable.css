@@ -1,12 +1,14 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-resize) {
-  --anwyn-resize-colour: #262421;
-  --anwyn-resize-line: rgb(38 36 33 / 0.14);
+@layer base {
+  :where(.anwyn-resize) {
+    --anwyn-resize-color: var(--anwyn-color, #171717);
+    --anwyn-resize-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
 
-  @variant anwyn-dark {
-    --anwyn-resize-colour: #eae7df;
-    --anwyn-resize-line: rgb(234 231 223 / 0.16);
+    @variant anwyn-dark {
+      --anwyn-resize-color: var(--anwyn-color, #ededed);
+      --anwyn-resize-line: var(--anwyn-edge, rgb(255 255 255 / 0.16));
+    }
   }
 }
 @layer base {
@@ -95,7 +97,7 @@
   position: absolute;
 }
 .anwyn-resize-edge::after {
-  background: var(--anwyn-resize-colour);
+  background: var(--anwyn-resize-color);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -103,7 +105,7 @@
 .anwyn-resize-grip {
   position: absolute;
   border-radius: 100vmax;
-  background: var(--anwyn-resize-colour);
+  background: var(--anwyn-resize-color);
   opacity: 0;
   pointer-events: none;
   transition:

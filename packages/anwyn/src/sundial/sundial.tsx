@@ -40,7 +40,7 @@ export function Sundial({
   place,
   time,
   locale,
-  hourCycle,
+  hour12,
   caption = true,
   theme = "auto",
   label,
@@ -73,7 +73,7 @@ export function Sundial({
       warnOnce("sundial-zone", `Sundial: unknown time zone "${timeZone}"; using mean solar time for the longitude.`);
     return z;
   }, [timeZone, lon]);
-  const fmt = useMemo(() => makeFormats(locale, hourCycle), [locale, hourCycle]);
+  const fmt = useMemo(() => makeFormats(locale, hour12), [locale, hour12]);
   const fixedMs = time === undefined ? NaN : +time;
   const fixed = Number.isFinite(fixedMs) ? fixedMs : null;
 
@@ -164,28 +164,30 @@ export function Sundial({
       data-anwyn-state={moment ? stateOf(moment.altitude) : "pending"}
       data-anwyn-live={moment?.live ? "" : undefined}
     >
-      <svg
-        ref={svgRef}
-        className="anwyn-sundial-dial"
-        viewBox="-200 -200 400 400"
-        aria-label={name}
-        tabIndex={0}
-        {...dial}
-      >
-        <DialFace
-          uid={uid}
-          lat={lat}
-          lon={lon}
-          place={place}
-          days={days}
-          gradientRef={gradient}
-          blurRef={blur}
-          shadowGroupRef={shadowGroup}
-          shadowRef={shadowEl}
-          pinHiRef={pinHi}
-          veilRef={veil}
-        />
-      </svg>
+      <div className="anwyn-sundial-in">
+        <svg
+          ref={svgRef}
+          className="anwyn-sundial-dial"
+          viewBox="-200 -200 400 400"
+          aria-label={name}
+          tabIndex={0}
+          {...dial}
+        >
+          <DialFace
+            uid={uid}
+            lat={lat}
+            lon={lon}
+            place={place}
+            days={days}
+            gradientRef={gradient}
+            blurRef={blur}
+            shadowGroupRef={shadowGroup}
+            shadowRef={shadowEl}
+            pinHiRef={pinHi}
+            veilRef={veil}
+          />
+        </svg>
+      </div>
       {caption ? <figcaption className="anwyn-sundial-caption">{captionNode}</figcaption> : null}
     </figure>
   );

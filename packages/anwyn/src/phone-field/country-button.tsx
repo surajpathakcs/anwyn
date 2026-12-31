@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactElement, type RefObject } from "react";
+import { useClickType } from "../internal/click-type";
 import { useHydrated } from "../internal/hydrated";
 import { choicesIn, nameOf } from "./choices";
 import { CountryList } from "./country-list";
@@ -6,7 +7,7 @@ import type { Country } from "./numbering";
 import type { PhoneFieldLabels, PhoneFieldProps } from "./types";
 import { usePicker } from "./use-picker";
 
-interface CountryButtonProps extends Pick<PhoneFieldProps, "countries" | "favourites" | "disabled"> {
+interface CountryButtonProps extends Pick<PhoneFieldProps, "countries" | "favorites" | "disabled"> {
   id: string;
   country: Country | undefined;
   /** The field, which the list opens beside. */
@@ -21,10 +22,11 @@ const none: readonly string[] = [];
 
 /** The country's two letters, and the list they open. */
 export function CountryButton(props: CountryButtonProps): ReactElement {
-  const { id, country, countries, favourites = none, disabled, box, input, ownLocale, labels, onPick } = props;
+  const { id, country, countries, favorites = none, disabled, box, input, ownLocale, labels, onPick } = props;
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const query = useRef<HTMLInputElement>(null);
+  const click = useClickType();
   const hydrated = useHydrated();
   // A server may name them otherwise than the browser does, so names come after the first render.
   const locale = hydrated ? (ownLocale ?? (document.documentElement.lang || "en")) : null;
@@ -40,7 +42,7 @@ export function CountryButton(props: CountryButtonProps): ReactElement {
     panel,
     query,
     choices,
-    favourites,
+    favorites,
     current: country?.id ?? "",
     onPick: (picked) => {
       onPick(picked);
@@ -62,9 +64,10 @@ export function CountryButton(props: CountryButtonProps): ReactElement {
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? `${id}-list` : undefined}
+        onPointerDown={click.onPointerDown}
         onClick={(event) => {
           setWanted(true);
-          picker.toggle((event.nativeEvent as Partial<PointerEvent>).pointerType === "touch");
+          picker.toggle(click.typeOf(event) === "touch");
         }}
         onKeyDown={(event) => {
           if (isOpen || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;

@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 /** The edge a dock sits by. It grows away from that edge, and its names appear on the far side. */
@@ -31,6 +31,11 @@ export interface DockProps extends Omit<ComponentPropsWithRef<"nav">, "children"
   label: string;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** How large the icon under the mouse grows: 1 to 3. 1 turns the swell off. Default 1.6. */
   magnify?: number;
   /** How far the swell reaches each way, in icon widths: 1 to 6. Default 2.5. */

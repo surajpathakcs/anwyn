@@ -20,7 +20,7 @@ export function Header() {
       as={Link}
       labels={{ open: "Open menu", close: "Close menu" }}
       end={
-        <Button href="#contact" tone="soft">
+        <Button href="#contact" variant="soft">
           Contact
         </Button>
       }

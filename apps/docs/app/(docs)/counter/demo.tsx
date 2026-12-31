@@ -19,7 +19,7 @@ export function CounterDemo() {
   const [id, setId] = useState<string>("everest");
   const peak = peaks.find((p) => p.id === id) ?? peaks[0];
   return (
-    <div className="mt-12 flex min-h-96 flex-col items-center justify-center gap-10 rounded-3xl bg-code px-4 py-16">
+    <div className="mt-12 panel flex min-h-96 flex-col items-center justify-center gap-10 px-4 py-16">
       <p className="text-center">
         <Counter
           value={peak.metres}
@@ -48,15 +48,15 @@ const rates = [
 export function PriceDemo() {
   const [nights, setNights] = useState(3);
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-code p-7">
+    <div className="mt-6 panel flex flex-wrap items-center justify-between gap-6 p-7">
       <div className="flex items-center gap-3">
-        <Button tone="soft" aria-label="One night less" disabled={nights < 2} onClick={() => setNights(nights - 1)}>
+        <Button variant="soft" aria-label="One night less" disabled={nights < 2} onClick={() => setNights(nights - 1)}>
           −
         </Button>
         <span className="min-w-24 text-center">
           <Counter value={nights} /> {nights === 1 ? "night" : "nights"}
         </span>
-        <Button tone="soft" aria-label="One night more" disabled={nights > 29} onClick={() => setNights(nights + 1)}>
+        <Button variant="soft" aria-label="One night more" disabled={nights > 29} onClick={() => setNights(nights + 1)}>
           +
         </Button>
       </div>

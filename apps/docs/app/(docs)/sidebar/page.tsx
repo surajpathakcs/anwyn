@@ -41,11 +41,10 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <Code>{`import Link from "next/link";
 import { Sidebar } from "anwyn/sidebar";
-import "anwyn/sidebar.css";
 
 <div style={{ display: "flex" }}>
   <Sidebar
-    as={Link}
+    render={<Link href="/" />}
     remember="office-menu"
     brand="Ashgrove"
     groups={[
@@ -87,13 +86,25 @@ import "anwyn/sidebar.css";
           { name: "brand", type: "ReactNode", optional: true, children: "At the top." },
           { name: "brandSmall", type: "ReactNode", optional: true, children: "Takes its place when folded." },
           { name: "end", type: "ReactNode", optional: true, children: "At the foot. Put the picture first." },
-          { name: "folded", type: "boolean", optional: true, children: "Folds it, when you hold the state." },
-          { name: "defaultFolded", type: "boolean", default: "false", children: "Whether it starts folded." },
-          { name: "onFoldedChange", type: "(folded) => void", optional: true, children: "Ctrl or Cmd with B." },
+          { name: "collapsed", type: "boolean", optional: true, children: "Folds it, when you hold the state." },
+          { name: "defaultCollapsed", type: "boolean", default: "false", children: "Whether it starts folded." },
+          { name: "onCollapsedChange", type: "(collapsed) => void", optional: true, children: "Ctrl or Cmd with B." },
           { name: "remember", type: "string", optional: true, children: "A localStorage key for the folding." },
           { name: "open", type: "boolean", optional: true, children: "The drawer, on a phone." },
           { name: "onOpenChange", type: "(open) => void", optional: true, children: "The drawer asks." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What renders links." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "labels", type: "{ open?, close?, holds? }", optional: true, children: "The words it says." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
@@ -107,13 +118,13 @@ import "anwyn/sidebar.css";
         rows={[
           { name: "--anwyn-sidebar-width", light: "16em", dark: "16em", children: "The open column." },
           { name: "--anwyn-sidebar-height", light: "100dvh", dark: "100dvh", children: "Its height in the window." },
-          { name: "--anwyn-sidebar-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-sidebar-quiet", light: "#6a665e", dark: "#a19d94", children: "Items at rest." },
-          { name: "--anwyn-sidebar-ground", light: "#f6f4ee", dark: "#1f1e1b", children: "The column." },
-          { name: "--anwyn-sidebar-card", light: "#fefdfa", dark: "#2a2925", children: "The card." },
-          { name: "--anwyn-sidebar-bed", light: "#262421 at 8.5%", dark: "#eae7df at 11%", children: "Current item." },
-          { name: "--anwyn-sidebar-hover", light: "#262421 at 4.5%", dark: "#eae7df at 6%", children: "Under mouse." },
-          { name: "--anwyn-sidebar-line", light: "#262421 at 13%", dark: "#eae7df at 15%", children: "Hairlines." },
+          { name: "--anwyn-sidebar-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-sidebar-quiet", light: "#666666", dark: "#a1a1a1", children: "Items at rest." },
+          { name: "--anwyn-sidebar-ground", light: "#f6f6f6", dark: "#1e1e1e", children: "The column." },
+          { name: "--anwyn-sidebar-card", light: "#ffffff", dark: "#262626", children: "The card." },
+          { name: "--anwyn-sidebar-bed", light: "#171717 at 8.5%", dark: "#ededed at 11%", children: "Current item." },
+          { name: "--anwyn-sidebar-hover", light: "#171717 at 4.5%", dark: "#ededed at 6%", children: "Under mouse." },
+          { name: "--anwyn-sidebar-line", light: "#171717 at 13%", dark: "#ededed at 15%", children: "Hairlines." },
           { name: "--anwyn-sidebar-scrim", light: "#14120f at 40%", dark: "#000000 at 55%", children: "Behind it." },
         ]}
       />

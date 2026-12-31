@@ -18,7 +18,7 @@ function Jobs({ opened, added }: { opened?: string[]; added?: string[] }) {
       columns={columns}
       keyOf={String}
       nameOf={String}
-      onChange={setColumns}
+      onColumnsChange={setColumns}
       onAdd={(column) => added?.push(column)}
       // Not a functional update on purpose: several lines must still all arrive.
       onWrite={(text, to) => setColumns(columns.map((c) => (c.id === to ? { ...c, cards: [...c.cards, text] } : c)))}

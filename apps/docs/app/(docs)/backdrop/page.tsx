@@ -53,12 +53,10 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="backdrop" />
-      <Code>{`import "anwyn/backdrop.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Backdrop } from "anwyn/backdrop";
+      <Code>{`import { Backdrop } from "anwyn/backdrop";
 import "anwyn/backdrop.css";
 
 <Backdrop kind="leaves" className="grid min-h-96 place-items-center">
@@ -66,7 +64,7 @@ import "anwyn/backdrop.css";
 </Backdrop>
 `}</Code>
       <h3 className={h3}>In your own colours</h3>
-      <Code>{`<Backdrop kind="mist" colours={["#eef0ea", "#e6e9e2", "#5b6b52", "#fdf3df"]} />`}</Code>
+      <Code>{`<Backdrop kind="mist" colors={["#eef0ea", "#e6e9e2", "#5b6b52", "#fdf3df"]} />`}</Code>
       <Table
         head={["Kind", "Its four colours, in order"]}
         rows={[
@@ -93,7 +91,7 @@ import "anwyn/backdrop.css";
             children: "Which weather.",
           },
           {
-            name: "colours",
+            name: "colors",
             type: "string[]",
             optional: true,
             children: "Up to four, in any form CSS knows. Each one you leave out is the kind's own.",
@@ -142,7 +140,7 @@ import "anwyn/backdrop.css";
         that for dark and light text at once: then it goes by what covers more, and says so while you develop. Text on a
         background of its own, like a button&apos;s, isn&apos;t counted. The 4.5 to 1 is measured, pixel by pixel, for
         each kind in both themes and with colours chosen to work against it. The still picture before the drawing
-        isn&apos;t held to it: with <C>colours</C> of your own, check that your text reads on the first two.
+        isn&apos;t held to it: with <C>colors</C> of your own, check that your text reads on the first two.
       </p>
       <p className={p}>
         It&apos;s decoration, so screen readers aren&apos;t told of it. It moves for as long as it&apos;s seen: give

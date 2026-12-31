@@ -3,29 +3,29 @@
 /* All in the base layer, so a class can set the columns for each screen size. */
 @layer base {
   :where(.anwyn-selection) {
-    --anwyn-selection-colour: #262421;
-    --anwyn-selection-ink: #fbfaf6;
-    --anwyn-selection-quiet: rgb(251 250 246 / 0.12);
-    --anwyn-selection-danger: #e08a72;
-    --anwyn-selection-shadow: rgb(38 36 33 / 0.28);
+    --anwyn-selection-color: var(--anwyn-color, #171717);
+    --anwyn-selection-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-selection-quiet: rgb(255 255 255 / 0.12);
+    --anwyn-selection-danger: var(--anwyn-error, #e08a72);
+    --anwyn-selection-shadow: rgb(23 23 23 / 0.28);
     --anwyn-selection-empty: #fff;
     --anwyn-selection-shade: rgb(27 26 23 / 0.3);
-    --anwyn-selection-radius: 1rem;
+    --anwyn-selection-radius: var(--anwyn-radius, 1rem);
     --anwyn-selection-gap: 0.75rem;
     --anwyn-selection-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 
     @variant anwyn-dark {
-      --anwyn-selection-colour: #eae7df;
-      --anwyn-selection-ink: #1b1a17;
+      --anwyn-selection-color: var(--anwyn-color, #ededed);
+      --anwyn-selection-ink: var(--anwyn-brand-ink, #171717);
       --anwyn-selection-quiet: rgb(27 26 23 / 0.1);
-      --anwyn-selection-danger: #a8452f;
+      --anwyn-selection-danger: var(--anwyn-error, #a8452f);
       --anwyn-selection-shadow: rgb(0 0 0 / 0.5);
     }
   }
   .anwyn-selection {
     position: relative;
     min-width: 0;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 .anwyn-selection {
@@ -60,7 +60,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px solid var(--anwyn-selection-colour);
+  border: 2px solid var(--anwyn-selection-fill, var(--anwyn-brand, var(--anwyn-selection-color)));
   border-radius: inherit;
   opacity: 0;
   scale: 0.96;
@@ -78,7 +78,7 @@
 }
 /* Clicking moves the focus by script, which browsers take for the keyboard. */
 .anwyn-selection-tile:has(:focus-visible):not([data-anwyn-pointed]) {
-  outline: 2px solid var(--anwyn-selection-colour);
+  outline: 2px solid var(--anwyn-selection-color);
   outline-offset: 3px;
 }
 .anwyn-selection-face {
@@ -139,8 +139,8 @@
   }
 }
 .anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-tick {
-  border-color: var(--anwyn-selection-colour);
-  background: var(--anwyn-selection-colour);
+  border-color: var(--anwyn-selection-fill, var(--anwyn-brand, var(--anwyn-selection-color)));
+  background: var(--anwyn-selection-fill, var(--anwyn-brand, var(--anwyn-selection-color)));
 }
 .anwyn-selection-tile[data-anwyn-picked] > .anwyn-selection-tick > path {
   stroke-dashoffset: 0;
@@ -178,7 +178,7 @@
   position: absolute;
   inset: 0;
   border-radius: 100vmax;
-  background: var(--anwyn-selection-colour);
+  background: var(--anwyn-selection-fill, var(--anwyn-brand, var(--anwyn-selection-color)));
   box-shadow:
     0 0.1em 0.2em var(--anwyn-selection-shadow),
     0 0.9em 2em -0.6em var(--anwyn-selection-shadow);
@@ -223,9 +223,9 @@
   overflow: clip;
   border-radius: 0.35em;
   background: var(--anwyn-selection-ink);
-  color: var(--anwyn-selection-colour);
+  color: var(--anwyn-selection-color);
   /* An edge in the toolbar's colour keeps the cards apart. */
-  box-shadow: 0 0 0 1.5px var(--anwyn-selection-colour);
+  box-shadow: 0 0 0 1.5px var(--anwyn-selection-fill, var(--anwyn-brand, var(--anwyn-selection-color)));
   rotate: 3deg;
   transition:
     rotate 360ms cubic-bezier(0.2, 0.9, 0.2, 1),

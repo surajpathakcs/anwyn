@@ -1,26 +1,35 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sidebar) {
-  --anwyn-sidebar-width: 16em;
-  --anwyn-sidebar-height: 100dvh;
-  --anwyn-sidebar-colour: #262421;
-  --anwyn-sidebar-quiet: #6a665e;
-  --anwyn-sidebar-ground: #f6f4ee;
-  --anwyn-sidebar-card: #fefdfa;
-  --anwyn-sidebar-bed: rgb(38 36 33 / 0.085);
-  --anwyn-sidebar-hover: rgb(38 36 33 / 0.045);
-  --anwyn-sidebar-line: rgb(38 36 33 / 0.13);
-  --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-sidebar {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-sidebar-colour: #eae7df;
-    --anwyn-sidebar-quiet: #a19d94;
-    --anwyn-sidebar-ground: #1f1e1b;
-    --anwyn-sidebar-card: #2a2925;
-    --anwyn-sidebar-bed: rgb(234 231 223 / 0.11);
-    --anwyn-sidebar-hover: rgb(234 231 223 / 0.06);
-    --anwyn-sidebar-line: rgb(234 231 223 / 0.15);
-    --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
+@layer base {
+  :where(.anwyn-sidebar) {
+    --anwyn-sidebar-width: 16em;
+    --anwyn-sidebar-height: 100dvh;
+    --anwyn-sidebar-color: var(--anwyn-color, #171717);
+    --anwyn-sidebar-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-sidebar-ground: var(--anwyn-paper, #f6f6f6);
+    --anwyn-sidebar-card: var(--anwyn-paper, #ffffff);
+    --anwyn-sidebar-bed: var(--anwyn-bed, rgb(23 23 23 / 0.085));
+    --anwyn-sidebar-hover: var(--anwyn-bed, rgb(23 23 23 / 0.045));
+    --anwyn-sidebar-line: var(--anwyn-edge, rgb(23 23 23 / 0.13));
+    --anwyn-sidebar-scrim: rgb(20 18 15 / 0.4);
+
+    @variant anwyn-dark {
+      --anwyn-sidebar-color: var(--anwyn-color, #ededed);
+      --anwyn-sidebar-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-sidebar-ground: var(--anwyn-paper, #1e1e1e);
+      --anwyn-sidebar-card: var(--anwyn-paper, #262626);
+      --anwyn-sidebar-bed: var(--anwyn-bed, rgb(255 255 255 / 0.11));
+      --anwyn-sidebar-hover: var(--anwyn-bed, rgb(255 255 255 / 0.06));
+      --anwyn-sidebar-line: var(--anwyn-edge, rgb(255 255 255 / 0.15));
+      --anwyn-sidebar-scrim: rgb(0 0 0 / 0.55);
+    }
   }
 }
 @layer base {
@@ -31,8 +40,8 @@
     flex: none;
     align-self: flex-start;
     height: var(--anwyn-sidebar-height);
-    color: var(--anwyn-sidebar-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-sidebar-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.35;
   }
   .anwyn-sidebar[data-anwyn-contained] {
@@ -60,7 +69,7 @@
   width: 4em;
 }
 .anwyn-sidebar[data-anwyn-ready] .anwyn-sidebar-column {
-  transition: width 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: width 360ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-toggle,
 .anwyn-sidebar-drawer {
@@ -180,7 +189,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 0.65em;
+  border-radius: var(--anwyn-radius, 0.65em);
   background: none;
   color: var(--anwyn-sidebar-quiet);
   font: inherit;
@@ -191,11 +200,11 @@
   transition: color 160ms ease;
 }
 .anwyn-sidebar-row:is(:hover, :focus-visible, [aria-current], [data-anwyn-holds]) {
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
 }
 .anwyn-sidebar-row:focus-visible,
 .anwyn-sidebar :is(.anwyn-sidebar-toggle, .anwyn-sidebar-close):focus-visible {
-  outline: 2px solid var(--anwyn-sidebar-colour);
+  outline: 2px solid var(--anwyn-sidebar-color);
   outline-offset: -2px;
 }
 .anwyn-sidebar [data-anwyn-pointed]:focus {
@@ -254,7 +263,7 @@
   padding: 0 0.45em;
   border-radius: 100vmax;
   background: var(--anwyn-sidebar-bed);
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
   font-size: 0.8em;
   line-height: 1.6;
   text-align: center;
@@ -271,7 +280,7 @@
   flex: none;
   width: 1em;
   height: 1em;
-  transition: rotate 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: rotate 300ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-chevron:dir(rtl) {
   scale: -1 1;
@@ -306,7 +315,7 @@
   position: relative;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-sidebar-fold[data-anwyn-open] {
   grid-template-rows: 1fr;
@@ -351,7 +360,7 @@
   top: 0;
   inset-inline: 0;
   z-index: -1;
-  border-radius: 0.65em;
+  border-radius: var(--anwyn-radius, 0.65em);
   background: var(--anwyn-sidebar-bed);
   opacity: 0;
   pointer-events: none;
@@ -382,9 +391,9 @@
   padding: 0.35em;
   overflow: auto;
   border: 1px solid var(--anwyn-sidebar-line);
-  border-radius: 0.9em;
+  border-radius: var(--anwyn-radius, 0.9em);
   background: var(--anwyn-sidebar-card);
-  color: var(--anwyn-sidebar-colour);
+  color: var(--anwyn-sidebar-color);
   font: inherit;
   box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
   overflow-wrap: anywhere;

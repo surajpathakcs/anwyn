@@ -6,7 +6,7 @@ import "anwyn/badge.css";
 
 const button = "min-h-11 rounded-full px-5 text-sm font-medium";
 const solid = `${button} bg-foreground text-background`;
-const soft = `${button} border border-rule`;
+const soft = `${button} border border-edge`;
 
 const course = [
   { says: "Asked for", tone: "neutral", then: "Hold the room" },
@@ -21,7 +21,7 @@ export function BookingDemo() {
   const [notes, setNotes] = useState(2);
   const now = course[at];
   return (
-    <div className="mt-12 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-12 panel p-7 sm:p-9">
       <p className="text-3xl font-medium tracking-tight sm:text-4xl">
         The Heather room{" "}
         <Badge tone={now.tone} dot pulse={now.tone === "info"} announce>
@@ -49,18 +49,18 @@ export function BookingDemo() {
 
 export function LooksDemo() {
   return (
-    <div className="mt-6 grid justify-start gap-4 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel grid justify-start gap-4 p-7 sm:p-9">
       {(["soft", "solid", "outline"] as const).map((look) => (
         <div key={look} className="flex flex-wrap gap-2">
-          <Badge look={look}>Draft</Badge>
-          <Badge look={look} tone="good" dot>
+          <Badge variant={look}>Draft</Badge>
+          <Badge variant={look} tone="good" dot>
             Paid
           </Badge>
-          <Badge look={look} tone="warn">
+          <Badge variant={look} tone="warn">
             Due
           </Badge>
-          <Badge look={look} tone="bad" count={3} />
-          <Badge look={look} tone="info" pulse>
+          <Badge variant={look} tone="bad" count={3} />
+          <Badge variant={look} tone="info" pulse>
             Live
           </Badge>
         </div>
@@ -74,7 +74,7 @@ const wishes = ["Sea view", "Ground floor", "Dogs welcome", "Bath", "Own kitchen
 export function ChipsDemo() {
   const [chosen, setChosen] = useState(wishes);
   return (
-    <div className="mt-6 rounded-3xl bg-code p-7 sm:p-9">
+    <div className="mt-6 panel p-7 sm:p-9">
       <ul className="flex min-h-8 flex-wrap content-start gap-2">
         {chosen.map((wish) => (
           <li key={wish} className="flex">

@@ -1,19 +1,20 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { srOnly } from "../internal/sr-only";
 import type { Drag } from "./drag";
 import { fadeAway, rowsOf } from "./glide";
 import { inserted, moved } from "./order";
 import { Row } from "./row";
-import type { SortableProps, SortableWords } from "./types";
+import type { SortableProps, SortableLabels } from "./types";
 import { Undo } from "./undo";
 import { useDrag } from "./use-drag";
 import { useGlide } from "./use-glide";
 import { useStage } from "./use-stage";
 import { useUndo } from "./use-undo";
 
-const WORDS: Required<SortableWords> = {
+const WORDS: Required<SortableLabels> = {
   move: (name) => `Move ${name}`,
   remove: (name) => `Remove ${name}`,
   removed: (name) => `${name} removed`,
@@ -30,19 +31,20 @@ const WORDS: Required<SortableWords> = {
  */
 export function Sortable<T>({
   items,
-  onChange,
-  keyOf,
+  onItemsChange,
+  keyOf: given,
   nameOf,
   children,
   label,
   removable = false,
   empty,
-  words,
+  labels,
   theme = "auto",
   className,
   ...rest
 }: SortableProps<T>): ReactElement {
-  const say: Required<SortableWords> = { ...WORDS, ...words };
+  const say: Required<SortableLabels> = { ...WORDS, ...labels };
+  const keyOf = asText(given);
   const list = useRef<HTMLUListElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [heard, setHeard] = useState("");
@@ -54,16 +56,16 @@ export function Sortable<T>({
   const missing = removed && !items.some((item) => keyOf(item) === keyOf(removed.item)) ? removed : null;
   const { measure, settle } = useGlide(list, JSON.stringify(items.map(keyOf)));
 
-  useStage(stage, items.length === 0);
+  useStage(stage, items.length);
 
   const change = (next: T[]): void => {
     measure();
-    onChange(next);
+    onItemsChange(next);
   };
   const grab = useDrag(list, (drag: Drag, keep) => {
     measure(); // while the row is still in hand, so it settles from there
     const { from, to } = drag.end();
-    if (keep && from !== to) onChange(moved(items, from, to));
+    if (keep && from !== to) onItemsChange(moved(items, from, to));
     else settle();
   });
 
@@ -117,7 +119,7 @@ export function Sortable<T>({
   return (
     <div {...rest} className={cx("anwyn-sortable", className)} data-anwyn-theme={theme}>
       <div ref={stage}>
-        <ul ref={list} className="anwyn-sortable-list" aria-label={label}>
+        <ul role="list" ref={list} className="anwyn-sortable-list" aria-label={label}>
           {items.map((item, index) => (
             <Row
               key={keyOf(item)}

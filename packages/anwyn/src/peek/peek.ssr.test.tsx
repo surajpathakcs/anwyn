@@ -13,7 +13,7 @@ it("Peek on the server has the whole list, a place for each thumb, and no pictur
       ]}
     />,
   );
-  assert.match(html, /<ul class="anwyn-peek-list" aria-label="Work">/);
+  assert.match(html, /<ul role="list" class="anwyn-peek-list" aria-label="Work">/);
   assert.match(html, /<a href="\/a" class="anwyn-peek-hit">/);
   assert.equal(html.match(/class="anwyn-peek-thumb"/g)?.length, 2);
   assert.match(html, /popover="manual"[^>]*inert=""/);

@@ -6,7 +6,7 @@ import { useDomId } from "../internal/dom-id";
 import { Row } from "./row";
 import { moveTo, toggle } from "./rows";
 import type { AccordionProps } from "./types";
-import { useKeepPlace } from "./use-keep-place";
+import { useStillPage } from "./use-still-page";
 
 const TITLE = ".anwyn-accordion-title";
 
@@ -28,14 +28,14 @@ export function Accordion({
   const open = value ?? own;
   // Found by the browser: it's about to scroll there, so everything must be in place at once.
   const [instant, setInstant] = useState(false);
-  const keepPlace = useKeepPlace();
+  const holdPage = useStillPage();
 
   const change = (next: string[]): void => {
     setOwn(next);
     onValueChange?.(next);
   };
   const press = (title: HTMLElement, rowId: string): void => {
-    keepPlace(title);
+    holdPage(title);
     setInstant(false);
     change(toggle(open, rowId, multiple));
   };

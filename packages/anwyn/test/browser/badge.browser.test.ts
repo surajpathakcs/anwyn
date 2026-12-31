@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { engine, eventually, launch, mount, openHarness, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("badge in a real browser", () => {
@@ -100,6 +100,20 @@ describe("badge in a real browser", () => {
       await page.getByRole("button", { name: "Remove Bath" }).evaluate((el) => el === document.activeElement),
       true,
     );
+    await page.close();
+  });
+
+  it("never lets a finger just under one cross take out the chip below", async () => {
+    const page = await browser.newPage({ hasTouch: true, isMobile: engine !== "firefox" });
+    await openHarness(page, server.url);
+    await mount(page, "badge", {}, { width: 130 });
+    const under = await page.getByRole("button", { name: "Remove Bath" }).evaluate((el) => {
+      const { left, width, bottom } = el.getBoundingClientRect();
+      const { height } = el.closest(".anwyn-badge")?.getBoundingClientRect() ?? { height: 0 };
+      const hit = document.elementFromPoint(left + width / 2, bottom + height / 4);
+      return hit?.closest(".anwyn-badge-remove")?.closest(".anwyn-badge")?.textContent ?? "";
+    });
+    assert.ok(["Bath", ""].includes(under), under);
     await page.close();
   });
 });

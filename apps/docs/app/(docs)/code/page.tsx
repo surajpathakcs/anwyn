@@ -65,8 +65,9 @@ import "anwyn/code.css";
 
       <h3 className={h3}>Other languages</h3>
       <p className={p}>
-        It knows TypeScript, JavaScript, JSX, CSS, HTML, JSON, shell and diffs. For any other, pass <C>tokens</C>: the
-        lines, each as a list of <C>{"{ text, kind }"}</C>, from Shiki or from your server.
+        It knows TypeScript, JavaScript, JSX, CSS, HTML, JSON, shell, diffs, Python, SQL, YAML, Go, Rust, Java and C.
+        For any other, pass <C>tokens</C>: the lines, each as a list of <C>{"{ text, kind }"}</C>, from Shiki or from
+        your server.
       </p>
 
       <h2 className={h2}>Props</h2>
@@ -82,7 +83,7 @@ import "anwyn/code.css";
             name: "lang",
             type: "CodeLang",
             default: "from name",
-            children: <>tsx, ts, jsx, js, css, html, json, bash, diff or text.</>,
+            children: <>tsx, ts, jsx, js, css, html, json, bash, diff, python, sql, yaml, go, rust, java, c or text.</>,
           },
           { name: "name", type: "string", optional: true, children: <>A file name above the code.</> },
           {
@@ -154,11 +155,11 @@ import "anwyn/code.css";
       <VarsTable
         rows={[
           { name: "--anwyn-code-ground", light: "transparent", children: <>Behind the code.</> },
-          { name: "--anwyn-code-colour", light: "#262421", dark: "#eae7df", children: <>Its ink.</> },
+          { name: "--anwyn-code-color", light: "#171717", dark: "#ededed", children: <>Its ink.</> },
           {
             name: "--anwyn-code-quiet",
-            light: "#6a665e",
-            dark: "#a19d94",
+            light: "#666666",
+            dark: "#a1a1a1",
             children: <>Comments, punctuation, names and numbers of lines.</>,
           },
           {

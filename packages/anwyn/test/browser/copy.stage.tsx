@@ -11,7 +11,7 @@ export function Stage({ dir }: { dir?: "rtl" }): ReactNode {
   window.addEventListener("rename", () => setRoom("Byre"), { once: true });
   return (
     <div dir={dir} style={{ display: "grid", gap: 16, justifyItems: "start" }}>
-      <Copy value={LINK} shows data-testid="link" />
+      <Copy value={LINK} showValue data-testid="link" />
       <Copy value={room} data-testid="room" />
       <Copy
         data-testid="code"

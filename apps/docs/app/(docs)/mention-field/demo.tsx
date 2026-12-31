@@ -32,10 +32,7 @@ export function MentionFieldDemo() {
     { trigger: "#", id: "4", name: "Room 4" },
   ]);
   return (
-    <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-5 rounded-3xl border p-5 sm:p-7"
-      onSubmit={(event) => event.preventDefault()}
-    >
+    <form className="mx-auto mt-12 panel grid max-w-md gap-5 p-5 sm:p-7" onSubmit={(event) => event.preventDefault()}>
       <p className="text-foreground text-xl font-medium text-balance">Before breakfast</p>
       <MentionField
         label="Note to the kitchen"

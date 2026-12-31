@@ -42,7 +42,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Menu } from "anwyn/menu";
-import "anwyn/menu.css";
 
 <Menu
   label="Photo"
@@ -85,10 +84,10 @@ import "anwyn/menu.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-menu-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-menu-paper", light: "#fdfcfa", dark: "#2a2926", children: "The menu." },
-          { name: "--anwyn-menu-quiet", light: "#6a665e", dark: "#a19d94", children: "Shortcuts and headings." },
-          { name: "--anwyn-menu-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The highlight." },
+          { name: "--anwyn-menu-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-menu-paper", light: "#ffffff", dark: "#262626", children: "The menu." },
+          { name: "--anwyn-menu-quiet", light: "#666666", dark: "#a1a1a1", children: "Shortcuts and headings." },
+          { name: "--anwyn-menu-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The highlight." },
           { name: "--anwyn-menu-danger", light: "#a8452f", dark: "#e08a72", children: "Dangerous rows." },
           { name: "--anwyn-menu-radius", light: "0.875em", dark: "0.875em", children: "The corners." },
         ]}

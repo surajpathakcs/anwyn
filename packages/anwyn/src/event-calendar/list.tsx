@@ -31,7 +31,7 @@ export function List({ days, items, words, say, today, onOpen }: ListProps): Rea
     );
 
   return (
-    <ol className="anwyn-cal-list">
+    <ol role="list" className="anwyn-cal-list">
       {byDay.map(({ day, here }) => (
         <li key={day}>
           <h3
@@ -42,7 +42,7 @@ export function List({ days, items, words, say, today, onOpen }: ListProps): Rea
           >
             {words.day(day)}
           </h3>
-          <ul>
+          <ul role="list">
             {here.map((item) => (
               <li key={item.id}>
                 <Row item={item} words={words} say={say} onOpen={onOpen} />

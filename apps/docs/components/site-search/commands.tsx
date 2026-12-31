@@ -93,12 +93,20 @@ export const siteCommands = (go: (path: string) => void): Command[] => [
     icon: box,
     onSelect: () => go(`/sections/${slug}`),
   })),
-  ...templates.map(({ slug, name, blurb }) => ({
+  {
+    id: "composer",
+    label: "Composer",
+    group: "Templates",
+    keywords: "compose put a site together sections builder look code",
+    icon: box,
+    onSelect: () => go("/composer"),
+  },
+  ...templates.map(({ slug, name, blurb, app }) => ({
     id: `template-${slug}`,
     label: name,
-    group: "Whole pages",
+    group: "Templates",
     keywords: `${blurb} template example site`,
     icon: box,
-    onSelect: () => go(`/templates/${slug}`),
+    onSelect: () => go(app ? `/${app}` : `/templates/${slug}`),
   })),
 ];

@@ -1,24 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-filters, .anwyn-filters-shell) {
-  --anwyn-filters-colour: #262421;
-  --anwyn-filters-quiet: #6a665e;
-  --anwyn-filters-bed: rgb(38 36 33 / 0.065);
-  --anwyn-filters-hover: rgb(38 36 33 / 0.08);
-  --anwyn-filters-edge: rgb(38 36 33 / 0.16);
-  --anwyn-filters-paper: #fdfcfa;
-  --anwyn-filters-ink: #fbfaf6;
-  --anwyn-filters-radius: 0.75em;
-  --anwyn-filters-ring: var(--anwyn-filters-colour);
+@layer base {
+  :where(.anwyn-filters, .anwyn-filters-shell) {
+    --anwyn-filters-color: var(--anwyn-color, #171717);
+    --anwyn-filters-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-filters-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-filters-hover: var(--anwyn-bed, rgb(23 23 23 / 0.08));
+    --anwyn-filters-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-filters-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-filters-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-filters-radius: var(--anwyn-radius, 0.75em);
+    --anwyn-filters-ring: var(--anwyn-filters-color);
 
-  @variant anwyn-dark {
-    --anwyn-filters-colour: #eae7df;
-    --anwyn-filters-quiet: #a19d94;
-    --anwyn-filters-bed: rgb(234 231 223 / 0.09);
-    --anwyn-filters-hover: rgb(234 231 223 / 0.1);
-    --anwyn-filters-edge: rgb(234 231 223 / 0.2);
-    --anwyn-filters-paper: #2a2926;
-    --anwyn-filters-ink: #1b1a17;
+    @variant anwyn-dark {
+      --anwyn-filters-color: var(--anwyn-color, #ededed);
+      --anwyn-filters-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-filters-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-filters-hover: var(--anwyn-bed, rgb(255 255 255 / 0.1));
+      --anwyn-filters-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-filters-paper: var(--anwyn-paper, #262626);
+      --anwyn-filters-ink: var(--anwyn-brand-ink, #171717);
+    }
   }
 }
 @layer base {
@@ -29,8 +31,8 @@
     gap: 0.5em;
     min-width: 0;
     max-width: 100%;
-    color: var(--anwyn-filters-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-filters-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.4;
     text-align: start;
   }
@@ -97,7 +99,7 @@
   transition: box-shadow 160ms ease;
 }
 .anwyn-filters-search:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-color);
 }
 .anwyn-filters-search > .anwyn-filters-sign {
   position: absolute;
@@ -127,7 +129,7 @@
   color: var(--anwyn-filters-quiet);
 }
 .anwyn-filters-search > button:hover {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
 }
 
 /* The row */
@@ -153,7 +155,7 @@
   transition: box-shadow 160ms ease;
 }
 .anwyn-filters-chip[data-anwyn-marked] {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-filters-color);
 }
 .anwyn-filters-chip[data-anwyn-draft] {
   background: none;
@@ -210,7 +212,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
 @media (hover: hover) {
   :is(button.anwyn-filters-word, .anwyn-filters-remove):hover {
     background: var(--anwyn-filters-hover);
-    color: var(--anwyn-filters-colour);
+    color: var(--anwyn-filters-color);
   }
 }
 .anwyn-filters-add,
@@ -241,7 +243,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   color: var(--anwyn-filters-quiet);
 }
 .anwyn-filters-clear:hover {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
 }
 /* Those that have just gone, fading where they stood. Out of the flow, so there's no gap for it. */
 .anwyn-filters-past {
@@ -333,7 +335,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   border: 0;
   overflow: visible;
   background: none;
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
   opacity: 0;
   translate: 0 -0.25em;
   pointer-events: none;
@@ -390,7 +392,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   overflow-wrap: anywhere;
 }
 .anwyn-filters-head b {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
   font-weight: 500;
 }
 .anwyn-filters-back {
@@ -403,7 +405,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   border-radius: calc(var(--anwyn-filters-radius) - 0.2em);
 }
 .anwyn-filters-back:hover {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
 }
 .anwyn-filters-shell:dir(rtl) :is([data-anwyn-sign="back"], [data-anwyn-sign="on"]) {
   scale: -1 1;
@@ -420,7 +422,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   flex: 1;
   min-width: 0;
   height: 2.75em;
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
 }
 .anwyn-filters-list {
   position: relative;
@@ -505,7 +507,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   color: var(--anwyn-filters-quiet);
 }
 .anwyn-filters-option > [data-anwyn-sign="tick"] {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
   opacity: 0;
   transition: opacity 120ms ease;
 }
@@ -525,7 +527,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
 }
 .anwyn-filters-note > button {
   min-height: 2.4em;
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -551,7 +553,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   color: var(--anwyn-filters-quiet);
 }
 .anwyn-filters-month > button:hover {
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
 }
 .anwyn-filters-week {
   display: grid;
@@ -583,7 +585,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   background: var(--anwyn-filters-bed);
 }
 .anwyn-filters-day[data-anwyn-end] {
-  background: var(--anwyn-filters-colour);
+  background: var(--anwyn-filters-fill, var(--anwyn-brand, var(--anwyn-filters-color)));
   color: var(--anwyn-filters-ink);
 }
 
@@ -637,7 +639,7 @@ button.anwyn-filters-word[aria-expanded="true"] {
   min-width: 2.75em;
   min-height: 2.75em;
   padding-inline: 0.625em;
-  color: var(--anwyn-filters-colour);
+  color: var(--anwyn-filters-color);
   font-weight: 500;
 }
 

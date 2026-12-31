@@ -16,7 +16,7 @@ export function MonthDemo() {
   const now = months[at];
   const last = months[(at + months.length - 1) % months.length];
   return (
-    <div className="mt-12 rounded-3xl bg-code p-4 sm:p-9">
+    <div className="mt-12 panel p-4 sm:p-9">
       <StatGroup>
         <Stat
           label={`Taken in ${now.name}`}

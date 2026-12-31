@@ -20,7 +20,7 @@ export function Summary({ items, book, labels, heading, isSent, isBusy, onVisit 
       <p ref={heading} tabIndex={-1} className="anwyn-questions-title">
         {isSent ? labels.sent : labels.summary}
       </p>
-      <ul className="anwyn-questions-summary">
+      <ul role="list" className="anwyn-questions-summary">
         {items.map((item, i) => {
           const answer = readable(book, item);
           const inside = (

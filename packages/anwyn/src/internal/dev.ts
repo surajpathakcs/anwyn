@@ -1,3 +1,6 @@
+// Only what is read here. A project without Node's types, as Vite makes them, has none for it.
+declare const process: { env: { NODE_ENV?: string } };
+
 const warned = new Set<string>();
 
 function isDev(): boolean {

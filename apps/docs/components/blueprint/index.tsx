@@ -77,10 +77,16 @@ import { EmptyBlueprint } from "./empty";
 import { LoaderBlueprint } from "./loader";
 import { StatBlueprint } from "./stat";
 import { QrBlueprint } from "./qr";
+import { GlassCarouselBlueprint } from "./glass-carousel";
 import { GlobeBlueprint } from "./globe";
 import { BackdropBlueprint } from "./backdrop";
 import { DataGridBlueprint } from "./data-grid";
 import { EditorBlueprint } from "./editor";
+import { DataTableBlueprint } from "./data-table";
+import { FlowBlueprint } from "./flow";
+import { SheetImportBlueprint } from "./sheet-import";
+import { PieBlueprint } from "./pie";
+import { MarkdownBlueprint } from "./markdown";
 import { FiltersBlueprint } from "./filters";
 import { NotificationsBlueprint } from "./notifications";
 import { TagFieldBlueprint } from "./tag-field";
@@ -118,6 +124,7 @@ export const drawings: Record<Slug, () => ReactElement> = {
   scene: SceneBlueprint,
   compare: CompareBlueprint,
   carousel: CarouselBlueprint,
+  "glass-carousel": GlassCarouselBlueprint,
   progress: ProgressBlueprint,
   navbar: NavbarBlueprint,
   accordion: AccordionBlueprint,
@@ -199,6 +206,11 @@ export const drawings: Record<Slug, () => ReactElement> = {
   backdrop: BackdropBlueprint,
   "data-grid": DataGridBlueprint,
   editor: EditorBlueprint,
+  "data-table": DataTableBlueprint,
+  flow: FlowBlueprint,
+  "sheet-import": SheetImportBlueprint,
+  pie: PieBlueprint,
+  markdown: MarkdownBlueprint,
   filters: FiltersBlueprint,
   notifications: NotificationsBlueprint,
   "tag-field": TagFieldBlueprint,

@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent, type ReactElement, type ReactNode, type RefObject } from "react";
 import { useIsoLayoutEffect } from "../internal/ref";
+import { focusPressed } from "../internal/use-last-press";
 import { grow } from "./grow";
 
 interface SheetProps {
@@ -19,6 +20,7 @@ export function Sheet({ card, labelledBy, closeLabel, picture, children, onClose
   useIsoLayoutEffect(() => {
     const el = dialog.current;
     if (!el || !card.current) return;
+    focusPressed(card.current.querySelector<HTMLElement>(".anwyn-bento-words button"));
     el.showModal();
     void grow(el, card.current, "open");
     return () => el.close();

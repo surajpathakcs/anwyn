@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
+import { Linked } from "../internal/linked";
 import type { PreviewProps } from "./types";
 import { usePopup } from "./use-popup";
 
@@ -11,7 +12,8 @@ export function Preview({
   description,
   image,
   site,
-  as: Link = "a",
+  as = "a",
+  render,
   children,
   theme = "auto",
   className,
@@ -28,7 +30,8 @@ export function Preview({
 
   return (
     <>
-      <Link
+      <Linked
+        with={render ?? as}
         {...rest}
         href={href}
         className={cx("anwyn-preview-link", className)}
@@ -41,7 +44,7 @@ export function Preview({
         onBlur={both(onBlur, () => popup.current?.blur())}
       >
         {children}
-      </Link>
+      </Linked>
       <span
         ref={box}
         popover="manual"
@@ -51,14 +54,21 @@ export function Preview({
         onPointerEnter={() => popup.current?.hold()}
         onPointerLeave={() => popup.current?.out()}
       >
-        <Link href={href} tabIndex={-1} className="anwyn-preview-card" onClick={() => popup.current?.hide()}>
+        <Linked
+          with={render ?? as}
+          again
+          href={href}
+          tabIndex={-1}
+          className="anwyn-preview-card"
+          onClick={() => popup.current?.hide()}
+        >
           {image ? <img src={image} alt="" loading="lazy" /> : null}
           <span className="anwyn-preview-words">
             <strong>{title}</strong>
             {description ? <span>{description}</span> : null}
             {site ? <small>{site}</small> : null}
           </span>
-        </Link>
+        </Linked>
       </span>
     </>
   );

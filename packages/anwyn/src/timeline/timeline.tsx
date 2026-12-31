@@ -45,36 +45,38 @@ export function Timeline({
       data-dated={dated || undefined}
       data-headed={groups[0]?.year ? true : undefined}
     >
-      {items.length > 1 ? (
-        <div className="anwyn-timeline-line" aria-hidden="true">
-          <span />
-        </div>
-      ) : null}
-      {dated ? (
-        <Year years={groups.map((group) => group.year ?? "")} at={Math.min(reached.group, groups.length - 1)} />
-      ) : null}
-      <ol className="anwyn-timeline-list" aria-label={label}>
-        {groups.map((group) => (
-          <li key={items[group.from].id} className="anwyn-timeline-group">
-            {group.year ? <p className="anwyn-timeline-year">{group.year}</p> : null}
-            <ol>
-              {items.slice(group.from, group.from + group.length).map((item, i) => (
-                <Entry
-                  key={item.id}
-                  item={item}
-                  id={`${id}-${group.from + i}`}
-                  open={opened.includes(item.id)}
-                  inked={group.from + i <= reached.entry}
-                  current={group.from + i === reached.entry}
-                  more={labels?.more ?? "More"}
-                  less={labels?.less ?? "Less"}
-                  onToggle={() => toggle(item.id)}
-                />
-              ))}
-            </ol>
-          </li>
-        ))}
-      </ol>
+      <div className="anwyn-timeline-in">
+        {items.length > 1 ? (
+          <div className="anwyn-timeline-line" aria-hidden="true">
+            <span />
+          </div>
+        ) : null}
+        {dated ? (
+          <Year years={groups.map((group) => group.year ?? "")} at={Math.min(reached.group, groups.length - 1)} />
+        ) : null}
+        <ol role="list" className="anwyn-timeline-list" aria-label={label}>
+          {groups.map((group) => (
+            <li key={items[group.from].id} className="anwyn-timeline-group">
+              {group.year ? <p className="anwyn-timeline-year">{group.year}</p> : null}
+              <ol role="list">
+                {items.slice(group.from, group.from + group.length).map((item, i) => (
+                  <Entry
+                    key={item.id}
+                    item={item}
+                    id={`${id}-${group.from + i}`}
+                    open={opened.includes(item.id)}
+                    inked={group.from + i <= reached.entry}
+                    current={group.from + i === reached.entry}
+                    more={labels?.more ?? "More"}
+                    less={labels?.less ?? "Less"}
+                    onToggle={() => toggle(item.id)}
+                  />
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

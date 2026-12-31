@@ -34,3 +34,13 @@ export function areaPath(top: readonly Point[], bottom: readonly Point[]): strin
   const back = monotonePath([...bottom].reverse());
   return top.length ? `${monotonePath(top)}L${back.slice(1)}Z` : "";
 }
+
+/** A bar standing on its floor, round only at the end that says how much. */
+export function barPath(x: number, wide: number, floor: number, end: number, round: number): string {
+  const r = Math.min(round, wide / 2, Math.abs(end - floor));
+  const way = end <= floor ? 1 : -1; // up the screen, or down for less than nothing
+  return (
+    `M${f(x)},${f(floor)}V${f(end + way * r)}Q${f(x)},${f(end)} ${f(x + r)},${f(end)}` +
+    `H${f(x + wide - r)}Q${f(x + wide)},${f(end)} ${f(x + wide)},${f(end + way * r)}V${f(floor)}Z`
+  );
+}

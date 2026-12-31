@@ -37,6 +37,6 @@ export const texts: Readonly<Record<string, string>> = {
   garden: "# The garden room\n\nOpens onto the walled garden.\nHelp yourself to the mint.",
   home: "<h1>Ashgrove</h1>\n<p>\n  Four rooms at the end\n  of the road.\n</p>",
   find: "<h1>Finding us</h1>\n<p>\n  Turn left at the red\n  letter box, then keep going.\n</p>",
-  style: "body {\n  color: #262421;\n  background: #fbfaf8;\n}",
+  style: "body {\n  color: #171717;\n  background: #ffffff;\n}",
   rates: '{\n  "loft": 175,\n  "sea": 145,\n  "garden": 160\n}',
 };

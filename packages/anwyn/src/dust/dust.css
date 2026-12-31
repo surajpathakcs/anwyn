@@ -1,12 +1,14 @@
-/*
+@layer base {
+  /*
  * Anwyn · Dust. A picture made of small squares.
  * The <img> sets the size (and stays in the accessibility tree); the canvas draws the squares over it
  * and spills past its edges by --anwyn-dust-spill so blown dust stays visible.
  */
-:where(.anwyn-dust) {
-  --anwyn-dust-spill: 64px;
-  --anwyn-dust-ring: currentColor;
-  --anwyn-dust-focus: 50% 50%;
+  :where(.anwyn-dust) {
+    --anwyn-dust-spill: 64px;
+    --anwyn-dust-ring: currentColor;
+    --anwyn-dust-focus: 50% 50%;
+  }
 }
 
 @layer base {

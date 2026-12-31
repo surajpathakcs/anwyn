@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 import type { SidebarLabels } from "./labels";
 
@@ -42,11 +42,11 @@ export interface SidebarProps extends Omit<ComponentPropsWithRef<"div">, "childr
   /** At the foot, such as the account. Put its picture first: the rest is clipped when folded. */
   end?: ReactNode;
   /** Whether the column is folded to its icons. */
-  folded?: boolean;
+  collapsed?: boolean;
   /** Whether it starts folded. Default false. */
-  defaultFolded?: boolean;
+  defaultCollapsed?: boolean;
   /** Called when Ctrl or Cmd with B folds or unfolds it. */
-  onFoldedChange?: (folded: boolean) => void;
+  onCollapsedChange?: (folded: boolean) => void;
   /** A localStorage key to keep the folding under. */
   remember?: string;
   /** Whether the drawer is open, on a phone. */
@@ -55,6 +55,11 @@ export interface SidebarProps extends Omit<ComponentPropsWithRef<"div">, "childr
   onOpenChange?: (open: boolean) => void;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** The words it says by itself. */
   labels?: Partial<SidebarLabels>;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

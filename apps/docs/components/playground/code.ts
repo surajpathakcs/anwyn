@@ -1,3 +1,4 @@
+import { extras } from "@/content/styles";
 import type { Colour, Controls, Values } from "./controls";
 
 /** Source to print as it stands, for what isn't a plain value: a handler, a variable, an element. */
@@ -63,6 +64,9 @@ function attribute(name: string, value: Attribute): string {
   return `${name}={${literal(value)}}`;
 }
 
+/** The pieces that aren't in the shared stylesheet, whose code shows their own. */
+const own: ReadonlySet<string> = new Set(extras);
+
 /** The code for a piece as it's set up now. Props still at their default are left out. */
 export function toCode<C extends Controls>(
   spec: CodeSpec<C>,
@@ -90,7 +94,7 @@ export function toCode<C extends Controls>(
 
   return [
     `import { ${[component, ...(spec.also ?? [])].join(", ")} } from "anwyn/${entry}";`,
-    ...(spec.stylesheet === false ? [] : [`import "anwyn/${entry}.css";`]),
+    ...(spec.stylesheet !== false && own.has(entry) ? [`import "anwyn/${entry}.css";`] : []),
     "",
     open,
     ...(children ? [indent(children), `</${component}>`] : []),

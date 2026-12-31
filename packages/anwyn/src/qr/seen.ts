@@ -4,7 +4,7 @@ import { warnOnce } from "../internal/dev";
 import { checkColours } from "./contrast";
 
 export function checkSeen(root: HTMLElement): void {
-  const code = readCssColours(root, ["--anwyn-qr-colour"]);
+  const code = readCssColours(root, ["--anwyn-qr-color"]);
   if (!code) return;
   // The root's own background is the ground; the rest is what stands behind it.
   const layers: string[] = [];

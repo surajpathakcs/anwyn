@@ -7,6 +7,9 @@ import type { DockSide } from "./types";
 
 /** A finger that has gone this far along is sliding, not tapping (px). */
 const SLOP = 8;
+/** How closely the swell follows a hand, whose moves arrive unevenly, and a key (per second). */
+const HAND = 24;
+const KEY = 14;
 /** From an icon to its name (px). */
 const GAP = 14;
 
@@ -33,7 +36,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
   let to = 0; // 1 while something is pointed at
   let at = 0; // where the swell is, along the row
   let target = 0;
-  let direct = true; // a mouse or finger is followed exactly; a key is travelled to
+  let hurry = HAND; // how closely the swell follows
   let named = -1;
   let lag = { x: 0, y: 0 }; // how far the name still is from the icon it now belongs to
   let where = { x: 0, y: 0 };
@@ -58,7 +61,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
     for (let i = 0; i < items.length; i++) {
       items[i].style.translate = "";
       const hit = hits[i];
-      if (hit) hit.style.width = hit.style.height = "";
+      if (hit) hit.style.scale = "";
     }
     nav.style.removeProperty("--anwyn-dock-before");
     nav.style.removeProperty("--anwyn-dock-after");
@@ -76,7 +79,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
       const shift = grown(centres[i], centres, extra, pitch || 1) - before;
       items[i].style.translate = upright ? `0 ${shift}px` : `${shift}px 0`;
       const hit = hits[i];
-      if (hit) hit.style.width = hit.style.height = `${size + extra[i]}px`;
+      if (hit && size) hit.style.scale = String((size + extra[i]) / (size * magnify));
     }
     nav.style.setProperty("--anwyn-dock-before", `${before}px`);
     nav.style.setProperty("--anwyn-dock-after", `${total - before}px`);
@@ -106,9 +109,9 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
       let moving = false;
       if (still) amount.value = to;
       else moving = ease(amount, to, dt);
-      at = direct || still ? target : damp(at, target, 18, dt);
-      lag.x = still ? 0 : damp(lag.x, 0, 22, dt);
-      lag.y = still ? 0 : damp(lag.y, 0, 22, dt);
+      at = still ? target : damp(at, target, hurry, dt);
+      lag.x = still ? 0 : damp(lag.x, 0, 15, dt);
+      lag.y = still ? 0 : damp(lag.y, 0, 15, dt);
       moving ||= Math.abs(at - target) > 0.2 || Math.abs(lag.x) + Math.abs(lag.y) > 0.2;
       draw();
       if (!moving && to === 0) settle();
@@ -132,7 +135,7 @@ export function createDock({ nav, side, magnify, reach }: DockOptions): () => vo
   };
 
   const point = (along: number, follow: boolean, index = nearest(along, centres)): void => {
-    direct = follow;
+    hurry = follow ? HAND : KEY;
     target = along;
     // Nothing is swollen yet, so there's nowhere to travel from.
     if (amount.value === 0) at = along;

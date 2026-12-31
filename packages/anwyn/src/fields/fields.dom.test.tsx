@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createRef, StrictMode } from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createRef, StrictMode, useState, type ReactElement } from "react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { hear } from "../../test/hear";
 import { assertClean, resetStubs } from "../../test/stubs";
 import { NumberField, TextArea } from "./index";
@@ -69,6 +69,20 @@ describe("NumberField", () => {
     fireEvent.pointerDown(spin(), { button: 0 });
     fireEvent.pointerUp(document);
     assert.ok(document.activeElement === spin());
+  });
+
+  it("loses no step when several come before the page is drawn again", () => {
+    const App = (): ReactElement => {
+      const [value, setValue] = useState<number | null>(2);
+      return <NumberField label="Guests" value={value} onValueChange={setValue} />;
+    };
+    render(<App />);
+    fireEvent.pointerDown(screen.getByText("Guests"), { button: 0, clientX: 100 });
+    act(() => {
+      for (const clientX of [108, 116, 124])
+        document.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX }));
+    });
+    assert.equal(spin().value, "5");
   });
 
   it("stays where value says, and ignores the wheel", () => {

@@ -56,7 +56,7 @@ export interface ComposerProps extends Omit<ComponentPropsWithRef<"div">, "child
   placeholder?: string;
   /** The field's name for screen readers. */
   label: string;
-  /** Your own buttons, under the text. */
+  /** Your own buttons, beside the send button. */
   actions?: ReactNode;
   /** Lines it grows to before it scrolls. Default 8. */
   maxRows?: number;

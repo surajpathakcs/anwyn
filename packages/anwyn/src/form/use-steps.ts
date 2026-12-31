@@ -23,7 +23,7 @@ export function useSteps(form: RefObject<HTMLFormElement | null>, total: number)
     move.current = null;
     const step = holder?.querySelectorAll<HTMLElement>(":scope > [data-anwyn-form-step]")[at];
     if (!how || !holder || !step) return;
-    glide(holder, "height", how.height, 320);
+    glide(holder, "height", how.height, 360);
     arrive(step, how.way);
     if (!how.focus) return;
     step.focus({ preventScroll: true });

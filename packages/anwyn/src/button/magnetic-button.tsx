@@ -4,9 +4,11 @@ import { useReducedMotion } from "../internal/media";
 import { useLatest, useMergedRefs } from "../internal/ref";
 import { createMagnet } from "./magnet";
 import { Shell } from "./shell";
-import type { Action, MagneticButtonProps } from "./types";
+import type { Action, MagneticButtonProps, WithRender } from "./types";
 
 /** Drawn to a mouse that comes near, its words a little further than its body. Let go and it swings back. */
+export function MagneticButton(props: WithRender<MagneticButtonProps>): ReactElement;
+export function MagneticButton(props: MagneticButtonProps): ReactElement;
 export function MagneticButton({
   children,
   strength = 0.25,

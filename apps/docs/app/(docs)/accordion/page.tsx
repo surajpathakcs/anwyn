@@ -22,8 +22,8 @@ export default function Page() {
         turns from where it is.
       </p>
       <p className={p}>
-        With one row open at a time, opening a lower one closes the one above. The page scrolls by the same amount, so
-        the title you pressed stays under your finger.
+        With one row open at a time, opening a lower one closes the one above. The page stays where it is, and only
+        follows the title you pressed if it would leave at the top.
       </p>
 
       <Blueprint slug="accordion">One row open, its words following the edge down.</Blueprint>
@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Accordion } from "anwyn/accordion";
-import "anwyn/accordion.css";
 
 <Accordion
   items={[
@@ -73,17 +72,17 @@ import "anwyn/accordion.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-accordion-colour", light: "#262421", dark: "#eae7df", children: "Open and hovered titles." },
+          { name: "--anwyn-accordion-color", light: "#171717", dark: "#ededed", children: "Open and hovered titles." },
           {
             name: "--anwyn-accordion-quiet",
-            light: "#6a665e",
-            dark: "#a19d94",
+            light: "#666666",
+            dark: "#a1a1a1",
             children: "Closed titles and answers.",
           },
           {
             name: "--anwyn-accordion-line",
-            light: "#262421 at 12%",
-            dark: "#eae7df at 15%",
+            light: "#171717 at 12%",
+            dark: "#ededed at 15%",
             children: "The lines between rows.",
           },
         ]}
@@ -98,7 +97,7 @@ import "anwyn/accordion.css";
       </p>
 
       <h2 className={h2}>Reduced motion</h2>
-      <p className={p}>Rows open and close at once, and the pressed title still keeps its place.</p>
+      <p className={p}>Rows open and close at once, and the page still stays where it is.</p>
     </DocPage>
   );
 }

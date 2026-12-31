@@ -1,23 +1,32 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sources) {
-  --anwyn-sources-colour: #262421;
-  --anwyn-sources-quiet: #6a665e;
-  --anwyn-sources-bed: rgb(38 36 33 / 0.065);
-  --anwyn-sources-lit: #587050;
-  --anwyn-sources-lit-ink: #fbfaf6;
-  --anwyn-sources-paper: #fdfcfa;
-  --anwyn-sources-edge: rgb(38 36 33 / 0.09);
-  --anwyn-sources-width: 21rem;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-sources {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-sources-colour: #eae7df;
-    --anwyn-sources-quiet: #a19d94;
-    --anwyn-sources-bed: rgb(234 231 223 / 0.11);
-    --anwyn-sources-lit: #9fb993;
-    --anwyn-sources-lit-ink: #1b1a17;
-    --anwyn-sources-paper: #2a2926;
-    --anwyn-sources-edge: rgb(234 231 223 / 0.13);
+@layer base {
+  :where(.anwyn-sources) {
+    --anwyn-sources-color: var(--anwyn-color, #171717);
+    --anwyn-sources-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-sources-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-sources-lit: #587050;
+    --anwyn-sources-lit-ink: #ffffff;
+    --anwyn-sources-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-sources-edge: var(--anwyn-edge, rgb(23 23 23 / 0.09));
+    --anwyn-sources-width: 21rem;
+
+    @variant anwyn-dark {
+      --anwyn-sources-color: var(--anwyn-color, #ededed);
+      --anwyn-sources-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-sources-bed: var(--anwyn-bed, rgb(255 255 255 / 0.11));
+      --anwyn-sources-lit: #9fb993;
+      --anwyn-sources-lit-ink: #171717;
+      --anwyn-sources-paper: var(--anwyn-paper, #262626);
+      --anwyn-sources-edge: var(--anwyn-edge, rgb(255 255 255 / 0.13));
+    }
   }
 }
 @layer base {
@@ -27,7 +36,7 @@
   }
   .anwyn-sources-list {
     margin-block: 1em 0;
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
     line-height: 1.4;
   }
 }
@@ -84,7 +93,7 @@
   }
 }
 .anwyn-sources :is(a, button):focus-visible {
-  outline: 2px solid var(--anwyn-sources-colour);
+  outline: 2px solid var(--anwyn-sources-color);
   outline-offset: 2px;
 }
 .anwyn-sources-missing {
@@ -111,10 +120,10 @@
   padding: 1em;
   overflow: auto;
   border: 0;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-sources-paper);
-  color: var(--anwyn-sources-colour);
-  font-size: 0.9375rem;
+  color: var(--anwyn-sources-color);
+  font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   font-style: normal;
   font-weight: 400;
   letter-spacing: normal;
@@ -174,7 +183,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--anwyn-sources-colour);
+  color: var(--anwyn-sources-color);
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
@@ -269,7 +278,7 @@
 /* The list */
 .anwyn-sources-list {
   padding: 0;
-  color: var(--anwyn-sources-colour);
+  color: var(--anwyn-sources-color);
   list-style: none;
 }
 .anwyn-sources-list > li {
@@ -290,7 +299,7 @@
   /* The numbers stand in line with the text. */
   margin-inline: -0.5em;
   padding: 0.375em 0.5em;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   color: inherit;
   text-decoration: none;
   transition: background-color 160ms ease;

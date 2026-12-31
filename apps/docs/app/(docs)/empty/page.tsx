@@ -28,7 +28,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Empty } from "anwyn/empty";
-import "anwyn/empty.css";
 
 <Empty
   picture="search"
@@ -58,10 +57,10 @@ import "anwyn/empty.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-empty-colour", light: "#262421", dark: "#eae7df", children: "The title and the button." },
-          { name: "--anwyn-empty-muted", light: "#67635a", dark: "#a7a296", children: "The line under it." },
-          { name: "--anwyn-empty-ink", light: "#8d887c", dark: "#827e73", children: "The drawing's lines." },
-          { name: "--anwyn-empty-card", light: "#fbfaf6", dark: "#252421", children: "The drawing's paper." },
+          { name: "--anwyn-empty-color", light: "#171717", dark: "#ededed", children: "The title and the button." },
+          { name: "--anwyn-empty-muted", light: "#666666", dark: "#a1a1a1", children: "The line under it." },
+          { name: "--anwyn-empty-ink", light: "#888888", dark: "#7d7d7d", children: "The drawing's lines." },
+          { name: "--anwyn-empty-card", light: "#ffffff", dark: "#242424", children: "The drawing's paper." },
           { name: "--anwyn-empty-accent", light: "#5d8a69", dark: "#8fbf9c", children: "Its one colour." },
         ]}
       />

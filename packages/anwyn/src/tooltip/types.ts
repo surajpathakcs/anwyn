@@ -21,9 +21,7 @@ export interface TooltipProps {
   theme?: Theme;
 }
 
-export interface PreviewProps extends Omit<ComponentPropsWithRef<"a">, "title" | "href"> {
-  /** Where the link goes. */
-  href: string;
+interface PreviewShared extends Omit<ComponentPropsWithRef<"a">, "title" | "href"> {
   /** The card's first line. */
   title: ReactNode;
   /** A line under it. */
@@ -32,10 +30,25 @@ export interface PreviewProps extends Omit<ComponentPropsWithRef<"a">, "title" |
   image?: string;
   /** Where it leads, such as "skyemuseum.org". */
   site?: ReactNode;
-  /** What to render the link with, such as your router's Link. Default "a". */
-  as?: ElementType;
   /** The words of the link. */
   children: ReactNode;
   /** Which palette the card uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
+
+export type PreviewProps = PreviewShared &
+  (
+    | {
+        /** Where the link goes. */
+        href: string;
+        /** What to render the link with, such as your router's Link. Default "a". */
+        as?: ElementType;
+        render?: undefined;
+      }
+    | {
+        /** The finished link, such as `<Link href="/skye" />`. It can be given from a server component. */
+        render: ReactElement;
+        href?: undefined;
+        as?: undefined;
+      }
+  );

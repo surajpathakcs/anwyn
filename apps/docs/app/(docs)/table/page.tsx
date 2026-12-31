@@ -28,7 +28,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Table } from "anwyn/table";
-import "anwyn/table.css";
 
 <Table
   caption="Bookings"
@@ -49,7 +48,7 @@ import "anwyn/table.css";
             children: "The columns.",
           },
           { name: "rows", type: "Row[]", children: "The data." },
-          { name: "keyOf", type: "(row) => string", children: "A lasting key for each row." },
+          { name: "keyOf", type: "(row) => string | number", children: "A lasting key for each row." },
           { name: "caption", type: "string", children: "Says what the table is." },
           { name: "sort, defaultSort", type: "{ column, direction } | null", default: "null", children: "The order." },
           { name: "onSortChange", type: "(sort) => void", optional: true, children: "Called when the order changes." },
@@ -69,10 +68,10 @@ import "anwyn/table.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-table-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-table-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Behind pinned cells." },
-          { name: "--anwyn-table-quiet", light: "#6a665e", dark: "#a19d94", children: "Headers and labels." },
-          { name: "--anwyn-table-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The band." },
+          { name: "--anwyn-table-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-table-paper", light: "#ffffff", dark: "#171717", children: "Behind pinned cells." },
+          { name: "--anwyn-table-quiet", light: "#666666", dark: "#a1a1a1", children: "Headers and labels." },
+          { name: "--anwyn-table-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The band." },
           { name: "--anwyn-table-height", light: "24em", dark: "24em", children: "Height with a sticky header." },
         ]}
       />

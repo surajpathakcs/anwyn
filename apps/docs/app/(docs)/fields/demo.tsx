@@ -5,10 +5,7 @@ import "anwyn/fields.css";
 
 export function FieldsDemo() {
   return (
-    <form
-      className="border-rule mx-auto mt-12 grid max-w-md gap-4 rounded-3xl border p-5 sm:p-7"
-      onSubmit={(event) => event.preventDefault()}
-    >
+    <form className="mx-auto mt-12 panel grid max-w-md gap-4 p-5 sm:p-7" onSubmit={(event) => event.preventDefault()}>
       <p className="text-foreground text-xl font-medium text-balance">Writing to the guest house</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <NumberField label="Guests" name="guests" defaultValue={2} min={1} max={6} hint="Up to six" />

@@ -13,7 +13,7 @@ const none: readonly string[] = [];
 
 /** Any of a few: buttons that are on or off, with one stop for the Tab key. */
 export function Many({
-  many,
+  multiple,
   options,
   value,
   defaultValue = none,
@@ -81,7 +81,7 @@ export function Many({
         name === undefined ? null : (
           <FormValue
             {...held}
-            multiple={many}
+            multiple={multiple}
             name={name}
             required={required}
             disabled={disabled}

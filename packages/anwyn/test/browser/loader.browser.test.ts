@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 const seen = (page: Page) =>
@@ -43,7 +43,7 @@ describe("loader in a real browser", () => {
     const page = await browser.newPage();
     await openHarness(page, server.url, { reducedMotion: true });
     await mount(page, "loader", { after: 0 });
-    await page.waitForTimeout(500);
+    await pause(page, 500);
     assert.deepEqual([...new Set(await moving(page))].sort(), ["anwyn-loader-fade", "anwyn-loader-in"]);
     await page.close();
   });

@@ -35,7 +35,7 @@ const clock = (minutes: number) => `${17 + Math.floor(minutes / 60)}:${String(mi
 
 export function GuestsDemo() {
   return (
-    <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-rule bg-rule sm:grid-cols-2">
+    <div className="mt-12 panel grid gap-px overflow-hidden bg-rule sm:grid-cols-2">
       <section className="min-w-0 bg-background">
         <h2 className="px-6 pt-6 pb-3 font-medium">Guests</h2>
         <ScrollArea label="Guests" className="h-80">
@@ -102,7 +102,7 @@ export function TidesDemo() {
     <ScrollArea axis="x" label="Tides this week" className="mt-6 max-w-md">
       <ul className="flex gap-3 pb-5">
         {tides.map(({ day, low, high }) => (
-          <li key={day} className="w-32 flex-none rounded-2xl border border-rule p-4">
+          <li key={day} className="w-32 flex-none rounded-2xl border border-edge p-4">
             <span className="font-medium">{day}</span>
             <span className="mt-6 block text-sm text-muted tabular-nums">Low {low}</span>
             <span className="block text-sm text-muted tabular-nums">High {high}</span>

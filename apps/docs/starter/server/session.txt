@@ -1,0 +1,27 @@
+// Who is asking, for your own routes and pages. Call it first in everything that reads or changes what a company has.
+import "server-only";
+import { cache } from "react";
+import { headers } from "next/headers";
+import type { Session } from "@/components/account/types";
+import type { Standing } from "@/components/starter/rules";
+import { auth } from "./auth";
+import { companyOf, standingOf } from "./company";
+import { plain, Visit } from "./visit";
+
+export interface Asker extends Session {
+  /** Their company's plan and how it stands, for rules.ts to say what may be done. Null without a company. */
+  standing: Standing | null;
+}
+
+/**
+ * Looked up on your server from their cookie, once for each request. Null when nobody is signed in. Take the company
+ * and the role from here, and never from what the browser sends. Without a company they've only begun: give them nothing.
+ */
+export const whoAsks = cache(async (): Promise<Asker | null> => {
+  const visit = new Visit(new Request("http://visit", { headers: await headers() }));
+  const session = await visit.session();
+  if (!session) return null;
+  const { adapter } = await auth.$context;
+  const row = session.company && (await companyOf(adapter, session.company.id));
+  return { ...plain(session), standing: row && { plan: row.plan ?? "team", ...standingOf(row) } };
+});

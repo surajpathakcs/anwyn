@@ -47,7 +47,7 @@ import "anwyn/frames.css";
 <Browser address="theguesthouse.example">
   <HomePage />
 </Browser>
-<Phone colour="sand" src="/app.png" label="The app's first screen" />`}</Code>
+<Phone color="sand" src="/app.png" label="The app's first screen" />`}</Code>
 
       <h3 className={h3}>At an angle</h3>
       <p className={p}>
@@ -55,7 +55,7 @@ import "anwyn/frames.css";
         <C>scroll</C>, the page inside moves on as yours is scrolled.
       </p>
       <TiltDemo />
-      <Code>{`<Phone tilt="left" colour="sand" scroll>…</Phone>
+      <Code>{`<Phone tilt="left" color="sand" scroll>…</Phone>
 <Phone tilt="right" src="/film.mp4" label="A waterfall in the woods" />`}</Code>
 
       <h3 className={h3}>A tablet</h3>
@@ -95,7 +95,7 @@ import "anwyn/frames.css";
             children: <>What the src is, when its address doesn&apos;t say.</>,
           },
           {
-            name: "colour",
+            name: "color",
             type: '"graphite" | "silver" | "sand"',
             default: '"graphite"',
             children: <>What it&apos;s made of. The browser&apos;s is silver.</>,

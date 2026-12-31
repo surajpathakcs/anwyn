@@ -18,7 +18,7 @@ export function Stage(): ReactNode {
       <button type="button" onClick={() => setAt((at + 1) % course.length)}>
         Next
       </button>
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {chips.map((chip) => (
           <Badge key={chip} onRemove={() => setChips((now) => now.filter((other) => other !== chip))}>
             {chip}

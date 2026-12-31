@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Dialog } from "anwyn/dialog";
-import "anwyn/dialog.css";
 
 const [open, setOpen] = useState(false);
 
@@ -90,7 +89,7 @@ const [open, setOpen] = useState(false);
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette it uses. Auto follows the visitor's system setting.",
+            children: "Which palette it uses. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />
@@ -102,9 +101,9 @@ const [open, setOpen] = useState(false);
           { name: "--anwyn-dialog-width", light: "27rem", dark: "27rem", children: "How wide it is at most." },
           { name: "--anwyn-dialog-radius", light: "1.75rem", dark: "1.75rem", children: "Its corners." },
           { name: "--anwyn-dialog-pad", light: "1.75rem", dark: "1.75rem", children: "The space inside." },
-          { name: "--anwyn-dialog-paper", light: "#fdfcfa", dark: "#1d1d1b", children: "Its face." },
-          { name: "--anwyn-dialog-ink", light: "#1f1e1b", dark: "#ecebe8", children: "Its words." },
-          { name: "--anwyn-dialog-quiet", light: "#67635b", dark: "#a19e96", children: "Its quieter words." },
+          { name: "--anwyn-dialog-paper", light: "#ffffff", dark: "#1e1e1e", children: "Its face." },
+          { name: "--anwyn-dialog-ink", light: "#1e1e1e", dark: "#ededed", children: "Its words." },
+          { name: "--anwyn-dialog-quiet", light: "#666666", dark: "#a1a1a1", children: "Its quieter words." },
           { name: "--anwyn-dialog-shade", light: "#181612 at 42%", dark: "#000 at 60%", children: "Over the page." },
         ]}
       />

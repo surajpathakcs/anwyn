@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "anwyn/button";
 import "anwyn/button.css";
 import {
@@ -17,7 +18,6 @@ import {
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { ButtonGallery } from "./gallery";
-import { LinkButton } from "./link-button";
 import { ButtonPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "button") ?? pieces[0];
@@ -27,8 +27,8 @@ export default function Page() {
   return (
     <DocPage>
       <DocHeader name="Button">
-        Ten buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and motion
-        you can change your mind about halfway.
+        Eleven buttons worth pressing, all with one body: an edge that catches the light, a press you can feel, and
+        motion you can change your mind about halfway.
       </DocHeader>
 
       <ButtonGallery />
@@ -55,8 +55,7 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="button" />
-      <Code>{`import { Button } from "anwyn/button";
-import "anwyn/button.css";`}</Code>
+      <Code>{`import { Button } from "anwyn/button";`}</Code>
 
       <h2 className={h2} id="usage">
         Usage
@@ -80,6 +79,14 @@ import "anwyn/button.css";`}</Code>
         drawn from arcs, so it stays sharp at any size. Pass <C>icon</C> to change the arrow.
       </p>
       <Code>{`<LiquidButton href="/visit">Come on in</LiquidButton>`}</Code>
+
+      <h3 className={h3}>Pour</h3>
+      <p className={p}>
+        An outline that fills with ink from the side you come from. Its words change colour just where the ink has
+        reached, and it runs out where you leave. A press sends a ring through it. The words are drawn twice, once in
+        each colour, so leave out anything with an <C>id</C>.
+      </p>
+      <Code>{`<PourButton href="/contact">Start a project</PourButton>`}</Code>
 
       <h3 className={h3}>Magnetic</h3>
       <p className={p}>
@@ -128,14 +135,14 @@ import "anwyn/button.css";`}</Code>
       </p>
       <Code>{`<ExpandButton icon={<HeartIcon />}>Like</ExpandButton>`}</Code>
 
-      <h3 className={h3}>Three tones</h3>
+      <h3 className={h3}>Three variants</h3>
       <Code>{`<Button>Publish</Button>
-<Button tone="soft">Preview</Button>
-<Button tone="plain">Cancel</Button>`}</Code>
+<Button variant="soft">Preview</Button>
+<Button variant="plain">Cancel</Button>`}</Code>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button>Publish</Button>
-        <Button tone="soft">Preview</Button>
-        <Button tone="plain">Cancel</Button>
+        <Button variant="soft">Preview</Button>
+        <Button variant="plain">Cancel</Button>
       </div>
 
       <h3 className={h3}>In a form</h3>
@@ -149,20 +156,23 @@ import "anwyn/button.css";`}</Code>
 
       <h3 className={h3}>As a link</h3>
       <p className={p}>
-        Give it an <C>href</C> and it&apos;s a real link. To use your router&apos;s link, pass it with <C>as</C>. In
-        Next.js, do that once in a client file and use the result anywhere, server components included.
+        Give it an <C>href</C> and it&apos;s a real link.
       </p>
-      <Code>{`"use client";
+      <Code>{`<Button href="/pricing">See pricing</Button>`}</Code>
+      <p className={p}>
+        To move between pages with your router&apos;s own link, without a full reload, hand that link to <C>render</C>.
+        It works in server components too.
+      </p>
+      <Code>{`import Link from "next/link";
+import { Button } from "anwyn/button";
 
-import Link from "next/link";
-import { Button, type LinkButtonProps } from "anwyn/button";
-
-export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...props} />;`}</Code>
-      <Code>{`<LinkButton href="/" tone="soft">All components</LinkButton>`}</Code>
+<Button variant="soft" render={<Link href="/components" />}>
+  All components
+</Button>`}</Code>
       <div className="mt-6">
-        <LinkButton href="/" tone="soft">
+        <Button variant="soft" render={<Link href="/components" />}>
           All components
-        </LinkButton>
+        </Button>
       </div>
 
       <h3 className={h3}>Your own state</h3>
@@ -196,7 +206,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
       <h2 className={h2}>Props</h2>
       <p className={p}>
         These are for <C>Button</C>. The others take what their examples above show, plus everything a button takes.
-        Roll, Liquid, Magnetic, Glass and Expand can be links too.
+        Roll, Liquid, Pour, Magnetic, Glass and Expand can be links too.
       </p>
       <PropsTable
         rows={[
@@ -212,7 +222,7 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
             children: "Called when it's pressed. Return a promise and the button shows the work.",
           },
           {
-            name: "tone",
+            name: "variant",
             type: '"solid" | "soft" | "plain"',
             default: '"solid"',
             children: "How much it asks to be pressed.",
@@ -230,12 +240,23 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
             children: "What screen readers hear when the status changes.",
           },
           { name: "href", type: "string", optional: true, children: "Makes it a link. A link has no status." },
-          { name: "as", type: "ElementType", default: '"a"', children: "The component to render the link with." },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children: "Your router's finished link, in place of href. Works from a server component.",
+          },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component the link is rendered with. In a server component, use render.",
+          },
           {
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette it uses. Auto follows the visitor's system setting.",
+            children: "Which palette it uses. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />
@@ -252,12 +273,12 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
       <VarsTable
         rows={[
           {
-            name: "--anwyn-button-colour",
-            light: "#262421",
-            dark: "#eae7df",
+            name: "--anwyn-button-color",
+            light: "#171717",
+            dark: "#ededed",
             children: "Its face. For soft and plain, also its words.",
           },
-          { name: "--anwyn-button-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The words on a solid button." },
+          { name: "--anwyn-button-ink", light: "#ffffff", dark: "#171717", children: "The words on a solid button." },
           { name: "--anwyn-button-height", light: "2.75em", dark: "2.75em", children: "Its least height." },
           { name: "--anwyn-button-pad", light: "1.2em", dark: "1.2em", children: "The space beside the words." },
           { name: "--anwyn-button-fill", light: "#a8452f", dark: "#a8452f", children: "What fills a Hold button." },
@@ -287,8 +308,8 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
 
       <h2 className={h2}>Reduced motion</h2>
       <p className={p}>
-        The magnet stops pulling and changes happen at once. Hold still fills, because that&apos;s how you know to keep
-        holding.
+        The magnet stops pulling, Pour fills in one go and changes happen at once. Hold still fills, because that&apos;s
+        how you know to keep holding.
       </p>
       <p className={p}>
         Nothing sinks, turns or shakes. The words are swapped for a still ring, then the tick or the mark, and then come

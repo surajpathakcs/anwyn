@@ -9,7 +9,17 @@ import "anwyn/counter.css";
 import "anwyn/tabs.css";
 
 // Prices are for a month. `yearly` is what a month costs when the year is paid at once.
-const plans = [
+export interface PricingPlan {
+  name: string;
+  for: string;
+  monthly: number;
+  yearly: number;
+  gets: string[];
+  ask: string;
+  /** The one most people should take. */
+  main?: boolean;
+}
+const ours: readonly PricingPlan[] = [
   {
     name: "Alone",
     for: "For one person finding their feet.",
@@ -37,8 +47,16 @@ const plans = [
   },
 ];
 
+export interface PricingProps {
+  plans?: readonly PricingPlan[];
+  /** Where the buttons lead. */
+  start?: string;
+  /** `yearly` is what the whole year costs, and the page says so. */
+  yearIsWhole?: boolean;
+}
+
 /** Three plans side by side. Prices roll when you switch between months and years. */
-export function Pricing() {
+export function Pricing({ plans = ours, start = "#start", yearIsWhole = false }: PricingProps) {
   const [paid, setPaid] = useState("yearly");
   return (
     <section className="bg-background px-5 py-20 text-foreground sm:px-8 sm:py-28">
@@ -71,7 +89,7 @@ export function Pricing() {
                   format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }}
                   className="text-6xl font-medium tracking-[-0.08em]"
                 />
-                <span className="text-muted-foreground">a month</span>
+                <span className="text-muted-foreground">{yearIsWhole && paid === "yearly" ? "a year" : "a month"}</span>
               </p>
               <ul className="mt-10 mb-12 space-y-3.5">
                 {gets.map((what) => (
@@ -83,7 +101,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <Button href="#start" tone={main ? "solid" : "soft"} className="mt-auto w-full">
+              <Button href={start} variant={main ? "solid" : "soft"} className="mt-auto w-full">
                 {ask}
               </Button>
             </li>

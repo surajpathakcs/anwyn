@@ -21,7 +21,7 @@ function heard(): { changes: string[]; commits: string[]; props: Partial<ColorPi
   return {
     changes,
     commits,
-    props: { onValueChange: (v) => changes.push(v), onValueCommitted: (v) => commits.push(v) },
+    props: { onValueChange: (v) => changes.push(v), onValueCommit: (v) => commits.push(v) },
   };
 }
 

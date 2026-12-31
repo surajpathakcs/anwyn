@@ -13,7 +13,7 @@ export const engine = process.env.ANWYN_BROWSER ?? "chrome";
  * The installed Chrome (or CHROME_PATH). Never downloads a browser: the other two come from
  * `npx playwright-core install firefox webkit`. SwiftShader gives WebGL in headless mode.
  */
-export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): Promise<Browser> {
+export function launch({ frameLimit = process.platform === "linux" }: { frameLimit?: boolean } = {}): Promise<Browser> {
   if (engine === "firefox") return firefox.launch();
   // Where Windows won't run WebKit, ANWYN_WEBKIT is the address of a Playwright server that has it.
   const elsewhere = process.env.ANWYN_WEBKIT;
@@ -28,7 +28,8 @@ export function launch({ frameLimit = false }: { frameLimit?: boolean } = {}): P
       "--hide-scrollbars",
       // Headless Chrome here caps rAF near 27 fps; frame-count checks need the real pace of the piece.
       "--disable-gpu-vsync",
-      // View transitions never advance without the limit, so their tests keep it.
+      // View transitions never advance without the limit, so their tests keep it. On Linux nothing may go without:
+      // Chrome there draws at 60 fps with it, and without it can go half a minute between two frames.
       ...(frameLimit ? [] : ["--disable-frame-rate-limit"]),
     ],
   });
@@ -44,19 +45,68 @@ export function watchErrors(page: Page): () => string[] {
   return () => found;
 }
 
+/** tsx names the functions inside evaluate() with a helper that the page doesn't have. */
+async function nameNothing(page: Page): Promise<void> {
+  await page.addInitScript({ content: "globalThis.__name = (f) => f;" });
+}
+
+/**
+ * Presses as Safari takes them: a button, link, box or radio that's clicked isn't focused, and whatever was loses the
+ * focus. Before 18.2 its click doesn't say what made it either. Call it before the page is opened.
+ */
+export async function pressLikeSafari(page: Page): Promise<void> {
+  await nameNothing(page);
+  await page.addInitScript(() => {
+    const unfocused = "button, a[href], summary, input:is([type=checkbox], [type=radio], [type=file])";
+    const focusable = `${unfocused}, input, select, textarea, [tabindex], [contenteditable="true"]`;
+    const isQuiet = (el: Element): boolean => el.matches(unfocused) && !el.hasAttribute("tabindex");
+    window.addEventListener("mousedown", (event) => {
+      let at = event.target instanceof Element ? event.target.closest<HTMLElement>(focusable) : null;
+      if (event.defaultPrevented || !at || !isQuiet(at)) return;
+      while (at && isQuiet(at)) at = at.parentElement?.closest<HTMLElement>(focusable) ?? null;
+      event.preventDefault();
+      if (at) at.focus({ preventScroll: true });
+      else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+    window.addEventListener(
+      "click",
+      (event) => Object.defineProperty(event, "pointerType", { value: undefined }),
+      true,
+    );
+  });
+}
+
+/** Lays a phone's keyboard over the bottom of the page, or takes it away with 0. Only the visual viewport shrinks. */
+export async function layKeyboard(page: Page, height: number): Promise<void> {
+  await page.evaluate((tall) => {
+    const view = Object.assign(new EventTarget(), {
+      scale: 1,
+      offsetTop: 0,
+      offsetLeft: 0,
+      width: window.innerWidth,
+      height: window.innerHeight - tall,
+    });
+    const old = window.visualViewport;
+    Object.defineProperty(window, "visualViewport", { value: view, configurable: true });
+    // Whoever is listening already listens to the real one.
+    view.addEventListener("resize", () => old?.dispatchEvent(new Event("resize")));
+    view.dispatchEvent(new Event("resize"));
+  }, height);
+}
+
 /** Opens the harness and waits for window.__anwyn.ready. */
 export async function openHarness(
   page: Page,
   url: string,
   options: { reducedMotion?: boolean; dark?: boolean } = {},
 ): Promise<void> {
+  await nameNothing(page);
   await page.emulateMedia({
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     colorScheme: options.dark ? "dark" : "light",
   });
-  // tsx names the functions inside evaluate() with a helper that the page doesn't have.
-  await page.addInitScript({ content: "globalThis.__name = (f) => f;" });
-  await page.goto(url);
+  // However short a test is with itself, a busy machine may be a while about the page.
+  await page.goto(url, { timeout: 60_000 });
   await page.waitForFunction(() => window.__anwyn?.ready === true);
 }
 
@@ -111,7 +161,7 @@ export async function untilAsleep(page: Page, timeout = 15_000): Promise<void> {
   for (let quiet = 0; quiet < 2;) {
     const asked = (await framesDuring(page, 300)) + (await framesAskedInThree(page));
     quiet = asked > 0 ? 0 : quiet + 1;
-    if (Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
+    if (quiet < 2 && Date.now() > end) throw new Error(`still drawing after ${timeout}ms`);
   }
 }
 
@@ -122,6 +172,14 @@ export async function eventually(check: () => Promise<boolean>, what: string, ti
     if (Date.now() > end) throw new Error(`never happened: ${what}`);
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
+}
+
+/** Waits `ms`, and then until the page has been drawn again: a slow machine may not have come to it by then. */
+export async function pause(page: Page, ms: number): Promise<void> {
+  await page.waitForTimeout(ms);
+  await page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+  });
 }
 
 /** Does `act` and gives the file chooser it opened. */
@@ -153,8 +211,15 @@ export async function fling(page: Page, from: { x: number; y: number }, by: numb
         });
       }),
   );
-  await page.mouse.move(from.x + by, from.y, { steps: 4 });
-  await page.mouse.up();
+  // At the pace of a hand, without waiting for the page to answer: where software draws every frame, that's a hand
+  // that stops.
+  const sent: Promise<void>[] = [];
+  for (let i = 1; i <= 6; i++) {
+    sent.push(page.mouse.move(from.x + (by * i) / 6, from.y));
+    await new Promise((resolve) => setTimeout(resolve, 16));
+  }
+  sent.push(page.mouse.up());
+  await Promise.all(sent);
   return (await gap) < 80;
 }
 

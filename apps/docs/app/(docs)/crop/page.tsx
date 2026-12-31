@@ -42,7 +42,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Crop } from "anwyn/crop";
-import "anwyn/crop.css";
 
 <Crop
   src={file}
@@ -114,11 +113,11 @@ import "anwyn/crop.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-crop-colour", light: "#262421", dark: "#eae7df", children: "Words, slider and button." },
-          { name: "--anwyn-crop-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the button." },
-          { name: "--anwyn-crop-quiet", light: "#6a665e", dark: "#a19d94", children: "Cancel and the small icons." },
-          { name: "--anwyn-crop-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "Stage and track." },
-          { name: "--anwyn-crop-paper", light: "#fbfaf6", dark: "#1b1a17", children: "Over what is left out." },
+          { name: "--anwyn-crop-color", light: "#171717", dark: "#ededed", children: "Words, slider and button." },
+          { name: "--anwyn-crop-ink", light: "#ffffff", dark: "#171717", children: "Words on the button." },
+          { name: "--anwyn-crop-quiet", light: "#666666", dark: "#a1a1a1", children: "Cancel and the small icons." },
+          { name: "--anwyn-crop-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "Stage and track." },
+          { name: "--anwyn-crop-paper", light: "#ffffff", dark: "#171717", children: "Over what is left out." },
           { name: "--anwyn-crop-danger", light: "#a8452f", dark: "#e08a72", children: "The message." },
         ]}
       />

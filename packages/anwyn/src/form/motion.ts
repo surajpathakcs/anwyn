@@ -3,6 +3,8 @@ import { prefersReducedMotion } from "../internal/media";
 
 const ID = "anwyn-form";
 const EASE = "cubic-bezier(0.2, 0.9, 0.2, 1)";
+/** For the form itself, which is in view already: it gathers speed, and lands softly. */
+const SOFT = "cubic-bezier(0.4, 0, 0.1, 1)";
 
 const moves = (el: Element): boolean => "getAnimations" in el && !prefersReducedMotion();
 
@@ -20,7 +22,7 @@ export function glide(el: HTMLElement, side: "width" | "height", from: number, d
       { [side]: `${from}px`, ...clip },
       { [side]: `${to}px`, ...clip },
     ],
-    { id: ID, duration, easing: EASE },
+    { id: ID, duration, easing: side === "height" ? SOFT : EASE },
   );
 }
 

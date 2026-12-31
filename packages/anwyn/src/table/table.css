@@ -7,30 +7,47 @@
   initial-value: transparent;
 }
 
-:where(.anwyn-table) {
-  --anwyn-table-colour: #262421;
-  --anwyn-table-ink: #fbfaf6;
-  --anwyn-table-paper: #fbfaf6;
-  --anwyn-table-quiet: #6a665e;
-  --anwyn-table-bed: rgb(38 36 33 / 0.065);
-  --anwyn-table-height: 24em;
+@layer base {
+  :where(.anwyn-table) {
+    /* For what the browser draws itself: checkboxes, lists and scrollbars. */
+    color-scheme: light;
+    --anwyn-table-color: var(--anwyn-color, #171717);
+    --anwyn-table-ink: #ffffff;
+    --anwyn-table-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-table-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-table-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-table-height: 24em;
 
-  @variant anwyn-dark {
-    --anwyn-table-colour: #eae7df;
-    --anwyn-table-ink: #1b1a17;
-    --anwyn-table-paper: #1b1a17;
-    --anwyn-table-quiet: #a19d94;
-    --anwyn-table-bed: rgb(234 231 223 / 0.09);
+    @variant anwyn-dark {
+      color-scheme: dark;
+      --anwyn-table-color: var(--anwyn-color, #ededed);
+      --anwyn-table-ink: #171717;
+      --anwyn-table-paper: var(--anwyn-paper, #171717);
+      --anwyn-table-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-table-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+    }
   }
 }
 @layer base {
   .anwyn-table {
-    container: anwyn-table / inline-size;
     min-width: 0;
     width: 100%;
-    color: var(--anwyn-table-colour);
-    font-size: 0.9375rem;
+    color: var(--anwyn-table-color);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
+}
+
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-table::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-table-in {
+  container: anwyn-table / inline-size;
 }
 
 .anwyn-table-bar {
@@ -59,7 +76,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-.anwyn-table[data-anwyn-sticky] > .anwyn-table-scroll {
+.anwyn-table[data-anwyn-sticky] .anwyn-table-scroll {
   max-height: var(--anwyn-table-height);
   overflow: auto;
 }
@@ -160,7 +177,7 @@
   width: 1.1em;
   height: 1.1em;
   margin: 0;
-  accent-color: var(--anwyn-table-colour);
+  accent-color: var(--anwyn-table-fill, var(--anwyn-brand, var(--anwyn-table-color)));
   cursor: pointer;
 }
 
@@ -216,10 +233,10 @@
 }
 .anwyn-table th > button:hover,
 .anwyn-table th[aria-sort] > button {
-  color: var(--anwyn-table-colour);
+  color: var(--anwyn-table-color);
 }
 .anwyn-table :is(button, input, .anwyn-table-edge):focus-visible {
-  outline: 2px solid var(--anwyn-table-colour);
+  outline: 2px solid var(--anwyn-table-color);
   outline-offset: -2px;
 }
 .anwyn-table th svg {
@@ -321,13 +338,13 @@
     box-shadow: inset 0 -1px 0 var(--anwyn-table-bed);
     color: var(--anwyn-table-quiet);
   }
-  .anwyn-table[data-anwyn-selectable] > :is(.anwyn-table-bar, .anwyn-table-tools) {
+  .anwyn-table[data-anwyn-selectable] :is(.anwyn-table-bar, .anwyn-table-tools) {
     padding-inline: var(--anwyn-table-inset);
   }
   .anwyn-table-tools > p {
     flex: 1 0 100%;
     margin: 0.5em 0 0;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     font-weight: 600;
     text-wrap: balance;
   }
@@ -355,7 +372,7 @@
     border: 0;
     border-radius: 0.4em;
     background: none;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     /* Below 16px, iOS zooms the page in when it opens. */
     font: inherit;
     font-size: max(16px, 1em);
@@ -375,7 +392,7 @@
   }
   .anwyn-table-order option {
     background: var(--anwyn-table-paper);
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
   }
   .anwyn-table-order button {
     display: grid;
@@ -389,7 +406,7 @@
     border: 0;
     border-radius: 0.4em;
     background: none;
-    color: var(--anwyn-table-colour);
+    color: var(--anwyn-table-color);
     cursor: pointer;
   }
   .anwyn-table-order svg {
@@ -406,7 +423,7 @@
     rotate: 180deg;
   }
   .anwyn-table-tools :is(select, button, input):focus-visible {
-    outline: 2px solid var(--anwyn-table-colour);
+    outline: 2px solid var(--anwyn-table-color);
     outline-offset: -2px;
   }
 
@@ -442,7 +459,7 @@
   }
   /* The chosen band reaches a little past the words. */
   .anwyn-table[data-anwyn-selectable] tbody tr[data-picked] {
-    border-radius: 0.75em;
+    border-radius: var(--anwyn-radius, 0.75em);
     box-shadow: none;
   }
   .anwyn-table tbody tr[data-picked][data-joined-above] {

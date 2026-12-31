@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tree } from "anwyn/tree";
-import "anwyn/tree.css";
 
 <Tree
   label="Website"
@@ -89,7 +88,19 @@ import "anwyn/tree.css";
             optional: true,
             children: "Called when an empty folder first opens.",
           },
-          { name: "as", type: "ElementType", default: '"a"', children: "What draws links." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "labels", type: "Partial<TreeLabels>", optional: true, children: "What it says, for translating." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}
@@ -99,11 +110,11 @@ import "anwyn/tree.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-tree-colour", light: "#262421", dark: "#eae7df", children: "Words and the current line." },
-          { name: "--anwyn-tree-quiet", light: "#6a665e", dark: "#a19d94", children: "Icons and notes." },
-          { name: "--anwyn-tree-bed", light: "#262421 at 8.5%", dark: "#eae7df at 11%", children: "The chosen row." },
-          { name: "--anwyn-tree-hover", light: "#262421 at 4.5%", dark: "#eae7df at 6%", children: "Under the mouse." },
-          { name: "--anwyn-tree-line", light: "#262421 at 14%", dark: "#eae7df at 16%", children: "The hairlines." },
+          { name: "--anwyn-tree-color", light: "#171717", dark: "#ededed", children: "Words and the current line." },
+          { name: "--anwyn-tree-quiet", light: "#666666", dark: "#a1a1a1", children: "Icons and notes." },
+          { name: "--anwyn-tree-bed", light: "#171717 at 8.5%", dark: "#ededed at 11%", children: "The chosen row." },
+          { name: "--anwyn-tree-hover", light: "#171717 at 4.5%", dark: "#ededed at 6%", children: "Under the mouse." },
+          { name: "--anwyn-tree-line", light: "#171717 at 14%", dark: "#ededed at 16%", children: "The hairlines." },
           { name: "--anwyn-tree-row", light: "2em", children: "A row's height, 44px at least on touch." },
           {
             name: "--anwyn-tree-indent",

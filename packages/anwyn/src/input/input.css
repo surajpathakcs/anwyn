@@ -1,5 +1,12 @@
 @import "../internal/theme.css";
 
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-input {
+    text-align: start;
+  }
+}
+
 /* How far the outline has been drawn. Registered, so it can move. */
 @property --anwyn-input-reach {
   syntax: "<percentage>";
@@ -7,31 +14,38 @@
   initial-value: 0%;
 }
 
-:where(.anwyn-input) {
-  --anwyn-input-colour: #262421;
-  --anwyn-input-quiet: #6a665e;
-  --anwyn-input-bed: rgb(38 36 33 / 0.065);
-  --anwyn-input-edge: rgb(38 36 33 / 0.16);
-  --anwyn-input-error: #a8452f;
-  --anwyn-input-success: #3f6b4f;
-  --anwyn-input-radius: 0.875em;
+@layer base {
+  :where(.anwyn-input) {
+    --anwyn-input-color: var(--anwyn-color, #171717);
+    --anwyn-input-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-input-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-input-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-input-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-input-error: var(--anwyn-error, #a8452f);
+    --anwyn-input-success: var(--anwyn-success, #3f6b4f);
+    --anwyn-input-radius: var(--anwyn-radius, 0.875em);
 
-  @variant anwyn-dark {
-    --anwyn-input-colour: #eae7df;
-    --anwyn-input-quiet: #a19d94;
-    --anwyn-input-bed: rgb(234 231 223 / 0.09);
-    --anwyn-input-edge: rgb(234 231 223 / 0.2);
-    --anwyn-input-error: #e08a72;
-    --anwyn-input-success: #8fbf9c;
+    @variant anwyn-dark {
+      --anwyn-input-color: var(--anwyn-color, #ededed);
+      --anwyn-input-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-input-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-input-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-input-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-input-error: var(--anwyn-error, #e08a72);
+      --anwyn-input-success: var(--anwyn-success, #8fbf9c);
+    }
   }
 }
 @layer base {
   .anwyn-input {
     min-width: 0;
-    /* Any smaller, and iPhones zoom in on the field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
     line-height: 1.4;
-    color: var(--anwyn-input-colour);
+    color: var(--anwyn-input-color);
   }
 }
 
@@ -42,8 +56,10 @@
   position: relative;
   height: 3.5em;
   border-radius: var(--anwyn-input-radius);
-  background: var(--anwyn-input-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-input-edge);
+  background: var(--anwyn-input-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-input-edge),
+    0 1px 2px rgb(23 23 23 / 0.05);
   transition: box-shadow 200ms ease;
 }
 .anwyn-input-field[data-anwyn-icon] {
@@ -75,7 +91,7 @@
   color: inherit;
   font: inherit;
   line-height: 1.4;
-  caret-color: var(--anwyn-input-colour);
+  caret-color: var(--anwyn-input-color);
   -webkit-tap-highlight-color: transparent;
 }
 .anwyn-input-field > input:disabled {
@@ -93,7 +109,7 @@
 /* The browser's own tint can't be overruled, but it can be clipped away. */
 .anwyn-input-field > input:autofill {
   background-clip: text;
-  -webkit-text-fill-color: var(--anwyn-input-colour);
+  -webkit-text-fill-color: var(--anwyn-input-color);
 }
 /* We have an eye of our own. */
 .anwyn-input-field > input::-ms-reveal {
@@ -172,7 +188,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--anwyn-input-radius);
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-input-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-input-color);
   pointer-events: none;
   opacity: 0;
 }
@@ -222,14 +238,14 @@
   transition: color 160ms ease;
 }
 .anwyn-input-reveal:hover {
-  color: var(--anwyn-input-colour);
+  color: var(--anwyn-input-color);
 }
 .anwyn-input-reveal:disabled {
   color: var(--anwyn-input-quiet);
   cursor: not-allowed;
 }
 .anwyn-input-reveal:focus-visible {
-  outline: 2px solid var(--anwyn-input-colour);
+  outline: 2px solid var(--anwyn-input-color);
   outline-offset: -6px;
 }
 .anwyn-input-reveal > svg {
@@ -365,8 +381,10 @@
   display: grid;
   place-items: center;
   border-radius: var(--anwyn-input-radius);
-  background: var(--anwyn-input-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-input-edge);
+  background: var(--anwyn-input-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-input-edge),
+    0 1px 2px rgb(23 23 23 / 0.05);
   transition:
     box-shadow 200ms ease,
     background-color 140ms ease;
@@ -393,7 +411,7 @@
   width: 1.5px;
   height: 1.5em;
   border-radius: 1px;
-  background: var(--anwyn-input-colour);
+  background: var(--anwyn-input-color);
   animation: anwyn-input-blink 1.1s infinite;
 }
 @keyframes anwyn-input-blink {

@@ -18,7 +18,7 @@ export function Stage({ pages = 40, rtl = false, row = false, links = false, slo
       {row ? <span>Guests</span> : null}
       <Pagination
         pages={pages}
-        hrefFor={links ? (page) => `#page-${page}` : undefined}
+        hrefOf={links ? (page) => `#page-${page}` : undefined}
         onPageChange={slow === undefined ? undefined : load}
       />
     </div>

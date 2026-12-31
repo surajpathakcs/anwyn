@@ -1,9 +1,11 @@
 // Checks the built package is what package.json promises: every piece is exported, every export exists, every component
 // entry starts with the licence notice and "use client", every stylesheet is compiled (no Tailwind
-// directives left), and no entry imports another entry (each piece stays standalone).
+// directives left), no entry imports another entry (each piece stays standalone), and styles.css has every rule of the
+// everyday sheets, in their order.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { pieces } from "./pieces.mjs";
+import postcss from "postcss";
+import { extras, pieces } from "./pieces.mjs";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const problems = [];
@@ -38,6 +40,18 @@ for (const file of readdirSync("dist").filter((f) => f.endsWith(".css"))) {
   if (/@variant|@custom-variant|@slot|@import/.test(css)) problems.push(`dist/${file}: uncompiled directive left`);
   if (!css.includes(".anwyn-")) problems.push(`dist/${file}: no .anwyn- rules`);
 }
+
+// A rule that comes later wins, so one left out, such as a sheet's reduced motion, would change how a piece behaves.
+const rulesOf = (file) =>
+  postcss
+    .parse(readFileSync(join("dist", file), "utf8"))
+    .nodes.filter((node) => node.type !== "comment" && !/^(property|keyframes)$/.test(node.name ?? ""))
+    .map(String)
+    .join("\n");
+const all = rulesOf("styles.css");
+for (const { name, css } of pieces)
+  if (css && !extras.has(name) && !all.includes(rulesOf(`${name}.css`)))
+    problems.push(`dist/styles.css: not all of ${name}.css is in it`);
 
 if (problems.length) {
   console.error(problems.join("\n"));

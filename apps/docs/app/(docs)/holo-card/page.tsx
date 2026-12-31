@@ -59,15 +59,11 @@ export default function HoloCardPage() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="holo-card" />
-      <p className={p}>
-        Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next to
-        the component.
-      </p>
+      <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
       <h3 className={h3}>One card</h3>
-      <Code>{`
-import { HoloCard, HoloScreen } from "anwyn/holo-card";
+      <Code>{`import { HoloCard, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
 export function ProfileCard() {
@@ -85,8 +81,7 @@ export function ProfileCard() {
       <p className={p}>
         Map your data to cards, as you would to anything else. Give each a <C>key</C> and a <C>label</C>.
       </p>
-      <Code>{`
-import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
+      <Code>{`import { HoloCard, HoloHand, HoloScreen } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
 export function Skills({ skills }) {

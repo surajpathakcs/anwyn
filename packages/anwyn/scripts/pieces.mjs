@@ -13,6 +13,20 @@ const src = fileURLToPath(new URL("../src/", import.meta.url));
  * @property {string | null} css Its stylesheet, relative to the package root, or null if it has none.
  */
 
+/**
+ * The pieces that aren't in styles.css, so that a site that never uses them doesn't carry them: AI and code, photographs
+ * and film, effects for a page, the text editor, and showpieces. Each is used with its own stylesheet beside it.
+ */
+export const extras = new Set(
+  [
+    "chat markdown trace sources code terminal",
+    "gallery carousel glass-carousel lightbox compare video embed panels peek frames scene develop",
+    "bento marquee stack approach sideways backdrop headline words lit-text edge links page-transition reading-line",
+    "editor",
+    "globe liquid sundial holo-card letter pond dust anatomy",
+  ].flatMap((line) => line.split(" ")),
+);
+
 /** @type {Piece[]} */
 export const pieces = readdirSync(src, { withFileTypes: true })
   .filter((dir) => dir.isDirectory())

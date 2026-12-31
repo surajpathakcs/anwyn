@@ -100,7 +100,8 @@ export function useNumber(
     if (off()) return;
     const from = current.current;
     if (rolls && next !== from) rolling.current = { before: now.current.text, way: next > (from ?? next - 1) ? 1 : -1 };
-    set(next);
+    // At once: a drag or a held button can step again before the page is drawn, and counts on from here.
+    flushSync(() => set(next));
   };
 
   const initial = useLatest(defaultValue);

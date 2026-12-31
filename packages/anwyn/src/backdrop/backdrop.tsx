@@ -14,7 +14,7 @@ export function Backdrop(props: BackdropProps): ReactElement {
   const {
     children,
     kind = "dawn",
-    colours,
+    colors,
     pace = 1,
     strength = 1,
     seed = 1,
@@ -60,7 +60,7 @@ export function Backdrop(props: BackdropProps): ReactElement {
   useEffect(() => weather.current?.colours(), [scheme]);
 
   const vars: Record<string, string | number> = { "--anwyn-backdrop-strength": much };
-  colours?.slice(0, 4).forEach((colour, i) => (vars[`--anwyn-backdrop-${String(i + 1)}`] = colour));
+  colors?.slice(0, 4).forEach((colour, i) => (vars[`--anwyn-backdrop-${String(i + 1)}`] = colour));
 
   return (
     <div

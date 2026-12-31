@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-loader) {
-  --anwyn-loader-size: 32px;
-  --anwyn-loader-colour: currentColor;
-  --anwyn-loader-muted: #67635a;
-  --anwyn-loader-time: 1.4s;
+@layer base {
+  :where(.anwyn-loader) {
+    --anwyn-loader-size: 32px;
+    --anwyn-loader-color: currentColor;
+    --anwyn-loader-muted: var(--anwyn-quiet, #666666);
+    --anwyn-loader-time: 1.4s;
 
-  @variant anwyn-dark {
-    --anwyn-loader-muted: #a7a296;
+    @variant anwyn-dark {
+      --anwyn-loader-muted: var(--anwyn-quiet, #a1a1a1);
+    }
   }
-}
-:where(.anwyn-loader[data-anwyn-kind="leaf"]) {
-  --anwyn-loader-colour: #4c7a59;
-  --anwyn-loader-time: 1.8s;
+  :where(.anwyn-loader[data-anwyn-kind="leaf"]) {
+    --anwyn-loader-color: #4c7a59;
+    --anwyn-loader-time: 1.8s;
 
-  @variant anwyn-dark {
-    --anwyn-loader-colour: #9accab;
+    @variant anwyn-dark {
+      --anwyn-loader-color: #9accab;
+    }
   }
 }
 @layer base {
@@ -41,7 +43,7 @@
 }
 .anwyn-loader-says {
   color: var(--anwyn-loader-muted);
-  font-size: 0.875rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.45;
   text-align: center;
 }
@@ -68,7 +70,7 @@ svg.anwyn-loader-mark {
   width: var(--anwyn-loader-size);
   height: var(--anwyn-loader-size);
   overflow: visible;
-  color: var(--anwyn-loader-colour);
+  color: var(--anwyn-loader-color);
 }
 .anwyn-loader-mark circle {
   fill: none;
@@ -122,7 +124,7 @@ span.anwyn-loader-mark {
   align-items: center;
   justify-content: center;
   height: var(--anwyn-loader-size);
-  color: var(--anwyn-loader-colour);
+  color: var(--anwyn-loader-color);
 }
 .anwyn-loader[data-anwyn-kind="dots"] .anwyn-loader-mark {
   gap: calc(var(--anwyn-loader-size) * 0.16);

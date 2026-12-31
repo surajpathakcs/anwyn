@@ -40,8 +40,8 @@ export function Office() {
         label="Back office"
         groups={groupsAt(at, go)}
         remember={KEY}
-        folded={folded}
-        onFoldedChange={setFolded}
+        collapsed={folded}
+        onCollapsedChange={setFolded}
         brand="Ashgrove"
         brandSmall={<span className="font-semibold">A</span>}
         end={

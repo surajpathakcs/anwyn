@@ -17,10 +17,12 @@ interface CardProps {
   waiting: boolean;
   closeLabel: string;
   onHeight: (id: string, height: number) => void;
+  /** Told as it leaves, before anything in it is out of reach. */
+  onLeave: (message: HTMLElement) => void;
 }
 
 /** One message. */
-export function Card({ message, lie, order, waiting, closeLabel, onHeight }: CardProps): ReactElement {
+export function Card({ message, lie, order, waiting, closeLabel, onHeight, onLeave }: CardProps): ReactElement {
   const { id, title, text, action, status, time, version, leaving } = message;
   const item = useRef<HTMLLIElement>(null);
   const face = useRef<HTMLDivElement>(null);
@@ -29,6 +31,11 @@ export function Card({ message, lie, order, waiting, closeLabel, onHeight }: Car
 
   useCountdown({ time, version, running: waiting && !leaving && status !== "busy" }, close);
   const swipe = useSwipe(face, close);
+
+  // Before the browser takes the focus out of what can no longer be pressed.
+  useIsoLayoutEffect(() => {
+    if (leaving && item.current) onLeave(item.current);
+  }, [leaving, onLeave]);
 
   useIsoLayoutEffect(() => {
     const el = words.current;

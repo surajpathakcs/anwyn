@@ -31,7 +31,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Combobox, MultiCombobox } from "anwyn/combobox";
-import "anwyn/combobox.css";
 
 <Combobox label="Guest" name="guest" options={[{ value: "iona", label: "Iona MacLeod", detail: "Loft" }]} />
 
@@ -102,22 +101,22 @@ import "anwyn/combobox.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-combobox-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-combobox-quiet", light: "#6a665e", dark: "#a19d94", children: "Quieter words." },
+          { name: "--anwyn-combobox-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-combobox-quiet", light: "#666666", dark: "#a1a1a1", children: "Quieter words." },
           {
             name: "--anwyn-combobox-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "The field and the highlight.",
           },
-          { name: "--anwyn-combobox-tag", light: "#262421 at 13%", dark: "#eae7df at 18%", children: "Tags." },
+          { name: "--anwyn-combobox-tag", light: "#171717 at 13%", dark: "#ededed at 18%", children: "Tags." },
           {
             name: "--anwyn-combobox-edge",
-            light: "#262421 at 16%",
-            dark: "#eae7df at 20%",
+            light: "#171717 at 16%",
+            dark: "#ededed at 20%",
             children: "The field's hairline.",
           },
-          { name: "--anwyn-combobox-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list." },
+          { name: "--anwyn-combobox-paper", light: "#ffffff", dark: "#262626", children: "The list." },
           { name: "--anwyn-combobox-error", light: "#a8452f", dark: "#e08a72", children: "The message." },
           { name: "--anwyn-combobox-radius", light: "0.875em", dark: "0.875em", children: "Field and list." },
         ]}

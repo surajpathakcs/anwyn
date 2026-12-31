@@ -8,20 +8,30 @@ import { isDay } from "../internal/days";
 import { Field } from "./field";
 import { Frame } from "./frame";
 import { parseDay } from "./parse";
-import { canSpan, canStart, inBounds, NONE, pick, type DateRange, type Rules } from "./range";
+import {
+  askedOf,
+  canOpen,
+  canSpan,
+  inBounds,
+  NONE,
+  pick,
+  refusalOf,
+  type DateRange,
+  type End,
+  type Rules,
+} from "./range";
 import type { DateRangePickerProps } from "./types";
 import { localToday, useToday } from "../internal/day-context";
-import { useTongue } from "./use-context";
+import { useTongue, wordsFor } from "./use-context";
 import { usePopover, useReset } from "./use-picker";
 
-const ENDS = ["from", "to"] as const;
-type End = (typeof ENDS)[number];
+const ENDS = ["from", "to"] as const satisfies End[];
 
 /** The range after one end is typed, or null if that day can't be it. */
 function typed(range: DateRange, end: End, day: string, rules: Rules): DateRange | null {
   const other = end === "from" ? range.to : range.from;
   if (end === "from") {
-    if (!canStart(day, rules)) return null;
+    if (!canOpen(day, rules)) return null;
     return { from: day, to: other && canSpan(day, other, rules) ? other : "" };
   }
   if (!other) return inBounds(day, rules) ? { from: "", to: day } : null;
@@ -45,10 +55,13 @@ export function DateRangePicker({
   const { anchor, opener, ...pop } = usePopover();
   const [own, setOwn] = useState(defaultValue);
   const [problems, setProblems] = useState({ from: "", to: "" });
+  /** Why the day last pressed can't be had. */
+  const [refusal, setRefusal] = useState("");
   const given = value ?? own;
   const from = isDay(given.from) ? given.from : "";
   const to = isDay(given.to) ? given.to : "";
   const range: DateRange = { from, to };
+  const asked = pop.phase === "chosen" ? "to" : askedOf(range); // still the last while it's being shown
   const { min, max, isUnavailable, name, required = false, disabled = false } = props;
   const fewest = Math.max(0, Math.floor(minNights) || 0);
   const rules: Rules = {
@@ -81,6 +94,7 @@ export function DateRangePicker({
     to: useFormValue([to], ([day]) => take("to", day)),
   };
   const change = (next: DateRange): void => {
+    setRefusal("");
     if (next.from === from && next.to === to) return;
     for (const end of ENDS) values[end].ask([next[end]]);
     put(next);
@@ -131,8 +145,13 @@ export function DateRangePicker({
             describedBy={message ? `${id}-error` : undefined}
             onType={(text) => type(end, text)}
             onProblem={(problem) => setProblems((now) => (now[end] === problem ? now : { ...now, [end]: problem }))}
-            onOpen={pop.open}
-            missing={tongue.labels.missing}
+            onOpen={(typing) => {
+              setRefusal("");
+              pop.open(typing);
+            }}
+            onShut={pop.shut}
+            asked={pop.isOpen && asked === end}
+            missing={end === "from" ? tongue.labels.askFrom : tongue.labels.askTo}
           />
           {name === undefined ? null : <FormValue {...values[end].held} name={`${name}.${end}`} disabled={disabled} />}
         </span>
@@ -144,15 +163,31 @@ export function DateRangePicker({
           rules={rules}
           chosen={range}
           isRange
+          steady
+          ask={{
+            text: asked === "from" ? tongue.labels.askFrom : tongue.labels.askTo,
+            hint:
+              rules.minNights > 1 || rules.maxNights < Infinity
+                ? tongue.labels.nights(rules.minNights, rules.maxNights)
+                : "",
+            refusal,
+          }}
+          onClear={() => change(NONE)}
           today={today}
           defaultMonth={props.defaultMonth}
           noteOf={props.noteOf}
           onPick={(day) => {
+            // While the finished range is shown, its last day again (a double click) leaves it be.
+            if (pop.phase === "chosen" && day === to) return;
             const next = pick(range, day, rules);
-            if (next === range) return;
+            if (!next) {
+              const why = refusalOf(range, day, rules);
+              setRefusal(why ? wordsFor(why, tongue, rules) : "");
+              return;
+            }
             change(next);
             if (next.to) pop.done();
-            else pop.open(); // starting again while the last range is still being shown
+            else if (pop.phase === "chosen") pop.open(); // another has been started, so stay
           }}
         />
       }

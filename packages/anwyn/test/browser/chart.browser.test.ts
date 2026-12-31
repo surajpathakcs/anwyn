@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("chart in a real browser", () => {
@@ -39,7 +39,7 @@ describe("chart in a real browser", () => {
     await plot.focus();
     for (const key of ["Home", "ArrowRight", "End"]) {
       await page.keyboard.press(key);
-      await page.waitForTimeout(400); // the glide
+      await pause(page, 400); // the glide
       const [left, right] = await plot.evaluate((el) => {
         const outer = el.getBoundingClientRect();
         const inner = el.querySelector(".anwyn-chart-tip")?.getBoundingClientRect();

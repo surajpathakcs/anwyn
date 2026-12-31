@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-crop) {
-  --anwyn-crop-colour: #262421;
-  --anwyn-crop-ink: #fbfaf6;
-  --anwyn-crop-quiet: #6a665e;
-  --anwyn-crop-bed: rgb(38 36 33 / 0.065);
-  --anwyn-crop-paper: #fbfaf6;
-  --anwyn-crop-danger: #a8452f;
+@layer base {
+  :where(.anwyn-crop) {
+    --anwyn-crop-color: var(--anwyn-color, #171717);
+    --anwyn-crop-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-crop-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-crop-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-crop-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-crop-danger: var(--anwyn-error, #a8452f);
 
-  @variant anwyn-dark {
-    --anwyn-crop-colour: #eae7df;
-    --anwyn-crop-ink: #1b1a17;
-    --anwyn-crop-quiet: #a19d94;
-    --anwyn-crop-bed: rgb(234 231 223 / 0.09);
-    --anwyn-crop-paper: #1b1a17;
-    --anwyn-crop-danger: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-crop-color: var(--anwyn-color, #ededed);
+      --anwyn-crop-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-crop-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-crop-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-crop-paper: var(--anwyn-paper, #171717);
+      --anwyn-crop-danger: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -22,8 +24,8 @@
     width: 100%;
     max-width: 26em;
     min-width: 0;
-    font-size: 0.9375rem;
-    color: var(--anwyn-crop-colour);
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
+    color: var(--anwyn-crop-color);
   }
 }
 
@@ -32,7 +34,7 @@
   /* As tall as it's wide, or as the frame when that is wider. */
   aspect-ratio: max(1, var(--anwyn-crop-ratio));
   overflow: hidden;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-crop-bed);
   cursor: grab;
   /* Here the gesture is the point, so the page doesn't scroll from the stage. */
@@ -45,7 +47,7 @@
   cursor: grabbing;
 }
 .anwyn-crop-stage:focus-visible {
-  outline: 2px solid var(--anwyn-crop-colour);
+  outline: 2px solid var(--anwyn-crop-color);
   outline-offset: 3px;
 }
 .anwyn-crop-stage[data-anwyn-pointed] {
@@ -171,7 +173,7 @@
   border-radius: 100vmax;
   background: linear-gradient(
       var(--anwyn-crop-way),
-      var(--anwyn-crop-colour) calc(var(--anwyn-crop-at) * 100%),
+      var(--anwyn-crop-color) calc(var(--anwyn-crop-at) * 100%),
       transparent 0
     )
     var(--anwyn-crop-bed);
@@ -188,24 +190,24 @@
   margin-top: -0.4375em;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-color)));
 }
 .anwyn-crop-zoom::-moz-range-thumb {
   width: 1.125em;
   height: 1.125em;
   border: 0;
   border-radius: 50%;
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-color)));
 }
 .anwyn-crop-zoom:focus-visible {
   outline: none;
 }
 .anwyn-crop-zoom:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--anwyn-crop-colour);
+  outline: 2px solid var(--anwyn-crop-color);
   outline-offset: 2px;
 }
 .anwyn-crop-zoom:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--anwyn-crop-colour);
+  outline: 2px solid var(--anwyn-crop-color);
   outline-offset: 2px;
 }
 
@@ -241,7 +243,7 @@
   background: var(--anwyn-crop-bed);
 }
 .anwyn-crop-turn .anwyn-crop-icon {
-  color: var(--anwyn-crop-colour);
+  color: var(--anwyn-crop-color);
 }
 .anwyn-crop-actions {
   display: flex;
@@ -260,14 +262,14 @@
   color: var(--anwyn-crop-quiet);
 }
 .anwyn-crop-done {
-  background: var(--anwyn-crop-colour);
+  background: var(--anwyn-crop-fill, var(--anwyn-brand, var(--anwyn-crop-color)));
   color: var(--anwyn-crop-ink);
 }
 .anwyn-crop :is(button):active:enabled {
   scale: 0.97;
 }
 .anwyn-crop :is(button):focus-visible {
-  outline: 2px solid var(--anwyn-crop-colour);
+  outline: 2px solid var(--anwyn-crop-color);
   outline-offset: 2px;
 }
 .anwyn-crop :is(button, input):disabled {

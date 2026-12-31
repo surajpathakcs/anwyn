@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 
 // Exception to CONVENTIONS §4.8 (no looks by prop): a tone says how important the action is, not how it's decorated.
@@ -6,7 +6,7 @@ import type { Theme } from "../internal/media";
  * How much a button asks to be pressed. "solid": the one main action. "soft": a tint, for the others.
  * "plain": only its words until it's pointed at.
  */
-export type ButtonTone = "solid" | "soft" | "plain";
+export type ButtonVariant = "solid" | "soft" | "plain";
 
 /** What the button's work is doing. */
 export type ButtonStatus = "idle" | "busy" | "done" | "failed";
@@ -25,7 +25,7 @@ interface SharedProps {
   /** The button's words, with an icon before or after them if you like. An svg inside is sized to the text. */
   children: ReactNode;
   /** How much it asks to be pressed. Default "solid". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
   theme?: Theme;
 }
@@ -43,6 +43,7 @@ export interface PressButtonProps extends SharedProps, Omit<ComponentPropsWithRe
   labels?: ButtonLabels;
   href?: undefined;
   as?: undefined;
+  render?: undefined;
 }
 
 /** A link that looks like a button. */
@@ -51,19 +52,41 @@ export interface LinkButtonProps extends SharedProps, Omit<ComponentPropsWithRef
   href: string;
   /** The component to render the link with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  render?: undefined;
 }
 
-export type ButtonProps = PressButtonProps | LinkButtonProps;
+/** A button that looks like itself and is the link you give it. */
+export interface RenderButtonProps extends SharedProps, Omit<ComponentPropsWithRef<"a">, "children" | "href"> {
+  /**
+   * The finished link, such as `<Link href="/pricing" />`. The address is its own. Unlike `as`, it can be given from a
+   * server component.
+   */
+  render: ReactElement;
+  href?: undefined;
+  as?: undefined;
+}
+
+export type ButtonProps = PressButtonProps | LinkButtonProps | RenderButtonProps;
 
 /** What an animated button does when it's pressed: something, or go somewhere. */
 export type Action =
-  | (Omit<ComponentPropsWithRef<"button">, "children"> & { href?: undefined; as?: undefined })
+  | (Omit<ComponentPropsWithRef<"button">, "children"> & { href?: undefined; as?: undefined; render?: undefined })
   | (Omit<ComponentPropsWithRef<"a">, "children" | "href"> & {
       /** Where it goes. Giving it makes the button a real link. */
       href: string;
       /** The component to render the link with, such as Next.js's `Link`. Default "a". */
       as?: ElementType;
+      render?: undefined;
+    })
+  | (Omit<ComponentPropsWithRef<"a">, "children" | "href"> & {
+      /** The finished link, such as `<Link href="/pricing" />`. It can be given from a server component. */
+      render: ReactElement;
+      href?: undefined;
+      as?: undefined;
     });
+
+/** The same props when the link is a finished element. Said apart, so TypeScript knows what `onClick` is given. */
+export type WithRender<Props> = Extract<Props, { render: ReactElement }>;
 
 interface Themed {
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */
@@ -85,11 +108,17 @@ export type LiquidButtonProps = Action &
     icon?: ReactNode;
   };
 
+export type PourButtonProps = Action &
+  Themed & {
+    /** Its words. They're drawn twice, once in each colour, so leave out anything with an id. */
+    children: ReactNode;
+  };
+
 export type MagneticButtonProps = Action &
   Themed & {
     children: ReactNode;
     /** How much it asks to be pressed. Default "solid". */
-    tone?: ButtonTone;
+    variant?: ButtonVariant;
     /** How far it follows the mouse, as a share of the distance: 0 to 1. Default 0.25. */
     strength?: number;
     /** How near its edge the mouse has to come, in pixels. Default 48. */
@@ -107,7 +136,7 @@ export type ExpandButtonProps = Action &
     /** The words it opens to show. Always its name for screen readers. */
     children: ReactNode;
     /** How much it asks to be pressed. Default "solid". */
-    tone?: ButtonTone;
+    variant?: ButtonVariant;
   };
 
 export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
@@ -118,7 +147,7 @@ export interface MorphButtonProps extends Themed, Omit<ComponentPropsWithRef<"bu
   /** Its name for screen readers, such as "Menu". */
   label: string;
   /** How much it asks to be pressed. Default "soft". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
 }
 
 export interface LikeButtonProps extends Themed, Omit<ComponentPropsWithRef<"button">, "children"> {
@@ -130,7 +159,7 @@ export interface LikeButtonProps extends Themed, Omit<ComponentPropsWithRef<"but
   /** Its name for screen readers. Default "Like". */
   label?: string;
   /** How much it asks to be pressed. Default "soft". */
-  tone?: ButtonTone;
+  variant?: ButtonVariant;
 }
 
 interface Confirmed extends Themed {

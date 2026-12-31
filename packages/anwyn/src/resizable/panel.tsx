@@ -1,7 +1,9 @@
-import { createContext, use, type ComponentPropsWithRef, type CSSProperties, type ReactElement } from "react";
+import { createContext, use, useRef, type ComponentPropsWithRef, type CSSProperties, type ReactElement } from "react";
 import { cx } from "../internal/cx";
+import { useMergedRefs } from "../internal/ref";
 import { css } from "./dom";
 import type { ResizablePanelProps } from "./types";
+import { useScrolls } from "./use-scrolls";
 
 /** What a pane is told by the Resizable it's in. */
 export const PaneContext = createContext<{ id: string; size: number } | null>(null);
@@ -19,16 +21,22 @@ export function ResizablePanel({
   className,
   style,
   children,
+  ref,
   ...rest
 }: ResizablePanelProps): ReactElement {
   const pane = use(PaneContext);
   const folded = pane?.size === 0;
+  const root = useRef<HTMLDivElement>(null);
+  const merged = useMergedRefs(root, ref);
+  const scrolls = useScrolls(root);
   return (
     <div
       id={pane?.id}
       role="group"
       aria-label={label}
+      tabIndex={scrolls ? 0 : undefined}
       {...forDiv(rest)}
+      ref={merged}
       className={cx("anwyn-resize-pane", className)}
       style={
         {

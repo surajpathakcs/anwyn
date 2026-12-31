@@ -5,13 +5,13 @@ import { ColorField, ColorPicker } from "./index";
 
 describe("ColorPicker on the server", () => {
   it("renders the colour, its name and its contrast, the same each time", () => {
-    const page = <ColorPicker label="Door" against="#fbfaf6" swatches={["#a8452f", "oklch(50% 0.1 150)"]} />;
+    const page = <ColorPicker label="Door" against="#ffffff" swatches={["#a8452f", "oklch(50% 0.1 150)"]} />;
     const html = renderToString(page);
     assert.match(html, /role="group" aria-label="Door"/);
     assert.match(html, /data-anwyn-theme="auto"/);
     assert.match(html, /aria-valuetext="Saturation 72%, brightness 66%, Red"/);
     assert.match(html, /value="#a8452f"/);
-    assert.match(html, /5\.6(<!-- -->)?:1/);
+    assert.match(html, /5\.9(<!-- -->)?:1/);
     assert.equal(html, renderToString(page));
   });
   it("renders a field with its value and no picker", () => {

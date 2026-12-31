@@ -75,11 +75,9 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="letter" />
-      <Code>{`import "anwyn/letter.css";`}</Code>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Letter } from "anwyn/letter";
+      <Code>{`import { Letter } from "anwyn/letter";
 import "anwyn/letter.css";
 
 <Letter seal="S">
@@ -174,7 +172,8 @@ const [open, setOpen] = useState(false);
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette the paper and wax use. auto follows the visitor's system setting.",
+            children:
+              "Which palette the paper and wax use. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />

@@ -1,0 +1,280 @@
+@import "../internal/theme.css";
+
+@layer base {
+  :where(.anwyn-markdown) {
+    --anwyn-markdown-color: var(--anwyn-color, #171717);
+    --anwyn-markdown-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-markdown-line: var(--anwyn-edge, rgb(23 23 23 / 0.14));
+    --anwyn-markdown-bed: var(--anwyn-bed, rgb(23 23 23 / 0.055));
+    --anwyn-markdown-string: #55682f;
+    --anwyn-markdown-gap: 1em;
+    --anwyn-markdown-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    @variant anwyn-dark {
+      --anwyn-markdown-color: var(--anwyn-color, #ededed);
+      --anwyn-markdown-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-markdown-line: var(--anwyn-edge, rgb(255 255 255 / 0.16));
+      --anwyn-markdown-bed: var(--anwyn-bed, rgb(255 255 255 / 0.08));
+      --anwyn-markdown-string: #b3c48b;
+    }
+  }
+}
+@layer base {
+  .anwyn-markdown {
+    min-width: 0;
+    color: var(--anwyn-markdown-color);
+    font-size: var(--anwyn-size, 1rem);
+    line-height: 1.6;
+  }
+}
+
+.anwyn-markdown {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+/* The space is between things, never around them, so it sits in a bubble or a card as words do. */
+.anwyn-markdown :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, hr, pre) {
+  margin: 0;
+  padding: 0;
+}
+.anwyn-markdown > * + *,
+.anwyn-markdown :is(blockquote, li, li > div) > * + :is(p, blockquote, .anwyn-markdown-block, .anwyn-markdown-table) {
+  margin-top: var(--anwyn-markdown-gap);
+}
+.anwyn-markdown :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.anwyn-markdown [data-level="1"] {
+  font-size: 1.375em;
+  letter-spacing: -0.015em;
+}
+.anwyn-markdown [data-level="2"] {
+  font-size: 1.175em;
+  letter-spacing: -0.01em;
+}
+.anwyn-markdown > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: calc(var(--anwyn-markdown-gap) * 1.6);
+}
+.anwyn-markdown > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: calc(var(--anwyn-markdown-gap) * 0.5);
+}
+
+.anwyn-markdown a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--anwyn-markdown-quiet);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.anwyn-markdown a:hover {
+  text-decoration-color: currentColor;
+}
+.anwyn-markdown :is(a, button, pre, .anwyn-markdown-table):focus-visible {
+  border-radius: 0.2em;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.anwyn-markdown strong {
+  font-weight: 600;
+}
+.anwyn-markdown del {
+  color: var(--anwyn-markdown-quiet);
+}
+.anwyn-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--anwyn-radius, 0.75em);
+}
+.anwyn-markdown hr {
+  height: 1px;
+  border: 0;
+  background: var(--anwyn-markdown-line);
+}
+.anwyn-markdown > * + hr,
+.anwyn-markdown > hr + * {
+  margin-top: calc(var(--anwyn-markdown-gap) * 1.6);
+}
+.anwyn-markdown blockquote {
+  padding-inline-start: 1em;
+  border-inline-start: 2px solid var(--anwyn-markdown-line);
+  color: var(--anwyn-markdown-quiet);
+}
+
+/* Lists */
+.anwyn-markdown :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.anwyn-markdown ul {
+  list-style: disc;
+}
+.anwyn-markdown ol {
+  list-style: decimal;
+}
+.anwyn-markdown li {
+  padding-inline-start: 0.15em;
+}
+.anwyn-markdown li::marker {
+  color: var(--anwyn-markdown-quiet);
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-markdown li + li,
+.anwyn-markdown li :is(ul, ol) {
+  margin-top: 0.35em;
+}
+.anwyn-markdown li:has(> p) + li {
+  margin-top: 0.8em;
+}
+.anwyn-markdown li[data-task] {
+  display: flex;
+  gap: 0.6em;
+  margin-inline-start: -1.5em;
+  padding: 0;
+  list-style: none;
+}
+.anwyn-markdown li > input {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: 0.3em 0 0;
+  accent-color: var(--anwyn-markdown-fill, var(--anwyn-brand, var(--anwyn-markdown-color)));
+}
+.anwyn-markdown li > div {
+  min-width: 0;
+}
+
+/* Code */
+.anwyn-markdown :is(code, pre) {
+  font-family: var(--anwyn-markdown-font);
+  font-size: 0.875em;
+}
+.anwyn-markdown-code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.35em;
+  background: var(--anwyn-markdown-bed);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.anwyn-markdown-block {
+  overflow: clip;
+  border-radius: var(--anwyn-radius, 0.75em);
+  background: var(--anwyn-markdown-bed);
+}
+.anwyn-markdown-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25em 0.5em 0 1em;
+  color: var(--anwyn-markdown-quiet);
+  font-size: 0.8125em;
+}
+.anwyn-markdown-bar > button {
+  min-height: 2.25em;
+  margin: 0;
+  padding: 0 0.6em;
+  border: 0;
+  border-radius: 0.5em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+.anwyn-markdown-bar > button:is(:hover, [data-anwyn-state="copied"]) {
+  color: var(--anwyn-markdown-color);
+}
+.anwyn-markdown-block > pre {
+  overflow: auto hidden;
+  padding: 0.5em 1.15em 1.15em;
+  overscroll-behavior-x: contain;
+  overflow-wrap: normal;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre;
+}
+.anwyn-markdown pre > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: 1em;
+}
+.anwyn-markdown [data-kind="comment"] {
+  color: var(--anwyn-markdown-quiet);
+  font-style: italic;
+}
+.anwyn-markdown [data-kind="punctuation"] {
+  color: var(--anwyn-markdown-quiet);
+}
+.anwyn-markdown [data-kind="keyword"] {
+  font-weight: 600;
+}
+.anwyn-markdown :is([data-kind="string"], [data-kind="number"]) {
+  color: var(--anwyn-markdown-string);
+}
+
+/* Tables */
+.anwyn-markdown-table {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+}
+.anwyn-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+  font-variant-numeric: tabular-nums;
+}
+.anwyn-markdown :is(th, td) {
+  min-width: 5em;
+  max-width: 24em;
+  padding: 0.55em 1.25em 0.55em 0;
+  border: 0;
+  border-bottom: 1px solid var(--anwyn-markdown-line);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.anwyn-markdown :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.anwyn-markdown th {
+  color: var(--anwyn-markdown-quiet);
+  font-weight: 500;
+}
+.anwyn-markdown [data-align="right"] {
+  text-align: right;
+}
+.anwyn-markdown [data-align="center"] {
+  text-align: center;
+}
+/* A soft edge says that there's more that way. */
+.anwyn-markdown :is(pre, .anwyn-markdown-table):is([data-anwyn-under], [data-anwyn-more]) {
+  --from: #000;
+  --to: #000;
+  mask-image: linear-gradient(to right, var(--from), #000 2em, #000 calc(100% - 2em), var(--to));
+}
+.anwyn-markdown :is(pre, .anwyn-markdown-table)[data-anwyn-under] {
+  --from: rgb(0 0 0 / 0.1);
+}
+.anwyn-markdown :is(pre, .anwyn-markdown-table)[data-anwyn-more] {
+  --to: rgb(0 0 0 / 0.1);
+}
+
+/* Words come in as ink does. */
+@keyframes anwyn-markdown-in {
+  from {
+    opacity: 0;
+  }
+}
+.anwyn-markdown-word {
+  animation: anwyn-markdown-in 280ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anwyn-markdown-word {
+    animation: none;
+  }
+}

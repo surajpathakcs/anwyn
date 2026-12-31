@@ -29,7 +29,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Stat, StatGroup } from "anwyn/stat";
-import "anwyn/stat.css";
 
 <StatGroup>
   <Stat label="Taken this month" value={8960} was={7640} better="up"
@@ -65,10 +64,11 @@ import "anwyn/stat.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-stat-ground", light: "#fbfaf6", dark: "#232220", children: "The card." },
+          { name: "--anwyn-stat-least", light: "13rem", dark: "13rem", children: "In a group, how narrow one may be." },
+          { name: "--anwyn-stat-ground", light: "#ffffff", dark: "#222222", children: "The card." },
           { name: "--anwyn-stat-edge", light: "faint", dark: "faint", children: "Its edge, and the group's lines." },
-          { name: "--anwyn-stat-colour", light: "#262421", dark: "#eae7df", children: "The figure." },
-          { name: "--anwyn-stat-muted", light: "#67635a", dark: "#a7a296", children: "The words around it." },
+          { name: "--anwyn-stat-color", light: "#171717", dark: "#ededed", children: "The figure." },
+          { name: "--anwyn-stat-muted", light: "#666666", dark: "#a1a1a1", children: "The words around it." },
           { name: "--anwyn-stat-good", light: "#2f5a3f", dark: "#9accab", children: "A change for the better." },
           { name: "--anwyn-stat-bad", light: "#943a25", dark: "#efa48f", children: "A change for the worse." },
         ]}

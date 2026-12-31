@@ -1,25 +1,27 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-board) {
-  --anwyn-board-column: 18em;
-  --anwyn-board-height: min(36em, 80svh);
-  --anwyn-board-pad: 0.25em;
-  --anwyn-board-paper: #ffffff;
-  --anwyn-board-ink: #262421;
-  --anwyn-board-quiet: #6a665e;
-  --anwyn-board-bed: rgb(38 36 33 / 0.065);
-  --anwyn-board-edge: rgb(38 36 33 / 0.1);
-  --anwyn-board-shade: rgb(40 32 20 / 0.26);
-  --anwyn-board-error: #a8452f;
+@layer base {
+  :where(.anwyn-board) {
+    --anwyn-board-column: 18em;
+    --anwyn-board-height: min(36em, 80svh);
+    --anwyn-board-pad: 0.25em;
+    --anwyn-board-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-board-ink: var(--anwyn-color, #171717);
+    --anwyn-board-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-board-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-board-edge: var(--anwyn-edge, rgb(23 23 23 / 0.1));
+    --anwyn-board-shade: rgb(40 32 20 / 0.26);
+    --anwyn-board-error: var(--anwyn-error, #a8452f);
 
-  @variant anwyn-dark {
-    --anwyn-board-paper: #262523;
-    --anwyn-board-ink: #eae7df;
-    --anwyn-board-quiet: #a19d94;
-    --anwyn-board-bed: rgb(234 231 223 / 0.09);
-    --anwyn-board-edge: rgb(234 231 223 / 0.1);
-    --anwyn-board-shade: rgb(0 0 0 / 0.65);
-    --anwyn-board-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-board-paper: var(--anwyn-paper, #262626);
+      --anwyn-board-ink: var(--anwyn-color, #ededed);
+      --anwyn-board-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-board-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-board-edge: var(--anwyn-edge, rgb(255 255 255 / 0.1));
+      --anwyn-board-shade: rgb(0 0 0 / 0.65);
+      --anwyn-board-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 
@@ -32,7 +34,7 @@
   .anwyn-board-card,
   .anwyn-board-writer {
     padding: 0.75em;
-    border-radius: 0.75em;
+    border-radius: var(--anwyn-radius, 0.75em);
     background: var(--anwyn-board-paper);
   }
 }
@@ -58,7 +60,7 @@
   min-width: 0;
   max-height: var(--anwyn-board-height);
   padding: 0.25em;
-  border-radius: 1em;
+  border-radius: var(--anwyn-radius, 1em);
   background: var(--anwyn-board-bed);
   scroll-snap-align: start;
   transition: background-color 240ms ease;
@@ -239,7 +241,7 @@
   margin: 0.15em 0 0;
   padding: 0 0.75em;
   border: 0;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
   background: none;
   color: var(--anwyn-board-quiet);
   font: inherit;

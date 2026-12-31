@@ -52,7 +52,7 @@ export function SourceList({ className, ...rest }: SourceListProps): ReactElemen
   const [first] = useState(() => new Set(cited));
   if (!around || cited.length === 0) return null;
   return (
-    <ol aria-label={around.labels.list} {...rest} className={cx("anwyn-sources-list", className)}>
+    <ol role="list" aria-label={around.labels.list} {...rest} className={cx("anwyn-sources-list", className)}>
       {cited.map((id, i) => {
         const source = around.byId.get(id);
         return source && <Row key={id} source={source} n={i + 1} fresh={!first.has(id)} store={around.store} />;

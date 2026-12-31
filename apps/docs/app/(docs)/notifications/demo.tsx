@@ -47,14 +47,14 @@ export function DayDemo() {
   };
 
   return (
-    <div className="mt-12 rounded-3xl bg-code p-4 sm:p-7">
+    <div className="mt-12 panel p-4 sm:p-7">
       <div className="mx-auto max-w-md">
         <div className="flex items-center justify-between gap-3 pb-4">
           <Bell count={unread} />
           <button
             type="button"
             onClick={happen}
-            className="min-h-11 rounded-full border border-rule bg-background px-4 font-medium"
+            className="min-h-11 rounded-full border border-edge bg-background px-4 font-medium"
           >
             Let something happen
           </button>

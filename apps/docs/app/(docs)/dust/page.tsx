@@ -57,12 +57,10 @@ export default function DustPage() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="dust" />
-      <Code>{`import "anwyn/dust.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Dust } from "anwyn/dust";
+      <Code>{`import { Dust } from "anwyn/dust";
 import "anwyn/dust.css";
 
 export default function Hero() {

@@ -64,7 +64,7 @@ import "anwyn/video.css";
       <h3 className={h3}>In place</h3>
       <p className={p}>For a course or a long page, where the words around it matter too.</p>
       <InlineDemo />
-      <Code>{`<Video src="/film.mp4" poster="/film.jpg" title="Lesson 1" open="inline" />`}</Code>
+      <Code>{`<Video src="/film.mp4" poster="/film.jpg" title="Lesson 1" opens="inline" />`}</Code>
 
       <h3 className={h3}>Any shape</h3>
       <TallDemo />
@@ -91,7 +91,7 @@ import "anwyn/video.css";
           },
           { name: "ratio", type: "string", default: '"16 / 9"', children: "The shape of its place on the page." },
           {
-            name: "open",
+            name: "opens",
             type: '"grow" | "inline"',
             default: '"grow"',
             children: "Opens into the middle of the screen, or plays where it is.",
@@ -141,8 +141,8 @@ import "anwyn/video.css";
       <VarsTable
         rows={[
           { name: "--anwyn-video-radius", light: "0.875rem", dark: "0.875rem", children: "Its corners." },
-          { name: "--anwyn-video-ground", light: "#dedad1", dark: "#2a2824", children: "Until the picture is there." },
-          { name: "--anwyn-video-ring", light: "#262421", dark: "#eae7df", children: "The picture's focus ring." },
+          { name: "--anwyn-video-ground", light: "#dcdcdc", dark: "#262626", children: "Until the picture is there." },
+          { name: "--anwyn-video-ring", light: "#171717", dark: "#ededed", children: "The picture's focus ring." },
           { name: "--anwyn-video-dark", light: "#0d0c0b at 94%", dark: "#0d0c0b at 94%", children: "Over the page." },
           { name: "--anwyn-video-light", light: "#ffffff", dark: "#ffffff", children: "The controls." },
         ]}

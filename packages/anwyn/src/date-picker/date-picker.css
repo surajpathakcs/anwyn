@@ -1,39 +1,54 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-date) {
-  --anwyn-date-colour: #262421;
-  --anwyn-date-ink: #fbfaf6;
-  --anwyn-date-quiet: #6a665e;
-  --anwyn-date-bed: rgb(38 36 33 / 0.065);
-  --anwyn-date-edge: rgb(38 36 33 / 0.16);
-  --anwyn-date-paper: #fdfcfa;
-  --anwyn-date-error: #a8452f;
-  --anwyn-date-radius: 0.875em;
-  --anwyn-date-cell: 2.75em;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-date {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-date-colour: #eae7df;
-    --anwyn-date-ink: #1b1a17;
-    --anwyn-date-quiet: #a19d94;
-    --anwyn-date-bed: rgb(234 231 223 / 0.09);
-    --anwyn-date-edge: rgb(234 231 223 / 0.2);
-    --anwyn-date-paper: #2a2926;
-    --anwyn-date-error: #e08a72;
+@layer base {
+  :where(.anwyn-date) {
+    --anwyn-date-color: var(--anwyn-color, #171717);
+    --anwyn-date-ink: var(--anwyn-brand-ink, #ffffff);
+    --anwyn-date-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-date-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-date-ground: var(--anwyn-ground, rgb(255 255 255 / 0.9));
+    --anwyn-date-edge: var(--anwyn-edge, rgb(23 23 23 / 0.2));
+    --anwyn-date-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-date-error: var(--anwyn-error, #a8452f);
+    --anwyn-date-radius: var(--anwyn-radius, 0.875em);
+    --anwyn-date-cell: 2.75em;
+
+    @variant anwyn-dark {
+      --anwyn-date-color: var(--anwyn-color, #ededed);
+      --anwyn-date-ink: var(--anwyn-brand-ink, #171717);
+      --anwyn-date-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-date-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-date-ground: var(--anwyn-ground, rgb(255 255 255 / 0.05));
+      --anwyn-date-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-date-paper: var(--anwyn-paper, #262626);
+      --anwyn-date-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
   .anwyn-date {
     min-width: 0;
     max-width: 100%;
-    color: var(--anwyn-date-colour);
+    color: var(--anwyn-date-color);
     line-height: 1.4;
   }
   .anwyn-date-picker {
     width: 20em;
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
+    /* Below 16px, a phone zooms in on the field when it's touched. */
+    @media (pointer: coarse) {
+      font-size: max(16px, var(--anwyn-size, 1rem));
+    }
   }
   .anwyn-date.anwyn-date-calendar {
-    font-size: 0.9375rem;
+    font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   }
 }
 
@@ -50,12 +65,14 @@
   min-height: 3.5em;
   padding-inline-end: 0.375em;
   border-radius: var(--anwyn-date-radius);
-  background: var(--anwyn-date-bed);
-  box-shadow: inset 0 0 0 1px var(--anwyn-date-edge);
+  background: var(--anwyn-date-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--anwyn-date-edge),
+    0 1px 2px rgb(23 23 23 / 0.05);
   transition: box-shadow 200ms ease;
 }
 .anwyn-date-field:has(input:focus) {
-  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-colour);
+  box-shadow: inset 0 0 0 1.5px var(--anwyn-date-color);
 }
 .anwyn-date-field:is([data-anwyn-invalid], :has(input[aria-invalid="true"])) {
   box-shadow: inset 0 0 0 1.5px var(--anwyn-date-error);
@@ -101,6 +118,7 @@
 .anwyn-date-title,
 .anwyn-date-day,
 .anwyn-date-chooser > button,
+.anwyn-date-clear,
 .anwyn-date-close {
   box-sizing: border-box;
   margin: 0;
@@ -113,9 +131,16 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-:is(.anwyn-date-open, .anwyn-date-step, .anwyn-date-title, .anwyn-date-day, .anwyn-date-close):focus-visible,
+:is(
+  .anwyn-date-open,
+  .anwyn-date-step,
+  .anwyn-date-title,
+  .anwyn-date-day,
+  .anwyn-date-clear,
+  .anwyn-date-close
+):focus-visible,
 .anwyn-date-chooser > button:focus-visible {
-  outline: 2px solid var(--anwyn-date-colour);
+  outline: 2px solid var(--anwyn-date-color);
   outline-offset: 2px;
 }
 .anwyn-date-open,
@@ -135,7 +160,7 @@
 .anwyn-date-open:hover,
 .anwyn-date-step:hover {
   background: var(--anwyn-date-bed);
-  color: var(--anwyn-date-colour);
+  color: var(--anwyn-date-color);
 }
 .anwyn-date-open:active,
 .anwyn-date-step:active {
@@ -205,7 +230,7 @@
   overflow: auto;
   border-radius: calc(var(--anwyn-date-radius) + 0.5em);
   background: var(--anwyn-date-paper);
-  color: var(--anwyn-date-colour);
+  color: var(--anwyn-date-color);
   font-size: 0.9375em;
   text-align: start;
   box-shadow:
@@ -382,7 +407,7 @@
   box-sizing: border-box;
   border-inline: 1px solid transparent;
   border-radius: var(--anwyn-date-radius);
-  background: var(--anwyn-date-colour) padding-box;
+  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-color))) padding-box;
   translate: calc(var(--col) * 100% * var(--way)) calc(var(--anwyn-date-row) * var(--row));
   transition:
     translate 380ms cubic-bezier(0.2, 0.9, 0.2, 1),
@@ -459,6 +484,9 @@
 .anwyn-date-day[aria-disabled="true"] {
   cursor: default;
 }
+.anwyn-date-day[aria-disabled="true"]:not([data-anwyn-end]) {
+  opacity: 0.45;
+}
 .anwyn-date-day[aria-disabled="true"]:not([data-anwyn-end]),
 .anwyn-date-day[data-anwyn-taken]:not([data-anwyn-end]) {
   color: var(--anwyn-date-quiet);
@@ -514,7 +542,7 @@
   background: var(--anwyn-date-bed);
 }
 .anwyn-date-chooser > button[aria-pressed="true"] {
-  background: var(--anwyn-date-colour);
+  background: var(--anwyn-date-fill, var(--anwyn-brand, var(--anwyn-date-color)));
   color: var(--anwyn-date-ink);
 }
 .anwyn-date-chooser > button[aria-disabled="true"] {
@@ -530,6 +558,7 @@
   .anwyn-date-open,
   .anwyn-date-step,
   .anwyn-date-title,
+  .anwyn-date-clear,
   .anwyn-date-close {
     min-width: 44px;
     min-height: 44px;
@@ -605,4 +634,58 @@
     background: Highlight;
     color: HighlightText;
   }
+}
+
+/* What a range asks for, and the date it's asking for. */
+.anwyn-date-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  min-height: 2.75em;
+  padding-inline-start: 0.75em;
+}
+.anwyn-date-ask > p {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.anwyn-date-ask > p[data-anwyn-refused] {
+  font-size: 0.875em;
+}
+.anwyn-date-ask span {
+  display: block;
+  color: var(--anwyn-date-quiet);
+  font-size: 0.8125em;
+  font-weight: 400;
+}
+.anwyn-date-clear {
+  flex: none;
+  min-height: 2.75em;
+  padding-inline: 0.75em;
+  border-radius: calc(var(--anwyn-date-radius) - 0.25em);
+  color: var(--anwyn-date-quiet);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--anwyn-date-edge);
+}
+.anwyn-date-clear:hover {
+  color: var(--anwyn-date-color);
+}
+.anwyn-date-clear[aria-disabled="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.anwyn-date-cell {
+  border-radius: calc(var(--anwyn-date-radius) - 0.25em);
+  transition: background-color 200ms ease;
+}
+.anwyn-date-cell[data-anwyn-asked] {
+  margin: 0.25em;
+  padding-block: 0.1875em;
+  padding-inline: 0.75em 0;
+  background: var(--anwyn-date-bed);
+}
+.anwyn-date-field > span + span > .anwyn-date-cell[data-anwyn-asked] {
+  border-inline-start-color: transparent;
 }

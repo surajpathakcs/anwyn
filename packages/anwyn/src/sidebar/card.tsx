@@ -1,5 +1,6 @@
 // The card beside a row, in the top layer: a folder's items, or else the full name.
-import { useRef, type ElementType, type KeyboardEvent, type ReactElement } from "react";
+import { useRef, type KeyboardEvent, type ReactElement } from "react";
+import type { LinkWith } from "../internal/linked";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { Row } from "./row";
 import { isFolder } from "./tree";
@@ -14,15 +15,15 @@ interface CardProps {
   shown: Shown;
   card: Held;
   /** Whether a folder's items go in it. */
-  folded: boolean;
-  Link: ElementType;
+  collapsed: boolean;
+  link: LinkWith;
   id: string;
   onChoose: (item: SidebarItem) => void;
 }
 
-export function Card({ item, shown, card, folded, Link, id, onChoose }: CardProps): ReactElement {
+export function Card({ item, shown, card, collapsed, link, id, onChoose }: CardProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
-  const folder = folded && isFolder(item);
+  const folder = collapsed && isFolder(item);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
@@ -67,10 +68,10 @@ export function Card({ item, shown, card, folded, Link, id, onChoose }: CardProp
         {!folder && item.badge !== undefined ? <span className="anwyn-sidebar-badge">{item.badge}</span> : null}
       </p>
       {folder ? (
-        <ul>
+        <ul role="list">
           {item.items?.map((one) => (
             <li key={one.id}>
-              <Row item={one} Link={Link} sub onPress={() => onChoose(one)} />
+              <Row item={one} link={link} sub onPress={() => onChoose(one)} />
             </li>
           ))}
         </ul>

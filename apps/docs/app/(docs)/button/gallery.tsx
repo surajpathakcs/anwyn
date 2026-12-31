@@ -11,6 +11,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "anwyn/button";
@@ -58,7 +59,7 @@ function Tile({
 }) {
   return (
     <li
-      className={`relative isolate flex min-h-72 flex-col overflow-hidden rounded-3xl p-6 ${wide ? "sm:col-span-2" : ""} ${photo ? "bg-[#3b4636] text-white" : "bg-code"}`}
+      className={`relative isolate flex min-h-72 flex-col overflow-hidden panel p-6 ${wide ? "sm:col-span-2" : ""} ${photo ? "bg-[#3b4636] text-white" : ""}`}
     >
       {photo ? (
         <Image
@@ -79,7 +80,7 @@ function Tile({
   );
 }
 
-function Morphs() {
+export function Morphs() {
   const [on, setOn] = useState({ menu: false, play: false, copy: false, plus: false });
   const labels = { menu: "Menu", play: "Play", copy: "Copy", plus: "Add" };
   return (Object.keys(labels) as (keyof typeof labels)[]).map((icon) => (
@@ -94,7 +95,7 @@ function Morphs() {
   ));
 }
 
-function Likes() {
+export function Likes() {
   const [liked, setLiked] = useState(false);
   return <LikeButton className="text-xl" liked={liked} onLikedChange={setLiked} count={liked ? 129 : 128} />;
 }
@@ -104,14 +105,20 @@ export function ButtonGallery() {
   return (
     <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <Tile name="Roll" hint="Point at it" wide>
-        <RollButton className="text-xl [--anwyn-button-colour:#2f4a3c] [--anwyn-button-ink:#f6f2e7]">
+        <RollButton className="text-xl [--anwyn-button-color:#2f4a3c] [--anwyn-button-ink:#f6f2e7]">
           Start a project
         </RollButton>
       </Tile>
       <Tile name="Liquid" hint="Point at it, then leave" wide>
-        <LiquidButton className="text-xl [--anwyn-button-colour:#c4502e] [--anwyn-button-ink:#fff6ec]">
+        <LiquidButton className="text-xl [--anwyn-button-color:#c4502e] [--anwyn-button-ink:#fff6ec]">
           Come on in
         </LiquidButton>
+      </Tile>
+      <Tile name="Pour" hint="Point at it from any side, then press it" wide>
+        <PourButton className="text-xl">Start a project</PourButton>
+        <PourButton className="text-xl [--anwyn-button-color:#2f4a3c] dark:[--anwyn-button-color:#b9cfae]">
+          See the work
+        </PourButton>
       </Tile>
       <Tile name="Magnetic" hint="Come near it">
         <MagneticButton className="rounded-full text-lg">Get in touch</MagneticButton>
@@ -138,10 +145,10 @@ export function ButtonGallery() {
           <ExpandButton icon={<Heart />} className="text-lg">
             Like
           </ExpandButton>
-          <ExpandButton icon={<Bookmark />} tone="soft" className="text-lg">
+          <ExpandButton icon={<Bookmark />} variant="soft" className="text-lg">
             Save
           </ExpandButton>
-          <ExpandButton icon={<Share />} tone="soft" className="text-lg">
+          <ExpandButton icon={<Share />} variant="soft" className="text-lg">
             Share
           </ExpandButton>
         </div>

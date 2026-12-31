@@ -24,7 +24,7 @@ export function PageTransitionDemo() {
   };
 
   return (
-    <div className="mt-12 lg:-mx-24">
+    <div className="mt-12">
       <iframe
         ref={frame}
         src="/frames/page-transition/skye"

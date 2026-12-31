@@ -87,7 +87,7 @@ export function ResizableDemo(): ReactElement {
 
   return (
     <div className="mt-12">
-      <div className="h-[30rem] overflow-hidden rounded-2xl border border-rule">
+      <div className="h-[30rem] overflow-hidden rounded-2xl border border-edge">
         <Resizable remember="docs-letters">
           <ResizablePanel
             label="Folders"
@@ -169,7 +169,7 @@ export function ResizableDemo(): ReactElement {
 
 export function SnapDemo(): ReactElement {
   return (
-    <div className="mt-6 h-40 overflow-hidden rounded-xl border border-rule">
+    <div className="mt-6 panel h-40 overflow-hidden">
       <Resizable>
         <ResizablePanel label="Tides" defaultSize={50} snap={[25, 75]} className="bg-foreground/5">
           <p className="p-4 text-muted">Tides</p>

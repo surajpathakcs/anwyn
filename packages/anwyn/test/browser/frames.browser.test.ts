@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { eventually, launch, mount, openHarness, startAtTop, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, startAtTop, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("frames in a real browser", () => {
@@ -55,30 +55,32 @@ describe("frames in a real browser", () => {
     await page.getByRole("button", { name: "Pressed 0" }).first().click();
     await page.getByRole("button", { name: "Pressed 1" }).first().waitFor();
     const inside = page.locator(".anwyn-frames-inside").first();
-    await inside.focus();
-    await page.keyboard.press("End");
-    await eventually(() => inside.evaluate((el) => el.scrollTop > 1000), "it scrolled");
+    await eventually(async () => {
+      // It takes the focus once it has been measured, and a key pressed before that goes to the page.
+      await inside.focus();
+      await page.keyboard.press("End");
+      return inside.evaluate((el) => el.scrollTop > 1000);
+    }, "it scrolled");
     await page.close();
   });
 
   it("keeps what a key has focused in view while the page is scrolled, and goes on when it leaves", async () => {
     const page = await open({ scroll: true });
     await page.evaluate(() => window.scrollTo(0, 700));
-    await page.waitForTimeout(200);
     const seen = (): Promise<boolean> =>
       page.evaluate(() => {
         const link = document.querySelector(".anwyn-frames-inside a")?.getBoundingClientRect();
         const glass = document.querySelector(".anwyn-frames-screen")?.getBoundingClientRect();
         return !!link && !!glass && link.top >= glass.top - 1 && link.bottom <= glass.bottom + 1;
       });
-    assert.ok(!(await seen()));
+    // Mounting left the page further down, where the link shows: the frame has to be drawn again first.
+    await eventually(async () => !(await seen()), "it's out of view");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Far down");
-    await page.waitForTimeout(300);
-    assert.ok(await seen(), "it's in view");
+    await eventually(seen, "it's in view");
     await page.evaluate(() => window.scrollBy(0, 40));
-    await page.waitForTimeout(200);
+    await pause(page, 200);
     assert.ok(await seen(), "it still is");
     await page.evaluate(() => {
       (document.activeElement as HTMLElement).blur();
@@ -119,7 +121,7 @@ describe("frames in a real browser", () => {
     await page.close();
     const calm = await open({ scroll: true }, true);
     await calm.evaluate(() => window.scrollTo(0, 1500));
-    await calm.waitForTimeout(200);
+    await pause(calm, 200);
     assert.equal(await at(calm), 0);
     assert.equal(await calm.locator(".anwyn-frames-inside").first().getAttribute("tabindex"), "0");
     await calm.close();

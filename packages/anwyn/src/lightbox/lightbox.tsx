@@ -59,7 +59,9 @@ export function Lightbox({
           </div>
         ))
       ) : (
-        <Gallery photos={photos} columns={columns} show={change} />
+        <div className="anwyn-lightbox-in">
+          <Gallery photos={photos} columns={columns} show={change} />
+        </div>
       )}
       {hydrated && here !== null ? (
         <Viewer

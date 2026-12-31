@@ -64,7 +64,13 @@ function Payment() {
   );
 }
 
-const features: { name: string; text: string; picture: ReactNode }[] = [
+export interface Feature {
+  name: string;
+  text: string;
+  picture: ReactNode;
+}
+
+const ours: readonly Feature[] = [
   {
     name: "It writes the reminder",
     text: "In your words, at a decent hour, and only when it’s needed. You can read it before it goes.",
@@ -82,8 +88,17 @@ const features: { name: string; text: string; picture: ReactNode }[] = [
   },
 ];
 
+interface FeaturesScrollProps {
+  title?: string;
+  /** Three or four, each with a picture of about 320px wide. */
+  features?: readonly Feature[];
+}
+
 /** The words stay still while the pictures scroll past, and the one in view is lit. */
-export function FeaturesScroll() {
+export function FeaturesScroll({
+  title = "The part of the job nobody likes, done for you",
+  features = ours,
+}: FeaturesScrollProps) {
   const pictures = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
 
@@ -105,9 +120,7 @@ export function FeaturesScroll() {
     <section className="bg-background px-5 py-20 text-foreground sm:px-8">
       <div className="mx-auto grid max-w-6xl gap-x-20 lg:grid-cols-[1fr_1.15fr]">
         <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:self-start">
-          <h2 className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl">
-            The part of the job nobody likes, done for you
-          </h2>
+          <h2 className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl">{title}</h2>
           <ul aria-hidden="true" className="mt-12 hidden space-y-8 lg:block">
             {features.map(({ name, text }, i) => (
               <li

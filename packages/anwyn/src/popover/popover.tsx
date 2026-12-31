@@ -1,5 +1,6 @@
 import { cloneElement, useRef, type KeyboardEvent, type ReactElement } from "react";
 import { both } from "../internal/both";
+import { useClickType } from "../internal/click-type";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { useMergedRefs } from "../internal/ref";
@@ -32,6 +33,7 @@ export function Popover({
   const button = useRef<HTMLElement>(null);
   const shell = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const click = useClickType();
   const setButton = useMergedRefs(theirs.ref, button);
   const setPanel = useMergedRefs(ref, panel);
   const pop = usePopover({ button, shell, panel }, { open, defaultOpen, onOpenChange, side, align, openOn, arrow });
@@ -53,9 +55,8 @@ export function Popover({
         "aria-haspopup": "dialog",
         "aria-expanded": pop.isOpen,
         "aria-controls": pop.isOpen ? id : undefined,
-        onClick: both(theirs.onClick, (event) => {
-          pop.press((event.nativeEvent as Partial<PointerEvent>).pointerType === "touch");
-        }),
+        onPointerDown: both(theirs.onPointerDown, click.onPointerDown),
+        onClick: both(theirs.onClick, (event) => pop.press(click.typeOf(event) === "touch")),
         onKeyDown: both(theirs.onKeyDown, onEscape),
         onPointerEnter: both(theirs.onPointerEnter, (event) => {
           if (event.pointerType !== "touch") pop.over();

@@ -4,7 +4,7 @@ import type { Theme } from "../internal/media";
 export type { Theme };
 
 /** What it's made of. */
-export type FrameColour = "graphite" | "silver" | "sand";
+export type FrameColor = "graphite" | "silver" | "sand";
 export type FrameSource = "picture" | "video" | "page";
 
 /** The words it says by itself. */
@@ -20,7 +20,7 @@ export interface FrameLabels {
 /** `className`, `style`, `ref` and all other props go to the root `<div>`. */
 interface SharedProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** Default "graphite". The browser's is "silver". */
-  colour?: FrameColour;
+  color?: FrameColor;
   /** Stands at an angle, and turns a little towards the mouse. "left" and "right" say which way it looks. Default false. */
   tilt?: boolean | "left" | "right";
   /** What's inside moves on as the page, or what the frame scrolls in, is scrolled. Not a page from another site. Default false. */

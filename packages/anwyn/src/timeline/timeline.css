@@ -1,17 +1,26 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-timeline) {
-  --anwyn-timeline-colour: #262421;
-  --anwyn-timeline-quiet: #6a665e;
-  --anwyn-timeline-line: rgb(38 36 33 / 0.18);
-  --anwyn-timeline-paper: #fbfaf6;
-  --anwyn-timeline-top: 6rem;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-timeline {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-timeline-colour: #eae7df;
-    --anwyn-timeline-quiet: #a19d94;
-    --anwyn-timeline-line: rgb(234 231 223 / 0.2);
-    --anwyn-timeline-paper: #1b1a17;
+@layer base {
+  :where(.anwyn-timeline) {
+    --anwyn-timeline-color: var(--anwyn-color, #171717);
+    --anwyn-timeline-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-timeline-line: rgb(23 23 23 / 0.18);
+    --anwyn-timeline-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-timeline-top: 6rem;
+
+    @variant anwyn-dark {
+      --anwyn-timeline-color: var(--anwyn-color, #ededed);
+      --anwyn-timeline-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-timeline-line: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-timeline-paper: var(--anwyn-paper, #171717);
+    }
   }
 }
 @layer base {
@@ -19,15 +28,26 @@
     position: relative;
     width: 100%;
     min-width: 0;
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
     text-align: start;
   }
 }
 
 .anwyn-timeline {
-  container-type: inline-size;
   /* A detail opening must not move what's above it. */
   overflow-anchor: none;
+}
+/* What measures itself asks a page for no width. These two words, a wide space apart, ask for it. */
+.anwyn-timeline::before {
+  content: ". .";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  word-spacing: 60rem;
+}
+.anwyn-timeline-in {
+  container-type: inline-size;
 }
 .anwyn-timeline :where(ol, li, p) {
   margin: 0;
@@ -86,7 +106,7 @@
   transition: color 260ms ease;
 }
 [data-current] > .anwyn-timeline-title {
-  color: var(--anwyn-timeline-colour);
+  color: var(--anwyn-timeline-color);
 }
 .anwyn-timeline-place {
   color: var(--anwyn-timeline-quiet);
@@ -105,7 +125,7 @@
 .anwyn-timeline-media > * {
   display: block;
   max-width: 100%;
-  border-radius: 0.75em;
+  border-radius: var(--anwyn-radius, 0.75em);
 }
 
 .anwyn-timeline-mark {
@@ -124,7 +144,7 @@
   position: absolute;
   inset: -1.5px;
   border-radius: 50%;
-  background: var(--anwyn-timeline-colour);
+  background: var(--anwyn-timeline-color);
   scale: 0;
   transition: scale 200ms ease;
 }
@@ -142,13 +162,13 @@
   background: var(--anwyn-timeline-line);
   pointer-events: none;
 }
-[data-headed] > .anwyn-timeline-line {
+[data-headed] > .anwyn-timeline-in > .anwyn-timeline-line {
   top: 2.75em;
 }
 .anwyn-timeline-line > span {
   display: block;
   height: 100%;
-  background: var(--anwyn-timeline-colour);
+  background: var(--anwyn-timeline-color);
   transform: scaleY(var(--anwyn-timeline-ink, 0));
   transform-origin: top;
 }
@@ -162,7 +182,7 @@
   border: 0;
   border-radius: 0.3em;
   background: none;
-  color: var(--anwyn-timeline-colour);
+  color: var(--anwyn-timeline-color);
   font: inherit;
   font-weight: 500;
   text-decoration: underline;
@@ -177,7 +197,7 @@
   text-decoration-color: currentColor;
 }
 .anwyn-timeline-more:focus-visible {
-  outline: 2px solid var(--anwyn-timeline-colour);
+  outline: 2px solid var(--anwyn-timeline-color);
   outline-offset: 3px;
 }
 @media (pointer: coarse) {
@@ -189,7 +209,7 @@
 .anwyn-timeline-fold {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: grid-template-rows 270ms cubic-bezier(0.4, 0, 0.1, 1);
 }
 .anwyn-timeline-fold > div {
   min-height: 0;
@@ -208,12 +228,12 @@
   .anwyn-timeline-list {
     --gutter: 3em;
   }
-  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-list > .anwyn-timeline-group {
     display: grid;
     grid-template-columns: 5em minmax(0, 1fr);
     align-items: start;
   }
-  [data-dated] > .anwyn-timeline-list > .anwyn-timeline-group > ol {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-list > .anwyn-timeline-group > ol {
     grid-column: 2;
   }
   .anwyn-timeline-year {
@@ -228,7 +248,7 @@
   .anwyn-timeline-line {
     inset-inline-start: calc(1.5em - 0.75px);
   }
-  [data-dated] > .anwyn-timeline-line {
+  [data-dated] > .anwyn-timeline-in > .anwyn-timeline-line {
     top: 0.75em;
     inset-inline-start: calc(6.5em - 0.75px);
   }
@@ -317,7 +337,7 @@
     scale: 1;
   }
   .anwyn-timeline-title {
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
   }
   .anwyn-timeline-fold {
     grid-template-rows: 1fr;
@@ -334,7 +354,7 @@
     scale: 1;
   }
   .anwyn-timeline-title {
-    color: var(--anwyn-timeline-colour);
+    color: var(--anwyn-timeline-color);
   }
   .anwyn-timeline-year {
     position: static;

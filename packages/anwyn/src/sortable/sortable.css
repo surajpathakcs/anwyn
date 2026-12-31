@@ -1,20 +1,22 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-sortable) {
-  --anwyn-sortable-gap: 0.5rem;
-  --anwyn-sortable-radius: 1.1rem;
-  --anwyn-sortable-card: #ffffff;
-  --anwyn-sortable-ink: #1f1e1b;
-  --anwyn-sortable-quiet: #7d786f;
-  --anwyn-sortable-edge: rgb(31 30 27 / 0.09);
-  --anwyn-sortable-shade: rgb(40 32 20 / 0.24);
+@layer base {
+  :where(.anwyn-sortable) {
+    --anwyn-sortable-gap: 0.5rem;
+    --anwyn-sortable-radius: calc(var(--anwyn-radius, 0.55rem) * 2);
+    --anwyn-sortable-card: var(--anwyn-paper, #ffffff);
+    --anwyn-sortable-ink: var(--anwyn-color, #1e1e1e);
+    --anwyn-sortable-quiet: #737373;
+    --anwyn-sortable-edge: var(--anwyn-edge, rgb(31 30 27 / 0.09));
+    --anwyn-sortable-shade: rgb(40 32 20 / 0.24);
 
-  @variant anwyn-dark {
-    --anwyn-sortable-card: #1d1d1b;
-    --anwyn-sortable-ink: #ecebe8;
-    --anwyn-sortable-quiet: #98948b;
-    --anwyn-sortable-edge: rgb(255 255 255 / 0.1);
-    --anwyn-sortable-shade: rgb(0 0 0 / 0.7);
+    @variant anwyn-dark {
+      --anwyn-sortable-card: var(--anwyn-paper, #1e1e1e);
+      --anwyn-sortable-ink: var(--anwyn-color, #ededed);
+      --anwyn-sortable-quiet: #949494;
+      --anwyn-sortable-edge: var(--anwyn-edge, rgb(255 255 255 / 0.1));
+      --anwyn-sortable-shade: rgb(0 0 0 / 0.7);
+    }
   }
 }
 
@@ -143,7 +145,7 @@
   border-radius: 100vmax;
   background: var(--anwyn-sortable-ink);
   color: var(--anwyn-sortable-card);
-  font-size: 0.9375rem;
+  font-size: calc(var(--anwyn-size, 1rem) * 0.9375);
   white-space: nowrap;
   box-shadow: 0 1rem 2rem -0.8rem var(--anwyn-sortable-shade);
   pointer-events: auto;

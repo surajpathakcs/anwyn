@@ -4,32 +4,34 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-edge) {
-  /* Low sun on brass. */
-  --anwyn-edge-light: #c8781a;
-  /* On a light page a spark can't be lighter than the page: it's more of its colour instead. */
-  --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #ff9500 75%);
-  --anwyn-edge-glow: 0.6;
-  @variant anwyn-dark {
-    --anwyn-edge-light: #f0b063;
-    --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #fff 82%);
-    --anwyn-edge-glow: 0.62;
+@layer base {
+  :where(.anwyn-edge) {
+    /* Low sun on brass. */
+    --anwyn-edge-light: #c8781a;
+    /* On a light page a spark can't be lighter than the page: it's more of its colour instead. */
+    --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #ff9500 75%);
+    --anwyn-edge-glow: 0.6;
+    @variant anwyn-dark {
+      --anwyn-edge-light: #f0b063;
+      --anwyn-edge-hot: color-mix(in srgb, var(--anwyn-edge-light), #fff 82%);
+      --anwyn-edge-glow: 0.62;
+    }
   }
-}
-:where(.anwyn-edge[data-anwyn-kind="ember"]) {
-  --anwyn-edge-light: #d1431a;
-  --anwyn-edge-hot: #ff7a1a;
-  @variant anwyn-dark {
-    --anwyn-edge-light: #e2511f;
-    --anwyn-edge-hot: #ffd08a;
+  :where(.anwyn-edge[data-anwyn-kind="ember"]) {
+    --anwyn-edge-light: #d1431a;
+    --anwyn-edge-hot: #ff7a1a;
+    @variant anwyn-dark {
+      --anwyn-edge-light: #e2511f;
+      --anwyn-edge-hot: #ffd08a;
+    }
   }
-}
-:where(.anwyn-edge[data-anwyn-kind="tide"]) {
-  --anwyn-edge-light: #2f8f93;
-  --anwyn-edge-hot: #0fb3b0;
-  @variant anwyn-dark {
-    --anwyn-edge-light: #58b3b0;
-    --anwyn-edge-hot: #dcfbf2;
+  :where(.anwyn-edge[data-anwyn-kind="tide"]) {
+    --anwyn-edge-light: #2f8f93;
+    --anwyn-edge-hot: #0fb3b0;
+    @variant anwyn-dark {
+      --anwyn-edge-light: #58b3b0;
+      --anwyn-edge-hot: #dcfbf2;
+    }
   }
 }
 

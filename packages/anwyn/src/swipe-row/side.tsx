@@ -22,7 +22,7 @@ export function Actions({ ref, side, id, actions, open, onChoose }: ActionsProps
           key={action.id}
           type="button"
           className="anwyn-swipe-action"
-          data-colour={action.colour ?? "neutral"}
+          data-colour={action.color ?? "neutral"}
           data-outer={i === outer ? "" : undefined}
           onClick={() => onChoose(action)}
         >

@@ -11,11 +11,11 @@
   margin: 0;
   padding: 0.25rem;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: var(--anwyn-radius, 0.75rem);
   overflow: visible;
   background: var(--anwyn-editor-paper);
-  color: var(--anwyn-editor-colour);
-  font-size: 0.875rem;
+  color: var(--anwyn-editor-color);
+  font-size: calc(var(--anwyn-size, 1rem) * 0.875);
   line-height: 1.4;
   box-shadow:
     0 0 0 1px var(--anwyn-editor-edge),
@@ -57,7 +57,7 @@
   color: inherit;
   /* Any smaller, and iPhones zoom in on the field. */
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--anwyn-size, 1rem);
 }
 .anwyn-editor-link > input::placeholder {
   color: var(--anwyn-editor-quiet);
@@ -81,7 +81,7 @@
   outline: none;
 }
 .anwyn-editor-link > :is(a, button, input):focus-visible {
-  box-shadow: 0 0 0 2px var(--anwyn-editor-colour);
+  box-shadow: 0 0 0 2px var(--anwyn-editor-color);
 }
 .anwyn-editor-link > input[aria-invalid] {
   box-shadow: 0 0 0 2px var(--anwyn-editor-error);

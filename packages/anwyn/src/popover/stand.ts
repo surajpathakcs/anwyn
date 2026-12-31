@@ -52,7 +52,7 @@ export function stand({ button, shell, panel, options, onAway }: Stand): () => v
     shell.dataset.anwynSide = spot.side;
     shell.toggleAttribute("data-anwyn-scrolls", height > room);
     // The arrow is cut from the same paper, whatever a className has made of that.
-    if (arrow) shell.style.setProperty("--anwyn-popover-arrow-colour", getComputedStyle(panel).backgroundColor);
+    if (arrow) shell.style.setProperty("--anwyn-popover-arrow-color", getComputedStyle(panel).backgroundColor);
   };
 
   return followAnchor({ anchor: button, panel, lay, onAway });

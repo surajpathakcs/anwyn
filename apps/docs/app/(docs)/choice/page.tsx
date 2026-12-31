@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: piece.name, description: piece.blurb 
 export default function Page() {
   return (
     <DocPage>
-      <DocHeader name="Switch, checkbox, cards">
+      <DocHeader name="Switch and Checkbox">
         Three ways to choose, over the browser&apos;s own inputs. Drag a switch half way and change your mind.
       </DocHeader>
 
@@ -30,7 +30,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Checkbox, RadioCards, Switch } from "anwyn/choice";
-import "anwyn/choice.css";
 
 <Switch label="Porch light" defaultChecked />
 <Checkbox label="Head torch" name="torch" />
@@ -76,10 +75,10 @@ import "anwyn/choice.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-choice-colour", light: "#262421", dark: "#eae7df", children: "Words and what is on." },
-          { name: "--anwyn-choice-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The tick and the thumb." },
-          { name: "--anwyn-choice-quiet", light: "#6a665e", dark: "#a19d94", children: "Hints." },
-          { name: "--anwyn-choice-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "What is off." },
+          { name: "--anwyn-choice-color", light: "#171717", dark: "#ededed", children: "Words and what is on." },
+          { name: "--anwyn-choice-ink", light: "#ffffff", dark: "#171717", children: "The tick and the thumb." },
+          { name: "--anwyn-choice-quiet", light: "#666666", dark: "#a1a1a1", children: "Hints." },
+          { name: "--anwyn-choice-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "What is off." },
           { name: "--anwyn-choice-error", light: "#a8452f", dark: "#e08a72", children: "An invalid field." },
           { name: "--anwyn-choice-radius", light: "1em", dark: "1em", children: "The cards' corners." },
         ]}

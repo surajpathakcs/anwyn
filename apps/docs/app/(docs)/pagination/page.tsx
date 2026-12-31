@@ -35,17 +35,16 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Pagination } from "anwyn/pagination";
-import "anwyn/pagination.css";
 
 <Pagination label="Guests" pages={40} onPageChange={(page) => load(page)} />`}</Code>
 
       <h3 className={h3}>Real links</h3>
       <p className={p}>
-        <C>hrefFor</C> makes every page a link, for search engines and for opening one in a new tab. Give your
-        router&apos;s <C>Link</C> as <C>as</C>. Without a router, a plain press calls <C>onPageChange</C> if there is
+        <C>hrefOf</C> makes every page a link, for search engines and for opening one in a new tab. Hand your
+        router&apos;s own link to <C>render</C>. Without a router, a plain press calls <C>onPageChange</C> if there is
         one, and otherwise the browser goes there.
       </p>
-      <Code>{`<Pagination as={Link} page={page} pages={40} hrefFor={(page) => \`/guests?page=\${page}\`} />`}</Code>
+      <Code>{`<Pagination render={<Link href="/" />} page={page} pages={40} hrefOf={(page) => \`/guests?page=\${page}\`} />`}</Code>
 
       <h3 className={h3}>Beside something else</h3>
       <p className={p}>
@@ -83,12 +82,24 @@ import "anwyn/pagination.css";
             children: "Called with the page asked for. Give back a promise to show that it's loading.",
           },
           {
-            name: "hrefFor",
+            name: "hrefOf",
             type: "(page) => string",
             optional: true,
             children: "Makes every page a real link to this address.",
           },
-          { name: "as", type: "ElementType", default: '"a"', children: "What to render links with, such as Link." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "around", type: "number", default: "1", children: "Pages on each side of the current one." },
           {
             name: "compact",
@@ -112,17 +123,17 @@ import "anwyn/pagination.css";
       <VarsTable
         rows={[
           {
-            name: "--anwyn-pages-colour",
-            light: "#262421",
-            dark: "#eae7df",
+            name: "--anwyn-pages-color",
+            light: "#171717",
+            dark: "#ededed",
             children: "The mark, the arrows, and whatever is pointed at.",
           },
-          { name: "--anwyn-pages-ink", light: "#fbfaf6", dark: "#1b1a17", children: "The number on the mark." },
-          { name: "--anwyn-pages-quiet", light: "#6a665e", dark: "#a19d94", children: "The other numbers." },
+          { name: "--anwyn-pages-ink", light: "#ffffff", dark: "#171717", children: "The number on the mark." },
+          { name: "--anwyn-pages-quiet", light: "#666666", dark: "#a1a1a1", children: "The other numbers." },
           {
             name: "--anwyn-pages-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "Behind a number that's pointed at, and a field.",
           },
           { name: "--anwyn-pages-radius", light: "0.72em", dark: "0.72em", children: "The corners of a cell." },

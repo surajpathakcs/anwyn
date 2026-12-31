@@ -44,7 +44,7 @@ export interface ColorPickerProps extends Omit<ComponentPropsWithRef<"div">, "ch
   /** Called with the colour whenever it changes, also while it's being dragged or typed. */
   onValueChange?: (value: string) => void;
   /** Called with the colour once it's let go, or once the typing is done. */
-  onValueCommitted?: (value: string) => void;
+  onValueCommit?: (value: string) => void;
   /** Adds a rail for opacity. Without it, every colour is solid. Default false. */
   alpha?: boolean;
   /** Ready colours, chosen with one press. */

@@ -2,24 +2,33 @@
 @import "./bell.css";
 @import "./row.css";
 
-:where(.anwyn-notifications, .anwyn-bell) {
-  --anwyn-notifications-colour: #262421;
-  --anwyn-notifications-muted: #66625a;
-  --anwyn-notifications-paper: #fdfcfa;
-  --anwyn-notifications-rule: #2624211c;
-  --anwyn-notifications-accent: #3f6b4f;
-  --anwyn-notifications-accent-ink: #fbfaf6;
-  --anwyn-notifications-danger: #a8452f;
-  --anwyn-notifications-height: 30em;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-notifications {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-notifications-colour: #eae7df;
-    --anwyn-notifications-muted: #a19d94;
-    --anwyn-notifications-paper: #2a2926;
-    --anwyn-notifications-rule: #eae7df1f;
-    --anwyn-notifications-accent: #8fbf9c;
-    --anwyn-notifications-accent-ink: #1b1a17;
-    --anwyn-notifications-danger: #e08a72;
+@layer base {
+  :where(.anwyn-notifications, .anwyn-bell) {
+    --anwyn-notifications-color: var(--anwyn-color, #171717);
+    --anwyn-notifications-muted: var(--anwyn-quiet, #666666);
+    --anwyn-notifications-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-notifications-rule: #2624211c;
+    --anwyn-notifications-accent: #3f6b4f;
+    --anwyn-notifications-accent-ink: #ffffff;
+    --anwyn-notifications-danger: var(--anwyn-error, #a8452f);
+    --anwyn-notifications-height: 30em;
+
+    @variant anwyn-dark {
+      --anwyn-notifications-color: var(--anwyn-color, #ededed);
+      --anwyn-notifications-muted: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-notifications-paper: var(--anwyn-paper, #262626);
+      --anwyn-notifications-rule: #eae7df1f;
+      --anwyn-notifications-accent: #8fbf9c;
+      --anwyn-notifications-accent-ink: #171717;
+      --anwyn-notifications-danger: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -28,7 +37,7 @@
     flex-direction: column;
     max-height: var(--anwyn-notifications-height);
     background: var(--anwyn-notifications-paper);
-    color: var(--anwyn-notifications-colour);
+    color: var(--anwyn-notifications-color);
     line-height: 1.45;
     text-align: start;
   }
@@ -42,7 +51,7 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--anwyn-notifications-colour);
+    color: var(--anwyn-notifications-color);
     cursor: pointer;
   }
 }

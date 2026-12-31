@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { srOnly } from "../internal/sr-only";
 import { monthGrid, partsOf, type Day, type Month } from "../internal/days";
-import { bandOf, canPress, inBounds, isTaken, stretchOf, type DateRange, type Rules } from "./range";
+import { bandOf, canStart, inBounds, isTaken, pick, stretchOf, type DateRange, type Rules } from "./range";
 import type { Tongue } from "./use-context";
 
 interface MonthProps {
@@ -79,10 +79,11 @@ export function MonthPane(props: MonthProps): ReactElement {
               if (!day) return <div key={i} role="gridcell" />;
               const note = noteOf?.(day);
               const noteId = note === null || note === undefined ? undefined : `${id}-${day}`;
-              const taken = isTaken(day, rules);
               const end = day === chosen.from || day === chosen.to;
               const within = band !== null && day >= band.from && day <= band.to;
-              const off = !canPress(isRange ? chosen : null, day, rules);
+              const off = isRange ? !pick(chosen, day, rules) : !canStart(day, rules);
+              // The day somebody else arrives can still be the one you leave on.
+              const taken = off && isTaken(day, rules);
               return (
                 <div key={day} role="gridcell" aria-selected={end || (isRange && chosen.to !== "" && within)}>
                   <button

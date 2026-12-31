@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser, Page } from "playwright-core";
-import { launch, mount, openHarness, watchErrors } from "./helpers";
+import { eventually, launch, mount, openHarness, pause, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("tooltip in a real browser", () => {
@@ -28,7 +28,7 @@ describe("tooltip in a real browser", () => {
     const { page, errors } = await open();
     const tip = page.locator(".anwyn-tooltip:popover-open");
     const centred = async (name: string): Promise<void> => {
-      await page.waitForTimeout(400);
+      await pause(page, 400);
       const button = await page.getByRole("button", { name, exact: true }).boundingBox();
       const pill = await tip.boundingBox();
       assert.ok(button && pill && pill.y + pill.height <= button.y - 7);
@@ -41,8 +41,7 @@ describe("tooltip in a real browser", () => {
     await page.getByRole("button", { name: "I", exact: true }).hover();
     await centred("I");
     await page.mouse.move(5, 5);
-    await page.waitForTimeout(400);
-    assert.equal(await tip.count(), 0);
+    await eventually(async () => (await tip.count()) === 0, "it's gone");
     assert.deepEqual(errors(), []);
     await page.close();
   });

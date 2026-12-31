@@ -17,8 +17,8 @@ export function Sold() {
         data={nights}
         x="month"
         series={[
-          { id: "before", name: "Last year", colour: "light-dark(#cbc7bc, #4a4741)" },
-          { id: "now", name: "This year", colour: "light-dark(#3f6b4f, #8fbf9c)" },
+          { id: "before", name: "Last year", color: "light-dark(#cbc7bc, #4a4741)" },
+          { id: "now", name: "This year", color: "light-dark(#3f6b4f, #8fbf9c)" },
         ]}
         locale="en-GB"
       />

@@ -1,20 +1,29 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-signature) {
-  --anwyn-signature-colour: #262421;
-  --anwyn-signature-quiet: #6a665e;
-  --anwyn-signature-bed: rgb(38 36 33 / 0.065);
-  --anwyn-signature-edge: rgb(38 36 33 / 0.16);
-  --anwyn-signature-error: #a8452f;
-  --anwyn-signature-radius: 0.875em;
-  --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
+/* Its words start at the start, even on a page that centres everything. */
+@layer base {
+  .anwyn-signature {
+    text-align: start;
+  }
+}
 
-  @variant anwyn-dark {
-    --anwyn-signature-colour: #eae7df;
-    --anwyn-signature-quiet: #a19d94;
-    --anwyn-signature-bed: rgb(234 231 223 / 0.09);
-    --anwyn-signature-edge: rgb(234 231 223 / 0.2);
-    --anwyn-signature-error: #e08a72;
+@layer base {
+  :where(.anwyn-signature) {
+    --anwyn-signature-color: var(--anwyn-color, #171717);
+    --anwyn-signature-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-signature-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-signature-edge: var(--anwyn-edge, rgb(23 23 23 / 0.16));
+    --anwyn-signature-error: var(--anwyn-error, #a8452f);
+    --anwyn-signature-radius: var(--anwyn-radius, 0.875em);
+    --anwyn-signature-font: "Segoe Script", "Bradley Hand", cursive;
+
+    @variant anwyn-dark {
+      --anwyn-signature-color: var(--anwyn-color, #ededed);
+      --anwyn-signature-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-signature-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-signature-edge: var(--anwyn-edge, rgb(255 255 255 / 0.2));
+      --anwyn-signature-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -22,9 +31,9 @@
     position: relative;
     min-width: 0;
     /* Any smaller, and iPhones zoom in on the typed field. */
-    font-size: 1rem;
+    font-size: var(--anwyn-size, 1rem);
     line-height: 1.4;
-    color: var(--anwyn-signature-colour);
+    color: var(--anwyn-signature-color);
   }
 }
 .anwyn-signature[data-anwyn-disabled] {
@@ -182,7 +191,7 @@
 }
 .anwyn-signature-tool:hover,
 .anwyn-signature-swap:hover {
-  color: var(--anwyn-signature-colour);
+  color: var(--anwyn-signature-color);
 }
 .anwyn-signature-tool[aria-disabled="true"] {
   opacity: 0.35;

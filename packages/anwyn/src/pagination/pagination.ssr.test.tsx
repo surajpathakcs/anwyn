@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { Pagination } from "./index";
 
 it("Pagination on the server has its links, and says where it is", () => {
-  const draw = (): string => renderToString(<Pagination pages={40} defaultPage={7} hrefFor={(n) => `?page=${n}`} />);
+  const draw = (): string => renderToString(<Pagination pages={40} defaultPage={7} hrefOf={(n) => `?page=${n}`} />);
   const html = draw();
   assert.match(html, /<nav[^>]*aria-label="Pagination"/);
   assert.match(html, /data-anwyn-theme="auto"/);

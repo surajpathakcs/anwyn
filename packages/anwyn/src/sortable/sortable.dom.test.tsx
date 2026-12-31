@@ -16,7 +16,7 @@ function List({ seen }: { seen?: string[][] }) {
       items={items}
       keyOf={String}
       nameOf={String}
-      onChange={(next) => {
+      onItemsChange={(next) => {
         seen?.push(next);
         setItems(next);
       }}
@@ -103,7 +103,7 @@ describe("Sortable", () => {
         <Sortable
           label="Places"
           items={items}
-          onChange={setItems}
+          onItemsChange={setItems}
           keyOf={(name) => name}
           nameOf={(name) => name}
           removable

@@ -19,7 +19,7 @@ import { MonthPane } from "./month";
 import { pressRing } from "./press-ring";
 import type { DateRange, Rules } from "./range";
 import type { CalendarProps } from "./types";
-import { useSwipe } from "./use-swipe";
+import { usePress } from "./use-press";
 import type { Tongue } from "./use-context";
 
 export interface BoardProps {
@@ -29,6 +29,12 @@ export interface BoardProps {
   rules: Rules;
   chosen: DateRange;
   isRange: boolean;
+  /** Six weeks tall whatever the month, for a calendar that opens beside its field. */
+  steady?: boolean;
+  /** Said over a range: which day to choose and what limits it, or why the day just pressed can't be had. */
+  ask?: { text: string; hint: string; refusal: string };
+  /** Empties the range. */
+  onClear?: () => void;
   today: Day;
   defaultMonth: Month | undefined;
   noteOf: ((day: Day) => ReactNode) | undefined;
@@ -68,7 +74,8 @@ const realMonth = (month: string | undefined): Month => (month && isDay(`${month
 
 /** The calendar itself: a heading, the weekdays and the month, sliding the way you go. */
 export function Board(props: BoardProps): ReactElement {
-  const { root, tongue, rules, chosen, isRange, today, defaultMonth, noteOf, onPick } = props;
+  const { root, tongue, rules, chosen, isRange, ask, steady = false } = props;
+  const { today, defaultMonth, noteOf, onPick, onClear } = props;
   const { words, weekStart, labels } = tongue;
   const { min, max } = rules;
   const id = useDomId("anwyn-date");
@@ -115,7 +122,11 @@ export function Board(props: BoardProps): ReactElement {
     show(to);
     return true;
   };
-  const swipe = useSwipe(view, go);
+  const press = (day: Day): void => {
+    setFocused(day);
+    onPick(day);
+  };
+  const presses = usePress(view, { go, choose: press });
 
   useIsoLayoutEffect(() => {
     const want = wantsFocus.current;
@@ -209,7 +220,7 @@ export function Board(props: BoardProps): ReactElement {
         ? String(year)
         : `${decade} – ${decade + 11}`;
   const names = mode === "days" ? [labels.previous, labels.next] : [labels.earlier, labels.later];
-  const weeks = month ? monthGrid(month, weekStart).length : 5;
+  const weeks = month && !steady ? monthGrid(month, weekStart).length : steady ? 6 : 5;
 
   const { className, theme, attributes } = split(root);
 
@@ -227,6 +238,26 @@ export function Board(props: BoardProps): ReactElement {
         if (!event.defaultPrevented) onKeyDown(event);
       }}
     >
+      {ask ? (
+        <div className="anwyn-date-ask">
+          <p aria-live="polite" data-anwyn-refused={ask.refusal ? "" : undefined}>
+            {ask.refusal || ask.text}
+            {ask.hint && !ask.refusal ? <span>{ask.hint}</span> : null}
+          </p>
+          <button
+            type="button"
+            className="anwyn-date-clear"
+            aria-disabled={home ? undefined : true}
+            onClick={() => {
+              if (!home) return;
+              wantsFocus.current = "day";
+              onClear?.();
+            }}
+          >
+            {labels.clear}
+          </button>
+        </div>
+      ) : null}
       <div className="anwyn-date-head">
         <button
           type="button"
@@ -264,7 +295,7 @@ export function Board(props: BoardProps): ReactElement {
             ))}
           </div>
           <div
-            {...swipe}
+            {...presses}
             ref={view}
             className="anwyn-date-view"
             style={{ "--anwyn-date-weeks": weeks } as CSSProperties}
@@ -289,10 +320,7 @@ export function Board(props: BoardProps): ReactElement {
                       roving={rovingDay}
                       noteOf={noteOf}
                       onPoint={setPointed}
-                      onPress={(day) => {
-                        setFocused(day);
-                        onPick(day);
-                      }}
+                      onPress={press}
                     />
                   );
                 })

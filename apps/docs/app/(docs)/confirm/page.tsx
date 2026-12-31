@@ -37,7 +37,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { confirm, Confirmer } from "anwyn/confirm";
-import "anwyn/confirm.css";
 
 // Once, near the root.
 <Confirmer />;
@@ -84,17 +83,17 @@ if (await confirm({ title: "Delete the loft?", action: "Delete", danger: true })
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-confirm-paper", light: "#fdfcfa", dark: "#222220", children: "What it is written on." },
-          { name: "--anwyn-confirm-ink", light: "#1f1e1b", dark: "#ecebe8", children: "Words, and yes." },
-          { name: "--anwyn-confirm-quiet", light: "#67635b", dark: "#a19e96", children: "What will happen." },
+          { name: "--anwyn-confirm-paper", light: "#ffffff", dark: "#222222", children: "What it is written on." },
+          { name: "--anwyn-confirm-ink", light: "#1e1e1e", dark: "#ededed", children: "Words, and yes." },
+          { name: "--anwyn-confirm-quiet", light: "#666666", dark: "#a1a1a1", children: "What will happen." },
           {
             name: "--anwyn-confirm-bed",
-            light: "#1f1e1b at 6.5%",
-            dark: "#ecebe8 at 9%",
+            light: "#1e1e1e at 6.5%",
+            dark: "#ededed at 9%",
             children: "No, and the field.",
           },
           { name: "--anwyn-confirm-danger", light: "#a8452f", dark: "#e08a72", children: "Yes, when dangerous." },
-          { name: "--anwyn-confirm-on-danger", light: "#fff", dark: "#1f1e1b", children: "Words on it." },
+          { name: "--anwyn-confirm-on-danger", light: "#fff", dark: "#1e1e1e", children: "Words on it." },
           { name: "--anwyn-confirm-shade", light: "#181612 at 42%", dark: "#000 at 60%", children: "Behind it." },
           { name: "--anwyn-confirm-width", light: "24rem", dark: "24rem", children: "How wide." },
           { name: "--anwyn-confirm-radius", light: "1.5rem", dark: "1.5rem", children: "Corners." },

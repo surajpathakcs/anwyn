@@ -15,7 +15,7 @@ function Opener({ onClick, children }: { onClick: () => void; children: ReactNod
     <button
       type="button"
       onClick={onClick}
-      className="h-12 cursor-pointer rounded-full bg-[#fdfcfa] px-6 font-medium text-[#1f1e1b] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+      className="h-12 cursor-pointer rounded-full bg-[#ffffff] px-6 font-medium text-[#1e1e1e] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
     >
       {children}
     </button>
@@ -65,7 +65,7 @@ export function DialogDemo() {
   const close = () => setOpen(null);
 
   return (
-    <div className="relative mt-12 grid h-[30rem] content-end overflow-hidden rounded-3xl p-6 sm:p-9 lg:-mx-24">
+    <div className="relative mt-12 grid h-[30rem] content-end overflow-hidden rounded-3xl p-6 sm:p-9">
       <Image
         src="/samples/p1018.jpg"
         alt="A green ridge above a wide, empty valley"

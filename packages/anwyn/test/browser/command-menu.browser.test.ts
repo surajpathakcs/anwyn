@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { Browser } from "playwright-core";
-import { framesDuring, launch, mount, openHarness, watchErrors } from "./helpers";
+import { framesDuring, launch, mount, openHarness, untilAsleep, watchErrors } from "./helpers";
 import { startServer } from "./server";
 
 describe("command menu in a real browser", () => {
@@ -37,7 +37,7 @@ describe("command menu in a real browser", () => {
     await page.keyboard.type("place 7");
     await page.waitForFunction(() => document.querySelectorAll('[role="option"]').length === 3);
     assert.equal(await page.locator('[aria-selected="true"]').textContent(), "Place 7"); // before 17 and 27
-    await page.waitForTimeout(400);
+    await untilAsleep(page);
     assert.equal(await framesDuring(page, 300), 0);
     await page.keyboard.press("Enter");
     await page.waitForFunction(() => !document.querySelector("dialog"));

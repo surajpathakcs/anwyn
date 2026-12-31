@@ -4,6 +4,7 @@ import { createRef, type ReactElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { assertClean, frames, intersect, resetStubs, setMedia } from "../../test/stubs";
 import {
+  Button,
   ExpandButton,
   GlassButton,
   HoldButton,
@@ -11,6 +12,7 @@ import {
   LiquidButton,
   MagneticButton,
   MorphButton,
+  PourButton,
   RollButton,
   SlideButton,
 } from "./index";
@@ -22,10 +24,11 @@ describe("the animated buttons", () => {
   beforeEach(resetStubs);
   afterEach(cleanup);
 
-  it("roll, liquid, glass and expand keep one plain name, as buttons and as links", () => {
+  it("roll, liquid, pour, glass and expand keep one plain name, as buttons and as links", () => {
     for (const [Piece, props] of [
       [RollButton, {}],
       [LiquidButton, {}],
+      [PourButton, {}],
       [GlassButton, {}],
       [ExpandButton, { icon: <svg /> }],
     ] as const) {
@@ -92,7 +95,7 @@ describe("the animated buttons", () => {
   it("hold confirms after the time, and not a moment before", async () => {
     let confirmed = 0;
     render(
-      <HoldButton hold={120} onConfirm={() => confirmed++}>
+      <HoldButton hold={400} onConfirm={() => confirmed++}>
         Delete
       </HoldButton>,
     );
@@ -105,12 +108,13 @@ describe("the animated buttons", () => {
     await wait(40);
     fireEvent.pointerUp(button());
     fireEvent.click(button(), { detail: 1 });
-    await wait(120);
+    await wait(450);
     assert.equal(confirmed, 0);
     assert.ok(button().hasAttribute("data-anwyn-nudging")); // let go too soon: it says to keep holding
     fireEvent.keyDown(button(), { key: " " });
     fireEvent.keyDown(button(), { key: " ", repeat: true });
-    await wait(160);
+    // Looked at as it happens: on a busy machine a set wait can end too soon, or after "done" has gone again.
+    for (let i = 0; i < 200 && button().dataset.anwynState !== "done"; i++) await wait(10);
     fireEvent.keyUp(button(), { key: " " });
     assert.equal(confirmed, 1);
     assert.equal(button().dataset.anwynState, "done");
@@ -191,5 +195,34 @@ describe("the animated buttons", () => {
     assert.equal(at(), "0.0000");
     fireEvent.click(button(), { detail: 0 });
     assert.equal(confirmed, 2);
+  });
+
+  it("roll and liquid can be a finished link", () => {
+    for (const Piece of [RollButton, LiquidButton]) {
+      render(<Piece render={<a href="#tour" />}>Take the tour</Piece>);
+      assert.equal(screen.getByRole("link").getAttribute("href"), "#tour");
+      cleanup();
+    }
+  });
+
+  it("tell TypeScript what a finished link's onClick is given", () => {
+    const heard: string[] = [];
+    const link = <a href="#tour" />;
+    render(
+      <>
+        <Button render={<a href="#tour" />} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          One
+        </Button>
+        <LiquidButton render={<a href="#tour" />} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          Two
+        </LiquidButton>
+        <PourButton render={link} onClick={(event) => heard.push(event.currentTarget.hash)}>
+          Three
+        </PourButton>
+        <MagneticButton onClick={(event) => heard.push(event.currentTarget.type)}>Four</MagneticButton>
+      </>,
+    );
+    for (const el of [...screen.getAllByRole("link"), button()]) fireEvent.click(el);
+    assert.deepEqual(heard, ["#tour", "#tour", "#tour", "button"]);
   });
 });

@@ -64,7 +64,7 @@ export function TableDemo(): ReactElement {
       actions={(chosen, clear) => (
         <button
           type="button"
-          className="min-h-11 rounded-full border border-rule px-4"
+          className="min-h-11 rounded-full border border-edge px-4"
           onClick={() => {
             const names = new Set(chosen.map((b) => b.guest));
             setRows(rows.map((b) => (names.has(b.guest) ? { ...b, paid: true } : b)));

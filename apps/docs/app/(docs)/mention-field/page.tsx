@@ -40,7 +40,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { MentionField } from "anwyn/mention-field";
-import "anwyn/mention-field.css";
 
 const people = [
   { id: "hana", name: "Hana Sato", detail: "Room 3" },
@@ -136,12 +135,12 @@ const people = [
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-mention-colour", light: "#262421", dark: "#eae7df", children: "Words and outline." },
-          { name: "--anwyn-mention-quiet", light: "#6a665e", dark: "#a19d94", children: "Label, details and hint." },
-          { name: "--anwyn-mention-bed", light: "#262421 at 6.5%", dark: "#eae7df at 9%", children: "The field." },
-          { name: "--anwyn-mention-fill", light: "#262421 at 12%", dark: "#eae7df at 17%", children: "The names." },
-          { name: "--anwyn-mention-edge", light: "#262421 at 16%", dark: "#eae7df at 20%", children: "The hairline." },
-          { name: "--anwyn-mention-paper", light: "#fbfaf6", dark: "#262421", children: "The list." },
+          { name: "--anwyn-mention-color", light: "#171717", dark: "#ededed", children: "Words and outline." },
+          { name: "--anwyn-mention-quiet", light: "#666666", dark: "#a1a1a1", children: "Label, details and hint." },
+          { name: "--anwyn-mention-bed", light: "#171717 at 6.5%", dark: "#ededed at 9%", children: "The field." },
+          { name: "--anwyn-mention-fill", light: "#171717 at 12%", dark: "#ededed at 17%", children: "The names." },
+          { name: "--anwyn-mention-edge", light: "#171717 at 16%", dark: "#ededed at 20%", children: "The hairline." },
+          { name: "--anwyn-mention-paper", light: "#ffffff", dark: "#171717", children: "The list." },
           { name: "--anwyn-mention-error", light: "#a8452f", dark: "#e08a72", children: "Errors." },
           { name: "--anwyn-mention-radius", light: "0.875em", dark: "0.875em", children: "Field and list." },
         ]}

@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Activity } from "anwyn/activity";
-import "anwyn/activity.css";
 
 <Activity
   label="Walks in 2026"
@@ -76,13 +75,13 @@ import "anwyn/activity.css";
       <p className={p}>Everything is in em, so the font size scales it.</p>
       <VarsTable
         rows={[
-          { name: "--anwyn-activity-colour", light: "#262421", dark: "#eae7df", children: "Words, ring and label." },
-          { name: "--anwyn-activity-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on the label." },
-          { name: "--anwyn-activity-quiet", light: "#6a665e", dark: "#a19d94", children: "Names and summary." },
+          { name: "--anwyn-activity-color", light: "#171717", dark: "#ededed", children: "Words, ring and label." },
+          { name: "--anwyn-activity-ink", light: "#ffffff", dark: "#171717", children: "Words on the label." },
+          { name: "--anwyn-activity-quiet", light: "#666666", dark: "#a1a1a1", children: "Names and summary." },
           {
             name: "--anwyn-activity-bed",
-            light: "#262421 at 6.5%",
-            dark: "#eae7df at 9%",
+            light: "#171717 at 6.5%",
+            dark: "#ededed at 9%",
             children: "An empty day.",
           },
           { name: "--anwyn-activity-shade-1", light: "#cfd8c8", dark: "#2b3a2f", children: "The first shade." },

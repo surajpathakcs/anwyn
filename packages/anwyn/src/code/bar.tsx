@@ -3,7 +3,7 @@ import { moveTo } from "../internal/tab-keys";
 import { useMark } from "../internal/tab-mark";
 import { useEdges } from "../internal/use-edges";
 import type { CodeFile, CodeLabels } from "./types";
-import type { CopyState } from "./use-copy";
+import type { CopyState } from "../internal/use-copy";
 
 interface CopyProps {
   state: CopyState;

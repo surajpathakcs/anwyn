@@ -126,8 +126,7 @@ describe("copy in a real browser", () => {
     await page.getByRole("textbox").waitFor();
     await page.evaluate(() => window.dispatchEvent(new Event("rename")));
     await page.getByRole("textbox").waitFor({ state: "detached" });
-    await page.waitForTimeout(50);
-    assert.equal(await button.evaluate((el) => el === document.activeElement), true);
+    await eventually(() => button.evaluate((el) => el === document.activeElement), "the button has the focus");
     assert.deepEqual(errors(), []);
     await context.close();
   });

@@ -1,21 +1,23 @@
 @import "../internal/theme.css";
 
-:where(.anwyn-copy) {
-  --anwyn-copy-colour: #262421;
-  --anwyn-copy-quiet: #6a665e;
-  --anwyn-copy-bed: rgb(38 36 33 / 0.065);
-  --anwyn-copy-paper: #fdfcfa;
-  --anwyn-copy-success: #3f6b4f;
-  --anwyn-copy-error: #a8452f;
-  --anwyn-copy-radius: 0.875em;
+@layer base {
+  :where(.anwyn-copy) {
+    --anwyn-copy-color: var(--anwyn-color, #171717);
+    --anwyn-copy-quiet: var(--anwyn-quiet, #666666);
+    --anwyn-copy-bed: var(--anwyn-bed, rgb(23 23 23 / 0.065));
+    --anwyn-copy-paper: var(--anwyn-paper, #ffffff);
+    --anwyn-copy-success: var(--anwyn-success, #3f6b4f);
+    --anwyn-copy-error: var(--anwyn-error, #a8452f);
+    --anwyn-copy-radius: var(--anwyn-radius, 0.875em);
 
-  @variant anwyn-dark {
-    --anwyn-copy-colour: #eae7df;
-    --anwyn-copy-quiet: #a19d94;
-    --anwyn-copy-bed: rgb(234 231 223 / 0.09);
-    --anwyn-copy-paper: #2a2926;
-    --anwyn-copy-success: #8fbf9c;
-    --anwyn-copy-error: #e08a72;
+    @variant anwyn-dark {
+      --anwyn-copy-color: var(--anwyn-color, #ededed);
+      --anwyn-copy-quiet: var(--anwyn-quiet, #a1a1a1);
+      --anwyn-copy-bed: var(--anwyn-bed, rgb(255 255 255 / 0.09));
+      --anwyn-copy-paper: var(--anwyn-paper, #262626);
+      --anwyn-copy-success: var(--anwyn-success, #8fbf9c);
+      --anwyn-copy-error: var(--anwyn-error, #e08a72);
+    }
   }
 }
 @layer base {
@@ -26,7 +28,7 @@
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
-    color: var(--anwyn-copy-colour);
+    color: var(--anwyn-copy-color);
     line-height: 1.4;
   }
   .anwyn-copy[data-anwyn-shows] {
@@ -82,7 +84,7 @@
   scale: 0.95;
 }
 .anwyn-copy-button:focus-visible {
-  outline: 2px solid var(--anwyn-copy-colour);
+  outline: 2px solid var(--anwyn-copy-color);
   outline-offset: -2px;
 }
 .anwyn-copy-button > svg {
@@ -173,7 +175,7 @@
   border: 0;
   border-radius: var(--anwyn-copy-radius);
   background: var(--anwyn-copy-paper);
-  color: var(--anwyn-copy-colour);
+  color: var(--anwyn-copy-color);
   text-align: start;
   box-shadow:
     0 0 0 1px var(--anwyn-copy-bed),
@@ -195,12 +197,12 @@
   background: var(--anwyn-copy-bed);
   color: inherit;
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--anwyn-size, 1rem);
   resize: none;
   word-break: break-all;
 }
 .anwyn-copy-selected > textarea:focus {
-  outline: 2px solid var(--anwyn-copy-colour);
+  outline: 2px solid var(--anwyn-copy-color);
 }
 
 @media (pointer: coarse) {

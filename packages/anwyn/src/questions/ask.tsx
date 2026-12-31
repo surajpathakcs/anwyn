@@ -25,10 +25,10 @@ interface AskProps {
 
 /** One question: real radios or checkboxes, each with its number. */
 export function Ask({ item, book, place, id, field, labels, isStuck, isBusy, change }: AskProps): ReactElement {
-  const { title, text, options, many = false, other = false } = item;
+  const { title, text, options, multiple = false, other = false } = item;
   const given = givenOf(book, item.id);
   const kind = {
-    type: many ? "checkbox" : "radio",
+    type: multiple ? "checkbox" : "radio",
     // Belongs to no form, so one around it neither sends these nor is sent by them.
     form: `${id}-none`,
     name: `${id}-${item.id}`,
@@ -78,7 +78,7 @@ export function Ask({ item, book, place, id, field, labels, isStuck, isBusy, cha
               aria-label={labels.other}
               checked={given.own}
               onChange={(event) => {
-                const on = !many || event.target.checked;
+                const on = !multiple || event.target.checked;
                 change((now) => pickOwn(now, item, on));
                 // An arrow that passes over it stays among the radios. A press is there to write.
                 const byArrow = event.nativeEvent instanceof MouseEvent && event.nativeEvent.detail === 0;

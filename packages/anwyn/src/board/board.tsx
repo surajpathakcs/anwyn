@@ -1,11 +1,12 @@
 import { useRef, type ReactElement } from "react";
+import { asText } from "../internal/key";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { srOnly } from "../internal/sr-only";
 import { Card } from "./card";
 import { Column } from "./column";
 import { WORDS } from "./labels";
-import type { BoardProps, BoardWords } from "./types";
+import type { BoardProps, BoardLabels } from "./types";
 import { useBoard } from "./use-board";
 import { useWrite } from "./use-write";
 import { Writer } from "./writer";
@@ -13,8 +14,8 @@ import { Writer } from "./writer";
 /** Cards in columns. You carry a card, by mouse, finger or keys, and the board makes room. */
 export function Board<T>({
   columns,
-  onChange,
-  keyOf,
+  onColumnsChange,
+  keyOf: given,
   nameOf,
   children,
   label,
@@ -22,17 +23,18 @@ export function Board<T>({
   onWrite,
   onOpen,
   empty,
-  words,
+  labels,
   theme = "auto",
   className,
   ...rest
 }: BoardProps<T>): ReactElement {
-  const say: Required<BoardWords> = { ...WORDS, ...words };
+  const say: Required<BoardLabels> = { ...WORDS, ...labels };
+  const keyOf = asText(given);
   const id = useDomId("anwyn-board");
   const track = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const { heard, announce, lifted, handlers } = useBoard(
-    { columns, onChange, onOpen, keyOf, nameOf },
+    { columns, onColumnsChange, onOpen, keyOf, nameOf },
     say,
     track,
     layer,
@@ -47,7 +49,7 @@ export function Board<T>({
             key={column.id}
             column={column}
             titleId={`${id}-${c}`}
-            words={say}
+            labels={say}
             empty={empty ?? say.empty}
             onAdd={onWrite ? writing.open : onAdd}
             writer={

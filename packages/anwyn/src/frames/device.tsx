@@ -27,7 +27,7 @@ function Status(): ReactElement {
 
 function Device({
   kind,
-  colour = "graphite",
+  color = "graphite",
   tilt = false,
   theme = "auto",
   status,
@@ -54,33 +54,35 @@ function Device({
       className={cx("anwyn-frames", className)}
       data-anwyn-theme={theme}
       data-anwyn-frame={kind}
-      data-anwyn-colour={colour}
+      data-anwyn-color={color}
       data-anwyn-tilt={tilt === true ? "left" : tilt || undefined}
       data-anwyn-status={row || undefined}
     >
-      <div className="anwyn-frames-body">
-        <div className="anwyn-frames-shadow" aria-hidden="true" />
-        {tilt
-          ? SLICES.map((i) => (
-              <div
-                key={i}
-                className="anwyn-frames-slice"
-                aria-hidden="true"
-                style={{ "--at": i / (SLICES.length - 1) } as CSSProperties}
-              />
-            ))
-          : null}
-        <div className="anwyn-frames-keys" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="anwyn-frames-rail" aria-hidden="true" />
-        <div className="anwyn-frames-glass">
-          <Screen {...inside} frame={root} status={row ? <Status /> : null} />
-          <div className="anwyn-frames-lens" aria-hidden="true" />
-          <div className="anwyn-frames-shine" aria-hidden="true" />
+      <div className="anwyn-frames-in">
+        <div className="anwyn-frames-body">
+          <div className="anwyn-frames-shadow" aria-hidden="true" />
+          {tilt
+            ? SLICES.map((i) => (
+                <div
+                  key={i}
+                  className="anwyn-frames-slice"
+                  aria-hidden="true"
+                  style={{ "--at": i / (SLICES.length - 1) } as CSSProperties}
+                />
+              ))
+            : null}
+          <div className="anwyn-frames-keys" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="anwyn-frames-rail" aria-hidden="true" />
+          <div className="anwyn-frames-glass">
+            <Screen {...inside} frame={root} status={row ? <Status /> : null} />
+            <div className="anwyn-frames-lens" aria-hidden="true" />
+            <div className="anwyn-frames-shine" aria-hidden="true" />
+          </div>
         </div>
       </div>
     </div>

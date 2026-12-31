@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Bell, Notifications } from "anwyn/notifications";
-import "anwyn/notifications.css";
 
 <Notifications
   items={[{ id: "1", title: "The ferry is late", at: new Date(), group: "ailsa", href: "/messages/1" }]}
@@ -85,12 +84,12 @@ import "anwyn/notifications.css";
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-notifications-colour", light: "#262421", dark: "#eae7df", children: "Words." },
-          { name: "--anwyn-notifications-muted", light: "#66625a", dark: "#a19d94", children: "Times and days." },
-          { name: "--anwyn-notifications-paper", light: "#fdfcfa", dark: "#2a2926", children: "The list." },
+          { name: "--anwyn-notifications-color", light: "#171717", dark: "#ededed", children: "Words." },
+          { name: "--anwyn-notifications-muted", light: "#666666", dark: "#a1a1a1", children: "Times and days." },
+          { name: "--anwyn-notifications-paper", light: "#ffffff", dark: "#262626", children: "The list." },
           { name: "--anwyn-notifications-rule", light: "#2624211c", dark: "#eae7df1f", children: "Lines." },
           { name: "--anwyn-notifications-accent", light: "#3f6b4f", dark: "#8fbf9c", children: "Dots and links." },
-          { name: "--anwyn-notifications-accent-ink", light: "#fbfaf6", dark: "#1b1a17", children: "Words on it." },
+          { name: "--anwyn-notifications-accent-ink", light: "#ffffff", dark: "#171717", children: "Words on it." },
           { name: "--anwyn-notifications-danger", light: "#a8452f", dark: "#e08a72", children: "What went wrong." },
           { name: "--anwyn-notifications-height", light: "30em", dark: "30em", children: "The most it grows." },
         ]}

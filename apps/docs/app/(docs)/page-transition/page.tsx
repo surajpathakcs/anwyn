@@ -120,7 +120,7 @@ export function Transitions({ children }: { children: React.ReactNode }) {
       <h2 className={h2}>Styling</h2>
       <VarsTable
         rows={[
-          { name: "--anwyn-page-colour", light: "#22332a", dark: "#22332a", children: "The cover and the scribble." },
+          { name: "--anwyn-page-color", light: "#22332a", dark: "#22332a", children: "The cover and the scribble." },
           { name: "--anwyn-page-ink", light: "#f4f0e4", dark: "#f4f0e4", children: "The logo on the cover." },
           {
             name: "--anwyn-page-time",

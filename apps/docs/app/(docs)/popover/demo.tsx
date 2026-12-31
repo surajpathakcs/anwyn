@@ -20,7 +20,7 @@ export function RatesDemo() {
   const [note, setNote] = useState("");
   const [saved, setSaved] = useState("");
   return (
-    <div className="mt-12 overflow-hidden rounded-3xl bg-code sm:grid sm:grid-cols-2">
+    <div className="mt-12 panel overflow-hidden sm:grid sm:grid-cols-2">
       <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-80">
         <Image
           src="/samples/p28.jpg"
@@ -64,7 +64,7 @@ export function RatesDemo() {
                     value={note}
                     onChange={(event) => setNote(event.target.value)}
                     placeholder="Dog, 9 years old, sleeps a lot"
-                    className="mt-1.5 block h-11 w-full rounded-xl border border-rule bg-transparent px-3 text-base text-foreground"
+                    className="mt-1.5 block h-11 w-full rounded-xl border border-edge bg-transparent px-3 text-base text-foreground"
                   />
                 </label>
                 <button type="submit" className={`mt-3 w-full justify-center ${pill}`}>

@@ -9,7 +9,7 @@
   overscroll-behavior: contain;
   border-radius: var(--anwyn-editor-radius);
   outline: none;
-  caret-color: var(--anwyn-editor-colour);
+  caret-color: var(--anwyn-editor-color);
   text-align: start;
   /* Every space shows as it's typed. */
   white-space: pre-wrap;
@@ -121,7 +121,7 @@
 }
 .anwyn-editor-text pre {
   padding: 0.75em 1em;
-  border-radius: 0.6em;
+  border-radius: var(--anwyn-radius, 0.6em);
   background: var(--anwyn-editor-fill);
   white-space: pre-wrap;
   /* Code is read from left to right in every language. */

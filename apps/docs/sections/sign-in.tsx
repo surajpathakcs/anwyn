@@ -49,7 +49,7 @@ export function SignIn() {
           <Button type="submit" className="mt-6 w-full">
             Sign in
           </Button>
-          <Button href="#link" tone="plain" className="mt-2 w-full">
+          <Button href="#link" variant="plain" className="mt-2 w-full">
             Email me a link instead
           </Button>
         </form>

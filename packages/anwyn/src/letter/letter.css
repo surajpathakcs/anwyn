@@ -5,26 +5,28 @@
  */
 @import "../internal/theme.css";
 
-:where(.anwyn-letter) {
-  --anwyn-letter-width: 28rem;
-  --anwyn-letter-min-height: 16rem;
-  --anwyn-letter-pad: clamp(1.25rem, 7cqi, 2.25rem);
-  --anwyn-letter-paper: #f7f3ea;
-  --anwyn-letter-back: #ece6d8;
-  --anwyn-letter-ink: #2c2a26;
-  --anwyn-letter-font: inherit;
-  --anwyn-letter-wax: #8e2b22;
-  --anwyn-letter-shade: rgb(38 30 22);
-  --anwyn-letter-light: rgb(255 252 244);
-  --anwyn-letter-crease: rgb(38 30 22 / 0.09);
-  --anwyn-letter-drop: 0 1px 1px rgb(38 30 22 / 0.08), 0 10px 26px -12px rgb(38 30 22 / 0.32);
-  --anwyn-letter-perspective: 1800px;
-  --anwyn-letter-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  @variant anwyn-dark {
-    --anwyn-letter-paper: #dcd5c7;
-    --anwyn-letter-back: #cfc8b9;
-    --anwyn-letter-wax: #7a241d;
-    --anwyn-letter-drop: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 30px -12px rgb(0 0 0 / 0.7);
+@layer base {
+  :where(.anwyn-letter) {
+    --anwyn-letter-width: 28rem;
+    --anwyn-letter-min-height: 16rem;
+    --anwyn-letter-pad: clamp(1.25rem, 7cqi, 2.25rem);
+    --anwyn-letter-paper: #f7f3ea;
+    --anwyn-letter-back: #ece6d8;
+    --anwyn-letter-ink: #2c2a26;
+    --anwyn-letter-font: inherit;
+    --anwyn-letter-wax: #8e2b22;
+    --anwyn-letter-shade: rgb(38 30 22);
+    --anwyn-letter-light: rgb(255 252 244);
+    --anwyn-letter-crease: rgb(38 30 22 / 0.09);
+    --anwyn-letter-drop: 0 1px 1px rgb(38 30 22 / 0.08), 0 10px 26px -12px rgb(38 30 22 / 0.32);
+    --anwyn-letter-perspective: 1800px;
+    --anwyn-letter-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    @variant anwyn-dark {
+      --anwyn-letter-paper: #dcd5c7;
+      --anwyn-letter-back: #cfc8b9;
+      --anwyn-letter-wax: #7a241d;
+      --anwyn-letter-drop: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 30px -12px rgb(0 0 0 / 0.7);
+    }
   }
 }
 

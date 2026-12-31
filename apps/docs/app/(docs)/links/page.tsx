@@ -120,7 +120,7 @@ import "anwyn/links.css";
           {
             name: "--anwyn-links-tag",
             light: "#fffefb",
-            dark: "#2a2926",
+            dark: "#262626",
             children: <>Behind a label. Also -tag-colour and -tag-line.</>,
           },
         ]}

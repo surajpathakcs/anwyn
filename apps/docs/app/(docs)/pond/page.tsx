@@ -60,12 +60,10 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="pond" />
-      <Code>{`import "anwyn/pond.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Pond } from "anwyn/pond";
+      <Code>{`import { Pond } from "anwyn/pond";
 import "anwyn/pond.css";
 
 <Pond

@@ -6,13 +6,16 @@ import { useHydrated } from "../internal/hydrated";
 import { useInView } from "../internal/in-view";
 import { useMergedRefs } from "../internal/ref";
 import { srOnly } from "../internal/sr-only";
-import { areaPath, monotonePath, type Point } from "./path";
+import { areaPath, barPath, monotonePath, type Point } from "./path";
 import { bands, nearest, niceTicks } from "./scale";
 import type { ChartProps } from "./types";
 import { useMorph } from "./use-morph";
 
 /** The font size, in pixels, at which one unit of the drawing is one pixel. */
 const EM = 15;
+
+/** However few there are, a bar gets no wider than this. */
+const WIDEST = 32;
 
 /** Line, area and bar charts you can run a finger along. */
 export function Chart({
@@ -26,6 +29,7 @@ export function Chart({
   height = 240,
   yTicks = 3,
   stacked = false,
+  standout,
   theme = "auto",
   className,
   ref,
@@ -55,13 +59,16 @@ export function Chart({
   const number = new Intl.NumberFormat(locale, format);
   const names = data.map((row) => String(row[x] ?? ""));
   const values = series.map((s) => data.map((row) => Number(row[s.id]) || 0));
-  const piled = stacked && kind !== "line";
+  const kinds = series.map((s) => s.kind ?? kind);
+  /** Lines are never put on each other: a line shows its own height. */
+  const pilesUp = (n: number): boolean => stacked && kinds[n] !== "line";
   // Each series' floor and top. Stacked ones stand on the sum of those before.
-  const sums = data.map(() => 0);
-  const spans = values.map((row) =>
+  const sums = { bar: data.map(() => 0), area: data.map(() => 0), line: [] as number[] };
+  const spans = values.map((row, s) =>
     row.map((value, n): [number, number] => {
-      const floor = piled ? (sums[n] ?? 0) : 0;
-      if (piled) sums[n] = floor + value;
+      const pile = sums[kinds[s]];
+      const floor = pilesUp(s) ? (pile[n] ?? 0) : 0;
+      if (pilesUp(s)) pile[n] = floor + value;
       return [floor, floor + value];
     }),
   );
@@ -72,7 +79,10 @@ export function Chart({
   const share = (v: number): number => (v - low) / range;
   const shape = useMorph(spans.flatMap((s) => [s.map((p) => share(p[0])), s.map((p) => share(p[1]))]));
 
-  const bars = kind === "bar";
+  /** With a bar among them, everything stands in the middle of its slot. */
+  const bars = kinds.includes("bar");
+  /** The bars that stand side by side. */
+  const side = stacked ? 1 : kinds.filter((each) => each === "bar").length;
   const top = 12;
   const bottom = 26;
   const left = Math.max(...ticks.map((t) => number.format(t).length)) * 7 + 10;
@@ -87,10 +97,16 @@ export function Chart({
   const across = (n: number): number =>
     left + (bars ? slot.centre(n) : data.length < 2 ? wide / 2 : (n / (data.length - 1)) * wide);
   const up = (f: number): number => top + tall * (1 - f);
-  const colour = (n: number): string => series[n]?.colour ?? `var(--anwyn-chart-${String((n % 4) + 1)})`;
+  const colour = (n: number): string => series[n]?.color ?? `var(--anwyn-chart-${String((n % 4) + 1)})`;
   const tops = series.map((_, s) => shape[s * 2 + 1] ?? []);
   const floors = series.map((_, s) => shape[s * 2] ?? []);
   const points = (row: readonly number[]): Point[] => row.map((f, n) => [across(n), up(f)]);
+
+  const places = series.map((_, n) => n);
+  const lines = places.filter((n) => kinds[n] !== "bar");
+  const lastBar = places.findLast((n) => kinds[n] === "bar");
+  const loud = standout === undefined ? null : standout === "last" ? data.length - 1 : standout;
+  const order = [...places.filter((n) => kinds[n] === "bar"), ...lines];
 
   const index = Math.min(at, Math.max(0, data.length - 1));
   // Names along the bottom thin out when there isn't room for them all.
@@ -98,7 +114,7 @@ export function Chart({
   const said = data.length
     ? `${names[index] ?? ""}: ${series.map((s, n) => `${s.name} ${number.format(values[n]?.[index] ?? 0)}`).join(", ")}`
     : "";
-  const beside = bars ? (series.length > 1 && !piled ? slot.step * 0.36 : slot.step * 0.3) : 12;
+  const beside = bars ? (side > 1 ? slot.step * 0.36 : slot.step * 0.3) : 12;
   const flip = across(index) > width / 2;
   // Where the label would sit, held so that neither edge leaves the plot. cqw is the plot, % the label.
   const at100 = (across(index) / width) * 100;
@@ -145,7 +161,11 @@ export function Chart({
       {series.length > 1 && !atEnd && (
         <div className="anwyn-chart-legend" aria-hidden="true">
           {series.map((s, n) => (
-            <span key={s.id} style={{ "--anwyn-chart-ink": colour(n) } as CSSProperties}>
+            <span
+              key={s.id}
+              style={{ "--anwyn-chart-ink": colour(n) } as CSSProperties}
+              data-anwyn-dashed={s.dashed ? "" : undefined}
+            >
               {s.name}
             </span>
           ))}
@@ -209,22 +229,29 @@ export function Chart({
             y2={top + tall}
             style={{ translate: `${String(across(index))}px` }}
           />
-          {series.map((s, i) => {
-            if (bars) {
-              const each = (slot.step * 0.5) / (piled ? 1 : series.length);
+          {/* Bars first, so that a line lies over them. */}
+          {order.map((i) => {
+            const s = series[i];
+            const piled = pilesUp(i);
+            if (kinds[i] === "bar") {
+              const each = Math.min(slot.step * 0.5, WIDEST * side) / side;
+              const place = stacked ? 0 : kinds.slice(0, i).filter((k) => k === "bar").length;
               return (
                 <g key={s.id} className="anwyn-chart-bars" style={{ fill: colour(i) }}>
                   {(tops[i] ?? []).map((f, n) => {
                     const floor = floors[i]?.[n] ?? 0;
                     return (
-                      <rect
+                      <path
                         key={n}
-                        x={across(n) - slot.step * 0.25 + (piled ? 0 : i * each) + 1}
-                        y={up(Math.max(f, floor))}
-                        width={Math.max(1, each - 2)}
-                        height={Math.abs(f - floor) * tall}
-                        rx={Math.min(3, each / 4)}
-                        data-anwyn-dim={open && n !== index ? "" : undefined}
+                        d={barPath(
+                          across(n) - (each * side) / 2 + place * each + 1,
+                          Math.max(1, each - 2),
+                          up(floor),
+                          up(f),
+                          // On a pile, only the one on top is round.
+                          stacked && i !== lastBar ? 0 : 5,
+                        )}
+                        data-anwyn-dim={(open ? n !== index : loud !== null && n !== loud) ? "" : undefined}
                       />
                     );
                   })}
@@ -234,10 +261,11 @@ export function Chart({
             const line = points(tops[i] ?? []);
             return (
               <g key={s.id} style={{ color: colour(i) }}>
-                {kind === "area" && (
+                {kinds[i] === "area" && (
                   <>
                     <linearGradient id={`${id}-${String(i)}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop stopColor="currentColor" stopOpacity={piled ? 0.5 : i === 0 ? 0.09 : 0} />
+                      <stop stopColor="currentColor" stopOpacity={piled ? 0.5 : i === 0 ? 0.2 : 0} />
+                      {!piled && i === 0 ? <stop offset="0.6" stopColor="currentColor" stopOpacity={0.05} /> : null}
                       <stop offset="1" stopColor="currentColor" stopOpacity={piled ? 0.5 : 0} />
                     </linearGradient>
                     <path
@@ -247,35 +275,40 @@ export function Chart({
                     />
                   </>
                 )}
-                <path className="anwyn-chart-line" d={monotonePath(line)} pathLength={1} />
+                <path
+                  className="anwyn-chart-line"
+                  d={monotonePath(line)}
+                  // A length of 1 is how it's drawn in; dashes are counted in pixels instead.
+                  pathLength={s.dashed ? undefined : 1}
+                  data-anwyn-dashed={s.dashed ? "" : undefined}
+                />
               </g>
             );
           })}
-          {/* One point makes no line, so it gets a mark that stays. */}
-          {!bars &&
-            data.length === 1 &&
-            series.map((s, i) => (
+          {/* Where it stands now. One point makes no line, so then each has its mark. */}
+          {lines
+            .filter((i) => data.length === 1 || (data.length > 1 && !bars && !stacked && i === 0))
+            .map((i) => (
               <circle
-                key={s.id}
+                key={series[i].id}
                 className="anwyn-chart-point"
-                cx={across(0)}
-                cy={up(tops[i]?.[0] ?? 0)}
+                cx={across(data.length - 1)}
+                cy={up(tops[i]?.at(-1) ?? 0)}
                 r={3.5}
                 style={{ fill: colour(i) }}
               />
             ))}
-          {!bars &&
-            series.map((s, i) => (
-              <circle
-                key={s.id}
-                className="anwyn-chart-dot"
-                r={3.5}
-                style={{
-                  fill: colour(i),
-                  translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,
-                }}
-              />
-            ))}
+          {lines.map((i) => (
+            <circle
+              key={series[i].id}
+              className="anwyn-chart-dot"
+              r={3.5}
+              style={{
+                fill: colour(i),
+                translate: `${String(across(index))}px ${String(up(tops[i]?.[index] ?? 0))}px`,
+              }}
+            />
+          ))}
           {atEnd &&
             series.map((s, i) => (
               <text
@@ -299,7 +332,11 @@ export function Chart({
           >
             <strong>{names[index]}</strong>
             {series.map((s, i) => (
-              <span key={s.id} style={{ "--anwyn-chart-ink": colour(i) } as CSSProperties}>
+              <span
+                key={s.id}
+                style={{ "--anwyn-chart-ink": colour(i) } as CSSProperties}
+                data-anwyn-dashed={s.dashed ? "" : undefined}
+              >
                 <span className="anwyn-chart-series">{s.name}</span>
                 <Counter value={values[i]?.[index] ?? 0} format={format} locale={locale} />
               </span>

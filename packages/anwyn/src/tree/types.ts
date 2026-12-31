@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from "react";
 import type { Theme } from "../internal/media";
 import type { TreeLabels } from "./labels";
 
@@ -55,6 +55,11 @@ export interface TreeProps extends Omit<ComponentPropsWithRef<"div">, "children"
   onLoad?: (item: TreeItem) => Promise<void>;
   /** The component to render links with, such as Next.js's `Link`. Default "a". */
   as?: ElementType;
+  /**
+   * A finished link to make each one from, such as `<Link href="/" />`. Each gets its own `href`. Unlike `as`, it can
+   * be given from a server component.
+   */
+  render?: ReactElement;
   /** The words it says by itself. */
   labels?: Partial<TreeLabels>;
   /** Which palette it uses. "auto" follows your site's own switch, or else the visitor's system setting. Default "auto". */

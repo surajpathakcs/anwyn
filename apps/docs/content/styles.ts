@@ -1,0 +1,48 @@
+import type { Slug } from "./pieces";
+
+/**
+ * The pieces that aren't in the one stylesheet, `anwyn/styles.css`, so each is used with its own beside it. The library
+ * decides (packages/anwyn/scripts/pieces.mjs), and `styles.test.ts` holds this to it.
+ */
+export const extras: readonly Slug[] = [
+  "chat",
+  "markdown",
+  "trace",
+  "sources",
+  "code",
+  "terminal",
+  "gallery",
+  "carousel",
+  "glass-carousel",
+  "lightbox",
+  "compare",
+  "video",
+  "embed",
+  "panels",
+  "peek",
+  "frames",
+  "scene",
+  "develop",
+  "bento",
+  "marquee",
+  "stack",
+  "approach",
+  "sideways",
+  "backdrop",
+  "headline",
+  "words",
+  "lit-text",
+  "edge",
+  "links",
+  "page-transition",
+  "reading-line",
+  "editor",
+  "globe",
+  "liquid",
+  "sundial",
+  "holo-card",
+  "letter",
+  "pond",
+  "dust",
+  "anatomy",
+];
