@@ -1,5 +1,6 @@
 // What the pointer does around an open list: lets go on a row, presses elsewhere, or scrolls the page away.
 import { useEffect, useRef, type PointerEvent, type RefObject } from "react";
+import { watchPlace } from "../internal/moved";
 import { useLatest } from "../internal/ref";
 
 /** A press let go this soon and this near was a click, and leaves the list open. */
@@ -31,7 +32,7 @@ export function usePointer(
   useEffect(() => {
     const el = button.current;
     if (!open || !el) return;
-    const start = el.getBoundingClientRect();
+    const hasMoved = watchPlace(el);
     const within = (target: EventTarget | null): boolean =>
       target instanceof Node && (pop.current?.contains(target) ?? false);
 
@@ -51,8 +52,7 @@ export function usePointer(
     };
     const onScroll = (): void => {
       // Only when the button moved: its own list scrolls too, and so may something elsewhere.
-      const now = el.getBoundingClientRect();
-      if (Math.abs(now.top - start.top) > 1 || Math.abs(now.left - start.left) > 1) latest.current.leave();
+      if (hasMoved()) latest.current.leave();
     };
     const onResize = (): void => latest.current.leave();
 

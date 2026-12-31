@@ -4,6 +4,7 @@ import { useClickType } from "../internal/click-type";
 import { useHighlight } from "../internal/highlight";
 import { Linked, type LinkWith } from "../internal/linked";
 import type { Theme } from "../internal/media";
+import { watchPlace } from "../internal/moved";
 import { useIsoLayoutEffect } from "../internal/ref";
 import { moveTo } from "../internal/tab-keys";
 import { find, isTyping, type } from "../internal/typeahead";
@@ -67,7 +68,8 @@ export function More({ items, id, label, link, theme }: MoreProps): ReactElement
   }, [shown, active, id]);
 
   useEffect(() => {
-    if (!shown) return;
+    if (!shown || !dots.current) return;
+    const hasMoved = watchPlace(dots.current);
     const inside = (event: Event): boolean => event.target instanceof Node && !!menu.current?.contains(event.target);
     const leave = (): void => {
       if (menu.current?.contains(document.activeElement)) dots.current?.focus({ preventScroll: true });
@@ -82,8 +84,9 @@ export function More({ items, id, label, link, theme }: MoreProps): ReactElement
       if (!from || Math.hypot(event.clientX - from.x, event.clientY - from.y) < DRAG || !inside(event)) return;
       if (event.target instanceof Element) event.target.closest<HTMLElement>('[role="menuitem"]')?.click();
     };
-    const onScroll = (event: Event): void => {
-      if (!inside(event)) leave();
+    // Only when the dots moved: something elsewhere may scroll too.
+    const onScroll = (): void => {
+      if (hasMoved()) leave();
     };
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("pointerup", onUp);

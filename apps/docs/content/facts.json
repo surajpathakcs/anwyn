@@ -5,12 +5,12 @@
     "logic": 910,
     "server": 166,
     "page": 801,
-    "browser": 539
+    "browser": 542
   },
   "pieces": {
     "accordion": {
-      "size": 3050,
-      "tests": 11
+      "size": 3107,
+      "tests": 12
     },
     "activity": {
       "size": 9307,
@@ -53,8 +53,8 @@
       "tests": 14
     },
     "breadcrumbs": {
-      "size": 7529,
-      "tests": 25
+      "size": 7600,
+      "tests": 26
     },
     "button": {
       "size": 13356,
@@ -245,8 +245,8 @@
       "tests": 41
     },
     "menu": {
-      "size": 7203,
-      "tests": 14
+      "size": 7295,
+      "tests": 15
     },
     "navbar": {
       "size": 7986,
@@ -325,7 +325,7 @@
       "tests": 19
     },
     "select": {
-      "size": 6765,
+      "size": 6814,
       "tests": 18
     },
     "selection": {
