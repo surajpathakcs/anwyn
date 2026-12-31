@@ -29,7 +29,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Stat, StatGroup } from "anwyn/stat";
-import "anwyn/stat.css";
 
 <StatGroup>
   <Stat label="Taken this month" value={8960} was={7640} better="up"

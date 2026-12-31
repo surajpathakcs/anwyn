@@ -97,7 +97,7 @@ export function Site() {
               {isOpen ? "Hide the code" : "Get the code"}
             </Button>
             <Link
-              href={`/sections/compose${addressOf({ parts, look })}`}
+              href={`/composer${addressOf({ parts, look })}`}
               prefetch={false}
               className={`flex min-h-11 items-center ${quiet}`}
             >

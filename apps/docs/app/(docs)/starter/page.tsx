@@ -61,7 +61,8 @@ export default function StarterPage() {
       <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/app-starter.json`}</Code>
       <p className={p}>
         It needs Next.js with Tailwind and shadcn, and is best in a new project. It asks before it replaces{" "}
-        <C>app/page.tsx</C>: say yes, since that becomes your front page. Your <C>app/layout.tsx</C> stays as it is.
+        <C>app/page.tsx</C>: say yes, since that becomes your front page. Your <C>app/layout.tsx</C> stays as it is. The
+        pages are yours to change, and the components in them come from <C>anwyn</C> on npm, which the command installs.
       </p>
 
       <h2 className={h2}>The first run</h2>
@@ -82,8 +83,8 @@ export default function StarterPage() {
           way in.
         </li>
         <li>
-          <C>components/sections</C> has the parts of a page, such as the footer, and <C>components/anwyn</C> the pieces
-          they&apos;re made of.
+          <C>components/sections</C> has the parts of a page, such as the footer. The components they&apos;re all made
+          of stay in the package.
         </li>
       </ul>
 

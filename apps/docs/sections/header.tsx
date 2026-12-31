@@ -1,6 +1,6 @@
 "use client";
 
-import type { ElementType } from "react";
+import { cloneElement, isValidElement, type ReactElement } from "react";
 import { Button } from "anwyn/button";
 import { Navbar, type NavbarItem } from "anwyn/navbar";
 import "anwyn/button.css";
@@ -72,8 +72,8 @@ export interface HeaderProps {
   items?: readonly NavbarItem[];
   signIn?: string;
   start?: string;
-  /** What the links are made with, such as Next.js's `Link`. */
-  as?: ElementType;
+  /** What the links are made with, such as Next.js's: `<Link href="/" />`. Each fills in its own address. */
+  render?: ReactElement<{ href?: string; className?: string }>;
 }
 
 /** Your name, where things are, and the one thing to press. On a phone the links open as a page of their own. */
@@ -83,27 +83,22 @@ export function Header({
   items = menu,
   signIn = "#sign-in",
   start = "#start",
-  as: Link = "a",
+  render = <a />,
 }: HeaderProps) {
+  const front = { href: home, className: "text-xl font-medium tracking-[-0.03em]" };
   return (
     <Navbar
-      as={Link}
+      render={render}
       label={name}
       labels={{ open: "Open menu", close: "Close menu" }}
-      brand={
-        <Link href={home} className="text-xl font-medium tracking-[-0.03em]">
-          {name}
-        </Link>
-      }
+      brand={isValidElement(render) ? cloneElement(render, front, name) : <a {...front}>{name}</a>}
       items={items}
       end={
         <div className="flex items-center gap-1">
-          <Button as={Link} href={signIn} variant="plain" className="max-sm:hidden">
+          <Button render={cloneElement(render, { href: signIn })} variant="plain" className="max-sm:hidden">
             Sign in
           </Button>
-          <Button as={Link} href={start}>
-            Start for free
-          </Button>
+          <Button render={cloneElement(render, { href: start })}>Start for free</Button>
         </div>
       }
     />

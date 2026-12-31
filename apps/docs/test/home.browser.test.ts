@@ -213,10 +213,10 @@ describe("the landing page", () => {
     await moss.click();
     await list.getByRole("button", { name: "Remove Rooms" }).click();
     const made = "?parts=stay-hero.stay-notes.stay-booking.stay-questions&look=moss";
-    await settlesOn(async () => (await full.getAttribute("href")) ?? "", `/sections/compose${made}`);
+    await settlesOn(async () => (await full.getAttribute("href")) ?? "", `/composer${made}`);
     await full.click();
-    await page.waitForURL("**/sections/compose?*");
-    await page.getByRole("heading", { level: 1, name: "Put a site together" }).waitFor();
+    await page.waitForURL("**/composer?*");
+    await page.getByRole("heading", { level: 1, name: "Composer" }).waitFor();
     await becomes("Welcome,Guest book,Request a stay,Before you come");
     await addressIs(made);
     assert.equal(await moss.getAttribute("aria-pressed"), "true");
@@ -229,7 +229,7 @@ describe("the landing page", () => {
     // Out and in again: Next has kept the page as it was left, but the link is what counts.
     await page.goBack();
     await full.click();
-    await page.waitForURL("**/sections/compose?*");
+    await page.waitForURL("**/composer?*");
     await becomes("Welcome,Guest book,Request a stay,Before you come");
 
     await removed();
@@ -237,12 +237,10 @@ describe("the landing page", () => {
     await becomes("Welcome,Request a stay,Before you come");
 
     // What an address gets wrong is left out, and nothing jumps: the page arrives with the right parts in it.
-    const html = await (
-      await page.request.get(`${site}/sections/compose?parts=pricing.nonsense.pricing.quotes`)
-    ).text();
+    const html = await (await page.request.get(`${site}/composer?parts=pricing.nonsense.pricing.quotes`)).text();
     assert.match(html, /Move Pricing[\s\S]*Move Quotes/);
     assert.doesNotMatch(html, /Move Welcome/);
-    await page.goto(`${site}/sections/compose?parts=pricing.nonsense.pricing.quotes&look=neon`);
+    await page.goto(`${site}/composer?parts=pricing.nonsense.pricing.quotes&look=neon`);
     await awake(page, row);
     await becomes("Pricing,Quotes");
     await list.getByRole("button", { name: "Remove Quotes" }).click();
@@ -252,7 +250,7 @@ describe("the landing page", () => {
     await page.getByRole("menuitem", { name: "Quotes" }).click();
     await becomes("Pricing,Quotes");
     await settlesOn(() => page.evaluate(() => document.activeElement?.textContent ?? ""), "Add a part");
-    await page.goto(`${site}/sections/compose`);
+    await page.goto(`${site}/composer`);
     await becomes("Welcome,Rooms,Guest book,Request a stay,Before you come");
     await addressIs("");
     assert.deepEqual(errors(), []);

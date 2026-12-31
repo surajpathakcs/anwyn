@@ -21,6 +21,10 @@ const pace = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)
 const partId = (part: PartSlug): string => `part-${part}`;
 const goTo = (part: PartSlug): void => document.getElementById(partId(part))?.scrollIntoView({ behavior: pace() });
 
+/** Beside both menus the site is narrower than the window its parts ask about, so its gaps and headings are smaller. */
+const snug =
+  "lg:max-[88rem]:[--spacing:0.2rem] lg:max-[88rem]:[--text-5xl:2.5rem] lg:max-[88rem]:[--text-6xl:2.875rem] lg:max-[88rem]:[--text-7xl:3.625rem] lg:max-[88rem]:[--text-8xl:4.75rem]";
+
 /** Links stay within the site, since it isn't a real one yet. */
 function stay(event: MouseEvent<HTMLElement>): void {
   const link = event.target instanceof Element ? event.target.closest("a") : null;
@@ -63,7 +67,7 @@ export function Composer() {
   }, [query]);
 
   return (
-    <div className="grid gap-x-10 gap-y-8 xl:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="grid gap-x-6 gap-y-8 xl:grid-cols-[14rem_minmax(0,1fr)]">
       <div className="flex flex-col gap-7 self-start xl:sticky xl:top-14 xl:max-h-[calc(100dvh-3.5rem)] xl:-mx-2 xl:overflow-y-auto xl:px-2 xl:py-5 xl:[scrollbar-width:thin]">
         <div className="flex flex-wrap gap-x-12 gap-y-7 xl:flex-col">
           <div role="group" aria-labelledby="start-with">
@@ -88,7 +92,7 @@ export function Composer() {
             <p id="look" className={title}>
               Look
             </p>
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex gap-3 xl:gap-2">
               <Looks look={look} onLook={(next) => arrange({ parts, look: next })} />
             </div>
           </div>
@@ -158,12 +162,12 @@ export function Composer() {
           aria-label="The site you've put together"
           onClickCapture={stay}
           style={paintOf(look)}
-          className="composed min-h-96 overflow-clip rounded-2xl border border-edge bg-background text-foreground max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0"
+          className={`composed ${snug} min-h-96 overflow-clip rounded-2xl border border-edge bg-background text-foreground max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0`}
         >
           {parts.map((part, i) => {
             const Part = components[part];
             return (
-              <div key={part} id={partId(part)} className="scroll-mt-14">
+              <div key={part} id={partId(part)} className="scroll-mt-[3.5rem]">
                 <div className="arrive" style={{ animationDelay: `${i * 70}ms` }}>
                   {/* Its own, or the whole composer would go blank while a new part loads. */}
                   <Suspense fallback={<div className="min-h-96" />}>

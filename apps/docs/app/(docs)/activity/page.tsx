@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Activity } from "anwyn/activity";
-import "anwyn/activity.css";
 
 <Activity
   label="Walks in 2026"

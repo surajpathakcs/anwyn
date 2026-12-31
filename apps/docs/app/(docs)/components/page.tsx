@@ -54,7 +54,7 @@ export default function ComponentsPage() {
     <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-12 pb-24">
       <h1 className="text-4xl font-medium tracking-tight">All {pieces.length} components</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Sorted by the job they do. Each one stands alone, and they work right here, so press things.
+        Single parts, like a button. Install once, import anywhere. They work right here, so press things.
       </p>
       <nav aria-label="Groups" className="mt-7">
         <ul className="flex flex-wrap gap-2">

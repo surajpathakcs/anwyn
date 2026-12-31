@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   images: { minimumCacheTTL: 60 },
   // Every component's page as plain text, for AI agents: /select.md.
   rewrites: async () => [{ source: "/:slug([a-z-]+).md", destination: "/md/:slug.md" }],
+  redirects: async () => [{ source: "/sections/compose", destination: "/composer", permanent: true }],
   // This computer's own addresses, so the dev server also answers a phone on the same Wi-Fi.
   allowedDevOrigins: Object.values(networkInterfaces())
     .flatMap((all) => all ?? [])

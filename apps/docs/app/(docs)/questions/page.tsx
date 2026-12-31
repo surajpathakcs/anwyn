@@ -29,7 +29,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Questions } from "anwyn/questions";
-import "anwyn/questions.css";
 
 <Questions
   aria-label="Before we book"

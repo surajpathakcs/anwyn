@@ -42,7 +42,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Menu } from "anwyn/menu";
-import "anwyn/menu.css";
 
 <Menu
   label="Photo"

@@ -40,7 +40,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { MentionField } from "anwyn/mention-field";
-import "anwyn/mention-field.css";
 
 const people = [
   { id: "hana", name: "Hana Sato", detail: "Room 3" },

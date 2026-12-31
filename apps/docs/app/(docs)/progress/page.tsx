@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Progress, Steps } from "anwyn/progress";
-import "anwyn/progress.css";
 
 <Progress label="Sending photos" value={25} note="3 of 12 photos" />`}</Code>
       <p className={p}>

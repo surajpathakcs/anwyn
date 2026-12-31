@@ -3,49 +3,38 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { groups, pieceOf } from "@/content/groups";
+import { composer, foldsOf, guides, parts, type Entry, type Fold } from "./contents";
 
-const guides = [
-  {
-    name: "Start here",
-    pages: [
-      { href: "/start", name: "Get started" },
-      { href: "/skills", name: "AI skills" },
-      { href: "/connect", name: "Connect it" },
-      { href: "/quality", name: "How it's checked" },
-    ],
-  },
-  {
-    name: "Ready-made",
-    pages: [
-      { href: "/sections", name: "Sections" },
-      { href: "/templates", name: "Templates" },
-      { href: "/starter", name: "SaaS starter" },
-      { href: "/dashboard", name: "Dashboard" },
-      { href: "/account", name: "Sign-up to paid" },
-    ],
-  },
-];
-
-const heading = "px-3 pb-1.5 font-medium";
 const row = "block rounded-md px-3 py-1.5 leading-5 transition-colors";
 const plain = "text-muted hover:text-foreground";
 
-/** Every page about the library: the guides, then every piece under the job it does. Only the group you're in is open. */
+const Arrow = ({ isOpen }: { isOpen: boolean }) => (
+  <svg
+    viewBox="0 0 16 16"
+    aria-hidden="true"
+    className={`size-3.5 shrink-0 fill-none stroke-current opacity-60 transition-transform duration-200 motion-reduce:transition-none ${
+      isOpen ? "rotate-90" : ""
+    }`}
+  >
+    <path d="m6 3.5 4.5 4.5L6 12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Every page about the library: the guides, then its parts from small to big. Only the part you're in is open. */
 export function PieceNav({ onGo }: { onGo?: () => void }) {
   const path = usePathname();
   const here = useRef<HTMLAnchorElement>(null);
-  const own = groups.find((group) => group.pieces.some((slug) => path === `/${slug}`))?.slug;
+  const own = foldsOf(path);
 
-  // Those you opened stay open while you look around, and the one you arrive in opens.
-  const [opened, setOpened] = useState<readonly string[]>(own ? [own] : []);
+  // Those you opened stay open while you look around, and the ones you arrive in open.
+  const [opened, setOpened] = useState(own);
   const [seen, setSeen] = useState(path);
   if (path !== seen) {
     setSeen(path);
-    if (own && !opened.includes(own)) setOpened([...opened, own]);
+    setOpened([...new Set([...opened, ...own])]);
   }
-  const toggle = (slug: string) =>
-    setOpened(opened.includes(slug) ? opened.filter((each) => each !== slug) : [...opened, slug]);
+  const toggle = (id: string) =>
+    setOpened(opened.includes(id) ? opened.filter((each) => each !== id) : [...opened, id]);
 
   // Arriving from a search or a link, the page's own line may be out of sight.
   useEffect(() => {
@@ -57,80 +46,58 @@ export function PieceNav({ onGo }: { onGo?: () => void }) {
     if (top < frame.top || bottom > frame.bottom) box.scrollTop += top - frame.top - frame.height / 3;
   }, [path]);
 
-  const line = (href: string, name: string, look: string) => (
+  const page = ({ href, name }: Entry, look = plain) => (
     <li key={href}>
       <Link
         ref={path === href ? here : undefined}
         href={href}
         onClick={onGo}
         aria-current={path === href ? "page" : undefined}
-        className={look}
+        className={`${row} ${path === href ? "bg-accent/10 font-medium text-foreground" : look}`}
       >
         {name}
       </Link>
     </li>
   );
-  const page = (href: string, name: string) =>
-    line(href, name, `${row} ${path === href ? "bg-accent/10 font-medium text-foreground" : plain}`);
+
+  const fold = ({ id, name, entries, folds = [] }: Fold, isPart = false) => {
+    const isOpen = opened.includes(id);
+    return (
+      <li key={id}>
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={`menu-${id}`}
+          onClick={() => toggle(id)}
+          className={`${row} flex w-full cursor-pointer items-center justify-between text-left ${
+            isPart ? "font-medium hover:bg-code" : isOpen || own.includes(id) ? "text-foreground" : plain
+          }`}
+        >
+          {name}
+          <Arrow isOpen={isOpen} />
+        </button>
+        <div
+          id={`menu-${id}`}
+          className={`grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none ${
+            isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+          }`}
+        >
+          <ul className="ml-3 min-h-0 overflow-hidden border-l border-rule pl-1">
+            {entries.map((entry) => page(entry))}
+            {folds.map((each) => fold(each))}
+          </ul>
+        </div>
+      </li>
+    );
+  };
 
   return (
     <nav aria-label="Docs" className="text-sm">
-      {guides.map(({ name, pages }) => (
-        <div key={name} className="mb-6">
-          <h2 className={heading}>{name}</h2>
-          <ul>{pages.map(({ href, name }) => page(href, name))}</ul>
-        </div>
-      ))}
-      <h2 className={heading}>Components</h2>
-      <ul>
-        {page("/components", "All components")}
-        {groups.map(({ slug, name, pieces }) => {
-          const isOpen = opened.includes(slug);
-          return (
-            <li key={slug}>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={`menu-${slug}`}
-                onClick={() => toggle(slug)}
-                className={`${row} flex w-full cursor-pointer items-center justify-between text-left ${
-                  isOpen || slug === own ? "text-foreground" : plain
-                }`}
-              >
-                {name}
-                <svg
-                  viewBox="0 0 16 16"
-                  aria-hidden="true"
-                  className={`size-3.5 fill-none stroke-current opacity-60 transition-transform duration-200 motion-reduce:transition-none ${
-                    isOpen ? "rotate-90" : ""
-                  }`}
-                >
-                  <path d="m6 3.5 4.5 4.5L6 12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div
-                id={`menu-${slug}`}
-                className={`grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none ${
-                  isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
-                }`}
-              >
-                <ul className="ml-3 min-h-0 overflow-hidden border-l border-rule">
-                  {pieces.map((piece) =>
-                    line(
-                      `/${piece}`,
-                      pieceOf(piece).name,
-                      `block border-l py-1.5 pl-3 leading-5 transition-colors ${
-                        path === `/${piece}`
-                          ? "border-accent font-medium text-foreground"
-                          : `border-transparent ${plain}`
-                      }`,
-                    ),
-                  )}
-                </ul>
-              </div>
-            </li>
-          );
-        })}
+      <h2 className="px-3 pb-1.5 font-medium">Start here</h2>
+      <ul className="mb-6">{guides.map((entry) => page(entry))}</ul>
+      <ul className="space-y-1">
+        {parts.map((part) => fold(part, true))}
+        {page(composer, "font-medium hover:bg-code")}
       </ul>
     </nav>
   );

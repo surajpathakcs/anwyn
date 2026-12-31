@@ -13,11 +13,11 @@ const wholeWindow = ["/approach", "/sideways", "/reading-line"];
 
 const link = "transition-colors hover:text-foreground";
 
-/** The docs' header, and beside every page about a piece, the menu of all of them. */
+/** The docs' header, and beside every page about the library, the menu of all of it. */
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const whole = wholeWindow.includes(path);
-  const beside = !whole && path !== "/" && !path.startsWith("/sections") && path !== "/templates";
+  const beside = !whole && path !== "/";
   return (
     <>
       <a
@@ -47,6 +47,9 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/templates" className={link}>
               Templates
             </Link>
+            <Link href="/composer" className={`max-lg:hidden ${link}`}>
+              Composer
+            </Link>
             <Link href="/skills" className={`max-lg:hidden ${link}`}>
               AI skills
             </Link>
@@ -63,23 +66,30 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      {beside ? (
-        <div className="mx-auto grid w-full max-w-[88rem] flex-1 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      {/* One tree for both, so a page Next keeps for the way back isn't started again when the menu comes or goes. */}
+      <div
+        className={
+          beside
+            ? "mx-auto grid w-full max-w-[88rem] flex-1 lg:grid-cols-[15rem_minmax(0,1fr)]"
+            : "flex flex-1 flex-col"
+        }
+      >
+        {beside ? (
           <div
             data-nav-scroll
             className="sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain py-8 pr-2 pl-3 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] focus-within:[scrollbar-color:var(--rule)_transparent] hover:[scrollbar-color:var(--rule)_transparent] max-lg:hidden"
           >
             <PieceNav />
           </div>
-          <div id="content" tabIndex={-1} className="flex min-w-0 flex-col overflow-x-clip outline-none">
-            {children}
-          </div>
-        </div>
-      ) : (
-        <div id="content" tabIndex={-1} className="flex flex-1 flex-col overflow-x-clip outline-none">
+        ) : null}
+        <div
+          id="content"
+          tabIndex={-1}
+          className={`flex min-w-0 flex-col overflow-x-clip outline-none ${beside ? "" : "flex-1"}`}
+        >
           {children}
         </div>
-      )}
+      </div>
       <SiteFooter />
     </>
   );

@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tree } from "anwyn/tree";
-import "anwyn/tree.css";
 
 <Tree
   label="Website"
@@ -89,7 +88,19 @@ import "anwyn/tree.css";
             optional: true,
             children: "Called when an empty folder first opens.",
           },
-          { name: "as", type: "ElementType", default: '"a"', children: "What draws links." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "labels", type: "Partial<TreeLabels>", optional: true, children: "What it says, for translating." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}

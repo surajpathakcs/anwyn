@@ -35,7 +35,6 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <p className={p}>Give it a height, or only a limit. Without either there is nothing to scroll.</p>
       <Code>{`import { ScrollArea } from "anwyn/scroll-area";
-import "anwyn/scroll-area.css";
 
 <ScrollArea label="Guests" style={{ maxHeight: 320 }}>
   <GuestList />

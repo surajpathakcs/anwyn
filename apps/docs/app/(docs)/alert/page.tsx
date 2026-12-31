@@ -31,7 +31,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Alert, Banner } from "anwyn/alert";
-import "anwyn/alert.css";
 
 <Alert tone="warn" title="No ferry on Thursday afternoon">
   A gale is forecast from noon.

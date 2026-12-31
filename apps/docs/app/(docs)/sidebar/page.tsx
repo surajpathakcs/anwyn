@@ -41,11 +41,10 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <Code>{`import Link from "next/link";
 import { Sidebar } from "anwyn/sidebar";
-import "anwyn/sidebar.css";
 
 <div style={{ display: "flex" }}>
   <Sidebar
-    as={Link}
+    render={<Link href="/" />}
     remember="office-menu"
     brand="Ashgrove"
     groups={[
@@ -93,7 +92,19 @@ import "anwyn/sidebar.css";
           { name: "remember", type: "string", optional: true, children: "A localStorage key for the folding." },
           { name: "open", type: "boolean", optional: true, children: "The drawer, on a phone." },
           { name: "onOpenChange", type: "(open) => void", optional: true, children: "The drawer asks." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What renders links." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "labels", type: "{ open?, close?, holds? }", optional: true, children: "The words it says." },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "Which palette it uses." },
         ]}

@@ -35,7 +35,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { ColorPicker } from "anwyn/color-picker";
-import "anwyn/color-picker.css";
 
 <ColorPicker
   label="Colour of the door"

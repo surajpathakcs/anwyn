@@ -81,11 +81,9 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="sundial" />
-      <Code>{`import "anwyn/sundial.css";`}</Code>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Sundial } from "anwyn/sundial";
+      <Code>{`import { Sundial } from "anwyn/sundial";
 import "anwyn/sundial.css";
 
 <Sundial latitude={27.7172} longitude={85.324} timeZone="Asia/Kathmandu" place="Kathmandu" />
@@ -140,7 +138,8 @@ import "anwyn/sundial.css";
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette the stone uses. auto follows the system setting.",
+            children:
+              "Which palette the stone uses. Auto follows your site's own switch, or else the visitor's system.",
           },
           {
             name: "label",

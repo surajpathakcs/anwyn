@@ -48,7 +48,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Popover } from "anwyn/popover";
-import "anwyn/popover.css";
 
 <Popover label="Rates" content={<Rates />}>
   <button type="button">Rates</button>

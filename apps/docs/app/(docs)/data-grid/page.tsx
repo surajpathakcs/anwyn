@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DataGrid } from "anwyn/data-grid";
-import "anwyn/data-grid.css";
 
 const columns = [
   { id: "name", header: "Room" },

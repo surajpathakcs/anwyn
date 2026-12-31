@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tour } from "anwyn/tour";
-import "anwyn/tour.css";
 
 const [open, setOpen] = useState(false);
 

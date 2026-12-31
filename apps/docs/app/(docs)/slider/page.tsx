@@ -23,7 +23,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { RangeSlider, Slider } from "anwyn/slider";
-import "anwyn/slider.css";
 
 <Slider label="The stove" min={10} max={26} step={0.5} marks={[12, 18, 23]} />
 <RangeSlider label="A night" min={60} max={220} minGap={10} histogram={spread} />`}</Code>

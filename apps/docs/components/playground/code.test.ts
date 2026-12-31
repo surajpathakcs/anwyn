@@ -20,6 +20,9 @@ describe("toCode", () => {
       'import { Dust } from "anwyn/dust";\nimport "anwyn/dust.css";\n\n<Dust src="/a.jpg" />',
     );
   });
+  it("shows no stylesheet for an everyday piece, whose styles are in the shared one", () => {
+    assert.ok(!toCode({ ...spec, entry: "select" }, start, {}).includes(".css"));
+  });
   it("skips the stylesheet for a piece without one", () => {
     assert.ok(!toCode({ ...spec, stylesheet: false }, start, {}).includes(".css"));
   });

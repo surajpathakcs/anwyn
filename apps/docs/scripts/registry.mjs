@@ -1,114 +1,44 @@
-// The pure parts of build-registry.mjs: finding what a piece is made of, and making its registry item.
-// Paths are relative to the library's src/, with forward slashes.
-import { posix } from "node:path";
-import postcss from "postcss";
-import { format } from "prettier";
-import ts from "typescript";
+// The pure parts of build-registry.mjs: making the registry items of sections and templates. Components come from npm.
+import { readFileSync } from "node:fs";
+import { extras } from "../../../packages/anwyn/scripts/pieces.mjs";
 
 export const SITE = "https://anwyn.surajpathak.com";
 
-/** What a file imports or re-exports, type-only ones included. */
-export function importsOf(code) {
-  return ts.preProcessFile(code, true, true).importedFiles.map((file) => file.fileName);
-}
+const { version } = JSON.parse(readFileSync(new URL("../../../packages/anwyn/package.json", import.meta.url), "utf8"));
 
-/** The package a bare specifier belongs to, or null for React and Node's own. */
-export function packageOf(specifier) {
-  if (specifier.startsWith("node:")) return null;
-  const parts = specifier.split("/");
-  const name = specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
-  return name === "react" || name === "react-dom" ? null : name;
-}
+/** An import of one stylesheet from npm. The everyday ones are all in styles.css, which the project has once. */
+const STYLES = /^import "anwyn\/([\w-]+)\.css";\n/gm;
 
-/** Follows relative imports from `entry`. `read(path)` returns a file's text, or null if there is none. */
-export function follow(entry, read) {
-  const files = new Map();
-  const packages = new Set();
-  const visit = (path) => {
-    if (files.has(path)) return;
-    const content = read(path);
-    files.set(path, content);
-    for (const specifier of importsOf(content)) {
-      if (!specifier.startsWith(".")) {
-        const name = packageOf(specifier);
-        if (name) packages.add(name);
-        continue;
-      }
-      if (specifier.endsWith(".css")) continue; // styles come compiled, never from source
-      const base = posix.join(posix.dirname(path), specifier);
-      const found = [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find(
-        (candidate) => /\.tsx?$/.test(candidate) && read(candidate) !== null,
-      );
-      if (!found) throw new Error(`${path}: can't find "${specifier}"`);
-      if (!/\.test\.tsx?$/.test(found)) visit(found);
-    }
-  };
-  visit(entry);
-  return { files, dependencies: [...packages].sort() };
-}
+/** Our code as it's copied into a project: without the stylesheets it has already, and with our photographs. */
+const copied = (code) =>
+  code.replace(STYLES, (line, piece) => (extras.has(piece) ? line : "")).replaceAll('"/samples/', `"${SITE}/samples/`);
 
-/** Notes to our own linter. Other projects don't have these rules, and theirs warns about a note it has no use for. */
-const OUR_RULES = /^ *\/\/ eslint-disable-next-line @typescript-eslint\/(?:no-deprecated|no-invalid-void-type)\b.*\n/gm;
-export const withoutOurNotes = (code) => code.replace(OUR_RULES, "");
-
-/** A copied piece brings its own styles, so what imported them from npm goes. */
-const OWN_STYLES = /^import "anwyn\/[\w-]+\.css";\n/gm;
-
-const file = (path, content) => ({
-  path: `components/anwyn/${path}`,
-  content,
-  type: "registry:component",
-  target: `components/anwyn/${path}`,
-});
-
-const tidied = new Map();
-/** A stylesheet as a person would write it: it comes compiled into one line, and a copied piece is there to be changed. */
-export async function readable(css) {
-  const done = tidied.get(css);
-  if (done) return done;
-  const lines = await format(css, { parser: "css", printWidth: 120 });
-  const spaced = lines.replace(/^( *)\}\n(?=\1[^\s}])/gm, "$1}\n\n");
-  tidied.set(css, spaced);
-  return spaced;
-}
-
-/** A registry item. `styles` are [piece, compiled css] pairs. */
-export async function makeItem({ name, title, description, files, dependencies, styles }) {
-  // The piece brings its styles, so there is nothing to forget.
-  const imports = styles.map(([piece]) => `import "${piece === name ? "." : `../${piece}`}/${piece}.css";\n`).join("");
-  const withStyles = (path, code) =>
-    path === `${name}/index.ts` ? code.replace(/^("use client";\n+)?/, (first) => first + imports) : code;
-  const sheets = await Promise.all(
-    styles.map(async ([piece, css]) => file(`${piece}/${piece}.css`, await readable(ownSwitch(css)))),
-  );
-  return {
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name,
-    type: "registry:component",
-    title,
-    description,
-    dependencies,
-    files: [
-      ...[...files].map(([path, content]) => file(path, withStyles(path, ownSwitchCode(withoutOurNotes(content))))),
-      ...sheets,
-    ],
-  };
-}
+/** Said once it's installed. Components follow the visitor's system if the page doesn't say, and a shadcn page is light. */
+const LIGHT =
+  'Anwyn goes dark with the "dark" class, like the rest of your project. If your site is always light, or has no switch yet, put class="light" on <html>.';
 
 /**
- * The registry item of a section: its file and any beside it that it imports, in the project's components/sections,
- * and the pieces it uses, which come from their own items. Its photographs stay on the docs site until they're changed.
+ * What an item needs if any of its files uses a component: the package, and its styles, once, in the global sheet.
+ * `docs` is what the command says at the end.
+ */
+const needsOf = (files, docs) =>
+  files.some(({ content }) => /"anwyn\//.test(content))
+    ? {
+        dependencies: [`anwyn@^${version}`],
+        css: { '@import "anwyn/styles.css"': {} },
+        docs: [docs, LIGHT].filter(Boolean).join(" "),
+      }
+    : docs
+      ? { docs }
+      : {};
+
+/**
+ * The registry item of a section: its file and any beside it that it imports, in the project's components/sections.
+ * The components it uses come from npm. Its photographs stay on the docs site until they're changed.
  */
 export function makeSection({ slug, title, description, source }) {
-  const pieces = new Set();
   const file = (name) => {
-    const content = source(name)
-      .replace(OWN_STYLES, "")
-      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
-        pieces.add(piece);
-        return `"@/components/anwyn/${piece}"`;
-      })
-      .replaceAll('"/samples/', `"${SITE}/samples/`);
+    const content = copied(source(name));
     const path = `components/sections/${name}`;
     return { path, content, type: "registry:component", target: path };
   };
@@ -120,31 +50,10 @@ export function makeSection({ slug, title, description, source }) {
     type: "registry:block",
     title,
     description,
-    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    ...needsOf([main, ...beside]),
     files: [main, ...beside],
   };
 }
-
-/**
- * A piece's stylesheet for a shadcn project. Those go dark by a class, and without it they're light whatever the
- * visitor's system says, so what follows the system is left out: it would put pale words on a light page.
- */
-export function ownSwitch(css) {
-  const root = postcss.parse(css);
-  root.walkAtRules("media", (media) => {
-    if (!/^\(prefers-color-scheme:\s*dark\)$/.test(media.params)) return;
-    media.walkRules((rule) => {
-      if (/\[data-anwyn-theme="?auto"?\]:not\(:is\(\.light/.test(rule.selector)) rule.remove();
-    });
-    media.walkAtRules((inner) => {
-      if (inner.nodes?.length === 0) inner.remove();
-    });
-    if (!media.nodes.length) media.remove();
-  });
-  return root.toString();
-}
-/** The same, for what is drawn by a script. */
-export const ownSwitchCode = (code) => code.replace('"(prefers-color-scheme: dark)"', '"not all"');
 
 /** Where people go once they've signed in. */
 const INSIDE = /(export const inside = )[^;]+;/;
@@ -154,15 +63,8 @@ const INSIDE = /(export const inside = )[^;]+;/;
  * `files` go beside them in components/<slug>.
  */
 export function makeApp({ slug, title, description, pages, files, page, file }) {
-  const pieces = new Set();
   const turn = (code) =>
-    code
-      .replace(OWN_STYLES, "")
-      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
-        pieces.add(piece);
-        return `"@/components/anwyn/${piece}"`;
-      })
-      .replaceAll('"/samples/', `"${SITE}/samples/`)
+    copied(code)
       .replaceAll(`"@/${slug}/`, `"@/components/${slug}/`)
       .replace(/(export const base = )"[^"]*"/, `$1"/${slug}"`)
       // By itself, the account flow leads to its own settings. The starter has an app to lead to.
@@ -185,7 +87,7 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
     type: "registry:block",
     title,
     description,
-    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    ...needsOf([...routes, ...parts]),
     files: [...routes, ...parts],
   };
 }
@@ -197,17 +99,11 @@ export function makeApp({ slug, title, description, pages, files, page, file }) 
  */
 export function makeStarter({ title, description, docs, pages, files, page, file, account }) {
   const flow = makeApp({ ...account, slug: "account", title, description });
-  const needs = new Set(flow.registryDependencies);
-  const need = (name) => needs.add(`${SITE}/r/${name}.json`);
+  const needs = new Set();
   const turn = (code) =>
-    code
-      .replace(OWN_STYLES, "")
-      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
-        need(piece);
-        return `"@/components/anwyn/${piece}"`;
-      })
+    copied(code)
       .replace(/"@\/sections\/([\w-]+)"/g, (_, section) => {
-        need(`section-${section}`);
+        needs.add(`${SITE}/r/section-${section}.json`);
         return `"@/components/sections/${section}"`;
       })
       .replace(/"@\/(starter|account)\//g, '"@/components/$1/')
@@ -235,7 +131,7 @@ export function makeStarter({ title, description, docs, pages, files, page, file
     type: "registry:block",
     title,
     description,
-    docs,
+    ...needsOf([...routes, ...parts, ...kept], docs),
     registryDependencies: [...needs].sort(),
     files: [...routes, ...parts, ...kept],
   };
@@ -267,29 +163,22 @@ export function makeConnector({ slug, title, section, env, dependencies = [], so
   };
 }
 
-/** The registry item of a one-page template: its folder, as app/<slug>. Its photographs stay on the docs site. */
-export function makeTemplate({ slug, title, description, files, file }) {
-  const pieces = new Set();
-  const turn = (code) =>
-    code
-      .replace(OWN_STYLES, "")
-      .replace(/"anwyn\/([\w-]+)"/g, (_, piece) => {
-        pieces.add(piece);
-        return `"@/components/anwyn/${piece}"`;
-      })
-      .replaceAll('"/samples/', `"${SITE}/samples/`);
+/** The registry item of a one-page template: its folder, as app/<route>. Its photographs stay on the docs site. */
+export function makeTemplate({ route, title, description, files, file }) {
   const parts = files.map((name) => {
-    const path = `app/${slug}/${name}`;
-    return { path, content: turn(file(name)), type: "registry:file", target: path };
+    const path = `app/${route}/${name}`;
+    return { path, content: copied(file(name)), type: "registry:file", target: path };
   });
+  const photographs = parts.some(({ content }) => content.includes(`${SITE}/samples/`))
+    ? ` To see our photographs until you add yours, allow ${new URL(SITE).hostname} in images.remotePatterns in next.config.`
+    : "";
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: `template-${slug}`,
+    name: `template-${route}`,
     type: "registry:block",
     title,
     description,
-    docs: `Your page is at /${slug}, and every word is in app/${slug}/content.ts. To see our photographs until you add yours, allow ${new URL(SITE).hostname} in images.remotePatterns in next.config.`,
-    registryDependencies: [...pieces].sort().map((piece) => `${SITE}/r/${piece}.json`),
+    ...needsOf(parts, `Your page is at /${route}, and every word is in app/${route}/content.ts.${photographs}`),
     files: parts,
   };
 }

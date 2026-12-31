@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Rating } from "anwyn/rating";
-import "anwyn/rating.css";
 
 <Rating
   label="How was your stay?"

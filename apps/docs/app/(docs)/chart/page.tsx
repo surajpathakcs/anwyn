@@ -31,7 +31,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Chart } from "anwyn/chart";
-import "anwyn/chart.css";
 
 <Chart
   kind="area"

@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Counter } from "anwyn/counter";
-import "anwyn/counter.css";
 
 <Counter value={8849} />`}</Code>
 

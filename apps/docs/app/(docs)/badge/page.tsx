@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Badge } from "anwyn/badge";
-import "anwyn/badge.css";
 
 <h2>
   The Heather room <Badge tone="good" dot>Confirmed</Badge>

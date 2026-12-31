@@ -1,13 +1,13 @@
-// Writes the shadcn registry (public/r/) public/md/, and public/llms.txt and llms-full.txt from the library's source.
+// Writes the shadcn registry of sections and templates (public/r/), and public/md/, llms.txt and llms-full.txt from the
+// library's source.
 // Needs the library built first, for its compiled stylesheets.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { extras } from "../../../packages/anwyn/scripts/pieces.mjs";
 import {
-  follow,
   makeApp,
   makeBackend,
-  makeItem,
   makeConnector,
   makeTemplate,
   makeSection,
@@ -44,32 +44,21 @@ const order = (slug) => {
 };
 slugs.sort((a, b) => order(a) - order(b));
 
-const missing = new Set();
-const building = slugs.map(async (slug) => {
-  const entry = ["index.ts", "index.tsx"].map((name) => `${slug}/${name}`).find((path) => source(path) !== null);
-  if (!entry) throw new Error(`${slug}: exported, but has no src/${slug}/index.ts`);
-  const { files, dependencies } = follow(entry, source);
-  const folders = new Set([...files.keys()].map((path) => path.split("/")[0]));
-  const styles = [...folders]
-    .filter((folder) => existsSync(`${lib}src/${folder}/${folder}.css`))
-    .flatMap((folder) => {
-      const css = read(`${lib}dist/${folder}.css`);
-      if (css === null) missing.add(folder);
-      return css === null ? [] : [[folder, css]];
-    });
+const built = slugs.map((slug) => {
+  if (!existsSync(`${lib}dist/${slug}.js`)) {
+    console.error(`${slug} isn't in packages/anwyn/dist. Run npm run build -w anwyn first.`);
+    process.exit(1);
+  }
   const known = pieces.find((piece) => piece.slug === slug);
-  const title = known?.name ?? slug[0].toUpperCase() + slug.slice(1).replaceAll("-", " ");
-  const description = known?.blurb ?? "";
-  return { slug, styles, item: await makeItem({ name: slug, title, description, files, dependencies, styles }) };
+  return {
+    slug,
+    title: known?.name ?? slug[0].toUpperCase() + slug.slice(1).replaceAll("-", " "),
+    description: known?.blurb ?? "",
+  };
 });
-const built = await Promise.all(building);
-
-if (missing.size) {
-  console.error(
-    `No compiled stylesheet in packages/anwyn/dist for: ${[...missing].join(", ")}. Run npm run build -w anwyn first.`,
-  );
-  process.exit(1);
-}
+/** The stylesheet to import beside a piece: an everyday one is in styles.css already. */
+const ownStyles = (slug) =>
+  extras.has(slug) && existsSync(`${lib}dist/${slug}.css`) ? `import "anwyn/${slug}.css";` : "";
 
 const out = `${docs}public/r/`;
 rmSync(out, { recursive: true, force: true });
@@ -128,10 +117,16 @@ const starter = makeStarter({
 });
 const whole = templates
   .filter(({ copies }) => copies)
-  .map(({ slug, name, blurb }) => {
+  .map(({ slug, route, name, blurb }) => {
     const folder = `${docs}app/templates/${slug}/`;
     const files = readdirSync(folder).sort();
-    return makeTemplate({ slug, title: name, description: blurb, files, file: (path) => read(`${folder}${path}`) });
+    return makeTemplate({
+      route: route ?? slug,
+      title: name,
+      description: blurb,
+      files,
+      file: (path) => read(`${folder}${path}`),
+    });
   });
 const accountPlans = ["SOLO", "TEAM", "STUDIO"].flatMap((plan) => [`${plan}_MONTH`, `${plan}_YEAR`]);
 const accountBackend = makeBackend({
@@ -158,7 +153,7 @@ const starterBackend = makeStarterBackend(accountBackend, {
   who: read(`${docs}starter/server/who.txt`),
 });
 const ready = [starter, starterBackend, ...apps, accountBackend, ...whole];
-const items = [...built.map(({ item }) => item), ...blocks, ...connects, ...calls, ...ready];
+const items = [...blocks, ...connects, ...calls, ...ready];
 for (const item of items) json(item.name, item);
 json("registry", {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -177,7 +172,7 @@ json("registry", {
 
 const intro = `# Anwyn
 
-> React components for real products. Loading, errors, trying again and empty states are already designed, by touch and by keyboard. Each component is its own import, so you only ship what you use.
+> React components for real products. Loading, errors, trying again and empty states are already designed, by touch and by keyboard. Each component is its own import, so only the code you use is in your site.
 
 Anwyn needs React 19 or later.
 
@@ -187,40 +182,48 @@ Anwyn needs React 19 or later.
 npm i anwyn
 \`\`\`
 
-Or copy a component's source into your project with shadcn:
+Then add its styles once, at the top of your global stylesheet, after Tailwind if you use it:
 
-\`\`\`sh
-npx shadcn@latest add ${SITE}/r/navbar.json
+\`\`\`css
+@import "anwyn/styles.css";
 \`\`\`
 
-## Styles
+That covers the everyday components, so each is one import: \`import { Button } from "anwyn/button";\`. These are less common and bring their own stylesheet, imported beside them, such as \`import "anwyn/chat.css";\`: ${[...extras].filter(ownStyles).sort().join(", ")}.
 
-Each component has its own stylesheet. Import it beside the component, such as \`import "anwyn/navbar.css";\` (the rose needs none). If you copied the source with shadcn, a component brings its styles with it.
+## Links
+
+Give a button an \`href\` and it's a real link. To use your framework's own link, such as Next.js's, hand it over finished: \`<Button render={<Link href="/pricing" />}>Pricing</Button>\`. That works in a server component too.
+
+## Light and dark
+
+Components follow a \`light\` or \`dark\` class, or \`data-theme\`, and otherwise the visitor's system. If the site is always light, put \`class="light"\` on \`<html>\`, or they turn dark for some visitors while the page doesn't.
 
 ## Theming
 
 Tailwind classes and your own CSS work on the outside of a component through \`className\`. If you don't use Tailwind, put your page's reset in \`@layer base\`, or it will also reset the components' padding. For the parts inside, set the component's CSS variables, named \`--anwyn-<component>-*\`. Themed components take a \`theme\` prop: "auto" (the default) follows your site's own switch, or else the visitor's system setting, or set "light" or "dark". Page styles are never reset, and every class is prefixed \`anwyn-\`.
 `;
-const list = built.map(({ slug, item }) => `- [${item.title}](${SITE}/${slug}): ${item.description}`).join("\n");
+const list = built.map(({ slug, title, description }) => `- [${title}](${SITE}/${slug}): ${description}`).join("\n");
 writeFileSync(
   `${docs}public/llms.txt`,
-  `${intro}\n## Components\n\nEach has a plain text page too, with its example and every prop: add .md to its address, such as ${SITE}/select.md.\n\n${list}\n\n## Sections\n\nWhole parts of a page for Tailwind projects, copied with shadcn.\n\n${blocks
+  `${intro}\n## Components\n\nEach has a plain text page too, with its example and every prop: add .md to its address, such as ${SITE}/select.md.\n\n${list}\n\n## Sections\n\nWhole parts of a page, copied into the project with shadcn and yours to change. They need Tailwind, and their components come from npm: the command installs anwyn and adds its styles.\n\n${blocks
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
-    .join("\n")}\n\n## Apps\n\nWhole pages with their routes, for Next.js and Tailwind, copied with shadcn.\n\n${ready
+    .join(
+      "\n",
+    )}\n\n## Templates\n\nWhole pages with their routes, for Next.js and Tailwind, copied in the same way.\n\n${ready
     .map(({ name, title, description }) => `- [${title}](${SITE}/r/${name}.json): ${description}`)
     .join("\n")}\n`,
 );
 
 const readme = read(`${lib}README.md`);
 const paragraphs = (...parts) => parts.filter(Boolean).join("\n\n");
-const full = built.map(({ slug, item }) => {
+const full = built.map(({ slug, title, description }) => {
   const types = source(`${slug}/types.ts`);
   const usage = readmeSection(readme, slug);
   const props = types && `\`\`\`ts\n${propsOf(types)}\n\`\`\``;
   return {
     slug,
-    title: item.title,
-    description: item.description,
+    title,
+    description,
     usage,
     props,
     settings: settingsOf(read(`${lib}dist/${slug}.css`) ?? "", slug),
@@ -237,7 +240,9 @@ for (const { slug, title, description, usage, props, settings } of full) {
     description,
     `From Anwyn, a React component library: ${SITE}/${slug}`,
     `## Install\n\nIt needs React 19 or later.\n\n\`\`\`sh\nnpm i anwyn\n\`\`\``,
-    `Or copy its source into the project:\n\n\`\`\`sh\nnpx shadcn@latest add ${SITE}/r/${slug}.json\n\`\`\``,
+    ownStyles(slug)
+      ? `It has a stylesheet of its own. Import it beside the component: \`${ownStyles(slug)}\``
+      : `Its styles are in the one file for the whole project. Once, at the top of the global stylesheet: \`@import "anwyn/styles.css";\``,
     usage && `## Usage\n\n${usage}`,
     props && `## Props\n\n${props}`,
     settings.length &&
@@ -256,5 +261,5 @@ writeFileSync(
 );
 
 console.log(
-  `registry: ${built.length} pieces, ${blocks.length} sections, ${full.length} text pages, llms.txt and llms-full.txt`,
+  `registry: ${blocks.length} sections, ${ready.length} templates, ${full.length} text pages, llms.txt and llms-full.txt`,
 );

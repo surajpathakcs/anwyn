@@ -43,7 +43,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Timeline } from "anwyn/timeline";
-import "anwyn/timeline.css";
 
 <Timeline
   label="Work"

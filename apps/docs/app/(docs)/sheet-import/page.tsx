@@ -37,7 +37,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { SheetImport } from "anwyn/sheet-import";
-import "anwyn/sheet-import.css";
 
 <SheetImport
   label="Import guests"

@@ -47,7 +47,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Skeleton } from "anwyn/skeleton";
-import "anwyn/skeleton.css";
 
 <Skeleton loading={!guest} label="Loading guest">
   <GuestCard guest={guest ?? example} />

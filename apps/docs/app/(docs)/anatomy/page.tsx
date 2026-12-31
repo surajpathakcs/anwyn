@@ -53,17 +53,13 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="anatomy" />
-      <p className={p}>
-        Anwyn needs React 19 or later, with React DOM. Import the styles once, anywhere: in your root layout, or next to
-        the component.
-      </p>
-      <Code>{`import "anwyn/anatomy.css";`}</Code>
+      <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
       <h3 className={h3}>Basic</h3>
       <p className={p}>Wrap one element. Hover it to see its measurements.</p>
-      <Code>{`
-import { Anatomy } from "anwyn/anatomy";
+      <Code>{`import { Anatomy } from "anwyn/anatomy";
+import "anwyn/anatomy.css";
 
 <Anatomy>
   <button className="rounded-full border px-4 py-2">Save</button>
@@ -188,7 +184,8 @@ const [open, setOpen] = useState(true);
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: 'Which palette the drawing uses. "auto" follows the visitor\'s system setting.',
+            children:
+              "Which palette the drawing uses. Auto follows your site's own switch, or else the visitor's system.",
           },
           {
             name: "className",

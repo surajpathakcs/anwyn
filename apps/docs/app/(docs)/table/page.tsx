@@ -28,7 +28,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Table } from "anwyn/table";
-import "anwyn/table.css";
 
 <Table
   caption="Bookings"

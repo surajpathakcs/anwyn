@@ -20,8 +20,9 @@ npm run typecheck
 
 1. Write it in `packages/anwyn/src/<name>/index.tsx`, starting with `"use client"` if it uses state or effects.
 2. Put its styles in `packages/anwyn/src/<name>/<name>.css`. Prefix every class and keyframe `anwyn-`.
-3. Add it as an entry in `packages/anwyn/tsup.config.ts`, and add `./<name>` and `./<name>.css` to `exports` in `packages/anwyn/package.json`.
-4. Alias both in `apps/docs/next.config.ts` and `apps/docs/tsconfig.json`, and give it a docs page.
+3. Add `./<name>` and `./<name>.css` to `exports` in `packages/anwyn/package.json`. The build and the docs find the folder by themselves.
+4. Its styles go into `anwyn/styles.css`. If few sites will need it, add it to `extras` in `packages/anwyn/scripts/pieces.mjs` and `apps/docs/content/styles.ts` instead, so that it brings its own.
+5. Give it a docs page, an example in `packages/anwyn/README.md`, and a place in `apps/docs/content/pieces.ts` and `groups.ts`.
 
 Every component works with no props, respects reduced motion, renders safely on the server, and is themable with CSS variables.
 

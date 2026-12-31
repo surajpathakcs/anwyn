@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Preview, Tooltip } from "anwyn/tooltip";
-import "anwyn/tooltip.css";
 
 <Tooltip content="Bold" shortcut="Ctrl B">
   <button type="button" aria-label="Bold">B</button>
@@ -54,12 +53,11 @@ import "anwyn/tooltip.css";
 
       <h3 className={h3}>A link preview</h3>
       <Code>{`<Preview
-  href="/walks/quiraing"
+  render={<Link href="/walks/quiraing" />}
   title="The Quiraing"
   description="A ridge walk above the sea."
   image="/quiraing.jpg"
   site="Walks from the house"
-  as={Link}
 >
   the Quiraing
 </Preview>`}</Code>
@@ -90,7 +88,18 @@ import "anwyn/tooltip.css";
           { name: "description", type: "ReactNode", optional: true, children: "A line under it." },
           { name: "image", type: "string", optional: true, children: "The card's photo." },
           { name: "site", type: "ReactNode", optional: true, children: "Where it leads." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What renders the link." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component the link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children: "Your router's finished link, in place of href. Works from a server component.",
+          },
           { name: "theme", type: '"auto" | "light" | "dark"', default: '"auto"', children: "The card's palette." },
         ]}
       />

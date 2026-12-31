@@ -4,7 +4,7 @@
   "tests": {
     "logic": 910,
     "server": 166,
-    "page": 788,
+    "page": 801,
     "browser": 539
   },
   "pieces": {
@@ -53,12 +53,12 @@
       "tests": 14
     },
     "breadcrumbs": {
-      "size": 6863,
+      "size": 7529,
       "tests": 25
     },
     "button": {
-      "size": 12733,
-      "tests": 42
+      "size": 13356,
+      "tests": 45
     },
     "carousel": {
       "size": 5513,
@@ -133,7 +133,7 @@
       "tests": 14
     },
     "dock": {
-      "size": 6862,
+      "size": 7493,
       "tests": 14
     },
     "dust": {
@@ -249,8 +249,8 @@
       "tests": 14
     },
     "navbar": {
-      "size": 7385,
-      "tests": 13
+      "size": 7986,
+      "tests": 14
     },
     "notifications": {
       "size": 11215,
@@ -261,7 +261,7 @@
       "tests": 10
     },
     "pagination": {
-      "size": 5574,
+      "size": 6186,
       "tests": 24
     },
     "panels": {
@@ -269,7 +269,7 @@
       "tests": 17
     },
     "peek": {
-      "size": 5362,
+      "size": 5979,
       "tests": 19
     },
     "phone-field": {
@@ -337,7 +337,7 @@
       "tests": 21
     },
     "sidebar": {
-      "size": 9247,
+      "size": 9868,
       "tests": 17
     },
     "sideways": {
@@ -417,8 +417,8 @@
       "tests": 26
     },
     "tooltip": {
-      "size": 4295,
-      "tests": 12
+      "size": 4974,
+      "tests": 14
     },
     "tour": {
       "size": 7723,
@@ -429,7 +429,7 @@
       "tests": 24
     },
     "tree": {
-      "size": 9444,
+      "size": 10036,
       "tests": 18
     },
     "upload": {

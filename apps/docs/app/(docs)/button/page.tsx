@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "anwyn/button";
 import "anwyn/button.css";
 import {
@@ -17,7 +18,6 @@ import {
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
 import { ButtonGallery } from "./gallery";
-import { LinkButton } from "./link-button";
 import { ButtonPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "button") ?? pieces[0];
@@ -55,8 +55,7 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="button" />
-      <Code>{`import { Button } from "anwyn/button";
-import "anwyn/button.css";`}</Code>
+      <Code>{`import { Button } from "anwyn/button";`}</Code>
 
       <h2 className={h2} id="usage">
         Usage
@@ -157,20 +156,23 @@ import "anwyn/button.css";`}</Code>
 
       <h3 className={h3}>As a link</h3>
       <p className={p}>
-        Give it an <C>href</C> and it&apos;s a real link. To use your router&apos;s link, pass it with <C>as</C>. In
-        Next.js, do that once in a client file and use the result anywhere, server components included.
+        Give it an <C>href</C> and it&apos;s a real link.
       </p>
-      <Code>{`"use client";
+      <Code>{`<Button href="/pricing">See pricing</Button>`}</Code>
+      <p className={p}>
+        To move between pages with your router&apos;s own link, without a full reload, hand that link to <C>render</C>.
+        It works in server components too.
+      </p>
+      <Code>{`import Link from "next/link";
+import { Button } from "anwyn/button";
 
-import Link from "next/link";
-import { Button, type LinkButtonProps } from "anwyn/button";
-
-export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...props} />;`}</Code>
-      <Code>{`<LinkButton href="/" variant="soft">All components</LinkButton>`}</Code>
+<Button variant="soft" render={<Link href="/components" />}>
+  All components
+</Button>`}</Code>
       <div className="mt-6">
-        <LinkButton href="/" variant="soft">
+        <Button variant="soft" render={<Link href="/components" />}>
           All components
-        </LinkButton>
+        </Button>
       </div>
 
       <h3 className={h3}>Your own state</h3>
@@ -238,12 +240,23 @@ export const LinkButton = (props: LinkButtonProps) => <Button as={Link} {...prop
             children: "What screen readers hear when the status changes.",
           },
           { name: "href", type: "string", optional: true, children: "Makes it a link. A link has no status." },
-          { name: "as", type: "ElementType", default: '"a"', children: "The component to render the link with." },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children: "Your router's finished link, in place of href. Works from a server component.",
+          },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component the link is rendered with. In a server component, use render.",
+          },
           {
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette it uses. Auto follows the visitor's system setting.",
+            children: "Which palette it uses. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />

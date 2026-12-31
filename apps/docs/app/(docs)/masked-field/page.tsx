@@ -40,7 +40,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { MaskedField } from "anwyn/masked-field";
-import "anwyn/masked-field.css";
 
 <MaskedField label="Sort code" name="sort" mask="99-99-99" hint="Six digits" />`}</Code>
       <p className={p}>

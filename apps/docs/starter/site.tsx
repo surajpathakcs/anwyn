@@ -15,7 +15,14 @@ import { askHelp, joinLetter } from "./data";
 export function Site({ children }: { children: ReactNode }) {
   return (
     <div className="w-full bg-background text-foreground">
-      <Header name={product.name} home={home} items={menu} signIn={account} start={account} as={Link} />
+      <Header
+        name={product.name}
+        home={home}
+        items={menu}
+        signIn={account}
+        start={account}
+        render={<Link href="/" />}
+      />
       <main>{children}</main>
       <Footer
         name={product.name}

@@ -31,7 +31,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Combobox, MultiCombobox } from "anwyn/combobox";
-import "anwyn/combobox.css";
 
 <Combobox label="Guest" name="guest" options={[{ value: "iona", label: "Iona MacLeod", detail: "Loft" }]} />
 

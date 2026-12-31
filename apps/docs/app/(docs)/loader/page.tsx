@@ -28,7 +28,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Loader } from "anwyn/loader";
-import "anwyn/loader.css";
 
 {busy ? (
   <Loader kind="leaf" label="Looking for free nights"

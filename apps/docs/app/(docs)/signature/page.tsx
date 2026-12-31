@@ -36,7 +36,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Signature } from "anwyn/signature";
-import "anwyn/signature.css";
 
 <Signature label="Your signature" name="signature" required />`}</Code>
       <p className={p}>A handle gives the SVG or a picture of it:</p>

@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Select } from "anwyn/select";
-import "anwyn/select.css";
 
 <Select
   label="Room"

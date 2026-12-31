@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Tabs } from "anwyn/tabs";
-import "anwyn/tabs.css";
 
 <Tabs
   label="Landscape"

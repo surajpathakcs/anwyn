@@ -57,7 +57,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DatePicker } from "anwyn/date-picker";
-import "anwyn/date-picker.css";
 
 <DatePicker label="Ferry from Mallaig" name="ferry" min="2027-04-01" />`}</Code>
       <FerryDemo />

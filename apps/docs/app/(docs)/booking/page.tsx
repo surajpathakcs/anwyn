@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Booking } from "anwyn/booking";
-import "anwyn/booking.css";
 
 <Booking
   title="Introductory call"

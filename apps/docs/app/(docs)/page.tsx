@@ -19,7 +19,7 @@ const link = "underline decoration-rule underline-offset-4 transition-colors hov
 // Only for the look with a serif, so it waits until that is chosen.
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", preload: false });
 
-const api = `// account/api.ts
+const api = `// components/account/api.ts
 export const api: AccountApi = {
   async sendCode({ email }) {
     await auth.emailCode(email);
@@ -37,7 +37,7 @@ const ways = [
   {
     name: "A whole site",
     about: "Arrange the sections, and copy them in with one command.",
-    href: "/sections/compose",
+    href: "/composer",
   },
   {
     name: "A whole product",

@@ -53,7 +53,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Board } from "anwyn/board";
-import "anwyn/board.css";
 
 const [columns, setColumns] = useState(spring);
 

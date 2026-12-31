@@ -37,7 +37,8 @@ export default function DashboardPage() {
       <p className={p}>
         It needs Next.js with Tailwind and shadcn. The pages arrive in <C>app/dashboard</C>, and everything they&apos;re
         made of in <C>components/dashboard</C>. Open <C>/dashboard</C> and it runs, with invented customers. It takes
-        its colours from your theme.
+        its colours from your theme. Those files are yours to change. The components they use come from <C>anwyn</C> on
+        npm, which the command installs.
       </p>
 
       <h2 className={h2}>What&apos;s in it</h2>

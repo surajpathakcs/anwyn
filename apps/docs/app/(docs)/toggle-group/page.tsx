@@ -33,7 +33,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { ToggleGroup } from "anwyn/toggle-group";
-import "anwyn/toggle-group.css";
 
 <ToggleGroup
   label="Arrivals by"

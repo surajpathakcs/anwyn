@@ -42,7 +42,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Crop } from "anwyn/crop";
-import "anwyn/crop.css";
 
 <Crop
   src={file}

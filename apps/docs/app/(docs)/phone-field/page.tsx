@@ -45,7 +45,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { PhoneField } from "anwyn/phone-field";
-import "anwyn/phone-field.css";
 
 <PhoneField label="Your phone number" name="phone" country="GB" favorites={["GB", "IE"]} />`}</Code>
       <p className={p}>

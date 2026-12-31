@@ -37,7 +37,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { confirm, Confirmer } from "anwyn/confirm";
-import "anwyn/confirm.css";
 
 // Once, near the root.
 <Confirmer />;

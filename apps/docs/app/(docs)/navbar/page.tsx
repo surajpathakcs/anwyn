@@ -43,10 +43,9 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <Code>{`import Link from "next/link";
 import { Navbar } from "anwyn/navbar";
-import "anwyn/navbar.css";
 
 <Navbar
-  as={Link}
+  render={<Link href="/" />}
   brand={<Link href="/">Ashgrove</Link>}
   labels={{ open: "Open menu", close: "Close menu" }}
   items={[
@@ -64,7 +63,19 @@ import "anwyn/navbar.css";
           { name: "labels", type: "{ open, close }", children: "Names of the phone menu's button." },
           { name: "end", type: "ReactNode", optional: true, children: "At the end of the bar, on a phone too." },
           { name: "label", type: "string", default: '"Main"', children: "The navigation's name." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What renders links." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "sticky", type: "boolean", default: "true", children: "Whether it stays at the top." },
           {
             name: "hideOnScroll",

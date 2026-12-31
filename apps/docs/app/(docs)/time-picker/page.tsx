@@ -35,7 +35,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { TimePicker } from "anwyn/time-picker";
-import "anwyn/time-picker.css";
 
 <TimePicker label="Supper at" name="supper" min="18:00" max="21:00" step={15} required />`}</Code>
 

@@ -2,103 +2,17 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
-  follow,
   makeApp,
   makeBackend,
   makeStarter,
   makeStarterBackend,
   makeTemplate,
   makeConnector,
-  makeItem,
   makeSection,
-  ownSwitch,
-  ownSwitchCode,
-  packageOf,
   propsOf,
-  readable,
   readmeSection,
   settingsOf,
-  withoutOurNotes,
 } from "./registry.mjs";
-
-const src = {
-  "a/index.ts": '"use client";\nexport { A } from "./a";\nexport type { P } from "./types";',
-  "a/a.tsx": [
-    'import { useId } from "react";',
-    'import { x } from "@scope/pkg/sub";',
-    'import { cx } from "../internal/cx";',
-    'import { B } from "../b";',
-    '// import "./gone";',
-    'import type { P } from "./types";',
-  ].join("\n"),
-  "a/types.ts": "export interface P {}",
-  "internal/cx.ts": "export const cx = 1;",
-  "b/index.ts": 'export * from "./b.node.test";',
-  "b/b.node.test.ts": 'import "vitest";',
-};
-const read = (path) => src[path] ?? null;
-
-test("follows imports into other folders, skipping tests and comments", () => {
-  const { files, dependencies } = follow("a/index.ts", read);
-  assert.deepEqual([...files.keys()].sort(), ["a/a.tsx", "a/index.ts", "a/types.ts", "b/index.ts", "internal/cx.ts"]);
-  assert.deepEqual(dependencies, ["@scope/pkg"]);
-});
-
-test("says which import is missing", () => {
-  assert.throws(() => follow("c.ts", (path) => (path === "c.ts" ? 'import "./no";' : null)), /c\.ts.*\.\/no/);
-});
-
-test("leaves React out of the packages", () => {
-  assert.equal(packageOf("react-dom/client"), null);
-  assert.equal(packageOf("clsx"), "clsx");
-});
-
-test("keeps the folder shape and adds the styles", async () => {
-  const item = await makeItem({
-    name: "a",
-    files: new Map([
-      ["a/index.ts", '"use client";\nexport * from "./a";'],
-      ["a/a.tsx", "code"],
-    ]),
-    dependencies: [],
-    styles: [
-      ["a", ".a{}"],
-      ["b", ".b{}"],
-    ],
-  });
-  assert.deepEqual(
-    item.files.map((file) => file.target),
-    ["a/index.ts", "a/a.tsx", "a/a.css", "b/b.css"].map((path) => `components/anwyn/${path}`),
-  );
-  assert.equal(item.files[0].content, '"use client";\nimport "./a.css";\nimport "../b/b.css";\nexport * from "./a";');
-});
-
-test("writes a copied stylesheet out in lines, and changes nothing in it", async () => {
-  const css =
-    '@layer base{.a{color:red;margin:0}.a[b="}"]{--x: ;inset:0}}@media (width<30em){.a::before{content:"a  b"}}';
-  const written = await readable(css);
-  assert.equal(
-    written,
-    `@layer base {
-  .a {
-    color: red;
-    margin: 0;
-  }
-
-  .a[b="}"] {
-    --x: ;
-    inset: 0;
-  }
-}
-
-@media (width<30em) {
-  .a::before {
-    content: "a  b";
-  }
-}
-`,
-  );
-});
 
 test("finds a README example and keeps doc comments", () => {
   const readme = '## C\n\n### A\n\nText.\n\n`from "anwyn/a"`\n\n[Props →](x)\n\n## Styles\n';
@@ -109,13 +23,23 @@ test("finds a README example and keeps doc comments", () => {
   );
 });
 
-test("points a section at the copied pieces and the site's photographs", () => {
-  const code = 'import { A } from "anwyn/a-b";\nimport "anwyn/a-b.css";\nconst photo = "/samples/p1.jpg";\n';
+/** What an item that uses a component asks for: the package, and its styles once in the global stylesheet. */
+const usesAnwyn = (item) => {
+  assert.equal(item.dependencies.length, 1);
+  assert.match(item.dependencies[0], /^anwyn@\^\d+\.\d+\.\d+$/);
+  assert.deepEqual(item.css, { '@import "anwyn/styles.css"': {} });
+};
+
+test("a section uses the components on npm, and our photographs", () => {
+  const code =
+    'import { A } from "anwyn/a-b";\nimport "anwyn/a-b.css";\nimport "anwyn/chat.css";\nconst photo = "/samples/p1.jpg";\n';
   const item = makeSection({ slug: "hero", title: "Hero", description: "", source: () => code });
-  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/a-b.json"]);
+  usesAnwyn(item);
+  assert.equal(item.registryDependencies, undefined);
+  // The everyday styles are in the one file. Chat's aren't, so its line stays.
   assert.equal(
     item.files[0].content,
-    'import { A } from "@/components/anwyn/a-b";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
+    'import { A } from "anwyn/a-b";\nimport "anwyn/chat.css";\nconst photo = "https://anwyn.surajpathak.com/samples/p1.jpg";\n',
   );
 });
 
@@ -126,6 +50,7 @@ test("a section brings the files beside it", () => {
     item.files.map(({ path }) => path),
     ["components/sections/pay.tsx", "components/sections/pay-rules.ts"],
   );
+  assert.equal(item.dependencies, undefined, "it uses no component, so it needs no package");
 });
 
 test("a connector that opens with a path in app/ is put there, with the packages it needs", () => {
@@ -178,9 +103,9 @@ test("an app brings its routes and its parts, and links to where it will be", ()
   );
   assert.match(item.files[0].content, /"@\/components\/desk\/home"/);
   assert.equal(item.files[1].content, 'export const base = "/desk";');
-  assert.match(item.files[2].content, /"@\/components\/anwyn\/button"/);
+  assert.match(item.files[2].content, /"anwyn\/button"/);
   assert.doesNotMatch(item.files[2].content, /\.css/);
-  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/button.json"]);
+  usesAnwyn(item);
 });
 
 const starterCode = {
@@ -227,10 +152,8 @@ test("the starter puts the site at the front, and brings sign-up that leads into
   assert.equal(files["components/starter/base.ts"], 'export const home = "/";\nexport const app = "/app";');
   assert.match(files["components/starter/site.tsx"], /"@\/components\/account\/base"/);
   assert.equal(files["components/account/base.ts"], 'export const base = "/account";\nexport const inside = "/app";');
-  assert.deepEqual(item.registryDependencies, [
-    "https://anwyn.surajpathak.com/r/button.json",
-    "https://anwyn.surajpathak.com/r/section-footer.json",
-  ]);
+  usesAnwyn(item);
+  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/section-footer.json"]);
 });
 
 test("the account flow by itself still leads to its own settings", () => {
@@ -265,30 +188,23 @@ test("the built starter asks for nothing that isn't there, and has no address of
   const built = new Set(readdirSync(folder));
   for (const address of item.registryDependencies) assert.ok(built.has(address.split("/").at(-1)), address);
   for (const { target, content } of item.files) {
-    assert.doesNotMatch(content, /\/templates\/|"anwyn\/|"@\/(?!components\/)/, target);
+    assert.doesNotMatch(content, /\/templates\/|"@\/(?!components\/)/, target);
     for (const [, path] of content.matchAll(/"@\/(components\/(?:starter|account)\/[\w-]+)"/g)) {
       assert.ok(there.has(path), `${target} needs ${path}`);
     }
   }
 });
 
-test("a copied piece goes dark by the project's own class, and not by the visitor's system", () => {
-  const css =
-    ":where(.a){--a:1}:where(.a):where([data-anwyn-theme=dark],:is(.dark,[data-theme=dark]) [data-anwyn-theme=auto]){--a:2}" +
-    "@media (prefers-color-scheme:dark){:where(.a):where([data-anwyn-theme=auto]:not(:is(.light,[data-theme=light]) *)){--a:2}@supports (color:red){:where(.a):where([data-anwyn-theme=auto]:not(:is(.light,[data-theme=light]) *)){--a:3}}}" +
-    "@media (prefers-reduced-motion:reduce){.a{transition:none}}";
-  const own = ownSwitch(css);
-  assert.ok(!own.includes("prefers-color-scheme"));
-  assert.ok(own.includes(":is(.dark,") && own.includes("prefers-reduced-motion"));
-  assert.equal(ownSwitchCode('const D = "(prefers-color-scheme: dark)";'), 'const D = "not all";');
-});
-
-test("no built piece follows the visitor's system", () => {
+test("everything built brings the package, and never a copy of a component", () => {
   const folder = new URL("../public/r/", import.meta.url);
-  const wrong = readdirSync(folder).filter(
-    (name) =>
-      /^(?!registry)/.test(name) && /prefers-color-scheme:\s*dark/.test(readFileSync(new URL(name, folder), "utf8")),
-  );
+  const wrong = readdirSync(folder)
+    .filter((name) => name !== "registry.json")
+    .flatMap((name) => {
+      const { files, dependencies = [] } = JSON.parse(readFileSync(new URL(name, folder), "utf8"));
+      const code = files.map(({ target, content }) => `${target}\n${content}`).join("\n");
+      const needs = /"anwyn\//.test(code) !== dependencies.some((one) => one.startsWith("anwyn@"));
+      return needs || /components\/anwyn\//.test(code) ? [name] : [];
+    });
   assert.deepEqual(wrong, []);
 });
 
@@ -320,7 +236,7 @@ test("a one-page template becomes a route, with its pieces and our photographs",
     "page.tsx": 'import { Copy } from "anwyn/copy";\nimport "anwyn/copy.css";\nimport { src } from "./content";',
   };
   const item = makeTemplate({
-    slug: "hello",
+    route: "hello",
     title: "",
     description: "",
     files: Object.keys(code),
@@ -331,22 +247,10 @@ test("a one-page template becomes a route, with its pieces and our photographs",
     ["app/hello/content.ts", "app/hello/page.tsx"],
   );
   assert.match(item.files[0].content, /"https:\/\/anwyn\.surajpathak\.com\/samples\/a\.jpg"/);
-  assert.match(item.files[1].content, /"@\/components\/anwyn\/copy"/);
+  assert.match(item.files[1].content, /"anwyn\/copy"/);
   assert.doesNotMatch(item.files[1].content, /copy\.css/);
-  assert.deepEqual(item.registryDependencies, ["https://anwyn.surajpathak.com/r/copy.json"]);
-});
-
-test("a copied piece leaves our own linter's notes behind, and keeps the ones others need", () => {
-  const code = [
-    "  // eslint-disable-next-line @typescript-eslint/no-deprecated -- for old browsers",
-    "  clip: 0,",
-    "  // eslint-disable-next-line react-hooks/exhaustive-deps -- once",
-    "}, []);",
-  ].join("\n");
-  assert.equal(
-    withoutOurNotes(code),
-    "  clip: 0,\n  // eslint-disable-next-line react-hooks/exhaustive-deps -- once\n}, []);",
-  );
+  usesAnwyn(item);
+  assert.match(item.docs, /remotePatterns/);
 });
 
 test("lists a stylesheet's own settings once, and nobody else's", () => {

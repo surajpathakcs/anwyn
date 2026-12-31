@@ -15,26 +15,35 @@ React components for real products. Over 100 of them, from a button to a data ta
 npm i anwyn
 ```
 
+Add the styles once, at the top of your global stylesheet:
+
+```css
+@import "anwyn/styles.css";
+```
+
+Then each component is one import:
+
 ```tsx
 import { Button } from "anwyn/button";
-import "anwyn/button.css";
 
 <Button onClick={() => saveBooking()}>Save</Button>;
 ```
 
-If `saveBooking` returns a promise, the button shows the wait, then a tick, or a mark if it failed. There's no provider to add and nothing to set up. It needs React 19 or later.
+If `saveBooking` returns a promise, the button shows the wait, then a tick, or a mark if it failed. There's no provider to add. It needs React 19 or later.
 
-**Prefer to own the code?** Copy a component into your project with shadcn. Its styles come with it.
+The larger and rarer ones, such as Chat, Video and Globe, need one more line for their styles, shown on their pages. If your site is always light, put `class="light"` on `<html>`, or the components turn dark for visitors whose system is.
+
+**Want more than single parts?** Sections and templates are copied into your project, and yours to change. The components in them still come from npm.
 
 ```sh
-npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
+npx shadcn@latest add https://anwyn.surajpathak.com/r/section-pricing.json
 ```
 
 ## Why use it
 
 - **Built for the bad days too.** Waiting, empty and failed are designed, not left to you.
 - **It works with your backend.** Forms and tables take plain functions, so any API, validation or database will do.
-- **No dependencies.** It brings no other package, and only what you import reaches your visitors.
+- **No dependencies.** It brings no other package, and only the components you import are in your code.
 - **For everyone.** Components work by keyboard, have names for screen readers, and keep still for people who ask for less motion.
 - **It looks like yours.** Three lines set your colour and corners everywhere, and a few more the greys, text size and paper. Tailwind classes work too.
 
@@ -68,9 +77,9 @@ npx shadcn@latest add https://anwyn.surajpathak.com/r/button.json
 
 **Showpieces:** [Anatomy](https://anwyn.surajpathak.com/anatomy), [Dust](https://anwyn.surajpathak.com/dust), [Globe](https://anwyn.surajpathak.com/globe), [Holo card](https://anwyn.surajpathak.com/holo-card), [Letter](https://anwyn.surajpathak.com/letter), [Liquid](https://anwyn.surajpathak.com/liquid), [Pond](https://anwyn.surajpathak.com/pond), [Rose](https://anwyn.surajpathak.com/rose), [Sundial](https://anwyn.surajpathak.com/sundial)
 
-**Working parts:** [Help](https://anwyn.surajpathak.com/sections/help) that answers with AI, [Share](https://anwyn.surajpathak.com/sections/share), [API keys](https://anwyn.surajpathak.com/sections/api-keys), [Getting started](https://anwyn.surajpathak.com/sections/getting-started), [Feedback](https://anwyn.surajpathak.com/sections/feedback) and [Cookie consent](https://anwyn.surajpathak.com/sections/cookies). One command each, then give them your functions.
+**Sections that do a job:** [Help](https://anwyn.surajpathak.com/sections/help) that answers with AI, [Share](https://anwyn.surajpathak.com/sections/share), [API keys](https://anwyn.surajpathak.com/sections/api-keys), [Getting started](https://anwyn.surajpathak.com/sections/getting-started), [Feedback](https://anwyn.surajpathak.com/sections/feedback) and [Cookie consent](https://anwyn.surajpathak.com/sections/cookies). One command each, then give them your functions.
 
-**Whole screens:** a [sign-up to paid flow](https://anwyn.surajpathak.com/templates) with its backend, a dashboard, portfolios and a landing page. Copy one and change it.
+**Templates:** a [SaaS starter](https://anwyn.surajpathak.com/starter), a [sign-up to paid flow](https://anwyn.surajpathak.com/account) with its backend, a [dashboard](https://anwyn.surajpathak.com/dashboard), [portfolios and a landing page](https://anwyn.surajpathak.com/templates). Copy one and change it.
 
 ## Using an AI assistant?
 

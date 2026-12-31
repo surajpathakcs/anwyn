@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Breadcrumbs } from "anwyn/breadcrumbs";
-import "anwyn/breadcrumbs.css";
 
 <Breadcrumbs
   items={[
@@ -45,7 +44,7 @@ import "anwyn/breadcrumbs.css";
 />`}</Code>
 
       <h3 className={h3}>Your router&apos;s links, and your own separator</h3>
-      <Code>{`<Breadcrumbs as={Link} separator="/" items={items} />`}</Code>
+      <Code>{`<Breadcrumbs render={<Link href="/" />} separator="/" items={items} />`}</Code>
       <LinksDemo />
 
       <h3 className={h3}>For search engines</h3>
@@ -66,7 +65,19 @@ import "anwyn/breadcrumbs.css";
           },
           { name: "label", type: "string", default: '"Breadcrumbs"', children: "Its name for screen readers." },
           { name: "separator", type: "ReactNode", default: "a chevron", children: "What stands between two crumbs." },
-          { name: "as", type: "ElementType", default: '"a"', children: "What to render links with, such as Link." },
+          {
+            name: "as",
+            type: "ElementType",
+            default: '"a"',
+            children: "The component each link is rendered with. In a server component, use render.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            optional: true,
+            children:
+              "A finished link to make each one from, such as <Link href='/' />. Works from a server component.",
+          },
           { name: "structured", type: "boolean", default: "false", children: "Adds the path for search engines." },
           {
             name: "base",

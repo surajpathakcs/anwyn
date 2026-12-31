@@ -5,7 +5,7 @@ description: Build React interfaces with Anwyn, a library of over 100 accessible
 
 # Anwyn
 
-React components, each with its own import and stylesheet. There is no provider to add. It needs React 19 or later.
+React components, each with its own import, and one stylesheet for the project. There is no provider to add. It needs React 19 or later.
 
 ## Before you start
 
@@ -25,14 +25,21 @@ cat node_modules/anwyn/dist/data-table.d.ts                    # every prop, eac
 
 Not installed yet? The same is at `https://anwyn.surajpathak.com/data-table.md`, and so for every component: its import name with `.md` after it.
 
-**Import two things**, the component and its stylesheet. Without the second it has no looks:
+**Add the styles once**, at the top of the global stylesheet, after Tailwind if the project uses it. Without them the components have no looks:
+
+```css
+@import "anwyn/styles.css";
+```
+
+**Then import only the component:**
 
 ```tsx
 import { Button } from "anwyn/button";
-import "anwyn/button.css";
 ```
 
-With more than about 15 of them, put `import "anwyn/styles.css";` once in the root layout and leave out the single ones.
+The AI, photograph, page effect and showpiece components, and the text editor, aren't in that file. Import theirs beside them, such as `import "anwyn/chat.css";`. If `node_modules/anwyn/README.md` shows a `.css` line in a component's example, it needs that line.
+
+**For links,** give a Button an `href`. To use the framework's own link, hand it over finished: `<Button render={<Link href="/pricing" />}>Pricing</Button>`. It works in a server component too.
 
 ## Which one
 
@@ -67,7 +74,7 @@ Use the import name in the brackets: `Select (select)` is `anwyn/select`.
 
 At most one from the last row on a page, and never in a tool people use all day.
 
-## Whole parts, already put together
+## Sections and templates
 
 For a Next.js project with Tailwind and shadcn, these are quicker than starting from single components. The code goes into the project:
 
@@ -75,9 +82,9 @@ For a Next.js project with Tailwind and shadcn, these are quicker than starting 
 npx shadcn@latest add https://anwyn.surajpathak.com/r/app-dashboard.json
 ```
 
-`app-dashboard`, `app-account` (sign-in to billing), `template-introduction`, `template-visitors` (portfolios), working parts (`section-help` for AI answers in the corner, `section-share`, `section-api-keys`, `section-getting-started`, `section-feedback`, `section-cookies`), and parts of a page such as `section-header`, `section-pricing`, `section-checkout`, `section-contact` and `section-sign-in`. The full list is in `https://anwyn.surajpathak.com/llms.txt`.
+Templates: `app-starter` (a site, sign-up and an app, for a new project), `app-dashboard`, `app-account` (sign-in to billing), `template-portfolio`, `template-introduction`, `template-visitors` (portfolios too), `template-landing`, `template-front-desk`. Sections that do a job (`section-help` for AI answers in the corner, `section-share`, `section-api-keys`, `section-getting-started`, `section-feedback`, `section-cookies`), and sections of a page such as `section-header`, `section-pricing`, `section-checkout`, `section-contact` and `section-sign-in`. The full list is in `https://anwyn.surajpathak.com/llms.txt`.
 
-A single component can be copied the same way, as `/r/button.json`. Prefer the package unless the user wants to change how one works inside: a copy doesn't get fixes.
+The command installs `anwyn` and adds its styles, so there's nothing else to set up. Only the section or the pages are copied: change those freely. Components stay in the package, and are never copied.
 
 ## Make it look like the project
 
@@ -143,7 +150,7 @@ This is what the library is best at. Don't add your own spinners, disabled state
   - Anwyn's fields show their own errors. They need no `error` prop and no wiring.
   - In a dialog, close it and call `toast` at the end of `send`, and give the form a new `key` each time it opens, so that it's empty.
   - `<DateRangePicker name="stay">` sends `stay.from` and `stay.to`.
-- The ready-made parts of a page take the same kind of function, but it answers `{ errors: { … } }` or `{ message: "…" }`.
+- Sections that send something take the same kind of function, but it answers `{ errors: { … } }` or `{ message: "…" }`.
 - `toast.follow(promise, { busy, done, failed })` needs one `<Toaster />` in the page, and `await confirm({ … })` needs one `<Confirmer />`.
 
 Check on the server what a form sends: the checks in the browser are only there to help.
@@ -158,11 +165,11 @@ Check on the server what a form sends: the checks in the browser are only there 
 
 The components are client components already, so a server component can render them. But a function can't cross from a server component to a client one, except a server action: put `"use client"` in the file that passes `onClick`, `onValueChange`, `keyOf` or `columns` with a `render`.
 
-A link that looks like a button is `<Button href="/rooms" as={Link}>`, from a client file.
+A link that looks like a button is `<Button render={<Link href="/rooms" />}>Rooms</Button>`, from any file.
 
 ## Before you say it's done
 
-- Every component you import has its stylesheet, or `anwyn/styles.css` is imported once.
+- `anwyn/styles.css` is imported once, and each component that has its own stylesheet has it beside it.
 - Every field has a `label`, and everything that is only an icon has a name.
 - The type check passes. The types are strict, so an error usually means that a prop was guessed: read the `.d.ts`.
 - You looked at it at 390 px wide, and in the dark if the site has it.

@@ -46,7 +46,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Dialog } from "anwyn/dialog";
-import "anwyn/dialog.css";
 
 const [open, setOpen] = useState(false);
 
@@ -90,7 +89,7 @@ const [open, setOpen] = useState(false);
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette it uses. Auto follows the visitor's system setting.",
+            children: "Which palette it uses. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />

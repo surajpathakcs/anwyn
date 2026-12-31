@@ -36,7 +36,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { DataTable } from "anwyn/data-table";
-import "anwyn/data-table.css";
 
 <DataTable
   caption="Bookings"

@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Bell, Notifications } from "anwyn/notifications";
-import "anwyn/notifications.css";
 
 <Notifications
   items={[{ id: "1", title: "The ferry is late", at: new Date(), group: "ailsa", href: "/messages/1" }]}

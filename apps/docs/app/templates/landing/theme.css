@@ -11,6 +11,13 @@
   background: var(--paper);
   color: var(--ink);
 }
+/* Your site's own switch comes before the visitor's system. */
+.light .ashgrove {
+  color-scheme: light;
+}
+.dark .ashgrove {
+  color-scheme: dark;
+}
 .ashgrove section[id] {
   scroll-margin-top: 4.5rem;
 }

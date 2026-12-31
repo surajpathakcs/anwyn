@@ -13,15 +13,11 @@ export default function SectionsPage() {
     <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <h1 className="text-4xl font-medium tracking-tight">Sections</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Whole parts of a page. One command puts the file in your project, with your words at the top of it to change.
-        They take their colours from your theme.
+        One part of a page, like pricing. Copy it and make it yours.
       </p>
       <p className="mt-4">
-        <Link
-          href="/sections/compose"
-          className="underline decoration-rule underline-offset-4 hover:decoration-current"
-        >
-          Try a few of them together
+        <Link href="/composer" className="underline decoration-rule underline-offset-4 hover:decoration-current">
+          Put a few together in the composer
         </Link>
       </p>
       {families.map(({ slug, name, blurb }) => (

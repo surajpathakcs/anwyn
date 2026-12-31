@@ -49,7 +49,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Filters, matches, type Filter } from "anwyn/filters";
-import "anwyn/filters.css";
 
 const fields = [
   { id: "room", label: "Room", kind: "choice", options: rooms },

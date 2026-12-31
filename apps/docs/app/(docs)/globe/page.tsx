@@ -53,12 +53,10 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="globe" />
-      <Code>{`import "anwyn/globe.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Globe } from "anwyn/globe";
+      <Code>{`import { Globe } from "anwyn/globe";
 import "anwyn/globe.css";
 
 const places = [

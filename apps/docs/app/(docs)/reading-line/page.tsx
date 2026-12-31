@@ -54,14 +54,10 @@ export default function ReadingLinePage() {
 
         <h2 className={h2}>Install</h2>
         <Install slug="reading-line" />
-        <p className={p}>
-          Anwyn needs React 19 or later. Import the styles once, anywhere: in your root layout, or next to the
-          component.
-        </p>
+        <p className={p}>Anwyn needs React 19 or later.</p>
 
         <h2 className={h2}>Usage</h2>
-        <Code>{`
-import { ReadingLine } from "anwyn/reading-line";
+        <Code>{`import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
 
 export default function Post() {

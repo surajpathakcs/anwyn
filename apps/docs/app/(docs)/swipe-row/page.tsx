@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { SwipeRow } from "anwyn/swipe-row";
-import "anwyn/swipe-row.css";
 
 <SwipeRow
   start={[{ id: "keep", label: "Keep", color: "good", onSelect: keep }]}

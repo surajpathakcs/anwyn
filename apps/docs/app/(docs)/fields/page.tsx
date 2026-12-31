@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { TextArea, NumberField } from "anwyn/fields";
-import "anwyn/fields.css";
 
 <TextArea label="Anything we should know?" name="note" count maxLength={300} />
 <NumberField label="Guests" name="guests" defaultValue={2} min={1} max={6} />

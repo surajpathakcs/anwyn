@@ -32,7 +32,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Form, FormButton } from "anwyn/form";
-import "anwyn/form.css";
 
 <Form
   onSubmit={async (data) => {

@@ -120,7 +120,7 @@ export const things: Record<Piece, ReactNode> = {
   liquid: (
     <LiquidButton
       as={Link}
-      href="/sections/compose"
+      href="/composer"
       draggable={false}
       theme="light"
       className="text-lg [--anwyn-button-color:#2f4a3c] [--anwyn-button-ink:#f6f2e7]"

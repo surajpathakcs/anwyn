@@ -36,7 +36,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Pie } from "anwyn/pie";
-import "anwyn/pie.css";
 
 <Pie
   label="Guests by country"

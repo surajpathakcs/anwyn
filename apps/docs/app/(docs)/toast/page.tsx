@@ -49,7 +49,6 @@ export default function Page() {
         Put one <C>Toaster</C> in the page, then call <C>toast</C> from anywhere.
       </p>
       <Code>{`import { toast, Toaster } from "anwyn/toast";
-import "anwyn/toast.css";
 
 <Toaster />
 
@@ -109,7 +108,7 @@ toast.failed("Couldn't save", { text: "You're offline." });`}</Code>
             name: "theme",
             type: '"auto" | "light" | "dark"',
             default: '"auto"',
-            children: "Which palette it uses. Auto follows the visitor's system setting.",
+            children: "Which palette it uses. Auto follows your site's own switch, or else the visitor's system.",
           },
         ]}
       />

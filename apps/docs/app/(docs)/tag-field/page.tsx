@@ -41,7 +41,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { TagField } from "anwyn/tag-field";
-import "anwyn/tag-field.css";
 
 <TagField label="What grows there" name="plants" defaultValue={["moss", "heather"]} />`}</Code>
       <p className={p}>

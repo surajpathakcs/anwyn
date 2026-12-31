@@ -34,7 +34,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { QR, toSVG } from "anwyn/qr";
-import "anwyn/qr.css";
 
 <QR value="https://example.com/menu" />
 <QR value={link} shape="round" color="#2f4a3a" picture="/mark.png" label="The menu" />

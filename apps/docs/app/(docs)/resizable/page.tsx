@@ -46,7 +46,6 @@ export default function Page() {
       <h2 className={h2}>Usage</h2>
       <p className={p}>It fills the box it&apos;s in, so give that a height.</p>
       <Code>{`import { Resizable, ResizablePanel } from "anwyn/resizable";
-import "anwyn/resizable.css";
 
 <div style={{ height: 480 }}>
   <Resizable remember="letters">

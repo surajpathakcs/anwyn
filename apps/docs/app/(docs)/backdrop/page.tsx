@@ -53,12 +53,10 @@ export default function Page() {
 
       <h2 className={h2}>Install</h2>
       <Install slug="backdrop" />
-      <Code>{`import "anwyn/backdrop.css";`}</Code>
       <p className={p}>Anwyn needs React 19 or later.</p>
 
       <h2 className={h2}>Usage</h2>
-      <Code>{`
-import { Backdrop } from "anwyn/backdrop";
+      <Code>{`import { Backdrop } from "anwyn/backdrop";
 import "anwyn/backdrop.css";
 
 <Backdrop kind="leaves" className="grid min-h-96 place-items-center">

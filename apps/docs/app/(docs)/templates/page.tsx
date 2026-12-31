@@ -16,11 +16,11 @@ export default function TemplatesPage() {
     <main data-wide className="mx-auto w-full max-w-[88rem] flex-1 px-6 pt-16 pb-32">
       <h1 className="text-4xl font-medium tracking-tight">Templates</h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Whole pages to start from. The code goes into your project, so everything in it is yours to change.
+        Whole pages, ready to change. The code goes into your project, so everything in it is yours.
       </p>
       <ul className="mt-16 grid gap-x-10 gap-y-20 md:grid-cols-2">
-        {templates.map(({ slug, name, blurb, app, copies }) => (
-          <li key={slug} className="min-w-0">
+        {templates.map(({ slug, route, name, blurb, app, copies }) => (
+          <li key={slug} id={slug} className="min-w-0 scroll-mt-24">
             <Link href={`/templates/${slug}`} aria-label={`Open ${name}`} className="block">
               <Image
                 src={`/templates/${slug}.jpg`}
@@ -44,7 +44,7 @@ export default function TemplatesPage() {
               ) : null}
             </p>
             {copies ? (
-              <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/template-${slug}.json`}</Code>
+              <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/template-${route ?? slug}.json`}</Code>
             ) : null}
           </li>
         ))}

@@ -30,7 +30,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Checkbox, RadioCards, Switch } from "anwyn/choice";
-import "anwyn/choice.css";
 
 <Switch label="Porch light" defaultChecked />
 <Checkbox label="Head torch" name="torch" />

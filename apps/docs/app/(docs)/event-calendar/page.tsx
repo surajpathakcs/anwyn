@@ -52,7 +52,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { EventCalendar } from "anwyn/event-calendar";
-import "anwyn/event-calendar.css";
 
 const [events, setEvents] = useState([
   { id: "1", title: "Boiler visit", start: "2026-12-23T10:30", end: "2026-12-23T12:00", tone: "rust" },

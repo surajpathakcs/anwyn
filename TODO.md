@@ -1,30 +1,30 @@
 # To do
 
-Parked on 26 December 2026. The landing page comes first.
+Checked against the code on 31 December 2026.
 
-## Now
+## To launch
 
-- [ ] A landing page we're proud of
+Ask the owner before each of these.
 
-## Before launch
+- [ ] Run the checks on GitHub for `docs-redesign`. They last passed there on 28 December, and much has changed since
+- [ ] Bring `main` up to date with `docs-redesign`
+- [ ] Publish anwyn 0.1.0 to npm. The owner signs in
+- [ ] Host the site at anwyn.surajpathak.com
+- [ ] Open the repository, with a fresh history and without the working notes (`HANDOFF.md`, `PLAN.md`, `TODO.md`, `specs`, `experiments`). This one stays as the private archive
 
-- [x] Installed pieces bring their own styles, so nobody (person or AI agent) has to remember a separate CSS import
-- [x] One place to set a brand colour and corners for every piece. Today each piece has its own setting
-- [ ] Try it on a real iPhone, in Safari, and with a screen reader
-- [x] Rights for every photo: the samples are credited Unsplash photos, the films are made from them, the globe credits NASA, and the laptop scenes are our own
-- [x] A README that sells it in one screen
-- [ ] Automatic checks on GitHub: written, and they pass here. They still have to be run there
-- [ ] Open the repo with a fresh history, without the working notes (`HANDOFF.md`, `PLAN.md`, `TODO.md`, `specs`, `experiments`). This one stays as the private archive. No keys or passwords were found, now or in the history
-- [ ] Host the docs, publish to npm, open the repo (ask first, each one)
+## To fix
 
-## To build
-
-- [ ] SaaS starter: landing page, pricing, sign in and the dashboard, whole or in parts
-- [ ] One striking studio site, at the level of norda.framer.website, with our own design and photos
-- [ ] Accounts: sign up, codes, password reset, expired sessions
+- [ ] Radio cards: the drawn frame is out of place when a parent is rotated (`packages/anwyn/src/choice/draw.ts`)
 
 ## After launch
 
-- [ ] AI SEO and AEO
+- [ ] From 0.1.0 on, a test that sections as first released still work with later versions
+- [ ] A studio site at the level of norda.framer.website, with our own design and photos
+- [ ] Help search engines find the site: a sitemap, and a picture for shared links. `llms.txt` is done
 - [ ] One piece a week, with a short video
 - [ ] Let what people ask for decide what comes next
+
+## Not planned for now
+
+- Trying it on a real iPhone
+- Trying it with real Stripe, Google or email accounts

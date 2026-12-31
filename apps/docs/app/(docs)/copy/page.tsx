@@ -37,7 +37,6 @@ export default function Page() {
 
       <h2 className={h2}>Usage</h2>
       <Code>{`import { Copy } from "anwyn/copy";
-import "anwyn/copy.css";
 
 <Copy value="https://house.example/loft" showValue />
 <Copy value={async () => (await createInvite()).url}>Copy invitation</Copy>`}</Code>

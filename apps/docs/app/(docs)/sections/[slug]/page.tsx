@@ -29,6 +29,9 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
   const item = JSON.parse(readFileSync(join(process.cwd(), "public/r", `section-${slug}.json`), "utf8")) as {
     files: { path: string; content: string }[];
   };
+  // Some sections are only markup, and install nothing.
+  const usesAnwyn = item.files.some(({ content }) => content.includes('from "anwyn/'));
+  const stay = item.files.some(({ path }) => path.endsWith("/stay.ts"));
   // The working parts have an example, the very one that runs above. The others need no more than their tag.
   const example = join(process.cwd(), "sections/examples", `${slug}.tsx`);
   const usage = existsSync(example)
@@ -46,9 +49,29 @@ export default async function SectionPage({ params }: PageProps<"/sections/[slug
         <h2 className={h2}>Put it in your project</h2>
         <Code>{`npx shadcn@latest add https://anwyn.surajpathak.com/r/section-${slug}.json`}</Code>
         <p className={p}>
-          It arrives as a file or two, along with any pieces it uses. The words are at the top of it, yours to change,
-          and any photographs are there to be replaced. It needs Tailwind, and takes its colours from your shadcn theme.
+          You get {item.files.length === 1 ? "one file" : `${item.files.length} files`}, in <C>components/sections</C>,
+          and all of it is yours to change. The words are{" "}
+          {stay ? (
+            <>
+              in <C>stay.ts</C>
+            </>
+          ) : (
+            "at the top"
+          )}
+          .{" "}
+          {usesAnwyn ? (
+            <>
+              The components it uses come from <C>anwyn</C> on npm, which the command installs, along with its
+              styles.{" "}
+            </>
+          ) : null}
+          It needs Tailwind, and takes its colours from your shadcn theme.
         </p>
+        {usesAnwyn ? (
+          <p className={p}>
+            If your site is always light, or has no dark switch yet, put <C>{`class="light"`}</C> on your <C>html</C>.
+          </p>
+        ) : null}
         {connect && !goes ? null : (
           <>
             <h2 className={h2}>Use it</h2>
