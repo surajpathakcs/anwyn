@@ -35,3 +35,8 @@ test("the usual greys, reds and text sizes can be set once for every piece", () 
   );
   assert.deepEqual(found(/\.css$/, /font-size: [\d.]+rem;/g), []);
 });
+
+test("a list without its bullets still says it is one", () => {
+  // VoiceOver in Safari takes `list-style: none` to mean it's only there for the looks. Unseen lists keep their bullets.
+  assert.deepEqual(found(/(?<!\.test)\.tsx$/, /<(?:ul|ol)\b(?!\s+style=\{srOnly\})(?:(?!role=)[^>])*>/g), []);
+});

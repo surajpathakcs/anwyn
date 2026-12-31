@@ -31,7 +31,7 @@ export function Peek({
       style={size ? ({ "--anwyn-peek-size": size, ...style } as CSSProperties) : style}
       data-anwyn-theme={theme}
     >
-      <ul className="anwyn-peek-list" aria-label={label} {...peek.list}>
+      <ul role="list" className="anwyn-peek-list" aria-label={label} {...peek.list}>
         {items.map((item) => (
           <Row
             key={item.id}

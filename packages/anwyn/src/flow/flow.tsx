@@ -94,9 +94,14 @@ export function Flow({
     },
   });
 
+  const steppers = (): HTMLElement[] => [
+    ...(root.current?.querySelectorAll<HTMLElement>("[data-anwyn-flow-step]") ?? []),
+  ];
+  const stepOf = (id: string): HTMLElement | undefined => steppers().find((el) => el.dataset.anwynFlowStep === id);
+
   const leave = (id: string): void => {
     // The focus goes to a neighbour, not to the top of the page.
-    const all = [...(root.current?.querySelectorAll<HTMLElement>("[data-anwyn-flow-step]") ?? [])];
+    const all = steppers();
     const at = all.findIndex((el) => el.dataset.anwynFlowStep === id);
     if (at >= 0 && all[at].contains(document.activeElement))
       all.at(at + 1 < all.length ? at + 1 : at - 1)?.focus({ preventScroll: true });
@@ -148,8 +153,12 @@ export function Flow({
     startLine: (id, event) => now.current.startLine(id, event),
   }));
 
-  const latestCut = useLatest(onRemoveLine);
-  const [cut] = useState(() => (line: FlowLine) => latestCut.current?.(line));
+  const latestCut = useLatest((line: FlowLine) => {
+    // Its button goes with it, so the focus goes to the step it came from.
+    if (document.activeElement?.matches(".anwyn-flow-cut")) stepOf(line.from)?.focus({ preventScroll: true });
+    onRemoveLine?.(line);
+  });
+  const [cut] = useState(() => (line: FlowLine) => latestCut.current(line));
 
   const drawn = lines.flatMap((line) => {
     const [from, to] = [boxes.get(line.from), boxes.get(line.to)];

@@ -130,7 +130,7 @@ export function Tools<Row>(props: ToolsProps<Row>): ReactElement | null {
         onClose={close}
       >
         {open?.on === "columns" ? (
-          <ul>
+          <ul role="list">
             {hideable.map(({ id, header }) => (
               <li key={id}>
                 <label>
@@ -150,7 +150,7 @@ export function Tools<Row>(props: ToolsProps<Row>): ReactElement | null {
           </ul>
         ) : null}
         {open?.on === "fields" ? (
-          <ul>
+          <ul role="list">
             {filterable.map(({ id, header }) => (
               <li key={id}>
                 <button type="button" onClick={() => setOpen({ on: "filter", column: id, byChip: false })}>

@@ -84,16 +84,26 @@ describe("dialog in a real browser", () => {
         const body = document.querySelector<HTMLElement>(".anwyn-dialog-body");
         if (!dialog || !body) throw new Error("It is not open");
         const before = dialog.offsetHeight;
-        body.style.paddingBottom = `${px}px`;
-        const find = () => dialog.getAnimations().find(({ id }) => id === "anwyn-dialog-size");
-        while (!find()) await new Promise(requestAnimationFrame);
-        const glide = find();
-        glide?.pause();
+        // Caught as it starts: on a busy machine it can be over before the next frame.
+        const glide = await new Promise<Animation>((resolve, reject) => {
+          const late = setTimeout(() => reject(new Error("It didn't glide")), 5000);
+          dialog.animate = (...how) => {
+            const animation = Element.prototype.animate.apply(dialog, how);
+            if (animation.id === "anwyn-dialog-size") {
+              animation.pause();
+              clearTimeout(late);
+              resolve(animation);
+            }
+            return animation;
+          };
+          body.style.paddingBottom = `${px}px`;
+        });
+        Reflect.deleteProperty(dialog, "animate");
         const at = [0, 180, 439].map((time) => {
-          if (glide) glide.currentTime = time;
+          glide.currentTime = time;
           return dialog.offsetHeight;
         });
-        glide?.play();
+        glide.play();
         return [before, ...at];
       }, px);
     const check = ([before, start, middle, end]: number[]): void => {

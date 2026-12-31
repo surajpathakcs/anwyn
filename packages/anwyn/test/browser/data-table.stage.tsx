@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DataTable, type DataTableColumn, type DataTablePart, type DataTableQuery } from "../../dist/data-table.js";
 
 declare global {
@@ -19,6 +19,8 @@ interface StageProps {
   pageSize?: number;
   /** Fetches them, 50 ms at a time. */
   isRemote?: boolean;
+  /** How many times in a row the server is down. */
+  failures?: number;
   selectable?: boolean;
   dir?: "ltr" | "rtl";
   /** In a centred column that is only as wide as what's in it asks for, as on a new Next.js page. */
@@ -48,6 +50,7 @@ export function Stage({
   count = 100_000,
   pageSize,
   isRemote = false,
+  failures = 0,
   selectable,
   dir,
   isCentred,
@@ -63,10 +66,12 @@ export function Stage({
       })),
     [count],
   );
+  const left = useRef(failures);
   const [pressed, setPressed] = useState("");
   const load = async ({ offset, limit }: DataTableQuery): Promise<DataTablePart<Stay>> => {
     window.__offsets = [...(window.__offsets ?? []), offset];
     await new Promise((done) => setTimeout(done, 50));
+    if (left.current-- > 0) throw new Error("down");
     return { rows: rows.slice(offset, offset + limit), total: rows.length };
   };
   return (

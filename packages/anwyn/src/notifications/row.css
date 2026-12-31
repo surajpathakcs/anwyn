@@ -153,6 +153,12 @@
     opacity: 1;
   }
 }
+/* A finger swipes a row away, and can't press what it can't see. */
+@media (hover: none) {
+  .anwyn-notifications-row:not(:focus-within) .anwyn-notifications-remove {
+    pointer-events: none;
+  }
+}
 .anwyn-notifications-sr {
   position: absolute;
   width: 1px;

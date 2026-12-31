@@ -56,6 +56,8 @@ describe("Dialog", () => {
     openIt();
     unmount();
     assert.equal(document.documentElement.style.overflow, "");
+    // jsdom's own frame, in which it looks after a focus that moved.
+    await new Promise((resolve) => setTimeout(resolve, 40));
     assertClean();
   });
 

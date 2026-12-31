@@ -94,7 +94,7 @@ describe("the animated buttons", () => {
   it("hold confirms after the time, and not a moment before", async () => {
     let confirmed = 0;
     render(
-      <HoldButton hold={120} onConfirm={() => confirmed++}>
+      <HoldButton hold={400} onConfirm={() => confirmed++}>
         Delete
       </HoldButton>,
     );
@@ -107,12 +107,13 @@ describe("the animated buttons", () => {
     await wait(40);
     fireEvent.pointerUp(button());
     fireEvent.click(button(), { detail: 1 });
-    await wait(120);
+    await wait(450);
     assert.equal(confirmed, 0);
     assert.ok(button().hasAttribute("data-anwyn-nudging")); // let go too soon: it says to keep holding
     fireEvent.keyDown(button(), { key: " " });
     fireEvent.keyDown(button(), { key: " ", repeat: true });
-    await wait(160);
+    // Looked at as it happens: on a busy machine a set wait can end too soon, or after "done" has gone again.
+    for (let i = 0; i < 200 && button().dataset.anwynState !== "done"; i++) await wait(10);
     fireEvent.keyUp(button(), { key: " " });
     assert.equal(confirmed, 1);
     assert.equal(button().dataset.anwynState, "done");

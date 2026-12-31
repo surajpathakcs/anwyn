@@ -11,6 +11,7 @@ import { useFit } from "./use-fit";
 import { useModal } from "./use-modal";
 
 interface MenuProps extends Omit<CommandMenuProps, "onOpenChange" | "shortcut"> {
+  lastPress: () => HTMLElement | null;
   onClose: () => void;
   /** Called when it has finished leaving. */
   onGone: () => void;
@@ -20,6 +21,7 @@ interface MenuProps extends Omit<CommandMenuProps, "onOpenChange" | "shortcut"> 
 export function Menu({
   commands,
   open,
+  lastPress,
   onClose,
   onGone,
   placeholder = "What are you looking for?",
@@ -46,7 +48,7 @@ export function Menu({
   const active = found.at(at);
   const rowId = (command: Command): string => `${id}-row-${command.id}`;
 
-  useModal(dialog, open, onGone);
+  useModal(dialog, { open, lastPress, onGone });
   useFit(list, typed);
   useHighlight(list, active && rowId(active), typed);
 

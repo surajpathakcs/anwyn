@@ -1,5 +1,6 @@
 // Beneath the table: how many there are, what went wrong, and the pages.
-import { useState, type ReactElement } from "react";
+import { useState, type ReactElement, type RefObject } from "react";
+import { Retry } from "./retry";
 import { Sign } from "./signs";
 import type { DataTableLabels } from "./types";
 
@@ -10,23 +11,30 @@ interface FootProps {
   page: number;
   pages: number;
   onPage: (page: number) => void;
+  /** Rows are on their way. */
+  isBusy: boolean;
   hasFailed: boolean;
   onRetry: () => void;
+  /** The line that says how many there are. It takes the focus from a button that goes when it's pressed. */
+  status: RefObject<HTMLSpanElement | null>;
   labels: DataTableLabels;
   locale: string;
 }
 
 export function Foot(props: FootProps): ReactElement {
-  const { total, pageSize, page, pages, onPage, hasFailed, onRetry, labels, locale } = props;
+  const { total, pageSize, page, pages, onPage, isBusy, hasFailed, onRetry, status, labels, locale } = props;
   const written = (n: number): string => n.toLocaleString(locale);
   const [typed, setTyped] = useState<string | null>(null);
+  const [isAsked, setAsked] = useState(false);
+  if (isAsked && !isBusy) setAsked(false);
+  const isTrying = isAsked && isBusy;
   const go = (): void => {
     const to = Math.round(Number(typed));
     if (typed && to >= 1) onPage(Math.min(pages, to));
     setTyped(null);
   };
   const says =
-    total === undefined
+    total === undefined || isTrying
       ? hasFailed
         ? ""
         : labels.loading
@@ -52,14 +60,19 @@ export function Foot(props: FootProps): ReactElement {
   };
   return (
     <div className="anwyn-data-table-foot">
-      <span role="status">{says}</span>
-      {hasFailed ? (
-        <span role="alert" className="anwyn-data-table-failed">
-          {labels.failed}
-          <button type="button" onClick={onRetry}>
-            {labels.retry}
-          </button>
-        </span>
+      <span ref={status} role="status" tabIndex={-1}>
+        {says}
+      </span>
+      {hasFailed || isTrying ? (
+        <Retry
+          isTrying={isTrying}
+          onRetry={() => {
+            setAsked(true);
+            onRetry();
+          }}
+          after={status}
+          labels={labels}
+        />
       ) : null}
       {pages > 1 ? (
         <div className="anwyn-data-table-pages">

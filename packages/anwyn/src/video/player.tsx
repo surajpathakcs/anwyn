@@ -105,7 +105,14 @@ export function Player({ film, state, labels, videoRef, onClose, ...props }: Pla
       {state.failed ? (
         <div className="anwyn-video-failed" role="alert">
           <p>{labels.failed}</p>
-          <button type="button" onClick={film.retry}>
+          <button
+            type="button"
+            onClick={(event) => {
+              // The button is about to go; the player around it has the same keys.
+              event.currentTarget.closest<HTMLElement>(".anwyn-video-frame")?.focus({ preventScroll: true });
+              film.retry();
+            }}
+          >
             {labels.retry}
           </button>
         </div>

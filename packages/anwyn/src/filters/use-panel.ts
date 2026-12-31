@@ -5,6 +5,7 @@ import type { Box } from "../internal/place";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { refuse } from "../internal/refuse";
 import { lockScroll } from "../internal/scroll-lock";
+import { tellCovered } from "../internal/seen";
 import { rowAfter, useSideList } from "../internal/use-side-list";
 import type { Builder } from "./use-builder";
 
@@ -85,19 +86,7 @@ export function usePanel({ builder, root, shell, paper, input, isSheet, spot, op
 
   // A phone's keyboard covers the bottom of the page, where the sheet stands.
   useEffect(() => {
-    const view = window.visualViewport;
-    if (!isOpen || !isSheet || !view) return;
-    const lay = (): void => {
-      const covered = view.scale > 1.01 ? 0 : Math.max(0, window.innerHeight - view.height - view.offsetTop);
-      shell.current?.style.setProperty("--anwyn-filters-covered", `${covered}px`);
-    };
-    lay();
-    view.addEventListener("resize", lay);
-    view.addEventListener("scroll", lay);
-    return () => {
-      view.removeEventListener("resize", lay);
-      view.removeEventListener("scroll", lay);
-    };
+    if (isOpen && isSheet && shell.current) return tellCovered(shell.current, "--anwyn-filters-covered");
   }, [isOpen, isSheet, shell]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>): void => {

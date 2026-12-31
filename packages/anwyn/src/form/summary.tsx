@@ -12,7 +12,7 @@ export function Summary({ status, labels, items, go }: Omit<FormShared, "back" |
       {status !== "failed" && items.length ? (
         <>
           <p>{labels.look(items.length)}</p>
-          <ul>
+          <ul role="list">
             {items.map(({ name, label, message }) => (
               <li key={name}>
                 {label ? (

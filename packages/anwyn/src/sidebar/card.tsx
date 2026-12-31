@@ -67,7 +67,7 @@ export function Card({ item, shown, card, collapsed, Link, id, onChoose }: CardP
         {!folder && item.badge !== undefined ? <span className="anwyn-sidebar-badge">{item.badge}</span> : null}
       </p>
       {folder ? (
-        <ul>
+        <ul role="list">
           {item.items?.map((one) => (
             <li key={one.id}>
               <Row item={one} Link={Link} sub onPress={() => onChoose(one)} />

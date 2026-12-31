@@ -45,19 +45,68 @@ export function watchErrors(page: Page): () => string[] {
   return () => found;
 }
 
+/** tsx names the functions inside evaluate() with a helper that the page doesn't have. */
+async function nameNothing(page: Page): Promise<void> {
+  await page.addInitScript({ content: "globalThis.__name = (f) => f;" });
+}
+
+/**
+ * Presses as Safari takes them: a button, link, box or radio that's clicked isn't focused, and whatever was loses the
+ * focus. Before 18.2 its click doesn't say what made it either. Call it before the page is opened.
+ */
+export async function pressLikeSafari(page: Page): Promise<void> {
+  await nameNothing(page);
+  await page.addInitScript(() => {
+    const unfocused = "button, a[href], summary, input:is([type=checkbox], [type=radio], [type=file])";
+    const focusable = `${unfocused}, input, select, textarea, [tabindex], [contenteditable="true"]`;
+    const isQuiet = (el: Element): boolean => el.matches(unfocused) && !el.hasAttribute("tabindex");
+    window.addEventListener("mousedown", (event) => {
+      let at = event.target instanceof Element ? event.target.closest<HTMLElement>(focusable) : null;
+      if (event.defaultPrevented || !at || !isQuiet(at)) return;
+      while (at && isQuiet(at)) at = at.parentElement?.closest<HTMLElement>(focusable) ?? null;
+      event.preventDefault();
+      if (at) at.focus({ preventScroll: true });
+      else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+    window.addEventListener(
+      "click",
+      (event) => Object.defineProperty(event, "pointerType", { value: undefined }),
+      true,
+    );
+  });
+}
+
+/** Lays a phone's keyboard over the bottom of the page, or takes it away with 0. Only the visual viewport shrinks. */
+export async function layKeyboard(page: Page, height: number): Promise<void> {
+  await page.evaluate((tall) => {
+    const view = Object.assign(new EventTarget(), {
+      scale: 1,
+      offsetTop: 0,
+      offsetLeft: 0,
+      width: window.innerWidth,
+      height: window.innerHeight - tall,
+    });
+    const old = window.visualViewport;
+    Object.defineProperty(window, "visualViewport", { value: view, configurable: true });
+    // Whoever is listening already listens to the real one.
+    view.addEventListener("resize", () => old?.dispatchEvent(new Event("resize")));
+    view.dispatchEvent(new Event("resize"));
+  }, height);
+}
+
 /** Opens the harness and waits for window.__anwyn.ready. */
 export async function openHarness(
   page: Page,
   url: string,
   options: { reducedMotion?: boolean; dark?: boolean } = {},
 ): Promise<void> {
+  await nameNothing(page);
   await page.emulateMedia({
     reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     colorScheme: options.dark ? "dark" : "light",
   });
-  // tsx names the functions inside evaluate() with a helper that the page doesn't have.
-  await page.addInitScript({ content: "globalThis.__name = (f) => f;" });
-  await page.goto(url);
+  // However short a test is with itself, a busy machine may be a while about the page.
+  await page.goto(url, { timeout: 60_000 });
   await page.waitForFunction(() => window.__anwyn?.ready === true);
 }
 

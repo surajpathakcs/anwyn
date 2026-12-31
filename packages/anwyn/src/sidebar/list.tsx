@@ -53,7 +53,7 @@ export function List(props: ListProps): ReactElement {
           data-anwyn-open={open ? "" : undefined}
           inert={!open || collapsed}
         >
-          <ul>
+          <ul role="list">
             {item.items?.map((one) => (
               <li key={one.id}>
                 <Row item={one} Link={Link} sub onPress={() => onChoose(one)} />
@@ -74,7 +74,7 @@ export function List(props: ListProps): ReactElement {
               {group.title}
             </p>
           ) : null}
-          <ul aria-labelledby={group.title !== undefined ? `${id}-title-${g}` : undefined}>
+          <ul role="list" aria-labelledby={group.title !== undefined ? `${id}-title-${g}` : undefined}>
             {group.items.map((item, i) => entry(item, `${g}-${i}`))}
           </ul>
         </div>

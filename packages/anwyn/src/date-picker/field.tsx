@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import { useClickType } from "../internal/click-type";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 
 interface FieldProps {
@@ -34,6 +35,7 @@ export function Field(props: FieldProps): ReactElement {
   const { id, name, label, text, value, required, disabled, invalid, asked, describedBy, missing } = props;
   const { onType, onProblem, onOpen, onShut } = props;
   const input = useRef<HTMLInputElement>(null);
+  const click = useClickType();
   const [draft, setDraft] = useState<{ text: string; value: string } | null>(null);
   const shown = draft?.value === value ? draft.text : text;
 
@@ -65,7 +67,7 @@ export function Field(props: FieldProps): ReactElement {
   };
 
   return (
-    <div className="anwyn-date-cell" data-anwyn-asked={asked ? "" : undefined}>
+    <div className="anwyn-date-cell" data-anwyn-asked={asked ? "" : undefined} onPointerDown={click.onPointerDown}>
       <label htmlFor={id}>{label}</label>
       <input
         ref={input}
@@ -88,8 +90,7 @@ export function Field(props: FieldProps): ReactElement {
         onBlur={commit}
         onClick={(event) => {
           // With a finger the calendar takes over, or the keyboard would cover it.
-          const mouse = (event.nativeEvent as Partial<PointerEvent>).pointerType === "mouse";
-          if (event.detail > 0) onOpen(mouse);
+          if (event.detail > 0) onOpen(click.typeOf(event) === "mouse");
         }}
         onKeyDown={(event) => {
           // Before the form it may send reads it.

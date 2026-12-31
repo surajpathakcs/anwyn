@@ -127,4 +127,13 @@ describe("resizable in a real browser", () => {
     assert.ok(root && letters.x + letters.width <= root.x + root.width + 1);
     await page.close();
   });
+
+  it("makes a stop of a pane that scrolls with nothing in it to stop at, as Safari doesn't by itself", async () => {
+    const { page } = await open({}, 400);
+    const stop = (label: string) =>
+      page.locator(`[role="group"][aria-label="${label}"]`).evaluate((el) => el.getAttribute("tabindex"));
+    await eventually(async () => (await stop("Letter")) === "0", "the letter can be scrolled by its keys");
+    assert.equal(await stop("Reply"), null, "a frame is a stop already");
+    await page.close();
+  });
 });

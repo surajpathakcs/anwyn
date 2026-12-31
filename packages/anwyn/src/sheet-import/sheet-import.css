@@ -398,7 +398,7 @@
   font: inherit;
   cursor: pointer;
 }
-.anwyn-sheet-import-pages > button:disabled {
+.anwyn-sheet-import-pages > button[aria-disabled="true"] {
   opacity: 0.35;
   cursor: default;
 }

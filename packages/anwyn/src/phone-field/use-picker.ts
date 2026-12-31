@@ -1,9 +1,10 @@
 // The list of countries: open or not, what's searched for, and which row the keys are on.
 import { useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import { followAnchor, viewSize } from "../internal/follow-anchor";
+import { followAnchor } from "../internal/follow-anchor";
 import { watchOutside } from "../internal/outside";
 import { place } from "../internal/place";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
+import { seen, watchSeen } from "../internal/seen";
 import { whenStill } from "../internal/still";
 import { search, withFavourites, type Choice } from "./choices";
 
@@ -85,13 +86,14 @@ export function usePicker(options: Options): Picker {
     let isOver = false;
     const lay = (): void => {
       if (isOver) return;
-      const view = viewSize();
+      const view = seen();
       const over = anchor.getBoundingClientRect();
       el.style.width = `${Math.min(over.width, view.width - 16)}px`;
+      // As tall as it was at first, so it stays on its side while a search makes it shorter.
+      const wanted = 20 * (parseFloat(getComputedStyle(el).fontSize) || 16);
       const spot = place({
-        anchor: over,
-        // As tall as it was at first, so it stays on its side while a search makes it shorter.
-        size: { width: el.offsetWidth, height: 20 * (parseFloat(getComputedStyle(el).fontSize) || 16) },
+        anchor: { left: over.left, top: over.top - view.top, width: over.width, height: over.height },
+        size: { width: el.offsetWidth, height: wanted },
         view,
         side: "bottom",
         align: "start",
@@ -99,13 +101,15 @@ export function usePicker(options: Options): Picker {
         least: LEAST,
         rtl: false,
       });
+      const foot = spot.top + Math.min(wanted, spot.room);
       el.style.setProperty("--anwyn-phone-room", `${spot.room}px`);
       el.style.left = `${spot.left}px`;
-      el.style.top = spot.side === "top" ? "auto" : `${spot.top}px`;
-      el.style.bottom = spot.side === "top" ? `${window.innerHeight - over.top + GAP}px` : "auto";
+      el.style.top = spot.side === "top" ? "auto" : `${view.top + spot.top}px`;
+      el.style.bottom = spot.side === "top" ? `${window.innerHeight - view.top - foot}px` : "auto";
       el.dataset.anwynSide = spot.side;
     };
     const unfollow = followAnchor({ anchor, panel: el, lay, onAway: () => verbs.current.close() });
+    const unsee = watchSeen(lay);
     const unwatch = watchOutside({
       inside: () => [el, button.current],
       onLeave: () => verbs.current.close(),
@@ -117,6 +121,7 @@ export function usePicker(options: Options): Picker {
     return () => {
       isOver = true;
       unfollow();
+      unsee();
       unwatch();
     };
   }, [isOpen, panel, box, button, query, verbs]);

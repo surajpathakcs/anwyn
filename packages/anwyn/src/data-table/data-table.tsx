@@ -60,6 +60,7 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
   const root = useRef<HTMLDivElement>(null);
   const merged = useMergedRefs(root, ref);
   const scroller = useRef<HTMLDivElement>(null);
+  const status = useRef<HTMLSpanElement>(null);
   const [view, change] = useView({ view: givenView, defaultView, onViewChange });
   const [widths, setWidths] = useState<Record<string, number> | null>(null);
   /** The row with the focus stays drawn, however far it's scrolled away. */
@@ -216,7 +217,14 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
                     {isNarrowed ? (
                       <>
                         <p>{labels.nothing}</p>
-                        <button type="button" onClick={() => change({ search: "", filters: {} })}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            // The button is about to go. The line below says what has come back.
+                            status.current?.focus({ preventScroll: true });
+                            change({ search: "", filters: {} });
+                          }}
+                        >
                           {labels.clear}
                         </button>
                       </>
@@ -235,8 +243,10 @@ export function DataTable<Row>(props: DataTableProps<Row>): ReactElement {
           page={page}
           pages={pagesOf(total)}
           onPage={turn}
+          isBusy={source.isBusy}
           hasFailed={source.hasFailed}
           onRetry={source.retry}
+          status={status}
           labels={labels}
           locale={locale}
         />

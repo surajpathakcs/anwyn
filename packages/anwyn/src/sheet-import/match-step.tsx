@@ -19,7 +19,7 @@ export function MatchStep({ sheet, columns, labels }: MatchStepProps): ReactElem
 
   return (
     <>
-      <ul ref={list} className="anwyn-sheet-import-matches">
+      <ul role="list" ref={list} className="anwyn-sheet-import-matches">
         {columns.map((column, i) => {
           const from = matches[i];
           const lacks = asked && column.required && from === null;

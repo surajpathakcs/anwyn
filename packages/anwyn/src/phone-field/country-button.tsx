@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactElement, type RefObject } from "react";
+import { useClickType } from "../internal/click-type";
 import { useHydrated } from "../internal/hydrated";
 import { choicesIn, nameOf } from "./choices";
 import { CountryList } from "./country-list";
@@ -25,6 +26,7 @@ export function CountryButton(props: CountryButtonProps): ReactElement {
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const query = useRef<HTMLInputElement>(null);
+  const click = useClickType();
   const hydrated = useHydrated();
   // A server may name them otherwise than the browser does, so names come after the first render.
   const locale = hydrated ? (ownLocale ?? (document.documentElement.lang || "en")) : null;
@@ -62,9 +64,10 @@ export function CountryButton(props: CountryButtonProps): ReactElement {
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? `${id}-list` : undefined}
+        onPointerDown={click.onPointerDown}
         onClick={(event) => {
           setWanted(true);
-          picker.toggle((event.nativeEvent as Partial<PointerEvent>).pointerType === "touch");
+          picker.toggle(click.typeOf(event) === "touch");
         }}
         onKeyDown={(event) => {
           if (isOpen || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;

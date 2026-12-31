@@ -1,4 +1,5 @@
 import { useRef, type ChangeEvent, type ReactElement, type RefObject } from "react";
+import { useKeypad } from "../internal/keypad";
 import { useIsoLayoutEffect } from "../internal/ref";
 import type { Column } from "./columns";
 import type { Editing } from "./use-grid";
@@ -25,6 +26,7 @@ export function Field<Row>(props: FieldProps<Row>): ReactElement {
   const { id, column, text, editing, locked, touch, invalid, describedBy, onType } = props;
   const field = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const composing = useRef(false);
+  const keypad = useKeypad();
   const open = editing !== null;
   const opened = open && !editing.over;
   // On a phone, selected text would bring up the browser's own handles.
@@ -55,7 +57,7 @@ export function Field<Row>(props: FieldProps<Row>): ReactElement {
     autoCapitalize: column.kind === "text" ? undefined : "off",
     spellCheck: open && column.kind === "text",
     enterKeyHint: "done",
-    inputMode: touch && (!open || isChoice) ? "none" : column.kind === "number" ? "decimal" : undefined,
+    inputMode: touch && (!open || isChoice) ? "none" : column.kind === "number" ? keypad : undefined,
     onFocus: () => {
       if (!open) field.current?.select();
     },

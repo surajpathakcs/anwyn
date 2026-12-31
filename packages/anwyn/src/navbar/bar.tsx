@@ -113,6 +113,7 @@ export function Bar({ items, label, Link, id }: BarProps): ReactElement {
       }}
     >
       <ul
+        role="list"
         ref={list}
         className="anwyn-navbar-list"
         onPointerOver={(event) => {

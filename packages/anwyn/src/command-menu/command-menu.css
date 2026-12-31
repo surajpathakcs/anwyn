@@ -117,7 +117,11 @@
 .anwyn-command-list {
   position: relative;
   box-sizing: border-box;
-  max-height: min(var(--anwyn-command-height), 100dvh - max(1rem, 16dvh) - 5.5rem);
+  /* What a phone's keyboard covers is taken off, or the last commands would lie under it. */
+  max-height: max(
+    6rem,
+    min(var(--anwyn-command-height), 100dvh - max(1rem, 16dvh) - 5.5rem - var(--anwyn-command-covered, 0px))
+  );
   padding: 0.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;

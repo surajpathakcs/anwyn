@@ -1,5 +1,6 @@
 import { cloneElement, useState, type ReactElement } from "react";
 import { both } from "../internal/both";
+import { useClickType } from "../internal/click-type";
 import { Tree, useTreeId, type Opening } from "./tree";
 import type { MenuProps } from "./types";
 
@@ -8,6 +9,7 @@ export function Menu({ items, trigger, label, align = "start", theme = "auto", c
   const id = useTreeId();
   const [opening, setOpening] = useState<Opening | null>(null);
   const theirs = trigger.props;
+  const click = useClickType();
   const at = (el: HTMLElement, focus: Opening["focus"], press?: Opening["press"]): Opening => ({
     anchor: el.getBoundingClientRect(),
     from: el,
@@ -28,6 +30,7 @@ export function Menu({ items, trigger, label, align = "start", theme = "auto", c
         "aria-expanded": opening !== null,
         "aria-controls": opening ? `${id}-0` : undefined,
         onPointerDown: both(theirs.onPointerDown, (event) => {
+          click.onPointerDown(event);
           if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
           // Keeps the focus where the menu puts it.
           event.preventDefault();
@@ -37,8 +40,7 @@ export function Menu({ items, trigger, label, align = "start", theme = "auto", c
         }),
         onClick: both(theirs.onClick, (event) => {
           // A mouse was answered on the way down. A click with no count is the keyboard's.
-          const native = event.nativeEvent as Partial<PointerEvent>;
-          if (native.pointerType === "mouse" && event.detail > 0) return;
+          if (click.typeOf(event) === "mouse" && event.detail > 0) return;
           if (opening) close(event.currentTarget);
           else setOpening(at(event.currentTarget, event.detail === 0 ? "first" : "none"));
         }),

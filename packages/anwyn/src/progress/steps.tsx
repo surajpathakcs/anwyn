@@ -26,7 +26,7 @@ export function Steps({
   return (
     <div {...rest} className={cx("anwyn-steps", className)} data-anwyn-theme={theme}>
       <div className="anwyn-steps-in">
-        <ol className="anwyn-steps-list" data-direction={direction}>
+        <ol role="list" className="anwyn-steps-list" data-direction={direction}>
           {steps.map((step, i) => {
             const state = i < current ? "done" : i === current ? "current" : "todo";
             const button = state === "done" && onStepPress !== undefined;

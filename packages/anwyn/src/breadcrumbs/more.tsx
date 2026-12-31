@@ -1,5 +1,6 @@
 // The dots, and the small menu of the crumbs they hold.
 import { useEffect, useRef, useState, type ElementType, type KeyboardEvent, type ReactElement } from "react";
+import { useClickType } from "../internal/click-type";
 import { useHighlight } from "../internal/highlight";
 import type { Theme } from "../internal/media";
 import { useIsoLayoutEffect } from "../internal/ref";
@@ -25,6 +26,7 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
   const menu = useRef<HTMLDivElement>(null);
   const press = useRef<{ x: number; y: number } | null>(null);
   const typed = useRef({ text: "", time: 0 });
+  const click = useClickType();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const shown = open && items.length > 0;
@@ -128,6 +130,7 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         aria-expanded={shown}
         aria-controls={shown ? id : undefined}
         onPointerDown={(event) => {
+          click.onPointerDown(event);
           if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
           // Keeps the focus where the menu puts it.
           event.preventDefault();
@@ -137,8 +140,7 @@ export function More({ items, id, label, as: Link, theme }: MoreProps): ReactEle
         }}
         onClick={(event) => {
           // A mouse was answered on the way down. A click with no count is the keyboard's.
-          const native = event.nativeEvent as Partial<PointerEvent>;
-          if (native.pointerType === "mouse" && event.detail > 0) return;
+          if (click.typeOf(event) === "mouse" && event.detail > 0) return;
           if (shown) close();
           else show(event.detail === 0 ? 0 : null);
         }}

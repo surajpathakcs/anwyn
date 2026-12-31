@@ -119,7 +119,7 @@ export function Sortable<T>({
   return (
     <div {...rest} className={cx("anwyn-sortable", className)} data-anwyn-theme={theme}>
       <div ref={stage}>
-        <ul ref={list} className="anwyn-sortable-list" aria-label={label}>
+        <ul role="list" ref={list} className="anwyn-sortable-list" aria-label={label}>
           {items.map((item, index) => (
             <Row
               key={keyOf(item)}

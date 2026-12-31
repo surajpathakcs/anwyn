@@ -17,6 +17,7 @@ export function Bento({ theme = "auto", className, ref, onPointerMove, children,
     <div className="anwyn-bento-room">
       <div className="anwyn-bento-in">
         <ul
+          role="list"
           {...rest}
           ref={merged}
           className={cx("anwyn-bento", className)}

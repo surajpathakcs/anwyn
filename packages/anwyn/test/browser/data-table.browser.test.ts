@@ -26,7 +26,10 @@ describe("data table in a real browser", () => {
     const errors = watchErrors(page);
     await openHarness(page, server.url, { dark });
     await mount(page, "data-table", props, { width: Math.min(width, 800) });
-    await page.locator("tr[data-key]").first().waitFor();
+    await page
+      .locator(props.failures ? ".anwyn-data-table-failed" : "tr[data-key]")
+      .first()
+      .waitFor();
     const done = async (): Promise<void> => {
       assert.deepEqual(errors(), []);
       await context.close();
@@ -188,6 +191,39 @@ describe("data table in a real browser", () => {
       async () => (await page.locator("tr[data-key] >> nth=0").innerText()).includes("Guest 1\n"),
       "sorted",
     );
+    await done();
+  });
+
+  it("keeps the focus while it tries again, says how it went, and leaves it by the count", async () => {
+    const { page, done } = await open({ isRemote: true, count: 60, pageSize: 20, failures: 2 });
+    const again = page.getByRole("button", { name: "Try again" });
+    const held = (): Promise<string> => page.evaluate(() => document.activeElement?.textContent ?? "");
+    const failed = page.locator('.anwyn-data-table-failed [role="alert"]');
+    await again.focus();
+    await page.keyboard.press("Enter");
+    // Emptied and filled, so it's said a second time.
+    await eventually(async () => (await failed.textContent()) === "", "the first reason gone");
+    assert.equal(await held(), "Try again");
+    await eventually(async () => (await failed.textContent()) !== "", "it failed again");
+    assert.equal(await held(), "Try again");
+    await page.keyboard.press("Enter");
+    await eventually(async () => (await again.count()) === 0, "the rows came");
+    assert.equal(await held(), "1 to 20 of 60");
+    await done();
+  });
+
+  it("leaves the focus by the count when what cleared the search is gone", async () => {
+    const { page, done } = await open({ count: 60, pageSize: 20 });
+    await page
+      .getByRole("searchbox")
+      .or(page.getByRole("textbox", { name: "Search" }))
+      .first()
+      .fill("nobody");
+    const clear = page.locator(".anwyn-data-table-empty button");
+    await clear.focus();
+    await page.keyboard.press("Enter");
+    await eventually(async () => (await clear.count()) === 0, "all back");
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("role")), "status");
     await done();
   });
 });

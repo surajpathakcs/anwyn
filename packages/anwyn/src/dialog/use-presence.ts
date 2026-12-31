@@ -3,6 +3,7 @@ import { useRef, type RefObject } from "react";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
 import { createMotion, type Motion } from "./motion";
 import { lockScroll } from "../internal/scroll-lock";
+import { focusPressed } from "../internal/use-last-press";
 import type { DialogSide } from "./types";
 
 interface Presence {
@@ -24,7 +25,9 @@ export function usePresence(
   useIsoLayoutEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    const moves = createMotion(el, lastPress());
+    const pressed = lastPress();
+    focusPressed(pressed);
+    const moves = createMotion(el, pressed);
     motion.current = moves;
     const unlock = lockScroll();
     el.showModal();

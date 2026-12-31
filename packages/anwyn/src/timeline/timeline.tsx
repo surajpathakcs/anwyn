@@ -54,11 +54,11 @@ export function Timeline({
         {dated ? (
           <Year years={groups.map((group) => group.year ?? "")} at={Math.min(reached.group, groups.length - 1)} />
         ) : null}
-        <ol className="anwyn-timeline-list" aria-label={label}>
+        <ol role="list" className="anwyn-timeline-list" aria-label={label}>
           {groups.map((group) => (
             <li key={items[group.from].id} className="anwyn-timeline-group">
               {group.year ? <p className="anwyn-timeline-year">{group.year}</p> : null}
-              <ol>
+              <ol role="list">
                 {items.slice(group.from, group.from + group.length).map((item, i) => (
                   <Entry
                     key={item.id}

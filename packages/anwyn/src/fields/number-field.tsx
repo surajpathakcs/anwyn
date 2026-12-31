@@ -3,6 +3,7 @@ import { both } from "../internal/both";
 import { cx } from "../internal/cx";
 import { useDomId } from "../internal/dom-id";
 import { FormValue } from "../internal/form-value";
+import { useKeypad } from "../internal/keypad";
 import { useMergedRefs } from "../internal/ref";
 import { useNudge } from "../internal/use-nudge";
 import { numberLabels } from "./labels";
@@ -51,6 +52,7 @@ export function NumberField(props: NumberFieldProps): ReactElement {
   const setInput = useMergedRefs(ref, input);
   const needed = required === true ? (labels.required ?? numberLabels.required) : "";
   const number = useNumber(input, ghost, props, needed);
+  const keypad = useKeypad(min);
   const repeat = useRepeat();
   const scrub = useScrub(input, (count) => number.move(count, false));
   useNudge(box, error);
@@ -110,7 +112,7 @@ export function NumberField(props: NumberFieldProps): ReactElement {
               data-anwyn-field={name}
               type="text"
               role="spinbutton"
-              inputMode="decimal"
+              inputMode={keypad}
               value={number.text}
               aria-valuenow={number.value ?? undefined}
               aria-valuetext={number.value === null ? undefined : number.formatted}

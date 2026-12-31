@@ -211,7 +211,7 @@ export function Upload({
           {text.choose}
         </span>
       </label>
-      <ul ref={list} className="anwyn-upload-list" aria-label={text.list}>
+      <ul role="list" ref={list} className="anwyn-upload-list" aria-label={text.list}>
         {entries.map((entry) => (
           <Tile key={entry.id} entry={entry} labels={text} onRemove={drop} onRetry={again} />
         ))}

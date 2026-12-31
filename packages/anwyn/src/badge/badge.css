@@ -223,7 +223,7 @@
     opacity 140ms ease,
     background-color 140ms ease;
 }
-/* Pressable a little past its edge, and 44px tall for a fingertip. */
+/* Pressable a little past its edge. */
 .anwyn-badge-remove::before {
   content: "";
   position: absolute;
@@ -252,11 +252,13 @@
 .anwyn-badge-remove[data-anwyn-pointed] {
   outline: none;
 }
+/* Wide enough for a fingertip, but no taller than its badge and the space around it: on a wrapped row, a press just under
+   one cross would take out the badge below. */
 @media (pointer: coarse) {
   .anwyn-badge-remove::before {
     inset: 50% -0.6em auto auto;
     width: 44px;
-    height: 44px;
+    height: max(24px, 2em);
     translate: 0 -50%;
   }
   .anwyn-badge-remove:dir(rtl)::before {

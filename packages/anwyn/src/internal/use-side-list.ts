@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { followAnchor } from "./follow-anchor";
 import { place, type Box } from "./place";
 import { useIsoLayoutEffect, useLatest } from "./ref";
+import { seen, watchSeen } from "./seen";
 import { whenStill } from "./still";
 
 const GAP = 6;
@@ -20,17 +21,6 @@ interface SideList {
   isWide?: boolean;
   /** It has nothing to stand beside any more. */
   onAway: () => void;
-}
-
-/** What can be seen of the page: less than the window while a phone's keyboard is up. */
-function seen(): Box {
-  const page = document.documentElement;
-  const view = window.visualViewport;
-  const width = page.clientWidth || window.innerWidth;
-  const height = page.clientHeight || window.innerHeight;
-  // Zoomed in by hand, the page is still laid out in the whole window.
-  if (!view || view.scale > 1.01) return { left: 0, top: 0, width, height };
-  return { left: 0, top: view.offsetTop, width, height: Math.min(height, view.height) };
 }
 
 /**
@@ -90,15 +80,12 @@ export function useSideList(options: SideList): "closed" | "open" | "leaving" {
       el.dataset.anwynSide = to.side;
     };
     const unfollow = followAnchor({ anchor, panel: el, lay, onAway: () => now.current.onAway() });
-    const view = window.visualViewport;
-    view?.addEventListener("resize", lay);
-    view?.addEventListener("scroll", lay);
+    const unwatch = watchSeen(lay);
     again.current = lay;
     return () => {
       again.current = null;
       unfollow();
-      view?.removeEventListener("resize", lay);
-      view?.removeEventListener("scroll", lay);
+      unwatch();
     };
   }, [isOpen, panel, field, now]);
 

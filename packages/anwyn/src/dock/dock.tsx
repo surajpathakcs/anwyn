@@ -41,7 +41,7 @@ export function Dock({
       style={{ "--anwyn-dock-most": most, ...rest.style } as CSSProperties}
     >
       <Glass upright={side !== "bottom"} />
-      <ul className="anwyn-dock-list">
+      <ul role="list" className="anwyn-dock-list">
         {items.map((item) => {
           const link = item.href !== undefined;
           const Root: ElementType = link ? (as ?? "a") : "button";

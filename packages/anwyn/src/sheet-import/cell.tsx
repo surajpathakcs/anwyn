@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { useKeypad } from "../internal/keypad";
 import type { SheetColumn } from "./types";
 
 interface CellProps {
@@ -14,6 +15,7 @@ interface CellProps {
 
 /** A cell that can be typed in. It's read again when it's left, or on Enter, so half a word is never called wrong. */
 export function Cell({ column, text, wrong, label, id, onChange }: CellProps): ReactElement {
+  const keypad = useKeypad();
   const shared = {
     "aria-label": label,
     "aria-invalid": wrong ? true : undefined,
@@ -39,7 +41,7 @@ export function Cell({ column, text, wrong, label, id, onChange }: CellProps): R
           defaultValue={text}
           autoComplete="off"
           spellCheck={false}
-          inputMode={column.kind === "number" ? "decimal" : column.kind === "email" ? "email" : undefined}
+          inputMode={column.kind === "number" ? keypad : column.kind === "email" ? "email" : undefined}
           onBlur={(event) => onChange(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.nativeEvent.isComposing) {

@@ -30,7 +30,7 @@ export function Column({ column, titleId, labels, empty, onAdd, writer, children
           {labels.count(count, limit)}
         </span>
       </header>
-      <ul className="anwyn-board-list" data-column={column.id} aria-labelledby={titleId}>
+      <ul role="list" className="anwyn-board-list" data-column={column.id} aria-labelledby={titleId}>
         {children}
         {count === 0 && !writer ? <li className="anwyn-board-empty">{empty}</li> : null}
         {writer}

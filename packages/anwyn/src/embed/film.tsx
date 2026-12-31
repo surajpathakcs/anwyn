@@ -48,8 +48,8 @@ export function Film({ url, provider, title, poster, keeps, onHear }: FilmProps)
     if (event.target !== film.current || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key.toLowerCase() === "f") {
       if (document.fullscreenElement) void document.exitFullscreen();
-      // Refused where a page may not fill the screen: then nothing happens, as with their own button.
-      else void frame.current?.requestFullscreen().catch(() => undefined);
+      // An iPhone has no way to, and it may be refused elsewhere: then nothing happens, as with their own button.
+      else if (document.fullscreenEnabled) void frame.current?.requestFullscreen().catch(() => undefined);
       return;
     }
     const change = pressed(event.key, now.current);

@@ -96,7 +96,7 @@ export function Menu({ items, label, labels, Link, id }: MenuProps): ReactElemen
         }}
       >
         <nav aria-label={label}>
-          <ul>
+          <ul role="list">
             {items.map((item, i) => (
               <li key={item.id} style={{ "--anwyn-navbar-i": i } as CSSProperties}>
                 {item.panel !== undefined ? (

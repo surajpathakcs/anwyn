@@ -2,6 +2,7 @@
 import { useEffect, useRef, type ReactElement, type RefObject } from "react";
 import type { DayWords } from "../internal/day-context";
 import { useDomId } from "../internal/dom-id";
+import { useKeypad } from "../internal/keypad";
 import { useLatest } from "../internal/ref";
 import type { Theme } from "../internal/media";
 import { List } from "./list";
@@ -48,6 +49,7 @@ export function Panel(props: PanelProps): ReactElement | null {
     return () => clearTimeout(timer);
   }, [isOpen, isTyped, status, text, results, say]);
 
+  const keypad = useKeypad();
   const { leave } = builder;
   const isGone = phase === "closed" && !isOpen;
   const left = useLatest(leave);
@@ -140,7 +142,7 @@ export function Panel(props: PanelProps): ReactElement | null {
                 autoCapitalize="none"
                 spellCheck={false}
                 enterKeyHint={isTyped ? "done" : "go"}
-                inputMode={kind === "number" ? "decimal" : undefined}
+                inputMode={kind === "number" ? keypad : undefined}
                 placeholder={placeholder}
                 value={text}
                 onChange={(event) => builder.type(event.currentTarget.value)}

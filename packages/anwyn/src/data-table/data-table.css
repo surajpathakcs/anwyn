@@ -496,6 +496,10 @@
   color: var(--anwyn-data-table-quiet);
   font-variant-numeric: tabular-nums;
 }
+.anwyn-data-table-failed > [aria-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
 .anwyn-data-table-failed {
   color: var(--anwyn-data-table-danger);
 }

@@ -203,7 +203,14 @@ const commands = Array.from({ length: 30 }, (_, i) => ({
 }));
 function Finds(): ReactNode {
   const [open, setOpen] = useState(false);
-  return <CommandMenu commands={commands} open={open} onOpenChange={setOpen} />;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Find
+      </button>
+      <CommandMenu commands={commands} open={open} onOpenChange={setOpen} />
+    </>
+  );
 }
 
 function Places(): ReactNode {

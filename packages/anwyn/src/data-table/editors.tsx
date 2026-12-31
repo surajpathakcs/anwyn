@@ -63,7 +63,7 @@ function Choices({ list, values, labels, locale, onChange }: ChoicesProps): Reac
           onChange={(event) => setText(event.target.value)}
         />
       ) : null}
-      <ul>
+      <ul role="list">
         {found.slice(0, MOST).map(({ value, label, count }) => (
           <li key={value}>
             <label>
@@ -115,7 +115,6 @@ function Ends({ kind, filter, labels, onChange }: EndsProps): ReactElement {
           <input
             type={kind}
             step={kind === "number" ? "any" : undefined}
-            inputMode={kind === "number" ? "decimal" : undefined}
             value={ends[end]}
             onChange={(event) => set({ [end]: event.target.value })}
           />

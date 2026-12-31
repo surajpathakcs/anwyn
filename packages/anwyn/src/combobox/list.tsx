@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactElement, type RefObject } from "react";
 import { useHighlight } from "../internal/highlight";
 import { useIsoLayoutEffect, useLatest } from "../internal/ref";
+import { seen, watchSeen } from "../internal/seen";
 import { whenStill } from "../internal/still";
 import { parts } from "./match";
 import { GAP, place } from "./place";
@@ -34,7 +35,8 @@ function lay(pop: HTMLElement, list: HTMLElement, field: HTMLElement, wanted: nu
   const over = field.getBoundingClientRect();
   const view = document.documentElement;
   pop.style.width = `${over.width}px`;
-  const { above, room } = place(over, wanted, window.innerHeight);
+  const { top, height } = seen();
+  const { above, room } = place({ top: over.top - top, bottom: over.bottom - top }, wanted, height);
   pop.style.setProperty("--anwyn-combobox-room", `${room}px`);
   pop.style.left = `${Math.max(0, Math.min(over.left, view.clientWidth - over.width))}px`;
   pop.style.top = `${above ? over.top - GAP - list.offsetHeight : over.bottom + GAP}px`;
@@ -91,7 +93,9 @@ export function List(props: ListProps): ReactElement {
     sized.observe(target);
     document.addEventListener("scroll", follow, { capture: true, passive: true });
     window.addEventListener("resize", follow);
+    const unwatch = watchSeen(follow);
     return () => {
+      unwatch();
       sized.disconnect();
       document.removeEventListener("scroll", follow, { capture: true });
       window.removeEventListener("resize", follow);

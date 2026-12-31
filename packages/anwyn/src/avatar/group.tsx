@@ -4,12 +4,13 @@ import {
   isValidElement,
   useRef,
   type CSSProperties,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
 } from "react";
 import { both } from "../internal/both";
 import { cx } from "../internal/cx";
-import { useMergedRefs } from "../internal/ref";
+import { useIsoLayoutEffect, useMergedRefs } from "../internal/ref";
 import { LABELS } from "./labels";
 import type { AvatarGroupProps } from "./types";
 import { useFit } from "./use-fit";
@@ -60,6 +61,16 @@ export function AvatarGroup({
   const shown = fit ? wanted.slice(0, fit.faces) : wanted;
   const more = all - shown.length;
   const { tapped, tap, measure, forget } = useSpread(root, shown.length - (more ? 0 : 1));
+  // With everybody shown the button has gone, and the keyboard stays with the group.
+  const asked = useRef(false);
+  const ask = (event: MouseEvent): void => {
+    asked.current = document.activeElement === event.currentTarget;
+    onMore?.();
+  };
+  useIsoLayoutEffect(() => {
+    if (asked.current && !more) root.current?.focus({ preventScroll: true });
+    asked.current = false;
+  }, [more]);
   const number = words.count(more);
   const count = (
     <span aria-hidden="true" style={long(number)}>
@@ -72,6 +83,7 @@ export function AvatarGroup({
     <div
       role="group"
       aria-label={label}
+      tabIndex={onMore ? -1 : undefined}
       {...rest}
       ref={merged}
       className={cx("anwyn-avatar-group", className)}
@@ -96,7 +108,7 @@ export function AvatarGroup({
       {more ? (
         <span className="anwyn-avatar-place" data-anwyn-more="" style={place(shown.length)}>
           {onMore ? (
-            <button type="button" className="anwyn-avatar-more" aria-label={words.more(more)} onClick={() => onMore()}>
+            <button type="button" className="anwyn-avatar-more" aria-label={words.more(more)} onClick={ask}>
               {count}
             </button>
           ) : (

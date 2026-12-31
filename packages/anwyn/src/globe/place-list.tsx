@@ -15,7 +15,7 @@ interface PlaceListProps {
 /** The places by name: the way to them for keys, screen readers, and those behind the world. */
 export function PlaceList({ ref, places, chosen, lights, word, onPress }: PlaceListProps): ReactElement {
   return (
-    <ul ref={ref} className="anwyn-globe-list">
+    <ul role="list" ref={ref} className="anwyn-globe-list">
       {places.map((place, i) => {
         const light = lights?.[i];
         return (

@@ -36,6 +36,10 @@ export function CheckStep({ sheet, columns, label, labels, number }: CheckStepPr
   const pages = Math.max(1, Math.ceil(listed.length / PAGE));
   const at = Math.min(page, pages - 1);
   const busy = sending !== null;
+  // The arrows aren't disabled at an end, which would drop the focus of whoever just got there.
+  const turn = (to: number): void => {
+    if (!busy && to >= 0 && to < pages) setPage(to);
+  };
 
   return (
     <>
@@ -104,7 +108,8 @@ export function CheckStep({ sheet, columns, label, labels, number }: CheckStepPr
                         // The focus goes to the next row's cross, not to the top of the page.
                         const here = event.currentTarget.closest("tr");
                         const next = here?.nextElementSibling ?? here?.previousElementSibling;
-                        next?.querySelector("button")?.focus();
+                        const title = here?.closest(".anwyn-sheet-import")?.querySelector("h3");
+                        (next?.querySelector("button") ?? title)?.focus();
                         sheet.leaveOut(line.at);
                       }}
                     >
@@ -124,8 +129,8 @@ export function CheckStep({ sheet, columns, label, labels, number }: CheckStepPr
           <button
             type="button"
             aria-label={labels.previous}
-            disabled={at === 0 || busy}
-            onClick={() => setPage(at - 1)}
+            aria-disabled={at === 0 || busy}
+            onClick={() => turn(at - 1)}
           >
             ‹
           </button>
@@ -133,8 +138,8 @@ export function CheckStep({ sheet, columns, label, labels, number }: CheckStepPr
           <button
             type="button"
             aria-label={labels.next}
-            disabled={at === pages - 1 || busy}
-            onClick={() => setPage(at + 1)}
+            aria-disabled={at === pages - 1 || busy}
+            onClick={() => turn(at + 1)}
           >
             ›
           </button>

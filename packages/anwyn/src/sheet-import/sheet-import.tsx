@@ -31,7 +31,7 @@ export function SheetImport({
   const format = new Intl.NumberFormat(locale);
   const number = (value: number): string => format.format(value);
   const sheet = useSheet({ columns, onImport, maxRows, dayFirst: dates === "day-first", labels, number });
-  const { step, problem, imported } = sheet;
+  const { step, problem, sending, imported } = sheet;
   // What's left after an import is another list.
   useGlide(inner, `${step} ${String(imported)}`, problem);
 
@@ -43,6 +43,12 @@ export function SheetImport({
     if (step === "file") root.current?.querySelector("input")?.focus();
     else title.current?.focus();
   }, [step]);
+  // With nothing right left to import the button goes, and what had the focus with it.
+  const wasSending = useRef(false);
+  useEffect(() => {
+    if (wasSending.current && sending === null && document.activeElement === document.body) title.current?.focus();
+    wasSending.current = sending !== null;
+  }, [sending]);
 
   return (
     <div

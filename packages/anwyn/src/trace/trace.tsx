@@ -143,7 +143,7 @@ export function Trace({
         </button>
       )}
       <div id={id} ref={story} className="anwyn-trace-story" data-open={isOpen ? "" : undefined} inert={!isOpen}>
-        <ol>
+        <ol role="list">
           {steps.map((step) => {
             const ms = stepTime(step, now);
             const short = ms === null || (step.state === "running" && ms < 1000);
