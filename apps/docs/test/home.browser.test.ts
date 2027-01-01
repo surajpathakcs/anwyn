@@ -24,6 +24,25 @@ const awake = (page: Page, element: string) =>
   }, element);
 const row = '[aria-label="Parts of the site"] button';
 
+/** Waits until nothing has scrolled or changed height for a quarter of a second. */
+const atRest = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let last = "";
+        let since = performance.now();
+        const timer = setInterval(() => {
+          const frame = document.querySelector("[data-site]");
+          const now = [scrollY, document.body.offsetHeight, frame?.scrollTop, frame?.scrollHeight].join();
+          if (now !== last) since = performance.now();
+          last = now;
+          if (performance.now() - since < 250) return;
+          clearInterval(timer);
+          resolve();
+        }, 16);
+      }),
+  );
+
 describe("the landing page", () => {
   let server: ChildProcess | undefined;
   let browser: Browser;
@@ -186,7 +205,11 @@ describe("the landing page", () => {
     await page.getByRole("button", { name: "Undo" }).click();
     await becomes("features-scroll,header,hero-product,pricing,quotes,questions,footer");
 
-    await page.getByRole("button", { name: "Add a part" }).click();
+    // A menu closes when its button moves, so the page comes to rest first.
+    const add = page.getByRole("button", { name: "Add a part" });
+    await add.scrollIntoViewIfNeeded();
+    await atRest(page);
+    await add.click();
     await page.getByRole("menuitem", { name: "Contact" }).click();
     // The footer stays last.
     await becomes("features-scroll,header,hero-product,pricing,quotes,questions,contact,footer");

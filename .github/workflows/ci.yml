@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3]
     defaults:
       run:
         working-directory: apps/docs
@@ -96,7 +96,8 @@ jobs:
       - run: npm run build
       - run: node --test scripts/*.test.mjs
         if: matrix.part == 1
-      - run: node --import tsx --test --test-shard=${{ matrix.part }}/2 "test/*.browser.test.ts"
+      # One file at a time here too, so that they don't slow each other down.
+      - run: node --import tsx --test --test-concurrency=1 --test-shard=${{ matrix.part }}/3 "test/*.browser.test.ts"
         env:
           CHROME_PATH: /usr/bin/google-chrome
 
