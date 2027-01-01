@@ -64,7 +64,12 @@ export default function Home() {
           programmingLanguage: "TypeScript",
           runtimePlatform: "React 19",
           isAccessibleForFree: true,
-          author: { "@type": "Person", name: "Suraj Pathak", url: "https://www.surajpathak.com" },
+          author: {
+            "@type": "Person",
+            "@id": "https://www.surajpathak.com/#person",
+            name: "Suraj Pathak",
+            url: "https://www.surajpathak.com",
+          },
         }}
       />
       <Hero />
