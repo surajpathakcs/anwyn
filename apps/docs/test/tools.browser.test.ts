@@ -139,7 +139,8 @@ describe("the working parts", () => {
 
       await page.getByRole("button", { name: /change it for Maya/ }).click();
       await page.getByRole("menuitemcheckbox", { name: "Can edit" }).click();
-      await people.filter({ hasText: "Maya" }).getByText("Can edit").waitFor();
+      // By its button: the menu says the same words while it closes.
+      await page.getByRole("button", { name: "Can edit: change it for Maya" }).waitFor();
       await page.getByRole("menu").waitFor({ state: "hidden" });
       await page.getByRole("button", { name: /change it for Maya/ }).click();
       await page.getByRole("menuitem", { name: "Remove" }).click();
