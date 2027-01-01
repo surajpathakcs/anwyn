@@ -127,9 +127,9 @@ describe("Sources", () => {
     act(() => view.getByRole("button").focus());
     view.rerender(<Text cites={["a"]} of={[]} />);
     await flush();
-    assert.equal(document.activeElement, view.container.querySelector(".anwyn-sources-mark"));
+    assert.ok(document.activeElement === view.container.querySelector(".anwyn-sources-mark"));
     view.rerender(<Text cites={["a"]} />);
     await flush();
-    assert.equal(document.activeElement, view.getByRole("button", { name: /Rooms/ }));
+    assert.ok(document.activeElement === view.getByRole("button", { name: /Rooms/ }));
   });
 });

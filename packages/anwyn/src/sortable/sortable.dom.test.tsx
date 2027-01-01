@@ -53,7 +53,7 @@ describe("Sortable", () => {
     key("Skye", "ArrowDown"); // already last
     assert.deepEqual(order(), ["Khumbu", "Yosemite", "Skye"]);
     assert.equal(heard(), "Skye, 3 of 3.");
-    assert.equal(document.activeElement, handle("Skye"));
+    assert.ok(document.activeElement === handle("Skye"));
     key("Skye", "Enter");
     assert.equal(heard(), "Skye put down, 3 of 3.");
     assert.equal(handle("Skye").getAttribute("aria-pressed"), "false");

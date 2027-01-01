@@ -51,7 +51,7 @@ describe("Questions", () => {
     const view = render(<Questions items={items} onDone={(answers) => done.push(answers)} />);
     view.getByRole("radio", { name: "The Byre" }).focus();
     key("2");
-    assert.equal(document.activeElement, view.getByRole("radio", { name: "The Loft", checked: true }));
+    assert.ok(document.activeElement === view.getByRole("radio", { name: "The Loft", checked: true }));
     rest();
     key("Enter");
     assert.match(title(view), /Anything else/);
@@ -65,7 +65,7 @@ describe("Questions", () => {
     assert.ok(view.getByRole("checkbox", { name: "Dog towels", checked: true }));
     key("3");
     const words = view.getByRole("textbox");
-    assert.equal(document.activeElement, words);
+    assert.ok(document.activeElement === words);
     fireEvent.change(words, { target: { value: "A late key" } });
     key("Backspace"); // there are words to take back first
     assert.match(title(view), /Anything else/);
@@ -163,17 +163,17 @@ describe("Questions", () => {
     const view = render(show(items));
     view.getByRole("radio", { name: "The Loft" }).focus();
     view.rerender(show([{ ...items[0], options: [items[0].options[0]] }, items[1]]));
-    assert.equal(document.activeElement, view.getByRole("radio", { name: "The Byre" }));
+    assert.ok(document.activeElement === view.getByRole("radio", { name: "The Byre" }));
     view.rerender(show([items[1]]));
-    assert.equal(document.activeElement, view.getByRole("checkbox", { name: "Soup" }));
+    assert.ok(document.activeElement === view.getByRole("checkbox", { name: "Soup" }));
     view.rerender(show([]));
-    assert.equal(document.activeElement, view.getByRole("group"));
+    assert.ok(document.activeElement === view.getByRole("group"));
     view.rerender(show(items));
     assert.ok(document.activeElement.matches("input"));
     // Outside, it's left where it is.
     act(() => (document.activeElement as HTMLElement).blur());
     view.rerender(show([items[1]]));
-    assert.equal(document.activeElement, document.body);
+    assert.ok(document.activeElement === document.body);
   });
 
   it("offers to try again when nothing is heard, and counts one answer once", async () => {

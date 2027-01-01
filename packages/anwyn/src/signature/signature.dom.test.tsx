@@ -95,7 +95,7 @@ describe("Signature", () => {
     const form = document.querySelector("form");
     act(() => void form?.checkValidity());
     assert.equal(document.querySelector("[data-anwyn-open]")?.textContent, "Please sign here.");
-    assert.equal(document.activeElement, screen.getByRole("button", { name: "Type it instead" }));
+    assert.ok(document.activeElement === screen.getByRole("button", { name: "Type it instead" }));
     act(() => scribble());
     assert.equal(form?.checkValidity(), true);
     assert.equal(document.querySelector("[data-anwyn-open]"), null);

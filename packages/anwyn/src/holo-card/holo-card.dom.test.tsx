@@ -61,7 +61,7 @@ describe("HoloHand", () => {
     await flush();
     await flush();
     assert.equal(screen.queryByRole("dialog"), null);
-    assert.equal(document.activeElement, slot);
+    assert.ok(document.activeElement === slot);
   });
 
   it("keeps Tab inside the dialog", () => {

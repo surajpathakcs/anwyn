@@ -60,13 +60,13 @@ describe("Trace", () => {
     settleIt?.lose();
     await settle();
     assert.match(view.getByRole("alert").textContent, /didn’t get through/);
-    assert.equal(document.activeElement, allow);
+    assert.ok(document.activeElement === allow);
 
     fireEvent.click(view.getByRole("button", { name: "Don’t" }));
     settleIt?.take();
     await settle();
     assert.ok(view.getByText("Not allowed"));
-    assert.equal(document.activeElement, view.getByRole("button", { expanded: true }));
+    assert.ok(document.activeElement === view.getByRole("button", { expanded: true }));
   });
 
   it("survives an answer that throws at once", async () => {
@@ -88,11 +88,11 @@ describe("Trace", () => {
     const view = render(<Trace steps={[look, book]} onDecide={yes} />);
     view.getByRole("button", { name: "Allow" }).focus();
     view.rerender(<Trace steps={[look, { ...book, state: "running" }]} onDecide={yes} />);
-    assert.equal(document.activeElement, view.getByRole("button", { expanded: true }));
+    assert.ok(document.activeElement === view.getByRole("button", { expanded: true }));
     view.rerender(<Trace steps={[look, { ...book, id: "3" }]} onDecide={yes} />);
     view.getByRole("button", { name: "Allow" }).focus();
     view.rerender(<Trace steps={[look]} onDecide={yes} />);
-    assert.equal(document.activeElement, view.getByRole("button", { expanded: true }));
+    assert.ok(document.activeElement === view.getByRole("button", { expanded: true }));
   });
 
   it("rolls to a sum at the end, and reads that out", async () => {
@@ -171,8 +171,8 @@ describe("Trace", () => {
     allow.focus();
     fireEvent.click(allow);
     view.rerender(<Trace steps={[]} onDecide={never} />);
-    assert.equal(document.activeElement, view.getByRole("group"));
+    assert.ok(document.activeElement === view.getByRole("group"));
     view.rerender(<Trace steps={[look]} onDecide={never} />);
-    assert.equal(document.activeElement, view.getByRole("button"));
+    assert.ok(document.activeElement === view.getByRole("button"));
   });
 });

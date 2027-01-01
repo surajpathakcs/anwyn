@@ -99,7 +99,7 @@ describe("Select", () => {
       assert.equal(form.checkValidity(), false);
     });
     assert.equal(button().getAttribute("aria-invalid"), "true");
-    assert.equal(document.activeElement, button());
+    assert.ok(document.activeElement === button());
     await key("g");
     assert.equal(button().getAttribute("aria-invalid"), null);
     assert.equal(form.checkValidity(), true);
