@@ -82,6 +82,6 @@ describe("Carousel", () => {
     });
     assert.ok(first.hasAttribute("inert"));
     assert.ok(!second.hasAttribute("inert"));
-    assert.equal(document.activeElement, first.parentElement);
+    assert.ok(document.activeElement === first.parentElement);
   });
 });

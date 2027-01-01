@@ -79,7 +79,7 @@ describe("DataTable with rows", () => {
     await waitFor(() => assert.equal(says(), "10 rows"));
     assert.deepEqual(seen.at(-1)?.filters, { room: { kind: "choice", values: ["Byre"] } });
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
-    assert.equal(document.activeElement, screen.getByRole("button", { name: "Filter" }));
+    assert.ok(document.activeElement === screen.getByRole("button", { name: "Filter" }));
     press("Remove Room: Byre");
     await waitFor(() => assert.equal(says(), "30 rows"));
     assert.deepEqual(seen.at(-1)?.filters, {});

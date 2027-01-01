@@ -95,7 +95,7 @@ describe("Skeleton", () => {
     assert.equal(copies(), 0);
 
     rerender(<Guest loading={false} name="Isla" />);
-    assert.equal(document.activeElement, button);
+    assert.ok(document.activeElement === button);
     unmount();
     // jsdom takes a frame of its own to follow the focus.
     await new Promise((done) => setTimeout(done, 40));

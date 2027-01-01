@@ -87,7 +87,7 @@ describe("Video", () => {
     });
     assert.equal(film().paused, true);
     assert.equal(screen.queryByRole("dialog"), null);
-    assert.equal(document.activeElement, screen.getByRole("button", { name: /^Play Coast/ }));
+    assert.ok(document.activeElement === screen.getByRole("button", { name: /^Play Coast/ }));
   });
 
   it("answers its keys", () => {

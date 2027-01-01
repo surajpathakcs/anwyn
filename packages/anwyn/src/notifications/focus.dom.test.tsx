@@ -134,7 +134,7 @@ describe("The focus in Notifications", () => {
     key("Delete");
     assert.equal(document.activeElement?.textContent, "Undo");
     press("Undo");
-    assert.equal(document.activeElement, document.querySelector("article"));
+    assert.ok(document.activeElement === document.querySelector("article"));
   });
 
   it("still holds when only the window was left, and lets in when the list was", () => {

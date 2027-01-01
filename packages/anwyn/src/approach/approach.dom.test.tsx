@@ -83,7 +83,7 @@ describe("Approach", () => {
     }
     act(() => screen.getByRole("link").focus());
     scrollTo(0);
-    assert.equal(document.activeElement, root());
+    assert.ok(document.activeElement === root());
   });
 
   it("is still with reduced motion, with no frames", () => {

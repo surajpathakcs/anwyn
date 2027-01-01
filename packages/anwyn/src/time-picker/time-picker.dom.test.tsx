@@ -63,7 +63,7 @@ describe("time picker", () => {
     );
     const form = document.querySelector("form") ?? document.createElement("form");
     act(() => void form.checkValidity());
-    assert.equal(document.activeElement, input());
+    assert.ok(document.activeElement === input());
     assert.ok(screen.getByText("Please choose a time"));
     type("22:00");
     assert.equal(input().validationMessage, "Choose a time from 18:00 to 21:00");

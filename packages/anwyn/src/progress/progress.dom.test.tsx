@@ -71,6 +71,6 @@ describe("Progress", () => {
     const step = button.parentElement;
     fireEvent.click(button);
     assert.deepEqual(seen, [1]);
-    assert.equal(document.activeElement, step);
+    assert.ok(document.activeElement === step);
   });
 });

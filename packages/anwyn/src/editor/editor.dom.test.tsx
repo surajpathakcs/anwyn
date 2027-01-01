@@ -103,7 +103,7 @@ describe("Editor", () => {
     assert.equal(field?.validationMessage, "Say something");
     assert.equal(text().getAttribute("aria-invalid"), null);
     act(() => void form?.reportValidity());
-    assert.equal(document.activeElement, text());
+    assert.ok(document.activeElement === text());
     assert.equal(text().getAttribute("aria-invalid"), "true");
     assert.ok(screen.getByText("Say something"));
     ask("insertText", "ab");
