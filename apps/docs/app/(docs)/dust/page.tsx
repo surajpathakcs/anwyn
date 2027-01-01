@@ -16,12 +16,10 @@ import {
   h3,
   p,
 } from "@/components/doc";
+import { metadataOf } from "@/content/seo";
 import { DustPlayground } from "./playground";
 
-export const metadata: Metadata = {
-  title: "Dust",
-  description: "A picture made of small squares. Move over it and they blow aside like dust.",
-};
+export const metadata: Metadata = metadataOf("dust");
 
 const river = "Granite cliffs above a still river lined with pines";
 const falls = "A thin waterfall in a mossy gorge, slate stones in front";

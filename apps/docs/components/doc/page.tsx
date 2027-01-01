@@ -3,10 +3,12 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from "rea
 import { Copy } from "anwyn/copy";
 import "anwyn/copy.css";
 import { Drawing } from "@/components/blueprint";
+import { FactsForSearch } from "@/components/facts-for-search";
 import { Outline } from "@/components/shell";
 import { facts, factsOf, kB } from "@/content/facts";
 import { groupOf, neighboursOf, pieceOf } from "@/content/groups";
 import { pieces, type Slug } from "@/content/pieces";
+import { SITE } from "@/content/seo";
 import { CopyPage } from "./copy-page";
 import { withHeadings } from "./headings";
 
@@ -44,6 +46,15 @@ export function DocHeader({ name, children }: { name: string; children: ReactNod
   const { size, tests } = factsOf(slug);
   return (
     <>
+      <FactsForSearch
+        facts={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Components", item: `${SITE}/components` },
+            { "@type": "ListItem", position: 2, name, item: `${SITE}/${slug}` },
+          ],
+        }}
+      />
       <p className="text-sm text-muted">
         <Link href={`/components#${group.slug}`} className="transition-colors hover:text-foreground">
           {group.name}

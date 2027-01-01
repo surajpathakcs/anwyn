@@ -106,6 +106,18 @@ import { Button } from "anwyn/button";
 
 <Button render={<Link href="/pricing" />}>See pricing</Button>`}</Code>
 
+      <h2 className={h2}>Is it free?</h2>
+      <p className={p}>
+        Yes, in any app, website or product, paid work included. You can&apos;t publish it again as another component
+        library or template collection.
+      </p>
+
+      <h2 className={h2}>Does it need Next.js or Tailwind?</h2>
+      <p className={p}>
+        The components need only React 19, so they work in Vite and other React projects too, with or without Tailwind.
+        Sections and templates use Tailwind, and some templates are made for Next.js.
+      </p>
+
       <h2 className={h2}>Make it yours</h2>
       <p className={p}>
         Three lines give every component your colour and your corners. Leave out any you don&apos;t need.

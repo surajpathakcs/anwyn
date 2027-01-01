@@ -1,6 +1,7 @@
 import { Newsreader } from "next/font/google";
 import Link from "next/link";
 import { Code } from "@/components/doc";
+import { FactsForSearch } from "@/components/facts-for-search";
 import { Brand } from "@/components/home/brand";
 import { Everything } from "@/components/home/everything";
 import { Flow } from "@/components/home/flow";
@@ -9,6 +10,7 @@ import { Site } from "@/components/home/site";
 import { Wall } from "@/components/home/wall";
 import { facts, kB } from "@/content/facts";
 import { pieces } from "@/content/pieces";
+import { SITE } from "@/content/seo";
 
 const wide = "mx-auto w-full max-w-[88rem] px-6";
 const gap = "mt-24 sm:mt-36";
@@ -50,6 +52,26 @@ const ways = [
 export default function Home() {
   return (
     <main className={`w-full flex-1 pb-24 sm:pb-32 ${newsreader.variable}`}>
+      <FactsForSearch facts={{ "@type": "WebSite", name: "Anwyn", url: `${SITE}/` }} />
+      <FactsForSearch
+        facts={{
+          "@type": "SoftwareSourceCode",
+          name: "Anwyn",
+          description: "React components for real products, with loading, errors and empty states already designed.",
+          url: `${SITE}/`,
+          codeRepository: "https://github.com/surajpathakcs/anwyn",
+          license: "https://github.com/surajpathakcs/anwyn/blob/main/LICENSE",
+          programmingLanguage: "TypeScript",
+          runtimePlatform: "React 19",
+          isAccessibleForFree: true,
+          author: {
+            "@type": "Person",
+            "@id": "https://www.surajpathak.com/#person",
+            name: "Suraj Pathak",
+            url: "https://www.surajpathak.com",
+          },
+        }}
+      />
       <Hero />
 
       <section aria-labelledby="home-wall" className="mx-auto mt-24 w-full max-w-[88rem] px-3 sm:mt-32 sm:px-6">

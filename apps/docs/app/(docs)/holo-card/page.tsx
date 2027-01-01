@@ -3,13 +3,11 @@ import { HoloCard, HoloHand } from "anwyn/holo-card";
 import "anwyn/holo-card.css";
 
 import { Blueprint, C, Code, DocHeader, DocPage, Table, Install, h2, h3, p } from "@/components/doc";
+import { metadataOf } from "@/content/seo";
 import { HoloCardPlayground } from "./playground";
 import { SkillFace, skills } from "./skill-card";
 
-export const metadata: Metadata = {
-  title: "Holo card",
-  description: "Holographic trading cards with your content on them, alone or as a hand you can hold up.",
-};
+export const metadata: Metadata = metadataOf("holo-card");
 
 export default function HoloCardPage() {
   return (

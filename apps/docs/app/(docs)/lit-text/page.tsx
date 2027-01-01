@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { LitText } from "anwyn/lit-text";
 import "anwyn/lit-text.css";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
-import { pieces } from "@/content/pieces";
+import { metadataOf } from "@/content/seo";
 import { LitTextPlayground } from "./playground";
 
-const piece = pieces.find((x) => x.slug === "lit-text") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("lit-text");
 
 export default function Page() {
   return (

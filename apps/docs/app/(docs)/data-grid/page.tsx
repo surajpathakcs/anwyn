@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, Table, VarsTable, h2, p } from "@/components/doc";
-import { pieces } from "@/content/pieces";
 import { Views } from "@/components/doc/views";
+import { metadataOf } from "@/content/seo";
 import { DataGridDemo, ManyRows } from "./demo";
 
-const piece = pieces.find((x) => x.slug === "data-grid") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("data-grid");
 
 export default function Page() {
   return (

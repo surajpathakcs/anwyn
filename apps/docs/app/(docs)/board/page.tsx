@@ -12,12 +12,11 @@ import {
   h2,
   p,
 } from "@/components/doc";
-import { pieces } from "@/content/pieces";
 import { Views } from "@/components/doc/views";
+import { metadataOf } from "@/content/seo";
 import { BoardDemo } from "./demo";
 
-const piece = pieces.find((x) => x.slug === "board") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("board");
 
 export default function Page() {
   return (

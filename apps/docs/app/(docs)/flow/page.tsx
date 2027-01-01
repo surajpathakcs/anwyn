@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, p } from "@/components/doc";
-import { pieces } from "@/content/pieces";
 import { Views } from "@/components/doc/views";
+import { metadataOf } from "@/content/seo";
 import { FlowDemo } from "./demo";
 
-const piece = pieces.find((x) => x.slug === "flow") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("flow");
 
 export default function Page() {
   return (
