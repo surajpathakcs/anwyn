@@ -110,6 +110,9 @@ function SiteFooter() {
           <Link href="/quality" className={link}>
             How it&apos;s checked, and what isn&apos;t yet
           </Link>
+          <a href="https://www.surajpathak.com/privacy" className={link}>
+            Privacy
+          </a>
           <a href="https://github.com/surajpathakcs" className={link}>
             GitHub
           </a>
