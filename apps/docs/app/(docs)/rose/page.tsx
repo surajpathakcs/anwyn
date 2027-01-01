@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 
 import { Blueprint, C, Code, DocHeader, DocPage, Table, h2, h3, p } from "@/components/doc";
+import { metadataOf } from "@/content/seo";
 import { RosePlayground } from "./playground";
 
-export const metadata: Metadata = {
-  title: "Rose",
-  description: "A rose drawn from one equation, in small squares. Drag to turn it, click to let it wither.",
-};
+export const metadata: Metadata = metadataOf("rose");
 
 export default function RosePage() {
   return (

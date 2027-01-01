@@ -17,7 +17,7 @@ const find = (slug: string) => sections.find((section) => section.slug === slug)
 
 export async function generateMetadata({ params }: PageProps<"/sections/[slug]">): Promise<Metadata> {
   const section = find((await params).slug);
-  return { title: section?.name, description: section?.blurb };
+  return { title: section && `${section.name} section for React`, description: section?.blurb };
 }
 
 export default async function SectionPage({ params }: PageProps<"/sections/[slug]">) {

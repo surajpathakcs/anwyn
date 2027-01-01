@@ -3,11 +3,9 @@ import { ReadingLine } from "anwyn/reading-line";
 import "anwyn/reading-line.css";
 
 import { Blueprint, C, Code, DocHeader, Table, Install, p } from "@/components/doc";
+import { metadataOf } from "@/content/seo";
 
-export const metadata: Metadata = {
-  title: "Reading line",
-  description: "Where you are in a long read: a glowing pixel rides a line past each section.",
-};
+export const metadata: Metadata = metadataOf("reading-line");
 
 const h2 = "mt-20 text-2xl font-medium tracking-tight scroll-mt-24";
 const h3 = "mt-10 text-lg font-medium tracking-tight scroll-mt-24";

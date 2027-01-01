@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Blueprint, C, Code, DocHeader, DocPage, Install, PropsTable, VarsTable, h2, h3, p } from "@/components/doc";
-import { pieces } from "@/content/pieces";
 import { Views } from "@/components/doc/views";
+import { metadataOf } from "@/content/seo";
 import { MarkdownDemo } from "./demo";
 
-const piece = pieces.find((x) => x.slug === "markdown") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("markdown");
 
 export default function Page() {
   return (

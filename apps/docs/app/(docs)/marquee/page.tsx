@@ -13,11 +13,10 @@ import {
   h3,
   p,
 } from "@/components/doc";
-import { pieces } from "@/content/pieces";
+import { metadataOf } from "@/content/seo";
 import { MakersDemo, NotesDemo } from "./demo";
 
-const piece = pieces.find((x) => x.slug === "marquee") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("marquee");
 
 export default function Page() {
   return (

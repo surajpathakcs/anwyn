@@ -16,12 +16,11 @@ import {
   h3,
   p,
 } from "@/components/doc";
-import { pieces } from "@/content/pieces";
+import { metadataOf } from "@/content/seo";
 import { ButtonGallery } from "./gallery";
 import { ButtonPlayground } from "./playground";
 
-const piece = pieces.find((x) => x.slug === "button") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("button");
 
 export default function Page() {
   return (

@@ -19,10 +19,11 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { metadataOf } from "@/content/seo";
 import { DevelopPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "develop") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("develop");
 
 const photos: DevelopPhoto[] = [
   { src: "/samples/p1015.jpg", alt: "People on a flat cliff top above a long blue fjord", caption: "the fjord, early" },

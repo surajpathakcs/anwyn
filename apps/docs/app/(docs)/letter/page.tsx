@@ -17,11 +17,12 @@ import {
   p,
 } from "@/components/doc";
 import { pieces } from "@/content/pieces";
+import { metadataOf } from "@/content/seo";
 import { ControlledDemo } from "./controlled-demo";
 import { LetterPlayground } from "./playground";
 
 const piece = pieces.find((x) => x.slug === "letter") ?? pieces[0];
-export const metadata: Metadata = { title: piece.name, description: piece.blurb };
+export const metadata: Metadata = metadataOf("letter");
 
 const serif = { "--anwyn-letter-font": "Georgia, 'Times New Roman', serif" } as CSSProperties;
 
