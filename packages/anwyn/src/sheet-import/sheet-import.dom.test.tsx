@@ -96,9 +96,13 @@ describe("SheetImport", () => {
   it("won't go on without a column it needs", async () => {
     show(() => Promise.resolve());
     give("Name,Nights\nAda,3\n");
-    fireEvent.click(await screen.findByRole("button", { name: "Check the rows" }));
+    // The step takes the focus to its title first, which would take it from the column again.
+    const title = await screen.findByRole("heading", { name: "Match the columns" });
+    await waitFor(() => assert.ok(document.activeElement === title));
+    fireEvent.click(screen.getByRole("button", { name: "Check the rows" }));
     const missing = screen.getByRole("combobox", { name: /Email/ });
-    assert.equal(document.activeElement, missing);
+    // Not assert.equal: when it fails, it writes out both elements, and that takes forever.
+    assert.ok(document.activeElement === missing, "the column it needs has the focus");
     assert.equal(missing.getAttribute("aria-invalid"), "true");
   });
 
