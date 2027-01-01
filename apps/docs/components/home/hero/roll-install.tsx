@@ -32,6 +32,7 @@ export function RollInstall() {
   return (
     <>
       <RollButton
+        data-install=""
         theme="light"
         icon={copied ? tick : copy}
         className="font-mono text-lg [--anwyn-button-color:#1c1a17] [--anwyn-button-ink:#fbeee0]"
